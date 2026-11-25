@@ -1,9 +1,11 @@
 # Open questions — living list
 
-What is not yet settled about the reference film. The reverse-engineering lead keeps this list: add
-an item when a claim fails its evidence, and remove it once the evidence settles it. Times below are
-on the capture's own clock — seconds from the first frame — never the `sec` column (see
-"Conventions" in [`../README.md`](../README.md)).
+What is not yet settled about the reference film. The reverse-engineering lead keeps this list
+([that seat's handbook](../../agents/seats/reverse-engineering.md); its method is
+[the reference guide](../../agents/guides/reference.md)): add an item when a claim fails its
+evidence, and remove it once the evidence settles it. Times below are on the capture's own clock —
+seconds from the first frame — never the `sec` column (see "Clocks and coordinates" in
+[`../README.md`](../README.md)).
 
 ## 1. Picture tables and prose run late — `sec` is not seconds
 

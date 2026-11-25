@@ -1,0 +1,89 @@
+# agents/ — further reading, when a task needs it
+
+[`AGENTS.md`](../AGENTS.md) is the working page: the goal, the target format, the commands, the
+film's spine and the framework's rules. Nothing in this folder is required reading.
+
+- **Open a guide** when the task matches one. A guide is a reading path for one kind of task.
+- **Open a handbook** only when about to work in its area. A handbook is the standard for that area.
+
+## While nothing is built
+
+If `index.html` still shows the scaffold's `Title` heading, the film does not exist yet, and neither
+do its own files at the root: `STORYBOARD.md`, `frame.md`, `BRIEF.md`. Then:
+
+- A task about one scene, the look, the soundtrack or a shared layer delivers a **written proposal**
+  to the place its guide names: a scene's block in `STORYBOARD.md` (create the file with that
+  block), the design spec, or the event map. It may add a throwaway prototype. It does not change
+  the canvas of `index.html`.
+- `BRIEF.md` is not created by a task. It is the person's confirmed intent for the whole film, and
+  it is written with them.
+- A task about what the original does writes to the reference's script, timeline and notes, never
+  to the files above.
+
+## Two tracks
+
+- **Reference work** asks *what does the original do?* Read the evidence under `reference/`; write
+  the answer into its script, timeline and notes. Done means the archive is more precise than it
+  was.
+- **Rebuild work** asks *what should our film do?* Read what already exists of ours, then what the
+  original does there, then the skill for the job. Write the result to our files or our
+  compositions. Done means something of ours is built or written down.
+- Settle the first before the second, and not in the same pass. A fact the reference's notes lack is
+  added to [`reference/08_notes/open-questions.md`](../reference/08_notes/open-questions.md) for
+  reference work to settle. It is not re-measured in the middle of a rebuild task, and it is not
+  guessed.
+
+## Guides — by task
+
+| The task | Guide |
+|---|---|
+| One scene of our film: its device, its motion and camera, its text | [`guides/rebuild-scene.md`](guides/rebuild-scene.md) |
+| How the whole film looks | [`guides/rebuild-look.md`](guides/rebuild-look.md) |
+| What every scene shares: the beam, the HUD system, the gates, the timeline | [`guides/rebuild-shared-layers.md`](guides/rebuild-shared-layers.md) |
+| Our soundtrack | [`guides/rebuild-soundtrack.md`](guides/rebuild-soundtrack.md) |
+| Ours against the original | [`guides/rebuild-verify.md`](guides/rebuild-verify.md) |
+| What the original does: a claim, a boundary, a scene, or the weakest part of its notes | [`guides/reference.md`](guides/reference.md) |
+
+The line to type for each of them is in [`guides/README.md`](guides/README.md). Its form is the
+track, the target, the job and the guide:
+
+> Rebuild · scene 06: innovate the motion and camera. Follow `agents/guides/rebuild-scene.md`.
+
+## Handbooks — by area
+
+Each handbook has two halves, and a task needs only one of them. **On the reference** is how to
+establish what the original does through that lens: reference work, from the evidence. **On our
+film** is what to decide and build for ours: rebuild work, from the reference's notes and our own
+files.
+
+| Area | Open it when about to… | Handbook |
+|---|---|---|
+| Direction | decide what our version is, or settle a conflict between areas | [`seats/direction.md`](seats/direction.md) |
+| Reverse-engineering | judge how well the reference is known, or improve its evidence | [`seats/reverse-engineering.md`](seats/reverse-engineering.md) |
+| Structure & timing | cut or generate the film's timing | [`seats/structure.md`](seats/structure.md) |
+| Devices | build, or study, one of the procedural objects | [`seats/devices.md`](seats/devices.md) |
+| Motion & camera | design how a scene moves | [`seats/motion.md`](seats/motion.md) |
+| HUD & copy | write the on-screen text, or build the text system | [`seats/hud-and-copy.md`](seats/hud-and-copy.md) |
+| Look | set the palette, the light or the type | [`seats/look.md`](seats/look.md) |
+| Sound | make our soundtrack, or map the original's | [`seats/sound.md`](seats/sound.md) |
+| Systems | build the timeline, the layers, or the determinism they need | [`seats/systems.md`](seats/systems.md) |
+| Verification | compare our film with the original | [`seats/verification.md`](seats/verification.md) |
+
+## Words used here
+
+- **The reference, the original** — the film being rebuilt.
+- **The model** — what is concluded about the original: `reference/06_script/`,
+  `reference/07_timeline/`, `reference/08_notes/`.
+- **A scene** — one moment of the film. The same unit is a *segment* in the timeline tables and a
+  *frame* in HyperFrames' storyboard.
+- **A device** — the procedural object a scene is built around, which performs that scene's verb.
+- **The beam** — the red line that ignites each device and stands in for a cut.
+- **The baseline** — what the original does in the place a task is about.
+- **Our files** — `BRIEF.md`, `STORYBOARD.md` and `frame.md` at the root, with `compositions/` and
+  `assets/`: our film, and the record of our decisions.
+
+## Editing these pages
+
+Say where a fact lives instead of copying it, and write a constraint as a command, a path and the
+way to check it. A value that can change — a time, a count, what exists — belongs in the file that
+owns it.

@@ -5,7 +5,8 @@ animations (GSAP by default) that the `hyperframes` CLI previews in the browser 
 MP4.
 
 **Read in this order.** This file, for what the project is and how to work in it. Then
-`/hyperframes`, for how HyperFrames itself works.
+`/hyperframes`, for how HyperFrames itself works. Then, only when a task matches one, a reading
+guide in [`agents/guides/`](agents/guides/README.md).
 
 ## This project
 
@@ -34,6 +35,8 @@ file names. The reference's own on-screen strings are quoted data.
 | Path | What it is |
 |---|---|
 | [`reference/`](reference/README.md) | The reference film: capture, measurements, shot script, timeline facts, notes. Evidence. Nothing captured from it ships. |
+| [`agents/guides/`](agents/guides/README.md) | A reading guide per kind of task. Open one when the task matches. |
+| [`agents/seats/`](agents/seats/) | A handbook per area of work. Optional: open one only when about to work in its area. |
 | `index.html`, `compositions/`, `assets/` | The film, with its metadata (`meta.json`). `transcript.json` appears if a transcript is generated. |
 | `tools/` | Environment helpers for this machine. |
 
