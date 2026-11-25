@@ -29,13 +29,20 @@ reference/
 3. `06_script/script.md` — the shot script; `shots.csv` if you want it parsed.
 4. `07_timeline/axis.md` + `nodes.csv` + `tracks.md` — mapping, nodes, and layer split.
 5. `08_notes/RE-notes.md` — the argument, the shot grammar, the beats, what to change.
-6. `02_ocr/ocr_text.csv` — exact copy with per-second timing.
+6. `02_ocr/ocr_text.csv` — exact copy, one row per sample (see Conventions for the clock).
 7. `03_motion/motion.csv` — evidence for transitions and the brightness curve.
 8. `04_audio/README.md` — bed/SFX split, its measurements and its failure modes.
 
 ## Conventions
 
-- 1 fps = 30 frames; frame index = `sec * 30`. Every `sec`/`t` column is seconds from start.
+- Clocks. Audio tables (`04_audio/*.csv`, `events.json`) and the contact sheets keep seconds from
+  the first frame. The frame set does not: `01_frames/1fps/NNN.jpg` carries a sequence number N,
+  and frame N is capture frame `30 × (N − 1) + 14` — about half a second *before* N. Every table
+  keyed by `sec` (`02_ocr/`, `03_motion/`) uses that N. Confirmed with
+  `09_scripts/frame_timebase.py`; re-run it if the frames are ever re-cut.
+- Prose and timeline tables (`06_script/`, `07_timeline/`, `08_notes/RE-notes.md`) quote picture
+  times that were read from `sec` as if it were seconds, so they run late. Read
+  `08_notes/open-questions.md` before trusting a boundary.
 - `motion.csv`: `red_x/red_y/red_px` = red beam centroid in a 480-wide frame, `-1` = beam not
   detected that second; `frame_diff` = mean abs difference vs the previous second (0–1);
   `gray_mean/top/mid` = brightness (0–255) of frame and its top/middle thirds.

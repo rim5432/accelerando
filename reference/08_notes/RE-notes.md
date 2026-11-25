@@ -4,6 +4,9 @@ Source: Bilibili, X-vision, `BV1xSa76yE1C`, 480×852 / 30 fps / 91.301 s / 2739 
 Method: 1 fps frame extraction, per-frame RapidOCR, red-channel tracking, frame differencing,
 zoom comparison of the closing curve, and a persistence-based bed/SFX split of the mix.
 
+> The picture times quoted below follow the sampled clock and run late. Read
+> [`open-questions.md`](open-questions.md) before relying on a boundary.
+
 **Core reading (v3).** This is not a montage of history clips. It is a node-by-node
 demonstration of acceleration, laid on a curve that is the film's actual coordinate system.
 That curve decides three things at once: where each node sits, how long each segment lasts,

@@ -1,8 +1,10 @@
 # ACCELERANDO — shot script (v1, reverse-engineered)
 
-Reverse-engineered screenplay for the reference film. Times are seconds from the first frame
-at 30 fps; `1 s = 30 frames`. All copy is the English rendering of the on-screen text — the
-original Chinese strings survive only as OCR output in `../02_ocr/ocr_text.csv`.
+Reverse-engineered screenplay for the reference film. Times are quoted to the half second at
+30 fps; `1 s = 30 frames`. They were read from one-frame-per-second samples and run late — see
+`../08_notes/open-questions.md` before relying on a boundary. All copy is the English rendering of
+the on-screen text — the original Chinese strings survive only as OCR output in
+`../02_ocr/ocr_text.csv`.
 
 ## Format
 
