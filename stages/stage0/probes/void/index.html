@@ -3,7 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <title>Stage 0 probe · the void</title>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--
+      probe-void · one composition, 1080×1920 @ 30 fps, 6.000 s. Acts, each exactly 2.000 s:
+        drift  0.000–2.000  300 stars in three depth bands drifting slowly upward; the smear is
+                             short on the far band and long on the near one. The resting state.
+        fall   2.000–4.000  Fast vertical fall: the whole field travels down; the dots become rain
+                             lying along the motion. The smear follows the travel direction.
+        hold   4.000–6.000  Camera still: dots move under 1 px per frame while the streaks are
+                             redrawn every frame. The reference's between-scene state, visibly
+                             different from drift (dots nearly put, streaks alive).
+    -->
+    <script src="./gsap.min.js"></script>
     <style>
       html,
       body {
@@ -37,15 +47,16 @@
       id="root"
       data-composition-id="probe-void"
       data-start="0"
-      data-duration="2"
+      data-duration="6"
       data-width="1080"
       data-height="1920"
+      data-fps="30"
     >
       <canvas
         id="void"
         class="clip"
         data-start="0"
-        data-duration="2"
+        data-duration="6"
         data-track-index="0"
         width="1080"
         height="1920"
@@ -53,58 +64,110 @@
     </div>
     <script>
       // Stage 0 probe: the void layer alone. 300 stars in three depth bands, drawn on a 2D canvas
-      // as segments along their motion (the film's shutter smear). The time source is a paused GSAP
-      // timeline; the hf-seek counter tells whether the runtime also dispatches seeks here.
+      // as segments along their motion (the film's shutter smear). Every frame is a pure function
+      // of its time; the arrangement is seeded once. The time source is a paused GSAP timeline;
+      // hf-seek drives the same pure draw, and the two counters record which path the runtime used.
       const cv = document.getElementById("void");
       const ctx = cv.getContext("2d");
       const W = 1080,
         H = 1920,
-        SHUTTER = 0.43 / 30;
+        FPS = 30,
+        SHUTTER = 0.43 / FPS,
+        ACT = 2.0,
+        TOTAL = 6.0;
+      // Downward speed of the k=1 band per act (px/s); the band factor k scales it. Negative = up.
+      const V_DRIFT = -26,
+        V_FALL = 520,
+        V_HOLD = 5;
       let seed = 1950;
       const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const BANDS = [
         [120, 1.2, 0.5],
         [100, 2.2, 0.8],
         [80, 3.6, 1.0],
-      ]; // count, width, speed by depth
+      ]; // count, width, speed factor by depth
       const stars = [];
       for (const [n, r, k] of BANDS)
         for (let i = 0; i < n; i++) stars.push({ x: rnd() * W, y: rnd() * H, r, k });
-      const at = (s, t) => [s.x, (((s.y + s.k * 400 * t) % H) + H) % H];
+
+      // Cumulative downward displacement of the k=1 band, a closed form of time. Continuous across
+      // act boundaries; each act's velocity applies only inside its own 2.000 s span.
+      function disp(t) {
+        if (t < ACT) return V_DRIFT * t;
+        if (t < 2 * ACT) return V_DRIFT * ACT + V_FALL * (t - ACT);
+        return V_DRIFT * ACT + V_FALL * ACT + V_HOLD * (t - 2 * ACT);
+      }
+
+      function actOf(t) {
+        if (t < ACT) return { name: "drift", start: 0 };
+        if (t < 2 * ACT) return { name: "fall", start: ACT };
+        return { name: "hold", start: 2 * ACT };
+      }
+
+      function yAt(s, t) {
+        return (((s.y + s.k * disp(t)) % H) + H) % H;
+      }
+
       let nSeek = 0,
         nTl = 0;
 
       function draw(t) {
-        nTl++;
+        t = Math.min(Math.max(t, 0), TOTAL);
+        const act = actOf(t);
+        const u = Math.min(Math.max((t - act.start) / ACT, 0), 1);
         ctx.globalAlpha = 1;
         ctx.fillStyle = "#000";
         ctx.fillRect(0, 0, W, H);
         ctx.lineCap = "round";
         ctx.strokeStyle = "#fff";
         for (const s of stars) {
-          const [x0, y0] = at(s, t - SHUTTER),
-            [x1, y1] = at(s, t);
+          const y0 = yAt(s, t - SHUTTER),
+            y1 = yAt(s, t);
           if (Math.abs(y1 - y0) > 40) continue; // wrapped across the edge
           ctx.globalAlpha = 0.35 + 0.25 * s.k;
           ctx.lineWidth = s.r;
           ctx.beginPath();
-          ctx.moveTo(x0, y0);
-          ctx.lineTo(x1, y1);
+          ctx.moveTo(s.x, y0);
+          ctx.lineTo(s.x, y1);
           ctx.stroke();
         }
         ctx.globalAlpha = 1;
         ctx.fillStyle = "#f33";
         ctx.font = "28px monospace";
-        ctx.fillText("t=" + t.toFixed(3) + "  hf-seek:" + nSeek + "  timeline:" + nTl, 24, 60);
+        ctx.fillText(
+          "t=" +
+            t.toFixed(3) +
+            "  act=" +
+            act.name +
+            "  u=" +
+            u.toFixed(3) +
+            "  hf-seek:" +
+            nSeek +
+            "  timeline:" +
+            nTl,
+          24,
+          60,
+        );
       }
-      window.addEventListener("hf-seek", () => {
-        nSeek++;
-      });
 
       window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true, onUpdate: () => draw(tl.time()) });
-      tl.to({}, { duration: 2 }, 0);
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          nTl++;
+          draw(tl.time());
+        },
+      });
+      tl.to({}, { duration: TOTAL }, 0);
       window.__timelines["probe-void"] = tl;
+
+      window.addEventListener("hf-seek", (event) => {
+        nSeek++;
+        const t =
+          event.detail && typeof event.detail.time === "number" ? event.detail.time : tl.time();
+        draw(t);
+      });
+
       draw(0);
     </script>
   </body>

@@ -1,8 +1,40 @@
 <!doctype html>
+<!--
+  Stage 0 probe · the device layer, as a programme of acts.
+
+  One composition, 1080×1920, 30 fps, 28.000 s. Each act is 2.000 s; its pose and its content
+  are a closed form of the act's local time u ∈ [0, 1], so a span render of one act isolates
+  exactly that capability, and two acts sharing a pose are directly comparable.
+
+  Act table (exact spans, absolute seconds):
+
+  | #  | Act          | Span (s)      | Load                  | Shutter samples | DoF focus / radius |
+  |----|--------------|---------------|-----------------------|-----------------|--------------------|
+  | 1  | solid        | 0.000–2.000   | one smooth-shaded mesh| 0               | —                  |
+  | 2  | boxes-2400   | 2.000–4.000   | 2,400 instanced boxes | 0               | —                  |
+  | 3  | boxes-24000  | 4.000–6.000   | 24,000 instanced boxes| 0               | —                  |
+  | 4  | boxes-240000 | 6.000–8.000   | 240,000 instanced boxes| 0              | —                  |
+  | 5  | particles    | 8.000–10.000  | 20,000 points         | 0               | —                  |
+  | 6  | fly          | 10.000–12.000 | 24,000 boxes          | 0               | —                  |
+  | 7  | fly-s4       | 12.000–14.000 | 24,000 boxes          | 4               | —                  |
+  | 8  | fly-s8       | 14.000–16.000 | 24,000 boxes          | 8               | —                  |
+  | 9  | dive         | 16.000–18.000 | 24,000 boxes          | 0               | —                  |
+  | 10 | climb        | 18.000–20.000 | 24,000 boxes          | 0               | —                  |
+  | 11 | whip         | 20.000–22.000 | 24,000 boxes          | 0               | —                  |
+  | 12 | dof-a        | 22.000–24.000 | 24,000 boxes          | 0               | focus 46, r 12 px  |
+  | 13 | dof-b        | 24.000–26.000 | 24,000 boxes          | 0               | focus 46, r 26 px  |
+  | 14 | pull         | 26.000–28.000 | 24,000 boxes          | 0               | —                  |
+
+  Acts 6–8 share one camera path and one load; they differ only in the shutter sample count.
+  Acts 12–13 share one still frame; they differ only in the blur radius.
+  The pull (14) is the dive's counter-move: the camera rises and recedes so the field shrinks
+  toward the fixed origin and reads whole from above and away.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Stage 0 probe · the device layer</title>
+    <script src="./gsap.min.js"></script>
     <style>
       html,
       body {
@@ -21,7 +53,7 @@
         background: #000;
       }
 
-      #three-layer {
+      #gl-layer {
         position: absolute;
         left: 0;
         top: 0;
@@ -30,12 +62,15 @@
         display: block;
       }
 
-      #gl {
+      #readout {
         position: absolute;
         left: 24px;
         bottom: 24px;
+        right: 24px;
         color: #8f8;
         font: 20px monospace;
+        line-height: 1.4;
+        pointer-events: none;
       }
     </style>
   </head>
@@ -44,109 +79,409 @@
       id="root"
       data-composition-id="probe-device"
       data-start="0"
-      data-duration="2"
+      data-duration="28"
       data-width="1080"
       data-height="1920"
+      data-fps="30"
     >
       <canvas
-        id="three-layer"
+        id="gl-layer"
         class="clip"
         data-start="0"
-        data-duration="2"
+        data-duration="28"
         data-track-index="0"
         width="1080"
         height="1920"
       ></canvas>
-      <div id="gl" class="clip" data-start="0" data-duration="2" data-track-index="1"></div>
+      <div id="readout" class="clip" data-start="0" data-duration="28" data-track-index="1"></div>
     </div>
     <script type="module">
-      // Stage 0 probe: the device layer alone, on the `three` adapter. Three loads like the film's:
-      // a lit object, a field of instanced boxes (the voxel world), and a particle cloud whose
-      // position is a closed form of time, updated on the CPU. Everything is drawn from HyperFrames
-      // time through hf-seek. The corner line names the GL renderer: hardware, or software.
-      import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.181.2/+esm";
+      // Probe-only: the folder is served as its own project root, so shared code is copied beside
+      // this file and imported as a relative sibling. three is vendored; no CDN, no bare specifier.
+      import * as THREE from "./three.module.js";
+      import { createShutter } from "./shutter.js";
+      import { createDepthBlur } from "./depth-blur.js";
 
-      const W = 1080,
-        H = 1920;
-      const canvas = document.getElementById("three-layer");
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      const W = 1080;
+      const H = 1920;
+      const FPS = 30;
+      const ACT = 2.0;
+      const TOTAL = 28.0;
+
+      const canvas = document.getElementById("gl-layer");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
       renderer.setSize(W, H, false);
       renderer.setPixelRatio(1);
+
       const gl = renderer.getContext();
       const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-      document.getElementById("gl").textContent =
-        "GL: " + (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "not reported");
+      const rendererName = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "not reported";
+      // The shutter accumulation target and the DoF colour target are HalfFloatType; rendering
+      // into them needs a color-buffer-float extension. The stills must say whether that holds.
+      const extHFF = gl.getExtension("EXT_color_buffer_float");
+      const extHFH = gl.getExtension("EXT_color_buffer_half_float");
+      const hfColorName = extHFF
+        ? "EXT_color_buffer_float"
+        : extHFH
+          ? "EXT_color_buffer_half_float"
+          : "NO";
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 200);
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 1.2)); // the fill
+      scene.background = new THREE.Color(0x05060a);
+      scene.fog = new THREE.Fog(0x05060a, 24, 130);
+      const camera = new THREE.PerspectiveCamera(35, W / H, 0.05, 5000);
+
+      const fill = new THREE.HemisphereLight(0xbfd4ff, 0x1a1410, 0.9);
+      scene.add(fill);
       const key = new THREE.DirectionalLight(0xffffff, 2.2);
-      key.position.set(4, 8, 6);
+      key.position.set(6, 12, 8);
       scene.add(key);
 
-      let seed = 1;
-      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      // Seeded LCG: every layout choice is reproducible from the seed, never from Math.random.
+      let seed = 1950;
+      const lcg = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-      const device = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.6, 4),
-        new THREE.MeshStandardMaterial({ color: 0x64d2ff, roughness: 0.38 }),
-      );
-      device.position.y = 3.2;
-      scene.add(device);
+      // The field lives in its own group so the climb act can drop it in frame as the camera rises.
+      const world = new THREE.Group();
+      scene.add(world);
 
-      const COLS = 40,
-        ROWS = 60;
-      const boxes = new THREE.InstancedMesh(
-        new THREE.BoxGeometry(1, 1, 1),
-        new THREE.MeshStandardMaterial({ roughness: 0.9 }),
-        COLS * ROWS,
+      // Ground under the field: a regular grid has column gaps that align with the camera axis
+      // and read as a black corridor to the horizon without a floor to show through them.
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(400, 400),
+        new THREE.MeshStandardMaterial({ color: 0x1d2b22, roughness: 1, metalness: 0 }),
       );
-      const m = new THREE.Matrix4();
-      const c = new THREE.Color();
-      let i = 0;
-      for (let x = 0; x < COLS; x++) {
-        for (let z = 0; z < ROWS; z++) {
-          const h = 1 + Math.floor(rnd() * 6);
-          m.makeScale(0.96, h, 0.96);
-          m.setPosition(x - COLS / 2, h / 2 - 4, z - ROWS / 2);
-          boxes.setMatrixAt(i, m);
-          c.setHSL(0.33 + rnd() * 0.05, 0.45, 0.3 + rnd() * 0.15);
-          boxes.setColorAt(i, c);
-          i++;
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -1.7;
+      ground.visible = false;
+      world.add(ground);
+
+      function buildField(count) {
+        const mesh = new THREE.InstancedMesh(
+          new THREE.BoxGeometry(1, 1, 1),
+          new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0.0 }),
+          count,
+        );
+        const side = Math.ceil(Math.sqrt(count));
+        const spacing = 1.7;
+        const m = new THREE.Matrix4();
+        const q = new THREE.Quaternion();
+        const s = new THREE.Vector3();
+        const p = new THREE.Vector3();
+        const c = new THREE.Color();
+        let i = 0;
+        for (let row = 0; row < side && i < count; row++) {
+          for (let col = 0; col < side && i < count; col++) {
+            const x = (col - side / 2) * spacing;
+            const z = (row - side / 2) * spacing;
+            const ridge = 0.5 + 0.5 * Math.sin(x * 0.21) * Math.cos(z * 0.19);
+            const h = 0.6 + ridge * 2.6 + lcg() * 1.4;
+            p.set(x, h / 2 - 2, z);
+            // Slightly wider than the spacing so neighbouring boxes close the grid gaps; an open
+            // gap aligns with the camera axis and reads as a black corridor to the horizon.
+            s.set(1.68, h, 1.68);
+            m.compose(p, q, s);
+            mesh.setMatrixAt(i, m);
+            c.setHSL(0.32 + lcg() * 0.08, 0.4, 0.28 + lcg() * 0.18);
+            mesh.setColorAt(i, c);
+            i++;
+          }
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+        mesh.visible = false;
+        mesh.frustumCulled = false;
+        world.add(mesh);
+        return mesh;
+      }
+
+      const fields = new Map([
+        [2400, buildField(2400)],
+        [24000, buildField(24000)],
+        [240000, buildField(240000)],
+      ]);
+
+      const solid = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.7, 4),
+        new THREE.MeshStandardMaterial({ color: 0x64d2ff, roughness: 0.35, metalness: 0.1 }),
+      );
+      solid.position.y = 3.2;
+      solid.visible = false;
+      scene.add(solid);
+
+      const POINTS = 20000;
+      const pBase = new Float32Array(POINTS * 3);
+      const pPhase = new Float32Array(POINTS);
+      for (let k = 0; k < POINTS; k++) {
+        pBase[3 * k] = (lcg() - 0.5) * 18;
+        pBase[3 * k + 1] = lcg() * 12;
+        pBase[3 * k + 2] = (lcg() - 0.5) * 18;
+        pPhase[k] = lcg() * Math.PI * 2;
+      }
+      const pPos = new Float32Array(POINTS * 3);
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      const points = new THREE.Points(
+        pGeo,
+        new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, sizeAttenuation: true }),
+      );
+      points.visible = false;
+      points.frustumCulled = false;
+      scene.add(points);
+
+      function poseParticles(t) {
+        for (let k = 0; k < POINTS; k++) {
+          const j = 3 * k;
+          const ph = pPhase[k];
+          pPos[j] = pBase[j] + 0.5 * Math.sin(t * 1.3 + ph);
+          pPos[j + 1] = pBase[j + 1] + 0.5 * Math.cos(t * 1.1 + ph * 1.7);
+          pPos[j + 2] = pBase[j + 2] + 0.5 * Math.sin(t * 0.9 + ph * 0.6);
+        }
+        pGeo.attributes.position.needsUpdate = true;
+      }
+
+      const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+      function setCamera(pos, target, roll = 0) {
+        camera.position.copy(pos);
+        camera.up.set(0, 1, 0);
+        camera.lookAt(target);
+        if (roll !== 0) camera.rotateZ(roll);
+      }
+
+      // Shared fly path, closed form of u. Acts fly / fly-s4 / fly-s8 call the same function.
+      function flyPose(u) {
+        const x = Math.sin(u * Math.PI) * 7;
+        const y = 4.5 + Math.sin(u * Math.PI) * 3;
+        const z = 26 - u * 40;
+        setCamera(V3(x, y, z), V3(x, 3, z - 8));
+      }
+
+      const ACTS = [
+        {
+          name: "solid",
+          start: 0,
+          load: null,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose(u) {
+            solid.rotation.y = u * Math.PI * 0.9;
+            solid.rotation.x = u * 0.3;
+            setCamera(V3(0, 3.2, 9), V3(0, 3.2, 0));
+          },
+        },
+        {
+          name: "boxes-2400",
+          start: 2,
+          load: 2400,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose() {
+            setCamera(V3(0, 7, 27), V3(0, 0, 0));
+          },
+        },
+        {
+          name: "boxes-24000",
+          start: 4,
+          load: 24000,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose() {
+            setCamera(V3(0, 7, 27), V3(0, 0, 0));
+          },
+        },
+        {
+          name: "boxes-240000",
+          start: 6,
+          load: 240000,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose() {
+            setCamera(V3(0, 7, 27), V3(0, 0, 0));
+          },
+        },
+        {
+          name: "particles",
+          start: 8,
+          load: null,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose(u, t) {
+            poseParticles(t);
+            setCamera(V3(0, 6, 22), V3(0, 5, 0));
+          },
+        },
+        {
+          name: "fly",
+          start: 10,
+          load: 24000,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose: flyPose,
+        },
+        {
+          name: "fly-s4",
+          start: 12,
+          load: 24000,
+          samples: 4,
+          focus: 0,
+          radius: 0,
+          pose: flyPose,
+        },
+        {
+          name: "fly-s8",
+          start: 14,
+          load: 24000,
+          samples: 8,
+          focus: 0,
+          radius: 0,
+          pose: flyPose,
+        },
+        {
+          name: "dive",
+          start: 16,
+          load: 24000,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose(u) {
+            // Log-linear dolly from 60 to 0.015: apparent scale rises about ×4,000 over the act.
+            const d = 60 * Math.pow(0.015 / 60, u);
+            const target = V3(0, 1, 0);
+            const dir = V3(0.35, 0.25, 1).normalize();
+            setCamera(target.clone().addScaledVector(dir, d), target);
+          },
+        },
+        {
+          name: "climb",
+          start: 18,
+          load: 24000,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose(u) {
+            world.position.y = -u * 10;
+            setCamera(V3(0, 3 + u * 26, 24), V3(0, 2, 0));
+          },
+        },
+        {
+          name: "whip",
+          start: 20,
+          load: 24000,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose(u) {
+            const x = Math.sin(u * Math.PI * 2) * 11;
+            setCamera(V3(x, 5, 22), V3(0, 2, 0), (u - 0.5) * 1.4);
+          },
+        },
+        {
+          name: "dof-a",
+          start: 22,
+          load: 24000,
+          samples: 0,
+          focus: 46,
+          radius: 12,
+          pose() {
+            setCamera(V3(0, 4, 34), V3(0, 2, 0));
+          },
+        },
+        {
+          name: "dof-b",
+          start: 24,
+          load: 24000,
+          samples: 0,
+          focus: 46,
+          radius: 26,
+          pose() {
+            setCamera(V3(0, 4, 34), V3(0, 2, 0));
+          },
+        },
+        {
+          name: "pull",
+          start: 26,
+          load: 24000,
+          samples: 0,
+          focus: 0,
+          radius: 0,
+          pose(u) {
+            // Pull-back, the dive's counter-move: rise and recede so the field shrinks toward the
+            // fixed origin and reads as a whole patch from above and away.
+            const d = 26 * Math.pow(40 / 26, u);
+            const y = 10 + 44 * u;
+            setCamera(V3(0, y, d), V3(0, 0, 0));
+          },
+        },
+      ];
+
+      function configure(act) {
+        solid.visible = act.name === "solid";
+        points.visible = act.name === "particles";
+        ground.visible = act.load !== null;
+        for (const [load, mesh] of fields) mesh.visible = load === act.load;
+        world.position.y = 0;
+        // The pull-back looks out over the whole patch; the default fog would veil it in void.
+        scene.fog.near = 24;
+        scene.fog.far = 130;
+        if (act.name === "pull") {
+          scene.fog.near = 30;
+          scene.fog.far = 220;
         }
       }
-      scene.add(boxes);
 
-      const N = 20000;
-      const base = new Float32Array(N * 3),
-        pos = new Float32Array(N * 3),
-        ph = new Float32Array(N);
-      for (let k = 0; k < N; k++) {
-        base[3 * k] = (rnd() - 0.5) * 16;
-        base[3 * k + 1] = (rnd() - 0.5) * 16 + 7;
-        base[3 * k + 2] = (rnd() - 0.5) * 16;
-        ph[k] = rnd() * 6.283;
+      function actAt(t) {
+        const clamped = Math.min(Math.max(t, 0), TOTAL - 1e-6);
+        const idx = Math.min(Math.floor(clamped / ACT), ACTS.length - 1);
+        const act = ACTS[idx];
+        const u = Math.min(Math.max((clamped - act.start) / ACT, 0), 1);
+        return { act, u, t: clamped };
       }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.05 })));
+
+      // Pose the scene at an absolute time. This is the shutter's per-sample callback too, so a
+      // sub-frame sample poses both camera and content at its own time.
+      function poseAt(absT) {
+        const { act, u, t } = actAt(absT);
+        configure(act);
+        act.pose(u, t);
+      }
+
+      const shutter = createShutter(THREE, { renderer, scene, camera, pose: poseAt, fps: FPS });
+      const dof = createDepthBlur(THREE, { renderer, scene, camera, focus: 46, radius: 12 });
+
+      const readout = document.getElementById("readout");
 
       function renderAt(t) {
-        camera.position.set(Math.sin(t * 0.3) * 2, 2 + t * 0.4, 22 - t * 0.8);
-        camera.lookAt(0, 2, 0);
-        device.rotation.y = t * 0.7;
-        for (let k = 0; k < N; k++) {
-          const j = 3 * k;
-          pos[j] = base[j] + 0.4 * Math.sin(t * 1.3 + ph[k]);
-          pos[j + 1] = base[j + 1] + 0.4 * Math.cos(t * 1.1 + ph[k] * 1.7);
-          pos[j + 2] = base[j + 2] + 0.4 * Math.sin(t * 0.9 + ph[k] * 0.6);
+        const { act, u, t: at } = actAt(t);
+        configure(act);
+        act.pose(u, at);
+        if (act.focus > 0) {
+          dof.focus = act.focus;
+          dof.radius = act.radius;
+          dof.render();
+        } else {
+          shutter.samples = act.samples;
+          shutter.render(at);
         }
-        geo.attributes.position.needsUpdate = true;
-        renderer.render(scene, camera);
+        const blur = act.radius > 0 ? `${act.radius}px` : "—";
+        readout.textContent = `GL: ${rendererName} · hf-float=${hfColorName} · ${act.name} · u=${u.toFixed(3)} · samples=${act.samples} · blur=${blur}`;
       }
 
+      // Seek contract: the runtime seeks the registered paused root timeline (onUpdate draws),
+      // and then dispatches hf-seek (draws again). renderAt is a pure function of its time, so
+      // the second pass reproduces the same pixels; no state is carried between the two.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+      tl.to({}, { duration: TOTAL }, 0);
+      window.__timelines["probe-device"] = tl;
+
       window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
-      renderAt(window.__hfThreeTime || 0);
+      renderAt(0);
     </script>
   </body>
 </html>

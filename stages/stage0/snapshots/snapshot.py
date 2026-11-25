@@ -43,7 +43,8 @@ a = ap.parse_args()
 if not os.environ.get("HYPERFRAMES_BROWSER_PATH") or not shutil.which("ffmpeg"):
     print("[!] The environment looks unset. Run `. ./tools/env.sh` first (AGENTS.md, Commands).")
 
-npx = shutil.which("npx")
+using_npx = "npx.cmd" if os.name == "nt" else "npx"
+npx = shutil.which(using_npx) or shutil.which("npx")
 if not npx:
     raise SystemExit("npx was not found on PATH.")
 pin = re.search(r"hyperframes@([\d.]+)", (PROJECT / "package.json").read_text(encoding="utf-8")).group(1)

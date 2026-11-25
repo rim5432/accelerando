@@ -225,6 +225,13 @@ dot-sourcing the helper for your shell — the first lines of [Commands](#comman
   the CLI downloads Chrome and hangs offline. The helper points it at the installed Edge, which the
   CLI accepts.
 - ffmpeg/ffprobe: installed outside `PATH`. The helper prepends their folder.
+- Network: reached through a local proxy (`127.0.0.1:7890`). PowerShell and `gh` use it; Node's
+  `fetch` does not below Node 24, and above it only with `NODE_USE_ENV_PROXY=1`. The helper puts the
+  toolchain's Node 24 first on `PATH` and sets the proxy variables — without that, the CLI's
+  `catalog`, `add` and `share` fail on DNS while everything else works.
+- Python: the one on `PATH` is a sandbox build without OpenCV, which the snapshot sheet needs. The
+  helper exports `$env:PY` as the 3.12 install that has it; run `stages/stage0/snapshots/snapshot.py`
+  with `& $env:PY`.
 - The paths themselves live in the two helpers. Change both together.
 
 ## Linting — ALWAYS RUN AFTER CHANGES

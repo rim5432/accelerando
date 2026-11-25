@@ -10,7 +10,23 @@ const wallClock =
   "It reads the clock, not the timeline. Every frame is computed from its time alone (AGENTS.md, The film's spine, 5).";
 
 export default [
-  { ignores: [".hyperframes/**", "renders/**", "reference/**", "stages/**/runtime/**"] },
+  {
+    ignores: [
+      ".hyperframes/**",
+      "renders/**",
+      "reference/**",
+      "stages/**/runtime/**",
+      // Transient CLI studio/share bundle, regenerated on demand (same class as .hyperframes/).
+      ".zwork-*",
+      // Vendored third-party bundles: their bytes are their identity, and the copy a probe
+      // carries is held to them by a hash (stages/stage0/snapshots/copies.py), so neither may
+      // be reformatted.
+      "assets/lib/**",
+      "stages/stage0/probes/device/three.module.js",
+      "stages/stage0/probes/device/three.core.js",
+      "stages/stage0/probes/**/gsap.min.js",
+    ],
+  },
   js.configs.recommended,
   {
     files: ["**/*.{js,mjs,html}"],

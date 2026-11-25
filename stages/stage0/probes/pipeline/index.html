@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 0 probe · the audio pipeline</title>
+    <!--
+      probe-pipeline · one composition, 1080×1920 @ 30 fps, 4.000 s. Acts, each exactly 2.000 s:
+        with-id 0.000–2.000  <audio id="bed" data-start="0" data-duration="2" src="./standin-bed.wav">
+        no-id   2.000–4.000  a second <audio data-start="2" data-duration="2" src="./standin-bed.wav">,
+                             no id, at the same default level.
+      The two acts exist so a later span render can compare their loudness and settle whether an
+      <audio> without an id is silent; this probe does not attempt that comparison. The on-screen
+      label names the act; nothing else on screen moves. GSAP 3.15.0 UMD is vendored next to this
+      file (./gsap.min.js, hash-held by stages/stage0/snapshots/copies.py); no probe hits the network.
+    -->
+    <script src="./gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+      }
+
+      #label {
+        position: absolute;
+        left: 0;
+        top: 900px;
+        width: 1080px;
+        text-align: center;
+        font: 48px monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-pipeline"
+      data-start="0"
+      data-duration="4"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <audio id="bed" data-start="0" data-duration="2" src="./standin-bed.wav"></audio>
+      <audio data-start="2" data-duration="2" src="./standin-bed.wav"></audio>
+      <div id="label" class="clip" data-start="0" data-duration="4" data-track-index="0"></div>
+    </div>
+    <script>
+      // Stage 0 probe: the audio pipeline alone. One paused root timeline; the label is a closed
+      // form of the timeline time, so a frame sought through the timeline and one through
+      // `hf-seek` show the same act.
+      const ACTS = [
+        { name: "with-id", start: 0, end: 2 },
+        { name: "no-id", start: 2, end: 4 },
+      ];
+      const label = document.getElementById("label");
+
+      function paint(t) {
+        const act = ACTS.find((a) => t >= a.start && t < a.end) || ACTS[ACTS.length - 1];
+        label.textContent = `act=${act.name} · t=${t.toFixed(3)}`;
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+      tl.to({}, { duration: 4 }, 0);
+      window.__timelines["probe-pipeline"] = tl;
+      window.addEventListener("hf-seek", (event) => paint(event.detail.time));
+      paint(0);
+    </script>
+  </body>
+</html>
