@@ -2,16 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>accelerando · stage 0 skeleton</title>
+    <!--
+      Stack order, bottom → top. The hosts below are mounted in this same order, and the
+      z-index rules match it:
+        1. void    — 2D canvas stand-in: black ground, a few dozen slow drifting dots
+        2. device  — three.js stand-in: one lit box, a small instanced field, behind the shutter
+        3. beam    — CSS stand-in: thin line, glowing head, tapered capsule
+        4. hud     — the node's date, title and subtitle in the stand-in faces
+        5. gate    — full-frame hard-cut rectangle, colour and moments from GATES
+    -->
+    <script src="/assets/lib/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
-      :root {
-        --ground: #000;
-        --ink: #fff;
-        --font-display: sans-serif;
-      }
-
       * {
         margin: 0;
         padding: 0;
@@ -20,27 +23,53 @@
 
       html,
       body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
+        width: 1080px;
+        height: 1920px;
         overflow: hidden;
-        background: var(--ground);
+        background: #000;
       }
 
       #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
       }
 
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      #host-void {
+        z-index: 0;
+      }
+
+      #host-device {
+        z-index: 1;
+      }
+
+      #host-beam {
+        z-index: 2;
+      }
+
+      #host-hud {
+        z-index: 3;
+      }
+
+      #host-gate {
+        z-index: 4;
+      }
+
+      #root-readout {
+        position: absolute;
+        left: 16px;
+        top: 12px;
+        z-index: 5;
+        font: 16px monospace;
+        color: #777;
+        white-space: nowrap;
+        pointer-events: none;
       }
     </style>
   </head>
@@ -49,17 +78,103 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
+      data-duration="91.3"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <div
+        id="host-void"
+        class="clip"
+        data-composition-id="layer-void"
+        data-composition-src="stages/stage0/void/void.html"
+        data-start="0"
+        data-duration="91.3"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="host-device"
+        class="clip"
+        data-composition-id="layer-device"
+        data-composition-src="stages/stage0/device/device.html"
+        data-start="0"
+        data-duration="91.3"
+        data-track-index="1"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="host-beam"
+        class="clip"
+        data-composition-id="layer-beam"
+        data-composition-src="stages/stage0/beam/beam.html"
+        data-start="0"
+        data-duration="91.3"
+        data-track-index="2"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="host-hud"
+        class="clip"
+        data-composition-id="layer-hud"
+        data-composition-src="stages/stage0/hud/hud.html"
+        data-start="0"
+        data-duration="91.3"
+        data-track-index="3"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="host-gate"
+        class="clip"
+        data-composition-id="layer-gate"
+        data-composition-src="stages/stage0/gate/gate.html"
+        data-start="0"
+        data-duration="91.3"
+        data-track-index="4"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="root-readout"
+        class="clip"
+        data-layout-ignore
+        data-start="0"
+        data-duration="91.3"
+        data-track-index="5"
+      ></div>
     </div>
-    <script>
-      const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
+    <script type="module">
+      // The one timing table (plan T7.3): mounted here by its stage-folder path, published for
+      // every layer to read. No layer types these numbers a second time.
+      import { FILM, NODES, GATES, nodeAt, gateAt } from "/stages/stage0/timing.js";
+
+      window.__film = { FILM, NODES, GATES, nodeAt, gateAt };
+
+      const readout = document.getElementById("root-readout");
+      let retraces = 0;
+
+      function paint(t) {
+        const frame = Math.min(Math.round(t * FILM.fps), Math.round(FILM.duration * FILM.fps));
+        readout.textContent = `t=${t.toFixed(3)} f=${frame} retraces=${retraces}`;
+      }
+
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          retraces++;
+          paint(tl.time());
+        },
+      });
+      tl.to({}, { duration: FILM.duration }, 0);
+      window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
-      tl.seek(0);
+
+      window.addEventListener("hf-seek", (event) => paint(event.detail.time));
+      paint(0);
     </script>
   </body>
 </html>

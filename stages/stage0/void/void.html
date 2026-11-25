@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-void"] {
+          position: absolute;
+          inset: 0;
+          background: #000;
+        }
+
+        [data-composition-id="layer-void"] canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+        }
+
+        [data-composition-id="layer-void"] .mark {
+          position: absolute;
+          left: 16px;
+          bottom: 10px;
+          font: 16px monospace;
+          color: #666;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+      </style>
+      <div
+        id="root"
+        data-composition-id="layer-void"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <canvas id="void-canvas" width="1080" height="1920" data-layout-allow-overflow></canvas>
+        <div id="void-mark" class="mark" data-layout-ignore></div>
+      </div>
+      <script type="module">
+        import { FILM, NODES } from "/stages/stage0/timing.js";
+
+        // Stage 0 stand-in: the void layer. A black ground with a few dozen dots drifting
+        // slowly; each dot is a streak from where it was 0.43 of a frame earlier to where it
+        // is. The act boundaries come from the node table: each node's own velocity applies
+        // inside its own span, so a boundary is a change the dots can see.
+        const W = 1080;
+        const H = 1920;
+        const FPS = 30;
+        const SHUTTER = 0.43 / FPS;
+        const COUNT = 36;
+
+        const canvas = document.getElementById("void-canvas");
+        const ctx = canvas.getContext("2d");
+        const mark = document.getElementById("void-mark");
+
+        // Seeded LCG: the layout is fixed once at load; no unseeded chance, no clock.
+        let seed = 1950;
+        const lcg = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const dots = [];
+        for (let i = 0; i < COUNT; i++) {
+          dots.push({ x: lcg() * W, y: lcg() * H, r: 1 + lcg() * 1.6, k: 0.6 + lcg() * 0.8 });
+        }
+        const builds = 1;
+
+        // Per-node velocity, derived from the node's place in the table only: sign and
+        // magnitude change at each t0, so the boundary is visible in the drift.
+        function velocity(i) {
+          return (i % 2 === 0 ? -1 : 1) * (10 + 6 * (i % 3));
+        }
+
+        // Cumulative downward displacement, a closed form of time, piecewise over the nodes.
+        function disp(t) {
+          let d = 0;
+          for (let i = 0; i < NODES.length; i++) {
+            const n = NODES[i];
+            if (t < n.t0) break;
+            d += velocity(i) * Math.max(0, Math.min(t, n.t1) - n.t0);
+          }
+          return d;
+        }
+
+        function yAt(dot, t) {
+          return (((dot.y + dot.k * disp(t)) % H) + H) % H;
+        }
+
+        function paint(t) {
+          t = Math.min(Math.max(t, 0), FILM.duration);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, W, H);
+          ctx.lineCap = "round";
+          ctx.strokeStyle = "#fff";
+          for (const dot of dots) {
+            const y0 = yAt(dot, t - SHUTTER);
+            const y1 = yAt(dot, t);
+            if (Math.abs(y1 - y0) > 40) continue; // wrapped across the edge
+            ctx.globalAlpha = 0.35 + 0.25 * dot.k;
+            ctx.lineWidth = dot.r;
+            ctx.beginPath();
+            ctx.moveTo(dot.x, y0);
+            ctx.lineTo(dot.x, y1);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          mark.textContent = `void · build=${builds} · t=${t.toFixed(3)}`;
+        }
+
+        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        tl.to({}, { duration: FILM.duration }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["layer-void"] = tl;
+        window.addEventListener("hf-seek", (event) => paint(event.detail.time));
+        paint(0);
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Standin Latin";
+          src: url("/assets/fonts/standin-latin.woff2") format("woff2");
+          font-display: block;
+        }
+
+        @font-face {
+          font-family: "Standin CJK";
+          src: url("/assets/fonts/standin-cjk.woff2") format("woff2");
+          font-display: block;
+        }
+
+        [data-composition-id="layer-hud"] {
+          position: absolute;
+          inset: 0;
+          background: transparent;
+        }
+
+        #hud {
+          position: absolute;
+          left: 0;
+          top: 700px;
+          width: 1080px;
+          text-align: center;
+          opacity: 0;
+          background: #000;
+          padding: 36px 0;
+        }
+
+        #hud-date {
+          font-family: "Standin Latin", sans-serif;
+          font-size: 64px;
+          letter-spacing: 0.12em;
+          color: #fff;
+        }
+
+        #hud-title {
+          margin-top: 40px;
+          font-family: "Standin Latin", sans-serif;
+          font-size: 76px;
+          font-weight: 500;
+          letter-spacing: 0.08em;
+          color: #fff;
+        }
+
+        #hud-sub {
+          margin-top: 28px;
+          font-family: "Standin CJK", "Standin Latin", sans-serif;
+          font-size: 40px;
+          font-weight: 300;
+          color: #bbb;
+        }
+
+        [data-composition-id="layer-hud"] .mark {
+          position: absolute;
+          left: 16px;
+          bottom: 64px;
+          font: 16px monospace;
+          color: #666;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+      </style>
+      <div
+        id="root"
+        data-composition-id="layer-hud"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <div id="hud" data-layout-allow-safe-zone>
+          <div id="hud-date"></div>
+          <div id="hud-title"></div>
+          <div id="hud-sub"></div>
+        </div>
+        <div id="hud-mark" class="mark" data-layout-ignore></div>
+      </div>
+      <script type="module">
+        import { FILM, NODES, nodeAt } from "/stages/stage0/timing.js";
+
+        // Stage 0 stand-in: the HUD. The node's three strings, static within a node — no decode
+        // here. The strings come from the timing table; nothing is typed a second time.
+        const hud = document.getElementById("hud");
+        const dateEl = document.getElementById("hud-date");
+        const titleEl = document.getElementById("hud-title");
+        const subEl = document.getElementById("hud-sub");
+        const mark = document.getElementById("hud-mark");
+        const builds = 1;
+
+        function paint(t) {
+          t = Math.min(Math.max(t, 0), FILM.duration);
+          const node = nodeAt(NODES, t);
+          if (!node) {
+            hud.style.opacity = "0";
+          } else {
+            dateEl.textContent = node.date;
+            titleEl.textContent = node.title;
+            subEl.textContent = node.sub;
+            hud.style.opacity = "1";
+          }
+          mark.textContent = `hud · build=${builds} · t=${t.toFixed(3)}`;
+        }
+
+        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        tl.to({}, { duration: FILM.duration }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["layer-hud"] = tl;
+        window.addEventListener("hf-seek", (event) => paint(event.detail.time));
+        paint(0);
+      </script>
+    </template>
+  </body>
+</html>

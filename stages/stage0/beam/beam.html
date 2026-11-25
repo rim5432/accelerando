@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-beam"] {
+          position: absolute;
+          inset: 0;
+          background: transparent;
+        }
+
+        #beam-line {
+          position: absolute;
+          width: 3px;
+          background: linear-gradient(to top, rgb(255 255 255 / 15%), rgb(255 180 190 / 90%));
+        }
+
+        #beam-capsule {
+          position: absolute;
+          background: linear-gradient(to top, rgb(255 90 90 / 0%), rgb(255 120 120 / 85%));
+          clip-path: polygon(
+            calc(50% - 1px) 100%,
+            calc(50% + 1px) 100%,
+            calc(50% + 6px) 0,
+            calc(50% - 6px) 0
+          );
+        }
+
+        #beam-head {
+          position: absolute;
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          background: radial-gradient(
+            circle,
+            #fff 0%,
+            rgb(255 68 68 / 80%) 25%,
+            rgb(255 0 0 / 0%) 100%
+          );
+        }
+
+        [data-composition-id="layer-beam"] .mark {
+          position: absolute;
+          left: 16px;
+          bottom: 46px;
+          font: 16px monospace;
+          color: #666;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+      </style>
+      <div
+        id="root"
+        data-composition-id="layer-beam"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <div id="beam-line"></div>
+        <div id="beam-capsule"></div>
+        <div id="beam-head"></div>
+        <div id="beam-mark" class="mark" data-layout-ignore></div>
+      </div>
+      <script type="module">
+        import { FILM, NODES } from "/stages/stage0/timing.js";
+
+        // Stage 0 stand-in: the beam layer, CSS only. A thin line, a glowing head, and a
+        // tapered capsule from where the head was 0.43 of a frame earlier to where it is. The
+        // head's lane follows the node it is in; its travel is a closed form of time.
+        const H = 1920;
+        const FPS = 30;
+        const SHUTTER = 0.43 / FPS;
+
+        const line = document.getElementById("beam-line");
+        const capsule = document.getElementById("beam-capsule");
+        const head = document.getElementById("beam-head");
+        const mark = document.getElementById("beam-mark");
+        const builds = 1;
+
+        function nodeIndexAt(t) {
+          for (let i = 0; i < NODES.length; i++) {
+            if (t >= NODES[i].t0 && t < NODES[i].t1) return i;
+          }
+          return -1;
+        }
+
+        function headAt(t) {
+          const i = nodeIndexAt(t);
+          const lane = 540 + (i < 0 ? 0 : i % 2 === 0 ? -120 : 120);
+          const span = H - 320;
+          const y = H - 160 - ((t * 55) % span);
+          return { x: lane, y };
+        }
+
+        function paint(t) {
+          t = Math.min(Math.max(t, 0), FILM.duration);
+          const now = headAt(t);
+          const then = headAt(Math.max(0, t - SHUTTER));
+
+          line.style.left = `${now.x - 1.5}px`;
+          line.style.top = `${now.y}px`;
+          line.style.height = `${H - now.y}px`;
+
+          const top = Math.min(now.y, then.y);
+          const height = Math.max(1, Math.abs(now.y - then.y));
+          capsule.style.left = `${now.x - 7}px`;
+          capsule.style.top = `${top}px`;
+          capsule.style.width = "14px";
+          capsule.style.height = `${height}px`;
+
+          head.style.left = `${now.x - 17}px`;
+          head.style.top = `${now.y - 17}px`;
+
+          mark.textContent = `beam · build=${builds} · t=${t.toFixed(3)}`;
+        }
+
+        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        tl.to({}, { duration: FILM.duration }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["layer-beam"] = tl;
+        window.addEventListener("hf-seek", (event) => paint(event.detail.time));
+        paint(0);
+      </script>
+    </template>
+  </body>
+</html>

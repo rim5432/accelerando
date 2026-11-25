@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-gate"] {
+          position: absolute;
+          inset: 0;
+        }
+
+        #gate {
+          position: absolute;
+          inset: 0;
+          background: #000;
+          opacity: 0;
+        }
+      </style>
+      <div
+        id="root"
+        data-composition-id="layer-gate"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <div id="gate" data-layout-allow-occlusion></div>
+      </div>
+      <script type="module">
+        import { FILM, GATES, gateAt } from "/stages/stage0/timing.js";
+
+        // Stage 0 stand-in: the gate. A full-frame rectangle cut hard to the table's colour at
+        // `at` and cut hard back at `at + hold` — an opacity set at two instants, no tween, no
+        // dissolve. The moments and colours come from GATES; this layer prints no readout.
+        const gate = document.getElementById("gate");
+
+        function paint(t) {
+          t = Math.min(Math.max(t, 0), FILM.duration);
+          const g = gateAt(GATES, t);
+          if (g) {
+            gate.style.background = g.kind === "white" ? "#fff" : "#000";
+            gate.style.opacity = "1";
+          } else {
+            gate.style.opacity = "0";
+          }
+        }
+
+        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        tl.to({}, { duration: FILM.duration }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["layer-gate"] = tl;
+        window.addEventListener("hf-seek", (event) => paint(event.detail.time));
+        paint(0);
+      </script>
+    </template>
+  </body>
+</html>
