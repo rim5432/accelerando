@@ -1,24 +1,153 @@
-# HyperFrames Composition Project
+# HyperFrames Composition Project — accelerando
 
 This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS and seekable
 animations (GSAP by default) that the `hyperframes` CLI previews in the browser and renders to
 MP4.
 
-## Skills — read these first
+**Read in this order.** This file, for what the project is and how to work in it. Then
+`/hyperframes`, for how HyperFrames itself works.
+
+## This project
+
+**Goal.** Rebuild our own version of a reference film as a HyperFrames composition: a vertical,
+single-take film that compresses the history of AI onto one exponential curve. We keep its spine
+(below). We replace what belongs to its author: the wording, the soundtrack, the credit line, and
+the claims the copy makes.
+
+**Target format.** 1080 × 1920 (9:16, vertical) · 30 fps · 91.3 s (2739 frames). These are the
+reference film's length and frame rate, taken from its capture
+([`reference/00_source/probe.json`](reference/00_source/probe.json)), which is 480 × 852. A departure
+from them is a decision, and is written down as one.
+
+**State of the build.** If `index.html` still shows the scaffold's `Title` heading, nothing of the
+film exists yet. That file is an unmodified 1920 × 1080, ten-second placeholder, and none of its
+values is a decision. While that is so, do not change its canvas as a side effect of another task:
+a task about a scene, the look, the soundtrack or a shared layer delivers a written proposal where
+its guide says, and the root composition is rebuilt to the target format when the first scene is
+implemented.
+
+**Language.** Everything authored in this repository is written in English: documents, comments,
+file names. The reference's own on-screen strings are quoted data.
+
+**Where things are.**
+
+| Path | What it is |
+|---|---|
+| [`reference/`](reference/README.md) | The reference film: capture, measurements, shot script, timeline facts, notes. Evidence. Nothing captured from it ships. |
+| `index.html`, `compositions/`, `assets/` | The film, with its metadata (`meta.json`). `transcript.json` appears if a transcript is generated. |
+| `tools/` | Environment helpers for this machine. |
+
+**Reading the reference.** Open [`reference/README.md`](reference/README.md) first for its map and
+its clock conventions: the sampled tables (`sec` columns) do not keep the clock that the audio
+tables and the contact sheets keep, and the prose was written from the sampled one. A build starts
+from [`reference/07_timeline/`](reference/07_timeline/axis.md) for the timeline facts, and goes on,
+as the task needs, to [`04_audio/`](reference/04_audio/README.md) for sound events, to
+[`05_sheets/`](reference/05_sheets/) and [`01_frames/`](reference/01_frames/) for what it looks
+like, and to [`06_script/`](reference/06_script/script.md) for the copy and the scene-by-scene
+reading. What is not yet known about the original is listed in
+[`reference/08_notes/open-questions.md`](reference/08_notes/open-questions.md).
+
+**Two kinds of task.** *What does the original do?* is reference work. It is answered from the
+evidence and written into the reference's script, timeline and notes. *What should our film do?* is
+a decision. It is not in the reference, and it is written to our own files at the root
+(`STORYBOARD.md`, `frame.md`, `BRIEF.md`, once they exist). Do not settle both in one pass.
+
+**When a document and the data disagree**, the data wins. Correct the document where it stands.
+
+## Commands
+
+Set the environment first, once per shell session. Without it the CLI tries to download Chrome and
+hangs offline, and cannot find ffmpeg (see [Machine notes](#machine-notes-windows)).
+
+```bash
+. .\tools\env.ps1      # PowerShell
+. ./tools/env.sh       # Git Bash, or any other sh
+
+npm run check                              # lint + runtime + layout + motion + contrast
+npx hyperframes snapshot --at 1,3,5         # PNG frames at those seconds
+npx hyperframes preview --background        # persistent Studio preview, agent-safe
+npx hyperframes preview --status            # confirm it is listening
+npx hyperframes preview --stop              # stop it when review is finished
+npm run render                              # render to MP4
+npm run publish                             # publish and get a shareable link
+```
+
+Less often:
+
+```bash
+npm run dev                                 # human-operated foreground preview (blocks until stopped)
+npx hyperframes lint --verbose              # include info-level findings
+npx hyperframes lint --json                 # machine-readable output for CI
+npx hyperframes docs <topic>                # data-attributes, gsap, compositions, rendering, examples, troubleshooting
+npx hyperframes history begin --who <name> --label "<what you are about to do>"   # before editing the project
+npx hyperframes history --since mine --who <name>                                  # what the person changed since your last turn
+npx hyperframes history end                                                        # when the edit is done
+```
+
+- **Studio handoff.** Use `npx hyperframes preview --background`. Do not wrap `npm run dev` in a
+  shell or tool background runner: that process is owned by the session that started it and can
+  disappear while the browser stays open, leaving refreshes at `ERR_CONNECTION_TIMED_OUT`. Verify
+  with `preview --status`, keep it alive through review, and stop it with `preview --stop`.
+- **Back from the desktop app.** Once this project has been opened in the HyperFrames desktop app,
+  run `npx hyperframes catch-up` before the next change here. It lists what the person asked Framey
+  in the app and which files have changed since.
+- **Pinned CLI version.** The scripts pin an exact `hyperframes@X.Y.Z` so the project re-renders
+  identically over time. To move up: `npx hyperframes@latest upgrade --project . --check` shows the
+  delta; `npx hyperframes@latest upgrade --project .` rewrites the pins. Always unpinned: the pinned
+  script would re-run the old version against itself.
+
+## The film's spine
+
+Six properties carry the film. A change that breaks any of them costs more than it can pay back,
+however good it looks. Each is given with the way to check it.
+
+1. **One take.** There are no cuts. The HUD holds still while the world moves, the beam persists and
+   only re-aims, and a change of scene is camera travel. The only interruptions are one white flash
+   and one black dip. *Check:* across any scene boundary it reads as the same shot — no dissolve,
+   wipe or fade, no moving HUD, no beam that disappears.
+2. **The curve is the clock.** The exponential axis decides where each scene sits, how long it lasts
+   and which way the camera leaves
+   ([`reference/07_timeline/axis.md`](reference/07_timeline/axis.md)). Scene durations are generated
+   from that mapping. *Check:* no duration is a typed number.
+3. **The device carries the meaning.** Each scene has one procedural device performing one verb, and
+   the copy only labels it. *Check:* the scene still reads with the sound off and the picture
+   blurred.
+4. **Scale only rises.** A point becomes a plane, then a volume, a field, a world. *Check:* no late
+   scene has a smaller device than an earlier one.
+5. **Seekable, not real-time.** The original is a running program, rendered frame after frame.
+   HyperFrames asks for any frame in any order. *Check:* every frame is computable from its time
+   alone — nothing carried over from the frame before, no unseeded randomness, no clock.
+6. **Match only what was measured.** A rebuild can be only as precise as the reference archive.
+   *Check:* before calling a difference an error, rule out a time-base offset, a sampling gap and an
+   unmeasured value ([`open-questions.md`](reference/08_notes/open-questions.md)).
+
+## Skills
 
 **Invoke the relevant skill before writing or modifying compositions.** Skills encode framework-specific patterns (e.g., `window.__timelines` registration, `data-*` attribute semantics, shader-compatible CSS rules) that generic web docs don't cover, so compositions written without them break.
 
-**Doing anything with HyperFrames?** Start at `/hyperframes`. Make any video by asking for it; the `/hyperframes` skill carries the contract and the references (each kind of film, story, motion, look, sound, review, captions, overlays). Read it first, especially when there's no project context to orient you.
+`/hyperframes` is the entry point for anything done with HyperFrames. The rest of this list is its
+drill-down, loaded for the job at hand.
 
-- `/hyperframes` — read first for any request to make, edit, animate or render a video, motion graphic, captions or overlays. Holds the render contract and the work loop.
-- `/hyperframes-cli` — the CLI by job: scaffold, check, look at frames, edit the timeline, preview, render, publish, project history.
-- `/hyperframes-registry` — ready-made blocks and components installed as editable source. Search it before hand-building any named visual.
-- `/media-use` — get or make any media (music, sound effects, images, voiceover, avatar and generated video, transcripts, cutouts, colour grades) and mix placed audio.
-- `/figma` — bring a Figma design, frame, logo or brand into a video.
-- `/slideshow` — a presentation or pitch deck. Output is a navigable deck, not a rendered MP4.
-- `/remotion-to-hyperframes` — bring existing video code or footage into HyperFrames (Remotion first; also Motion Canvas, Lottie, Three.js, canvas, or renders from other tools) and verify it frame by frame against the original.
-- `/reverse-any-video` — rebuild any video file as an editable HyperFrames project and check it against the original frame by frame (HyperFrames Pro).
-- `/style-sampling` — make a new episode on your topic in one of five proven styles (HyperFrames Pro).
+- `/hyperframes` — the entry point and the work loop for any request to make, edit, animate or
+  render. Carries the render contract. Read it before any other skill.
+- `/hyperframes-core` — the composition contract: structure, `data-*` timing, tracks,
+  sub-compositions, determinism. Before writing any composition.
+- `/hyperframes-cli` — the CLI by job: scaffold, check, look at frames, edit the timeline, preview,
+  render, publish, project history.
+- `/hyperframes-animation` — motion rules, scene blueprints, transitions, runtime adapters.
+- `/hyperframes-keyframes` — seek-safe camera moves: punch-in and out, zoom, reframe, paths, masks,
+  3D.
+- `/hyperframes-creative` — design spec, palettes, typography, narration, beat planning.
+- `/hyperframes-audio` — mixing audio that is already placed: fades, levels, automation, ducking,
+  effects.
+- `/hyperframes-registry` — ready-made blocks and components installed as editable source. Search
+  it before hand-building any named visual.
+- `/hyperframes-studio` — laying a project out so that it reads well in Studio: tracks, lanes,
+  sub-compositions, safe zones.
+- `/media-use` — get or make any media (music, sound effects, images, voiceover, avatar and
+  generated video, transcripts, cutouts, colour grades) and mix placed audio.
+- `/figma`, `/slideshow`, `/remotion-to-hyperframes`, `/reverse-any-video`, `/style-sampling` — the
+  rest of the catalog. Use only if installed.
 
 **Changing how real footage or images look or reveal?** Load `/media-use` and read its `references/media-treatments.md` before editing, even when the request only says dark, flat, boring, retro, private, or “make the reveal cooler.” It governs how footage is treated, never whether media may be used. Use canonical media treatments and seek-safe motion; do not improvise equivalent CSS/SVG filters or overlays.
 
@@ -34,69 +163,21 @@ MP4.
 > `npx hyperframes skills update` refreshes the core set plus everything already installed —
 > neither pulls the full set. Newly installed skills load in a new agent session.
 
-## Commands
-
-```bash
-npm run dev          # human-operated foreground preview (blocks until stopped)
-npx hyperframes preview --background  # agent-safe persistent Studio preview
-npx hyperframes preview --status      # verify the persistent preview is listening
-npx hyperframes preview --stop        # stop it when review is finished
-npm run check        # lint + runtime + layout + motion + contrast (one command)
-npx hyperframes snapshot --at 1,3,5  # PNG frames at those seconds, to look at before rendering
-npm run render       # render to MP4
-npm run publish      # publish and get a shareable link
-npx hyperframes lint --verbose  # include info-level findings
-npx hyperframes lint --json     # machine-readable output for CI
-npx hyperframes docs <topic> # reference docs in terminal
-```
-
-> **Agents must use `npx hyperframes preview --background` for Studio handoff.** Do not rely
-> on a shell/tool `run_in_background` wrapper around `npm run dev`: that foreground process
-> remains owned by the invoking session and can disappear while the browser stays open,
-> leaving refreshes at `ERR_CONNECTION_TIMED_OUT`. Verify with `preview --status`, keep it
-> alive through review, and stop it explicitly with `preview --stop` afterward.
-
-> **Back from the desktop app.** Once this project was opened in the HyperFrames desktop app, run `npx hyperframes catch-up` before your next change here: it lists what the person asked Framey in the app and which files changed since.
-
-> **Pinned CLI version.** These scripts pin an exact `hyperframes@X.Y.Z` so this project re-renders identically over time. Weeks later that pin lags fixes shipped since. To move up: `npx hyperframes@latest upgrade --project . --check` (shows the delta), then `npx hyperframes@latest upgrade --project .` to rewrite the pins. Always unpinned — the pinned script re-runs the old version against itself.
-
 ## Machine notes (Windows)
 
-Env for check/render/preview is not persisted machine-wide — set it per session
-by dot-sourcing the helper before any HyperFrames command:
+The environment for check, render and preview is not persisted machine-wide. Set it per session by
+dot-sourcing the helper for your shell — the first lines of [Commands](#commands):
 
 ```powershell
-. .\tools\env.ps1
+. .\tools\env.ps1      # PowerShell
+. ./tools/env.sh       # Git Bash, or any other sh
 ```
 
-- Browser: no Chrome/chrome-headless-shell is installed here. Without
-  `HYPERFRAMES_BROWSER_PATH` the CLI downloads Chrome and hangs offline; the
-  helper points it at the local Edge (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`),
-  which the CLI accepts.
-- ffmpeg/ffprobe: `C:\Users\35247\AppData\Local\ffbin`, not on PATH (helper prepends it).
-
-## Documentation
-
-**For quick reference**, use the local CLI docs command (no network required):
-
-```bash
-npx hyperframes docs <topic>
-```
-
-Topics: `data-attributes`, `gsap`, `compositions`, `rendering`, `examples`, `troubleshooting`
-
-**For full documentation**, discover pages via the machine-readable index — do NOT guess URLs:
-
-```
-https://hyperframes.heygen.com/llms.txt
-```
-
-## Project Structure
-
-- `index.html` — main composition (root timeline)
-- `compositions/` — sub-compositions referenced via `data-composition-src`
-- `meta.json` — project metadata (id, name)
-- `transcript.json` — whisper word-level transcript (if generated)
+- Browser: no Chrome or chrome-headless-shell is installed here. Without `HYPERFRAMES_BROWSER_PATH`
+  the CLI downloads Chrome and hangs offline. The helper points it at the installed Edge, which the
+  CLI accepts.
+- ffmpeg/ffprobe: installed outside `PATH`. The helper prepends their folder.
+- The paths themselves live in the two helpers. Change both together.
 
 ## Linting — ALWAYS RUN AFTER CHANGES
 
@@ -125,3 +206,11 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 4. A video with sound keeps it on the `<video>` (`data-has-audio="true"`, no `muted`). Use a separate `<audio>` for music, voiceover, replacement audio, J/L cuts, or audio detached in Studio. Silent footage and b-roll: `muted`.
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
+
+## Documentation
+
+`npx hyperframes docs <topic>` prints the reference docs (no network needed). Topics: `data-attributes`, `gsap`, `compositions`, `rendering`, `examples`, `troubleshooting`. For everything else, discover pages through the machine-readable index — do NOT guess URLs:
+
+```
+https://hyperframes.heygen.com/llms.txt
+```
