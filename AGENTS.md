@@ -4,9 +4,29 @@ This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS 
 animations (GSAP by default) that the `hyperframes` CLI previews in the browser and renders to
 MP4.
 
-**Read in this order.** This file, for what the project is and how to work in it. Then
-`/hyperframes`, for how HyperFrames itself works. Then, only when a task matches one, a reading
-guide in [`agents/guides/`](agents/guides/README.md).
+**Read in this order.** This file, for what the project is and how to work in it. Then, for
+anything that builds, [`stages/roadmap.md`](stages/roadmap.md), for how the build is staged. Then
+`/hyperframes`, for how HyperFrames itself works. Then, for a rebuild task,
+[`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) — how a task sits in a stage —
+and the guide of its kind; for any other task, the guide it matches, in
+[`agents/guides/`](agents/guides/README.md).
+
+## Code
+
+This is the page's first rule. On how code is written or shown, it outranks the rest of this page
+and every skill, guide and seat. It holds for code written to the repository, for a patch, and for
+a code block in a reply.
+
+- **Compact and continuous.** Keep code blocks so: no gratuitous sectioning, no duplicated context,
+  no verbose comments.
+- **Intent.** Prefer clear naming, types, structure and tests to express it.
+- **Comments.** Reserve them for rationale ("why"), constraints, pitfalls and non-obvious decisions.
+  Do not narrate what the code plainly does.
+- **Documentation.** Place file and module documentation at the top. Keep a local comment only where
+  it is necessary, and do not relocate a critical explanation away from the code just to centralize
+  it.
+- **Patches.** Include only the necessary surrounding context, and do not over-fragment the file,
+  without compromising readability or safety.
 
 ## This project
 
@@ -24,8 +44,8 @@ from them is a decision, and is written down as one.
 film exists yet. That file is an unmodified 1920 × 1080, ten-second placeholder, and none of its
 values is a decision. While that is so, do not change its canvas as a side effect of another task:
 a task about a scene, the look, the soundtrack or a shared layer delivers a written proposal where
-its guide says, and the root composition is rebuilt to the target format when the first scene is
-implemented.
+its guide says, and the root composition is rebuilt to the target format when the build's skeleton
+is laid, in stage 0 of [`stages/`](stages/roadmap.md).
 
 **Language.** Everything authored in this repository is written in English: documents, comments,
 file names. The reference's own on-screen strings are quoted data.
@@ -37,23 +57,39 @@ file names. The reference's own on-screen strings are quoted data.
 | [`reference/`](reference/README.md) | The reference film: capture, measurements, shot script, timeline facts, notes. Evidence. Nothing captured from it ships. |
 | [`agents/guides/`](agents/guides/README.md) | A reading guide per kind of task. Open one when the task matches. |
 | [`agents/seats/`](agents/seats/) | A handbook per area of work. Optional: open one only when about to work in its area. |
+| [`stages/`](stages/roadmap.md) | The order of the build: one folder per stage, holding the files of what it builds, its plan, its constraints, its choices and debts, their rationale, and its log. |
 | `index.html`, `compositions/`, `assets/` | The film, with its metadata (`meta.json`). `transcript.json` appears if a transcript is generated. |
-| `tools/` | Environment helpers for this machine. |
+| `tools/` | Environment helpers for this machine, and `stage_check.py`. |
+| `eslint.config.js`, `stylelint.config.js`, `.prettierrc.json` | How the code is checked and laid out. `npm run lint` runs them. |
 
 **Reading the reference.** Open [`reference/README.md`](reference/README.md) first for its map and
-its clock conventions: the sampled tables (`sec` columns) do not keep the clock that the audio
-tables and the contact sheets keep, and the prose was written from the sampled one. A build starts
-from [`reference/07_timeline/`](reference/07_timeline/axis.md) for the timeline facts, and goes on,
+its clock conventions: the per-frame tables, the audio tables, the contact sheets and the prose all
+keep the capture clock; only the 1 fps OCR set (`sec` columns) does not. A build starts
+from [`reference/07_timeline/`](reference/07_timeline/tracks.md) for the timeline facts, and goes on,
 as the task needs, to [`04_audio/`](reference/04_audio/README.md) for sound events, to
 [`05_sheets/`](reference/05_sheets/) and [`01_frames/`](reference/01_frames/) for what it looks
 like, and to [`06_script/`](reference/06_script/script.md) for the copy and the scene-by-scene
 reading. What is not yet known about the original is listed in
 [`reference/08_notes/open-questions.md`](reference/08_notes/open-questions.md).
 
+**Reading the stages.** Open [`stages/roadmap.md`](stages/roadmap.md) for the order of the stages,
+how a stage is cut, and which document holds which record. Then the open stage: the first one
+whose `design/plan.md` does not say *Not open*, with lines not yet in its `runtime/log.md`. Its
+`plan.md` says what is in progress, and its `design/constraints.md` what it is under. For one
+task, [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) is the must-read: where
+the task comes from, how it is worked and checked, where each record goes, and how it is
+committed. Nothing is frozen, but a change is recorded, and `python tools/stage_check.py` says
+whether the pending change carries its records.
+
 **Two kinds of task.** *What does the original do?* is reference work. It is answered from the
 evidence and written into the reference's script, timeline and notes. *What should our film do?* is
 a decision. It is not in the reference, and it is written to our own files at the root
 (`STORYBOARD.md`, `frame.md`, `BRIEF.md`, once they exist). Do not settle both in one pass.
+
+Rebuild work advances in stages, one at a time, in the order of [`stages/`](stages/roadmap.md): the
+open stage's `plan.md` says what is in progress, and nothing outside that stage is built until it
+is done. A commit is the build's narrative, and cites the records it changes
+([`Git`](stages/roadmap.md#git)).
 
 **When a document and the data disagree**, the data wins. Correct the document where it stands.
 
@@ -66,7 +102,9 @@ hangs offline, and cannot find ffmpeg (see [Machine notes](#machine-notes-window
 . .\tools\env.ps1      # PowerShell
 . ./tools/env.sh       # Git Bash, or any other sh
 
-npm run check                              # lint + runtime + layout + motion + contrast
+npm install                                # once per machine: the code linters and the formatter
+npm run check                              # npm run lint, then runtime + layout + motion + contrast
+npm run lint:fix                            # what the lint can fix itself, written to the files
 npx hyperframes snapshot --at 1,3,5         # PNG frames at those seconds
 npx hyperframes preview --background        # persistent Studio preview, agent-safe
 npx hyperframes preview --status            # confirm it is listening
@@ -79,12 +117,14 @@ Less often:
 
 ```bash
 npm run dev                                 # human-operated foreground preview (blocks until stopped)
+npm run lint                               # ESLint, Stylelint and Prettier on the code, without the browser
 npx hyperframes lint --verbose              # include info-level findings
 npx hyperframes lint --json                 # machine-readable output for CI
 npx hyperframes docs <topic>                # data-attributes, gsap, compositions, rendering, examples, troubleshooting
 npx hyperframes history begin --who <name> --label "<what you are about to do>"   # before editing the project
 npx hyperframes history --since mine --who <name>                                  # what the person changed since your last turn
 npx hyperframes history end                                                        # when the edit is done
+python tools/stage_check.py                  # the stage records of the pending change: every change carries its records
 ```
 
 - **Studio handoff.** Use `npx hyperframes preview --background`. Do not wrap `npm run dev` in a
@@ -94,10 +134,14 @@ npx hyperframes history end                                                     
 - **Back from the desktop app.** Once this project has been opened in the HyperFrames desktop app,
   run `npx hyperframes catch-up` before the next change here. It lists what the person asked Framey
   in the app and which files have changed since.
+- **Code lint.** `npm run check` runs `npm run lint` first and stops there on a finding: ESLint on
+  the scripts, inside the HTML and out of it, Stylelint on the styles, Prettier on the layout. Run
+  `npm run lint:fix`; what it leaves is changed by hand.
 - **Pinned CLI version.** The scripts pin an exact `hyperframes@X.Y.Z` so the project re-renders
   identically over time. To move up: `npx hyperframes@latest upgrade --project . --check` shows the
   delta; `npx hyperframes@latest upgrade --project .` rewrites the pins. Always unpinned: the pinned
-  script would re-run the old version against itself.
+  script would re-run the old version against itself. The lint tools are pinned too, as exact
+  `devDependencies`: to move one up, change its version in `package.json` and run `npm install`.
 
 ## The film's spine
 
@@ -184,13 +228,22 @@ dot-sourcing the helper for your shell — the first lines of [Commands](#comman
 
 ## Linting — ALWAYS RUN AFTER CHANGES
 
-After creating or editing any `.html` composition, **always** run the full check before considering the task complete:
+The code's lint runs at four moments. The first two keep a fault from waiting for a render:
 
-```bash
-npm run check
-```
+1. **After the first write.** As soon as a file has a first version, and before any snapshot, preview or render: `npm run lint:fix`, then `npm run lint`. It needs no browser.
+2. **After every edit to code.** Before the next snapshot, preview or render: `npm run lint`.
+3. **Before the task is called done.** After creating or editing any `.html` composition, **always** run the full check, clean:
 
-Fix all errors before presenting the result. Warnings should be reviewed before rendering.
+   ```bash
+   npm run check
+   ```
+
+   Fix all errors before presenting the result. Warnings should be reviewed before rendering.
+4. **When code arrives from elsewhere.** After `npx hyperframes catch-up`, a block from the registry, a CLI upgrade or another's commits: `npm run lint`, and `npm run lint:fix` for what it can fix.
+
+`npm run check` runs the lint itself and stops on a finding. Called directly, `npx hyperframes snapshot`, `preview` and `render` do not, and neither does a stage's snapshot script, which calls the first: moments 1 and 2 are on the caller. Any change to code owes the lint — a composition, a script, a config, a table a composition mounts.
+
+The lint holds every `.html`, `.css`, `.js` and `.mjs` in the project to one standard, `reference/` and what runs produced aside: Prettier lays them out, ESLint reads the scripts and Stylelint the styles. In the film's code, a read of the clock or unseeded chance is an error and a timer a warning ([`eslint.config.js`](eslint.config.js)). Prettier trims the spaces at the edges of a block element's text and empties a block that holds only a space: a deliberate space is `&nbsp;`, or sits in an inline element. A probe the film does not mount is reached by its path: `npx hyperframes lint stages/stage0/probes/<name>.html`.
 
 Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--range START,END`, `--composition <id>`) at the moments you edited, and read the frames before you reply. A passing check does not show how it looks.
 
