@@ -110,7 +110,7 @@ npx hyperframes preview --background        # persistent Studio preview, agent-s
 npx hyperframes preview --status            # confirm it is listening
 npx hyperframes preview --stop              # stop it when review is finished
 npm run render                              # render to MP4
-npm run publish                             # publish and get a shareable link
+npm run publish                             # the CLI marks this deprecated: npx hyperframes share
 ```
 
 Less often:
@@ -120,7 +120,7 @@ npm run dev                                 # human-operated foreground preview 
 npm run lint                               # ESLint, Stylelint and Prettier on the code, without the browser
 npx hyperframes lint --verbose              # include info-level findings
 npx hyperframes lint --json                 # machine-readable output for CI
-npx hyperframes docs <topic>                # data-attributes, gsap, compositions, rendering, examples, troubleshooting
+npx hyperframes docs <topic>                # data-attributes, gsap, compositions, rendering, audio, transcribe, motion-blur, examples, troubleshooting
 npx hyperframes history begin --who <name> --label "<what you are about to do>"   # before editing the project
 npx hyperframes history --since mine --who <name>                                  # what the person changed since your last turn
 npx hyperframes history end                                                        # when the edit is done
@@ -159,8 +159,9 @@ however good it looks. Each is given with the way to check it.
 3. **The device carries the meaning.** Each scene has one procedural device performing one verb, and
    the copy only labels it. *Check:* the scene still reads with the sound off and the picture
    blurred.
-4. **Scale only rises.** A point becomes a plane, then a volume, a field, a world. *Check:* no late
-   scene has a smaller device than an earlier one.
+4. **Scale only rises.** A point becomes a plane, then a volume, a field, a world. *Check:* no later
+   scene has a device less general than an earlier one. Screen size is not the measure
+   ([`stages/roadmap.md`](stages/roadmap.md), *How a stage is evaluated*).
 5. **Seekable, not real-time.** The original is a running program, rendered frame after frame.
    HyperFrames asks for any frame in any order. *Check:* every frame is computable from its time
    alone — nothing carried over from the frame before, no unseeded randomness, no clock.
@@ -265,7 +266,7 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 
 ## Documentation
 
-`npx hyperframes docs <topic>` prints the reference docs (no network needed). Topics: `data-attributes`, `gsap`, `compositions`, `rendering`, `examples`, `troubleshooting`. For everything else, discover pages through the machine-readable index — do NOT guess URLs:
+`npx hyperframes docs <topic>` prints the reference docs (no network needed). Topics: `data-attributes`, `gsap`, `compositions`, `rendering`, `audio`, `transcribe`, `motion-blur`, `examples`, `troubleshooting`. For everything else, discover pages through the machine-readable index — do NOT guess URLs:
 
 ```
 https://hyperframes.heygen.com/llms.txt

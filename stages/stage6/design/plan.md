@@ -14,7 +14,8 @@ when it has a row in the log. Each line is worked as
 
 The film's frame: the state the loop lands in, and the travel that lands there. The opening is a
 miniature of the ending — the destination first, then the whole seen at a distance, hanging on the
-line — and the ending pays for it: the line the film has ridden is shown to be the curve.
+line — and the ending pays for it: the line the film has ridden is shown to be the curve. Its five
+scenes — the opening, the rewind, the credit, the reveal, the loop — are one batch.
 
 **Takes from** every act, for each node's place on the curve; the voxel world (`stage5/K10`); and
 the handoff the slice proved on stand-in content (`stage2/K13`). **Hands on** the loop measured and
@@ -60,13 +61,16 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 
 ### T4 · The reveal
 
-- **T4.1** The pull-back to the whole curve — in the reference about ×1/75 over 4.0 s —
+- **T4.1** The curve as an object of the 3D scene, built at `stages/stage6/features/curve/` from
+  the design's axis and the table of the nodes' places (`K6`, `K11`).
+- **T4.2** The pull-back to the whole curve — in the reference about ×1/75 over 4.0 s —
   accelerating, then easing out.
-- **T4.2** The line opens from edge-on to face-on (0.54 s in the reference): the handoff of
+- **T4.3** The line opens from edge-on to face-on (0.54 s in the reference): the handoff of
   [`stage2`](../../stage2/design/plan.md) · T10.1, on the real curve. *Comes to:* `K5` holds.
-- **T4.3** The axis, labelled in our dates; a marker to each node of our film, at its place
+- **T4.4** The axis, labelled in our dates; a marker to each node of our film, at its place
   (`K6`); the column of labels in the steep part, if our design keeps it.
-- **T4.4** The hold, with nothing moving (`K7`); the markers pulse in turn.
+- **T4.5** The markers pulse in turn, each at its node's place, before the hold.
+- **T4.6** The hold, with nothing moving (`K7`).
 
 ### T5 · The dive and the loop
 

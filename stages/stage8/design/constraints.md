@@ -20,8 +20,9 @@ The rows the stages before handed on are cited as `stage0/K2`; the rest are this
 | stage0/K5 | Nothing captured from the reference is used | The grep of the row, run over the whole film |
 | stage1/K7 | Every node built is a row of the node table | The table at the close is the table at the open |
 | stage1/K8 | Every time a layer reads is the output of the clock | The table at the close is the table at the open |
+| stage2/K8 | Until stage 9 the temp track is the only sound | The audio elements of `index.html` are the temp track's, and no others |
 | stage1/K10 | The look is `frame.md` | A look changed here is a change to `frame.md`, recorded as one |
-| stage2/K6 | The HUD never receives a transform, and is never smeared | The search of the tweens, at the close |
+| stage2/K6 | The HUD's fields never receive a transform, and the HUD is never smeared, but for the odometer's reels | The search of the tweens, at the close |
 | stage6/K11 | The curve is an object of the 3D scene, and no pass moves a point of it | A change that touches its path is a change to that row |
 | stage7/K6 | The film reads as one take | The list under `stage7/runtime/` is still empty at the close |
 | K1 | No content is added and none is taken away | The node table and the timing table are unchanged by the stage's commits |

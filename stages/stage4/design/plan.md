@@ -29,7 +29,8 @@ world.
 - Each node makes its claim with the copy off and the picture blurred, and its device performs its
   verb on a strip across it.
 - The head probe has its cost and its frames in the log.
-- Each line of the act's polish list — `K5` to `K8` — is answered in the film or in `choices.md`.
+- The act's cost at delivery quality, by node, is in the log.
+- Each of the act's own rows — `K5` to `K8` — is answered in the film or in `choices.md`.
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - The person has watched the act.
@@ -73,4 +74,6 @@ Seven nodes, 30.3 s of the film's 91.3, in three batches. Its stack is line and 
 First built here, each with the node that needs it (`K3`, `K9`): ink; a shell woven in; a title on
 a plane in perspective; the odometer's walk; a panel in perspective and the typewriter; a camera
 inside a device; a dust core; a tube along a function of time; a tree that grows; a flat figure
-drawn by the beam; a word in the world that comes and goes.
+drawn by the beam; a word in the world that comes and goes; and a gap of black between two scenes,
+if the design keeps the one the reference has at this act's boundary, at 29.5 s
+([`stage1`](../../stage1/design/plan.md) · C4).

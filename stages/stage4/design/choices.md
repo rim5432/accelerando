@@ -14,6 +14,9 @@ The rows below were taken in writing the stage's design, before it opened, with 
 nodes standing in for ours. Each is confirmed, changed or dropped when the stage opens, and a
 change is a row of its own.
 
+Corrected on 2026-11-26, after the audit of the designs, at the person's ask; each correction
+is a row in [`stage0/design/choices.md`](../../stage0/design/choices.md) · C17–C26.
+
 | ID | Date | Kind | The question | What was on the table | Taken | Changes |
 |---|---|---|---|---|---|---|
 | C1 | 2026-11-26 | choice | How many batches the act is made in, as the reference stands in for it | One to a node; three — the structures that rise, the interface and the inside, the drawn structures | Three: a batch ends where the stack changes | [`plan.md`](plan.md) · *The reference's act* |

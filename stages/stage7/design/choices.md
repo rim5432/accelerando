@@ -13,6 +13,9 @@ Why each was taken is in [`rationale.md`](rationale.md), under the same ID.
 The rows below were taken in writing the stage's design, before it opened. Each is confirmed,
 changed or dropped when the stage opens, and a change is a row of its own.
 
+Corrected on 2026-11-26, after the audit of the designs, at the person's ask; each correction
+is a row in [`stage0/design/choices.md`](../../stage0/design/choices.md) · C17–C26.
+
 | ID | Date | Kind | The question | What was on the table | Taken | Changes |
 |---|---|---|---|---|---|---|
 | C1 | 2026-11-26 | choice | What the stage builds | Nothing: it finds and fixes; the changes of scene and the gates, built here | Nothing. Each act built its own boundaries, and the frame built the loop | `constraints.md` · K1 |

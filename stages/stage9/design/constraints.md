@@ -24,7 +24,7 @@ The rows the stages before handed on are cited as `stage0/K5`; the rest are this
 | K2 | Every boundary and every typed beat has one identifiable sound, placed within half a frame of its event | The table of offsets under `runtime/`: one row to an event, each within half a frame |
 | K3 | The temp track is gone | A search of the compositions for its elements is empty |
 | K4 | Every audio file under `assets/` has its origin recorded | Each file has its line in the ledger `/media-use` writes |
-| K5 | The picture does not change | The stage's commits touch no picture of a composition |
+| K5 | The picture does not change while the sounds are placed. A fault that only hearing the film shows is changed once, as a row of `choices.md` naming the fault, and the offsets are taken again (`K6`); or it is left as a debt | The stage's commits touch no picture without a row naming the fault; after such a change the table of offsets is taken again |
 
 ## Hands on
 

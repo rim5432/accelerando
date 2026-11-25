@@ -31,12 +31,14 @@ only that. It is the fine cut: what stands between a film that works and one tha
 
 ## Tasks, in order
 
-The passes, in this order ([`choices.md`](choices.md) · C2.
+The passes, in this order ([`choices.md`](choices.md) · C2).
 
 ### T1 · Rhythm and easing
 
 - **T1.1** Every arrival, exit and move on a strip: it arrives with a velocity, it eases as the
-  design's curve says, and no two tweens write one property against each other.
+  design's curve says, and no two tweens write one property against each other. *Comes to:* an
+  audit run in the page over the pass's frames, listing every target that has two active tweens on
+  one property, and its list is empty.
 - **T1.2** Each hold: still where the design says still, and moving where it says moving.
 
 ### T2 · The camera
@@ -48,6 +50,8 @@ The passes, in this order ([`choices.md`](choices.md) · C2.
 
 - **T3.1** Each device's verb, on a strip with the copy off and on a still blurred.
 - **T3.2** Each arrival and each exit an event.
+- **T3.3** Each device against the one before it, in time order, on one sheet: its generality not
+  below the one before it, read as [`roadmap.md`](../../roadmap.md) says of *Scale rises*.
 
 ### T4 · Copy and type
 
@@ -69,8 +73,8 @@ The passes, in this order ([`choices.md`](choices.md) · C2.
 
 ### T7 · Cost
 
-- **T7.1** The whole film costed at delivery quality (`K5`). *Comes to:* seconds per frame, by
-  scene, in the log.
+- **T7.1** The whole film costed again at delivery quality, after the passes (`K5`). *Comes to:*
+  seconds per frame, by scene, in the log, beside stage 7's number.
 
 ### T8 · Hand-off
 

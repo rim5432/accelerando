@@ -55,7 +55,7 @@ What good looks like:
 
 - Nothing is still unless it is meant to be.
 - Every transition is travel, except the two interruptions.
-- The HUD never receives a transform.
+- The HUD's fields never receive a transform; the odometer's reels roll on their own axis.
 - The beam never leaves the frame; it re-aims.
 - Any frame can be asked for on its own, and it is right.
 - A new move is justified by the take, not by taste: it makes the single shot more convincing.

@@ -24,7 +24,7 @@ delivered: `K6` of [`constraints.md`](constraints.md).
 - Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
 - Each of the six properties of the spine has its row of evidence (`K2`).
 - The comparison with the reference has no unclassified difference (`K3`).
-- The film is delivered (`K6`), and published only if the person asks (`K5`).
+- The film is delivered (`K6`), and published or shared only if the person asks (`K5`).
 - `npm run check` is clean.
 
 ## Tasks, in order
@@ -63,7 +63,9 @@ delivered: `K6` of [`constraints.md`](constraints.md).
 
 ### T5 · Delivery
 
-- **T5.1** The film delivered as the person asks, and published only if they ask (`K5`).
+- **T5.1** The film delivered as the person asks, and published or shared only if they ask (`K5`).
+  *Comes to:* the delivered file's spec in the log — container, codec, picture, sound, loudness —
+  and where it was put.
 
 ### T6 · Close
 

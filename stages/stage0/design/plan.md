@@ -27,12 +27,19 @@ toolchain, a render path for each layer, and the engineering skeleton. No scene 
   canvas, and a blur by depth — are proven the same way ([`choices.md`](choices.md) · C15). A
   capability that cannot be had is a debt in `choices.md`, with the stage that pays it, before the
   design is written on it.
+- The three measurements the design waits on — what renders the 3D and at what load, the camera's
+  moves, and the two effects — are in the log before a layer that only costs is measured.
 - The person has seen the costs: what the stack can do, what it cannot, and what each thing costs.
   The gate is [`roadmap.md`](../../roadmap.md), *How a stage is evaluated*.
 - Every choice and every debt is in [`choices.md`](choices.md), each with its row in
   [`rationale.md`](rationale.md).
 
 ## Tasks, in order
+
+The sections stand in the order they are run
+([`choices.md`](choices.md) · C24): the three measurements the design waits on come before the
+layers that only cost. The numbers are the tasks' IDs and do not run in order; the records cite
+them.
 
 ### T1 · Toolchain — the CLI, the browser and ffmpeg found; each command runs once on the scaffold
 
@@ -47,37 +54,32 @@ Follows `/hyperframes-cli`.
 - **T1.4** The stage's snapshot script, [`snapshots/snapshot.py`](../snapshots/snapshot.py): a
   line's frames in one labelled sheet under `runtime/snapshots/`, and the row the run owes the
   log, printed. *Comes to:* a sheet from the scaffold, and its row in the log.
-- **T1.5** How a probe is reached by the CLI, since the film does not mount it (K6). *Comes to:*
-  the command in each of T2 to T6, and in the snapshot script's `--project`.
+- **T1.5** How a probe is reached by the CLI, since the film does not mount it (K6). The CLI
+  answers it: `snapshot` and `preview` take a project folder and not a file, so a probe stands
+  alone in a folder as its `index.html`; `render` takes a file, by `--composition`. *Comes to:*
+  the probes at `stages/stage0/probes/<name>/index.html`; the command in each of T2 to T6 and in
+  the snapshot script's `--project`; and the path in [`AGENTS.md`](../../../AGENTS.md), *Linting*.
 - **T1.6** The code's lint and format: Prettier, ESLint and Stylelint, pinned, and `npm run check`
   running them before the HyperFrames check. ESLint carries the bans of K2 as rules. *Comes to:*
   `eslint.config.js`, `stylelint.config.js` and `.prettierrc.json` at the root, and a row in the log.
 
-### T2 · The void — a star field in depth, moving, drawn with the shutter smear
-
-Probe: [`probes/void.html`](../probes/void.html), written; its lines have not run. Follows
-`/hyperframes-core` and `/hyperframes-animation` (runtime adapters).
-
-- **T2.1** Built at 1080 × 1920 with a stand-in load like the film's: 300 stars in three depth
-  bands, each drawn from where it was 0.43 of a frame earlier to where it is.
-- **T2.2** Cost. *Comes to:* seconds per frame over 60 frames, at `--quality draft` and at
-  `--quality delivery`: two numbers in the log.
-- **T2.3** A frame sought on its own equals the same frame after its neighbours
-  (`npx hyperframes snapshot --at 3` against `--at 1,3,5`), pixel for pixel.
-
 ### T3 · The device — a lit solid, a field of instanced boxes, a particle cloud; and the camera over them
 
-Probe: [`probes/device.html`](../probes/device.html), written; its lines have not run. Follows
-`/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
+Probe: [`probes/device.html`](../probes/device.html). Written: its three loads, at one load each.
+Not written: the two larger loads of T3.2, and the camera's moves of T3.7. No line has run.
+Follows `/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
 
 - **T3.1** A lit solid: one smooth-shaded object under a key light and a fill.
-- **T3.2** A field of a few thousand instanced boxes — the load of the voxel world.
+- **T3.2** A field of instanced boxes at three loads — 2,400, 24,000 and 240,000 — since the voxel
+  world's count is the design's to set, and the reference's is one box to a ground column
+  ([`tech-stack.md`](../../../reference/08_notes/tech-stack.md)). The cost is read off the curve,
+  not off one guess.
 - **T3.3** A particle cloud of about twenty thousand points, at a position that is a closed form
   of time.
 - **T3.4** The GL renderer is named — hardware, or software. *Comes to:* the name in the log; it
   decides what every cost in this stage means.
-- **T3.5** Cost, per load. *Comes to:* seconds per frame for each of T3.1 to T3.3, draft and
-  delivery.
+- **T3.5** Cost, per load. *Comes to:* seconds per frame for each load of T3.1 to T3.3, draft and
+  delivery: three to the boxes.
 - **T3.6** A frame sought on its own equals the same frame after its neighbours.
 - **T3.7** The camera over them: a path that is a closed form of time — a fly-through over the
   field with parallax, a pull-back and a dive across about ×4,000 of apparent scale, a climb, a
@@ -87,43 +89,67 @@ Probe: [`probes/device.html`](../probes/device.html), written; its lines have no
   `--quality delivery`: two numbers to a move in the log.
 - **T3.9** A frame sought on its own equals the same frame after its neighbours, for each move.
 
+### T5 · The two effects the stack does not ship — a shutter on the 3D canvas, and a blur by depth; and what a layer wears — a focus pull on an arriving device; a white-out
+
+Probe: [`probes/beam-post.html`](../probes/beam-post.html), its panel part: the pull is written, on
+the stack's CSS blur. The shutter, the blur by depth and the white-out are not probed. No line has
+run. Follows `/hyperframes-animation`, and the package's own text, `npx hyperframes docs
+motion-blur`.
+
+- **T5.5** A shutter on the 3D canvas: each moving thing drawn from where it was 0.43 of a frame
+  earlier to where it is, by sub-frame samples taken inside the layer's render, with the HUD crisp
+  above it. The stack's own blur is not it. The registry's `motion-blur` copies DOM elements; the
+  page's `data-motion-blur` blurs a *mover*, which it knows by a change in the element's
+  transform, so a canvas whose content moves under a still transform is never one; and its
+  whole-frame integration has no surface in the CLI's 0.9.94
+  ([`choices.md`](choices.md) · C15, C21). *Comes to:* the number of samples, and the frame it
+  gives.
+- **T5.6** Cost of the shutter. *Comes to:* seconds per frame at each number of samples tried, at
+  `--quality draft` and at `--quality delivery`.
+- **T5.7** A blur by depth: near things soft and far things sharp inside one canvas. *Comes to:* a
+  strip across a still camera with near things soft, its cost at two blur radii, at
+  `--quality draft` and at `--quality delivery`, and the frame looked at.
+- **T5.1** A device arrives out of focus and pulls into focus in 0.07–0.17 s, as the reference's
+  does ([`effects.md`](../../../reference/08_notes/effects.md), E8), by the blur by depth of T5.7.
+- **T5.2** A white-out: a full-frame layer gated by the timeline, in opacity, with no dissolve.
+- **T5.3** Cost, per effect. *Comes to:* seconds per frame, draft and delivery.
+- **T5.4** A frame sought on its own equals the same frame after its neighbours.
+
+### T2 · The void — a star field in depth, moving, drawn with the shutter smear
+
+Probe: [`probes/void.html`](../probes/void.html), written; its lines have not run. Follows
+`/hyperframes-core` and `/hyperframes-animation` (runtime adapters).
+
+- **T2.1** Built at 1080 × 1920 with a stand-in load: 300 stars in three depth bands — the
+  reference's own count is not measured — each drawn from where it was 0.43 of a frame earlier to
+  where it is.
+- **T2.2** Cost. *Comes to:* seconds per frame over 60 frames, at `--quality draft` and at
+  `--quality delivery`: two numbers in the log.
+- **T2.3** A frame sought on its own equals the same frame after its neighbours
+  (`npx hyperframes snapshot --at 3` against `--at 1,3,5`), pixel for pixel.
+
 ### T4 · The beam — a line, a glowing head, a travel with its smear, above the 3D and below the HUD
 
-Probe: [`probes/beam-post.html`](../probes/beam-post.html), its beam part, written; its lines have
-not run. Follows `/hyperframes-animation` and `/hyperframes-keyframes`.
+Probe: [`probes/beam-post.html`](../probes/beam-post.html), its beam part. Written: the line, the
+head and its glow. Not written: the capsule of T4.1, and the 3D scene under them. No line has run.
+Follows `/hyperframes-animation` and `/hyperframes-keyframes`.
 
 - **T4.1** The line and the head drawn on a 2D layer over a 3D scene: a capsule from where the head
   was 0.43 of a frame earlier to where it is, a glow on the head.
 - **T4.2** Cost. *Comes to:* seconds per frame, draft and delivery.
 - **T4.3** A frame sought on its own equals the same frame after its neighbours.
 
-### T5 · The effects a layer wears — a focus pull on an arriving device; a white-out; a shutter on the 3D canvas; a blur by depth
-
-Probe: [`probes/beam-post.html`](../probes/beam-post.html), its panel part, written; the white-out,
-the shutter and the blur by depth are not probed. Follows `/hyperframes-animation`.
-
-- **T5.1** A device arrives out of focus and pulls into focus in 0.07–0.17 s, as the reference's
-  does ([`effects.md`](../../../reference/08_notes/effects.md), E8).
-- **T5.2** A white-out: a full-frame layer gated by the timeline, in opacity, with no dissolve.
-- **T5.3** Cost, per effect. *Comes to:* seconds per frame, draft and delivery.
-- **T5.4** A frame sought on its own equals the same frame after its neighbours.
-- **T5.5** A shutter on the 3D canvas: each moving thing drawn from where it was 0.43 of a frame
-  earlier to where it is, by sub-frame samples taken inside the layer's render, with the HUD crisp
-  above it. The stack's `motion-blur` copies DOM elements, and its `motionBlur` smears the whole
-  frame only in the final render, so neither is it ([`choices.md`](choices.md) · C15). *Comes to:*
-  the number of samples, and the frame it gives.
-- **T5.6** Cost of the shutter. *Comes to:* seconds per frame at each number of samples tried, at
-  `--quality draft` and at `--quality delivery`.
-- **T5.7** A blur by depth: near things soft and far things sharp inside one canvas, and the arrival
-  pull of T5.1 made by it. *Comes to:* one frame looked at, and its cost.
-
 ### T6 · The HUD — text in a font that ships with the project, sought in the middle of its motion
 
-Probe: [`probes/beam-post.html`](../probes/beam-post.html), its HUD part, written in the system
-fonts; T6.1 is not met by it. Follows `/hyperframes-creative` (typography) and `/hyperframes-core`.
+Probe: [`probes/beam-post.html`](../probes/beam-post.html), its HUD part. Written: the title's
+decode, in the system fonts. Not written: the date's per-digit reels of T6.2; and T6.1 is not met
+by it. No line has run. Follows `/hyperframes-creative` (typography) and `/hyperframes-core`.
 
 - **T6.1** A date, a title and a subtitle set in a font file under `assets/` — a stand-in, until
-  stage 1 decides the language and the look.
+  stage 1 decides the language and the look. Two stand-ins, since the reference's copy is Chinese
+  and ours may be ([`tech-stack.md`](../../../reference/08_notes/tech-stack.md)): a Latin face,
+  and a Chinese one the size of Noto Sans CJK — its time to load before the first frame, and a
+  subset to the glyphs of a stand-in copy.
 - **T6.2** A title decoded one glyph a frame, and a date rolled through per-digit reels: a frame
   sought into the middle of either shows the same thing every time.
 - **T6.3** Cost. *Comes to:* seconds per frame, draft and delivery.
@@ -149,15 +175,22 @@ Follows `/hyperframes-core`. It replaces the scaffold's `index.html`.
 
 Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
 
-- **T8.1** A font: added under `assets/`, declared in a composition, rendered, and its glyphs looked
-  at.
-- **T8.2** An audio file: placed on an element, and `npm run check` reports it.
-- **T8.3** The registry blocks the film will need, installed once — before any work runs in
-  parallel.
+- **T8.1** A font: added under `assets/`, declared in a composition by an in-file `@font-face` —
+  which lint asks of a named family (`font_family_without_font_face`) — rendered, and its glyphs
+  looked at.
+- **T8.2** An audio file: placed on an `<audio>` that carries an `id` and a `data-start` — an
+  untimed `<audio>` is rejected as `media_missing_data_start`, and a file the project does not hold
+  as `audio_src_not_found` — and `npm run check` reports what it says of both. Whether an
+  `<audio>` without an `id` renders silent is tried here and written down.
+- **T8.3** The registry searched once for what this stage builds — a star field, a decode, a line
+  that draws, a flash to white: what it had, and what was used or why not, a row in the log. The
+  blocks the film itself needs are installed by the first task that needs one, after the design
+  has said what the film is.
 
 ### T9 · Hand-off
 
 - **T9.1** What the stages after this one build on: the *hands on* rows of
-  [`constraints.md`](constraints.md), each with its row in [`rationale.md`](rationale.md).
+  [`constraints.md`](constraints.md), confirmed, corrected or added to, each with its row in
+  [`rationale.md`](rationale.md).
 - **T9.2** What stage 0 found that stage 1 must decide, or may not promise, added to
   [its plan](../../stage1/design/plan.md) under *What it decides*.

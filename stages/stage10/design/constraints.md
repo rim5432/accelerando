@@ -26,7 +26,7 @@ The rows the stages before handed on are cited as `stage0/K1`; the rest are this
 | K2 | Each of the six properties of the spine has a row of evidence in the log | Six rows, each naming frames and an instrument |
 | K3 | Every difference from the reference is classified before it is reported | The comparison's list has no unclassified line |
 | K4 | QC is run on the rendered file, and not on a preview | The format, the offsets and the seam are each read off it |
-| K5 | The film is published only if the person asks | No publish command in the log without their ask |
+| K5 | The film is published or shared only if the person asks | No publish or share command in the log without their ask |
 
 ## Hands on
 

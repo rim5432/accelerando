@@ -22,6 +22,9 @@ On a change, the pending one or one commit:
   A  a tracked constraints.md is modified: the same stage's choices.md and rationale.md changed too
   B  a file of the film changed: some stage's runtime/log.md changed too
   T  something under runtime/ but log.md changed: that stage's log.md changed too
+  O  a stage that is not open — the open one is the first whose design/plan.md does not say
+     *Not open*: anything in it but its design/ and its log is built outside the open stage, and
+     those change only when the same change adds a system row to the open stage's choices.md
 
 The film's files are index.html, compositions/, assets/, and a stage's features: whatever lies in
 a stage folder outside design/, runtime/, probes/ and snapshots/. The scripts under snapshots/ are
@@ -60,15 +63,18 @@ def stages(root):
     return sorted(found, key=lambda p: int(p.name[5:]))
 
 
-def rows(path):
+def read(path):
+    return path.read_text(encoding="utf-8") if path.is_file() else ""
+
+
+def rows(text):
     """The table rows of a document that open with an ID, as {stage or None: {ID: [(line, cells)]}}."""
     found = {}
-    if path.is_file():
-        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            m = ROW.match(line)
-            if m:
-                cells = [c.strip() for c in line.strip().strip("|").split("|")]
-                found.setdefault(m.group(1), {}).setdefault(m.group(2) + m.group(3), []).append((n, cells))
+    for n, line in enumerate(text.splitlines(), 1):
+        m = ROW.match(line)
+        if m:
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            found.setdefault(m.group(1), {}).setdefault(m.group(2) + m.group(3), []).append((n, cells))
     return found
 
 
@@ -104,7 +110,7 @@ def check_records(root):
     every = {}  # stage name -> its K IDs, for a change that names another stage's constraint
     tables = []
     for stage in stages(root):
-        k, c, r = (rows(stage / "design" / name) for name in ("constraints.md", "choices.md", "rationale.md"))
+        k, c, r = (rows(read(stage / "design" / name)) for name in ("constraints.md", "choices.md", "rationale.md"))
         every[stage.name] = {id_ for ids in k.values() for id_ in ids}
         tables.append((stage, k, c, r))
     for stage, k, c, r in tables:
@@ -177,6 +183,41 @@ def check_change(changed, label):
             note("film", "B", f"{label}: a file of the film is changed and no runtime/log.md is")
 
 
+def git_text(rev, path):
+    run = subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:{path}"], capture_output=True)
+    return run.stdout.decode("utf-8", "replace") if run.returncode == 0 else ""
+
+
+def system_rows(text):
+    return sum(len(cells) > 2 and cells[2].lower() == "system"
+               for hits in rows(text).get(None, {}).values() for _, cells in hits)
+
+
+def check_outside_open(changed, label, text):
+    """O. `text(path, after)` gives a file's text after the change, and before it."""
+    stage = next((s for s in stages(ROOT)
+                  if not re.search(r"^>\s*\**Not open", read(s / "design" / "plan.md"), re.M)), None)
+    choices = f"stages/{stage.name}/design/choices.md" if stage else ""
+    gained = {}
+
+    def gained_system_rows():
+        if choices not in gained:
+            gained[choices] = system_rows(text(choices, True)) - system_rows(text(choices, False))
+        return gained[choices]
+
+    for path in changed:
+        m = re.fullmatch(r"stages/(stage\d+)/(.+)", path)
+        if not m or (stage and m.group(1) == stage.name):
+            continue
+        if m.group(2).startswith("design/") or m.group(2) == "runtime/log.md":
+            if not stage:
+                note(m.group(1), "O", f"{label}: its documents are changed and no stage is open")
+            elif gained_system_rows() <= 0:
+                note(m.group(1), "O", f"{label}: its documents are changed and `{choices}` gains no system row")
+        else:
+            note(m.group(1), "O", f"{label}: `{path}` is built outside the open stage")
+
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--range", help="check each commit from A to B, instead of the pending change")
 ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
@@ -184,12 +225,20 @@ ap.add_argument("--strict", action="store_true", help="exit 1 on a finding")
 a = ap.parse_args()
 ROOT = a.root.resolve()
 
+def working(path, after):
+    return read(ROOT / path) if after else git_text("HEAD", path)
+
+
+def at(sha):
+    return lambda path, after: git_text(sha if after else f"{sha}^", path)
+
+
 check_records(ROOT)
-if a.range:
-    for sha in git(ROOT, "rev-list", "--no-merges", a.range).split():
-        check_change(commit(sha), sha[:9])
-else:
-    check_change(pending(ROOT), "pending")
+changes = ([(sha[:9], commit(sha)) for sha in git(ROOT, "rev-list", "--no-merges", a.range).split()]
+           if a.range else [("pending", pending(ROOT))])
+for label, changed in changes:
+    check_change(changed, label)
+    check_outside_open(changed, label, at(label) if a.range else working)
 
 for line in findings:
     print(line)

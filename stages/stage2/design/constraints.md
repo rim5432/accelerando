@@ -22,17 +22,19 @@ The rows the stages before handed on are cited as `stage0/K1`; the rest are this
 | stage0/K4 | The layers are mounted in the stack's order, and the order is named at the top of `index.html` | The order in `index.html` equals the comment |
 | stage0/K5 | Nothing captured from the reference is used | The grep of the row, run on this stage's folder |
 | stage1/K7 | Every node built is a row of the node table | The two nodes are rows; a third is a change to the row |
-| stage1/K8 | Every time a layer reads is the output of the clock | A search of the table for a literal duration is empty |
-| stage1/K9 | The slice's two nodes are the two the roadmap's table names | T9 names them, and no others |
+| stage1/K8 | Every time a layer reads is the output of the clock | The table is the generator's output, and no layer carries a duration of its own |
+| stage1/K9 | The slice's two nodes are the two the roadmap's table names: the design's first two after the opening | T12 names them, and no others |
 | stage1/K10 | The look is `frame.md` | The gate sets the slice's stills beside `frame.md` |
 | K1 | The timing generator is built here on the design's clock, and its output replaces the stand-in rows | The table is the generator's output, and a change to the clock's constants moves every window |
 | K2 | Each system is mounted by its path into this stage's folder, and `index.html` carries no system of its own | A search of `index.html` for a system's code finds only the mount |
 | K3 | The camera is posed by time from one state, and one function writes its transform | A search of the film's code for writers of the camera's transform finds one to a canvas |
 | K4 | One device is on stage at a time, inside a window that is declared once | A search for a window's numbers outside the timing table is empty |
 | K5 | The beam's head is a point of the 3D scene, projected to the 2D layer at every frame; and the beam does not leave the frame between the two nodes | A strip across the change shows the line or the head in every frame |
-| K6 | The HUD never receives a transform, and is never smeared | A search of the tweens for a HUD target carrying `x`, `y`, `scale` or `rotation` is empty; the stills of a decode show it crisp |
+| K6 | The HUD's three fields never receive a transform, and the HUD is never smeared. A reel inside the odometer travels on its own axis, and nothing else in the HUD moves | A search of the tweens for a HUD field carrying `x`, `y`, `scale` or `rotation` finds only the odometer's reels, on one axis; the stills of a decode show the type crisp |
 | K7 | The arrival's pull is made by the blur by depth, on the device alone | The stills of an arrival show the stars and the HUD crisp while the device is soft |
 | K8 | From here to stage 9 the only sound is the temp track: a click on the grid and a placeholder bed | The audio elements of `index.html` are the temp track's, and no others |
+| K14 | The animatic is watched and agreed before the first device is built | The log's first row after T2 is T3's, and it names the person's agreement |
+| K15 | The look is seen in two stills and agreed before a system is built to it | Two stills under `runtime/`, named in the log with the person's agreement, stand before T5 in the log |
 
 ## Hands on
 

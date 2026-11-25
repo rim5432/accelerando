@@ -28,7 +28,8 @@ and the voxel world: `K9` to `K11` of [`constraints.md`](constraints.md).
 - Each node makes its claim with the copy off and the picture blurred, and its device performs its
   verb on a strip across it.
 - The head probe has its cost and its frames in the log.
-- Each line of the act's polish list — `K5` to `K8` — is answered in the film or in `choices.md`.
+- The act's cost at delivery quality, by node, is in the log.
+- Each of the act's own rows — `K5` to `K8` — is answered in the film or in `choices.md`.
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - The person has watched the act.
@@ -44,15 +45,19 @@ and the voxel world: `K9` to `K11` of [`constraints.md`](constraints.md).
 Cut when the stage opens ([`choices.md`](choices.md) · C5): a task is one node's piece of one
 layer, and what belongs to no one node is a task by itself. What stands now:
 
-### T1 · The head probe — the world in motion, and the cloud
+### T1 · The head probe — the island, the world in motion, and the cloud
 
-- **T1.1** On the real island, at delivery quality: the fly-through with the shutter and the blur
-  by depth, on one closed-form path
-  ([`choices.md`](choices.md) · C2, C3).
-- **T1.2** A particle cloud of the count the act's longest scene needs, at delivery quality.
-- **T1.3** Cost of each. *Comes to:* seconds per frame, at `--quality draft` and at
+The probe runs on the real island ([`choices.md`](choices.md) · C2), so the probe builds it: the
+island is this task's, before any node's.
+
+- **T1.1** The island's first whole form — the terrain, its lattice, its sky and its dawn — built
+  to the design's size. It is the voxel world's first build, and this task owns it (`K9`, `K10`).
+- **T1.2** On it, at delivery quality: the fly-through with the shutter and the blur by depth, on
+  one closed-form path ([`choices.md`](choices.md) · C2, C3).
+- **T1.3** A particle cloud of the count the act's longest scene needs, at delivery quality.
+- **T1.4** Cost of each. *Comes to:* seconds per frame, at `--quality draft` and at
   `--quality delivery`.
-- **T1.4** The seek test. *Comes to:* `K8` holds.
+- **T1.5** The seek test. *Comes to:* `K8` holds.
 
 ## The reference's act, for illustration
 

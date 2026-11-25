@@ -23,6 +23,7 @@ place that does not read as the same shot, fixes it where it stands, and looks a
 
 - Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
 - The list of defects is empty, and each one that was on it names its fix in the log.
+- The whole film's time at delivery quality is in the log (T1.3).
 - `K6` holds: the person has watched the whole film at speed, with the sound off, and found no
   cut.
 - `npm run check` is clean.
@@ -37,6 +38,8 @@ place that does not read as the same shot, fixes it where it stands, and looks a
 - **T1.2** Each change of scene on a strip across it, against its five steps (`K2`; the reference's
   are in [`tracks.md`](../../../reference/07_timeline/tracks.md), § 3). What drifts goes on the
   list.
+- **T1.3** The whole film rendered once, whole, at delivery quality: its time in the log, and its
+  seconds a frame by act. It is the number every pass after this one works within.
 
 ### T2 · The steps that drift
 
@@ -54,13 +57,15 @@ place that does not read as the same shot, fixes it where it stands, and looks a
 
 - **T4.1** The beam never leaves the frame between scenes: it re-aims (`stage2/K5`). Its absences
   are the design's, and each is written.
-- **T4.2** The HUD never receives a transform (`stage2/K6`).
+- **T4.2** The HUD's fields never receive a transform (`stage2/K6`).
 
 ### T5 · The gates
 
 - **T5.1** One line to a gate, as the design has them: the flash; the white-out of the whole frame;
-  the fall; the black gap, if ours keeps one; the HUD's fade.
-- **T5.2** Each gate on its accent, and each measured against it (`K3`).
+  the fall; the black gaps — the capture has two, at 29.5 and 64.8 s — as many as the design keeps;
+  the HUD's fade.
+- **T5.2** Each gate on its accent, and each measured against it (`K3`). The picture's events
+  against their pulses are the clock table, under `runtime/`; the sounds' offsets are stage 9's.
 
 ### T6 · The loop
 

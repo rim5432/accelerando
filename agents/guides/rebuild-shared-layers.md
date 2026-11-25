@@ -75,7 +75,8 @@ layers:
 
 - **The order of the stack** — void, device, beam, HUD, post — never changes from one scene to the
   next.
-- **The beam persists and only re-aims**; the HUD never receives a transform.
+- **The beam persists and only re-aims**; the HUD's fields never receive a transform, but for the
+  odometer's reels.
 - **The timeline follows the curve**, and every layer reads the same table. For the original this is
   not established: its clock is the date odometer, which holds for an event and walks through a
   range for a process ([`axis.md`](../../reference/07_timeline/axis.md)).

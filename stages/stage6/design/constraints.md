@@ -21,13 +21,14 @@ The rows the stages before handed on are cited as `stage0/K1`; the rest are this
 | stage0/K3 | Every layer reads one timing table | A change to one row moves every layer's frames |
 | stage0/K5 | Nothing captured from the reference is used | The grep of the row, run on this stage's folder |
 | stage1/K7 | Every node built is a row of the node table | Each marker on the curve is a node's |
-| stage1/K8 | Every time a layer reads is the output of the clock | A search of the table for a literal duration is empty |
+| stage1/K8 | Every time a layer reads is the output of the clock | The table is the generator's output, and no layer carries a duration of its own |
+| stage2/K8 | Until stage 9 the temp track is the only sound | The audio elements of `index.html` are the temp track's, and no others |
 | stage1/K10 | The look is `frame.md` | The gate sets the frame's stills beside `frame.md` |
 | stage2/K3 | One function writes the camera's transform | A search of this stage's code for another writer is empty |
 | stage2/K5 | The beam's head is a projected point of the 3D scene, and the beam does not leave the frame between scenes | A strip across the rewind and across the credit |
-| stage2/K6 | The HUD never receives a transform, and is never smeared | The search of the tweens, run on this stage's code |
+| stage2/K6 | The HUD's fields never receive a transform, and the HUD is never smeared, but for the odometer's reels | The search of the tweens, run on this stage's code |
 | stage2/K13 | The handoff from line to curve is proven on stand-in content | The reveal builds on that probe |
-| stage3/K11 | No scene scales by more than ×1.4 inside itself, unless the design gives it more. The design gives the reveal and the dive more, and says how much | The zoom of the frame's frames beside what the design gives |
+| stage3/K11 | Inside a node the camera's zoom changes by at most ×1.4 and each travel is written in the node's line, unless the design gives it more. The design gives the reveal and the dive more, and says how much | The zoom term of the camera's state beside what the design gives, and the node's line |
 | stage5/K9 | The days' mechanisms are used, and none is rebuilt: the fly-through camera, the exposure on one object, the dive | No task of the plan rebuilds one |
 | stage5/K10 | The voxel world is one system, and the frame uses it and builds none | No task of the plan builds terrain |
 | K1 | The opening shot — the loop's landing — is built here, with the travel that lands in it, and in no stage before | A search of the plans of stages 2 to 5 for the opening finds none but a reference to this stage |
@@ -47,4 +48,4 @@ _Drafted with the design; confirmed, corrected or added to as the stage closes._
 | ID | Constraint | Check |
 |---|---|---|
 | K10 | The film runs from its first frame to its last and back: the seam is measured on frames kept under `runtime/` | The log names the frames and the measure |
-| K11 | The curve is an object of the 3D scene, at the path its task names, and no later pass moves a point of it | A commit of a later stage that touches the path is a change to this row |
+| K11 | The curve is an object of the 3D scene, at the path its task names — `stages/stage6/features/curve/`, T4.1 — and no later pass moves a point of it | A commit of a later stage that touches the path is a change to this row |

@@ -76,8 +76,8 @@ A stage is cut into tasks, and a task into lines.
 - **A content stage is made in batches.** A batch is a run of neighbouring scenes that share a
   stack, so that a mechanism is built once, where it first appears, and used after. Batches run in
   time order. The reference's 22 scenes fall into nine
-  ([`nodes.csv`](../reference/07_timeline/nodes.csv); they are set out in the plans of stages 2 to
-  6).
+  ([`nodes.csv`](../reference/07_timeline/nodes.csv)): the slice's two nodes are one and the
+  frame's five scenes are one; the other seven are set out in the plans of stages 3 to 5.
 - **The hardest move comes first.** Before its first batch, a stage probes the hardest move it
   will need, at delivery quality on stand-in content, and writes down its cost. A risk is met at
   the head of the stage that carries it, not found at its end.
@@ -110,8 +110,15 @@ The words the gates use, and the test that settles each:
 | The camera's motive holds | The node's line in the plan says why this distance and why moving or still, and the frames show it |
 | Scale rises | The generality of each device is not below the one before it. Screen size is not the measure: the reference's own is not monotonic |
 | One take | No fade, wipe or dissolve; no beam that leaves; no HUD that moves; no seam at which the picture settles before the next scene begins |
-| Nothing is typed | Every window is generated: a search of the generator's output for a literal duration is empty |
+| Nothing is typed | Every window is generated: the table equals the generator's output when the generator is run again, and no layer carries a duration of its own — a search of the film's code, outside the generator and its table, for a literal duration is empty |
 | On the clock | Each event the design puts on the grid lands within half a frame of its pulse |
+
+**How a stretch is watched.** *Played at speed* is a file, not a preview: the stretch rendered as
+a span, `npx hyperframes render --start <s> --end <s> --quality draft`, which carries the span's
+sound. A preview's playback depends on the machine holding the frame rate, and on this one that is
+not yet measured; a rhythm is judged on a file. A pass looks at a draft span of what it covers.
+The film whole, at delivery quality, is rendered when a stage first needs its cost — stage 7, at
+its opening — and when a stage closes; each is a row in the log, with its seconds a frame.
 
 **The invariants.** Every gate repeats the properties of the spine its stage could have broken,
 and three that hold for the whole build: a frame sought on its own equals the same frame played in
@@ -119,6 +126,11 @@ order; the stack's order is not reordered; nothing captured from the reference i
 
 **Where the person is.** At the design's green light; at the slice, which sets the bar every later
 node is held to; at each act's gate; on the direction of the polish; at the lock.
+
+**What the person is given.** At each of these, one package, and nothing to read whole: the
+stretch rendered as a file; a sheet of its stills, one to a node; the debts still open, each with
+the stage that pays it; and the questions that are the person's to decide. A gate is watched and
+answered from its package; the documents are there to be asked of.
 
 ## A stage's folder
 
@@ -198,7 +210,7 @@ design files at execution depth, in HyperFrames' formats, and they answer to its
 requirements. The guides say how each is written.
 
 The two refer to each other and neither stands in for the other. A frame of the storyboard may
-name the stage and the task that builds it — `stage 3 · T7` — and a task's line in a plan names
+name the stage and the task that builds it — `stage 2 · T12.1` — and a task's line in a plan names
 the design file it executes. What the film is, is written in the design files; how it was built,
 and why it came out as it did, in the stage's records.
 
@@ -219,7 +231,9 @@ the distance between them can be seen, not to keep either from moving.
 4. **The explanation is not optional.** `python tools/stage_check.py` checks the pending change,
    and `python tools/stage_check.py --range <a>..<b>` each commit in a range. It reports a
    constraint changed without a choice and a rationale, a choice without its rationale, and a
-   build change without a result in a log. It reports; with `--strict` it also fails.
+   build change without a result in a log. It reports a change outside the open stage: anything
+   built in a stage that is not open, and a design changed there without a *system* row in the
+   open stage's `choices.md`. It reports; with `--strict` it also fails.
 5. **This page changes the same way.** So does the design a stage carries before it opens. The
    change is a row of kind *system* in the `choices.md` of the stage that was open.
 
@@ -243,9 +257,13 @@ The history is the build's narrative, and each stage reads its own part of it by
    stages before showed them wrong, and cut its tasks to lines from what those stages handed on;
    confirm, change or drop each row of its `choices.md`; confirm its rows in force — those handed
    on, cited as `stage0/K3`, and its own — and add any row it needs before it builds, each with its
-   row in `rationale.md`.
+   row in `rationale.md`. Its snapshot script is the stage before's, copied unchanged into its
+   `snapshots/`: it finds its stage from its own place.
 2. **Work.** One line at a time. A line is finished when its frames have been looked at, `npm run
-   check` is clean if code changed, and its result is a row in `log.md`. A task of a
+   check` is clean if code changed, and its result is a row in `log.md`. Before a system or a
+   named visual is hand-built, the registry is searched, as [`AGENTS.md`](../AGENTS.md) says of
+   `/hyperframes-registry`; what it had, and why it was used or not, is a row in the log. A task
+   of a
    content stage names the [guide](../agents/guides/README.md) it follows: the stage says what is
    built, when and under which constraints; the guide says how. Every rebuild task is read first
    through [`rebuild-stage.md`](../agents/guides/rebuild-stage.md): how one task sits in a stage.

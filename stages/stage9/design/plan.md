@@ -16,8 +16,8 @@ Our soundtrack, on the picture the design timed and the stages built: one bed th
 and a sound to each change of scene and each typed beat, on the picture's clock. The reference's
 sound is off limits as material, and useful in one way: as a map of when things happen.
 
-**Takes from** the locked picture, the timing table, and the design's event map (`stage1/K11`).
-**Hands on** the film with its sound, and the table of offsets: `K6` of
+**Takes from** the picture ready to lock, the timing table, and the design's event map
+(`stage1/K11`). **Hands on** the film with its sound, and the table of offsets: `K6` of
 [`constraints.md`](constraints.md).
 
 ## Done means
@@ -27,7 +27,8 @@ sound is off limits as material, and useful in one way: as a map of when things 
   a row in `choices.md`.
 - `npm run check` is clean, audio included.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
-- The person has heard the whole film.
+- The person has heard the whole film, and each fault it showed in the picture is answered: by a
+  change recorded in `choices.md`, with the offsets taken again, or by a debt (`K5`).
 
 ## Tasks, in order
 
@@ -43,7 +44,8 @@ sound is off limits as material, and useful in one way: as a map of when things 
 - **T2.1** One sound to a kind of change, from the design's event map: a change of scene, a typed
   beat, each gate ([`choices.md`](choices.md) · C2).
 - **T2.2** Each placed on the picture's clock and measured against it ([`choices.md`](choices.md) ·
-  C3). *Comes to:* a table of offsets under `runtime/`, each within half a frame (`K2`).
+  C3): on an `<audio>` that carries an `id`, without which the mixer never finds it and the render
+  is silent. *Comes to:* a table of offsets under `runtime/`, each within half a frame (`K2`).
 
 ### T3 · The temp track replaced
 
@@ -55,6 +57,8 @@ sound is off limits as material, and useful in one way: as a map of when things 
 - **T4.2** The profile measured — low, middle and high, as the reference's was
   ([`README.md`](../../../reference/04_audio/README.md), *What it measures*) — and set beside the
   design's.
+- **T4.3** A loudness target named before the mix, by the platform the person names, and the
+  render's loudness measured against it. *Comes to:* the target and the measurement in the log.
 
 ### T5 · Hand-off
 

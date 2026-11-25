@@ -18,6 +18,6 @@ is a row in [`choices.md`](choices.md).
 | K5 | The [motion & camera seat](../../../agents/seats/motion.md) | The bed never stops, and it carries a viewer over a cut the picture has made. The picture has to be found without it. |
 | K6 | Spine 1, *one take* | It is the property the whole stage is for, and it holds only of the joined film. |
 | C1 | The film's construction | The boundaries were built each with the node that enters by it, and the loop with the frame. Built again here, each is a second version of a thing that stands. |
-| C2 | K5 | As K5. |
+| C2 | K5 | The bed never stops, and it carries a viewer over a cut the picture has made. The picture is looked for with the sound off, because that is the only way to see whether it holds by itself. |
 | C3 | [`roadmap.md`](../../roadmap.md), *Why the seams are a stage* | The loop is the last seam. A stage that ends before it checks every seam but the one a viewer sees twice. |
-| C4 | K1 | As K1. |
+| C4 | K1 | An ease added over a seam is a dissolve, and a dissolve is the thing this stage is looking for. A step that drifts is put right where it is played — in the node's choreography, or in the row that times it. |

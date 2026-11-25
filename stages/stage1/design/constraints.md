@@ -24,6 +24,7 @@ The rows the stage before handed on are cited as `stage0/K1`; the rest are this 
 | K4 | No decision rests on an open question of the reference or on a capability stage 0 did not prove | Each row of `choices.md` names its evidence: a file under `reference/` that is not its open questions, or a row of stage 0's log. Where there is neither, the row says *match later* or *depart now* |
 | K5 | Every departure from the reference is written where a verifier will look: the node's block, the brief, or `choices.md` | [`rebuild-verify.md`](../../../agents/guides/rebuild-verify.md), step 2, finds each one |
 | K6 | The design writes no code and mounts nothing in `index.html` | The stage's commits touch none of `index.html`, `compositions/`, `assets/` or a stage's features |
+| K12 | Every date, number and claim of our copy — the HUD's and the world's — names a source that was opened. The reference is not a source: its last six scenes date from 2026, and what they say is checked again | The node table's source column is full; a row whose source was not opened is not built |
 
 ## Hands on
 
@@ -32,7 +33,7 @@ _Drafted with the design; confirmed, corrected or added to as the stage closes._
 | ID | Constraint | Check |
 |---|---|---|
 | K7 | Every node a stage builds is a row of the node table: `BRIEF.md` and `STORYBOARD.md`, at the root | A node built that is not a row is a change to this row |
-| K8 | Every time a layer reads is the output of the clock, as the front matter of `STORYBOARD.md` specifies it | A search of the generated table for a literal duration is empty |
-| K9 | The acts, their batches, the slice's two nodes and each stage's hardest move are as the table of [`roadmap.md`](../../roadmap.md) says | The plan of each stage after this one names a batch of that table, and no other |
+| K8 | Every time a layer reads is the output of the clock, as the front matter of `STORYBOARD.md` specifies it | The table equals the generator's output when the generator is run again, and a search of the layers for a duration of their own is empty |
+| K9 | The acts, their batches, the slice's two nodes and each stage's hardest move are as the table of [`roadmap.md`](../../roadmap.md) says — the table this stage rewrites | The plan of each stage after this one names a batch of that table, and no other |
 | K10 | The look every composition reads is `frame.md`: the palette, light as meaning, one lighting model to a material family, and type as files that ship | At a gate, a composition that sets a colour, a light or a face not named there does not pass |
 | K11 | Every sound event is a line of the event map in the front matter of `STORYBOARD.md`: the moment, and what it marks | A sound that has no line is not placed |

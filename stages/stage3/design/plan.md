@@ -27,7 +27,8 @@ act playing from its entry to its exit. The slice has built the systems; an act 
 - Each node makes its claim with the copy off and the picture blurred, and its device performs its
   verb on a strip across it.
 - The head probe has its cost and its frames in the log.
-- Each line of the act's polish list — `K5` to `K8` — is answered in the film or in `choices.md`.
+- The act's cost at delivery quality, by node, is in the log.
+- Each of the act's own rows — `K5` to `K8` — is answered in the film or in `choices.md`.
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - The person has watched the act.
