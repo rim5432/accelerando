@@ -1,0 +1,145 @@
+# Guide · rebuild inside a stage
+
+> For **any task that builds** — one line of the open stage's plan, whatever its kind. Read it
+> before the guide of the task's kind ([`README.md`](README.md)). It says where the task comes
+> from, what it is under, where each record of it goes, and how it is committed.
+
+## Orientation
+
+- Two tracks; **you are on the rebuild track**, and the rebuild is built in stages, one at a time.
+  The system is in [`stages/roadmap.md`](../../stages/roadmap.md). This guide is how one task
+  lives in it.
+- **The open stage** is the first stage whose `design/plan.md` does not say *Not open*, with lines
+  not yet in its `runtime/log.md`. Every rebuild task is a line of a task in its plan.
+- **Nothing outside the open stage is built.** If the ask is the work of a later stage, name the
+  stage it belongs to and stop: it goes into that stage's plan when it opens, or it is a debt in
+  the open stage's `design/choices.md`.
+- **Nothing is frozen, and nothing moves without a record.** A constraint that the work shows
+  wrong is changed, and the change is written down as this guide says.
+- **Two accountabilities.** The stage records answer for the quality of the build. The film's
+  design answers through HyperFrames' design files at the root (`BRIEF.md`, `STORYBOARD.md`,
+  `frame.md`), which this task reads and may write, as the guide of its kind says.
+
+## What the ask needs
+
+| The ask names | If it does not |
+|---|---|
+| The **task** — its ID in the open stage's `design/plan.md` (`T7`, `T3.2`), or what it is in words | Find it in the plan. If it is not there, see the third line of Orientation. |
+| The **kind** of the task — which [guide](README.md#the-guides) it follows | The task's line in the plan names it. Else, the guide whose object the task's is. |
+| What the person wants | Optional. Left open, the choice is yours, inside "What is fixed" and the stage's constraints. |
+
+## The reading path
+
+Four kinds of reading, in this order. Each says when you have read enough.
+
+### 1 · The stage
+
+- [`stages/roadmap.md`](../../stages/roadmap.md), once per session: how the stages are ordered and
+  cut, the five documents, what each record carries, how a change is made, how a commit is written.
+- The open stage's `design/plan.md`: the task and its lines, and what each line must come to.
+- The open stage's `design/constraints.md`: what the task is under — the film's definition in
+  [`AGENTS.md`](../../AGENTS.md), what the earlier stages handed on (written `stage0/K3`), and
+  this stage's own rows.
+
+*Enough when* you can say the task's lines, what each must come to, and every constraint it is
+under.
+
+### 2 · Ours
+
+- What already exists for the task: the features in the stage's folder, the root composition
+  [`index.html`](../../index.html), and HyperFrames' design files at the root (`STORYBOARD.md`,
+  `frame.md`, `BRIEF.md`, once they exist) — the film's design at execution depth, where the
+  guide of the task's kind says they are.
+- The stage's `design/choices.md` and `runtime/log.md`: what was decided for this task and its
+  neighbours, and what was measured.
+
+*Enough when* you know, for each line, whether it is not started, half built, or waiting only for
+its result.
+
+### 3 · The baseline — if the original has a counterpart
+
+- What the original does at this place, read as the guide of the task's kind says. The reference
+  is a resource: cite the place relied on by a link in the rationale. What it cannot answer is a
+  line in [`open-questions.md`](../../reference/08_notes/open-questions.md), never a guess.
+
+### 4 · The craft
+
+- The guide of the task's kind, and the skills it names.
+
+## Working a line
+
+One line at a time, in the plan's order or the ask's.
+
+1. **Build it** where the plan and the guide of its kind say. A feature's files stay in the stage
+   that builds them; the root composition mounts them by path.
+2. **Check it.** The code's lint first, as soon as a line's first file is written and before
+   anything is rendered: `npm run lint:fix`, then `npm run lint`
+   ([`AGENTS.md`](../../AGENTS.md), *Linting*). Then `npm run check`, clean, if code changed, and
+   the line's frames: the stage's snapshot script takes them into one labelled sheet under
+   `runtime/snapshots/` (`python stages/stage0/snapshots/snapshot.py --line <line> --at <seconds>`
+   in stage 0), and a direct seek against playback.
+3. **Log the result.** A row in `runtime/log.md`: the line's ID, what ran, what it produced —
+   numbers, paths, a verdict. Written after the run, never before. The snapshot script ends by
+   printing the row it owes, with its Result left to fill in, and `python tools/stage_check.py`
+   reports a sheet under `runtime/` that no row names.
+4. **Record what was decided.** A choice made on the way is a row in `design/choices.md`, with its
+   reason as a row of the same ID in `design/rationale.md`.
+5. **If the result shows a constraint or the plan wrong, change it.** Correct the row where it
+   stands; record a row of kind *change* in `choices.md`, naming it; explain it in `rationale.md`;
+   keep the result that showed it in the log.
+6. **If something is left for later, name who pays.** A row of kind *debt* in `choices.md`: what,
+   why now, and the stage that pays it.
+7. **Check the records.** `python tools/stage_check.py` on the pending change, before it is
+   committed.
+
+## What is fixed, and what is open
+
+**Fixed**
+
+- The spine, in [`AGENTS.md`](../../AGENTS.md#the-films-spine).
+- The open stage's constraints in force.
+- The open stage itself: nothing of a later stage is built.
+- What each record carries: results in the log, decisions in the choices, all explanation in the
+  rationale.
+- Where a feature's files live: in the stage that builds them.
+
+**Open**
+
+How each line is built, within the ask, the constraints and the guide of the task's kind. Any
+constraint — by changing it with its record, as in step 5.
+
+## Write it down
+
+- **What is built** — where the guide of the task's kind says: the stage's features, the
+  compositions.
+- **What the film is** — HyperFrames' design files at the root, as the guide of the task's kind
+  says. They answer to its design requirements, and a frame of the storyboard may name the stage
+  and the task that builds it.
+- **What it produced** — `runtime/log.md`.
+- **How it was built, and why it came out as it did** — `design/choices.md` and
+  `design/rationale.md`. The records answer for the build and do not carry the design; the design
+  files answer for the design and do not carry the build.
+
+A line is not finished when it looks right. It is finished when its result is in the log and the
+next agent can find why it looks that way.
+
+## Commit
+
+- **Subject:** `stage<N>/<task>: <what was done>`.
+- **Body:** the records the commit produced or changed, by path and ID —
+  `stages/stage0/runtime/log.md · L4` — and any constraint it keeps or changes.
+- **Size:** one commit per line or per task, at the fineness the work had. The history is the
+  build's narrative: it cites results and reasons, and does not restate them.
+
+## Look at what you made
+
+- **The line's frames** — a snapshot at its first frame, several through it, its last. Read them
+  before reporting.
+- **Direct seeks.** A snapshot renders its moment without the frame before it; playback does not.
+  If they disagree, something carries state.
+- **Beside what the line must come to** — its line in the plan, and the check of each constraint
+  it is under.
+- **The code** — `npm run check`, clean.
+- **The records** — `python tools/stage_check.py`, clean.
+- **For the person** — the Studio preview, if the change is one to watch. How to open it and stop
+  it is in [`AGENTS.md`](../../AGENTS.md).

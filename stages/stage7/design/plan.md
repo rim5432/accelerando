@@ -1,0 +1,73 @@
+# Stage 7 · The seams — the whole film, one shot
+
+> Not open. Its design-time files are written: its tasks, what it builds under, what its design
+> already rests on, and why.
+
+> **The one question.** Is the whole film one shot?
+
+In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
+Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A line is finished
+when it has a row in the log. Each line is worked as
+[`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
+
+## Its object
+
+Every change of scene and every gate, from the first frame to the loop, seen together under one
+lens: one take. The stage builds nothing new ([`choices.md`](choices.md) · C1). It finds every
+place that does not read as the same shot, fixes it where it stands, and looks again.
+
+**Takes from** the whole film, the timing table (`stage1/K8`), and the loop (`stage6/K2`).
+**Hands on** a film that reads as one take end to end: `K6` of [`constraints.md`](constraints.md).
+
+## Done means
+
+- Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
+- The list of defects is empty, and each one that was on it names its fix in the log.
+- `K6` holds: the person has watched the whole film at speed, with the sound off, and found no
+  cut.
+- `npm run check` is clean.
+- Every debt is a row of `choices.md`, naming the stage that pays it.
+
+## Tasks, in order
+
+### T1 · The viewing, and the list
+
+- **T1.1** The whole film at speed, with the sound off (`K5`). Every place that reads as a cut goes
+  on a list under `runtime/`, with its time.
+- **T1.2** Each change of scene on a strip across it, against its five steps (`K2`; the reference's
+  are in [`tracks.md`](../../../reference/07_timeline/tracks.md), § 3). What drifts goes on the
+  list.
+
+### T2 · The steps that drift
+
+- **T2.1** Each drift fixed where it stands (`K1`).
+- **T2.2** The strip taken again, and the line off the list.
+
+### T3 · Velocity across the seams
+
+- **T3.1** At each seam the picture arrives with a velocity and leaves with it (`K4`), measured on
+  our frames as the reference's was measured on its own
+  ([`camera.md`](../../../reference/08_notes/camera.md), *How to read the speeds*).
+- **T3.2** No scene settles before the next one begins.
+
+### T4 · The two anchors
+
+- **T4.1** The beam never leaves the frame between scenes: it re-aims (`stage2/K5`). Its absences
+  are the design's, and each is written.
+- **T4.2** The HUD never receives a transform (`stage2/K6`).
+
+### T5 · The gates
+
+- **T5.1** One line to a gate, as the design has them: the flash; the white-out of the whole frame;
+  the fall; the black gap, if ours keeps one; the HUD's fade.
+- **T5.2** Each gate on its accent, and each measured against it (`K3`).
+
+### T6 · The loop
+
+- **T6.1** The seam of [`stage6`](../../stage6/design/plan.md) · T5.3, looked at again with
+  everything joined to it.
+
+### T7 · Hand-off
+
+- **T7.1** The *hands on* rows of [`constraints.md`](constraints.md), each with its row in
+  [`rationale.md`](rationale.md); the empty list under `runtime/`, named in the log.

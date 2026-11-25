@@ -1,0 +1,256 @@
+# Roadmap — the stages of the build
+
+The stage system exists for the build. It says what is built, in what order, under what
+constraints, and where each record of the build lives. The reference is not staged: it is a
+resource, and a stage that relies on it links to the place under
+[`reference/`](../reference/README.md).
+
+## The order
+
+Eleven stages. Eight stand whatever our film's acts are: the stack, the design, the slice, the
+frame, the seams, polish, sound, and lock and delivery. One stands to each act of our film — three
+while the reference's acts stand in for them. Each stage's design is in its own `design/plan.md`:
+its object, what *done* means, and its tasks cut to lines
+([`stage0/design/choices.md`](stage0/design/choices.md) · C11). A stage that is not open carries its
+design there and says so.
+
+What the order was cut by. Three things in the film decided it
+([`stage0/design/choices.md`](stage0/design/choices.md) · C1, C2):
+
+- **The content decides the stages.** What the film shows rises act by act: lit solids in the
+  years, structures and text inside the world in the months, wireframes, particles and a voxel
+  world in the days, then the ending. Each act needs what the act before it built. So each act is
+  one stage, and a stage closes when its stretch of the film plays across every layer.
+- **The rendering decides the order inside a stage.** A frame is the sum of six tracks in one
+  order — void, device, beam, HUD, post, sound — and each rests on the ones below it: the beam
+  parks on a device, the HUD stands over both. A stage builds its nodes in that order.
+- **Post is built with the layer that wears it.** The original has no whole-frame post. Each
+  effect belongs to one element: the shutter smear to whatever moves, the focus pull to a
+  device's arrival, the glow to the beam's head
+  ([`effects.md`](../reference/08_notes/effects.md), § 1). There is no post stage.
+
+| Stage | The one question it asks | Its counterpart in a traditional production |
+|---|---|---|
+| [0 · Tech init](stage0/design/plan.md) | Can this stack do it, and at what cost? | Pre-production: the technical tests |
+| [1 · Design](stage1/design/plan.md) | What is our film, and why? | Development, and the creative side of pre-production: the script, the storyboard, the schedule |
+| [2 · The slice](stage2/design/plan.md) | Does the grammar hold? | The pilot: one stretch finished at final quality before the rest is made |
+| [3 · The years](stage3/design/plan.md) | Does each node stand? | Production: an act shot whole |
+| [4 · The months](stage4/design/plan.md) | Does each node stand? | Production: an act shot whole |
+| [5 · The days](stage5/design/plan.md) | Does each node stand? | Production: an act shot whole |
+| [6 · The frame](stage6/design/plan.md) | Are the beginning and the end one object? | The opening and closing sequences |
+| [7 · The seams](stage7/design/plan.md) | Is the whole film one shot? | The joins a traditional film makes in the edit |
+| [8 · Polish](stage8/design/plan.md) | Where is it still weak? | The fine cut |
+| [9 · Sound](stage9/design/plan.md) | Does every change have a sound? | Audio post-production, on a locked picture |
+| [10 · Lock and delivery](stage10/design/plan.md) | Is every line right? | Picture lock, the screening, QC and delivery |
+
+**Why a slice.** The systems serve every scene and are judged across the film; a node is judged in
+its window. Built together into the first act, neither can be judged on its own, and the quality
+every later node is held to is not seen until many nodes exist. Apart, the slice makes that bar a
+thing the person has seen before any other node is built
+([`stage0/design/rationale.md`](stage0/design/rationale.md) · C11).
+
+**Why a polish.** A pass that asks *where is it still weak* is open, and a gate that asks *is every
+line right* is closed. One is run after the other, the closed one last.
+
+**Why the seams are a stage.** The change of scene is one frame across five of the six tracks
+([`tracks.md`](../reference/07_timeline/tracks.md), § 3). The original shares that frame across
+most of its changes of scene and departs from it at the rest, and its gates fall in different
+acts. Each act builds its own boundaries and gates as it goes; the seams stage takes them all
+together, which is where the first property of the spine — one take — is checked on the whole
+film.
+
+Stages 3 to 5 carry the reference's act names as placeholders. Stage 1 names them after the acts of
+our film, confirms, merges or splits them, and rewrites the table.
+
+## How a stage is cut
+
+A stage is cut into tasks, and a task into lines.
+
+- **A task is one node's piece of one layer**: its device; its camera; what the beam does in it;
+  its date and copy; its effects; its sound events. What belongs to no one node is a task by
+  itself: a system every node uses, one change of scene, one gate.
+- **The lines of a task are its phases.** They come from the script's reading of the original and
+  from what our design says for ours. A line carries what it must come to.
+- **Every detail of the film is one line of one task.** The depth of the cut is what gives control
+  over the detail: a detail without a line is a detail nobody checks.
+- **A content stage is made in batches.** A batch is a run of neighbouring scenes that share a
+  stack, so that a mechanism is built once, where it first appears, and used after. Batches run in
+  time order. The reference's 22 scenes fall into nine
+  ([`nodes.csv`](../reference/07_timeline/nodes.csv); they are set out in the plans of stages 2 to
+  6).
+- **The hardest move comes first.** Before its first batch, a stage probes the hardest move it
+  will need, at delivery quality on stand-in content, and writes down its cost. A risk is met at
+  the head of the stage that carries it, not found at its end.
+- Stages 0 and 1, and the passes after the acts, are cut the same way by their own objects: a
+  piece of the stack; a document of the design; one pass over the film.
+
+One task, as it stands in a plan (the original's times, for illustration):
+
+> **T7 · AlphaGo's device.** The board swings in from below, 12.4 · stones are played one after
+> another, 12.5–13.3 · a black stone lands, 14.2 · a white ring blooms from it and spreads across
+> the board, 14.3–15.0 · the board drops away, 15.0–15.6.
+
+## How a stage is evaluated
+
+A stage is judged at three levels, each in the place it is made
+([`stage0/design/choices.md`](stage0/design/choices.md) · C12).
+
+| Level | What is judged | How |
+|---|---|---|
+| **The line** | One line of one task | Its frames are looked at; `npm run check` is clean if a composition changed; a frame sought on its own equals the same frame played in order; the result is a row in `log.md` |
+| **The unit** | A node, a system, a change of scene | In frames, not on paper: a strip across it, and the stretch played at speed |
+| **The gate** | The stage | The closed list in its `plan.md`, *Done means*, each line with what shows it; the stage's stretch played at speed; the person's agreement |
+
+The words the gates use, and the test that settles each:
+
+| The word | The test |
+|---|---|
+| The claim reads | The sound off, and a still from the node's hold, blurred: the device is seen doing its verb |
+| The device performs | On a strip across the node it is never simply present and never still while it is on screen, and it leaves as an event |
+| The camera's motive holds | The node's line in the plan says why this distance and why moving or still, and the frames show it |
+| Scale rises | The generality of each device is not below the one before it. Screen size is not the measure: the reference's own is not monotonic |
+| One take | No fade, wipe or dissolve; no beam that leaves; no HUD that moves; no seam at which the picture settles before the next scene begins |
+| Nothing is typed | Every window is generated: a search of the generator's output for a literal duration is empty |
+| On the clock | Each event the design puts on the grid lands within half a frame of its pulse |
+
+**The invariants.** Every gate repeats the properties of the spine its stage could have broken,
+and three that hold for the whole build: a frame sought on its own equals the same frame played in
+order; the stack's order is not reordered; nothing captured from the reference is used.
+
+**Where the person is.** At the design's green light; at the slice, which sets the bar every later
+node is held to; at each act's gate; on the direction of the polish; at the lock.
+
+## A stage's folder
+
+Each stage has a folder of its own, and what it builds stays in it.
+
+| In the stage folder | What it holds |
+|---|---|
+| one sub-folder per feature | The files of what the stage builds: the feature's composition, its modules, what it needs |
+| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why |
+| `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
+| `snapshots/` | The stage's own snapshot scripts: for a line, which frames at which moments |
+| `probes/` | Compositions and experiments that will not ship |
+
+The root composition, `index.html`, integrates them: it mounts a stage's feature by a path into
+that stage's folder. The task names the file it produces.
+
+**Before a stage opens**, its `design/` holds what is settled, and only that
+([`stage0/design/choices.md`](stage0/design/choices.md) · C16): in the `plan.md` its object, its
+gate and the tasks that do not wait on the design; in the `constraints.md` its rows in force,
+citing those handed on, and its *hands on* drafted; in the `choices.md` the decisions its design
+rests on, each with what was on the table; in the `rationale.md` a row to each. The stages are
+joined by the IDs of their constraints: a stage cites `stage2/K5` and does not restate it. The log
+stays empty until a run.
+
+## The five documents
+
+**Constraints and their rationale carry the consistency.** They are what keeps the tasks of one
+stage, and the stages with one another and with the whole film, saying the same thing. So each is
+written from the film's own structure — the spine, the node table, the layers — and never from
+what is convenient at the moment.
+
+| Document | Carries | Written | One row, or one task, per |
+|---|---|---|---|
+| `design/plan.md` | The stage's object, what *done* means, and its tasks in the order they depend on one another, each cut to lines | its object and what *done* means when the stage's order is set; its tasks and lines when it opens, and a task when the stage shows it needs one | task `T<n>`, line `T<n>.<m>` |
+| `design/constraints.md` | What holds. *In force*: the rows the stage builds under — those handed on, cited as `stage0/K3`, and its own. *Hands on*: what the stages after it build on. A row is a command and a path, with the way it is checked | in force drafted with the stage's design and confirmed before the work it governs; hands on drafted with the design and confirmed as the stage closes | constraint `K<n>` |
+| `design/choices.md` | What was decided: a *choice*; a *change* to a constraint, naming its ID; a *debt* — what the stage leaves undone, and the stage that pays it; a *system* row — a change to this page, or to the design a stage carries before it opens, made while another stage was open | as it is decided; the decisions a design rests on are written with it, before the stage opens, and each is confirmed, changed or dropped when the stage opens | `C<n>` |
+| `design/rationale.md` | Why each constraint holds and each choice was made, seen from the viewpoint it answers to: a property of the spine, a dependency between the layers, the content's structure, or a lens of one of the [seats](../agents/README.md) | with its constraint or its choice | `K<n>`, `C<n>` |
+| `runtime/log.md` | What each run produced: measurements, paths to frames and renders, verdicts | after the run, never before | finished line or task `L<n>` |
+
+A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
+
+## Three kinds of record
+
+The log, the history and the rationale each carry one thing.
+
+| Record | Carries | Left to the others |
+|---|---|---|
+| `runtime/log.md` | **Results.** What a run measured or produced: numbers, paths, verdicts. | The story of the work, and the reasons |
+| The Git history | **The narrative.** What was done, in the order it was done, at the fineness the work had. | Results and reasons: it cites them by path and ID |
+| `design/rationale.md` | **The knowledge.** Why each constraint holds and each choice was made: plain cause and effect. | What happened, and what it measured |
+
+All explanation is in `rationale.md`: a constraint, a choice and a log row state facts under their
+ID. A rationale answers to the macro plan — this page, and the stage's `plan.md`. Where it
+disagrees with either, one of them is corrected, and the correction is a row in `choices.md`.
+
+## The trace of a run
+
+Every run leaves a trace: what it produced under `runtime/`, and a row in `log.md` that names it.
+Three things say so, and none of them depends on being remembered:
+
+- **The snapshot script says it.** A stage's snapshot script takes a line's frames, keeps them as
+  one labelled sheet under `runtime/snapshots/`, and ends by printing the row the run owes the
+  log — with its Result left to fill in.
+- **The check says it.** `python tools/stage_check.py` reports a file under `runtime/` that no
+  row of `log.md` names, and a change under `runtime/` that leaves `log.md` untouched.
+- **The guide says it.** [`rebuild-stage.md`](../agents/guides/rebuild-stage.md), *Working a
+  line*, step 3.
+
+## Two accountabilities
+
+The stage system is answerable for the quality of the build: how each thing was made, measured,
+changed and deferred. It is not answerable for the film's design.
+
+The film's design lives in HyperFrames' own files at the root — `BRIEF.md`, `STORYBOARD.md`,
+`frame.md`, and what the other [guides](../agents/guides/README.md) name. They are the project's
+design files at execution depth, in HyperFrames' formats, and they answer to its design
+requirements. The guides say how each is written.
+
+The two refer to each other and neither stands in for the other. A frame of the storyboard may
+name the stage and the task that builds it — `stage 3 · T7` — and a task's line in a plan names
+the design file it executes. What the film is, is written in the design files; how it was built,
+and why it came out as it did, in the stage's records.
+
+## Changing what was designed
+
+Nothing is frozen. The design-time and the run-time records are kept in different folders so that
+the distance between them can be seen, not to keep either from moving.
+
+1. **Design for the good result first.** A plan or a constraint is written as well as it can be
+   when the stage opens. A later change is a cost the stage carries, not the way the stage works.
+2. **A run can show a design wrong.** Then the design changes. The row is corrected where it
+   stands in `constraints.md`; the change is a row of kind *change* in `choices.md`, naming that
+   row; its reason is a row in `rationale.md`; the result that showed it stays in `log.md`. A
+   later stage does the same in its own folder, writing the earlier stage's ID as `stage0/K3`.
+3. **A debt keeps a stage focused.** What a stage decides not to finish — a shortcut, a probe left
+   unmeasured, a question handed forward — is a row of kind *debt* in `choices.md`: what, why now,
+   and the stage that pays it. At close, every debt names the stage that pays it.
+4. **The explanation is not optional.** `python tools/stage_check.py` checks the pending change,
+   and `python tools/stage_check.py --range <a>..<b>` each commit in a range. It reports a
+   constraint changed without a choice and a rationale, a choice without its rationale, and a
+   build change without a result in a log. It reports; with `--strict` it also fails.
+5. **This page changes the same way.** So does the design a stage carries before it opens. The
+   change is a row of kind *system* in the `choices.md` of the stage that was open.
+
+## Git
+
+The history is the build's narrative, and each stage reads its own part of it by prefix.
+
+- **Subject:** `stage<N>/<task>: <what was done>`, in the lowercase style of the rest of the
+  history (`agents: …`, `reference: …`). This system and its pages are `stages: …`.
+- **Granularity:** one commit per line or per task, at the fineness the work had. The small steps
+  of a long task are the history's to keep, not the documents'.
+- **Cite, do not restate.** The body names the records the commit produced or changed —
+  `stages/stage3/runtime/log.md · L14`, `stages/stage3/design/choices.md · C3` — and any
+  constraint it keeps or changes.
+- **A stage's story:** `git log --grep '^stage0/' --reverse`.
+
+## Working a stage
+
+1. **Open.** The stage before has written its *hands on*. Take up the stage's `design/` as it stood
+   while the stage was not open: correct the object and the *Done means* of its `plan.md` where the
+   stages before showed them wrong, and cut its tasks to lines from what those stages handed on;
+   confirm, change or drop each row of its `choices.md`; confirm its rows in force — those handed
+   on, cited as `stage0/K3`, and its own — and add any row it needs before it builds, each with its
+   row in `rationale.md`.
+2. **Work.** One line at a time. A line is finished when its frames have been looked at, `npm run
+   check` is clean if code changed, and its result is a row in `log.md`. A task of a
+   content stage names the [guide](../agents/guides/README.md) it follows: the stage says what is
+   built, when and under which constraints; the guide says how. Every rebuild task is read first
+   through [`rebuild-stage.md`](../agents/guides/rebuild-stage.md): how one task sits in a stage.
+3. **Close.** When *done* means holds — the gate, as *How a stage is evaluated* says — write the
+   *hands on* rows with their rationale, see that every debt names the stage that pays it, and
+   open the next stage.
+
+Nothing outside the open stage is built until it closes.

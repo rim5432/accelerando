@@ -1,0 +1,197 @@
+"""The stage records, checked by machine: does every change carry its records?
+
+The rules are said in stages/roadmap.md, under "Changing what was designed". The check reports;
+with --strict it also exits 1, for a commit hook.
+
+  python tools/stage_check.py                 the pending change: the working tree against HEAD
+  python tools/stage_check.py --range A..B    each commit in the range
+  python tools/stage_check.py --strict        ... and exit 1 on a finding
+
+The records it reads:
+  K<n>  a constraint   stages/stageN/design/constraints.md
+  C<n>  a choice       stages/stageN/design/choices.md   (kind: choice, change, debt, system)
+  L<n>  a result       stages/stageN/runtime/log.md
+A row written `stage0/K3` is stage0's, and is read there.
+
+On the records themselves:
+  S  a stage's five documents exist
+  P  every K and every C has a row in rationale.md; no rationale row is orphaned; no ID repeats
+  N  a row of kind `change` names a K that exists
+  T  every file under runtime/ but log.md is named in log.md: a run that left something is traced
+On a change, the pending one or one commit:
+  A  a tracked constraints.md is modified: the same stage's choices.md and rationale.md changed too
+  B  a file of the film changed: some stage's runtime/log.md changed too
+  T  something under runtime/ but log.md changed: that stage's log.md changed too
+
+The film's files are index.html, compositions/, assets/, and a stage's features: whatever lies in
+a stage folder outside design/, runtime/, probes/ and snapshots/. The scripts under snapshots/ are
+instruments; what they leave under runtime/ is the run's trace.
+"""
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+DOCS = ("design/plan.md", "design/constraints.md", "design/choices.md",
+        "design/rationale.md", "runtime/log.md")
+ROW = re.compile(r"^\|\s*(?:(stage\d+)/)?([KCL])(\d+)\s*\|")
+REF = re.compile(r"(?:(stage\d+)/)?K(\d+)")
+
+findings = []
+
+
+def note(stage, rule, message):
+    findings.append(f"{stage:8}  {rule}  {message}")
+
+
+def git(root, *args):
+    run = subprocess.run(["git", "-C", str(root), *args], capture_output=True)
+    if run.returncode != 0:
+        sys.exit(f"git {' '.join(args)} failed:\n{run.stderr.decode('utf-8', 'replace')}")
+    return run.stdout.decode("utf-8", "replace")
+
+
+def stages(root):
+    base = root / "stages"
+    if not base.is_dir():
+        return []
+    found = [p for p in base.iterdir() if p.is_dir() and re.fullmatch(r"stage\d+", p.name)]
+    return sorted(found, key=lambda p: int(p.name[5:]))
+
+
+def rows(path):
+    """The table rows of a document that open with an ID, as {stage or None: {ID: [(line, cells)]}}."""
+    found = {}
+    if path.is_file():
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            m = ROW.match(line)
+            if m:
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                found.setdefault(m.group(1), {}).setdefault(m.group(2) + m.group(3), []).append((n, cells))
+    return found
+
+
+def parse_name_status(raw):
+    """{path: status} from `git diff --name-status -z` output; a rename's old path is skipped."""
+    changed, tokens, i = {}, raw.split("\0"), 0
+    while i < len(tokens) and tokens[i]:
+        status, i = tokens[i], i + 1
+        if status[0] in "RC":
+            i += 1
+        changed[tokens[i]], i = status, i + 1
+    return changed
+
+
+def pending(root):
+    """Everything that differs from HEAD, files not yet tracked included."""
+    if git(root, "rev-parse", "--verify", "HEAD").strip():
+        changed = parse_name_status(git(root, "diff", "--name-status", "-z", "HEAD", "--"))
+    else:
+        changed = {}
+    for path in git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0"):
+        if path:
+            changed.setdefault(path, "A")
+    return changed
+
+
+def commit(sha):
+    return parse_name_status(git(ROOT, "diff-tree", "--no-commit-id", "--name-status", "-z", "-r", sha))
+
+
+def check_records(root):
+    """S, P and N, on the documents as they stand."""
+    every = {}  # stage name -> its K IDs, for a change that names another stage's constraint
+    tables = []
+    for stage in stages(root):
+        k, c, r = (rows(stage / "design" / name) for name in ("constraints.md", "choices.md", "rationale.md"))
+        every[stage.name] = {id_ for ids in k.values() for id_ in ids}
+        tables.append((stage, k, c, r))
+    for stage, k, c, r in tables:
+        for rel in DOCS:
+            if not (stage / rel).is_file():
+                note(stage.name, "S", f"{rel} is missing")
+        for path in untraced(stage):
+            note(stage.name, "T", f"{path} is in runtime/ and no row of log.md names it")
+        for name, table in (("constraints.md", k), ("choices.md", c), ("rationale.md", r)):
+            for owner, ids in table.items():
+                if owner and name == "rationale.md":
+                    note(stage.name, "P", f"rationale.md: {owner}/ is not a key here; name that stage's constraint in the Changes column of a choice")
+                for id_, hits in ids.items():
+                    if len(hits) > 1:
+                        note(stage.name, "P", f"{name}: {id_} appears on lines " + ", ".join(str(n) for n, _ in hits))
+        own = r.get(None, {})
+        for name, table in (("constraints.md", k), ("choices.md", c)):
+            for id_ in table.get(None, {}):
+                if id_ not in own:
+                    note(stage.name, "P", f"{name}: {id_} has no row in rationale.md")
+        for id_ in own:
+            if id_ not in k.get(None, {}) and id_ not in c.get(None, {}):
+                note(stage.name, "P", f"rationale.md: {id_} matches no constraint and no choice")
+        for id_, hits in c.get(None, {}).items():
+            for n, cells in hits:
+                if len(cells) > 2 and cells[2].lower() == "change":
+                    refs = REF.findall(cells[-1])
+                    if not refs:
+                        note(stage.name, "N", f"choices.md, line {n}: {id_} is a change and names no constraint")
+                    for owner, num in refs:
+                        where = owner or stage.name
+                        if f"K{num}" not in every.get(where, set()):
+                            note(stage.name, "N", f"choices.md, line {n}: {where}/K{num} does not exist")
+
+
+def is_film(path):
+    """A file of the film: the root, a composition, an asset, or a stage's feature."""
+    if path == "index.html" or path.startswith(("compositions/", "assets/")):
+        return True
+    m = re.match(r"stages/stage\d+/(.*)", path)
+    return bool(m) and not m.group(1).startswith(("design/", "runtime/", "probes/", "snapshots/"))
+
+
+def untraced(stage):
+    """Files under runtime/, but log.md, that no row of log.md names."""
+    log = stage / "runtime" / "log.md"
+    text = log.read_text(encoding="utf-8") if log.is_file() else ""
+    return [p.relative_to(stage).as_posix() for p in sorted((stage / "runtime").rglob("*"))
+            if p.is_file() and p.name != "log.md" and p.name not in text]
+
+
+def check_change(changed, label):
+    """A and B, on one change: {path: status}."""
+    for path, status in changed.items():
+        m = re.fullmatch(r"stages/(stage\d+)/design/constraints\.md", path)
+        if m and status != "A":  # first written, its rows are read by P
+            for rel in ("design/choices.md", "design/rationale.md"):
+                if f"stages/{m.group(1)}/{rel}" not in changed:
+                    note(m.group(1), "A", f"{label}: constraints.md is changed without {rel}")
+    for path in changed:
+        m = re.fullmatch(r"stages/(stage\d+)/runtime/(.+)", path)
+        if not m or m.group(2) == "log.md" or f"stages/{m.group(1)}/runtime/log.md" in changed:
+            continue
+        # pending: a file no row names is already reported on the tree
+        if label == "pending" and f"runtime/{m.group(2)}" in untraced(ROOT / "stages" / m.group(1)):
+            continue
+        note(m.group(1), "T", f"{label}: {path} is changed and runtime/log.md is not")
+    if any(is_film(p) for p in changed):
+        if not any(re.fullmatch(r"stages/stage\d+/runtime/log\.md", p) for p in changed):
+            note("film", "B", f"{label}: a file of the film is changed and no runtime/log.md is")
+
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--range", help="check each commit from A to B, instead of the pending change")
+ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
+ap.add_argument("--strict", action="store_true", help="exit 1 on a finding")
+a = ap.parse_args()
+ROOT = a.root.resolve()
+
+check_records(ROOT)
+if a.range:
+    for sha in git(ROOT, "rev-list", "--no-merges", a.range).split():
+        check_change(commit(sha), sha[:9])
+else:
+    check_change(pending(ROOT), "pending")
+
+for line in findings:
+    print(line)
+print(f"stage check: {len(findings)} finding{'s' if len(findings) != 1 else ''}")
+sys.exit(1 if a.strict and findings else 0)

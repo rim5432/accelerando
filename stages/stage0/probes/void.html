@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 0 probe · the void</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #void {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-void"
+      data-start="0"
+      data-duration="2"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas
+        id="void"
+        class="clip"
+        data-start="0"
+        data-duration="2"
+        data-track-index="0"
+        width="1080"
+        height="1920"
+      ></canvas>
+    </div>
+    <script>
+      // Stage 0 probe: the void layer alone. 300 stars in three depth bands, drawn on a 2D canvas
+      // as segments along their motion (the film's shutter smear). The time source is a paused GSAP
+      // timeline; the hf-seek counter tells whether the runtime also dispatches seeks here.
+      const cv = document.getElementById("void");
+      const ctx = cv.getContext("2d");
+      const W = 1080,
+        H = 1920,
+        SHUTTER = 0.43 / 30;
+      let seed = 1950;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const BANDS = [
+        [120, 1.2, 0.5],
+        [100, 2.2, 0.8],
+        [80, 3.6, 1.0],
+      ]; // count, width, speed by depth
+      const stars = [];
+      for (const [n, r, k] of BANDS)
+        for (let i = 0; i < n; i++) stars.push({ x: rnd() * W, y: rnd() * H, r, k });
+      const at = (s, t) => [s.x, (((s.y + s.k * 400 * t) % H) + H) % H];
+      let nSeek = 0,
+        nTl = 0;
+
+      function draw(t) {
+        nTl++;
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, W, H);
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#fff";
+        for (const s of stars) {
+          const [x0, y0] = at(s, t - SHUTTER),
+            [x1, y1] = at(s, t);
+          if (Math.abs(y1 - y0) > 40) continue; // wrapped across the edge
+          ctx.globalAlpha = 0.35 + 0.25 * s.k;
+          ctx.lineWidth = s.r;
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#f33";
+        ctx.font = "28px monospace";
+        ctx.fillText("t=" + t.toFixed(3) + "  hf-seek:" + nSeek + "  timeline:" + nTl, 24, 60);
+      }
+      window.addEventListener("hf-seek", () => {
+        nSeek++;
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, onUpdate: () => draw(tl.time()) });
+      tl.to({}, { duration: 2 }, 0);
+      window.__timelines["probe-void"] = tl;
+      draw(0);
+    </script>
+  </body>
+</html>

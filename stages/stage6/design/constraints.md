@@ -1,0 +1,50 @@
+# Stage 6 · Constraints
+
+*In force* is what this stage builds under. *Hands on* is what the stages after it build on,
+written as the stage closes. A row is a command and a path, with the way it is checked. Why
+each row holds is in [`rationale.md`](rationale.md), under the same ID.
+
+A row is changed as [`roadmap.md`](../../roadmap.md) says: corrected here, and recorded in
+[`choices.md`](choices.md) as a *change* that names it.
+
+The film's definition — the spine, the target format, and that nothing captured from the
+reference ships — is in [`AGENTS.md`](../../../AGENTS.md) and is not repeated here.
+
+## In force while the stage is built
+
+The rows the stages before handed on are cited as `stage0/K1`; the rest are this stage's own.
+
+| ID | Constraint | Check |
+|---|---|---|
+| stage0/K1 | `index.html` is the target format | A rendered second probes as 1080 × 1920 at 30 fps |
+| stage0/K2 | Every frame is computed from its time alone | The seek test, across the seam |
+| stage0/K3 | Every layer reads one timing table | A change to one row moves every layer's frames |
+| stage0/K5 | Nothing captured from the reference is used | The grep of the row, run on this stage's folder |
+| stage1/K7 | Every node built is a row of the node table | Each marker on the curve is a node's |
+| stage1/K8 | Every time a layer reads is the output of the clock | A search of the table for a literal duration is empty |
+| stage1/K10 | The look is `frame.md` | The gate sets the frame's stills beside `frame.md` |
+| stage2/K3 | One function writes the camera's transform | A search of this stage's code for another writer is empty |
+| stage2/K5 | The beam's head is a projected point of the 3D scene, and the beam does not leave the frame between scenes | A strip across the rewind and across the credit |
+| stage2/K6 | The HUD never receives a transform, and is never smeared | The search of the tweens, run on this stage's code |
+| stage2/K13 | The handoff from line to curve is proven on stand-in content | The reveal builds on that probe |
+| stage3/K11 | No scene scales by more than ×1.4 inside itself, unless the design gives it more. The design gives the reveal and the dive more, and says how much | The zoom of the frame's frames beside what the design gives |
+| stage5/K9 | The days' mechanisms are used, and none is rebuilt: the fly-through camera, the exposure on one object, the dive | No task of the plan rebuilds one |
+| stage5/K10 | The voxel world is one system, and the frame uses it and builds none | No task of the plan builds terrain |
+| K1 | The opening shot — the loop's landing — is built here, with the travel that lands in it, and in no stage before | A search of the plans of stages 2 to 5 for the opening finds none but a reference to this stage |
+| K2 | One camera path crosses the seam: the last frames and the first are poses of one function of time | The path's function is one, and it is read on both sides of the seam |
+| K3 | The last frame continues into the first in position and in speed | The last four frames against the first four differ by no more than the opening's own neighbouring pairs, measured as `stars.csv` measures the reference's |
+| K4 | The HUD is on neither side of the seam | The ink of the three fields is zero on the frames on both sides |
+| K5 | At the handoff the line's place, angle and glow are continuous | The frame before and the frame after it, set beside each other: the line differs by no more than the motion between neighbouring frames |
+| K6 | Every place the head parked can be found on the curve: a marker to a node, at the node's place | The reveal's still beside the table of the nodes' places |
+| K7 | The curve is held still for about two seconds, with nothing moving | Consecutive frames in the hold differ by less than the reference's own still hold in mean luma |
+| K8 | The credit is ours: our line, and a name for what made the film that is true of us | The credit's strings appear in no file under `reference/` |
+| K9 | What hangs under the island is the design's answer, written in the opening's block of `STORYBOARD.md` | The block names it |
+
+## Hands on
+
+_Drafted with the design; confirmed, corrected or added to as the stage closes._
+
+| ID | Constraint | Check |
+|---|---|---|
+| K10 | The film runs from its first frame to its last and back: the seam is measured on frames kept under `runtime/` | The log names the frames and the measure |
+| K11 | The curve is an object of the 3D scene, at the path its task names, and no later pass moves a point of it | A commit of a later stage that touches the path is a change to this row |

@@ -1,0 +1,21 @@
+# Stage 7 · Choices
+
+One row per decision, in order, newest last:
+
+- a *choice*;
+- a *change* to a constraint, naming its ID — a later stage writes an earlier stage's as
+  `stage0/K3`;
+- a *debt*: what the stage leaves undone, and the stage that pays it;
+- a *system* row: a change to [`roadmap.md`](../../roadmap.md) made while this stage was open.
+
+Why each was taken is in [`rationale.md`](rationale.md), under the same ID.
+
+The rows below were taken in writing the stage's design, before it opened. Each is confirmed,
+changed or dropped when the stage opens, and a change is a row of its own.
+
+| ID | Date | Kind | The question | What was on the table | Taken | Changes |
+|---|---|---|---|---|---|---|
+| C1 | 2026-11-26 | choice | What the stage builds | Nothing: it finds and fixes; the changes of scene and the gates, built here | Nothing. Each act built its own boundaries, and the frame built the loop | `constraints.md` · K1 |
+| C2 | 2026-11-26 | choice | How the film is looked at | With the sound; with the sound off, one lens to a viewing | With the sound off. The sound bed never stops, and it carries a viewer over a cut the picture has made | `constraints.md` · K5 |
+| C3 | 2026-11-26 | choice | Whether the stage comes before or after the frame | Before it, on the film up to its last node; after it, with the loop as one more seam | After it | [`roadmap.md`](../../roadmap.md) · *The order* |
+| C4 | 2026-11-26 | choice | How a defect is fixed | By easing over the seam; in what stands — the node's choreography, or the row of the table | In what stands. An ease over a seam is a dissolve, and a dissolve is the thing the stage is looking for | `constraints.md` · K1 |

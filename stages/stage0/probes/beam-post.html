@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 0 probe · the beam, the post and the HUD</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        font-family: sans-serif;
+      }
+
+      #beam {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+
+      #head {
+        filter: drop-shadow(0 0 14px rgb(255 68 68 / 85%));
+      }
+
+      #panel {
+        position: absolute;
+        left: 140px;
+        top: 820px;
+        width: 800px;
+        height: 420px;
+        border-radius: 28px;
+        border: 2px solid rgb(255 255 255 / 50%);
+        background: rgb(20 24 40 / 55%);
+        padding: 36px;
+        font-size: 34px;
+        line-height: 1.5;
+      }
+
+      #hud {
+        position: absolute;
+        left: 0;
+        top: 180px;
+        width: 1080px;
+        text-align: center;
+      }
+
+      #date {
+        font: 64px monospace;
+        letter-spacing: 0.1em;
+        text-shadow: 0 0 6px rgb(255 255 255 / 25%);
+      }
+
+      #title {
+        margin-top: 40px;
+        font-size: 76px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        overflow: hidden;
+      }
+
+      #title span {
+        display: inline-block;
+      }
+
+      #sub {
+        margin-top: 28px;
+        font-size: 40px;
+        font-weight: 300;
+        color: #bbb;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-beam-post"
+      data-start="0"
+      data-duration="2"
+      data-width="1080"
+      data-height="1920"
+    >
+      <svg
+        id="beam"
+        class="clip"
+        data-start="0"
+        data-duration="2"
+        data-track-index="1"
+        viewBox="0 0 1080 1920"
+        width="1080"
+        height="1920"
+      >
+        <defs>
+          <linearGradient id="line" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset="1" stop-color="#f7a" />
+          </linearGradient>
+          <radialGradient id="halo">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset="0.25" stop-color="#f44" stop-opacity="0.8" />
+            <stop offset="1" stop-color="#f00" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <line
+          id="beam-line"
+          x1="540"
+          y1="1920"
+          x2="540"
+          y2="900"
+          stroke="url(#line)"
+          stroke-width="3"
+        />
+        <g id="head">
+          <circle cx="540" cy="900" r="34" fill="url(#halo)" />
+          <circle cx="540" cy="900" r="6" fill="#fff" />
+        </g>
+      </svg>
+      <div id="panel" class="clip" data-start="0" data-duration="2" data-track-index="2">
+        A device arrives out of focus and pulls in. Depth of field is a CSS blur on the element; the
+        beam's glow is a drop shadow on its head; the HUD's is a text shadow.
+      </div>
+      <div id="hud" class="clip" data-start="0" data-duration="2" data-track-index="3">
+        <div id="date">1958</div>
+        <div id="title">
+          <span>P</span><span>e</span><span>r</span><span>c</span><span>e</span><span>p</span
+          ><span>t</span><span>r</span><span>o</span><span>n</span>
+        </div>
+        <div id="sub">A neural network that learns</div>
+      </div>
+    </div>
+    <script>
+      // Stage 0 probe: the beam, the post and the HUD, with no 3D under them. It prices what the
+      // film does per element: a blur that pulls into focus, a glow on the head, a title that
+      // decodes one glyph a frame.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#head", { y: 620 }, { y: -200, duration: 2, ease: "none" }, 0)
+        .fromTo(
+          "#beam-line",
+          { attr: { y2: 1520 } },
+          { attr: { y2: 700 }, duration: 2, ease: "none" },
+          0,
+        )
+        .fromTo(
+          "#panel",
+          { filter: "blur(14px)", opacity: 0.4, y: 120 },
+          { filter: "blur(0px)", opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+          0.2,
+        )
+        .fromTo(
+          "#title span",
+          { yPercent: 110, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.08, stagger: 1 / 30 },
+          0.5,
+        )
+        .fromTo("#sub", { opacity: 0 }, { opacity: 1, duration: 0.13 }, 0.85);
+      window.__timelines["probe-beam-post"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

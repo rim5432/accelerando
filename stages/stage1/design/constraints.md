@@ -1,0 +1,38 @@
+# Stage 1 · Constraints
+
+*In force* is what this stage builds under. *Hands on* is what the stages after it build on,
+written as the stage closes. A row is a command and a path, with the way it is checked. Why
+each row holds is in [`rationale.md`](rationale.md), under the same ID.
+
+A row is changed as [`roadmap.md`](../../roadmap.md) says: corrected here, and recorded in
+[`choices.md`](choices.md) as a *change* that names it.
+
+The film's definition — the spine, the target format, and that nothing captured from the
+reference ships — is in [`AGENTS.md`](../../../AGENTS.md) and is not repeated here.
+
+## In force while the stage is built
+
+The rows the stage before handed on are cited as `stage0/K1`; the rest are this stage's own.
+
+| ID | Constraint | Check |
+|---|---|---|
+| stage0/K1 | The film is the target format: 1080 × 1920, 30 fps, 91.3 s | The windows the design shows add up to 91.3 s |
+| stage0/K5 | Nothing captured from the reference is used. Our copy, our credit and our claims are ours, and a string of the reference's is quoted only as the reference's | A search of the design files for the reference's strings finds each one marked as the reference's |
+| K1 | Every window of our film is generated. The node table carries dates and no durations: each window is the output of the clock — the curve, the speed law and the grid — and of nothing else | A search of the node table for a duration column is empty; the clock, worked by hand on three nodes, gives the windows the storyboard shows |
+| K2 | Every node answers its four questions in writing: what it claims; what verb its device performs; why the camera looks as it does; how it joins its neighbours | The node's block in `STORYBOARD.md` has the four fields filled |
+| K3 | Each node is first written as the original's design, then marked kept, changed or replaced | The node's block carries one of the three marks |
+| K4 | No decision rests on an open question of the reference or on a capability stage 0 did not prove | Each row of `choices.md` names its evidence: a file under `reference/` that is not its open questions, or a row of stage 0's log. Where there is neither, the row says *match later* or *depart now* |
+| K5 | Every departure from the reference is written where a verifier will look: the node's block, the brief, or `choices.md` | [`rebuild-verify.md`](../../../agents/guides/rebuild-verify.md), step 2, finds each one |
+| K6 | The design writes no code and mounts nothing in `index.html` | The stage's commits touch none of `index.html`, `compositions/`, `assets/` or a stage's features |
+
+## Hands on
+
+_Drafted with the design; confirmed, corrected or added to as the stage closes._
+
+| ID | Constraint | Check |
+|---|---|---|
+| K7 | Every node a stage builds is a row of the node table: `BRIEF.md` and `STORYBOARD.md`, at the root | A node built that is not a row is a change to this row |
+| K8 | Every time a layer reads is the output of the clock, as the front matter of `STORYBOARD.md` specifies it | A search of the generated table for a literal duration is empty |
+| K9 | The acts, their batches, the slice's two nodes and each stage's hardest move are as the table of [`roadmap.md`](../../roadmap.md) says | The plan of each stage after this one names a batch of that table, and no other |
+| K10 | The look every composition reads is `frame.md`: the palette, light as meaning, one lighting model to a material family, and type as files that ship | At a gate, a composition that sets a colour, a light or a face not named there does not pass |
+| K11 | Every sound event is a line of the event map in the front matter of `STORYBOARD.md`: the moment, and what it marks | A sound that has no line is not placed |

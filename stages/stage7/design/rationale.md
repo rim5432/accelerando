@@ -1,0 +1,23 @@
+# Stage 7 · Rationale
+
+Why each constraint holds and each choice was made, seen from the viewpoint it answers to: a
+property of the spine, a dependency between the layers, the content's structure, or a lens of one
+of the [seats](../../../agents/README.md). Plain cause and effect. The order of the work is in the
+Git history and the numbers are in [`log.md`](../runtime/log.md); neither is repeated here.
+
+This page answers to the macro plan — [`roadmap.md`](../../roadmap.md) and
+[`plan.md`](plan.md). Where it disagrees with either, one of them is corrected, and the correction
+is a row in [`choices.md`](choices.md).
+
+| ID | Seen from | Because |
+|---|---|---|
+| K1 | Spine 1, *one take*; [`camera.md`](../../../reference/08_notes/camera.md), *For our rebuild*, 7 | An ease added over a seam is a dissolve, and a dissolve is what this stage is looking for. A step that drifts belongs to the node that plays it or to the row that times it, and it is there that it is fixed. |
+| K2 | [`tracks.md`](../../../reference/07_timeline/tracks.md), § 3 | The viewer learns the frame of a change once and reads it faster each time. A change that keeps another frame is read as another thing happening. |
+| K3 | [`rhythm.md`](../../../reference/07_timeline/rhythm.md), § 4 | The hit at a change of scene is the music's own accent, and it lands with the arrival. A late arrival lands after its hit, and the frame is heard as a mistake. |
+| K4 | [`rebuild-scene.md`](../../../agents/guides/rebuild-scene.md), its questions on motion; [`camera.md`](../../../reference/08_notes/camera.md), § 3 | A scene that settles before the next one begins reads as a cut, however smooth each half is on its own. |
+| K5 | The [motion & camera seat](../../../agents/seats/motion.md) | The bed never stops, and it carries a viewer over a cut the picture has made. The picture has to be found without it. |
+| K6 | Spine 1, *one take* | It is the property the whole stage is for, and it holds only of the joined film. |
+| C1 | The film's construction | The boundaries were built each with the node that enters by it, and the loop with the frame. Built again here, each is a second version of a thing that stands. |
+| C2 | K5 | As K5. |
+| C3 | [`roadmap.md`](../../roadmap.md), *Why the seams are a stage* | The loop is the last seam. A stage that ends before it checks every seam but the one a viewer sees twice. |
+| C4 | K1 | As K1. |
