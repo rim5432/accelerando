@@ -1,6 +1,6 @@
 # Source
 
-- Title: AI 的 76 年，91 秒一镜到底。 画面由 Opus5.5 编写的代码实时渲染。迭代完善了几轮，一天内完成的视频制作
+- Title (translated): "76 Years of AI — 91 seconds, one continuous take. Frames rendered in real time by code written by Opus 5.5; a few iteration rounds, finished in one day."
 - UP: X-vision (space id 3493095106677531)
 - Short link: https://b23.tv/N5ulSkQ → https://www.bilibili.com/video/BV1xSa76yE1C
 - Published: 2026-09-29 12:35:01 +08:00

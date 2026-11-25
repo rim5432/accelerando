@@ -12,6 +12,6 @@ for p in fs:
     g2=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)
     d = float(np.mean(np.abs(g2.astype(int)-prev)))/255 if prev is not None else 0
     prev=g2.astype(int)
-    # 文字带亮度：上1/3 与 中部
+    # brightness of the text band: top third vs middle third
     top=g2[:im.shape[0]//3].mean(); mid=g2[im.shape[0]//3:2*im.shape[0]//3].mean()
     print(f"{t:3d} {rx:4d} {ry:4d} {len(xs):6d} {d:.3f} {g2.mean():5.1f} {top:5.1f} {mid:5.1f}")

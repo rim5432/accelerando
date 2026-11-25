@@ -1,0 +1,3 @@
+# Regenerable in ~20 s: python 09_scripts/audio_split.py ../00_source/original.mp4 .
+mix.wav
+stems/*.wav

@@ -12,7 +12,7 @@ for p in sorted(glob.glob('frames/*.jpg')):
             items.append({'t':txt,'y':int(min(ys)),'x':int(min(q[0] for q in box)),'s':round(float(score),2)})
     out.append({'sec':t,'items':items})
 json.dump(out, open('ocr.json','w'), ensure_ascii=False, indent=1)
-# 打印按时间轴的文本
+# print text in timeline order
 for o in out:
     if o['items']:
         print(o['sec'], '|', ' // '.join(f"{i['t']}({i['s']})" for i in sorted(o['items'], key=lambda z:z['y'])))
