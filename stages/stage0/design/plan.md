@@ -65,7 +65,7 @@ Follows `/hyperframes-cli`.
 
 ### T3 · The device — a lit solid, a field of instanced boxes, a particle cloud; and the camera over them
 
-Probe: [`probes/device.html`](../probes/device.html). Written: its three loads, at one load each.
+Probe: [`probes/device/index.html`](../probes/device/index.html). Written: its three loads, at one load each.
 Not written: the two larger loads of T3.2, and the camera's moves of T3.7. No line has run.
 Follows `/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
 
@@ -91,7 +91,7 @@ Follows `/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
 
 ### T5 · The two effects the stack does not ship — a shutter on the 3D canvas, and a blur by depth; and what a layer wears — a focus pull on an arriving device; a white-out
 
-Probe: [`probes/beam-post.html`](../probes/beam-post.html), its panel part: the pull is written, on
+Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its panel part: the pull is written, on
 the stack's CSS blur. The shutter, the blur by depth and the white-out are not probed. No line has
 run. Follows `/hyperframes-animation`, and the package's own text, `npx hyperframes docs
 motion-blur`.
@@ -117,7 +117,7 @@ motion-blur`.
 
 ### T2 · The void — a star field in depth, moving, drawn with the shutter smear
 
-Probe: [`probes/void.html`](../probes/void.html), written; its lines have not run. Follows
+Probe: [`probes/void/index.html`](../probes/void/index.html), written; its lines have not run. Follows
 `/hyperframes-core` and `/hyperframes-animation` (runtime adapters).
 
 - **T2.1** Built at 1080 × 1920 with a stand-in load: 300 stars in three depth bands — the
@@ -130,7 +130,7 @@ Probe: [`probes/void.html`](../probes/void.html), written; its lines have not ru
 
 ### T4 · The beam — a line, a glowing head, a travel with its smear, above the 3D and below the HUD
 
-Probe: [`probes/beam-post.html`](../probes/beam-post.html), its beam part. Written: the line, the
+Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its beam part. Written: the line, the
 head and its glow. Not written: the capsule of T4.1, and the 3D scene under them. No line has run.
 Follows `/hyperframes-animation` and `/hyperframes-keyframes`.
 
@@ -141,7 +141,7 @@ Follows `/hyperframes-animation` and `/hyperframes-keyframes`.
 
 ### T6 · The HUD — text in a font that ships with the project, sought in the middle of its motion
 
-Probe: [`probes/beam-post.html`](../probes/beam-post.html), its HUD part. Written: the title's
+Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its HUD part. Written: the title's
 decode, in the system fonts. Not written: the date's per-digit reels of T6.2; and T6.1 is not met
 by it. No line has run. Follows `/hyperframes-creative` (typography) and `/hyperframes-core`.
 
