@@ -60,6 +60,21 @@ npx hyperframes docs <topic> # reference docs in terminal
 
 > **Pinned CLI version.** These scripts pin an exact `hyperframes@X.Y.Z` so this project re-renders identically over time. Weeks later that pin lags fixes shipped since. To move up: `npx hyperframes@latest upgrade --project . --check` (shows the delta), then `npx hyperframes@latest upgrade --project .` to rewrite the pins. Always unpinned — the pinned script re-runs the old version against itself.
 
+## Machine notes (Windows)
+
+Env for check/render/preview is not persisted machine-wide — set it per session
+by dot-sourcing the helper before any HyperFrames command:
+
+```powershell
+. .\tools\env.ps1
+```
+
+- Browser: no Chrome/chrome-headless-shell is installed here. Without
+  `HYPERFRAMES_BROWSER_PATH` the CLI downloads Chrome and hangs offline; the
+  helper points it at the local Edge (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`),
+  which the CLI accepts.
+- ffmpeg/ffprobe: `C:\Users\35247\AppData\Local\ffbin`, not on PATH (helper prepends it).
+
 ## Documentation
 
 **For quick reference**, use the local CLI docs command (no network required):
