@@ -18,7 +18,7 @@ effects land exactly on segment changes. To rebuild the rhythm you need both, se
 5. onset envelope autocorrelation → tempo estimate; silence and transient events →
    `events.json`.
 
-Run: `python 09_scripts/audio_split.py "../00_source/original.mp4" "." <ffmpeg.exe>`
+Run from this folder: `python ../09_scripts/audio_split.py "../00_source/original.mp4" "." <ffmpeg.exe>`
 
 ## What it measures
 

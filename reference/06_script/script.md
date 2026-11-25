@@ -2,7 +2,7 @@
 
 Reverse-engineered screenplay for the reference film. Times are seconds from the first frame
 at 30 fps; `1 s = 30 frames`. All copy is the English rendering of the on-screen text — the
-original Chinese strings survive only as OCR output in `../02_ocr/ocr_text.json`.
+original Chinese strings survive only as OCR output in `../02_ocr/ocr_text.csv`.
 
 ## Format
 
