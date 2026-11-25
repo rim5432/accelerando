@@ -1,0 +1,21 @@
+idx,t0,t1,sec_len,year,node,title,hud_sub,device,verb,claim
+0,0.0,2.5,2.5,2026,world,World,,voxel-archipelago,endpoint first,a generated world shown before its history
+1,2.5,4.5,2.0,195x,rewind,Rewind,,beam-rewind,reverse flight,time travel back to the origin
+2,4.5,7.5,3.0,1958,perceptron,Perceptron,A neural network that learns from its own mistakes,neuron-fan,fan unfolds from beam tip,learning drawn as structure
+3,8.0,10.5,2.5,1997,deep-blue,Deep Blue,A computer beats the world chess champion for the first time,chess-board-tilt,board tilted as a plane,machine wins our own game
+4,11.0,13.0,2.0,2012,alexnet,AlexNet,Neural networks learn to see — the deep learning era begins,floating-labels,labels float at depth,seeing becomes naming
+5,13.5,16.5,3.0,2016,alphago,AlphaGo,Beats Lee Sedol 4:1; move 37 stuns the Go world,go-board-roll,board rolls under camera,the rulebook flips
+6,17.5,19.5,2.0,2017,transformer,Transformer,The attention architecture — the common foundation of today's models,grid-dome,dome seen edge-on,foundation as load-bearing form
+7,20.0,21.8,1.8,2020,gpt3,GPT-3,175 billion parameters: bigger models stronger abilities,slab-stack,slabs stacked vertically,scale becomes physical
+8,22.0,25.5,3.5,2022.11,chatgpt,ChatGPT,Anyone can talk to AI; 100M users in two months,chat-panel,panel holds still,the interface is the news
+9,26.0,30.0,4.0,2023.08,compute-race,Compute Race,Tens of thousands of GPUs wired into one supercomputer,gpu-ring,60 deg down-angle orbit,machine becomes a field
+10,31.0,34.5,3.5,2024.10,alphafold,AlphaFold,AI predicts protein structures; Nobel Prize in Chemistry,ribbon-helix,ribbon tracked through the helix,the artifact is the proof
+11,35.0,40.5,5.5,2025.01,reasoning,Reasoning,Thinks before answering and catches its own errors,search-tree,node ticks up the tree,search plus backtrack performed
+12,41.5,47.5,6.0,2025.07,imo-gold,IMO Gold,AI reaches gold-medal level at the International Math Olympiad,geometry-2d,static 2D linework,back to paper: this is the math
+13,48.0,54.5,6.5,2026.02-04,self-build,Self-Building,New models help debug their own training and deployment,wireframe-iterate,polyhedron resolves to sphere,subject and object swap
+14,55.0,57.5,2.5,2026.06,prompt,One Prompt,One prompt generates a playable block world,prompt-typing,prompt typed at centre,cause compressed to one line
+15,58.0,65.0,7.0,2026.06,world-bright,World,same copy on bright sky,voxel-world-bright,low fast surface glide,white flash is the act of generation
+16,65.5,79.0,13.5,2026.09,navier,Navier-Stokes,One of the Millennium Problems: AI delivers a proof pending peer review,formula-pointcloud-orb,near-static / cloud condenses,peer review performed as a countdown
+17,79.5,83.0,3.5,2026.09.27,credit,Credit,Frames rendered in real time by code written by Claude Opus 5.5 — by YZ,beam-rest,locked frame,self-reference: the only evidence layer
+18,83.5,89.5,6.0,,axis-recall,Axis,1950 / 1970 / 1990 / 2010 / 2026,curve-reveal,continuous pull-back,76 years compressed into one curve
+19,90.0,91.3,1.3,2026,loop,World,,voxel-archipelago,angle matched to SC 01,the curve's end is the start
