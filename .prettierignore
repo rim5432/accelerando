@@ -1,0 +1,18 @@
+# The reference: evidence and data, never reformatted
+reference/
+
+# What runs produced
+.hyperframes/
+renders/
+stages/**/runtime/
+
+# Written by npm
+node_modules/
+package-lock.json
+
+# Left as written: prose and tables, and the scripts outside the web stack
+*.md
+*.py
+*.ps1
+*.sh
+*.txt
