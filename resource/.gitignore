@@ -1,0 +1,5 @@
+# Licensed capture: keep out of git, regenerate per 00_source/source.md
+00_source/original.mp4
+
+# Regenerable: 07_scripts/extract_frames.sh
+01_frames/1fps/
