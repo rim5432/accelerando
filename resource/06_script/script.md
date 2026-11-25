@@ -53,7 +53,7 @@ rendered by code written by the model it just described.
 - ACTION: a chessboard presented as a tilted plane in space; pieces at rest; star stream
   behind it.
 - CAM: glide over the board, perspective strongly compressed.
-- SOUND: two transients (12.1 not yet — this scene carries its own whoosh).
+- SOUND: one board-settle transient under the bed.
 - TRANS: push.
 
 ### SC 05 · 11.0–13.0 · ALEXNET (2012)
@@ -167,7 +167,7 @@ rendered by code written by the model it just described.
 - ACTION: the equation floats left of the beam; then a point cloud condenses into a bright
   orb; right side lists `GPT-6 Astra`, `Gemini 3.8 Flash`; the date ticks `.08 → .12 → .15 →
   .19 → .22 → .25 → .27`; `Lean` and `Proof complete` appear last.
--PROBLEM: this is the longest segment (13.5 s) because the curve is near vertical here — the
+- NOTE: this is the longest segment (13.5 s) because the curve is near vertical here — the
   time unit has collapsed from years to days.
 - CAM: almost no motion; the only movement is the cloud condensing and the date counter.
 - SOUND: bed, dense ticks 69.4, 72.1, 73.2, 74.3.
