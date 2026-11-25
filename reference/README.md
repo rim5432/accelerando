@@ -1,10 +1,10 @@
-# resource/ — video reverse-engineering archive
+# reference/ — video reverse-engineering archive
 
 Everything measured, extracted or written about the reference film lives here. This folder is
 evidence and specification; the composition code consumes `07_timeline/` only.
 
 ```
-resource/
+reference/
   00_source/    capture + probe + provenance    original.mp4, probe.json, source.md
   01_frames/    frame extraction                 1fps/ (001..091.jpg; 1 fps = 30 frames)
   02_ocr/       per-frame text                   ocr.json (boxes, scores), ocr_text.csv (sec,line,text)
