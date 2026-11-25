@@ -5,6 +5,10 @@
 ## Orientation
 
 - Two tracks; **you are on the rebuild track**.
+- **You are working inside a stage.** Every rebuild task is a line of the open stage's
+  `design/plan.md`, under its `design/constraints.md`. [`rebuild-stage.md`](rebuild-stage.md) says
+  where the task comes from, what it is under, where each record goes, and how it is committed; it
+  is read before this guide.
 - You are making our soundtrack. The reference's sound is off limits as material, and useful in
   exactly one way: as a map of *when* things happen.
 - The standard is in [`../seats/sound.md`](../seats/sound.md), half "On our film".
@@ -27,10 +31,13 @@ to feel like. Left open, the character is yours to choose, and to state.
 
 - [`reference/04_audio/README.md`](../../reference/04_audio/README.md), in full: what was measured,
   how, and the limits of the stems.
-- [`reference/04_audio/events.json`](../../reference/04_audio/events.json) — the transients, the
-  silences, the tempo. This list is on the true clock.
-- The sound section of [`reference/08_notes/RE-notes.md`](../../reference/08_notes/RE-notes.md), and
-  the sound line of each scene in
+- [`reference/04_audio/beat.json`](../../reference/04_audio/beat.json) — the pulse grid — and
+  [`onsets.csv`](../../reference/04_audio/onsets.csv) — every onset. Both are on the capture clock.
+- [`reference/07_timeline/rhythm.md`](../../reference/07_timeline/rhythm.md) — the sections of the
+  bed, and which picture events sit on the pulse.
+- The picture events a sound can mark: the node change and the gates in
+  [`reference/07_timeline/tracks.md`](../../reference/07_timeline/tracks.md), § 3 and § 5, and the
+  typed beats inside a scene in
   [`reference/06_script/script.md`](../../reference/06_script/script.md).
 
 *Enough when*, for each kind of change in the film, you can say what sound the original puts on it —
@@ -48,8 +55,8 @@ Our effects land on *our* boundaries, so the map to sync to is our picture's:
 - The scene blocks of `STORYBOARD.md`, for the typed beats and for the moments inside a scene that
   are ours.
 
-The sampled tables those windows were first read from do not keep the true clock; the note is in the
-reference README. Sync to the generated table, never to a time quoted in prose.
+Both tables are on the capture clock. A time quoted in prose is not a source: sync to
+`nodes.csv` and `beat.json`.
 
 ### 4 · The craft
 
@@ -66,6 +73,12 @@ reference README. Sync to the generated table, never to a time quoted in prose.
 - **The only silence is the last one.**
 - **A change of scene is announced by a transient**, not by a change of music.
 - **Each boundary and each typed beat has one identifiable sound**, on the same clock as the picture.
+
+The last two are ours, and the original does not do them. It has no sound that runs free: every
+onset sits on the pulse grid, the hit at a scene change is the music's own accent, landing with the
+arrival, and nothing marks a typed glyph ([`rhythm.md`](../../reference/07_timeline/rhythm.md)).
+Whether ours keeps a separate sound per boundary is a design decision, settled with the event map in
+the design stage's `plan.md`, when that stage opens.
 
 **Open**
 
@@ -87,5 +100,5 @@ the original's map are kept, and which are dropped.
   match them; the difference should be a choice.
 - **The event list against the boundary list.** Every boundary has a sound; every sound has a
   boundary.
-- **The bed across the flash and the dip.** These are where a bed is most easily broken.
+- **The bed across the flash and the white-out.** These are where a bed is most easily broken.
 - `npm run check`, clean.

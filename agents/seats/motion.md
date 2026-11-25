@@ -22,12 +22,13 @@ fade-in there, a title that drifts.
   orbiting, rolling, pushing, pulling back — and what stays fixed while the world moves under it?
 - **The HUD is the fixed point.** It holds still in screen space; everything else travels. That
   contrast is what tells the eye "one shot".
-- **The beam is the edit.** It persists, re-aims, recoils, and passes through devices. When it
-  moves, the film has cut.
-- **A change is announced.** Streaks, a flash, a dip. What tells the viewer that a moment has ended
-  before the next one is legible?
-- **Streaks are a measure of slope.** The steeper the place on the curve, the longer the streak and
-  the more vertical the rush.
+- **The beam is the edit.** It points at the device, it draws it, and it is what travels between
+  devices. When its head moves, the film has changed scene.
+- **A change is announced.** The odometer starts, the old device leaves, the old copy clears, the
+  title decodes. What tells the viewer that a moment has ended before the next one is legible?
+- **Streaks tell a move from a warp.** In the original the star dots themselves turn into rain when
+  the camera really climbs or falls. Between most scenes they hold still, and only a layer of
+  streaks is drawn while the devices swap.
 
 ## On the reference — the analyst
 
@@ -37,11 +38,14 @@ line of each scene.
 What good looks like:
 
 - Each scene has one camera verb, and what holds still is named along with it.
-- Each transition is one of the film's three — travel, the white flash, the black dip — and is
-  recorded as an interval.
-- Where the film is still is recorded as a fact, with its length. Stillness is rare here; it is not
-  assumed away.
-- A fast move is confirmed on exact-time stills. A sample a second apart cannot show it.
+- Each change of scene is the node change: its steps, each recorded as an interval
+  ([`tracks.md`](../../reference/07_timeline/tracks.md), § 3), and the star drift across its gap
+  ([`camera.md`](../../reference/08_notes/camera.md), § 3): in most changes the travel is an
+  overlay, not a camera move. Outside them stand the gates (§ 5).
+- Where the film is nearly still is recorded as a fact, with its length. The locked shots — the chat
+  panel, the geometry, the typed equation, the credit — are as much its grammar as the travels.
+- A fast move is confirmed on a frame-by-frame strip
+  ([`stills.py`](../../reference/09_scripts/stills.py)), not on stills a second apart.
 
 ## On our film — the animator
 
@@ -58,17 +62,18 @@ What good looks like:
 
 ## What drifts, and where the live truth is
 
-- **Camera values in the script.** They are estimates from sampled frames. A move shorter than a
-  sample is invisible in that evidence; it is confirmed on exact-time stills.
-- **When the flash and the dip happen, and how long they last.** Whether they have been measured is
-  for [`open-questions.md`](../../reference/08_notes/open-questions.md) to say, not this page.
+- **Camera values.** They are measured per frame in `reference/03_motion/camera.csv` and read in
+  [`camera.md`](../../reference/08_notes/camera.md). A row with low `inliers` there is noise, and a
+  move that looks odd is confirmed on a strip.
+- **The gates.** The original's are measured
+  ([`tracks.md`](../../reference/07_timeline/tracks.md), § 5). When ours happen is a decision.
 - **Which motion recipes exist.** The skill indexes change; they are read when they are needed.
 
 ## Traps
 
 - A crossfade or a wipe. The reference has neither.
-- Tweening between frames a second apart and calling the result the reference's motion. Fast exits
-  are hidden by the sample.
+- Reading motion off stills a second apart and calling the result the reference's motion. A fast
+  exit is hidden by the sample; a strip from `stills.py` shows it.
 - Spending a scene's motion in its first moment and then holding.
 - Letting the beam blink out between scenes.
 - Doing both halves in one pass — describing how the original moves and inventing how ours does, so

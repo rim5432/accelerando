@@ -53,21 +53,27 @@ What good looks like:
 
 1. [`reference/08_notes/RE-notes.md`](../../reference/08_notes/RE-notes.md), in full — the argument,
    the craft, and the rebuild deltas.
-2. [`reference/06_script/script.md`](../../reference/06_script/script.md) — its logline and its
-   continuity notes. The scenes themselves are the other seats' reading.
-3. [`reference/07_timeline/axis.md`](../../reference/07_timeline/axis.md) — why the curve is the
-   coordinate system.
-4. [`reference/08_notes/open-questions.md`](../../reference/08_notes/open-questions.md) — what is
+2. [`reference/07_timeline/tracks.md`](../../reference/07_timeline/tracks.md) — every track of
+   every scene side by side, and the node change.
+3. [`reference/06_script/script.md`](../../reference/06_script/script.md) — its overview of the
+   film and *The node change*. The scenes themselves are the other seats' reading.
+4. [`reference/07_timeline/axis.md`](../../reference/07_timeline/axis.md) — the clock: the year
+   odometer, and the curve it is revealed to ride.
+5. [`reference/08_notes/open-questions.md`](../../reference/08_notes/open-questions.md) — what is
    not known, so that nothing is built on it.
-5. Our files — `BRIEF.md` and `STORYBOARD.md` at the root — for what has already been decided.
-6. The "On our film" half of every handbook in [this folder](./) — the trade-offs that exist.
+6. Our files — `BRIEF.md` and `STORYBOARD.md` at the root — for what has already been decided.
+7. [`stages/`](../../stages/roadmap.md) — which stage the rebuild is in, and the plan and the
+   decisions of the open stage.
+8. The "On our film" half of every handbook in [this folder](./) — the trade-offs that exist.
 
 ## What drifts, and where the live truth is
 
 - **Decisions move house.** Before treating a note in `RE-notes.md` as a current decision, look at
   the root. Once `BRIEF.md` and `STORYBOARD.md` exist, decisions live there, not in the reference
-  notes.
-- **The rebuild deltas grow** with every review. Read the end of `RE-notes.md`, not a memory of it.
+  notes. Their reasons are in the `choices.md` and `rationale.md` of the stage that made them.
+- **The rebuild deltas grow** with every review. Read the end of `RE-notes.md`, not a memory of it,
+  until the design stage has moved them; after that, the departure lines in `STORYBOARD.md` and the
+  decisions under [`stages/`](../../stages/roadmap.md).
 - **What is unsettled about the reference** is listed in `open-questions.md`. A decision that rests
   on an open question is a guess with a stamp on it.
 

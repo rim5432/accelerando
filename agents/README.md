@@ -33,10 +33,19 @@ do its own files at the root: `STORYBOARD.md`, `frame.md`, `BRIEF.md`. Then:
   reference work to settle. It is not re-measured in the middle of a rebuild task, and it is not
   guessed.
 
+The rebuild track advances in stages, one at a time, in the order of
+[`stages/`](../stages/roadmap.md). The open stage's `plan.md` says what is in progress. What an
+earlier stage handed on is in that stage's `constraints.md`; a later stage that changes it writes
+the change in its own `choices.md` and its reason in its `rationale.md`. A stage says what is
+built, when and under which constraints; a guide says how to do one kind of task. A task in a
+content stage's plan names the guide it follows. The stage records are answerable for the quality
+of the build; the design files at the root, for the film's design.
+
 ## Guides — by task
 
 | The task | Guide |
 |---|---|
+| Any rebuild task: how it sits in a stage — where it comes from, what it is under, where its records go, how it is committed | [`guides/rebuild-stage.md`](guides/rebuild-stage.md) |
 | One scene of our film: its device, its motion and camera, its text | [`guides/rebuild-scene.md`](guides/rebuild-scene.md) |
 | How the whole film looks | [`guides/rebuild-look.md`](guides/rebuild-look.md) |
 | What every scene shares: the beam, the HUD system, the gates, the timeline | [`guides/rebuild-shared-layers.md`](guides/rebuild-shared-layers.md) |
@@ -77,10 +86,13 @@ files.
 - **A scene** — one moment of the film. The same unit is a *segment* in the timeline tables and a
   *frame* in HyperFrames' storyboard.
 - **A device** — the procedural object a scene is built around, which performs that scene's verb.
-- **The beam** — the red line that ignites each device and stands in for a cut.
+- **The beam** — the thin line with a red head that points at each device, draws it, and travels
+  between devices in place of a cut.
 - **The baseline** — what the original does in the place a task is about.
 - **Our files** — `BRIEF.md`, `STORYBOARD.md` and `frame.md` at the root, with `compositions/` and
-  `assets/`: our film, and the record of our decisions.
+  `assets/`: our film. The three documents are HyperFrames' design files at execution depth: they
+  answer to its design requirements, may name the stage and the task that build each part, and
+  leave how it was built to [`stages/`](../stages/roadmap.md).
 
 ## Editing these pages
 

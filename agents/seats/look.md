@@ -18,8 +18,8 @@ picture.
 ## The lens
 
 - **You see the film as a curve of light.** Dark is the thinking space. A lit object is a fact the
-  film wants you to touch. Blinding white is the act of generation. Ask what the brightness of a
-  moment *means* before asking what colour it is.
+  film wants you to touch. White marks a completion: the world seen whole, an answer found. Ask what
+  the brightness of a moment *means* before asking what colour it is.
 - **You separate design from capture.** A reduced-resolution download is structurally right and
   chromatically approximate. Compression is not a palette.
 - **You distrust a colour that nobody measured.** A value in a note is a recollection until a script
@@ -35,8 +35,9 @@ came from.
 What good looks like:
 
 - Every colour quoted for the original traces to a script that sampled it.
-- Brightness is taken from the brightness columns of the motion table, on the clock that table
-  keeps — not remembered from a sheet.
+- Brightness is taken from the light columns of
+  [`reference/03_motion/frames.csv`](../../reference/03_motion/frames.csv), one row per capture
+  frame — not remembered from a sheet.
 - Type is measured on exact-time stills: size, weight, tracking, and the anchors of the three
   fields.
 - Capture artefacts are named as what they are, and kept out of the values.
@@ -48,7 +49,7 @@ Decide how ours looks, and write it once.
 What good looks like:
 
 - The light curve of our version follows the reference's: dark where it is dark, lit where it
-  presents a device, white only at the act of generation.
+  presents a device, white only at the gates.
 - Materials behave in families: all wireframes share one line-weight logic, all voxels one lighting
   model, all tubes one self-lit finish.
 - The look is written in one design spec, read by every composition, and is not re-invented per

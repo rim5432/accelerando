@@ -7,6 +7,10 @@
 ## Orientation
 
 - Two tracks; **you are on the rebuild track**.
+- **You are working inside a stage.** Every rebuild task is a line of the open stage's
+  `design/plan.md`, under its `design/constraints.md`. [`rebuild-stage.md`](rebuild-stage.md) says
+  where the task comes from, what it is under, where each record goes, and how it is committed; it
+  is read before this guide.
 - You are changing the frame every scene lives in. A change here reaches every scene at once, so it
   is judged across the whole film and never in one scene.
 - The standard is in [`../seats/systems.md`](../seats/systems.md). For the timeline, also the "On
@@ -28,8 +32,8 @@
   [`assets/`](../../assets/).
 - `STORYBOARD.md`, at the root — its front matter for whole-film decisions, its scene blocks for the
   windows the timeline has to place.
-- The film as it renders today, if anything is built: a still from a scene in each part of the curve
-  — its flat stretch, its rise, its vertical end.
+- The film as it renders today, if anything is built: a still from a scene in each act of the film —
+  the years, the months, the days.
 
 *Enough when* you can say what the stack is today, and which scenes it will touch.
 
@@ -37,16 +41,18 @@
 
 This is the one place where the rebuild reads the reference's description of its own construction:
 
-- [`reference/07_timeline/tracks.md`](../../reference/07_timeline/tracks.md), in full — the five
-  layers every frame is made of, and the rules that keep them apart. It is the nearest thing to a
-  specification the reference has.
-- [`reference/07_timeline/axis.md`](../../reference/07_timeline/axis.md) — the mapping the timeline
-  is generated from, and why a transition follows the tangent.
+- [`reference/07_timeline/tracks.md`](../../reference/07_timeline/tracks.md), in full — the tracks
+  every frame is made of, side by side for each scene, and the rules that keep them apart. It is
+  the nearest thing to a specification the reference has.
+- [`reference/07_timeline/axis.md`](../../reference/07_timeline/axis.md) — the clock the timeline
+  keeps: the year odometer, and the curve it is revealed to ride.
 - [`reference/07_timeline/nodes.csv`](../../reference/07_timeline/nodes.csv) — what the timeline has
   to place: one row per scene.
-- The behaviour of the HUD and of the beam as the model records it: the HUD lines of
-  [`reference/06_script/script.md`](../../reference/06_script/script.md), and the shot language in
-  [`reference/08_notes/RE-notes.md`](../../reference/08_notes/RE-notes.md).
+- How the original's shared layers behave: the six tracks and the node change in
+  [`tracks.md`](../../reference/07_timeline/tracks.md) (§ 1 and § 3), the gates in the same file
+  (§ 5), the camera in [`reference/08_notes/camera.md`](../../reference/08_notes/camera.md), the
+  effects in [`reference/08_notes/effects.md`](../../reference/08_notes/effects.md), and how it was
+  most plausibly built in [`reference/08_notes/tech-stack.md`](../../reference/08_notes/tech-stack.md).
 - [`reference/00_source/probe.json`](../../reference/00_source/probe.json) — the reference's own
   format: frame rate, duration, frame count, picture size.
 
@@ -64,24 +70,25 @@ This is the one place where the rebuild reads the reference's description of its
 
 ## What is fixed, and what is open
 
-**Fixed**
+**Fixed** — the spine, in [`AGENTS.md`](../../AGENTS.md#the-films-spine), as it bears on the shared
+layers:
 
-- **The order of the stack** — void, device, beam, HUD, gate — never changes from one scene to the
-  next. A reorder shows as a flicker in the beam's glow.
-- **The beam passes through devices and under text**, and never leaves the frame.
-- **The HUD never receives a transform.**
-- **Only the gate may exceed the brightness ceiling.**
-- **The timeline is generated** from the curve's mapping, and every layer reads the same table.
+- **The order of the stack** — void, device, beam, HUD, post — never changes from one scene to the
+  next.
+- **The beam persists and only re-aims**; the HUD never receives a transform.
+- **The timeline follows the curve**, and every layer reads the same table. For the original this is
+  not established: its clock is the date odometer, which holds for an event and walks through a
+  range for a process ([`axis.md`](../../reference/07_timeline/axis.md)).
 - **Nothing carries state across a frame**: no accumulators, no physics steps, no unseeded chance, no
   clock.
-- **The two interruptions** — the white flash and the black dip — are the only places where the film
-  is allowed not to be continuous.
+- **The film is continuous except at its gates.** What the original does at its own gates is in
+  [`tracks.md`](../../reference/07_timeline/tracks.md), § 5.
 
 **Open**
 
 How each layer is implemented, and on which runtime. The beam's look, and the easing of its re-aim.
-The typographic detail of the HUD. How the mapping is fitted. How long the flash and the dip last,
-inside the windows the mapping gives them.
+The typographic detail of the HUD. How the curve is fitted. When our flash and white-out fall, and
+how long they last.
 
 ## Write it down
 
@@ -98,8 +105,8 @@ inside the windows the mapping gives them.
 - `npm run check`, clean.
 - **Before and after, at the same moments** — stills from before the change, kept beside stills from
   after it.
-- **Across the film** — a scene from the flat stretch, one from the rise, one from the vertical end.
-  A layer that reads well in the history and badly in the future is not done.
+- **Across the film** — one scene from each act: the years, the months, the days. A layer that reads
+  well early in the film and badly late in it is not done.
 - **Direct seeks.** A snapshot renders its moment without the frame before it; playback does not. If
   the two disagree, something is carrying state.
 - **In Studio**, if the change touches tracks or lanes — the timeline should still read: a lane per

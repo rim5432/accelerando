@@ -56,8 +56,13 @@ This seat does no rebuild work. The rebuild depends on it for three things:
 - **Open questions.** The list in
   [`08_notes/open-questions.md`](../../reference/08_notes/open-questions.md) is the current state of
   uncertainty. Anything remembered from before it was written is stale.
-- **Picture times quoted in prose.** The script, the timeline tables and the notes were read off a
-  sampled clock. The clock notes in the reference README come before any comparison.
+- **A time without its clock.** Everything under `reference/06_script/`, `07_timeline/` and
+  `08_notes/` is on the capture clock since the re-cut. The 1 fps OCR set (`sec` columns) is not:
+  it is about half a second early, and it is there for the original strings only. The clock notes
+  in the reference README come before any comparison.
+- **A leftover beside its replacement.** `04_audio/events.json` is a 0.1 s estimate that predates
+  the pulse grid in `04_audio/beat.json`. When an instrument is superseded, re-derive what was read
+  from it and take it out of the map.
 - **The frame set.** Re-extracting it can change what a frame number means.
   [`frame_timebase.py`](../../reference/09_scripts/frame_timebase.py) is re-run afterwards.
 

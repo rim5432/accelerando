@@ -8,6 +8,10 @@
 - This project rebuilds our own version of a reference film in HyperFrames. Work is split into two
   tracks. **You are on the rebuild track**: you are making *our* film. The reference is the baseline
   you depart from, not a target you have to hit.
+- **You are working inside a stage.** Every rebuild task is a line of the open stage's
+  `design/plan.md`, under its `design/constraints.md`. [`rebuild-stage.md`](rebuild-stage.md) says
+  where the task comes from, what it is under, where each record goes, and how it is committed; it
+  is read before this guide.
 - If what is really being asked is *what the original does here*, you are on the wrong track: use
   [`reference.md`](reference.md).
 - The standard is the film's spine, in [`AGENTS.md`](../../AGENTS.md#the-films-spine). Read that
@@ -17,7 +21,7 @@
 
 | The ask names | If it does not |
 |---|---|
-| The **scene** — its number as in the reference script (`SC 06`) or its device ("the Go board") | Ask once. |
+| The **scene** — its name as in the reference's table (`AlphaGo`, `IMO Gold`) or its device ("the Go board") | Ask once. |
 | The **job** — device, motion and camera, or text | Infer it from what was said; otherwise ask once. |
 | The **mode** — propose, implement, or revise | Do not ask. What exists of ours decides it: nothing, and the scene is a proposal; a composition, and you are implementing; a complaint about it, and you are revising. |
 | What the person wants | Optional. Left open, the choice is yours, inside "What is fixed". |
@@ -46,24 +50,25 @@ Read these first, even where they turn out to be empty.
 
 ### 2 · The baseline — what the original does in this scene
 
-Start from the reference's **model**. Three short reads:
+Start from the reference's **model**. All of it is on the capture clock, to a tenth of a second.
 
 - The scene's row in [`reference/07_timeline/nodes.csv`](../../reference/07_timeline/nodes.csv):
-  window, year, title, device, verb, claim. Row `idx` is one less than the script's scene number.
-- Its section in [`reference/06_script/script.md`](../../reference/06_script/script.md), under a
-  heading that begins `### SC 06`: one line each for camera, action, HUD, sound and transition.
-- The scene itself. Open the samples in [`reference/01_frames/1fps/`](../../reference/01_frames/)
-  whose numbers fall in and around the window, and the tiles of
-  [`reference/05_sheets/`](../../reference/05_sheets/) whose labels fall inside it. **Look at them;
-  do not measure them.** The window and the sample numbers sit on slightly different clocks; the
-  note is in the reference README, and it does not matter at this level of reading.
+  window, date, title, device, verb, claim.
+- Its row in [`reference/07_timeline/tracks.md`](../../reference/07_timeline/tracks.md), § 4: every
+  track of the scene side by side — date, device, camera, beam, title, light.
+- Its section in [`reference/06_script/script.md`](../../reference/06_script/script.md): the device's
+  phases, the copy, how the scene begins and how it leaves.
+- The track this task is about, across the film, as the job needs:
+  [`reference/08_notes/camera.md`](../../reference/08_notes/camera.md),
+  [`reference/08_notes/effects.md`](../../reference/08_notes/effects.md),
+  [`reference/07_timeline/rhythm.md`](../../reference/07_timeline/rhythm.md).
+- The scene itself: a strip of exact frames across its window, then Read the image.
+  `python -I reference/09_scripts/stills.py reference/00_source/original.mp4 /tmp/<scene>.jpg --from <first frame> --step 3 --count 24 --scale 0.5 --cols 6`
+  gives 24 tiles at 0.1 s, each labelled with its frame and time; a frame is the time times 30.
+  **Look at it; do not measure it.**
 
 *Enough when* you can answer in three sentences: what the device does in this scene, what the camera
 does, and how the scene begins and how it leaves.
-
-*If the job needs more* — the beam's path through this scene in the motion table, the exact wording
-and timing of a line in the OCR rows, the sounds that land in it — read those rows too, after the
-clock notes in the reference README.
 
 *If the model cannot answer the three questions*, that is a gap in the reference track. Add one line
 to [`open-questions.md`](../../reference/08_notes/open-questions.md) and go on with what the model
@@ -94,15 +99,29 @@ These are the spine. Breaking any one of them costs more than any improvement ca
 - **One take.** Nothing in the scene may read as a cut: no fade or wipe in or out, no beam that
   disappears.
 - **The HUD never moves.** All motion is motion of the world.
-- **The device is ignited** by the beam — never simply present — and never stops moving while it is
-  on screen.
-- **The scene leaves along the curve's tangent**
-  ([`axis.md`](../../reference/07_timeline/axis.md)).
+- **The device carries the meaning.** It performs its verb on screen: never simply present, and
+  never still while it is on screen. How it arrives is the scene's choice. The original's devices
+  are drawn by the beam, rise, fly in, grow, or precipitate out of another object
+  ([`tracks.md`](../../reference/07_timeline/tracks.md), § 4).
+- **The camera leaves along the curve** ([`AGENTS.md`](../../AGENTS.md#the-films-spine), spine 2).
+  For the original this is not established
+  ([`open-questions.md`](../../reference/08_notes/open-questions.md)).
 - **Everything is a pure function of time**: nothing carried over from the frame before, no unseeded
   chance.
 - **The scene's window** follows the curve's mapping, as its neighbours' windows do. It is not a
   number to type.
 - **The device's claim**, and its rung on the ladder of scale — unless the ask changes them.
+
+Two more come from the reference's measured grammar. They are not lines of the spine; they are kept
+unless the person says otherwise:
+
+- **A change of scene follows the node change**: its frame, in the same order at every boundary —
+  the odometer starts as the old device leaves, the old copy clears, the title decodes, then device,
+  date and subtitle arrive ([`tracks.md`](../../reference/07_timeline/tracks.md), § 3). Which of
+  the three lands last is the scene's choice: the original keeps no order there.
+- **The date holds for an event and walks through a range for a process**
+  ([`axis.md`](../../reference/07_timeline/axis.md)). Which one a scene's date does follows from
+  what the scene claims.
 
 ### Open — by job
 
@@ -114,15 +133,16 @@ Test every idea against one question: *does this make the single take more convi
 
 Questions worth asking before you choose:
 
-- Where is this scene on the curve? On the flat stretch the camera may drift and the moment is
-  brief; where the curve is steep, travel is upward and the moment is long.
+- Which act is this scene in? Scenes are 2–4 s long in the years, 4–6 in the months, 6–14 in the
+  days ([`RE-notes.md`](../../reference/08_notes/RE-notes.md), *Six acts*). In the years the moment
+  is brief and the camera may drift; in the days the camera holds and the device does the work.
 - Does the camera arrive with velocity, and leave with it? A scene that settles before the next one
   begins reads as a cut, however smooth each half is on its own.
-- What does the device's verb suggest? A fan unfolds — does the camera arc to reveal it? A board
-  tips — is the roll the emotion of the scene? A cloud condenses — is the camera still, and the
-  cloud does the work?
+- What does the device's verb suggest? A chain folds — does the camera wait for it? A board fills
+  with stones — does the camera dive in to read them? A tree grows — does the camera rise with it?
 - What does the eye hold on to while everything else moves?
-- What ends this scene — travel, the flash, or the dip — and is the camera already committed to it?
+- What ends this scene — travel, the flash, or the white-out — and is the camera already committed
+  to it?
 
 **Device.** Geometry, material, light, inner motion, detail. Yours to choose, within the families in
 [`../seats/devices.md`](../seats/devices.md).

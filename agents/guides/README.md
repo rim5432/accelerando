@@ -16,6 +16,7 @@ the line is yours, in any language.
 
 | You want to… | Say |
 |---|---|
+| Do **any rebuild task**, or one line of the open stage's plan, whatever its kind | `Rebuild · stage <N>: <the task or its line>. Follow agents/guides/rebuild-stage.md.` |
 | Innovate, build or revise **one scene** of our film — its device, its motion and camera, its text | `Rebuild · scene <NN>: <job>. Follow agents/guides/rebuild-scene.md.` |
 | Set or change how our film **looks** as a whole | `Rebuild · look: <what you want>. Follow agents/guides/rebuild-look.md.` |
 | Change what **every scene shares** — the beam, the HUD system, the gates, the timeline | `Rebuild · shared layers: <what>. Follow agents/guides/rebuild-shared-layers.md.` |
@@ -24,7 +25,9 @@ the line is yours, in any language.
 | Make what we know about the **original** truer | `Reference · <a claim, a boundary, a scene, or "what is weakest">. Follow agents/guides/reference.md.` |
 | Decide what **our version** is, or settle a conflict between seats | `Direction · <the decision>. Read agents/seats/direction.md.` |
 
-Two of those, as they would actually be typed:
+Three of those, as they would actually be typed:
+
+> Rebuild · stage 0: T2.2, the cost of the void. Follow `agents/guides/rebuild-stage.md`.
 
 > Rebuild · scene 06: innovate the motion and the camera. Follow `agents/guides/rebuild-scene.md`.
 
@@ -39,6 +42,7 @@ not read.
 
 | Track | Guide | For a task about… |
 |---|---|---|
+| Rebuild | [`rebuild-stage.md`](rebuild-stage.md) | any rebuild task: how it sits in a stage — where it comes from, what it is under, where its records go, how it is committed. Read before the others |
 | Rebuild | [`rebuild-scene.md`](rebuild-scene.md) | one scene of our film |
 | Rebuild | [`rebuild-look.md`](rebuild-look.md) | the look of the whole film |
 | Rebuild | [`rebuild-shared-layers.md`](rebuild-shared-layers.md) | the void, the beam, the HUD system, the gates, the timeline |
@@ -48,8 +52,12 @@ not read.
 
 ## What the rebuild guides assume
 
-Reading on the rebuild track comes in three kinds, and every rebuild guide walks them in the same
-order:
+Every rebuild task sits in a stage. [`rebuild-stage.md`](rebuild-stage.md) says which stage is
+open, where the task comes from in its `plan.md`, what it is under, where each record of it goes,
+and how it is committed. Every other rebuild guide assumes it has been read.
+
+After the stage, reading on the rebuild track comes in three kinds, and every rebuild guide walks
+them in the same order:
 
 1. **Ours** — what we have already decided and built, in our own files. Read it first, even where
    it is empty: what exists decides whether you are proposing, implementing or revising.

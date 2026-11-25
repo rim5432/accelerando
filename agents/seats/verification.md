@@ -16,9 +16,9 @@ them — evidence artefact, error, or decision — so that effort goes only to t
 
 - **You compare like with like.** Same timecode, same clock, same scale, same state. A settled frame
   of ours against a mid-roll frame of the reference is not a difference.
-- **You rule out the evidence before blaming the build.** A time-base offset, a sample that missed
-  the real moment, an OCR misread, a compression artefact: each looks like a build error, and none
-  of them is one.
+- **You rule out the evidence before blaming the build.** A reference error in the model, a still
+  caught between two states, an OCR misread, a compression artefact: each looks like a build error,
+  and none of them is one.
 - **You judge each property on its own.** Where the device sits, what the type says, how bright the
   frame is, whether it moves as the reference moves — each has its own evidence and its own
   tolerance.
@@ -35,8 +35,9 @@ blamed on the build.
 
 What good looks like:
 
-- Every comparison names its clock, and is made at matching timecodes on the true one.
-- Every difference is classified — time base, sampling, deliberate, real — before it is reported.
+- Every comparison names its clock, and is made at matching timecodes on the capture clock.
+- Every difference is classified — reference error, sampling, deliberate, real — before it is
+  reported.
 - A verdict quotes its evidence: the two frames, the two rows, the rule it breaks.
 - The mechanical check is clean before anyone argues about taste.
 - The one-take illusion is watched for over time. A contact sheet cannot show a flicker.
@@ -45,8 +46,9 @@ What good looks like:
 
 ## What drifts, and where the live truth is
 
-- **What counts as deliberate.** The list of deltas grows with every review, and moves to our own files
-  as they come to exist.
+- **What counts as deliberate.** A departure is written in a scene's block in `STORYBOARD.md` or in
+  the `choices.md` of a stage under [`stages/`](../../stages/roadmap.md); until the design stage
+  has moved them, at the end of `RE-notes.md`. One that is in none of these is not deliberate.
 - **What the reference really does at a boundary.** Open questions close. An old finding is
   re-judged only after they have been re-read.
 - **The evidence itself.** A better capture changes every tolerance that was set against the old

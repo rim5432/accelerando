@@ -7,6 +7,10 @@
 
 - Two tracks. **You are on the rebuild track**, and you read the reference's evidence in order to
   compare with it.
+- **You are working inside a stage.** Every rebuild task is a line of the open stage's
+  `design/plan.md`, under its `design/constraints.md`. [`rebuild-stage.md`](rebuild-stage.md) says
+  where the task comes from, what it is under, where each record goes, and how it is committed; it
+  is read before this guide.
 - A rebuild differs from its reference in thousands of ways. The work is not finding them. It is
   sorting them, so that effort goes only to the real ones.
 - The standard is in [`../seats/verification.md`](../seats/verification.md).
@@ -31,7 +35,8 @@ Not optional. No verdict is valid before these are read:
 
 - The rebuild deltas: at the end of
   [`reference/08_notes/RE-notes.md`](../../reference/08_notes/RE-notes.md) until our own files
-  exist, and then the departure lines in the blocks of `STORYBOARD.md` and the notes of `BRIEF.md`.
+  exist, and then the departure lines in the blocks of `STORYBOARD.md`, the notes of `BRIEF.md`, and
+  the decisions recorded under [`stages/`](../../stages/roadmap.md).
 - A difference written down as intended is not a defect. One not written down is — or is a decision
   nobody has made yet.
 
@@ -49,9 +54,8 @@ verdict must not rest on an open question.
 ### 5 · The original, for the same moments
 
 Exact-time stills: [`reference/05_sheets/`](../../reference/05_sheets/), or fresh ones pulled for the
-scope by the method in
-[`reference/09_scripts/contact_sheet.py`](../../reference/09_scripts/contact_sheet.py). Judged on the
-true clock.
+scope with [`reference/09_scripts/stills.py`](../../reference/09_scripts/stills.py), whose tiles are
+labelled with their frame and time.
 
 ### 6 · The craft
 
@@ -67,8 +71,10 @@ Four questions, in this order, for every difference:
 3. **Which property?** Where the device sits. What the type says. How bright the frame is. How it
    moves. Each has its own evidence and its own tolerance; they are judged one at a time.
 4. **Which kind?**
-   - *Time base* — the boundary was read off the sampled clock.
-   - *Sampling* — the still caught a moment the sample never could.
+   - *Reference error* — the model had it wrong: a boundary, a string. It goes back to the
+     reference track.
+   - *Sampling* — the still caught a moment between two of the original's frames, or a reel
+     mid-turn.
    - *Deliberate* — written down as a departure.
    - *Real* — none of the above.
 

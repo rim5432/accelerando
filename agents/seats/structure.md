@@ -10,15 +10,17 @@ inside a scene in [`../guides/rebuild-scene.md`](../guides/rebuild-scene.md).
 
 ## Why this seat exists
 
-This film has no edit. Its shape is a path along an axis, and the axis sets the rhythm: where a
-moment sits, how long it holds, which way the camera leaves. If the timing of the rebuild is typed
-by hand instead of derived from that mapping, it reproduces the one defect the reference avoids — a
-film that seems to slow down where it is really compressing time.
+This film has no edit. Its shape is a path along an axis, and its clock is the date in the HUD: an
+odometer that holds for an event and walks through a range for a process. As the unit of the date
+shrinks from a year to a month to a day, each scene gets longer on screen. For ours, the spine makes
+the curve the clock and the durations derived
+([`AGENTS.md`](../../AGENTS.md#the-films-spine)); the original's durations are recorded in
+[`axis.md`](../../reference/07_timeline/axis.md), not generated.
 
 ## The lens
 
-- **A segment is an interval on a curve, not a scene with a length.** The first question about any
-  moment is: where are we on the curve, and what does the slope allow here?
+- **A scene is a date, or a range of dates, not a scene with a length.** The first question about any
+  moment is: what does the odometer do here — hold, or walk?
 - **A transition is a state, not slack.** Between two segments the title is cleared, the year is
   rolling and the device is in transit. That interval has a length and an order of its own.
 - **A change of speed is a change of time unit.** A long stretch near the end does not mean the film
@@ -32,14 +34,20 @@ Establish, from the evidence, how the original is built in time, and write it in
 
 What good looks like:
 
-- Every window in a table can be traced to a still, on one stated clock.
-- Each transition is recorded as an interval with an order of events, and its direction matches the
-  slope it happens on.
-- The anatomy of a segment — the beam ignites, the device unfolds, the copy decodes, the moment
-  holds — is checked on exact-time stills, and its overlaps are kept.
+- Every window in a table can be traced to a still, on the capture clock.
+- Each change of scene is recorded as an interval with the order of its events: the frame of the
+  node change ([`tracks.md`](../../reference/07_timeline/tracks.md), § 3). Where the original keeps
+  no order — which of device, date and subtitle lands last — the boundary is recorded as it is, not
+  as the order of the one before.
+- The anatomy of a scene — the device enters, the copy decodes, the date lands, the moment holds —
+  is checked on exact-frame strips, and its overlaps are kept. Whether the arrival falls on a pulse
+  of the music is checked against [`sync.csv`](../../reference/04_audio/sync.csv).
 - The gaps are honest. A stretch that is unaccounted for is named as a state, not padded into its
   neighbours.
-- The mapping is fitted, not merely described. A rebuild can only generate from numbers.
+- The odometer's holds and walks are recorded with their ranges
+  ([`axis.md`](../../reference/07_timeline/axis.md)). Whether the curve itself can be fitted is an
+  open question in [`open-questions.md`](../../reference/08_notes/open-questions.md), not an
+  assumption.
 
 ## On our film — the author of the timeline
 
@@ -54,8 +62,9 @@ What good looks like:
 
 ## What drifts, and where the live truth is
 
-- **The segment windows.** `nodes.csv`, `shots.csv` and the script's scene windows move once
-  boundaries are re-cut on the true clock. The files are read; they are not remembered.
+- **The scene windows.** `nodes.csv`, `shots.csv` and the script's scene windows are on the capture
+  clock, and move only when a measurement corrects them. The files are read; they are not
+  remembered.
 - **Whether the curve has numbers.** `axis.md` may describe the mapping without fitting it. That is
   checked before assuming there is a formula to generate from.
 - **What is unsettled** is in [`open-questions.md`](../../reference/08_notes/open-questions.md).

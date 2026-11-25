@@ -5,9 +5,9 @@
 
 **Track:** Both.
 **Guides:** on the reference, [`../guides/reference.md`](../guides/reference.md) — the HUD's strings
-and choreography are read off the OCR tables. On our film, a scene's strings in
-[`../guides/rebuild-scene.md`](../guides/rebuild-scene.md); the HUD system itself in
-[`../guides/rebuild-shared-layers.md`](../guides/rebuild-shared-layers.md).
+are read off the OCR table, its choreography off `hud.csv` and the node change in `tracks.md`. On
+our film, a scene's strings in [`../guides/rebuild-scene.md`](../guides/rebuild-scene.md); the HUD
+system itself in [`../guides/rebuild-shared-layers.md`](../guides/rebuild-shared-layers.md).
 
 ## Why this seat exists
 
@@ -25,8 +25,10 @@ another author, and makes claims on that author's behalf.
 - **You read the fields as a sequence, not a set.** The year leads: it begins rolling toward the
   next date while the current title is still up. The title clears. The new title decodes. The
   subtitle follows.
-- **You read the year as a counter, not a label.** It is never faded in; it is rolled. The rolling
-  is what says "time is moving".
+- **You read the year as a counter, not a label.** It is never faded in; it is rolled — except at
+  the opening, where it fades in low, and at the reveal, where the whole HUD fades out. It holds for
+  an event and walks through a range for a process
+  ([`axis.md`](../../reference/07_timeline/axis.md)).
 - **You read the English as ours.** The reference's strings were written for their length in their
   own script. Ours have to be written for their length in ours.
 
