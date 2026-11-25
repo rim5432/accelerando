@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# HyperFrames runtime state & caches (regenerated)
+.hyperframes/
+.thumbnails/
+.media/*.lock
+
+# Render outputs (regenerate with `npm run render`)
+out.mp4
+renders/
+
+# Python caches (project tools/)
+__pycache__/
+*.pyc
+
+# OS noise
+Thumbs.db
+.DS_Store
