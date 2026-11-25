@@ -1,0 +1,171 @@
+event,scene,t_picture,pulse_k,t_pulse,offset_ms,offset_pulses
+loop_point_start,0 Opening,0.0000,0,0.0867,-87,-0.16
+hud_fade_in,0 Opening,1.4667,3,1.7231,-256,-0.47
+rewind_start,0b Rewind,1.8667,3,1.7231,+144,+0.26
+year_land 1950,0b Rewind,3.0333,5,2.8141,+219,+0.40
+year_roll,1 Perceptron,3.4333,6,3.3596,+74,+0.14
+device_enter,1 Perceptron,3.4333,6,3.3596,+74,+0.14
+title_decode,1 Perceptron,3.6000,6,3.3596,+240,+0.44
+sub_decode,1 Perceptron,3.9000,7,3.9050,-5,-0.01
+year_land 1958,1 Perceptron,4.1333,7,3.9050,+228,+0.42
+year_roll,2 Deep Blue,6.3000,11,6.0870,+213,+0.39
+old_device_leave,2 Deep Blue,6.3667,12,6.6325,-266,-0.49
+old_title_fade,2 Deep Blue,6.4333,12,6.6325,-199,-0.36
+old_sub_clear,2 Deep Blue,6.4333,12,6.6325,-199,-0.36
+title_decode,2 Deep Blue,6.9000,12,6.6325,+268,+0.49
+device_enter,2 Deep Blue,7.1333,13,7.1779,-45,-0.08
+sub_decode,2 Deep Blue,7.1667,13,7.1779,-11,-0.02
+year_land 1997,2 Deep Blue,7.2333,13,7.1779,+55,+0.10
+year_roll,3 AlexNet,9.6667,18,9.9054,-239,-0.44
+old_device_leave,3 AlexNet,9.7000,18,9.9054,-205,-0.38
+old_title_fade,3 AlexNet,9.7000,18,9.9054,-205,-0.38
+old_sub_clear,3 AlexNet,9.7333,18,9.9054,-172,-0.32
+title_decode,3 AlexNet,10.1333,18,9.9054,+228,+0.42
+device_enter,3 AlexNet,10.3000,19,10.4508,-151,-0.28
+sub_decode,3 AlexNet,10.4000,19,10.4508,-51,-0.09
+year_land 2012,3 AlexNet,10.4333,19,10.4508,-18,-0.03
+year_roll,4 AlphaGo,11.9000,22,12.0873,-187,-0.34
+old_device_leave,4 AlphaGo,11.9000,22,12.0873,-187,-0.34
+old_title_fade,4 AlphaGo,11.9000,22,12.0873,-187,-0.34
+old_sub_clear,4 AlphaGo,11.9333,22,12.0873,-154,-0.28
+title_decode,4 AlphaGo,12.3333,22,12.0873,+246,+0.45
+sub_decode,4 AlphaGo,12.3667,23,12.6328,-266,-0.49
+year_land 2016,4 AlphaGo,12.4000,23,12.6328,-233,-0.43
+device_enter,4 AlphaGo,12.4000,23,12.6328,-233,-0.43
+old_sub_clear,5 Transformer,16.3000,30,16.4512,-151,-0.28
+old_title_fade,5 Transformer,16.3333,30,16.4512,-118,-0.22
+year_roll,5 Transformer,16.4333,30,16.4512,-18,-0.03
+year_land 2017,5 Transformer,16.5333,30,16.4512,+82,+0.15
+title_decode,5 Transformer,16.7000,30,16.4512,+249,+0.46
+sub_decode,5 Transformer,17.0000,31,16.9966,+3,+0.01
+device_enter,5 Transformer,17.0000,31,16.9966,+3,+0.01
+old_title_fade,6 GPT-3,18.4000,34,18.6331,-233,-0.43
+old_sub_clear,6 GPT-3,18.4667,34,18.6331,-166,-0.30
+old_device_leave,6 GPT-3,18.5333,34,18.6331,-100,-0.18
+year_roll,6 GPT-3,18.6333,34,18.6331,+0,+0.00
+year_land 2018,6 GPT-3,18.7333,34,18.6331,+100,+0.18
+device_enter,6 GPT-3,18.8667,34,18.6331,+234,+0.43
+title_decode,6 GPT-3,18.8667,34,18.6331,+234,+0.43
+year_tick 2019,6 GPT-3,19.0333,35,19.1786,-145,-0.27
+sub_decode,6 GPT-3,19.1667,35,19.1786,-12,-0.02
+year_tick 2020,6 GPT-3,19.3000,35,19.1786,+121,+0.22
+year_tick 2021,6 GPT-3,19.6000,36,19.7241,-124,-0.23
+old_device_leave,7 ChatGPT,19.9000,36,19.7241,+176,+0.32
+year_tick 2022,6 GPT-3,20.0000,37,20.2695,-270,-0.49
+year_roll,7 ChatGPT,20.4000,37,20.2695,+130,+0.24
+old_title_fade,7 ChatGPT,20.6000,38,20.8150,-215,-0.39
+old_sub_clear,7 ChatGPT,20.6333,38,20.8150,-182,-0.33
+device_enter,7 ChatGPT,20.6667,38,20.8150,-148,-0.27
+year_land 2022.11,7 ChatGPT,20.9333,38,20.8150,+118,+0.22
+title_decode,7 ChatGPT,21.0667,38,20.8150,+252,+0.46
+typed_question_start,7 ChatGPT,21.2333,39,21.3605,-127,-0.23
+sub_decode,7 ChatGPT,21.3667,39,21.3605,+6,+0.01
+typed_reply_start,7 ChatGPT,22.7000,41,22.4515,+248,+0.45
+year_tick 2022.12,8 Compute Race,24.8667,45,24.6334,+233,+0.43
+old_device_leave,8 Compute Race,24.9333,46,25.1789,-246,-0.45
+old_title_fade,8 Compute Race,24.9667,46,25.1789,-212,-0.39
+old_sub_clear,8 Compute Race,25.0000,46,25.1789,-179,-0.33
+year_land 2023.01,8 Compute Race,25.1667,46,25.1789,-12,-0.02
+device_enter,8 Compute Race,25.3333,46,25.1789,+154,+0.28
+year_tick 2023.02,8 Compute Race,25.3333,46,25.1789,+154,+0.28
+title_decode,8 Compute Race,25.4000,46,25.1789,+221,+0.41
+sub_decode,8 Compute Race,25.4333,46,25.1789,+254,+0.47
+year_tick 2023.03,8 Compute Race,25.4667,47,25.7244,-258,-0.47
+year_tick 2023.04,8 Compute Race,25.6667,47,25.7244,-58,-0.11
+year_tick 2023.05,8 Compute Race,25.9000,47,25.7244,+176,+0.32
+year_tick 2023.06,8 Compute Race,26.2000,48,26.2699,-70,-0.13
+year_tick 2023.07,8 Compute Race,26.5333,48,26.2699,+263,+0.48
+year_tick 2023.08,8 Compute Race,26.9333,49,26.8153,+118,+0.22
+year_tick 2023.09,8 Compute Race,27.3000,50,27.3608,-61,-0.11
+year_tick 2023.10,8 Compute Race,27.6333,50,27.3608,+272,+0.50
+year_tick 2023.11,8 Compute Race,27.9667,51,27.9063,+60,+0.11
+year_tick 2023.12,8 Compute Race,28.2667,52,28.4518,-185,-0.34
+year_tick 2024.01,8 Compute Race,28.5333,52,28.4518,+82,+0.15
+year_tick 2024.02,8 Compute Race,28.7667,53,28.9973,-231,-0.42
+year_tick 2024.03,8 Compute Race,29.0000,53,28.9973,+3,+0.01
+year_tick 2024.04,8 Compute Race,29.2000,53,28.9973,+203,+0.37
+old_title_fade,9 AlphaFold,29.3333,54,29.5428,-209,-0.38
+old_sub_clear,9 AlphaFold,29.3667,54,29.5428,-176,-0.32
+old_device_leave,9 AlphaFold,29.4667,54,29.5428,-76,-0.14
+year_tick 2024.06,8 Compute Race,29.5000,54,29.5428,-43,-0.08
+year_tick 2024.07,8 Compute Race,29.6000,54,29.5428,+57,+0.10
+title_decode,9 AlphaFold,29.7667,54,29.5428,+224,+0.41
+year_tick 2024.09,8 Compute Race,29.8000,54,29.5428,+257,+0.47
+sub_decode,9 AlphaFold,29.8333,55,30.0882,-255,-0.47
+device_enter,9 AlphaFold,29.9000,55,30.0882,-188,-0.34
+year_land 2024.10,9 AlphaFold,29.9667,55,30.0882,-122,-0.22
+old_device_leave,10 Reasoning,33.5667,61,33.3611,+206,+0.38
+old_title_fade,10 Reasoning,33.7000,62,33.9066,-207,-0.38
+year_roll,10 Reasoning,33.7333,62,33.9066,-173,-0.32
+old_sub_clear,10 Reasoning,33.7333,62,33.9066,-173,-0.32
+title_decode,10 Reasoning,34.1667,62,33.9066,+260,+0.48
+year_land 2025.01,10 Reasoning,34.2000,63,34.4521,-252,-0.46
+device_enter,10 Reasoning,34.2000,63,34.4521,-252,-0.46
+sub_decode,10 Reasoning,34.4333,63,34.4521,-19,-0.03
+old_device_leave,11 IMO Gold,40.1333,73,39.9069,+226,+0.41
+year_roll,11 IMO Gold,40.2000,74,40.4524,-252,-0.46
+old_title_fade,11 IMO Gold,40.2333,74,40.4524,-219,-0.40
+old_sub_clear,11 IMO Gold,40.3000,74,40.4524,-152,-0.28
+title_decode,11 IMO Gold,40.7000,74,40.4524,+248,+0.45
+year_land 2025.07,11 IMO Gold,40.8000,75,40.9979,-198,-0.36
+device_enter,11 IMO Gold,40.8667,75,40.9979,-131,-0.24
+sub_decode,11 IMO Gold,41.0333,75,40.9979,+35,+0.06
+old_device_leave,12 Self-Building,46.6667,85,46.4527,+214,+0.39
+year_roll,12 Self-Building,46.7333,86,46.9982,-265,-0.49
+old_title_fade,12 Self-Building,46.7667,86,46.9982,-231,-0.42
+old_sub_clear,12 Self-Building,46.7667,86,46.9982,-231,-0.42
+device_enter,12 Self-Building,47.2667,86,46.9982,+269,+0.49
+year_tick 2026.01,12 Self-Building,47.3000,87,47.5437,-244,-0.45
+title_decode,12 Self-Building,47.4000,87,47.5437,-144,-0.26
+year_land 2026.02,12 Self-Building,47.4667,87,47.5437,-77,-0.14
+sub_decode,12 Self-Building,47.7667,87,47.5437,+223,+0.41
+year_tick 2026.03,12 Self-Building,48.2667,88,48.0892,+178,+0.33
+year_tick 2026.04,12 Self-Building,50.1000,92,50.2711,-171,-0.31
+old_title_fade,12b (no title),54.0333,99,54.0895,-56,-0.10
+old_sub_clear,12b (no title),54.0333,99,54.0895,-56,-0.10
+year_roll,12b (no title),54.2333,99,54.0895,+144,+0.26
+year_land 2026.05,12b (no title),54.3667,100,54.6350,-268,-0.49
+year_land 2026.06,12b (no title),55.2000,101,55.1805,+20,+0.04
+prompt_typing_start,13 One sentence,55.8333,102,55.7259,+107,+0.20
+device_enter,13 One sentence,56.1667,103,56.2714,-105,-0.19
+title_decode,13 One sentence,57.4333,105,57.3624,+71,+0.13
+sub_decode,13 One sentence,57.7333,106,57.9079,-175,-0.32
+white_flash_start,G White flash,63.1667,116,63.3627,-196,-0.36
+old_title_fade,G White flash,63.2667,116,63.3627,-96,-0.18
+old_sub_clear,G White flash,63.2667,116,63.3627,-96,-0.18
+white_flash_peak,G White flash,63.3333,116,63.3627,-29,-0.05
+white_flash_end,G White flash,63.6333,116,63.3627,+271,+0.50
+black_dip_start,13b Fall to black,64.7667,119,64.9992,-233,-0.43
+year_land 2026.09,14 Navier-Stokes,64.8000,119,64.9992,-199,-0.36
+title_decode,14 Navier-Stokes,64.8667,119,64.9992,-133,-0.24
+equation_typing_start,14 Navier-Stokes,64.8667,119,64.9992,-133,-0.24
+sub_decode,14 Navier-Stokes,65.1667,119,64.9992,+168,+0.31
+equation_ignites,14 Navier-Stokes,66.7333,122,66.6356,+98,+0.18
+black_dip_end,13b Fall to black,66.7333,122,66.6356,+98,+0.18
+device_enter,14 Navier-Stokes,67.0667,123,67.1811,-114,-0.21
+orb_whiteout_start,14 Navier-Stokes,73.2667,134,73.1814,+85,+0.16
+orb_whiteout_peak,14 Navier-Stokes,73.3333,134,73.1814,+152,+0.28
+year_tick 2026.09.11,14 Navier-Stokes,74.0667,136,74.2724,-206,-0.38
+year_tick 2026.09.12,14 Navier-Stokes,74.2667,136,74.2724,-6,-0.01
+year_tick 2026.09.13,14 Navier-Stokes,74.6333,137,74.8179,-185,-0.34
+year_tick 2026.09.14,14 Navier-Stokes,74.9667,137,74.8179,+149,+0.27
+terrain_rise_start,14 Navier-Stokes,75.2333,138,75.3633,-130,-0.24
+year_tick 2026.09.16,14 Navier-Stokes,75.6667,139,75.9088,-242,-0.44
+year_tick 2026.09.17,14 Navier-Stokes,75.8667,139,75.9088,-42,-0.08
+year_tick 2026.09.18,14 Navier-Stokes,76.1667,139,75.9088,+258,+0.47
+year_tick 2026.09.19,14 Navier-Stokes,76.4667,140,76.4543,+12,+0.02
+year_tick 2026.09.20,14 Navier-Stokes,76.7667,141,76.9998,-233,-0.43
+year_tick 2026.09.21,14 Navier-Stokes,77.0667,141,76.9998,+67,+0.12
+year_tick 2026.09.22,14 Navier-Stokes,77.4000,142,77.5453,-145,-0.27
+year_tick 2026.09.23,14 Navier-Stokes,77.7000,142,77.5453,+155,+0.28
+year_tick 2026.09.24,14 Navier-Stokes,78.0667,143,78.0908,-24,-0.04
+year_tick 2026.09.25,14 Navier-Stokes,78.4667,144,78.6362,-169,-0.31
+year_tick 2026.09.26,14 Navier-Stokes,78.9000,144,78.6362,+264,+0.48
+title_decode,15 Credit,78.9333,145,79.1817,-248,-0.45
+year_roll,15 Credit,79.3667,145,79.1817,+185,+0.34
+year_land 2026.09.27,15 Credit,79.7333,146,79.7272,+6,+0.01
+sub_decode,15 Credit,79.8000,146,79.7272,+73,+0.13
+hud_fade_out,16 Axis reveal,82.7000,151,82.4546,+245,+0.45
+curve_drawn,16 Axis reveal,85.4667,157,85.7275,-261,-0.48
+device_enter,17 Loop,89.6667,164,89.5459,+121,+0.22
+loop_point_end,17 Loop,91.3000,167,91.1823,+118,+0.22

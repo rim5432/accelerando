@@ -1,21 +1,23 @@
 idx,t0,t1,sec_len,year,node,title,hud_sub,device,verb,claim
-0,0.0,2.5,2.5,2026,world,World,,voxel-archipelago,endpoint first,a generated world shown before its history
-1,2.5,4.5,2.0,195x,rewind,Rewind,,beam-rewind,reverse flight,time travel back to the origin
-2,4.5,7.5,3.0,1958,perceptron,Perceptron,A neural network that learns from its own mistakes,neuron-fan,fan unfolds from beam tip,learning drawn as structure
-3,8.0,10.5,2.5,1997,deep-blue,Deep Blue,A computer beats the world chess champion for the first time,chess-board-tilt,board tilted as a plane,machine wins our own game
-4,11.0,13.0,2.0,2012,alexnet,AlexNet,Neural networks learn to see — the deep learning era begins,floating-labels,labels float at depth,seeing becomes naming
-5,13.5,16.5,3.0,2016,alphago,AlphaGo,Beats Lee Sedol 4:1; move 37 stuns the Go world,go-board-roll,board rolls under camera,the rulebook flips
-6,17.5,19.5,2.0,2017,transformer,Transformer,The attention architecture — the common foundation of today's models,grid-dome,dome seen edge-on,foundation as load-bearing form
-7,20.0,21.8,1.8,2020,gpt3,GPT-3,175 billion parameters: bigger models stronger abilities,slab-stack,slabs stacked vertically,scale becomes physical
-8,22.0,25.5,3.5,2022.11,chatgpt,ChatGPT,Anyone can talk to AI; 100M users in two months,chat-panel,panel holds still,the interface is the news
-9,26.0,30.0,4.0,2023.08,compute-race,Compute Race,Tens of thousands of GPUs wired into one supercomputer,gpu-ring,60 deg down-angle orbit,machine becomes a field
-10,31.0,34.5,3.5,2024.10,alphafold,AlphaFold,AI predicts protein structures; Nobel Prize in Chemistry,ribbon-helix,ribbon tracked through the helix,the artifact is the proof
-11,35.0,40.5,5.5,2025.01,reasoning,Reasoning,Thinks before answering and catches its own errors,search-tree,node ticks up the tree,search plus backtrack performed
-12,41.5,47.5,6.0,2025.07,imo-gold,IMO Gold,AI reaches gold-medal level at the International Math Olympiad,geometry-2d,static 2D linework,back to paper: this is the math
-13,48.0,54.5,6.5,2026.02-04,self-build,Self-Building,New models help debug their own training and deployment,wireframe-iterate,polyhedron resolves to sphere,subject and object swap
-14,55.0,57.5,2.5,2026.06,prompt,One Prompt,One prompt generates a playable block world,prompt-typing,prompt typed at centre,cause compressed to one line
-15,58.0,65.0,7.0,2026.06,world-bright,World,same copy on bright sky,voxel-world-bright,low fast surface glide,white flash is the act of generation
-16,65.5,79.0,13.5,2026.09,navier,Navier-Stokes,One of the Millennium Problems: AI delivers a proof pending peer review,formula-pointcloud-orb,near-static / cloud condenses,peer review performed as a countdown
-17,79.5,83.0,3.5,2026.09.27,credit,Credit,Frames rendered in real time by code written by Claude Opus 5.5 — by YZ,beam-rest,locked frame,self-reference: the only evidence layer
-18,83.5,89.5,6.0,,axis-recall,Axis,1950 / 1970 / 1990 / 2010 / 2026,curve-reveal,continuous pull-back,76 years compressed into one curve
-19,90.0,91.3,1.3,2026,loop,World,,voxel-archipelago,angle matched to SC 01,the curve's end is the start
+0,0.0,2.0,2.0,2026,opening-world,World,,"voxel island: green block hills, block trees, sandy cliffs, a cone of strata below",reveal,the destination is shown first: a generated world
+1,2.0,3.5,1.5,2026 -> 1950,rewind,Rewind,,the island leaving the shot; backward star streaks; the beam's red head,rewind,time runs back to the origin
+2,3.5,6.3,2.8,1958,perceptron,Perceptron,A neural network that learns from its own mistakes,grid slab with two clusters of ring nodes,fire,learning drawn as structure: the first neuron
+3,6.3,9.7,3.4,1997,deep-blue,Deep Blue,A computer beats the world chess champion for the first time,chessboard with pieces; a white ring marks the move,move,the machine wins our own game
+4,9.7,11.9,2.2,2012,alexnet,AlexNet,Neural networks learn to see — the deep learning era begins,halftone cat photo -> stack of feature-map cubes -> class bars,classify,seeing becomes naming
+5,11.9,16.4,4.5,2016,alphago,AlphaGo,Beats Lee Sedol 4:1; move 37 stuns the Go world,Go board with stones; a white ring marks move 37,play,the rulebook flips: intuition on a 19x19 board
+6,16.4,18.6,2.2,2017,transformer,Transformer,The attention architecture — the common foundation of today's models,"lattice dome: outline drawn by the beam, shell woven in",weave,the foundation as a load-bearing structure
+7,18.6,20.5,1.9,2018 -> 2022,gpt3,GPT-3,"175 billion parameters: bigger models, stronger abilities",tall hollow column of lines with an open ring on top,scale,scale itself becomes the capability
+8,20.5,24.9,4.4,2022.11,chatgpt,ChatGPT,Anyone can talk to AI; 100M users in two months,"chat panel: question typed, reply typed",answer,the interface is the news
+9,24.9,29.8,4.9,2022.12 -> 2024.09,compute-race,Compute Race,Tens of thousands of GPUs wired into one supercomputer,"ring of racks around a dust core, seen from inside",wire,a machine becomes a field
+10,29.8,33.7,3.9,2024.10,alphafold,AlphaFold,AI predicts protein structures; Nobel Prize in Chemistry,"tube chain that appears as a zigzag, then folds",fold,the predicted structure is the proof
+11,33.7,40.2,6.5,2025.01,reasoning,Reasoning,"Thinks before answering, and catches its own errors",search tree with one bright path and a 'Wait.' label,search,it thinks before it answers
+12,40.2,46.7,6.5,2025.07,imo-gold,IMO Gold,AI reaches gold-medal level at the International Math Olympiad,"plane geometry figure drawn by the beam, points labelled A to P",prove,back to paper: this is mathematics
+13,46.7,54.2,7.5,2026.02 -> 2026.04,self-build,Self-Building,New models help debug their own training and deployment,"wireframe solids, each building the next, with model-name labels",build,subject and object swap: AI helps create AI
+14,54.2,57.5,3.3,2026.05 -> 2026.06,world-seed,,,mesh sphere with a core -> ring -> voxel island; a prompt typed beside it,precipitate,a world condenses out of a model
+15,57.5,63.3,5.8,2026.06,one-sentence-one-world,"One sentence, one world",One prompt generates a playable block world,voxel world built from the prompt; camera climbs to top-down,generate,cause compressed to one line
+16,63.3,63.6,0.3,2026.06,white-flash,,,the island disc blown out to white,blow out,generation shown as light (inferred)
+17,63.6,64.8,1.2,2026.06 -> 2026.09,fall,,,the disc receding; a dive past smeared terrain to black,fall,leave the world and drop to the next node
+18,64.8,79.0,14.2,2026.09 -> 2026.09.27,navier-stokes,Navier-Stokes,"One of the Millennium Problems: AI delivers a proof, pending peer review",typed equation -> particle cloud -> glowing orb -> voxel terrain,prove,peer review performed as a count of days
+19,79.0,82.8,3.8,2026.09.27,credit,(credit line) Frames rendered in real time by code written by Claude Opus 5.5,by YZ,the beam with its red head and the label 'Claude Opus 5.5',sign,self-reference: the film names the model that wrote its code
+20,82.8,89.4,6.6,,axis-reveal,Axis,1950 / 1970 / 1990 / 2010 / 2026,the beam revealed as the exponential curve; the island is its last node,reveal,the clock was the curve all along
+21,89.4,91.3,1.9,,loop,Loop,,the island disc growing into the opening terrain,loop,the end is the start

@@ -1,0 +1,33 @@
+sample,candidate,size_px,score
+year glyphs,cmtt10,various,0.853
+year glyphs,courbd,various,0.808
+year glyphs,DejaVuSansMono-Bold,various,0.782
+year glyphs,UbuntuMono[wght] wght=400,various,0.773
+year glyphs,consolab,various,0.767
+year glyphs,DejaVuSansMono,various,0.759
+year glyphs,DejaVuSans,various,0.739
+year glyphs,consola,various,0.739
+year glyphs,DejaVuSans-Bold,various,0.73
+year glyphs,cour,various,0.66
+title Transformer,Noto Sans SC Medium (TrueType),31,0.689
+title Transformer,DejaVuSans,30,0.614
+title Transformer,SourceHanSansJP-Normal,32,0.607
+title Transformer,NotoSansSC-VF wght=400,32,0.557
+title Transformer,msyh,32,0.42
+title AlphaFold,DejaVuSans,30,0.746
+title 深蓝,Noto Sans SC Medium (TrueType),28,0.7
+title 深蓝,NotoSansSC-VF wght=400,28,0.661
+title 深蓝,msyh,28,0.594
+title 深蓝,Deng,28,0.583
+title 深蓝,NotoSansSC-VF wght=300,28,0.547
+title 深蓝,msyhl,28,0.489
+title 深蓝,Dengl,29,0.465
+title 深蓝,SourceHanSansJP-Normal,30,0.197
+subtitle 计算机首次击败国际象棋世界冠军,Noto Sans SC Medium (TrueType),18,0.177
+subtitle 计算机首次击败国际象棋世界冠军,NotoSansSC-VF wght=400,17,0.172
+subtitle 计算机首次击败国际象棋世界冠军,msyh,17,0.17
+subtitle 计算机首次击败国际象棋世界冠军,Deng,18,0.139
+subtitle 计算机首次击败国际象棋世界冠军,NotoSansSC-VF wght=300,17,0.136
+subtitle 计算机首次击败国际象棋世界冠军,Dengl,18,0.131
+subtitle 计算机首次击败国际象棋世界冠军,msyhl,17,0.131
+subtitle 计算机首次击败国际象棋世界冠军,SourceHanSansJP-Normal,16,0.11
