@@ -179,9 +179,11 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
   which lint asks of a named family (`font_family_without_font_face`) — rendered, and its glyphs
   looked at.
 - **T8.2** An audio file: placed on an `<audio>` that carries an `id` and a `data-start` — an
-  untimed `<audio>` is rejected as `media_missing_data_start`, and a file the project does not hold
-  as `audio_src_not_found` — and `npm run check` reports what it says of both. Whether an
-  `<audio>` without an `id` renders silent is tried here and written down.
+  untimed `<audio>` is rejected as `media_missing_data_start`, one with `data-start` and no `id` as
+  `media_missing_id` (the renderer finds media by that `id`, so it would be silent), and a file the
+  project does not hold as `audio_src_not_found` — and `npm run check` reports what it says of
+  both. The silent case is not left to the error alone: the pipeline probe holds a timed `<audio>`
+  with an `id` and one without, and the cost lane renders both and compares their loudness.
 - **T8.3** The registry searched once for what this stage builds — a star field, a decode, a line
   that draws, a flash to white: what it had, and what was used or why not, a row in the log. The
   blocks the film itself needs are installed by the first task that needs one, after the design
