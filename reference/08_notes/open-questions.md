@@ -91,7 +91,10 @@ this machine (topics 2958403 and 3157969).
 
 - The stroke-by-stroke order of the IMO figure after its second circle, and the two white squares
   at 44.4 and 44.8 s: a drawing cursor, perhaps.
-- Whether the 1950 stop is a node or only a pause: it has a year and no title or device.
+- Whether the 1950 stop is a node or only a pause: it has a year and no title or device. Read as
+  Turing's paper — the title's 76 years run from 1950, and the question typed at 21.1 s is the one
+  that paper opens with — but no page and no viewer says so
+  ([`../11_aesthetics/correspondence.md`](../11_aesthetics/correspondence.md)).
 
 ## 8. Effects
 
@@ -108,3 +111,27 @@ this machine (topics 2958403 and 3157969).
 The capture is a reduced-resolution, no-login download (`../00_source/source.md`): adequate for
 structure and timing, approximate for colour and fine type. A higher-resolution capture would
 narrow § 2 to § 4 and § 7 to § 8 at once.
+
+## 10. The author and the audience
+
+([`../11_aesthetics/`](../11_aesthetics/README.md); the author's dossier is
+[`author/context.md`](../11_aesthetics/author/context.md), the audience's is
+[`audience/context.md`](../11_aesthetics/audience/context.md))
+
+- **Who the author is, what was asked of the model, and how many rounds it took.** The film's own
+  account is its title: a day, a few rounds. Nothing names the first publication, or says whether
+  the soundtrack was licensed. The same holds for whether the repeated grammar is a discovery or
+  the cost of that day.
+- **Which reasoning model the node of 2025.01 is.** The film says 推理模型 only. A viewer reads the
+  date as R1's release and reads *Wait.* as DeepSeek's habit (`D6`, `D7` in
+  [`../11_aesthetics/audience/reception.md`](../11_aesthetics/audience/reception.md)).
+- **Where the bed comes from.** The page carries a tag, 发现《F1》, that the uploader's tags do not,
+  and a viewer names "the F1 movie's theme" at 8.9 s. Which track it is has not been checked.
+- **What the other 89 comments say, and what the most-approved picture showed.** They need a login;
+  the picture is gone from its address.
+- **Whether the doubt, the reveal and the loop were felt.** No danmaku falls after 63.3 s, and
+  none of the comments read mentions them.
+
+**Settle it** with the author's post (linux.do 2958403 and 3157969: on 2026-11-26 the first refused
+a script and two readers could not connect), the source, a logged-in reading of the comments, and
+the credits of the film *F1*.

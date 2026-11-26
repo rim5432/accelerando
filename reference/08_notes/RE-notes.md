@@ -120,8 +120,10 @@ Read off the capture, not decisions for ours:
   racks (25–29 s) white text loses most of its contrast.
 - From 54.2 to 57.5 s there is no title and no subtitle: only the date walking, the spheres and a
   prompt typed inside the world.
-- The 2026 half rests on invented names and dates. It persuades while it is vague, and would not
-  survive being checked.
+- The 2026 half is the author's own present, dated to within two days of publication, and its model
+  names are the period's: the page's neighbours compete by them. What it says of them has not been
+  verified from here — a check on the rebuild track found its last scenes unverifiable
+  ([`../11_aesthetics/author/context.md`](../11_aesthetics/author/context.md)).
 
 ## Rebuild deltas
 

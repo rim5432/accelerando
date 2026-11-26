@@ -44,6 +44,15 @@ than by the music — does not hold. Every onset in the film sits on the pulse g
 scene change is the music's own accent and it lands with the arrival, and nothing marks a typed
 glyph. The detail is in [`../07_timeline/rhythm.md`](../07_timeline/rhythm.md), § 3–4.
 
+## Provenance of the bed
+
+*Read*, not verified. The page carries a tag, 发现《F1》, that the uploader's own tags do not, and
+a viewer's danmaku at 8.9 s names "the F1 movie's theme"
+([`../11_aesthetics/audience/reception.md`](../11_aesthetics/audience/reception.md)). Most
+plausibly the bed is music from the 2025 racing film, not made for this video. Which track it is,
+and whether it was licensed, is open ([`../08_notes/open-questions.md`](../08_notes/open-questions.md),
+§ 10).
+
 ## Limits (read before trusting the stems)
 
 1. **This is a persistence filter, not a source separator.** A held note that outlives 0.24 s

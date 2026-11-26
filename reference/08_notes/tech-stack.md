@@ -166,6 +166,11 @@ followed.
   and linux.do/t/topic/3157969, dated 2026-11-12, "A history-of-math video made with Opus 5.5,
   open-sourced". If the second is by the same hand, its code would settle most of section 1.
 
+- **The uploader, the upload and its neighbours:** the author's dossier,
+  [`../11_aesthetics/author/context.md`](../11_aesthetics/author/context.md). On 2026-11-26 the
+  first linux.do topic refused again: a Cloudflare challenge to a script, no connection for two
+  readers.
+
 ## 8. For our rebuild
 
 | Original technique | In a HyperFrames composition |
