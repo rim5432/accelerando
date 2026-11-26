@@ -5,7 +5,8 @@
 > **The one question.** Can this stack do it, and at what cost?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A line is finished
+Why: [`rationale.md`](rationale.md). The ground's aesthetic: [`aesthetic.md`](aesthetic.md).
+Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log; each task carries one **Status** line naming those rows, and that
 line is where its state is read. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says. Terms are in

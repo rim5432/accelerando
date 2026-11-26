@@ -195,6 +195,11 @@ what is convenient at the moment.
 | `design/rationale.md` | Why each constraint holds and each choice was made, seen from the viewpoint it answers to: a property of the spine, a dependency between the layers, the content's structure, or a lens of one of the [seats](../agents/README.md) | with its constraint or its choice | `K<n>`, `C<n>` |
 | `runtime/log.md` | What each run produced: measurements, paths to frames and renders, verdicts | after the run, never before | finished line or task `L<n>` |
 
+A stage may also carry `design/aesthetic.md` — a design page for the look and expression of what
+it builds, not one of the five records. It reads the records and decides nothing; a decision it
+names is a row of `choices.md`. Stage 2's [`aesthetic.md`](stage2/design/aesthetic.md) is the
+precedent; stage 0's is admitted by [`C70`](stage0/design/choices.md).
+
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
 
 Terms are defined once in [`glossary.md`](glossary.md): line, task, stage, gate, lane, mark,
