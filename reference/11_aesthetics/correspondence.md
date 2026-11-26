@@ -2,7 +2,8 @@
 
 The join of the two sides. For every node of [`nodes.csv`](../07_timeline/nodes.csv): what the
 author arranged ([`author/scenes.md`](author/scenes.md), from the object in
-[`imagery/scenes.md`](imagery/scenes.md)) against what the three readers felt
+[`imagery/scenes.md`](imagery/scenes.md) and the reading in
+[`imagery/readings.md`](imagery/readings.md)) against what the three readers felt
 ([`audience/scenes.md`](audience/scenes.md)), and a reading of whether they meet. *Arranged* is
 *read* from the film; *felt* is *Constructed*; the last column is the correspondence, and is a
 reading of the two together.

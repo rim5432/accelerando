@@ -48,6 +48,7 @@ Every row below is an instance of one of these.
 | **21** Loop | Closes the loop | A program that is a function of time, and a feed that runs it again |
 
 The objects these arrangements were made with are in
-[`../imagery/scenes.md`](../imagery/scenes.md); what each one asks of a reader is the middle column
+[`../imagery/scenes.md`](../imagery/scenes.md); their look is in
+[`../imagery/readings.md`](../imagery/readings.md); what each one asks of a reader is the middle column
 of [`arrangement.md`](arrangement.md), and what three readers did with it is in
 [`../correspondence.md`](../correspondence.md).

@@ -16,6 +16,9 @@ Sources: [`tracks.md`](../../07_timeline/tracks.md) § 4 (every track, per scene
 [`script.md`](../../06_script/script.md), [`effects.md`](../../08_notes/effects.md) (E1–E18),
 [`tech-stack.md`](../../08_notes/tech-stack.md) (materials and type).
 
+**The full reading of each scene is in [`readings.md`](readings.md): the look, the expression, and
+the limit, one section per node.** The table below is the index; the reading is the argument.
+
 ## The grammar of the imagery
 
 Four things hold for every scene, and each scene's aesthetic is a variation on them.
@@ -56,7 +59,7 @@ Four things hold for every scene, and each scene's aesthetic is a variation on t
 | **12** IMO Gold, 2025.07, 40.2–46.7 | Pure line on black: circles, a diameter, chords, secants, lettered points in italic serif; the beam is the pen; the figure is drawn line by line 40.8–44.5, the labels land 43.8–44.5, the date holds 40.8–46.7 (5.9 s), the node at E flares 45.7–46.0 (`tracks.md` § 4; `camera.md` § 2; still f1347) | **The blackboard.** No material but line, on the darkest field in the film. The film spends its plainest and most beautiful image on mathematics, and gives it a full 6.5 s |
 | **13** Self-Building, 2026.02–.04, 46.7–54.2 | Wireframe solids build one another, each tagged with a model's name; no red head from 51.4; the bed in its breakdown (`tracks.md` § 4; `rhythm.md` § 2) | **Recursion without a hand.** Grey mesh, moiré, small labels: the one scene that is not trying to be beautiful. Ideas made of ideas have no surface to love |
 | **14** The world seed, no title, 54.2–57.5 | A sphere's shell becomes a ring; an island precipitates under it, strata first; 做一个我的世界 is typed; the sky warms from black through mauve (`E16`) | **Conjuring.** A world condensed out of a ball, under a halo, at a dawn that is the void's first colour. With no title for 3.2 s, the image has to speak alone |
-| **15** One sentence, one world, 2026.06, 57.5–63.3 | Voxel terrain in daylight; a low glide, a climb, then all sky with a sun at 61.2; the disc seen from above; the film's brightest scene (`camera.md` § 2) | **Daylight, and play.** The only saturated colour in 91 s, borrowed from a game; the HUD washes out and stars hang over a blue sky. One frame of nothing but light |
+| **15** One sentence, one world, 2026.06, 57.5–63.3 | Voxel terrain in daylight; a low glide, a climb, then all sky with a sun at 61.2; the disc seen from above; the film's brightest scene (`camera.md` § 2) | **Daylight, and play.** The only saturated colour in 91 s, borrowed from a game; the HUD washes out as the climb takes the sky to white. One frame of nothing but light |
 | **16** White flash, 63.3–63.6 | The disc blows out from its right side; 76 % of the frame above white at the peak (`E7a`) | **Overexposure.** Too much world to look at: birth as a blast |
 | **17** Fall to black, 63.6–64.8 | A whip with a roll: three swings, to 3,844 px/s and 195 °/s; terrain smears; black at 64.8 (`camera.md` § 2) | **Expulsion.** The most violent camera move in the film, spent on leaving |
 | **18** Navier–Stokes, 2026.09–.27, 64.8–79.0 | An equation typed in one italic, glowing; it scatters into dots; a cloud drifts for 5 s; an orb, a white-out, a burst; 证明完毕 is typed, with *No goals* beneath it; a day reel; voxel terrain rises under stars (`E14`; `rhythm.md` § 2; still f2235) | **Uncertainty, performed.** The equation of fluid flow becomes a fluid. Five seconds in which nothing resolves are the image of *pending*; the world it ends in has no sun. The machine's half is a readout: *No goals*, the state after the last tactic |
@@ -66,4 +69,5 @@ Four things hold for every scene, and each scene's aesthetic is a variation on t
 
 Who arranged each of these is in [`../author/scenes.md`](../author/scenes.md); what a reader does with
 each is in [`../audience/scenes.md`](../audience/scenes.md); the two together are in
-[`../correspondence.md`](../correspondence.md).
+[`../correspondence.md`](../correspondence.md). The look of each scene is in
+[`readings.md`](readings.md).

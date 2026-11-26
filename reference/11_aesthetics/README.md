@@ -8,7 +8,7 @@ RE's analysis of the thing it is about.
 
 | Folder | The question | Files |
 |---|---|---|
-| [`imagery/`](imagery/scenes.md) | Given the object the RE measured, what aesthetic was designed into it? | [`scenes.md`](imagery/scenes.md), with the frames in [`stills.csv`](imagery/stills.csv) |
+| [`imagery/`](imagery/scenes.md) | Given the object the RE measured, what aesthetic was designed into it? | [`scenes.md`](imagery/scenes.md), the one-line index; [`readings.md`](imagery/readings.md), the look, expression and limit of each scene; the frames in [`stills.csv`](imagery/stills.csv) |
 | [`author/`](author/context.md) | What did the author arrange in each scene, and from what in their situation? | [`context.md`](author/context.md), the author's dossier; [`scenes.md`](author/scenes.md), node by node; [`arrangement.md`](author/arrangement.md), the whole film |
 | [`audience/`](audience/context.md) | What does a reader with this history feel in each scene? | [`context.md`](audience/context.md), three readers' dossiers; [`scenes.md`](audience/scenes.md), node by node; [`reception.md`](audience/reception.md), the page behind them |
 

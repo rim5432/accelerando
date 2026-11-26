@@ -5,8 +5,9 @@ For every node of [`nodes.csv`](../../07_timeline/nodes.csv), what the three rea
 reader's history, not a measurement of anyone. Where a reader's dark line is active, the cell says
 so after "dark:".
 
-The object each row is about is in [`../imagery/scenes.md`](../imagery/scenes.md); what the author
-intended by it is in [`../author/scenes.md`](../author/scenes.md).
+The object each row is about is in [`../imagery/scenes.md`](../imagery/scenes.md); its look is read in
+[`../imagery/readings.md`](../imagery/readings.md); what the author intended by it is in
+[`../author/scenes.md`](../author/scenes.md).
 
 ## The nodes
 
