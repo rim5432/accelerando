@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-gate"] {
+          position: absolute;
+          inset: 0;
+        }
+
+        #layer-gate-fill {
+          position: absolute;
+          inset: 0;
+          opacity: 0;
+        }
+      </style>
+      <div
+        id="layer-gate"
+        data-composition-id="layer-gate"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <div id="layer-gate-fill" data-layout-allow-occlusion></div>
+      </div>
+      <script type="module">
+        // The gates: two hard steps, each the colour of its run of frames and nothing outside it.
+        // The HUD's exit is the HUD's own, and is not painted here.
+        import "/stages/stage2/systems/tokens.js";
+        import { frameOf, gateAtFrame } from "/stages/stage2/timing.js";
+        import { mountLayer } from "/stages/stage2/systems/layer.js";
+
+        const fill = document.getElementById("layer-gate-fill");
+
+        mountLayer("layer-gate", (t) => {
+          const gate = gateAtFrame(frameOf(t));
+          fill.style.background = gate
+            ? `var(--${gate.kind === "white" ? "paper" : "dip"})`
+            : "none";
+          fill.style.opacity = gate ? "1" : "0";
+        });
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-world"] {
+          position: absolute;
+          inset: 0;
+        }
+
+        [data-composition-id="layer-world"] canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+        }
+      </style>
+      <div
+        id="layer-world"
+        data-composition-id="layer-world"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <canvas
+          id="layer-world-canvas"
+          width="1080"
+          height="1920"
+          data-layout-allow-overflow
+        ></canvas>
+      </div>
+      <script type="module">
+        // The one world: one scene and one camera, posed by time (systems/camera.js). The curve is
+        // built here once and nowhere else; the red head rides it.
+        import * as THREE from "/assets/lib/three.module.js";
+        import { FILM, NODES } from "/stages/stage2/timing.js";
+        import { mountLayer } from "/stages/stage2/systems/layer.js";
+        import { makeCamera, makeCameraSystem, stationOf } from "/stages/stage2/systems/camera.js";
+        import { makeCurveTube } from "/stages/stage2/systems/curve.js";
+        import { PALETTE } from "/stages/stage2/systems/tokens.js";
+
+        const canvas = document.getElementById("layer-world-canvas");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(FILM.width, FILM.height, false);
+        renderer.setPixelRatio(1);
+        renderer.setClearColor(0x000000, 0);
+
+        const scene = new THREE.Scene();
+        const camera = makeCamera(THREE);
+        const rig = makeCameraSystem(THREE);
+
+        scene.add(makeCurveTube(THREE, rig.curve));
+
+        // A ring at each node's station: the animatic's marker, until the device is what stands there.
+        const ringGeometry = new THREE.TorusGeometry(0.07, 0.012, 8, 24);
+        const ringMaterial = new THREE.MeshBasicMaterial({ color: PALETTE.wire });
+        for (const node of NODES) {
+          const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+          ring.position.copy(stationOf(rig.curve, node));
+          scene.add(ring);
+        }
+
+        // The head's body; its glow is the beam layer's, drawn where the head projects.
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.012, 24, 16),
+          new THREE.MeshBasicMaterial({ color: PALETTE.core }),
+        );
+        scene.add(head);
+
+        mountLayer("layer-world", (t) => {
+          rig.applyPose(camera, rig.poseAt(t));
+          head.position.copy(rig.headAt(t));
+          renderer.render(scene, camera);
+        });
+      </script>
+    </template>
+  </body>
+</html>

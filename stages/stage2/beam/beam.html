@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-beam"] {
+          position: absolute;
+          inset: 0;
+        }
+
+        [data-composition-id="layer-beam"] canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+        }
+      </style>
+      <div
+        id="layer-beam"
+        data-composition-id="layer-beam"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <canvas
+          id="layer-beam-canvas"
+          width="1080"
+          height="1920"
+          data-layout-allow-overflow
+        ></canvas>
+      </div>
+      <script type="module">
+        // What the beam draws in 2D at the head's projected place. The head itself is the world's;
+        // this layer projects through the camera's pose for the same instant and so does not depend
+        // on which layer is drawn first.
+        import * as THREE from "/assets/lib/three.module.js";
+        import { FILM } from "/stages/stage2/timing.js";
+        import { mountLayer } from "/stages/stage2/systems/layer.js";
+        import { makeCameraSystem } from "/stages/stage2/systems/camera.js";
+        import { PALETTE, rgba } from "/stages/stage2/systems/tokens.js";
+
+        const ctx = document.getElementById("layer-beam-canvas").getContext("2d");
+        const rig = makeCameraSystem(THREE);
+        const GLOW = 56; // the glow's radius on the film's canvas, in pixels
+
+        // A white-hot core inside a red halo: `core` and `ember` are light, not paint (frame.md).
+        const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, GLOW);
+        glow.addColorStop(0, PALETTE.core);
+        glow.addColorStop(0.1, PALETTE.core);
+        glow.addColorStop(0.32, rgba(PALETTE.ember, 0.85));
+        glow.addColorStop(1, rgba(PALETTE.ember, 0));
+
+        function drawGlow(x, y) {
+          ctx.translate(x, y);
+          ctx.fillStyle = glow;
+          ctx.fillRect(-GLOW, -GLOW, 2 * GLOW, 2 * GLOW);
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+        }
+
+        mountLayer("layer-beam", (t) => {
+          ctx.clearRect(0, 0, FILM.width, FILM.height);
+          const at = rig.projectAt(t, rig.headAt(t));
+          if (at.depth < 1) {
+            ctx.globalCompositeOperation = "lighter";
+            drawGlow(at.x, at.y);
+            ctx.globalCompositeOperation = "source-over";
+          }
+        });
+      </script>
+    </template>
+  </body>
+</html>

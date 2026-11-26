@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Film Latin";
+          src: url("/assets/fonts/standin-latin.woff2") format("woff2");
+          font-display: block;
+        }
+
+        [data-composition-id="layer-hud"] {
+          position: absolute;
+          inset: 0;
+        }
+
+        [data-composition-id="layer-hud"] .hud-field {
+          position: absolute;
+          left: 0;
+          width: 1080px;
+          text-align: center;
+          color: var(--paper);
+          font-family: "Film Latin", sans-serif;
+          font-variant-numeric: tabular-nums lining-nums;
+          white-space: nowrap;
+        }
+
+        #layer-hud-date {
+          top: 340px;
+          font-size: 96px;
+          line-height: 120px;
+          letter-spacing: 0.08em;
+        }
+
+        #layer-hud-title {
+          top: 500px;
+          font-size: 64px;
+          line-height: 80px;
+          letter-spacing: 0.06em;
+        }
+
+        #layer-hud-sub {
+          top: 628px;
+          font-size: 38px;
+          line-height: 52px;
+          color: var(--smoke);
+        }
+      </style>
+      <div
+        id="layer-hud"
+        data-composition-id="layer-hud"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <div id="layer-hud-date" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-title" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-sub" class="hud-field" data-layout-allow-safe-zone></div>
+      </div>
+      <script type="module">
+        // The HUD: three fields that never move. Their strings are the table's, node by node; the
+        // odometer, the decoder and the fades are T8's.
+        import "/stages/stage2/systems/tokens.js";
+        import { nodeAt } from "/stages/stage2/timing.js";
+        import { mountLayer } from "/stages/stage2/systems/layer.js";
+
+        const date = document.getElementById("layer-hud-date");
+        const title = document.getElementById("layer-hud-title");
+        const sub = document.getElementById("layer-hud-sub");
+
+        mountLayer("layer-hud", (t) => {
+          const node = nodeAt(t);
+          date.textContent = node.date;
+          title.textContent = node.title;
+          sub.textContent = node.sub;
+        });
+      </script>
+    </template>
+  </body>
+</html>

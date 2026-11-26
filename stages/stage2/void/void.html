@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-void"] {
+          position: absolute;
+          inset: 0;
+          background: var(--void);
+        }
+
+        [data-composition-id="layer-void"] canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+        }
+      </style>
+      <div
+        id="layer-void"
+        data-composition-id="layer-void"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <canvas
+          id="layer-void-canvas"
+          width="1080"
+          height="1920"
+          data-layout-allow-overflow
+        ></canvas>
+      </div>
+      <script type="module">
+        import "/stages/stage2/systems/tokens.js";
+        import { FILM } from "/stages/stage2/timing.js";
+        import { mountLayer } from "/stages/stage2/systems/layer.js";
+        import { drawStars, makeStars } from "/stages/stage2/systems/void.js";
+
+        const ctx = document.getElementById("layer-void-canvas").getContext("2d");
+        const stars = makeStars(FILM.width, FILM.height);
+
+        mountLayer("layer-void", () => drawStars(ctx, stars));
+      </script>
+    </template>
+  </body>
+</html>

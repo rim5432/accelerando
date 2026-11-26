@@ -3,17 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>accelerando · stage 0 skeleton</title>
+    <title>accelerando</title>
     <!--
-      Stack order, bottom → top. The hosts below are mounted in this same order, and the
-      z-index rules match it:
-        1. void  — 2D canvas stand-in: black ground, a few dozen slow drifting dots, the sky at
-                   infinity, so a ride does not displace them
-        2. world — one three.js scene, one camera: the red curve, the stations on it, the red
-                   head riding it. The 3D systems are one composition because a screen point in
-                   a layer of its own cannot sit on a curve another layer owns.
-        3. hud   — the node's date, title and subtitle in the stand-in faces
-        4. gate  — full-frame hard-cut rectangle, colour and moments from GATES
+      Stack order, bottom → top. The hosts below are mounted in this order, and the z-index rules
+      match it:
+        1. void — 2D canvas: the sky, black with stars at infinity
+        2. world — one three.js scene and one camera: the curve, the stations, the red head, the
+                   device on stage
+        3. beam — 2D canvas: the head's glow, band and smear at its projected place
+        4. hud   — the node's date, title and subtitle; it never moves
+        5. gate  — full-frame hard-cut rectangle, colour and frames from GATES
+      The root owns no pixels and no system. Each layer is mounted from the stage that built it, and
+      every layer reads the one table, stages/stage2/timing.js. One draw path only: each layer draws
+      from the time of its `hf-seek` event.
     -->
     <script src="/assets/lib/gsap.min.js"></script>
     <style>
@@ -25,16 +27,14 @@
 
       html,
       body {
-        width: 1080px;
-        height: 1920px;
         overflow: hidden;
         background: #000;
       }
 
       #root {
         position: relative;
-        width: 1080px;
-        height: 1920px;
+        width: 100%;
+        height: 100%;
         overflow: hidden;
       }
 
@@ -43,20 +43,24 @@
         inset: 0;
       }
 
-      #host-void {
+      #layer-void {
         z-index: 0;
       }
 
-      #host-world {
+      #layer-world {
         z-index: 1;
       }
 
-      #host-hud {
+      #layer-beam {
         z-index: 2;
       }
 
-      #host-gate {
+      #layer-hud {
         z-index: 3;
+      }
+
+      #layer-gate {
+        z-index: 4;
       }
     </style>
   </head>
@@ -71,10 +75,10 @@
       data-fps="30"
     >
       <div
-        id="host-void"
+        id="layer-void"
         class="clip"
         data-composition-id="layer-void"
-        data-composition-src="stages/stage0/void/void.html"
+        data-composition-src="stages/stage2/void/void.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="0"
@@ -82,10 +86,10 @@
         data-height="1920"
       ></div>
       <div
-        id="host-world"
+        id="layer-world"
         class="clip"
         data-composition-id="layer-world"
-        data-composition-src="stages/stage0/world/world.html"
+        data-composition-src="stages/stage2/world/world.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="1"
@@ -93,10 +97,10 @@
         data-height="1920"
       ></div>
       <div
-        id="host-hud"
+        id="layer-beam"
         class="clip"
-        data-composition-id="layer-hud"
-        data-composition-src="stages/stage0/hud/hud.html"
+        data-composition-id="layer-beam"
+        data-composition-src="stages/stage2/beam/beam.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="2"
@@ -104,27 +108,34 @@
         data-height="1920"
       ></div>
       <div
-        id="host-gate"
+        id="layer-hud"
         class="clip"
-        data-composition-id="layer-gate"
-        data-composition-src="stages/stage0/gate/gate.html"
+        data-composition-id="layer-hud"
+        data-composition-src="stages/stage2/hud/hud.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="3"
         data-width="1080"
         data-height="1920"
       ></div>
+      <div
+        id="layer-gate"
+        class="clip"
+        data-composition-id="layer-gate"
+        data-composition-src="stages/stage2/gate/gate.html"
+        data-start="0"
+        data-duration="91.3"
+        data-track-index="4"
+        data-width="1080"
+        data-height="1920"
+      ></div>
     </div>
     <script type="module">
-      // The one timing table (plan T7.3): this root and every layer import the same module by its
-      // stage-folder path. No layer types these numbers a second time.
-      import { FILM } from "/stages/stage0/timing.js";
+      import { FILM } from "/stages/stage2/timing.js";
 
-      // The root owns no pixels: it mounts the four layers. One draw path only — hf-seek, inside
-      // each layer. The root timeline declares the duration.
+      // The root declares the film's length and draws nothing.
       const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: FILM.duration }, 0);
-      window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>
   </body>
