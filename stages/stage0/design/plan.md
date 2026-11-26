@@ -224,6 +224,35 @@ returning, so every act is read against the frame before it.
   of absolute time. *Comes to:* `snapshots/T13.4.jpg`, and the check's counts in L49.
 - **T13.5** The clip: 13.200 s at 30 fps, draft, 396 frames, the file L50 names.
 
+### T14 · The follow — the camera bound to the moving object
+
+Probe: [`probes/follow/index.html`](../probes/follow/index.html). Follows `/hyperframes-animation`
+(the `three` adapter) and `/hyperframes-core`.
+
+**Status.** Done — L51 (the four behaviours, the seek, the check), L52 (the clip).
+
+T11–T13 prove the object, the ride and the grammar of moves around a held object. The reference's
+changes are neither a camera orbiting a still thing nor a set of moves on a test chart: the camera
+is bound to a thing that moves, and the world streams past it. The ride probe already holds the band
+at the stations; this probe holds the *binding* — the seat keeps its offset to the object while the
+object's u runs 0.12 to 0.90, and the band holds at 550 px. A spring in place of the seat lets the
+band breathe (463 px, d 4.21); a look one unit past the object puts it at 795,1108; a 14° roll tilts
+the floor and moves nothing.
+
+- **T14.1** One object (r = 0.32) and a red head 0.35 u ahead of it, riding the curve from u = 0.12
+  to 0.90 over 8.8 s; the camera's seat 3.2 behind, 1.3 aside and 0.8 above the object's u, lens
+  35°, the floor and the passed stations as the world it streams past.
+- **T14.2** Four behaviours on the one ride, each blended over 0.3 s: **CHASE** (the seat at the
+  object's u), **SPRING** (the seat at the u of 0.25 s earlier, a pure time delay and not an
+  integrated state), **LEAD** (the aim one world unit past the object), **BANK** (the up rolled 14°
+  into the turn).
+- **T14.3** The certificate: the object's width, position and distance, and the lag in u. CHASE
+  holds 550 px at d 3.55 across the ride; SPRING gives 463 px at d 4.21 with a 0.031 u lag; LEAD
+  gives 550 px at 795,1108; BANK gives 550 px at the centre with the floor tilted.
+- **T14.4** A frame sought on its own equals the same frame after its neighbours, at 5.5 s inside
+  the lead.
+- **T14.5** The clip: 8.8 s at 30 fps, draft, 264 frames.
+
 ### T2 · The void — a star field in depth, moving, drawn with the shutter smear
 
 Probe: [`probes/void/index.html`](../probes/void/index.html). Follows `/hyperframes-core` and

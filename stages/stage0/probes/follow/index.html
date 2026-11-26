@@ -1,0 +1,437 @@
+<!doctype html>
+<!--
+  Stage 0 probe · the follow.
+
+  The grammar card (probes/moves) showed the eleven moves around a held object. The reference's
+  changes are not moves around a held object: the camera is bound to something that is moving, and
+  the world streams past it. That binding is the thing to prove — the seat keeps its offset to the
+  object, so the framing holds while the object accelerates along the exponential; a spring in
+  place of the seat lets the framing breathe; a look past the object puts it low in the frame; a
+  roll into the turn tilts the horizon and nothing else.
+
+  One object (a stand-in station, radius 0.32), one red head leading it by 0.35 u, riding the curve
+  from u = 0.12 to 0.90 over 8.8 s. The camera's seat is 3.2 behind, 1.3 aside and 0.8 above the
+  object's u — the same seat the grammar card used. Four behaviours on that one ride:
+
+  | # | Act    | Span (s)    | The camera                                                   |
+  |---|--------|-------------|--------------------------------------------------------------|
+  | 1 | CHASE  | 0.0-2.2     | the seat at the object's u: rigid, the framing holds          |
+  | 2 | SPRING | 2.2-4.4     | the seat at the u of 0.25 s earlier: the object pulls away    |
+  | 3 | LEAD   | 4.4-6.6     | the aim one world unit past the object: the object sits low   |
+  | 4 | BANK   | 6.6-8.8     | the up rolled 14° into the turn: the horizon tilts            |
+
+  The readout prints what the follow changed: the object's width, where it sits, the camera's
+  distance and the lag in u. A chase holds the width (515 px) across the ride; a spring lets it
+  fall (the object pulls away); a lead moves the object down without changing its width; a bank
+  tilts the floor without moving the object.
+
+  Readout is a pure function of t — the spring is a pure time delay, not an integrated state —
+  so a frame sought on its own equals the same frame after its neighbours. One draw path: hf-seek.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 0 probe · the follow</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05060a;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05060a;
+      }
+
+      .layer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+
+      #act {
+        position: absolute;
+        left: 90px;
+        top: 140px;
+        width: 900px;
+        color: #d7e2ea;
+        font: 30px monospace;
+        line-height: 1.35;
+        pointer-events: none;
+      }
+
+      #act .kicker {
+        color: #6d7883;
+        font-size: 28px;
+        letter-spacing: 0.08em;
+      }
+
+      #act .name {
+        margin-top: 8px;
+        font-size: 52px;
+        color: #ffd2a8;
+      }
+
+      #act .note {
+        margin-top: 10px;
+        font-size: 28px;
+        color: #8f9aa6;
+        max-width: 760px;
+      }
+
+      #readout {
+        position: absolute;
+        left: 40px;
+        bottom: 40px;
+        width: 1000px;
+        color: #8f9aa6;
+        background: rgb(5 6 10 / 82%);
+        padding: 10px 14px;
+        font: 28px monospace;
+        line-height: 1.45;
+        white-space: pre-line;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-follow"
+      data-start="0"
+      data-duration="8.8"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas
+        id="sky"
+        class="layer clip"
+        data-start="0"
+        data-duration="8.8"
+        data-track-index="0"
+        data-layout-allow-overflow
+        width="1080"
+        height="1920"
+      ></canvas>
+      <canvas
+        id="gl-layer"
+        class="layer clip"
+        data-start="0"
+        data-duration="8.8"
+        data-track-index="1"
+        data-layout-allow-overflow
+        width="1080"
+        height="1920"
+      ></canvas>
+      <div
+        id="act"
+        class="clip"
+        data-start="0"
+        data-duration="8.8"
+        data-track-index="2"
+        data-layout-allow-safe-zone
+      >
+        <div class="kicker">STAGE 0 · THE FOLLOW</div>
+        <div class="name" id="actName">CHASE</div>
+        <div class="note" id="actNote">the camera is bound to the object; the world streams past</div>
+      </div>
+      <div
+        id="readout"
+        class="clip"
+        data-start="0"
+        data-duration="8.8"
+        data-track-index="3"
+        data-layout-allow-safe-zone
+      ></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./three.module.js";
+
+      const W = 1080;
+      const H = 1920;
+      const TOTAL = 8.8;
+      const FPS = 30.0;
+
+      const XS = 20;
+      const H0 = 30;
+      const A = 3.2;
+      const EXP = Math.exp(A) - 1;
+      const onCurve = (u) => new THREE.Vector3(u * XS, (H0 * (Math.exp(A * u) - 1)) / EXP, 0);
+      const tangent = (u) => {
+        const e = 1e-4;
+        return onCurve(Math.min(u + e, 1))
+          .sub(onCurve(Math.max(u - e, 0)))
+          .normalize();
+      };
+      const normal = (u) => {
+        const t = tangent(u);
+        return new THREE.Vector3(-t.y, t.x, 0);
+      };
+
+      const U0 = 0.12;
+      const U1 = 0.9;
+      const RADIUS = 0.32;
+      const FOV0 = 35;
+      const UP = new THREE.Vector3(0, 0, 1);
+      const TAU = 0.25;
+      const LEAD = 1.0;
+      const BANK = 14 * Math.PI / 180;
+
+      const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
+      const smooth = (a, b, x) => {
+        const p = clamp01((x - a) / (b - a));
+        return p * p * (3 - 2 * p);
+      };
+
+      // The object's u: one smooth ride over the whole card, so the world speed rises with the
+      // exponential even while du/dt falls at the ends.
+      const uAt = (t) => U0 + (U1 - U0) * smooth(0, TOTAL, t);
+
+      // The behaviours, as blends, so the seat and the aim are continuous at the boundaries.
+      const SPRING_IN = 2.1;
+      const SPRING_OUT = 4.35;
+      const LEAD_IN = 4.35;
+      const LEAD_OUT = 6.55;
+      const BANK_IN = 6.55;
+      const blend = 0.3;
+
+      function springAt(t) {
+        return smooth(SPRING_IN, SPRING_IN + blend, t) - smooth(SPRING_OUT, SPRING_OUT + blend, t);
+      }
+      function leadAt(t) {
+        return smooth(LEAD_IN, LEAD_IN + blend, t) - smooth(LEAD_OUT, LEAD_OUT + blend, t);
+      }
+      function bankAt(t) {
+        return smooth(BANK_IN, BANK_IN + blend, t);
+      }
+
+      // ─── the scene ─────────────────────────────────────────────────────────────────────────────
+      const canvas = document.getElementById("gl-layer");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const gl = renderer.getContext();
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      const rendererName = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "not reported";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(FOV0, W / H, 0.02, 2000);
+
+      scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x141018, 0.9));
+      const key = new THREE.DirectionalLight(0xffffff, 2.0);
+      key.position.set(6, 12, 10);
+      scene.add(key);
+
+      const samples = [];
+      for (let i = 0; i <= 160; i++) samples.push(onCurve(i / 160));
+      const curveMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(samples), 160, 0.004, 8, false),
+        new THREE.MeshStandardMaterial({
+          color: 0x9fe8ff,
+          emissive: 0x2f7fa0,
+          emissiveIntensity: 0.9,
+          roughness: 0.4,
+          metalness: 0.1,
+        }),
+      );
+      curveMesh.frustumCulled = false;
+      scene.add(curveMesh);
+
+      // The passed stations: landmarks, dimmer and smaller than the object.
+      const landmarkMat = new THREE.MeshStandardMaterial({
+        color: 0xffd2a8,
+        roughness: 0.6,
+        metalness: 0.15,
+        emissive: 0xff8a3a,
+        emissiveIntensity: 0.25,
+      });
+      for (const u of [0.18, 0.42, 0.66]) {
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.25, 32, 24), landmarkMat);
+        ball.position.copy(onCurve(u));
+        scene.add(ball);
+      }
+
+      const beadMat = new THREE.MeshStandardMaterial({
+        color: 0x8aa0b6,
+        roughness: 0.4,
+        metalness: 0.3,
+        emissive: 0x1b2c3d,
+        emissiveIntensity: 0.8,
+        flatShading: true,
+      });
+      for (let k = 0; k < 16; k++) {
+        const u = 0.22 + k * 0.04;
+        const bead = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), beadMat);
+        bead.position.copy(onCurve(u));
+        bead.position.z = k % 2 ? -0.22 : 0.22;
+        scene.add(bead);
+      }
+
+      // The object the camera follows, and the red head leading it.
+      const object = new THREE.Mesh(
+        new THREE.SphereGeometry(RADIUS, 48, 32),
+        new THREE.MeshStandardMaterial({
+          color: 0xffd2a8,
+          roughness: 0.55,
+          metalness: 0.15,
+          emissive: 0xff8a3a,
+          emissiveIntensity: 0.65,
+        }),
+      );
+      scene.add(object);
+
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.05, 16, 12),
+        new THREE.MeshStandardMaterial({
+          color: 0xff4a34,
+          emissive: 0xff2a18,
+          emissiveIntensity: 3.2,
+          roughness: 0.3,
+        }),
+      );
+      scene.add(head);
+
+      // The floor: the same checker as the grammar card, two units under the rail's plane.
+      const checker = document.createElement("canvas");
+      checker.width = 128;
+      checker.height = 128;
+      const cc = checker.getContext("2d");
+      for (let y = 0; y < 8; y++) {
+        for (let x = 0; x < 8; x++) {
+          cc.fillStyle = (x + y) % 2 ? "#0b1a24" : "#14323f";
+          cc.fillRect(x * 16, y * 16, 16, 16);
+        }
+      }
+      const floorTex = new THREE.CanvasTexture(checker);
+      floorTex.wrapS = THREE.RepeatWrapping;
+      floorTex.wrapT = THREE.RepeatWrapping;
+      floorTex.repeat.set(10, 10);
+      const floorMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(80, 80),
+        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.9 }),
+      );
+      floorMesh.position.set(10, 15, -2);
+      scene.add(floorMesh);
+
+      // ─── the camera ─────────────────────────────────────────────────────────────────────────────
+      function seat(uc) {
+        const p = onCurve(uc).addScaledVector(tangent(uc), -3.2).addScaledVector(normal(uc), 1.3);
+        p.z = 0.8;
+        return p;
+      }
+
+      function look(eye, aim, up) {
+        camera.position.copy(eye);
+        camera.up.copy(up);
+        camera.lookAt(aim);
+        camera.updateMatrixWorld();
+      }
+
+      function screenOf(v) {
+        const p = v.clone().project(camera);
+        return { x: (p.x + 1) * 0.5 * W, y: (1 - p.y) * 0.5 * H };
+      }
+
+      // ─── sky ───────────────────────────────────────────────────────────────────────────────────
+      const sky = document.getElementById("sky");
+      const skyCtx = sky.getContext("2d");
+      const rnd = (i) => {
+        const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+        return x - Math.floor(x);
+      };
+
+      function drawSky() {
+        skyCtx.fillStyle = "#05060a";
+        skyCtx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 220; i++) {
+          const x = rnd(i * 3 + 1) * W;
+          const y = rnd(i * 3 + 2) * H;
+          const r = 0.6 + rnd(i * 3 + 3) * 1.4;
+          skyCtx.globalAlpha = 0.25 + rnd(i * 3 + 4) * 0.55;
+          skyCtx.fillStyle = "#cfd8e2";
+          skyCtx.beginPath();
+          skyCtx.arc(x, y, r, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+        skyCtx.globalAlpha = 1;
+      }
+
+      // ─── readout ───────────────────────────────────────────────────────────────────────────────
+      const readout = document.getElementById("readout");
+      const actName = document.getElementById("actName");
+      const actNote = document.getElementById("actNote");
+
+      function actAt(t) {
+        if (t < SPRING_IN) return 0;
+        if (t < LEAD_IN) return 1;
+        if (t < BANK_IN) return 2;
+        return 3;
+      }
+
+      const ACTS = [
+        { name: "CHASE", note: "the seat is the object's: rigid, the framing holds while the world streams" },
+        { name: "SPRING", note: "the seat follows 0.25 s late: the object pulls away, the distance grows, the band breathes" },
+        { name: "LEAD", note: "the aim is one unit past the object: the object sits low, the line ahead is the frame" },
+        { name: "BANK", note: "the up rolls 14 degrees into the turn: the horizon tilts, the object stays" },
+      ];
+
+      function renderAt(t) {
+        const at = Math.min(Math.max(t, 0), TOTAL - 1e-6);
+        const u = uAt(at);
+        const uLag = uAt(Math.max(at - TAU, 0));
+        const spring = springAt(at);
+        const lead = leadAt(at);
+        const bank = bankAt(at);
+        const uc = u * (1 - spring) + uLag * spring;
+
+        const eye = seat(uc);
+        const obj = onCurve(u);
+        const aim = obj.clone().addScaledVector(tangent(u), LEAD * lead);
+        const viewDir = aim.clone().sub(eye).normalize();
+        const up = UP.clone().applyAxisAngle(viewDir, BANK * bank);
+        look(eye, aim, up);
+
+        object.position.copy(obj);
+        head.position.copy(obj).addScaledVector(tangent(u), 0.35);
+
+        renderer.render(scene, camera);
+        drawSky();
+
+        const s = screenOf(obj);
+        const d = eye.distanceTo(obj);
+        const w = Math.round((RADIUS / (d * Math.tan((FOV0 * Math.PI) / 360))) * H);
+        const i = actAt(at);
+
+        actName.textContent = ACTS[i].name;
+        actNote.textContent = ACTS[i].note;
+
+        readout.textContent =
+          `object ${w} px @ ${Math.round(s.x)},${Math.round(s.y)} · d ${d.toFixed(2)} · u ${u.toFixed(3)}\n` +
+          `lag ${(u - uc).toFixed(3)} u · lead ${lead.toFixed(2)} · bank ${(BANK * bank * 180 / Math.PI).toFixed(0)}° · ${rendererName.slice(0, 14)}`;
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: TOTAL }, 0);
+      window.__timelines["probe-follow"] = tl;
+
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>
