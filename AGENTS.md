@@ -89,9 +89,9 @@ evidence and written into the reference's script, timeline and notes. *What shou
 a decision. It is not in the reference, and it is written to our own files at the root
 (`STORYBOARD.md`, `frame.md`, `BRIEF.md`, once they exist). Do not settle both in one pass.
 
-Rebuild work advances in stages, one at a time, in the order of [`stages/`](stages/roadmap.md): the
-open stage's `plan.md` says what is in progress, and nothing outside that stage is built until it
-is done. A commit is the build's narrative, and cites the records it changes
+Rebuild work advances in stages, in the order of [`stages/`](stages/roadmap.md): the stages that
+are open have their `plan.md` say what is in progress, and nothing outside those stages is built
+until it is done. A commit is the build's narrative, and cites the records it changes
 ([`Git`](stages/roadmap.md#git)).
 
 **When a document and the data disagree**, the data wins. Correct the document where it stands.

@@ -10,6 +10,9 @@ node_modules/
 out.mp4
 renders/
 
+# Local scratch (nothing here is evidence; README · Where things are)
+work/
+
 # Python caches (project tools/)
 __pycache__/
 *.pyc

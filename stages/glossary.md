@@ -5,7 +5,7 @@ The system's words, in the one sense each is used. Read once; no document redefi
 | Term | Means |
 |---|---|
 | stage | One phase of the build, `stages/stage0` … `stage10`, with its own folder and five documents. |
-| the open stage | The first stage whose `plan.md` does not say *Not open*. Only it is built. |
+| the stages that are open | Every stage whose `design/plan.md` does not say *Not open*. Nothing outside them is built. |
 | task `T<n>` | A group of lines with one object, one probe or one deliverable. |
 | line `T<n>.<m>` | One verifiable step of a task; finished when its result is a row in the log. |
 | plan | A stage's object, what *done* means, its tasks, and one **Status** line to each. |

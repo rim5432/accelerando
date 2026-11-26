@@ -33,8 +33,9 @@ do its own files at the root: `STORYBOARD.md`, `frame.md`, `BRIEF.md`. Then:
   reference work to settle. It is not re-measured in the middle of a rebuild task, and it is not
   guessed.
 
-The rebuild track advances in stages, one at a time, in the order of
-[`stages/`](../stages/roadmap.md). The open stage's `plan.md` says what is in progress. What an
+The rebuild track advances in stages, in the order of
+[`stages/`](../stages/roadmap.md). The stages that are open have their `plan.md` say what is in
+progress. What an
 earlier stage handed on is in that stage's `constraints.md`; a later stage that changes it writes
 the change in its own `choices.md` and its reason in its `rationale.md`. A stage says what is
 built, when and under which constraints; a guide says how to do one kind of task. A task in a
