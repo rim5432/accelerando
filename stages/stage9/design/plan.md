@@ -10,6 +10,11 @@ Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A l
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
+No look page. The sound's expression is read in each page's *The sound* — the bed under a node, an
+accent at its arrival, what the score withholds — and this stage builds that bed to those readings.
+A sound that changes what a page says is a row of [`choices.md`](choices.md), and the page is
+corrected where it stands.
+
 ## Its object
 
 Our soundtrack, on the picture the design timed and the stages built: one bed that never stops,

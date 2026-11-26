@@ -10,6 +10,11 @@ Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A l
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
+No look page. Lock reads every page of stages 0–6 at the gate and owns none: what the film looks
+like, node by node and act by act, is theirs, and this pass only asks whether the built picture
+still says it. A page wrong on this pass's evidence is corrected in the stage that owns it, by a
+row there.
+
 ## Its object
 
 The film, checked against everything it was meant to be, and delivered. Nothing in it changes

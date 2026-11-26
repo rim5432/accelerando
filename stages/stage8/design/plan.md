@@ -10,6 +10,11 @@ Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A l
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
+No look page. Polish works a weakness the pages of stages 0–6 already name: what is weak is read
+against their *The imagery*, *The camera language* and *The expression*, and a change to a look
+there is a row of [`choices.md`](choices.md) that names the page it changes. This pass keeps no
+reading of its own.
+
 ## Its object
 
 The film, continuous, made good. No content is added and none is taken away

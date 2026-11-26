@@ -10,6 +10,11 @@ Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A l
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
+No look page. This pass keeps no reading of its own: the expression of the film, act by act and
+node by node, is in the `design/aesthetic.md` of stages 0–6, and a seam is judged against those
+readings — the picture at the join is read as the same shot the pages describe. A look question a
+seam raises is a row of [`choices.md`](choices.md), not a page here.
+
 ## Its object
 
 Every change of scene and every gate, from the first frame to the loop, seen together under one
