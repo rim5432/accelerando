@@ -102,12 +102,12 @@
         curveMesh.frustumCulled = false;
         scene.add(curveMesh);
 
-        // The stations: one per row of the table, placed at the u the camera reaches at the row's
-        // first frame. The curve is the clock: the date changes exactly when the camera reaches
-        // the station, not on an even spacing of its own.
+        // The stations: one per row of the table. A stand-in placement: u is linear in the row's
+        // start time and the ride is a typed span, so the station and the HUD's date change on the
+        // same frame, but the camera does not ride the design's curve. Stage 2's generator owns both.
         const U0 = 0.06;
         const U1 = 0.94;
-        const RIDE = 0.6; // the last part of a node's window, riding to the next station
+        const RIDE = 0.6; // the last part of a node's window, riding to the next station (stand-in)
         const stationMat = new THREE.MeshStandardMaterial({
           color: 0xc9d2db,
           roughness: 0.5,
@@ -129,9 +129,8 @@
           return NODES.length - 1;
         }
 
-        // The station's u comes from the row's first frame. The camera holds at that station for
-        // the row, then rides to the next in the row's last RIDE seconds, so the date in the HUD
-        // and the station in the scene change on the same frame.
+        // The camera holds at the row's station for the row, then rides to the next in the row's
+        // last RIDE seconds, arriving as the next row begins.
         const stationU = (i) => U0 + (U1 - U0) * (NODES[i].t0 / DURATION);
 
         function uAt(t) {
@@ -226,5 +225,3 @@
     </template>
   </body>
 </html>
-
-

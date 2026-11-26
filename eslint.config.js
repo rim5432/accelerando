@@ -2,8 +2,9 @@ import js from "@eslint/js";
 import html from "eslint-plugin-html";
 import globals from "globals";
 
-// The film's code, as the grep of K2 scopes it (stages/stage0/design/constraints.md). A probe is
-// exempt as it is there: it may read the clock to measure, and it is not rendered as the film.
+// The film's code. Wider than the grep of K2 (stages/stage0/design/constraints.md) on purpose, so
+// a layer added later is covered before that row is extended. A probe is exempt from the restricted
+// rules below, as it is there: it may read the clock to measure, and it is not rendered as the film.
 const film = ["index.html", "compositions/**", "assets/**", "stages/**"];
 
 const wallClock =

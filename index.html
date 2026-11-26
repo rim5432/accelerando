@@ -116,14 +116,12 @@
       ></div>
     </div>
     <script type="module">
-      // The one timing table (plan T7.3): mounted here by its stage-folder path, published for
-      // every layer to read. No layer types these numbers a second time.
-      import { FILM, NODES, GATES, nodeAt, gateAt } from "/stages/stage0/timing.js";
+      // The one timing table (plan T7.3): this root and every layer import the same module by its
+      // stage-folder path. No layer types these numbers a second time.
+      import { FILM } from "/stages/stage0/timing.js";
 
-      window.__film = { FILM, NODES, GATES, nodeAt, gateAt };
-
-      // The root owns no pixels: it mounts the five layers and publishes the one table.
-      // One draw path only — hf-seek, inside each layer. The root timeline declares the duration.
+      // The root owns no pixels: it mounts the four layers. One draw path only — hf-seek, inside
+      // each layer. The root timeline declares the duration.
       const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: FILM.duration }, 0);
       window.__timelines = window.__timelines || {};

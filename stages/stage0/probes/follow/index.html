@@ -145,7 +145,9 @@
       >
         <div class="kicker">STAGE 0 · THE FOLLOW</div>
         <div class="name" id="actName">CHASE</div>
-        <div class="note" id="actNote">the camera is bound to the object; the world streams past</div>
+        <div class="note" id="actNote">
+          the camera is bound to the object; the world streams past
+        </div>
       </div>
       <div
         id="readout"
@@ -162,7 +164,6 @@
       const W = 1080;
       const H = 1920;
       const TOTAL = 8.8;
-      const FPS = 30.0;
 
       const XS = 20;
       const H0 = 30;
@@ -187,7 +188,7 @@
       const UP = new THREE.Vector3(0, 0, 1);
       const TAU = 0.25;
       const LEAD = 1.0;
-      const BANK = 14 * Math.PI / 180;
+      const BANK = (14 * Math.PI) / 180;
 
       const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
       const smooth = (a, b, x) => {
@@ -383,10 +384,22 @@
       }
 
       const ACTS = [
-        { name: "CHASE", note: "the seat is the object's: rigid, the framing holds while the world streams" },
-        { name: "SPRING", note: "the seat follows 0.25 s late: the object pulls away, the distance grows, the band breathes" },
-        { name: "LEAD", note: "the aim is one unit past the object: the object sits low, the line ahead is the frame" },
-        { name: "BANK", note: "the up rolls 14 degrees into the turn: the horizon tilts, the object stays" },
+        {
+          name: "CHASE",
+          note: "the seat is the object's: rigid, the framing holds while the world streams",
+        },
+        {
+          name: "SPRING",
+          note: "the seat follows 0.25 s late: the object pulls away, the distance grows, the band breathes",
+        },
+        {
+          name: "LEAD",
+          note: "the aim is one unit past the object: the object sits low, the line ahead is the frame",
+        },
+        {
+          name: "BANK",
+          note: "the up rolls 14 degrees into the turn: the horizon tilts, the object stays",
+        },
       ];
 
       function renderAt(t) {
@@ -421,7 +434,7 @@
 
         readout.textContent =
           `object ${w} px @ ${Math.round(s.x)},${Math.round(s.y)} · d ${d.toFixed(2)} · u ${u.toFixed(3)}\n` +
-          `lag ${(u - uc).toFixed(3)} u · lead ${lead.toFixed(2)} · bank ${(BANK * bank * 180 / Math.PI).toFixed(0)}° · ${rendererName.slice(0, 14)}`;
+          `lag ${(u - uc).toFixed(3)} u · lead ${lead.toFixed(2)} · bank ${((BANK * bank * 180) / Math.PI).toFixed(0)}° · ${rendererName.slice(0, 14)}`;
       }
 
       // One draw path: hf-seek. The timeline only declares the duration.

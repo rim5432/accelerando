@@ -32,9 +32,9 @@
       <script type="module">
         import { FILM, GATES, gateAt } from "/stages/stage0/timing.js";
 
-        // Stage 0 stand-in: the gate. A full-frame rectangle cut hard to the table's colour at
-        // `at` and cut hard back at `at + hold` — an opacity set at two instants, no tween, no
-        // dissolve. The moments and colours come from GATES; this layer prints no readout.
+        // Stage 0 stand-in: the gate. A full-frame rectangle, on for the frames of a `GATES` run
+        // (`f0` up to, not including, `f1`) and off outside it — an opacity set from the frame, no
+        // tween, no dissolve. The moments and colours come from GATES; this layer prints no readout.
         const gate = document.getElementById("gate");
 
         function paint(t) {
