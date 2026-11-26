@@ -46,10 +46,10 @@ Each is a row of [`choices.md`](choices.md), with its row in [`rationale.md`](ra
   games* (slots 2–5), II *The field* (6–10), III *The proof* (11–18); the frame holds 0, 1, 19–21.
   13.3 s, 20.8 s, 43.2 s, and 3.7 s + 10.2 s (C6).
 - **The node table.** Twenty-two slots, each with its date, title, subtitle, device, verb and the
-  source that was opened for its claim. Three of the reference's scenes are replaced, fourteen
-  changed, five frame scenes and two gates kept (C7–C28). Every date is either a year, a year and
-  a month, or — only in the last node — a range of days, so that no day is claimed anywhere a source
-  does not give one.
+  source that was opened for its claim. Three of the reference's scenes are replaced, thirteen
+  changed, and six kept — four frame scenes and the two gates (C7–C28). Every date is either a
+  year, a year and a month, or — only in the last node — a range of days, so that no day is claimed
+  anywhere a source does not give one.
 - **The clock.** The curve `x(u)`, its density `1+R·x²`, a 112.5 bpm grid of 16-frame pulses, and
   windows that are whole pulses: 2739 frames, residual 0, with the opening, the rewind, slot 2,
   slot 18, the credit, the reveal and the loop as reserves (C29). Three nodes worked by hand from
@@ -89,7 +89,7 @@ What the stack has proven, and what it has not, each bound by the row that says 
 lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 
 - **Motion is two effects and one hand-drawn smear.** A shutter costs 2N+1 passes and a blur by
-  depth a full-resolution gather (`stage0/L16`, C15). No frame may ask for motion blur on a layer
+  depth a full-resolution gather (`stage0/L16`, `stage0/C15`). No frame may ask for motion blur on a layer
   the stack renders as one pass, and each defocused layer in a frame is another render. The 2D
   layers' smear is a 0.43-frame travel drawn per object (`stage0/L7`, `stage0/L10`), not an effect
   that can be called on anything.
@@ -99,7 +99,7 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
   fade may be written anywhere.
 - **Every piece of media carries an `id`.** Without one `check` fails `media_missing_id` at error
   level; the probe's render still played the id-less element, so the rule binds the gate, not the
-  sound (`stage0/L37`, C44). The event map this stage designs is the first place it binds:
+  sound (`stage0/L37`, `stage0/C44`). The event map this stage designs is the first place it binds:
   every `<audio>` it names is declared with `id` and `data-start`.
 - **The table is the only clock.** Every layer reads `timing.js`, and moving one row moves the film
   (`stage0/L19`–`L21`). The generator this stage specifies emits that shape — node rows and gate
@@ -114,12 +114,12 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
   `climb`, `whip` and `pull`, with the shutter sampling over `fly` as an effect tier rather than a
   sixth move (`stage0/L15`). This stage may promise a move
   the stack has proven, or name the one it needs as stage 2's risk — not assume it. A camera asked
-  closer than the probe's moves the depth band's risk with it (C37).
+  closer than the probe's moves the depth band's risk with it (`stage0/C37`).
 - **No registry block arrives as it comes.** The four classes are hand-built and the survey read
-  metadata only (C39, `stage0/L13`). No decision here may rest on a block being available or
+  metadata only (`stage0/C39`, `stage0/L13`). No decision here may rest on a block being available or
   behaving as its title says.
 - **Colour is a shade unsettled.** At N=0 a frame goes through three's own encode; at N≥1, and
-  through the blur by depth, through a hand-rolled `pow(1/2.2)` (C35). The look is decided here, but
+  through the blur by depth, through a hand-rolled `pow(1/2.2)` (`stage0/C35`). The look is decided here, but
   no still is a colour reference of record until the film is graded — that debt is stage 8's.
 - **The frame is fixed.** 1080 × 1920, 30 fps, 91.3 s, declared by the root (`stage0/L18`). The node
   table fits inside it; a longer film is a change of the frame, not of the table.
@@ -142,16 +142,16 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 
 ## Tasks, in order
 
-Cut at the open. Their order is the order of *What it decides*
+Cut at the open. Their order is the order of *What it decided*
 ([`choices.md`](choices.md) · C3): the claims first, the clock, camera, look and sound for them,
 the build order last. Statuses are lines, not rows: the work of each is in
 [`choices.md`](choices.md), under the IDs named here.
 
 ### T1 · The acts and the node table — claims, copy, sources
 
-**Status.** Done — C6–C28. Twenty-two slots; three of the reference's scenes replaced, fourteen
-changed, five frame scenes and two gates kept; twenty sources opened by a second reader, fourteen
-matching date, number and sentence, six resolving with a date or a figure to be stated less
+**Status.** Done — C6–C28. Twenty-two slots; three of the reference's scenes replaced, thirteen
+changed, four frame scenes and the two gates kept; twenty sources opened by a second reader,
+fourteen matching date, number and sentence, six resolving with a date or a figure to be stated less
 precisely, and the copy written to those limits.
 
 ### T2 · The clock — the curve, the grid, the windows
@@ -186,7 +186,9 @@ answered (C35).
 
 ### T8 · The six carried questions
 
-**Status.** Done — C31, C35, C36, C37, C39; two handed to stage 3, one to stage 8 (the grade).
+**Status.** Done — C31, C35, C36, C37, C39. The blur's radius and the HUD against the white are
+settled here; the field's count and the shutter's samples are handed to stage 3 as debts, and the
+registry question with them answered; the spine's flashes are settled in C39.
 
 ### T9 · The root files — `BRIEF.md`, `STORYBOARD.md`, `frame.md`
 
