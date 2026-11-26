@@ -46,13 +46,14 @@ Each becomes a row of [`choices.md`](choices.md), with its row in [`rationale.md
   And how the two meet, where the curve gives a length that is not a whole pulse. With the windows
   go the grammar's constants, which the generator gives too: how long a re-aim takes, a decode's
   rate, the fades, and where the five steps of a change fall about the arrival pulse.
-- **The red point.** Whether it truly travels — every node in one world along the curve, and the
-  camera riding — or whether its travel is staged, as the reference's is: the line real, the camera
-  beside it, the warp an overlay
-  ([`camera.md`](../../../reference/08_notes/camera.md), *The big picture*). **The curve is 3D in
-  either variant**: the two differ in where the camera stands, not in what the line is, and neither
-  may draw it as a flat backdrop — the reveal turns the same object from edge-on to face-on
-  (`stage0/K19`, `stage0/L39`).
+- **The red point.** The camera rides the line the head rides: every node in one world along the
+  curve, and the change of scene the camera's travel between two stations
+  ([`camera.md`](../../../reference/08_notes/camera.md), §3, §5 — the ride is *inferred* there, and
+  the still star dots are the sky at infinity, not a still camera; the earlier *staged* reading is
+  withdrawn, `stage0/C58`). What it decides is the ride's terms, not whether to ride: the camera's
+  offset from the head, the stations' spacing, and how far the reveal pulls off the line. **The
+  curve is 3D**: it may never be drawn as a flat backdrop — the reveal turns the same object from
+  edge-on to face-on (`stage0/K19`, `stage0/L39`).
 - **The camera.** Its vocabulary, and each node's camera with its motive.
 - **The look.** The palette; light as meaning; one lighting model to a material family; type as
   files that ship. Written once, in `frame.md`.
