@@ -110,6 +110,7 @@
 
       let nSeek = 0,
         nTl = 0;
+      window.__draws = { seek: 0, timeline: 0 };
 
       function draw(t) {
         t = Math.min(Math.max(t, 0), TOTAL);
@@ -134,20 +135,10 @@
         ctx.globalAlpha = 1;
         ctx.fillStyle = "#f33";
         ctx.font = "28px monospace";
-        ctx.fillText(
-          "t=" +
-            t.toFixed(3) +
-            "  act=" +
-            act.name +
-            "  u=" +
-            u.toFixed(3) +
-            "  hf-seek:" +
-            nSeek +
-            "  timeline:" +
-            nTl,
-          24,
-          60,
-        );
+        // Only what is a pure function of t is painted. The draw counters are read off the page
+        // (`window.__draws`), because a frame that paints how many times it was asked cannot be
+        // compared pixel for pixel with the same frame asked another way (T2.3).
+        ctx.fillText("t=" + t.toFixed(3) + "  act=" + act.name + "  u=" + u.toFixed(3), 24, 60);
       }
 
       window.__timelines = window.__timelines || {};
@@ -155,6 +146,7 @@
         paused: true,
         onUpdate: () => {
           nTl++;
+          window.__draws.timeline = nTl;
           draw(tl.time());
         },
       });
@@ -163,6 +155,7 @@
 
       window.addEventListener("hf-seek", (event) => {
         nSeek++;
+        window.__draws.seek = nSeek;
         const t =
           event.detail && typeof event.detail.time === "number" ? event.detail.time : tl.time();
         draw(t);
