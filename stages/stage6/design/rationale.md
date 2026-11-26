@@ -22,8 +22,10 @@ is a row in [`choices.md`](choices.md).
 | K9 | [`open-questions.md`](../../../reference/08_notes/open-questions.md), § 8 | The capture cannot decide what the underside is. A thing left undecided is decided by whoever builds it first. |
 | K10 | Spine 1, *one take* | The loop is the last seam, and it is measured like the others. |
 | K11 | K5, K6 | A curve moved after its handoff was tuned no longer meets the line, and its markers no longer sit at the nodes' places. |
+| K12 | The [look seat](../../../agents/seats/look.md) | The constitution fixes the tokens; what each slot's object, material and camera pose carry is read in the page. A build that adds an unnamed object or number sets a second look without a row, and the gate has nothing to set it beside. |
 | C1 | K1 | The opening is the state the loop lands in. Built before the travel that lands in it, it is a first guess, and one of the two is changed afterwards. |
 | C2 | K1 | The opening is what the travel has to land in. Fixed first, the travel is built to a known state; built first, the opening is fitted to whatever arrived. |
 | C3 | K3 | The reference's seam is continuous in position and nearly so in speed: 13 px a frame before it, 6.6 across. Ours is made continuous in both, because a step in speed at the one seam a viewer sees twice is a hitch found the second time round. |
 | C4 | K9 | The capture cannot say whether what hangs under the reference's island is geometry or a trail. A thing left undecided is decided by whoever builds it first, so the design answers it in writing first. |
 | C5 | K8 | The reference's credit names the tool that wrote its film. A translated claim would be a claim we have not made; ours says what is true of us, and the design stage writes it. |
+| C6 | The look seat; the record system | The four design records hold the build, the decisions, the binding and the why; none reads what the look does. A fifth page that reads and decides nothing keeps the decisions in `choices.md` and leaves the expression to be checked at the gate. |

@@ -49,3 +49,4 @@ _Drafted with the design; confirmed, corrected or added to as the stage closes._
 |---|---|---|
 | K10 | The film runs from its first frame to its last and back: the seam is measured on frames kept under `runtime/` | The log names the frames and the measure |
 | K11 | The curve is an object of the 3D scene, at the path its task names — `stages/stage6/features/curve/`, T4.1 — and no later pass moves a point of it | A commit of a later stage that touches the path is a change to this row |
+| K12 | The look of this act's five slots is read from [`aesthetic.md`](aesthetic.md), section by slot: a build that sets an object, a material, a camera number or a copy that the page does not name is a row of [`choices.md`](choices.md) | The still of each slot's hold, set beside the page's *The imagery* and *The camera language* at the gate |
