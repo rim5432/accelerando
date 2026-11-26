@@ -64,7 +64,9 @@ every join. Acceptance looks at the same cuts, seams included.
 
 ## Now
 
-- Stage 0: open; its probes are still arriving (the ride, the moves), and it does not gate stage 1.
+- Stage 0: open; its proofs are in (the ride, the moves, the follow), and the design's
+  twenty-two rows have been run on its table (T7.7). The film itself stays on the stand-in rows
+  until stage 2 mounts the generator.
 - Stage 1: its design and deliverables are in — `BRIEF.md`, `STORYBOARD.md`, `frame.md`, the
-  roadmap, and the plans of stages 2–6.
+  roadmap, and the plans of stages 2–6; the one-line thesis is still *proposed* (C38).
 - Stage 2: written and not open; it waits for the person's word.
