@@ -140,7 +140,7 @@
         bottom: 40px;
         width: 1000px;
         color: #8f9aa6;
-        background: rgba(5, 6, 10, 0.82);
+        background: rgb(5 6 10 / 82%);
         padding: 10px 14px;
         font: 28px monospace;
         line-height: 1.4;
@@ -387,7 +387,6 @@
       }
 
       function poseAt(u, lean) {
-        const g = tangent(u);
         const n = normal(u);
         const pos = onCurve(u).addScaledVector(n, D * Math.cos(lean));
         pos.z = D * Math.sin(lean);
@@ -397,7 +396,6 @@
 
       // The three poses the certificate compares, held once, all edge-on to the line.
       const POSE_A = onCurve(U_A).addScaledVector(normal(U_A), D);
-      const POSE_B = onCurve(U_B).addScaledVector(normal(U_B), D);
       const POSE_C = onCurve(U_C).addScaledVector(normal(U_C), D);
       const RIDE_LEN = POSE_A.distanceTo(POSE_C);
       const FIXED_B = POSE_A.distanceTo(onCurve(U_B));
@@ -444,7 +442,9 @@
         streaksCtx.clearRect(0, 0, W, H);
         if (alpha < 0.02) return;
         const p0 = onCurve(u).clone().project(camera);
-        const p1 = onCurve(Math.min(u + 0.004, 1)).clone().project(camera);
+        const p1 = onCurve(Math.min(u + 0.004, 1))
+          .clone()
+          .project(camera);
         let dx = (p1.x - p0.x) * (W / 2);
         let dy = -(p1.y - p0.y) * (H / 2);
         const len = Math.hypot(dx, dy);
@@ -495,8 +495,7 @@
       numB.textContent = `${WIDTH_B}`;
       numC.textContent = `${WIDTH_C}`;
       numF.textContent = `${WIDTH_FIXED_C}`;
-      fixedNote.textContent =
-        `from A's pose: B ${WIDTH_FIXED_B} px, C ${WIDTH_FIXED_C} px — both outside the band`;
+      fixedNote.textContent = `from A's pose: B ${WIDTH_FIXED_B} px, C ${WIDTH_FIXED_C} px — both outside the band`;
       rideNote.textContent = `the camera rode ${RIDE_LEN.toFixed(1)} u in two changes`;
 
       function renderAt(t) {

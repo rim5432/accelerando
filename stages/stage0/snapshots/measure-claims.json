@@ -5,10 +5,7 @@
     "label": "lit solid, key and fill",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      0,
-      2
-    ],
+    "span": [0, 2],
     "fps": 30,
     "quality": "draft",
     "repeat": 1
@@ -19,10 +16,7 @@
     "label": "lit solid, key and fill",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      0,
-      2
-    ],
+    "span": [0, 2],
     "fps": 30,
     "quality": "delivery",
     "repeat": 1
@@ -33,10 +27,7 @@
     "label": "instanced boxes, 2,400",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      2,
-      4
-    ],
+    "span": [2, 4],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -47,10 +38,7 @@
     "label": "instanced boxes, 2,400",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      2,
-      4
-    ],
+    "span": [2, 4],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2
@@ -61,10 +49,7 @@
     "label": "instanced boxes, 24,000",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      4,
-      6
-    ],
+    "span": [4, 6],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -75,10 +60,7 @@
     "label": "instanced boxes, 24,000",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      4,
-      6
-    ],
+    "span": [4, 6],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2
@@ -89,10 +71,7 @@
     "label": "instanced boxes, 240,000",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      6,
-      8
-    ],
+    "span": [6, 8],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -103,10 +82,7 @@
     "label": "instanced boxes, 240,000",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      6,
-      8
-    ],
+    "span": [6, 8],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2
@@ -117,10 +93,7 @@
     "label": "20,000 points, closed form of time",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      8,
-      10
-    ],
+    "span": [8, 10],
     "fps": 30,
     "quality": "draft",
     "repeat": 1
@@ -131,10 +104,7 @@
     "label": "20,000 points, closed form of time",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      8,
-      10
-    ],
+    "span": [8, 10],
     "fps": 30,
     "quality": "delivery",
     "repeat": 1
@@ -145,10 +115,7 @@
     "label": "fly-through, no shutter",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      10,
-      12
-    ],
+    "span": [10, 12],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -159,10 +126,7 @@
     "label": "fly-through, no shutter",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      10,
-      12
-    ],
+    "span": [10, 12],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2
@@ -173,10 +137,7 @@
     "label": "fly-through, shutter at 4 samples",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      12,
-      14
-    ],
+    "span": [12, 14],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -187,10 +148,7 @@
     "label": "fly-through, shutter at 4 samples",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      12,
-      14
-    ],
+    "span": [12, 14],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2
@@ -201,10 +159,7 @@
     "label": "fly-through, shutter at 8 samples",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      14,
-      16
-    ],
+    "span": [14, 16],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -215,10 +170,7 @@
     "label": "fly-through, shutter at 8 samples",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      14,
-      16
-    ],
+    "span": [14, 16],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2
@@ -229,10 +181,7 @@
     "label": "blur by depth, radius A",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      22,
-      24
-    ],
+    "span": [22, 24],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -243,10 +192,7 @@
     "label": "blur by depth, radius A",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      22,
-      24
-    ],
+    "span": [22, 24],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2
@@ -257,10 +203,7 @@
     "label": "blur by depth, radius B",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      24,
-      26
-    ],
+    "span": [24, 26],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -271,10 +214,7 @@
     "label": "blur by depth, radius B",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      24,
-      26
-    ],
+    "span": [24, 26],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2
@@ -285,10 +225,7 @@
     "label": "pull-back, the field seen whole",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      26,
-      28
-    ],
+    "span": [26, 28],
     "fps": 30,
     "quality": "draft",
     "repeat": 2
@@ -299,10 +236,7 @@
     "label": "pull-back, the field seen whole",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
-    "span": [
-      26,
-      28
-    ],
+    "span": [26, 28],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2

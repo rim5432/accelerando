@@ -44,13 +44,13 @@ Six questions this stage cannot answer for itself. An answer given now is a *cho
 constraint it moves. Nothing here is frozen: the gate is a checkpoint and not a lock, and every
 one of these stays re-openable by the stage that pays for it.
 
-1. **The field's count.** 240,000 boxes costs 3.448 capture and 3.623 wall seconds a frame at
-   draft — 2 h 46 min for a film that were nothing else (K14, `stage0/L25`). Hold it, cut to 24,000
-   (1.000 wall), or leave the count to stage 3's camera? A choice row now; a change to K14 later.
-2. **The shutter's samples.** Four costs 3.76× the same move and eight 7.24×; the smear is 0.43 of
-   a frame either way, and the samples only smooth its edge (`stage0/L29`). A choice row now; a
+1. **The field's count.** 240,000 boxes costs 2.008 capture and 2.197 wall seconds a frame at
+   draft — 1 h 40 min for a film that were nothing else (K14, `stage0/L44`). Hold it, cut to 24,000
+   (0.699 wall, 32 min), or leave the count to stage 3's camera? A choice row now; a change to K14 later.
+2. **The shutter's samples.** Four costs 3.70× the same move and eight 7.24×; the smear is 0.43 of
+   a frame either way, and the samples only smooth its edge (`stage0/L44`). A choice row now; a
    change to K8 later.
-3. **The blur's radius.** 12 px and 26 px cost the same — 0.923 and 0.908 capture at draft — so
+3. **The blur's radius.** 12 px and 26 px differ by 1.3% — 0.562 and 0.555 capture at draft — so
    this is a look and not a budget. A choice row now; a change to K8 later.
 4. **The spine's flashes.** The capture has two whites and two blacks; spine 1 names one of each
    (C4). Which does our film keep? A choice row now; a change to C4's line later, and stage 1's

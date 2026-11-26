@@ -131,5 +131,9 @@ if out_path.is_file():
 merged += results
 out_path.write_text(json.dumps({"method": "choices.md C29", "hyperframes": pin,
                                 "runs": merged}, indent=2) + "\n", encoding="utf-8")
-print(f"\ncosts: {out_path.relative_to(PROJECT).as_posix()}, {len(merged)} records "
+try:
+    shown = out_path.resolve().relative_to(PROJECT.resolve()).as_posix()
+except ValueError:
+    shown = out_path.as_posix()
+print(f"\ncosts: {shown}, {len(merged)} records "
       f"— name it in the row it pays for.")
