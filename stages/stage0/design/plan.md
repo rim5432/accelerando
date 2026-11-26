@@ -34,6 +34,31 @@ toolchain, a render path for each layer, and the engineering skeleton. No scene 
 - Every choice and every debt is in [`choices.md`](choices.md), each with its row in
   [`rationale.md`](rationale.md).
 
+## What the person decides
+
+Six questions this stage cannot answer for itself. An answer given now is a *choice* row in
+[`choices.md`](choices.md); the same question answered later is a *change* row naming the
+constraint it moves. Nothing here is frozen: the gate is a checkpoint and not a lock, and every
+one of these stays re-openable by the stage that pays for it.
+
+1. **The field's count.** 240,000 boxes costs 3.448 capture and 3.623 wall seconds a frame at
+   draft — 2 h 46 min for a film that were nothing else (K14, `stage0/L25`). Hold it, cut to 24,000
+   (1.000 wall), or leave the count to stage 3's camera? A choice row now; a change to K14 later.
+2. **The shutter's samples.** Four costs 3.76× the same move and eight 7.24×; the smear is 0.43 of
+   a frame either way, and the samples only smooth its edge (`stage0/L29`). A choice row now; a
+   change to K8 later.
+3. **The blur's radius.** 12 px and 26 px cost the same — 0.923 and 0.908 capture at draft — so
+   this is a look and not a budget. A choice row now; a change to K8 later.
+4. **The spine's flashes.** The capture has two whites and two blacks; spine 1 names one of each
+   (C4). Which does our film keep? A choice row now; a change to C4's line later, and stage 1's
+   cut carries it.
+5. **The registry.** All four classes were read as metadata and none fits; all four are hand-built
+   (K15, `stage0/L13`). Build them and move on, or spend a day looking again before stage 1
+   commits? A choice row now; a change to K15 later.
+6. **The HUD against the white-out.** At 45.65 s the stand-in HUD meets white at 1:1 (K18,
+   `stage0/L18`). Does the HUD survive the white-out, or is it covered by it? A choice row here,
+   and a row of stage 1's *What it decides* either way.
+
 ## Tasks, in order
 
 The sections stand in the order they are run

@@ -53,6 +53,10 @@ Each becomes a row of [`choices.md`](choices.md), with its row in [`rationale.md
 - **The camera.** Its vocabulary, and each node's camera with its motive.
 - **The look.** The palette; light as meaning; one lighting model to a material family; type as
   files that ship. Written once, in `frame.md`.
+- **The look's first rule, carried in: the HUD against the white-out** (`stage0/K18`) — whether
+  the HUD survives the white-out or is covered by it; and with the cut, whether the film keeps
+  the capture's two whites and two blacks or one of each (C4). Answered here as this stage's
+  rows, or taken from the person's answer to stage 0's *What the person decides*.
 - **The sound.** The grid; the event map; where the bed's accents must fall; the mix's character,
   and the loudness the film is delivered at; and how the bed is to be had — a means the slice
   proves on its temp track ([`stage2`](../../stage2/design/plan.md) · T2.1), and until then a debt
@@ -62,6 +66,8 @@ Each becomes a row of [`choices.md`](choices.md), with its row in [`rationale.md
 - **The credit.** Our line, and our name for what made the film, true of us (`stage6/K8`).
 - **The build order.** The batches of each act; the slice's two nodes — its first two after the
   opening; the hardest move of each stage.
+  Whether any registry block is worth a second look before it is built by hand
+  (`stage0/K15`).
 - **The language of the on-screen copy**, which decides whether a Chinese font ships.
 - **Where the opening is built** — taken with the frame, in stage 6
   ([`choices.md`](choices.md) · C1); to be confirmed.
