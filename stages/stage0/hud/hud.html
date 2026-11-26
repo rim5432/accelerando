@@ -95,7 +95,6 @@
         const titleEl = document.getElementById("hud-title");
         const subEl = document.getElementById("hud-sub");
         const mark = document.getElementById("hud-mark");
-        const builds = 1;
 
         function paint(t) {
           t = Math.min(Math.max(t, 0), FILM.duration);
@@ -108,10 +107,11 @@
             subEl.textContent = node.sub;
             hud.style.opacity = "1";
           }
-          mark.textContent = `hud · build=${builds} · t=${t.toFixed(3)}`;
+          mark.textContent = `hud · t=${t.toFixed(3)}`;
         }
 
-        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
+        const tl = gsap.timeline({ paused: true });
         tl.to({}, { duration: FILM.duration }, 0);
         window.__timelines = window.__timelines || {};
         window.__timelines["layer-hud"] = tl;

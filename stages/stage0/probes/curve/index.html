@@ -350,11 +350,9 @@
           `curve ${wide}×${tall} px · one object · ${rendererName}`;
       }
 
-      // Seek contract: the runtime seeks the registered paused root timeline (onUpdate draws),
-      // and then dispatches hf-seek (draws again). renderAt is a pure function of its time, so
-      // the second pass reproduces the same pixels; no state is carried between the two.
+      // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
       window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+      const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: TOTAL }, 0);
       window.__timelines["probe-curve"] = tl;
 

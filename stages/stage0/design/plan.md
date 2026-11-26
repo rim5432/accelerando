@@ -6,8 +6,10 @@
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A line is finished
-when it has a row in the log. Each line is worked as
-[`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
+when it has a row in the log; each task carries one **Status** line naming those rows, and that
+line is where its state is read. Each line is worked as
+[`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says. Terms are in
+[`../../glossary.md`](../../glossary.md).
 
 ## Its object
 
@@ -66,16 +68,19 @@ The sections stand in the order they are run
 ([`choices.md`](choices.md) · C24): the measurements the design waits on come before the layers that
 only cost. The numbers are the tasks' IDs and do not run in order; the records cite them.
 
-### T1 · Toolchain — the CLI, the browser and ffmpeg found; each command runs once on the scaffold
+### T1 · Toolchain — the CLI, the browser and ffmpeg; each command run once
 
 Follows `/hyperframes-cli`.
+
+**Status.** Done — L1–L6. The preview was never started; T1.3 says so rather than implying a row.
 
 - **T1.1** The environment helper sets the CLI's browser and ffmpeg for the shell. *Comes to:*
   `. ./tools/env.sh`, then `npx hyperframes --version` answers.
 - **T1.2** `npm run check` runs on the scaffold. *Comes to:* its result is a row in the log.
-- **T1.3** `npx hyperframes snapshot --at 1`, `npx hyperframes preview --status` and
-  `npm run render` each run once on the scaffold. *Comes to:* three rows in the log, and the
-  preview is stopped with `npx hyperframes preview --stop`.
+- **T1.3** `npx hyperframes snapshot --at 1` and `npm run render` each run once on the scaffold;
+  `npx hyperframes preview --status` was not taken because no preview was ever started, so there
+  was nothing to stop. *Comes to:* two rows in the log (L3, L4), and the absence of a preview row
+  stated rather than implied.
 - **T1.4** The stage's snapshot script, [`snapshots/snapshot.py`](../snapshots/snapshot.py): a
   line's frames in one labelled sheet under `runtime/snapshots/`, and the row the run owes the
   log, printed. *Comes to:* a sheet from the scaffold, and its row in the log.
@@ -88,11 +93,12 @@ Follows `/hyperframes-cli`.
   running them before the HyperFrames check. ESLint carries the bans of K2 as rules. *Comes to:*
   `eslint.config.js`, `stylelint.config.js` and `.prettierrc.json` at the root, and a row in the log.
 
-### T3 · The device — a lit solid, a field of instanced boxes, a particle cloud; and the camera over them
+### T3 · The device — three loads, and the camera over them
 
-Probe: [`probes/device/index.html`](../probes/device/index.html). Written: its three loads, at one load each.
-Not written: the two larger loads of T3.2, and the camera's moves of T3.7. No line has run.
-Follows `/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
+Probe: [`probes/device/index.html`](../probes/device/index.html). Follows
+`/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
+
+**Status.** Done — L15 (T3.1–T3.9), L25 (the three loads), L26 (the five moves), L34 (the seek).
 
 - **T3.1** A lit solid: one smooth-shaded object under a key light and a fill.
 - **T3.2** A field of instanced boxes at three loads — 2,400, 24,000 and 240,000 — since the voxel
@@ -114,12 +120,15 @@ Follows `/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
   `--quality delivery`: two numbers to a move in the log.
 - **T3.9** A frame sought on its own equals the same frame after its neighbours, for each move.
 
-### T5 · The two effects the stack does not ship — a shutter on the 3D canvas, and a blur by depth; and what a layer wears — a focus pull on an arriving device; a white-out
+### T5 · The two effects the stack does not ship — and what a layer wears
 
-Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its panel part: the pull is written, on
-the stack's CSS blur. The shutter, the blur by depth and the white-out are not probed. No line has
-run. Follows `/hyperframes-animation`, and the package's own text, `npx hyperframes docs
-motion-blur`.
+Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its panel part;
+[`probes/device/index.html`](../probes/device/index.html), its effect acts. Follows
+`/hyperframes-animation`, and the package's own text, `npx hyperframes docs motion-blur`.
+
+**Status.** Done — L11 (the pull, the gate), L16 (the shutter, the blur by depth), L28–L29 (their
+cost), L33–L34 (the seek). The pull through the depth blur, and both effects on one frame, are
+C53's debt.
 
 - **T5.5** A shutter on the 3D canvas: each moving thing drawn from where it was 0.43 of a frame
   earlier to where it is, by sub-frame samples taken inside the layer's render, with the HUD crisp
@@ -135,15 +144,19 @@ motion-blur`.
   strip across a still camera with near things soft, its cost at two blur radii, at
   `--quality draft` and at `--quality delivery`, and the frame looked at.
 - **T5.1** A device arrives out of focus and pulls into focus in 0.07–0.17 s, as the reference's
-  does ([`effects.md`](../../../reference/08_notes/effects.md), E8), by the blur by depth of T5.7.
+  does ([`effects.md`](../../../reference/08_notes/effects.md), E8). The pull that is rendered is
+  the DOM panel's CSS filter (T4.1); the same pull through the depth blur, and the shutter and the
+  depth blur on one frame, are C53's debt — the two effects have no shared target yet.
 - **T5.2** A white-out: a full-frame layer gated by the timeline, in opacity, with no dissolve.
 - **T5.3** Cost, per effect. *Comes to:* seconds per frame, draft and delivery.
 - **T5.4** A frame sought on its own equals the same frame after its neighbours.
 
 ### T11 · The axis — the curve as one 3D object, and one camera posed on it
 
-Probe: [`probes/curve/index.html`](../probes/curve/index.html), written; its four acts are stilled, sought and priced.
-Follows `/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
+Probe: [`probes/curve/index.html`](../probes/curve/index.html). Follows
+`/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
+
+**Status.** Done — L39 (the object and the poses), L40 (the seek), L41 (the cost).
 
 - **T11.1** The curve built as one object: an exponential over a stand-in span, twelve stand-in stations on it, the axis and its five year labels in the same scene — nothing swapped, no 2D backdrop, no second graph ([`choices.md`](choices.md) · C47). *Comes to:* one construction in the file, and the sheet.
 - **T11.2** The camera posed on it by time: at a station, edge-on in the curve's own plane, so that the curve projects to a line and the scene reads flat; between stations, travelling along it; then the reveal — a ×75 pull-back over about 4 s that turns from edge-on to face-on, the whole curve with its years — and a 2 s still on the pose it ends on, as the reference's does ([`camera.md`](../../../reference/08_notes/camera.md), §5 — where the riding itself is *inferred*, not measured). *Comes to:* the states of the sheet, and the projection's own extent printed beside each.
@@ -153,8 +166,10 @@ Follows `/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
 
 ### T2 · The void — a star field in depth, moving, drawn with the shutter smear
 
-Probe: [`probes/void/index.html`](../probes/void/index.html), written; its lines have not run. Follows
-`/hyperframes-core` and `/hyperframes-animation` (runtime adapters).
+Probe: [`probes/void/index.html`](../probes/void/index.html). Follows `/hyperframes-core` and
+`/hyperframes-animation` (runtime adapters).
+
+**Status.** Done — L7 (the build), L24 (the cost), L31–L32 (the seek).
 
 - **T2.1** Built at 1080 × 1920 with a stand-in load: 300 stars in three depth bands — the
   reference's own count is not measured — each drawn from where it was 0.43 of a frame earlier to
@@ -166,20 +181,23 @@ Probe: [`probes/void/index.html`](../probes/void/index.html), written; its lines
 
 ### T4 · The beam — a line, a glowing head, a travel with its smear, above the 3D and below the HUD
 
-Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its beam part. Written: the line, the
-head and its glow. Not written: the capsule of T4.1, and the 3D scene under them. No line has run.
-Follows `/hyperframes-animation` and `/hyperframes-keyframes`.
+Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its beam part. Follows
+`/hyperframes-animation` and `/hyperframes-keyframes`.
+
+**Status.** Done — L10 (the line, the head, the capsule), L27 (the cost), L33 (the seek).
 
 - **T4.1** The line and the head drawn on a 2D layer over a 3D scene: a capsule from where the head
   was 0.43 of a frame earlier to where it is, a glow on the head.
 - **T4.2** Cost. *Comes to:* seconds per frame, draft and delivery.
 - **T4.3** A frame sought on its own equals the same frame after its neighbours.
 
-### T6 · The HUD — text in a font that ships with the project, sought in the middle of its motion
+### T6 · The HUD — a font that ships with the project, sought mid-motion
 
-Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its HUD part. Written: the title's
-decode, in the system fonts. Not written: the date's per-digit reels of T6.2; and T6.1 is not met
-by it. No line has run. Follows `/hyperframes-creative` (typography) and `/hyperframes-core`.
+Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its HUD part. Follows
+`/hyperframes-creative` (typography) and `/hyperframes-core`.
+
+**Status.** Done — L9 (the two faces), L11 (the decode and the reels), L30 (the cost), L38 (the
+faces' time to load).
 
 - **T6.1** A date, a title and a subtitle set in a font file under `assets/` — a stand-in, until
   stage 1 decides the language and the look. Two stand-ins, since the reference's copy is Chinese
@@ -194,6 +212,9 @@ by it. No line has run. Follows `/hyperframes-creative` (typography) and `/hyper
 
 Follows `/hyperframes-core`. It replaces the scaffold's `index.html`.
 
+**Status.** Done — L17–L23 (the skeleton, its sheet, its mounting, the seek), L35–L36 (the
+receipts). The single-draw seek receipt is pending (L43).
+
 - **T7.1** `index.html` is 1080 × 1920, 30 fps, 91.3 s.
 - **T7.2** The layers are mounted in the stack's order — void, device, beam, HUD, the white-out —
   and the order is named in a comment at the top of the file.
@@ -202,6 +223,8 @@ Follows `/hyperframes-core`. It replaces the scaffold's `index.html`.
   holds stand-in rows. *Comes to:* it renders through `index.html` in check, preview and render,
   and a change to one row moves every layer's frames.
 - **T7.4** Everything built once — meshes, fonts, glyph masks — is finished before the first seek.
+  *Comes to:* every construction sits above `paint`, no allocation inside a seek, and the mark
+  prints t alone; the old `build=1` was a constant that could not fail and is removed (C51).
 - **T7.5** Seeded randomness only, and no clock. *Comes to:* the grep of K2 in
   [`constraints.md`](constraints.md) is empty.
 - **T7.6** The seek test on the skeleton: frames sought out of order against the same frames
@@ -210,6 +233,8 @@ Follows `/hyperframes-core`. It replaces the scaffold's `index.html`.
 ### T8 · The pipelines — how a font, an audio file and a registry block get in
 
 Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
+
+**Status.** Done — L9 (the font), L12 and L37 (the audio), L13–L14 (the registry).
 
 - **T8.1** A font: added under `assets/`, declared in a composition by an in-file `@font-face` —
   which lint asks of a named family (`font_family_without_font_face`) — rendered, and its glyphs
@@ -227,6 +252,8 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
   has said what the film is.
 
 ### T9 · Hand-off
+
+**Status.** Done — L42.
 
 - **T9.1** What the stages after this one build on: the *hands on* rows of
   [`constraints.md`](constraints.md), confirmed, corrected or added to, each with its row in

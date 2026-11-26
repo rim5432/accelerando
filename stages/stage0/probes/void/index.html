@@ -108,9 +108,8 @@
         return (((s.y + s.k * disp(t)) % H) + H) % H;
       }
 
-      let nSeek = 0,
-        nTl = 0;
-      window.__draws = { seek: 0, timeline: 0 };
+      let nSeek = 0;
+      window.__draws = { seek: 0 };
 
       function draw(t) {
         t = Math.min(Math.max(t, 0), TOTAL);
@@ -135,21 +134,15 @@
         ctx.globalAlpha = 1;
         ctx.fillStyle = "#f33";
         ctx.font = "28px monospace";
-        // Only what is a pure function of t is painted. The draw counters are read off the page
+        // Only what is a pure function of t is painted. The seek counter is read off the page
         // (`window.__draws`), because a frame that paints how many times it was asked cannot be
         // compared pixel for pixel with the same frame asked another way (T2.3).
         ctx.fillText("t=" + t.toFixed(3) + "  act=" + act.name + "  u=" + u.toFixed(3), 24, 60);
       }
 
       window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({
-        paused: true,
-        onUpdate: () => {
-          nTl++;
-          window.__draws.timeline = nTl;
-          draw(tl.time());
-        },
-      });
+      // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
+      const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: TOTAL }, 0);
       window.__timelines["probe-void"] = tl;
 

@@ -67,19 +67,18 @@
         <div id="beam-mark" class="mark" data-layout-ignore></div>
       </div>
       <script type="module">
-        import { FILM, NODES } from "/stages/stage0/timing.js";
+        import { FILM, NODES, SHUTTER_FRAMES } from "/stages/stage0/timing.js";
 
         // Stage 0 stand-in: the beam layer, CSS only. A thin line, a glowing head, and a
         // tapered capsule from where the head was 0.43 of a frame earlier to where it is. The
         // head's lane follows the node it is in; its travel is a closed form of time.
         const { height: H, fps: FPS } = FILM;
-        const SHUTTER = 0.43 / FPS;
+        const SHUTTER = SHUTTER_FRAMES / FPS;
 
         const line = document.getElementById("beam-line");
         const capsule = document.getElementById("beam-capsule");
         const head = document.getElementById("beam-head");
         const mark = document.getElementById("beam-mark");
-        const builds = 1;
 
         function nodeIndexAt(t) {
           for (let i = 0; i < NODES.length; i++) {
@@ -115,10 +114,11 @@
           head.style.left = `${now.x - 17}px`;
           head.style.top = `${now.y - 17}px`;
 
-          mark.textContent = `beam · build=${builds} · t=${t.toFixed(3)}`;
+          mark.textContent = `beam · t=${t.toFixed(3)}`;
         }
 
-        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
+        const tl = gsap.timeline({ paused: true });
         tl.to({}, { duration: FILM.duration }, 0);
         window.__timelines = window.__timelines || {};
         window.__timelines["layer-beam"] = tl;

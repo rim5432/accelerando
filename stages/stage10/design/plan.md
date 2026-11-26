@@ -27,6 +27,11 @@ delivered: `K6` of [`constraints.md`](constraints.md).
 - The film is delivered (`K6`), and published or shared only if the person asks (`K5`).
 - `npm run check` is clean.
 
+## Debts this stage pays
+
+- `stage0/C36` — the half-float fallback: both effects assume a renderable half-float target, and
+  no LDR path exists. This stage checks the delivery machine's extensions before it renders there.
+
 ## Tasks, in order
 
 ### T1 · The spine

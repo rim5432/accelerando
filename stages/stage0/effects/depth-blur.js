@@ -6,8 +6,14 @@
  * full-screen pass linearises that depth against the camera's near/far, measures the circle of
  * confusion against a focus distance, and gathers a fixed disc of taps.
  *
+ * The model is one-sided, as the film needs it: a fragment nearer than the focus plane goes soft,
+ * a fragment on or beyond it stays sharp. A symmetric |d - focus| would also blur the far side,
+ * which no act in this film asks for.
+ *
  * Seek contract: the frame is a pure function of (t, focus, radius). No history between frames:
- * the target is cleared and re-rendered on every call.
+ * the target is cleared and re-rendered on every call. The near/far uniforms and the buffer size
+ * are read from the live camera and drawing buffer at each call, so a resize or a lens change
+ * takes effect without rebuilding the effect.
  *
  * The THREE namespace is injected by the caller so this module has no three import of its own:
  * the same file is copied byte-identical into a probe folder, where the three vendor files sit
@@ -28,27 +34,7 @@ const TAP_COUNT = 13;
  */
 export function createDepthBlur(THREE, { renderer, scene, camera, focus = 10, radius = 12 }) {
   const size = renderer.getDrawingBufferSize(new THREE.Vector2());
-
-  const target = new THREE.WebGLRenderTarget(size.x, size.y, {
-    type: THREE.HalfFloatType,
-    depthBuffer: true,
-    stencilBuffer: false,
-    // MSAA off on the target that owns the depth texture: a multisampled depth buffer cannot be
-    // tapped as a single texture by the post pass, and resolving it would add a pass this probe
-    // does not need.
-    samples: 0,
-  });
-  // WebGL2 gives a 24-bit depth attachment. Depth precision is worst near the far plane, where
-  // linearisation amplifies quantization; the CoC is clamped below, so a precision artifact
-  // cannot blow a whole pixel soft.
-  const depthTexture = new THREE.DepthTexture(size.x, size.y);
-  target.depthTexture = depthTexture;
-  target.texture.minFilter = THREE.LinearFilter;
-  target.texture.magFilter = THREE.LinearFilter;
-  target.texture.wrapS = THREE.ClampToEdgeWrapping;
-  target.texture.wrapT = THREE.ClampToEdgeWrapping;
-  depthTexture.wrapS = THREE.ClampToEdgeWrapping;
-  depthTexture.wrapT = THREE.ClampToEdgeWrapping;
+  const liveSize = new THREE.Vector2();
 
   // Fixed disc taps: center, then an inner ring and an outer ring of six. Offsets are in units of
   // the max radius; the shader scales them by the per-pixel circle of confusion.
@@ -66,8 +52,8 @@ export function createDepthBlur(THREE, { renderer, scene, camera, focus = 10, ra
   const postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const postMaterial = new THREE.ShaderMaterial({
     uniforms: {
-      tColor: { value: target.texture },
-      tDepth: { value: depthTexture },
+      tColor: { value: null },
+      tDepth: { value: null },
       near: { value: camera.near },
       far: { value: camera.far },
       focus: { value: focus },
@@ -98,7 +84,13 @@ export function createDepthBlur(THREE, { renderer, scene, camera, focus = 10, ra
         float z = depth * 2.0 - 1.0;
         return (2.0 * near * far) / (far + near - z * (far - near));
       }
-      vec3 toSrgb(vec3 c) { return pow(c, vec3(1.0 / 2.2)); }
+      // Exact sRGB transfer, not the old power approximation: the two differ by 4-7 codes in the shadows, which
+      // is visible against the film's blacks. The accumulation target is linear.
+      vec3 toSrgb(vec3 c) {
+        vec3 lo = c * 12.92;
+        vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
+        return mix(lo, hi, step(vec3(0.0031308), c));
+      }
 
       void main() {
         float depth = texture2D(tDepth, vUv).x;
@@ -109,7 +101,8 @@ export function createDepthBlur(THREE, { renderer, scene, camera, focus = 10, ra
           return;
         }
         float d = viewDistance(depth);
-        float coc = clamp(abs(d - focus) / max(focus, 1.0), 0.0, 1.0) * radius;
+        // One-sided: only fragments in front of the focus plane are soft. d > focus stays sharp.
+        float coc = clamp((focus - d) / max(focus, 1.0), 0.0, 1.0) * radius;
         // Gather RGB only. Alpha is kept from the center pixel: a depth blur has no business
         // averaging transparency, and premultiplied alpha over the gathered RGB would darken
         // edges that were never translucent.
@@ -129,6 +122,41 @@ export function createDepthBlur(THREE, { renderer, scene, camera, focus = 10, ra
   });
   postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMaterial));
 
+  let target = makeTarget(size.x, size.y);
+
+  function makeTarget(w, h) {
+    const next = new THREE.WebGLRenderTarget(w, h, {
+      type: THREE.HalfFloatType,
+      depthBuffer: true,
+      stencilBuffer: false,
+      // MSAA off on the target that owns the depth texture: a multisampled depth buffer cannot be
+      // tapped as a single texture by the post pass, and resolving it would add a pass this probe
+      // does not need.
+      samples: 0,
+    });
+    // WebGL2 gives a 24-bit depth attachment. Depth precision is worst near the far plane, where
+    // linearisation amplifies quantization; the CoC is clamped, so a precision artifact cannot
+    // blow a whole pixel soft.
+    const depth = new THREE.DepthTexture(w, h);
+    next.depthTexture = depth;
+    next.texture.minFilter = THREE.LinearFilter;
+    next.texture.magFilter = THREE.LinearFilter;
+    next.texture.wrapS = THREE.ClampToEdgeWrapping;
+    next.texture.wrapT = THREE.ClampToEdgeWrapping;
+    depth.wrapS = THREE.ClampToEdgeWrapping;
+    depth.wrapT = THREE.ClampToEdgeWrapping;
+    postMaterial.uniforms.tColor.value = next.texture;
+    postMaterial.uniforms.tDepth.value = depth;
+    postMaterial.uniforms.resolution.value.set(w, h);
+    return next;
+  }
+
+  function rebuild(w, h) {
+    target.dispose();
+    target.depthTexture.dispose();
+    target = makeTarget(w, h);
+  }
+
   return {
     get focus() {
       return postMaterial.uniforms.focus.value;
@@ -144,6 +172,12 @@ export function createDepthBlur(THREE, { renderer, scene, camera, focus = 10, ra
     },
     /** Render the scene and apply the depth blur. Pose the scene before calling this. */
     render() {
+      renderer.getDrawingBufferSize(liveSize);
+      if (liveSize.x !== target.width || liveSize.y !== target.height) {
+        rebuild(liveSize.x, liveSize.y);
+      }
+      postMaterial.uniforms.near.value = camera.near;
+      postMaterial.uniforms.far.value = camera.far;
       renderer.setRenderTarget(target);
       renderer.setClearColor(0x000000, 0);
       renderer.clear(true, true, true);
@@ -153,7 +187,7 @@ export function createDepthBlur(THREE, { renderer, scene, camera, focus = 10, ra
     },
     dispose() {
       target.dispose();
-      depthTexture.dispose();
+      target.depthTexture.dispose();
       postMaterial.dispose();
       postScene.children[0].geometry.dispose();
     },

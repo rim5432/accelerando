@@ -60,17 +60,6 @@
       #host-gate {
         z-index: 4;
       }
-
-      #root-readout {
-        position: absolute;
-        left: 16px;
-        top: 12px;
-        z-index: 5;
-        font: 16px monospace;
-        color: #777;
-        white-space: nowrap;
-        pointer-events: none;
-      }
     </style>
   </head>
   <body>
@@ -138,14 +127,6 @@
         data-width="1080"
         data-height="1920"
       ></div>
-      <div
-        id="root-readout"
-        class="clip"
-        data-layout-ignore
-        data-start="0"
-        data-duration="91.3"
-        data-track-index="5"
-      ></div>
     </div>
     <script type="module">
       // The one timing table (plan T7.3): mounted here by its stage-folder path, published for
@@ -154,27 +135,12 @@
 
       window.__film = { FILM, NODES, GATES, nodeAt, gateAt };
 
-      const readout = document.getElementById("root-readout");
-      let retraces = 0;
-
-      function paint(t) {
-        const frame = Math.min(Math.round(t * FILM.fps), Math.round(FILM.duration * FILM.fps));
-        readout.textContent = `t=${t.toFixed(3)} f=${frame} retraces=${retraces}`;
-      }
-
-      const tl = gsap.timeline({
-        paused: true,
-        onUpdate: () => {
-          retraces++;
-          paint(tl.time());
-        },
-      });
+      // The root owns no pixels: it mounts the five layers and publishes the one table.
+      // One draw path only — hf-seek, inside each layer. The root timeline declares the duration.
+      const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: FILM.duration }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
-
-      window.addEventListener("hf-seek", (event) => paint(event.detail.time));
-      paint(0);
     </script>
   </body>
 </html>

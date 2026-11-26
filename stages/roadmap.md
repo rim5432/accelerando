@@ -151,9 +151,10 @@ that stage's folder. The task names the file it produces.
 ([`stage0/design/choices.md`](stage0/design/choices.md) · C16): in the `plan.md` its object, its
 gate and the tasks that do not wait on the design; in the `constraints.md` its rows in force,
 citing those handed on, and its *hands on* drafted; in the `choices.md` the decisions its design
-rests on, each with what was on the table; in the `rationale.md` a row to each. The stages are
-joined by the IDs of their constraints: a stage cites `stage2/K5` and does not restate it. The log
-stays empty until a run.
+rests on, each with what was on the table; in the `rationale.md` a row to each; and in the
+`plan.md` a line naming every debt whose payer this stage is, with the row that opened it. The
+stages are joined by the IDs of their constraints: a stage cites `stage2/K5` and does not restate
+it. The log stays empty until a run.
 
 ## The five documents
 
@@ -171,6 +172,9 @@ what is convenient at the moment.
 | `runtime/log.md` | What each run produced: measurements, paths to frames and renders, verdicts | after the run, never before | finished line or task `L<n>` |
 
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
+
+Terms are defined once in [`glossary.md`](glossary.md): line, task, stage, gate, lane, mark,
+receipt, package, hands on, payer. A document uses them in that sense and does not redefine them.
 
 ## Three kinds of record
 

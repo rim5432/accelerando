@@ -33,6 +33,16 @@ act playing from its entry to its exit. The slice has built the systems; an act 
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - The person has watched the act.
 
+## Debts this stage pays
+
+- `stage0/C34` — the field's count: the 240,000-box rung is an upper bound priced at stage 0; this
+  stage decides the count its device layer needs against that ladder.
+- `stage0/C37` — the camera's near/far: stage 0's probe used `0.05 / 5000`; this stage sets the
+  device layer's real ranges and tightens them if the depth gather bands.
+- `stage0/C38` — the half-resolution gather: only if the 26 px number misses the per-frame budget.
+- `stage0/C53` — the 3D focus pull, and the shutter and the depth blur on one frame: stage 0 proved
+  each effect alone; this stage composes them for the arrival.
+
 ## The order
 
 0. **The head probe.** The hardest move of the act, before the first batch (`K1`).

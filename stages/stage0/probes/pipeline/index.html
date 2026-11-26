@@ -73,7 +73,7 @@
       }
 
       window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+      const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: 4 }, 0);
       window.__timelines["probe-pipeline"] = tl;
       window.addEventListener("hf-seek", (event) => paint(event.detail.time));

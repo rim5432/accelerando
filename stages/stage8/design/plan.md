@@ -29,6 +29,12 @@ only that. It is the fine cut: what stands between a film that works and one tha
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 
+## Debts this stage pays
+
+- `stage0/C54` — the accumulation path's missing MSAA: every shutter frame at N≥1 is accumulated
+  into a single-sample target, so its edges are not antialiased. This stage's final-quality render
+      chooses the fix — supersampling the accumulation or resolving it with MSAA — and measures it.
+
 ## Tasks, in order
 
 The passes, in this order ([`choices.md`](choices.md) · C2).

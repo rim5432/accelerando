@@ -36,7 +36,8 @@ Four kinds of reading, in this order. Each says when you have read enough.
 
 - [`stages/roadmap.md`](../../stages/roadmap.md), once per session: how the stages are ordered and
   cut, the five documents, what each record carries, how a change is made, how a commit is written.
-- The open stage's `design/plan.md`: the task and its lines, and what each line must come to.
+- The open stage's `design/plan.md`: the task and its lines, what each line must come to, and the
+  task's `Status` line — the rows that finish it.
 - The open stage's `design/constraints.md`: what the task is under — the film's definition in
   [`AGENTS.md`](../../AGENTS.md), what the earlier stages handed on (written `stage0/K3`), and
   this stage's own rows.
@@ -79,7 +80,8 @@ One line at a time, in the plan's order or the ask's.
    `runtime/snapshots/` (`python stages/stage0/snapshots/snapshot.py --line <line> --at <seconds>`
    in stage 0), and a direct seek against playback.
 3. **Log the result.** A row in `runtime/log.md`: the line's ID, what ran, what it produced —
-   numbers, paths, a verdict. Written after the run, never before. The snapshot script ends by
+   numbers, paths, a verdict. Written after the run, never before. Keep the task's `Status` line
+   in `plan.md` current — `Done — L<n>`, or `Open`. The snapshot script ends by
    printing the row it owes, with its Result left to fill in, and `python tools/stage_check.py`
    reports a sheet under `runtime/` that no row names.
 4. **Record what was decided.** A choice made on the way is a row in `design/choices.md`, with its

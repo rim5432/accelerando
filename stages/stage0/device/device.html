@@ -102,7 +102,6 @@
           field.instanceMatrix.needsUpdate = true;
         }
         scene.add(field);
-        const builds = 1;
 
         function nodeIndexAt(t) {
           for (let i = 0; i < NODES.length; i++) {
@@ -133,12 +132,11 @@
         function paint(t) {
           t = Math.min(Math.max(t, 0), FILM.duration);
           shutter.render(t);
-          mark.textContent = `device · build=${builds} · t=${t.toFixed(3)} · ext_float=${
-            extFloat ? "yes" : "no"
-          }`;
+          mark.textContent = `device · t=${t.toFixed(3)} · ext_float=${extFloat ? "yes" : "no"}`;
         }
 
-        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
+        const tl = gsap.timeline({ paused: true });
         tl.to({}, { duration: FILM.duration }, 0);
         window.__timelines = window.__timelines || {};
         window.__timelines["layer-device"] = tl;

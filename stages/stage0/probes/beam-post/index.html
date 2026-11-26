@@ -384,8 +384,9 @@
         await document.fonts.load('64px "Standin Latin"').catch(() => {});
         await document.fonts.load('40px "Standin CJK"').catch(() => {});
         await document.fonts.ready;
+        // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
         window.__timelines = window.__timelines || {};
-        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        const tl = gsap.timeline({ paused: true });
         tl.to({}, { duration: 10 }, 0);
         window.__timelines["probe-beam-post"] = tl;
         window.addEventListener("hf-seek", (event) => paint(event.detail.time));

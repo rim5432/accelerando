@@ -95,8 +95,9 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
   refused on the spine (`stage0/L13`). If this stage keeps the white flash and the black dip (C4's
   spine 1), both are layer steps — the gate layer's hard cut is the proof (`stage0/L11`) — and no
   fade may be written anywhere.
-- **Every piece of media carries an `id`.** Without one the renderer finds nothing and the audio
-  renders silent (`stage0/L12`, C33). The event map this stage designs is the first place it binds:
+- **Every piece of media carries an `id`.** Without one `check` fails `media_missing_id` at error
+  level; the probe's render still played the id-less element, so the rule binds the gate, not the
+  sound (`stage0/L37`, C44). The event map this stage designs is the first place it binds:
   every `<audio>` it names is declared with `id` and `data-start`.
 - **The table is the only clock.** Every layer reads `timing.js`, and moving one row moves the film
   (`stage0/L19`–`L21`). The generator this stage writes emits that shape — node rows and gate rows,

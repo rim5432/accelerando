@@ -62,7 +62,8 @@ dof.render();     // pose the scene first, then render
   → `{ focus, radius, render(), dispose() }`.
 - **Pipeline:** one scene render into a target that owns a depth texture, then one full-screen
   pass that linearises the depth against `camera.near / far`, compares it with `focus`, and
-  gathers a fixed disc of taps by circle of confusion.
+  gathers a fixed disc of taps by circle of confusion. The model is one-sided: a fragment in front
+  of the focus plane goes soft, one on or beyond it stays sharp.
 - **Passes per frame:** 1 scene render into the depth target + 1 full-screen gather pass =
   **2 passes**.
 - **Taps:** 13 fixed taps — center + inner ring of 6 + outer ring of 6. The pattern is fixed, so
@@ -85,8 +86,12 @@ Focus sits on the far band (46 view units in the probe); the near band falls out
 - **Alpha / premultiply:** the gather averages RGB only; alpha stays at the center pixel. A
   depth blur does not average transparency, and premultiplied alpha over gathered RGB would darken
   edges that were never translucent.
+- **Accumulation edges:** the shutter's sample target is single-sample, so a frame at N≥1 has no
+  MSAA; its moving edges are not antialiased. The debt is C54, paid at final quality.
 - **WebGL2 depth precision:** the attachment is 24-bit; linearisation amplifies quantization near
   the far plane, so the circle of confusion is clamped and cleared-background pixels are held
-  sharp.
+  sharp. The near/far uniforms and the buffer size are read at each render, so a lens or canvas
+  change does not need a new effect.
 - **Linear → sRGB:** scene renders go into a linear half-float target; both resolve passes encode
-  to sRGB on the way to the canvas.
+  with the exact sRGB transfer (12.92 below 0.0031308, then 1.055·c^(1/2.4) − 0.055), not
+  `pow(1/2.2)`; the shutter unpremultiplies before encoding and re-premultiplies for the canvas.

@@ -48,7 +48,8 @@
           }
         }
 
-        const tl = gsap.timeline({ paused: true, onUpdate: () => paint(tl.time()) });
+        // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
+        const tl = gsap.timeline({ paused: true });
         tl.to({}, { duration: FILM.duration }, 0);
         window.__timelines = window.__timelines || {};
         window.__timelines["layer-gate"] = tl;

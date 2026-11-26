@@ -11,6 +11,10 @@ export const FILM = {
   duration: 91.3, // seconds; 2,739 frames at 30 fps
 };
 
+// The film's shutter opening, in frames. The 2D layers draw their smear from this one number;
+// the 3D effects take it as a factory parameter. It is a property of the film, not of a layer.
+export const SHUTTER_FRAMES = 0.43;
+
 // Each node is a stretch of the film: from t0 up to, not including, t1.
 // date, title and sub are what the HUD shows there; the date is the one that rolls (C15).
 export const NODES = [

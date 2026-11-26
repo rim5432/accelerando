@@ -44,8 +44,9 @@ sound is off limits as material, and useful in one way: as a map of when things 
 - **T2.1** One sound to a kind of change, from the design's event map: a change of scene, a typed
   beat, each gate ([`choices.md`](choices.md) · C2).
 - **T2.2** Each placed on the picture's clock and measured against it ([`choices.md`](choices.md) ·
-  C3): on an `<audio>` that carries an `id`, without which the mixer never finds it and the render
-  is silent. *Comes to:* a table of offsets under `runtime/`, each within half a frame (`K2`).
+  C3): on an `<audio>` that carries an `id`, without which `check` fails `media_missing_id` at
+  error level; the mixer still finds it in a render, as the stage 0 probe showed (`stage0/L37`,
+  C44). *Comes to:* a table of offsets under `runtime/`, each within half a frame (`K2`).
 
 ### T3 · The temp track replaced
 
