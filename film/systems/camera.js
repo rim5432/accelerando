@@ -5,12 +5,20 @@ import { FILM } from "/film/timing.js";
 import { makeCurve, paramOf } from "./curve.js";
 import { journeyAt } from "./journey.js";
 
-// Stand-ins until T5.2 decides them on the design's curve (stage1/C42): the probe's numbers.
-const DISTANCE = 3.8; // from the curve, along its normal
-const LEAN = (22 * Math.PI) / 180; // of the camera out of the curve's plane
-const AIM_ABOVE = 0.2; // the camera aims this far above the station, so the station sits at about
-// 58 % of the frame's height: the HUD over it, the device on it. Screen-up is -z, hence the sign.
+// The camera faces the curve's plane, far enough that the curve's bend is seen (stage2/K16), and
+// rolls with the curve so its tangent crosses the station at one angle of the picture; a small
+// azimuth and elevation lean the view, so a device has depth. First numbers, set for the stills of
+// T4.1 on the design's own curve; T5.2 holds them to it (stage1/C42).
+const DISTANCE = 15.5; // from the station: six units of the curve's run across the frame's width
+const AZIMUTH = (16 * Math.PI) / 180; // of the camera, to the left of the station's normal
+const ELEVATION = (9 * Math.PI) / 180; // of the camera, above it
+const CROSSING = (20 * Math.PI) / 180; // of the curve's tangent at the station, rising to the right
+const STATION_AT = 0.57; // of the frame's height the station sits at: the HUD over it, the device on it
 export const LENS = { fov: 38, near: 0.05, far: 500 };
+const FRAME_HEIGHT = 2 * DISTANCE * Math.tan((LENS.fov * Math.PI) / 360); // world units, at the station
+const AIM_ABOVE = (STATION_AT - 0.5) * FRAME_HEIGHT; // the camera aims this far above the station
+// A pixel of the film at a station's depth, in world units: a device is sized in the picture's terms.
+export const PIXEL = FRAME_HEIGHT / FILM.height;
 
 export function makeCameraSystem(THREE) {
   const curve = makeCurve(THREE);
@@ -20,11 +28,17 @@ export function makeCameraSystem(THREE) {
   function poseAt(t) {
     const { s } = journeyAt(t);
     const foot = curve.pointAt(s);
-    const position = foot.clone().addScaledVector(curve.normalAt(s), DISTANCE * Math.cos(LEAN));
-    position.z = DISTANCE * Math.sin(LEAN);
-    const target = foot.clone();
-    target.z = -AIM_ABOVE;
-    return { position, up: new THREE.Vector3(0, 0, -1), target };
+    const tangent = curve.tangentAt(s);
+    const roll = Math.atan2(tangent.y, tangent.x) - CROSSING;
+    const across = new THREE.Vector3(Math.cos(roll), Math.sin(roll), 0); // the picture's right, in the plane
+    const along = new THREE.Vector3(-Math.sin(roll), Math.cos(roll), 0); // the picture's up, in it
+    const position = foot
+      .clone()
+      .addScaledVector(across, -DISTANCE * Math.sin(AZIMUTH) * Math.cos(ELEVATION))
+      .addScaledVector(along, DISTANCE * Math.sin(ELEVATION))
+      .add(new THREE.Vector3(0, 0, DISTANCE * Math.cos(AZIMUTH) * Math.cos(ELEVATION)));
+    const target = foot.clone().addScaledVector(along, AIM_ABOVE);
+    return { position, up: along, target };
   }
 
   function applyPose(camera, pose) {
@@ -41,9 +55,22 @@ export function makeCameraSystem(THREE) {
     return { x: ((p.x + 1) / 2) * FILM.width, y: ((1 - p.y) / 2) * FILM.height, depth: p.z };
   }
 
+  // The station's frame as the camera sees it at an instant: x to the right of the picture, y up it,
+  // z toward the camera, the origin where the head is. A device is authored in it and set once.
+  function stationFrameAt(t) {
+    const pose = poseAt(t);
+    const z = pose.position.clone().sub(pose.target).normalize();
+    const x = new THREE.Vector3().crossVectors(pose.up, z).normalize();
+    const y = new THREE.Vector3().crossVectors(z, x);
+    return { origin: headAt(t), basis: new THREE.Matrix4().makeBasis(x, y, z) };
+  }
+
   const headAt = (t) => curve.pointAt(journeyAt(t).s);
 
-  return { curve, poseAt, applyPose, projectAt, headAt };
+  // A world point in the camera's own frame, for a material that lights in the picture's terms.
+  const toView = (camera, point, out) => out.copy(point).applyMatrix4(camera.matrixWorldInverse);
+
+  return { curve, poseAt, applyPose, projectAt, stationFrameAt, toView, headAt };
 }
 
 export const stationOf = (curve, node) => curve.pointAt(paramOf(node));

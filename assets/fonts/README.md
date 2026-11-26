@@ -1,9 +1,30 @@
-# Stand-in fonts
+# Fonts
 
-Two subset faces that ship with the film until stage 1 decides the real type (plan T6.1, T8.1).
-Neither is the final design: they prove the pipeline — a face added under `assets/`, declared by
-an in-file `@font-face`, loaded before the first frame — at the smallest glyph set the stand-in
-copy needs.
+## The film's face
+
+`film-latin.woff2` is the face the HUD sets (stage 2 · T4.1): IBM Plex Sans Regular, a grotesque
+whose figures are lining and whose digits are tabular by construction — each is 600 units of the
+1,000-unit em — so the year changes in place without jittering (`frame.md` · Type).
+`python stages/stage2/type/make_face.py --check` holds the file, its glyph list and its licence to
+what the script writes.
+
+| File | Family | Licence | Full face | Subset (WOFF2) | Glyphs |
+|---|---|---|---|---|---|
+| `film-latin.woff2` | IBM Plex Sans Regular | SIL OFL 1.1 (`OFL-IBMPlexSans.txt`) | 200,500 B | 6,616 B | 98 |
+
+- **Upstream (pinned tag):**
+  https://raw.githubusercontent.com/IBM/plex/v6.4.0/IBM-Plex-Sans/fonts/complete/ttf/IBMPlexSans-Regular.ttf
+- **Glyph set** (`film-latin.glyphs.txt`): printable ASCII U+0020–U+007E plus `–` U+2013 and `→`
+  U+2192 — every character the node table's date, title, subtitle and credit lines hold. No CJK,
+  and the HUD names no fallback family: a glyph outside the set has no face to reach.
+- **Features kept:** `ccmp`, `locl`, `liga`, `kern`. The face carries no `tnum` or `lnum`: it needs
+  none, and the script fails if the cut's ten digits differ in width.
+
+## Stand-in fonts
+
+Two subset faces stage 0 cut to prove the pipeline — a face added under `assets/`, declared by an
+in-file `@font-face`, loaded before the first frame — at the smallest glyph set the stand-in copy
+needs. The film no longer sets the Latin one; its probes still do.
 
 | File | Family | Licence | Full face | Subset (WOFF2) | Decompressed | Glyphs |
 |---|---|---|---|---|---|---|

@@ -8,7 +8,7 @@
       <style>
         @font-face {
           font-family: "Film Latin";
-          src: url("/assets/fonts/standin-latin.woff2") format("woff2");
+          src: url("/assets/fonts/film-latin.woff2") format("woff2");
           font-display: block;
         }
 
@@ -23,8 +23,11 @@
           width: 1080px;
           text-align: center;
           color: var(--paper);
-          font-family: "Film Latin", sans-serif;
-          font-variant-numeric: tabular-nums lining-nums;
+
+          /* No fallback family, against the lint's default (frame.md · Type): a generic could reach
+             an installed CJK face, and the film's face is cut to every glyph the HUD shows. */
+          /* stylelint-disable-next-line font-family-no-missing-generic-family-keyword */
+          font-family: "Film Latin";
           white-space: nowrap;
         }
 

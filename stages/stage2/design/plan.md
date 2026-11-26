@@ -37,7 +37,7 @@ projected place), [`film/layers/gate.html`](../../../film/layers/gate.html),
 [`film/layers/hud.html`](../../../film/layers/hud.html) — the HUD above the gate, since the date
 crosses the black (`C16`) — and carries the temp track. A composition is a mount and a draw loop;
 its system is a module under [`film/systems/`](../../../film/systems/), and a device is a module
-under `film/devices/`, empty until T12. Every layer reads one table,
+under `film/devices/` — two stand-ins from T4.1 (`C26`); the devices that perform are T12's. Every layer reads one table,
 [`film/timing.js`](../../../film/timing.js), which no hand writes
 ([`tools/clock/generate.py`](../../../tools/clock/generate.py) does). The probes of the hardest
 move stand under [`probes/`](../probes/) and are not mounted. This stage's folder holds the record
@@ -126,11 +126,14 @@ sheets lie in its folder. Sheets are taken with
   here, as `frame.md` asks, and is a row of `choices.md`.
 - **T4.2** Looked at by the person before a system is built to that look. *Comes to:* `K15` holds.
 
+**Status.** Open — T4.1 built (L10); T4.2 waits on the person.
+
 ### T5 · The void and the camera
 
 - **T5.1** The star field in three depth bands (`film/layers/void.html`, `film/systems/void.js`): dots when
   still, rain along a real move, and still under a warp.
-- **T5.2** The camera's hold and its first move, posed by time from one state
+- **T5.2** The camera's hold and its first move — the hold's first numbers from T4.1 (`C25`) — posed
+  by time from one state
   (`film/systems/camera.js`, `film/systems/curve.js`): a station per node at its date on the design's curve,
   the ride between stations, slot 2's still frame and slot 3's push to ×1.42. *Comes to:* `K3`
   holds; the camera's numbers are rows.
