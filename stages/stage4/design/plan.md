@@ -7,7 +7,8 @@
 > **The one question.** Does each node stand?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A line is finished
+Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
+Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
@@ -51,9 +52,11 @@ layer, and what belongs to no one node is a task by itself. What stands now:
 
 - **T1.1** On stand-in content, at delivery quality: a ring of instances streaming past as a
   treadmill while the opening at its centre stands still
-  ([`choices.md`](choices.md) · C4).
+  ([`choices.md`](choices.md) · C4). Reads [`aesthetic.md`](aesthetic.md) · *Slot 9*,
+  *The camera language* and *The imagery*.
 - **T1.2** On stand-in content, at delivery quality: a line drawn onto an object while the picture
-  is still moving, and the ink staying on the object ([`choices.md`](choices.md) · C3).
+  is still moving, and the ink staying on the object ([`choices.md`](choices.md) · C3). Reads
+  [`aesthetic.md`](aesthetic.md) · *Slot 6*, *The animation language* and *The imagery*.
 - **T1.3** Cost of each. *Comes to:* seconds per frame, at `--quality draft` and at
   `--quality delivery`.
 - **T1.4** The seek test.
@@ -79,3 +82,9 @@ slot 9 — the opening at the centre stands still while the instances stream pas
 First built here, each with the node that needs it (`K3`, `K9`): ink that stays on the object while
 the camera moves; a shell woven in; a title on a plane in perspective; a panel in perspective and
 the typewriter; a camera inside a device; a dust core; a chain that folds.
+
+Each node's look task, cut at the open, reads its own section of
+[`aesthetic.md`](aesthetic.md): the device, material and light in *The imagery*, the move and
+stance in *The camera language*, the verb's frames in *The animation language*, the events in
+*The sound*. The batches take the page in order: 6–7 ink and shell (slots 6, 7), 8–9 panel and
+interior (slots 8, 9), 10 the folding chain (slot 10).
