@@ -37,7 +37,9 @@ The rebuild track advances in stages, in the order of
 [`stages/`](../stages/roadmap.md). The stages that are open have their `plan.md` say what is in
 progress. What an
 earlier stage handed on is in that stage's `constraints.md`; a later stage that changes it writes
-the change in its own `choices.md` and its reason in its `rationale.md`. A stage says what is
+the change in its own `choices.md` and its reason in its `rationale.md`. A stage's `aesthetic.md`
+reads the look and expression and decides nothing; its `content.md` registers the state of the
+content and decides nothing; neither carries a decision, a binding or a reason. A stage says what is
 built, when and under which constraints; a guide says how to do one kind of task. A task in a
 content stage's plan names the guide it follows. The stage records are answerable for the quality
 of the build; the design files at the root, for the film's design.

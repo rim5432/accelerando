@@ -44,6 +44,8 @@ Four kinds of reading, in this order. Each says when you have read enough.
 - Its stage's `design/constraints.md`: what the task is under — the film's definition in
   [`AGENTS.md`](../../AGENTS.md), what the earlier stages handed on (written `stage0/K3`), and
   this stage's own rows.
+- Its stage's `design/aesthetic.md`, where one exists: the look and expression this task's lines
+  execute. It reads the records and decides nothing; a decision it names is a row of `choices.md`.
 
 *Enough when* you can say the task's lines, what each must come to, and every constraint it is
 under.
@@ -56,6 +58,8 @@ under.
   guide of the task's kind says they are.
 - The stage's `design/choices.md` and `runtime/log.md`: what was decided for this task and its
   neighbours, and what was measured.
+- The stage's `content.md`, where one exists: the state of each content ID — its owner file,
+  status, source dossier, asset, licence and hash. It points to the owners and decides nothing.
 
 *Enough when* you know, for each line, whether it is not started, half built, or waiting only for
 its result.

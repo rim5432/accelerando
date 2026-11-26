@@ -42,9 +42,11 @@ changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; th
   built, unmounted.
 - `film/` — the film itself: `layers/`, `systems/`, `devices/` as nodes are built, `timing.js`,
   and `audio/` once the bed is real. A path the film ships through carries no stage number.
-- `stages/stage<N>/` — the record: its `design/` (plan, constraints, choices, rationale), its
-  `runtime/` (log and what runs produced), `snapshots/`, `probes/` and the scripts that take a
-  run. Nothing there ships; a composition there is a probe.
+- `stages/stage<N>/` — the record: its `design/` (plan, constraints, choices, rationale; and,
+  where the stage carries them, `aesthetic.md`, the expression reading, and `content.md`, the
+  content register — both decide nothing), its `runtime/` (log and what runs produced),
+  `snapshots/`, `probes/` and the scripts that take a run. Nothing there ships; a composition
+  there is a probe.
 - `tools/` — what builds and guards: the environment helpers, `stage_check.py`, and `clock/`, the
   table's generator and its two checks.
 

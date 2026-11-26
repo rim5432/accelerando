@@ -159,7 +159,7 @@ its record; what it builds is written into `film/` while it is open.
 
 | In the stage folder | What it holds |
 |---|---|
-| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why |
+| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why; and, where a stage carries them, `aesthetic.md` (the expression reading) and `content.md` (the content register), which decide nothing |
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
 | `snapshots/` | The stage's own snapshot scripts and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
@@ -195,16 +195,62 @@ what is convenient at the moment.
 | `design/rationale.md` | Why each constraint holds and each choice was made, seen from the viewpoint it answers to: a property of the spine, a dependency between the layers, the content's structure, or a lens of one of the [seats](../agents/README.md) | with its constraint or its choice | `K<n>`, `C<n>` |
 | `runtime/log.md` | What each run produced: measurements, paths to frames and renders, verdicts | after the run, never before | finished line or task `L<n>` |
 
-A stage may also carry `design/aesthetic.md` — a design page for the look and expression of what
-it builds, not one of the five records. It reads the records and decides nothing; a decision it
-names is a row of `choices.md`. Stage 1's [`arc`](stage1/design/aesthetic.md) and stage 2's
-[`node brief`](stage2/design/aesthetic.md) are the precedents; stage 0's is admitted by
-[`C70`](stage0/design/choices.md).
+Two design pages are carried beside these, and are not records.
+
+| Page | Carries | Written | Ids |
+|---|---|---|---|
+| `design/aesthetic.md` | The expression reading: what each object, material, camera move, light, sound and copy does, slot by slot and act by act, and the borrow/change/refuse line to the reference. It decides nothing, binds nothing, requires nothing | with the stage's design, where the look can be read from the records; what is not designed is marked owed, with the stage that pays it | no ID — a slot or an act |
+| `content.md` (in `design/`) | The register of content state: content IDs, owner file, status, source dossier, asset, licence, hash, and the change flow. The strings stay in `STORYBOARD.md`, the checks in `constraints.md`; it tracks and decides nothing, duplicates no value, and points to its owner | as content enters the stage; updated when a row's source, asset or status changes | one row per content ID |
+
+Both pages decide nothing: a decision either names is a row of `choices.md`, a thing it needs true
+is a row of `constraints.md`, and a reason belongs to `rationale.md`. Stage 1's
+[`arc`](stage1/design/aesthetic.md) and stage 2's [`node brief`](stage2/design/aesthetic.md) are the
+aesthetic precedents; stage 0's is admitted by [`C70`](stage0/design/choices.md). Stages 3 to 6
+carry their own pages — [`stage3`](stage3/design/aesthetic.md),
+[`stage4`](stage4/design/aesthetic.md), [`stage5`](stage5/design/aesthetic.md),
+[`stage6`](stage6/design/aesthetic.md) — each admitted by its own `system` row and bound by its own
+`K` row; those stages have not opened, so their pages are written but not yet read by a build.
 
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
 
 Terms are defined once in [`glossary.md`](glossary.md): line, task, stage, gate, lane, mark,
 receipt, package, hands on, payer. A document uses them in that sense and does not redefine them.
+
+## Who owns what
+
+Each page owns one part of the design, and must not carry another's. No page absorbs another's
+authority, and none is omittable: the facts, the bindings, the decisions, the reasons, the reading
+and the register are separate records.
+
+| Page | It owns | It must not own |
+|---|---|---|
+| `BRIEF.md` | Why the film exists: the spine's intent, the customisations (language, grid, no narration) | The look, a node's copy, the order of work |
+| `STORYBOARD.md` | Each node as an object: date, title, claim, the device's verb, window, joins, the HUD's strings, the source | How it is built, what the look means, any check |
+| `frame.md` | The constitution of the look: palette, light as meaning, materials, type, the gates, the motion look and its limits | Any node's content, any task, any number the clock generates |
+| `design/plan.md` | The stage's object, *done means*, its tasks and lines in dependency order, and the design file each line executes | Decisions, binding values, reasons |
+| `design/constraints.md` | What holds, as a command and a path with its check | The reasoning, the meaning of the look |
+| `design/choices.md` | Decisions, changes, debts, system rows: what was on the table, what was taken | Binding statements (those are `K`), reasons (`rationale.md`), the reading of expression |
+| `design/rationale.md` | Why each `K` holds and each `C` was taken, from the viewpoint it answers to | New decisions, results |
+| `design/aesthetic.md` | The expression reading: what each object, material, camera move, light, sound and copy does, slot by slot and act by act, and the borrow/change/refuse line to the reference | Any decision, any binding number, any task, any result, any feeling attributed to an audience, or an audience of the reference's taken as ours |
+| `content.md` (in `design/`) | The register of content state (IDs, owner file, status, source dossier, asset, licence, hash) and the change flow | The strings (the storyboard owns them), the checks (constraints own them), the reasons |
+| `runtime/log.md` | Results: what a run measured or produced | Reasons, the narrative |
+| `reference/` | Evidence about the reference film, its aesthetic reverse-engineering included | Anything about our film, and our audience |
+
+The weights, in order:
+
+- **The facts are not arguable.** `BRIEF.md`, `STORYBOARD.md` and `frame.md` are facts to the
+  stages; a stage that departs from them writes a row.
+- **Constraints bind.** A `K` row holds until a change row moves it.
+- **Choices decide.** A `C` row records what was on the table and what was taken.
+- **Rationale answers.** It says why each `K` holds and each `C` was taken, from the viewpoint it
+  answers to.
+- **The aesthetic page reads and decides nothing.** Its only authority is over the meaning of what
+  is already designed.
+- **The register tracks and decides nothing.** It holds where the content's state lives, not the
+  content itself.
+
+A page that starts to carry another's authority is a change to this section: recorded as a row of
+kind `system`, in the stage that was open when it moved.
 
 ## Three kinds of record
 
@@ -230,6 +276,12 @@ Three things say so, and none of them depends on being remembered:
   log — with its Result left to fill in.
 - **The check says it.** `python tools/stage_check.py` reports a file under `runtime/` that no
   row of `log.md` names, and a change under `runtime/` that leaves `log.md` untouched.
+- **The link check says it.** `python tools/docs_links.py` resolves every relative markdown link
+  and every backticked path citation in the tracked markdown, against the citing file's folder,
+  its stage folder, the repository root and the numbered reference folders. A bare filename, an
+  expression, a glob, a placeholder, a skill name and an upstream package path are not citations;
+  a non-existent path is accepted as declared only on the line of the `T`/`K`/`C`/`L` row that
+  creates or removes it. A markdown link must resolve, and its fragment must name a heading.
 - **The guide says it.** [`rebuild-stage.md`](../agents/guides/rebuild-stage.md), *Working a
   line*, step 3.
 

@@ -140,7 +140,7 @@ Every script's limits are at its top.
 | `06_script/shots.csv`, `07_timeline/nodes.csv` | written from the script | no script |
 | `11_aesthetics/audience/page.csv`, `page.json`, `danmaku.csv`, `comments.csv` | `09_scripts/reception.py` | `. ./tools/env.sh`, then `python -I reference/09_scripts/reception.py reference/11_aesthetics/audience`. No login: every danmaku, and only the three most-approved comment threads and the three newest comments (19 of 108 on 2026-11-26). Each run adds a row to `page.csv`; the other files are of the last run |
 | `11_aesthetics/*.md`, `11_aesthetics/imagery/stills.csv` | `09_scripts/stills.py` | `python -I reference/09_scripts/stills.py reference/00_source/original.mp4 work/aesthetics-sheet.jpg --list reference/11_aesthetics/imagery/stills.frames --cols 4 --scale 0.22`: 22 stills, one per node, at the time in `stills.csv`; the scene readings are in `imagery/readings.md`. The prose also rests on the script and the tables above; its three readers are constructed |
-| `10_verify/diff/` | ours | gitignored: a pair of frames holds one of the original's |
+| `10_verify/` | ours | its `diff/<sec>.png` overlays are gitignored: a pair of frames holds one of the original's |
 
 To read a frame's own time, `python -I reference/09_scripts/frame_timebase.py <mp4>
 reference/01_frames/1fps` prints the capture frame behind each `NNN.jpg`.

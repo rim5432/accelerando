@@ -17,6 +17,9 @@ The system's words, in the one sense each is used. Read once; no document redefi
 | debt | Work left undone, with the stage that pays it. |
 | payer | The stage that pays a debt. |
 | system | A change to the record system itself, not to the film. |
+| aesthetic page | A stage's `design/aesthetic.md`: the expression reading of what it builds — what each object, material, camera move, light, sound and copy does, and the borrow/change/refuse line to the reference. It reads the records and decides nothing. |
+| content register | A stage's `content.md`, in its `design/` folder: the register of content state — IDs, owner file, status, source dossier, asset, licence, hash, and the change flow. It points to the owners; the strings stay in the storyboard, the checks in constraints. It decides nothing. |
+| authority | What one page owns and what it must not own, as set out in `roadmap.md` · *Who owns what*. A page that starts to carry another's authority is a change to that map, recorded as a `system` row. |
 | lane | One measurement run: fixed flags, one render at a time, hardware GPU. |
 | mark | The readout a layer prints inside its own frames (t, flags); never a count of draws. |
 | receipt | The stills, sheet, hash or render that proves a claim; its path is in the row. |
