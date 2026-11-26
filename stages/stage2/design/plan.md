@@ -32,9 +32,8 @@ hardest move proven: `K9` to `K13` of [`constraints.md`](constraints.md).
 tree, in the stack's order —
 [`film/layers/void.html`](../../../film/layers/void.html) (the sky),
 [`film/layers/world.html`](../../../film/layers/world.html) (one three.js scene and one camera:
-the curve, the stations, the red head, the device on stage),
-[`film/layers/beam.html`](../../../film/layers/beam.html) (the head's glow, band and smear, at its
-projected place), [`film/layers/gate.html`](../../../film/layers/gate.html),
+the curve, the red head, the devices at their stations),
+[`film/layers/beam.html`](../../../film/layers/beam.html) (the head's glow, its burst and its trail, at the projected place), [`film/layers/gate.html`](../../../film/layers/gate.html),
 [`film/layers/hud.html`](../../../film/layers/hud.html) — the HUD above the gate, since the date
 crosses the black (`C16`) — and carries the temp track. A composition is a mount and a draw loop;
 its system is a module under [`film/systems/`](../../../film/systems/), and a device is a module
@@ -133,30 +132,48 @@ sheets lie in its folder. Sheets are taken with
 ### T5 · The void and the camera
 
 - **T5.1** The star field in three depth bands (`film/layers/void.html`, `film/systems/void.js`): dots when
-  still, rain along a real move, and still under a warp.
+  still, a trail as long as the camera's own travel at each star ([`choices.md`](choices.md) · C33).
 - **T5.2** The camera's hold and its first move — the hold's first numbers from T4.1 (`C25`) — posed
   by time from one state
   (`film/systems/camera.js`, `film/systems/curve.js`): a station per node at its date on the design's curve,
-  the ride between stations, slot 2's still frame and slot 3's push to ×1.42. *Comes to:* `K3`
-  holds; the camera's numbers are rows.
+  the dash between stations ([`choices.md`](choices.md) · C35), slot 2's still frame and slot 3's
+  push to ×1.42. *Comes to:* `K3` holds; the camera's numbers are rows.
 - **T5.3** A frame sought on its own equals the same frame after its neighbours.
+- **T5.4** The curve's shape (`film/systems/curve.js`; [`choices.md`](choices.md) · C34): a straight,
+  low line through the first act, bending where the history bends, rising almost vertically at the
+  end. *Comes to:* `K16`'s heights and tangents; the lean is a row.
+- **T5.5** The arrival at the first node (`film/systems/camera.js`, `film/systems/journey.js`;
+  [`choices.md`](choices.md) · C35): the head bursts at the stand close on it, dashes, and crashes
+  on the arrival pulse; the camera follows it, draws back to the station over six frames and pushes
+  onto the device over five. *Comes to:* a strip across f104–f141 shows the burst, the dash, the
+  crash, the draw-back and the close-up; the seek test at each.
 
-**Status.** Done — L12 (T5.1, T5.2), L13 (T5.3).
+**Status.** Done — L12 (T5.1, T5.2), L13 (T5.3); L15 (T5.1, `C33`); L16 (T5.4, T5.5 — `C34`, `C35`).
 
-### T6 · The device slot
+### T6 · The devices' place
 
-- **T6.1** One device on stage at a time, inside the window the table declares
-  (`film/systems/slot.js`). *Comes to:* `K4` holds.
-- **T6.2** It arrives out of focus and pulls in, and it leaves as a smear. *Comes to:* `K7` holds.
+- **T6.1** Every device is in the world from the first frame, at its station, and is knocked on its
+  arrival pulse (`film/layers/world.html`; [`choices.md`](choices.md) · C35); no layer shows or
+  hides one by a window. *Comes to:* `K4` holds.
+- **T6.2** The second node's arrival and the first node's leave, on the one grammar: the head dashes
+  from the Perceptron and the camera follows it into the board; the slab is left behind on the
+  line. *Comes to:* a strip across f222–f302.
+
+**Status.** Done — L16 (T6.1, T6.2). The lines this replaces — a device on stage inside its window,
+arriving out of focus — are `C35`'s.
 
 ### T7 · The beam
 
 - **T7.1** The head parks on a point of the device and re-aims during the change's gap
   (`film/systems/beam.js`): a point of the 3D scene. *Comes to:* `K5` holds, as far as the head.
-- **T7.2** The line is the curve's own tube; the glow on the head and a capsule as long as its step
-  while it moves are drawn at the projected place (`film/layers/beam.html`).
+- **T7.2** The line is the curve's own tube; drawn at the projected place (`film/systems/beam.js`,
+  `film/layers/beam.html`): the glow on the head, its flicker and boom where a node bursts, the
+  shockwave, and the trail — the stretch of the curve the head has just covered, lit `ember`
+  ([`choices.md`](choices.md) · C35).
 - **T7.3** Its jobs, as far as the slice wears them: to point, and to travel
   ([`choices.md`](choices.md) · C7).
+
+**Status.** T7.2 done — L16. T7.1 and T7.3 are open; where the head parks is `C37`'s.
 
 ### T8 · The HUD
 
@@ -176,7 +193,9 @@ sheets lie in its folder. Sheets are taken with
   DOM movers the stack's own blur is tried first (`data-motion-blur`), and a row in the log says
   whether it was kept.
 - **T9.2** The glow, on the head alone: per element, never over the whole frame.
-- **T9.3** The arrival pull, made by the blur by depth ([`choices.md`](choices.md) · C5).
+- **T9.3** Dropped at [`choices.md`](choices.md) · C35: the arrival has no focus pull — the device is
+  knocked and the camera draws back. A depth blur, where a scene inside the slice asks for one, is
+  decided here then.
 
 ### T10 · The hardest move of the film, on stand-in content
 
@@ -192,17 +211,22 @@ sheets lie in its folder. Sheets are taken with
 ### T11 · The node change, once
 
 - **T11.1** The five steps, read from one row of the table (`film/systems/change.js`): the odometer
-  starts and the old device leaves · the old copy clears · the gap — the head darts, and the streak
-  layer is redrawn · the new title decodes · the arrival. The steps' places on the grid are rows.
+  starts and the old copy clears · the gap — the head dashes, and its trail is lit · the new title
+  decodes · the arrival: the crash. The steps' places on the grid are rows
+  ([`choices.md`](choices.md) · C35).
   *Comes to:* `K10` holds.
 - **T11.2** The seek test at every event of the change.
 
 ### T12 · Two nodes, at final quality
 
-- **T12.1** The first, by layer (`film/devices/perceptron/`): its device, its camera, what the beam does
-  in it, its copy and its dates, its effects, its sound events. Slot 2, 1958 Perceptron, from the
-  design's row (`stage1/C9`).
-- **T12.2** The second, by layer (`film/devices/deepblue/`): slot 3, 1997 Deep Blue (`stage1/C10`).
+- **T12.1** The first, by layer (`film/devices/perceptron/`): its device seen doing its verb in the
+  close-up of T5.5 — what fires, and what is seen to sort — its copy and its dates, its effects, its
+  sound events. Slot 2, 1958 Perceptron, from the design's row (`stage1/C9`). *Comes to:* a still
+  from its hold, blurred, shows the device firing, and on a strip across the hold it is never simply
+  present ([`roadmap.md`](../../roadmap.md) · *the claim reads*, *the device performs*).
+- **T12.2** The second, by layer (`film/devices/deepblue/`): its device seen doing its verb in its
+  close-up — the move the ring marks, and what is seen to move. Slot 3, 1997 Deep Blue
+  (`stage1/C10`). *Comes to:* the same two tests, for *move*.
 - **T12.3** Both, with the change between them, rendered as a span and watched at speed against the
   temp track (`renders/stage2-slice.mp4`).
 

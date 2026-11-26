@@ -117,13 +117,16 @@ def parse_claim(claim: str, lines: list[str]) -> dict:
 
 
 def parse_camera(line: str) -> dict:
-    """What the camera does in the window, as far as the grammar is built: a warp in, a hold's creep
-    (percent a second) or push (the magnification it reaches), and a slide. The other moves a line
-    names are read by the stage that builds the node."""
+    """What the camera does in the window, as far as the grammar is built: the head's burst, a
+    close-up (the magnification it pushes to), a hold's creep (percent a second) or push (the
+    magnification it reaches), and a slide. The other moves a line names are read by the stage that
+    builds the node."""
     camera = {}
-    if re.search(r"\bwarp in\b", line):
-        camera["warp"] = True
-    if m := re.search(r"push of ([−-]\d+(?:\.\d+)?) %/s", line):
+    if re.search(r"\bhead bursts\b", line):
+        camera["burst"] = True
+    if m := re.search(r"close-up at ×(\d+(?:\.\d+)?)(?!\d)", line):
+        camera["close"] = number(m[1])
+    if m := re.search(r"(?:push|creep) of ([−-]\d+(?:\.\d+)?) %/s", line):
         camera["creep"] = number(m[1])
     if m := re.search(r"push (?:of|to) ×(\d+(?:\.\d+)?)(?!\d)", line):
         camera["push"] = number(m[1])
@@ -250,10 +253,11 @@ def table_js(t: dict) -> str:
 // A window is a run of whole frames, from f0 up to, not including, f1. A free node's length is
 // its date's density on the design's curve, in whole pulses at a floor, at the least speed that
 // fills the frames the reserves leave; the reserves are the design's (stage2/C10). A node's u is
-// its date's place on the curve, 0 at the base year and 1 a span later; `change` holds the five
+// its date's place on the clock, 0 at the base year and 1 a span later; `change` holds the five
 // steps of the node change in frames, for the nodes that take the standard one. A node's `camera` is
-// what its block's camera line says of the moves the film has built — `warp`, `creep` in percent a
-// second, `push` to a magnification, `slide` — and null where it says none of them.
+// what its block's camera line says of the moves the film has built — `burst`, `close` at a
+// magnification, `creep` in percent a second, `push` to a magnification, `slide` — and null where it
+// says none of them.
 //
 // A node's `date` is what the year shows at its window's first frame — held from the last dated claim
 // where the claim brings none — and `dateTo`, with it, what it rolls or is typed to; `dateAt` is the

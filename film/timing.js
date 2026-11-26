@@ -4,10 +4,11 @@
 // A window is a run of whole frames, from f0 up to, not including, f1. A free node's length is
 // its date's density on the design's curve, in whole pulses at a floor, at the least speed that
 // fills the frames the reserves leave; the reserves are the design's (stage2/C10). A node's u is
-// its date's place on the curve, 0 at the base year and 1 a span later; `change` holds the five
+// its date's place on the clock, 0 at the base year and 1 a span later; `change` holds the five
 // steps of the node change in frames, for the nodes that take the standard one. A node's `camera` is
-// what its block's camera line says of the moves the film has built — `warp`, `creep` in percent a
-// second, `push` to a magnification, `slide` — and null where it says none of them.
+// what its block's camera line says of the moves the film has built — `burst`, `close` at a
+// magnification, `creep` in percent a second, `push` to a magnification, `slide` — and null where it
+// says none of them.
 //
 // A node's `date` is what the year shows at its window's first frame — held from the last dated claim
 // where the claim brings none — and `dateTo`, with it, what it rolls or is typed to; `dateAt` is the
@@ -32,7 +33,7 @@ export const NODES = [
   { slot: 2, id: "s02", kind: "reserve", f0: 112, f1: 224, u: 0.044523, at: 1958.0,
     name: "Perceptron", date: "1958", dateTo: null, dateAt: null,
     title: "Perceptron", sub: "Failed guesses correct its weights until it sorts.", lines: null, change: { clear: 112, clearEnd: 116, decode: 120, arrive: 128, focusEnd: 133 },
-    camera: { warp: true, creep: -1 } },
+    camera: { burst: true, close: 2, creep: -1 } },
   { slot: 3, id: "s03", kind: "free", f0: 224, f1: 304, u: 0.414833, at: 1997.0,
     name: "Deep Blue", date: "1997", dateTo: null, dateAt: null,
     title: "Deep Blue", sub: "Beats the reigning world champion, 3.5 to 2.5.", lines: null, change: { clear: 224, clearEnd: 228, decode: 232, arrive: 240, focusEnd: 245 },

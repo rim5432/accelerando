@@ -13,7 +13,7 @@ const text = readFileSync(new URL("../../STORYBOARD.md", import.meta.url), "utf8
 );
 const blocks = text.split(/^## Frame /m).slice(1);
 const faults = [];
-const CAMERA = ["warp", "creep", "push", "slide"];
+const CAMERA = ["burst", "close", "creep", "push", "slide"];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 if (blocks.length !== NODES.length) faults.push(`${blocks.length} blocks, ${NODES.length} nodes`);
@@ -52,10 +52,12 @@ NODES.forEach((n, i) => {
   const cameraLine = (lines.find((l) => l.startsWith("- camera:")) ?? "")
     .slice("- camera:".length)
     .trim();
-  const rate = cameraLine.match(/push of ([−-]\d+(?:\.\d+)?) %\/s/);
+  const rate = cameraLine.match(/(?:push|creep) of ([−-]\d+(?:\.\d+)?) %\/s/);
   const push = cameraLine.match(/push (?:of|to) ×(\d+(?:\.\d+)?)(?!\d)/);
+  const close = cameraLine.match(/close-up at ×(\d+(?:\.\d+)?)(?!\d)/);
   Object.assign(copy, {
-    warp: /\bwarp in\b/.test(cameraLine) || null,
+    burst: /\bhead bursts\b/.test(cameraLine) || null,
+    close: close ? +close[1] : null,
     creep: rate ? +rate[1].replace("−", "-") : null,
     push: push ? +push[1] : null,
     slide: /\bslide\b/.test(cameraLine) || null,

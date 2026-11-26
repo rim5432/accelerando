@@ -8,14 +8,14 @@ import { journeyAt } from "./journey.js";
 // The camera faces the curve's plane, far enough that the curve's bend is seen (stage2/K16). It is
 // turned at the first node so the curve's tangent crosses it at one angle of the picture, and from
 // there leans with the curve — a LEAN of the tangent's further turn, between the world's up and the
-// curve's normal — so every later node crosses more steeply and a ride turns through as much; a
+// curve's normal — so every later node crosses more steeply and a dash turns through as much; a
 // small azimuth and elevation lean the view, so a device has depth. The station's numbers were set
 // for the stills of T4.1 on the design's own curve and agreed there (stage2/C25); the lean is C29's.
 const DISTANCE = 15.5; // from the station: six units of the curve's run across the frame's width
 const AZIMUTH = (16 * Math.PI) / 180; // of the camera, to the left of the station's normal
 const ELEVATION = (9 * Math.PI) / 180; // of the camera, above it
 const CROSSING = (20 * Math.PI) / 180; // of the curve's tangent at the first node, rising to the right
-const LEAN = 0.5; // of the tangent's turn past the first node that the camera's up follows
+const LEAN = 0.25; // of the tangent's turn past the first node that the camera's up follows
 const STATION_AT = 0.57; // of the frame's height the station sits at: the HUD over it, the device on it
 export const LENS = { fov: 38, near: 0.05, far: 500 };
 const FRAME_HEIGHT = 2 * DISTANCE * Math.tan((LENS.fov * Math.PI) / 360); // world units, at the station
@@ -23,21 +23,32 @@ const AIM_ABOVE = (STATION_AT - 0.5) * FRAME_HEIGHT; // the camera aims this far
 // A pixel of the film at a station's depth, in world units: a device is sized in the picture's terms.
 export const PIXEL = FRAME_HEIGHT / FILM.height;
 
-// The moves (stage2/C27). A magnification is a dolly — the camera travels along what it looks at —
-// so a device keeps its perspective and the sky keeps its parallax. A warp comes in from the
-// magnification the rewind's pull-back leaves; a push runs from the arrival to the window's end at
-// one speed, and its slide carries the head off the station's place.
-export const WARP_FROM = 0.34;
-const SLIDE = { right: 240, up: 190 }; // px, by the end of the push
+// The arrival (stage2/C34). The camera is the head's follower, never its lock: it aims a little
+// behind the head, so the head runs ahead through a dash and is caught at the station. A dash opens
+// where the window before stood, and its framing widens to Z_CRASH as it goes; the device the head
+// crashes into is in the world throughout. On the arrival pulse the head stops and the device is
+// seen close; the camera then draws back to the station's framing — the one the stills were agreed
+// in — to show the device whole, and pushes in on it for the hold. Every magnification is a dolly,
+// so perspective and parallax hold.
+const LAG = 2 / FILM.fps; // how far the aim trails the head
+const TIGHT = 5; // the stand a burst opens from: the head fills the frame
+const Z_CRASH = 1.5; // the framing a dash ends in
+const REVEAL = 6; // frames the draw-back takes
+const CLOSE = 5; // frames the push onto the device takes
+const STATION_AIM = AIM_ABOVE / PIXEL; // px: the head's place below the frame's centre at a station
+const CLOSE_AT = 980; // px of the frame's height a device's centre is pushed to
+const FOCUS = { s02: [0, 150] }; // a device's centre from its head, px of the station's frame
+const SLIDE = { right: 240, up: 190 }; // px, by the window's end
 const ease = (p) => p * p * (3 - 2 * p);
-const settle = (p) => 1 - (1 - p) ** 3; // a warp's: fast in, slowing to the station
+const out = (p) => 1 - (1 - p) ** 3; // a draw-back: quick out of the crash, settling
 
 const HALF_ANGLE = (LENS.fov * Math.PI) / 360;
+const SKY_STAND = 0.34; // the magnification the sky's box is laid out for: wider than any stand before the reveal
 
 // The box of the sky this far behind the curve's plane: what a slab must fill for the camera to find
 // stars in it at every stand it takes — the curve's box, and the view's extent at the farthest.
 export function skyBox(depth) {
-  const halfHeight = (DISTANCE / WARP_FROM + depth) * Math.tan(HALF_ANGLE);
+  const halfHeight = (DISTANCE / SKY_STAND + depth) * Math.tan(HALF_ANGLE);
   const halfWidth = (halfHeight * FILM.width) / FILM.height;
   return {
     x0: -halfWidth,
@@ -58,52 +69,87 @@ export function makeCameraSystem(THREE) {
   const first = NODES.find((node) => node.change); // the first node that takes the standard change
   const anchor = tangentAngle(paramOf(first)); // the curve's tangent where CROSSING was set
 
-  // What the camera is doing at an instant, before its pose is built from it: the move's kind, and
-  // the framing — its magnification, and how far the station sits from its own place on the film.
+  // A node's hold: how far in the camera pushes, and where it looks from the head in pixels of the
+  // picture — the table's close-up or push, on the device's centre where one stands; else the
+  // station's framing. The window before a burst holds close on the head, where the burst finds it.
+  function framing(node) {
+    const cam = node.camera ?? {};
+    const zoom = cam.close ?? cam.push;
+    if (zoom) {
+      // The aim's offset keeps the head at one place on the film whatever the magnification, so a
+      // device's centre, which is magnified with it, is brought to CLOSE_AT through the head.
+      const focus = FOCUS[node.id];
+      return {
+        zoom,
+        x: focus?.[0] ?? 0,
+        y: focus ? focus[1] * zoom + CLOSE_AT - FILM.height / 2 : STATION_AIM,
+      };
+    }
+    const next = NODES.find((n) => n.slot === node.slot + 1);
+    return next?.camera?.burst ? { zoom: TIGHT, x: 0, y: 0 } : { zoom: 1, x: 0, y: STATION_AIM };
+  }
+
+  // What the camera does at an instant: the move's kind, its magnification, and where it looks — so
+  // far from the aim, in pixels of the picture at a station's depth, right and up.
   function moveAt(t, journey = journeyAt(t)) {
-    const cam = journey.node.camera ?? {};
-    const arrive = journey.node.f0 + CHANGE.arrive;
-    const since = t * FILM.fps - arrive; // frames since the arrival
-    const held = Math.min(Math.max(since / (journey.node.f1 - arrive), 0), 1);
-    if (since >= 0)
+    const node = journey.node;
+    const cam = node.camera ?? {};
+    const arrive = node.f0 + CHANGE.arrive;
+    const frame = t * FILM.fps;
+    const before = node.slot > 0 ? nodeAtFrame(node.f0 - 1) : null;
+    if (before && frame < arrive) {
+      // A dash leaves exactly where the window before came to rest, and comes in to the station's
+      // own framing — the head at its place — so the device is met below the HUD, not across it.
+      const from = moveAt(node.f0 / FILM.fps - 1e-6, { node: before });
+      const p = journey.progress;
+      return {
+        kind: "dash",
+        zoom: from.zoom + (Z_CRASH - from.zoom) * p,
+        x: from.x * (1 - p),
+        y: from.y + (STATION_AIM - from.y) * p,
+      };
+    }
+    const stand = framing(node);
+    const drawn = out(Math.min(Math.max((frame - arrive) / REVEAL, 0), 1));
+    const pushed = ease(Math.min(Math.max((frame - arrive - REVEAL) / CLOSE, 0), 1));
+    if (frame < arrive + REVEAL + CLOSE)
       return {
         kind: "hold",
-        zoom: 1 + ((cam.creep ?? 0) / 100) * (since / FILM.fps) + ((cam.push ?? 1) - 1) * held,
-        right: cam.slide ? SLIDE.right * held : 0,
-        up: cam.slide ? SLIDE.up * held : 0,
+        zoom: (Z_CRASH + (1 - Z_CRASH) * drawn) * (1 + (stand.zoom - 1) * pushed),
+        x: stand.x * pushed,
+        y: STATION_AIM + (stand.y - STATION_AIM) * pushed,
       };
-    const e = cam.warp ? settle(journey.progress) : ease(journey.progress);
-    // A ride leaves where the window before came to rest; a warp, from the pull-back the rewind left.
-    const before = journey.node.slot > 0 && nodeAtFrame(journey.node.f0 - 1);
-    const from = cam.warp
-      ? { zoom: WARP_FROM, right: 0, up: 0 }
-      : before
-        ? moveAt(journey.node.f0 / FILM.fps - 1e-6, { node: before })
-        : { zoom: 1, right: 0, up: 0 };
+    const since = frame - arrive - REVEAL - CLOSE;
+    const slide = cam.slide ? Math.min(since / (node.f1 - 1 - arrive - REVEAL - CLOSE), 1) : 0;
     return {
-      kind: cam.warp ? "warp" : "ride",
-      zoom: from.zoom + (1 - from.zoom) * e,
-      right: from.right * (1 - e),
-      up: from.up * (1 - e),
+      kind: "hold",
+      zoom: stand.zoom * (1 + ((cam.creep ?? 0) / 100) * (since / FILM.fps)),
+      x: stand.x - SLIDE.right * slide,
+      y: stand.y + SLIDE.up * slide,
     };
   }
 
   // A pose: where the camera stands, which way is up, and what it looks at — a function of the instant.
   function poseAt(t) {
     const journey = journeyAt(t);
-    const foot = curve.pointAt(journey.s);
-    const roll = anchor + LEAN * (tangentAngle(journey.s) - anchor) - CROSSING;
+    const lag = journeyAt(t - LAG);
+    // The aim trails the head through a dash, and gives the head's lead back as it is caught. The
+    // frame's roll does not follow that kick: it turns evenly from the station's tangent to the next's.
+    const s = lag.s + (journey.s - lag.s) * journey.progress ** 2;
+    const turning = journey.from + (journey.s - journey.from) * ease(journey.progress);
+    const foot = curve.pointAt(s);
+    const roll = anchor + LEAN * (tangentAngle(turning) - anchor) - CROSSING;
     const across = new THREE.Vector3(Math.cos(roll), Math.sin(roll), 0); // the picture's right, in the plane
     const along = new THREE.Vector3(-Math.sin(roll), Math.cos(roll), 0); // the picture's up, in it
-    const { zoom, right, up } = moveAt(t, journey);
-    // The station's whole offset from what the camera looks at is divided by the magnification, so
-    // the head keeps its own place on the film while the camera dollies and only the slide moves it;
-    // at a magnification of 1 and no slide, this is the pose the stills were agreed in.
-    const unit = PIXEL / zoom; // a pixel of the film at the station's depth, this near
+    const { zoom, x, y } = moveAt(t, journey);
+    // The aim's offset from the foot is in pixels of the film, divided by the magnification, so a
+    // point keeps its place on the film while the camera dollies; at a station this is the pose the
+    // stills were agreed in.
+    const unit = PIXEL / zoom;
     const target = foot
       .clone()
-      .addScaledVector(along, AIM_ABOVE / zoom - up * unit)
-      .addScaledVector(across, -right * unit);
+      .addScaledVector(along, y * unit)
+      .addScaledVector(across, x * unit);
     const view = across
       .clone()
       .multiplyScalar(-DISTANCE * Math.sin(AZIMUTH) * Math.cos(ELEVATION))
@@ -166,8 +212,6 @@ export function makeCameraSystem(THREE) {
     moveAt,
   };
 }
-
-export const stationOf = (curve, node) => curve.pointAt(paramOf(node));
 
 export function makeCamera(THREE) {
   return new THREE.PerspectiveCamera(LENS.fov, FILM.width / FILM.height, LENS.near, LENS.far);

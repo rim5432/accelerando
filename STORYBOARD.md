@@ -89,14 +89,14 @@ The original's cold open is 3.5 s / 105 frames; ours is 3.733 / 112, the 112.5 b
 ## Frame 2 — Perceptron
 
 - status: outline
-- scene: A grid slab in space, two clusters of ring-nodes, a burst at the head
+- scene: A grid slab waiting at its station in space, two clusters of ring-nodes; the head bursts at the origin and dashes into it
 - window: 112–224 (112 f, 3.733 s) · 3.733–7.467 s
 - mark: changed
 - claim: 1958 · "Perceptron" · "Failed guesses correct its weights until it sorts."
 - device: grid slab, two ring-node clusters wired across it
 - verb: fire
-- camera: warp in; the slab overshoots and settles; then a hold with a push of −1 %/s, the head parked below the slab
-- joins: arrives out of black with a diagonal dash layer, leaves as the discs and slab are flung up-left
+- camera: the head bursts at the origin and dashes; the camera follows it into the slab, which was waiting at its station; a draw-back to the station, then a close-up at ×2 with a creep of −1 %/s
+- joins: arrives out of the rewind's stand close on the head; leaves as the head dashes on and the camera follows, the slab left behind on the line
 - source: Cornell news of the 1958 demonstration, 2019-09-25 · https://psychology.cornell.edu/news/professors-perceptron-paved-way-ai-60-years-too-soon · Rosenblatt, *Psychol. Rev.* 65(6), https://pubmed.ncbi.nlm.nih.gov/13602029/
 
 The reference's Perceptron sat on the paper alone, with no demonstration. The demonstration exists
@@ -105,14 +105,14 @@ and the copy cites it: a machine whose errors are the thing that teaches it.
 ## Frame 3 — Deep Blue
 
 - status: outline
-- scene: A chessboard rising from below, one white ring on its far rank
+- scene: A chessboard waiting at its station, one white ring on its far rank
 - window: 224–304 (80 f, 2.667 s) · 7.467–10.133 s
 - mark: changed
 - claim: 1997 · "Deep Blue" · "Beats the reigning world champion, 3.5 to 2.5."
 - device: chessboard, a white move ring
 - verb: move
-- camera: the slab is flung up-left; the board rises from below; push to ×1.42 and slide, the head carried right and up
-- joins: arrives out of Frame 2's fling, leaves as the board tips away up-right under blur
+- camera: the head dashes from the Perceptron; the camera follows it into the board; a draw-back to the station, then a push to ×1.42 and slide, the head carried right and up
+- joins: arrives on the head's dash out of Frame 2; leaves as the head dashes on and the camera follows, the board left behind on the line
 - source: IBM · https://www.ibm.com/history/deep-blue · IBM THINK, 2017-05-11, https://www.ibm.com/blogs/think/2017/05/deep-blue/
 
 The reference implied the match; the copy states the score, because both IBM pages carry it. The

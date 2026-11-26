@@ -3,7 +3,7 @@
 // where the camera's exposure opened and where it closed, so its trail is the camera's own speed at
 // that star: a dot in a hold, long and near in a ride or a pull. Their places are laid out once by a
 // seeded generator; nothing here reads a clock.
-import { FILM, nodeAt } from "/film/timing.js";
+import { FILM } from "/film/timing.js";
 import { skyBox } from "./camera.js";
 import { PALETTE } from "./tokens.js";
 
@@ -17,9 +17,9 @@ const BANDS = [
   { depth: [5, 14], count: 1000, size: 2.6, alpha: 0.66 },
 ];
 const SHADES = [0.55, 0.8, 1]; // of a band's brightness, one to each star
-// The exposure, in seconds: the look's middle tier, 0.43 of a frame (frame.md · Motion look). A
-// warp's first frame takes none: its pose opens from a pull-back the window before did not end in,
-// so the exposure before it lies at another stand.
+// The exposure, in seconds: the look's middle tier, 0.43 of a frame (frame.md · Motion look). The
+// camera's pose is continuous from frame to frame — every move leaves where the last came to rest —
+// so an exposure may cross a frame's edge.
 const SHUTTER = 0.43 / FILM.fps;
 
 export function makeSky(rig) {
@@ -44,8 +44,7 @@ export function drawSky(ctx, sky, t) {
   // Every draw starts from an empty canvas: a layer that draws over its last draw carries state.
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   const now = sky.rig.projectorAt(t);
-  const warpOpens = sky.rig.moveAt(t).kind === "warp" && t * FILM.fps - nodeAt(t).f0 < 1;
-  const was = t >= SHUTTER && !warpOpens && sky.rig.projectorAt(t - SHUTTER);
+  const was = t >= SHUTTER && sky.rig.projectorAt(t - SHUTTER);
   const a = {};
   const b = {};
   const rain = [];

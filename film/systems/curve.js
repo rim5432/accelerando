@@ -1,9 +1,12 @@
-// The curve: one object in 3D, the clock made solid (stage0/K19). Its height is the date's place,
-// 0 at the base year and 1 a span later — the table's `u`; its run is the span laid along x.
+// The curve: one object in 3D, the clock made solid (stage0/K19). Its run is the span laid along
+// x, a year to a length; its height is the exponential the history is told on — a straight, low
+// line through the first act, bending after 2005 and rising almost vertically at the end, as the
+// reference's own line is in its scenes and when it is shown whole (stage2/C34). A date's place on
+// the clock, the table's `u`, decides its window and not its height.
 import { CLOCK } from "/film/timing.js";
 import { PALETTE } from "./tokens.js";
 
-const STEEPNESS = CLOCK.k * CLOCK.span;
+const STEEPNESS = 12; // over the span: the rise doubles about every four years and a half of the run
 export const RUN = 20; // world units from the origin to the end
 export const RISE = 30; // world units
 const TUBE_RADIUS = 0.009; // about three pixels at a station, the 2 px core inside it (frame.md · Materials)

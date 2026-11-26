@@ -99,14 +99,16 @@ one of each.
 ## Motion look
 
 - **Shutter.** A tier per move, 0 / 4 / 8 samples, never a sixth camera move; the smear at 4
-  samples is 0.43 frame, and only the nodes that travel in a lift, a dive or a whip carry it.
+  samples is 0.43 frame, and only the nodes that travel in a lift, a dive or a whip carry the
+  samples. The stars take the smear at every move, each as long as the camera's own travel at it
+  ([`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C33).
 - **Depth blur.** Banded by depth inside one scene, not per object: the near band softens first,
   the far band never, so a skim across a board reads as a skim.
 - **Streaks and rain.** The streak overlay lies along the head's path, not the old device's, and
   it is redrawn every frame. Rain appears only when the content streams vertically, and it leans
   with the motion.
 - **Roll.** Rare and damped: 2–10 °/s in a glide, once in the dive at slot 5, once in the fall at
-  slot 17. The one roll outside these is a ride's own: between two stations the camera follows half
-  the curve's turn — 11.7° out of 1958, under 1° after 2012
-  ([`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C29). Everything else is
-  roll-free.
+  slot 17. The one roll outside these is a dash's own: between two stations the camera follows a
+  quarter of the curve's turn — 2.4° out of 1958, 12.8° out of 1997, 3.1° out of 2012 and under 2°
+  after ([`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C29, C34).
+  Everything else is roll-free.
