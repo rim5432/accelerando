@@ -27,6 +27,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from proc import executable
+
 STAGE = Path(__file__).resolve().parents[1]
 PROJECT = STAGE.parents[1]
 OUT = PROJECT / ".hyperframes" / "measure"
@@ -46,7 +48,7 @@ if not shutil.which("ffmpeg") or not __import__("os").environ.get("HYPERFRAMES_B
     print("[!] The environment looks unset. Dot-source tools/env.ps1 first (AGENTS.md, Commands).")
 
 pin = re.search(r"hyperframes@([\d.]+)", (PROJECT / "package.json").read_text(encoding="utf-8")).group(1)
-npx = shutil.which("npx")
+npx = executable("npx")
 rows = json.loads(Path(a.manifest).read_text(encoding="utf-8"))
 only = {s for s in a.only.split(",") if s}
 if only:

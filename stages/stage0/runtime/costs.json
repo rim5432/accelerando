@@ -1,0 +1,1030 @@
+{
+  "method": "choices.md C29",
+  "hyperframes": "0.9.94",
+  "runs": [
+    {
+      "id": "device-solid",
+      "line": "T3.1",
+      "label": "lit solid, key and fill",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "warm",
+      "capture_spf": 0.1715,
+      "wall_spf": 0.3451,
+      "wall_s": 20.71,
+      "plan_ms": 2144
+    },
+    {
+      "id": "device-solid",
+      "line": "T3.1",
+      "label": "lit solid, key and fill",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.169,
+      "wall_spf": 0.3454,
+      "wall_s": 20.73,
+      "plan_ms": 1948
+    },
+    {
+      "id": "device-solid",
+      "line": "T3.1",
+      "label": "lit solid, key and fill",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "warm",
+      "capture_spf": 0.1809,
+      "wall_spf": 0.3559,
+      "wall_s": 21.35,
+      "plan_ms": 1893
+    },
+    {
+      "id": "device-solid",
+      "line": "T3.1",
+      "label": "lit solid, key and fill",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.1724,
+      "wall_spf": 0.3491,
+      "wall_s": 20.94,
+      "plan_ms": 1872
+    },
+    {
+      "id": "device-boxes-2400",
+      "line": "T3.2",
+      "label": "instanced boxes, 2,400",
+      "quality": "draft",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.4436,
+      "wall_spf": 0.6207,
+      "wall_s": 37.24,
+      "plan_ms": 2039
+    },
+    {
+      "id": "device-boxes-2400",
+      "line": "T3.2",
+      "label": "instanced boxes, 2,400",
+      "quality": "draft",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.5082,
+      "wall_spf": 0.6921,
+      "wall_s": 41.53,
+      "plan_ms": 2056
+    },
+    {
+      "id": "device-boxes-2400",
+      "line": "T3.2",
+      "label": "instanced boxes, 2,400",
+      "quality": "delivery",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.5332,
+      "wall_spf": 0.712,
+      "wall_s": 42.72,
+      "plan_ms": 1886
+    },
+    {
+      "id": "device-boxes-2400",
+      "line": "T3.2",
+      "label": "instanced boxes, 2,400",
+      "quality": "delivery",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.5111,
+      "wall_spf": 0.6871,
+      "wall_s": 41.23,
+      "plan_ms": 1779
+    },
+    {
+      "id": "device-boxes-24000",
+      "line": "T3.2",
+      "label": "instanced boxes, 24,000",
+      "quality": "draft",
+      "span": [
+        4,
+        6
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.8136,
+      "wall_spf": 0.9838,
+      "wall_s": 59.03,
+      "plan_ms": 1897
+    },
+    {
+      "id": "device-boxes-24000",
+      "line": "T3.2",
+      "label": "instanced boxes, 24,000",
+      "quality": "draft",
+      "span": [
+        4,
+        6
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.8374,
+      "wall_spf": 1.0153,
+      "wall_s": 60.92,
+      "plan_ms": 2169
+    },
+    {
+      "id": "device-boxes-24000",
+      "line": "T3.2",
+      "label": "instanced boxes, 24,000",
+      "quality": "delivery",
+      "span": [
+        4,
+        6
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.8357,
+      "wall_spf": 1.0158,
+      "wall_s": 60.95,
+      "plan_ms": 1992
+    },
+    {
+      "id": "device-boxes-24000",
+      "line": "T3.2",
+      "label": "instanced boxes, 24,000",
+      "quality": "delivery",
+      "span": [
+        4,
+        6
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.8823,
+      "wall_spf": 1.0941,
+      "wall_s": 65.65,
+      "plan_ms": 2147
+    },
+    {
+      "id": "device-boxes-240000",
+      "line": "T3.2",
+      "label": "instanced boxes, 240,000",
+      "quality": "draft",
+      "span": [
+        6,
+        8
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 3.4367,
+      "wall_spf": 3.6118,
+      "wall_s": 216.71,
+      "plan_ms": 1887
+    },
+    {
+      "id": "device-boxes-240000",
+      "line": "T3.2",
+      "label": "instanced boxes, 240,000",
+      "quality": "draft",
+      "span": [
+        6,
+        8
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 3.4587,
+      "wall_spf": 3.6337,
+      "wall_s": 218.02,
+      "plan_ms": 2024
+    },
+    {
+      "id": "device-boxes-240000",
+      "line": "T3.2",
+      "label": "instanced boxes, 240,000",
+      "quality": "delivery",
+      "span": [
+        6,
+        8
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 3.4299,
+      "wall_spf": 3.6192,
+      "wall_s": 217.15,
+      "plan_ms": 2053
+    },
+    {
+      "id": "device-boxes-240000",
+      "line": "T3.2",
+      "label": "instanced boxes, 240,000",
+      "quality": "delivery",
+      "span": [
+        6,
+        8
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 3.5783,
+      "wall_spf": 3.7759,
+      "wall_s": 226.56,
+      "plan_ms": 1909
+    },
+    {
+      "id": "device-particles",
+      "line": "T3.3",
+      "label": "20,000 points, closed form of time",
+      "quality": "draft",
+      "span": [
+        8,
+        10
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.151,
+      "wall_spf": 0.3427,
+      "wall_s": 20.56,
+      "plan_ms": 2390
+    },
+    {
+      "id": "device-particles",
+      "line": "T3.3",
+      "label": "20,000 points, closed form of time",
+      "quality": "delivery",
+      "span": [
+        8,
+        10
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.1468,
+      "wall_spf": 0.3494,
+      "wall_s": 20.96,
+      "plan_ms": 1853
+    },
+    {
+      "id": "device-fly",
+      "line": "T3.7",
+      "label": "fly-through, no shutter",
+      "quality": "draft",
+      "span": [
+        10,
+        12
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.752,
+      "wall_spf": 0.9282,
+      "wall_s": 55.69,
+      "plan_ms": 1741
+    },
+    {
+      "id": "device-fly",
+      "line": "T3.7",
+      "label": "fly-through, no shutter",
+      "quality": "draft",
+      "span": [
+        10,
+        12
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.7392,
+      "wall_spf": 0.9166,
+      "wall_s": 54.99,
+      "plan_ms": 1864
+    },
+    {
+      "id": "device-fly",
+      "line": "T3.7",
+      "label": "fly-through, no shutter",
+      "quality": "delivery",
+      "span": [
+        10,
+        12
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.7341,
+      "wall_spf": 0.9221,
+      "wall_s": 55.33,
+      "plan_ms": 1920
+    },
+    {
+      "id": "device-fly",
+      "line": "T3.7",
+      "label": "fly-through, no shutter",
+      "quality": "delivery",
+      "span": [
+        10,
+        12
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.7732,
+      "wall_spf": 0.9583,
+      "wall_s": 57.5,
+      "plan_ms": 1930
+    },
+    {
+      "id": "device-fly-s4",
+      "line": "T5.5, T5.6",
+      "label": "fly-through, shutter at 4 samples",
+      "quality": "draft",
+      "span": [
+        12,
+        14
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 2.7939,
+      "wall_spf": 2.971,
+      "wall_s": 178.26,
+      "plan_ms": 1803
+    },
+    {
+      "id": "device-fly-s4",
+      "line": "T5.5, T5.6",
+      "label": "fly-through, shutter at 4 samples",
+      "quality": "draft",
+      "span": [
+        12,
+        14
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 2.8105,
+      "wall_spf": 2.9959,
+      "wall_s": 179.75,
+      "plan_ms": 2077
+    },
+    {
+      "id": "device-fly-s4",
+      "line": "T5.5, T5.6",
+      "label": "fly-through, shutter at 4 samples",
+      "quality": "delivery",
+      "span": [
+        12,
+        14
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 2.7591,
+      "wall_spf": 2.9567,
+      "wall_s": 177.4,
+      "plan_ms": 2329
+    },
+    {
+      "id": "device-fly-s4",
+      "line": "T5.5, T5.6",
+      "label": "fly-through, shutter at 4 samples",
+      "quality": "delivery",
+      "span": [
+        12,
+        14
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 2.8087,
+      "wall_spf": 2.9943,
+      "wall_s": 179.66,
+      "plan_ms": 1838
+    },
+    {
+      "id": "device-fly-s8",
+      "line": "T5.5, T5.6",
+      "label": "fly-through, shutter at 8 samples",
+      "quality": "draft",
+      "span": [
+        14,
+        16
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 5.4051,
+      "wall_spf": 5.6054,
+      "wall_s": 336.32,
+      "plan_ms": 1944
+    },
+    {
+      "id": "device-fly-s8",
+      "line": "T5.5, T5.6",
+      "label": "fly-through, shutter at 8 samples",
+      "quality": "draft",
+      "span": [
+        14,
+        16
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 5.3947,
+      "wall_spf": 5.5916,
+      "wall_s": 335.49,
+      "plan_ms": 1796
+    },
+    {
+      "id": "device-fly-s8",
+      "line": "T5.5, T5.6",
+      "label": "fly-through, shutter at 8 samples",
+      "quality": "delivery",
+      "span": [
+        14,
+        16
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 5.3985,
+      "wall_spf": 5.61,
+      "wall_s": 336.6,
+      "plan_ms": 1923
+    },
+    {
+      "id": "device-fly-s8",
+      "line": "T5.5, T5.6",
+      "label": "fly-through, shutter at 8 samples",
+      "quality": "delivery",
+      "span": [
+        14,
+        16
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 5.4399,
+      "wall_spf": 5.6468,
+      "wall_s": 338.81,
+      "plan_ms": 2006
+    },
+    {
+      "id": "device-dive",
+      "line": "T3.7",
+      "label": "pull-back and dive, \u00d74,000",
+      "quality": "draft",
+      "span": [
+        16,
+        18
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 1.0817,
+      "wall_spf": 1.2566,
+      "wall_s": 75.39,
+      "plan_ms": 1766
+    },
+    {
+      "id": "device-dive",
+      "line": "T3.7",
+      "label": "pull-back and dive, \u00d74,000",
+      "quality": "delivery",
+      "span": [
+        16,
+        18
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 1.0788,
+      "wall_spf": 1.2618,
+      "wall_s": 75.71,
+      "plan_ms": 1949
+    },
+    {
+      "id": "device-climb",
+      "line": "T3.7",
+      "label": "climb",
+      "quality": "draft",
+      "span": [
+        18,
+        20
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.7123,
+      "wall_spf": 0.8842,
+      "wall_s": 53.05,
+      "plan_ms": 1838
+    },
+    {
+      "id": "device-climb",
+      "line": "T3.7",
+      "label": "climb",
+      "quality": "delivery",
+      "span": [
+        18,
+        20
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.7045,
+      "wall_spf": 0.8951,
+      "wall_s": 53.7,
+      "plan_ms": 1801
+    },
+    {
+      "id": "device-whip",
+      "line": "T3.7",
+      "label": "whip with a roll",
+      "quality": "draft",
+      "span": [
+        20,
+        22
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.9553,
+      "wall_spf": 1.1287,
+      "wall_s": 67.72,
+      "plan_ms": 1969
+    },
+    {
+      "id": "device-whip",
+      "line": "T3.7",
+      "label": "whip with a roll",
+      "quality": "delivery",
+      "span": [
+        20,
+        22
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.9345,
+      "wall_spf": 1.1367,
+      "wall_s": 68.2,
+      "plan_ms": 2361
+    },
+    {
+      "id": "device-dof-a",
+      "line": "T5.7",
+      "label": "blur by depth, radius A",
+      "quality": "draft",
+      "span": [
+        22,
+        24
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.9073,
+      "wall_spf": 1.0892,
+      "wall_s": 65.35,
+      "plan_ms": 1909
+    },
+    {
+      "id": "device-dof-a",
+      "line": "T5.7",
+      "label": "blur by depth, radius A",
+      "quality": "draft",
+      "span": [
+        22,
+        24
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.9396,
+      "wall_spf": 1.114,
+      "wall_s": 66.84,
+      "plan_ms": 1769
+    },
+    {
+      "id": "device-dof-a",
+      "line": "T5.7",
+      "label": "blur by depth, radius A",
+      "quality": "delivery",
+      "span": [
+        22,
+        24
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.8895,
+      "wall_spf": 1.0727,
+      "wall_s": 64.36,
+      "plan_ms": 1939
+    },
+    {
+      "id": "device-dof-a",
+      "line": "T5.7",
+      "label": "blur by depth, radius A",
+      "quality": "delivery",
+      "span": [
+        22,
+        24
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.9236,
+      "wall_spf": 1.1012,
+      "wall_s": 66.07,
+      "plan_ms": 1906
+    },
+    {
+      "id": "device-dof-b",
+      "line": "T5.7",
+      "label": "blur by depth, radius B",
+      "quality": "draft",
+      "span": [
+        24,
+        26
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.9102,
+      "wall_spf": 1.0918,
+      "wall_s": 65.51,
+      "plan_ms": 1952
+    },
+    {
+      "id": "device-dof-b",
+      "line": "T5.7",
+      "label": "blur by depth, radius B",
+      "quality": "draft",
+      "span": [
+        24,
+        26
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.9052,
+      "wall_spf": 1.0806,
+      "wall_s": 64.84,
+      "plan_ms": 1947
+    },
+    {
+      "id": "device-dof-b",
+      "line": "T5.7",
+      "label": "blur by depth, radius B",
+      "quality": "delivery",
+      "span": [
+        24,
+        26
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.9051,
+      "wall_spf": 1.0901,
+      "wall_s": 65.41,
+      "plan_ms": 1956
+    },
+    {
+      "id": "device-dof-b",
+      "line": "T5.7",
+      "label": "blur by depth, radius B",
+      "quality": "delivery",
+      "span": [
+        24,
+        26
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.9124,
+      "wall_spf": 1.1054,
+      "wall_s": 66.33,
+      "plan_ms": 2070
+    },
+    {
+      "id": "beam-beam",
+      "line": "T4.1, T4.2",
+      "label": "line, head, glow and capsule",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "warm",
+      "capture_spf": 0.2213,
+      "wall_spf": 0.4319,
+      "wall_s": 25.91,
+      "plan_ms": 2186
+    },
+    {
+      "id": "beam-beam",
+      "line": "T4.1, T4.2",
+      "label": "line, head, glow and capsule",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2159,
+      "wall_spf": 0.4121,
+      "wall_s": 24.73,
+      "plan_ms": 1542
+    },
+    {
+      "id": "beam-beam",
+      "line": "T4.1, T4.2",
+      "label": "line, head, glow and capsule",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "warm",
+      "capture_spf": 0.2361,
+      "wall_spf": 0.4428,
+      "wall_s": 26.57,
+      "plan_ms": 1578
+    },
+    {
+      "id": "beam-beam",
+      "line": "T4.1, T4.2",
+      "label": "line, head, glow and capsule",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2355,
+      "wall_spf": 0.4429,
+      "wall_s": 26.57,
+      "plan_ms": 1527
+    },
+    {
+      "id": "beam-pull",
+      "line": "T5.1, T5.3",
+      "label": "focus pull, the stack's DOM blur",
+      "quality": "draft",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2143,
+      "wall_spf": 0.4079,
+      "wall_s": 24.47,
+      "plan_ms": 1479
+    },
+    {
+      "id": "beam-pull",
+      "line": "T5.1, T5.3",
+      "label": "focus pull, the stack's DOM blur",
+      "quality": "delivery",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2345,
+      "wall_spf": 0.4504,
+      "wall_s": 27.02,
+      "plan_ms": 1546
+    },
+    {
+      "id": "beam-white",
+      "line": "T5.2, T5.3",
+      "label": "white-out gate",
+      "quality": "draft",
+      "span": [
+        4,
+        6
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2189,
+      "wall_spf": 0.4145,
+      "wall_s": 24.87,
+      "plan_ms": 1488
+    },
+    {
+      "id": "beam-white",
+      "line": "T5.2, T5.3",
+      "label": "white-out gate",
+      "quality": "delivery",
+      "span": [
+        4,
+        6
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2254,
+      "wall_spf": 0.4289,
+      "wall_s": 25.74,
+      "plan_ms": 1456
+    },
+    {
+      "id": "beam-title",
+      "line": "T6.2, T6.3",
+      "label": "decode and reels, in the stand-in faces",
+      "quality": "draft",
+      "span": [
+        6,
+        8
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2224,
+      "wall_spf": 0.433,
+      "wall_s": 25.98,
+      "plan_ms": 1563
+    },
+    {
+      "id": "beam-title",
+      "line": "T6.2, T6.3",
+      "label": "decode and reels, in the stand-in faces",
+      "quality": "delivery",
+      "span": [
+        6,
+        8
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2298,
+      "wall_spf": 0.4362,
+      "wall_s": 26.17,
+      "plan_ms": 1514
+    },
+    {
+      "id": "void-drift",
+      "line": "T2.1, T2.2",
+      "label": "300 stars, drift",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "warm",
+      "capture_spf": 0.2626,
+      "wall_spf": 0.4798,
+      "wall_s": 28.79,
+      "plan_ms": 1494
+    },
+    {
+      "id": "void-drift",
+      "line": "T2.1, T2.2",
+      "label": "300 stars, drift",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2671,
+      "wall_spf": 0.4767,
+      "wall_s": 28.6,
+      "plan_ms": 1405
+    },
+    {
+      "id": "void-drift",
+      "line": "T2.1, T2.2",
+      "label": "300 stars, drift",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "warm",
+      "capture_spf": 0.2617,
+      "wall_spf": 0.4718,
+      "wall_s": 28.31,
+      "plan_ms": 1313
+    },
+    {
+      "id": "void-drift",
+      "line": "T2.1, T2.2",
+      "label": "300 stars, drift",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2596,
+      "wall_spf": 0.4711,
+      "wall_s": 28.27,
+      "plan_ms": 1312
+    },
+    {
+      "id": "void-fall",
+      "line": "T2.1, T2.2",
+      "label": "300 stars, the fall",
+      "quality": "draft",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2593,
+      "wall_spf": 0.4639,
+      "wall_s": 27.83,
+      "plan_ms": 1349
+    },
+    {
+      "id": "void-fall",
+      "line": "T2.1, T2.2",
+      "label": "300 stars, the fall",
+      "quality": "delivery",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2618,
+      "wall_spf": 0.4717,
+      "wall_s": 28.3,
+      "plan_ms": 1286
+    },
+    {
+      "id": "device-pull",
+      "line": "T3.7, T3.8",
+      "label": "pull-back, the field seen whole",
+      "quality": "draft",
+      "span": [
+        26,
+        28
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.602,
+      "wall_spf": 0.7815,
+      "wall_s": 46.89,
+      "plan_ms": 2068
+    },
+    {
+      "id": "device-pull",
+      "line": "T3.7, T3.8",
+      "label": "pull-back, the field seen whole",
+      "quality": "draft",
+      "span": [
+        26,
+        28
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.5719,
+      "wall_spf": 0.7533,
+      "wall_s": 45.2,
+      "plan_ms": 1940
+    },
+    {
+      "id": "device-pull",
+      "line": "T3.7, T3.8",
+      "label": "pull-back, the field seen whole",
+      "quality": "delivery",
+      "span": [
+        26,
+        28
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.5981,
+      "wall_spf": 0.7854,
+      "wall_s": 47.12,
+      "plan_ms": 1950
+    },
+    {
+      "id": "device-pull",
+      "line": "T3.7, T3.8",
+      "label": "pull-back, the field seen whole",
+      "quality": "delivery",
+      "span": [
+        26,
+        28
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.61,
+      "wall_spf": 0.7937,
+      "wall_s": 47.62,
+      "plan_ms": 1830
+    }
+  ]
+}

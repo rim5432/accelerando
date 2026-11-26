@@ -24,6 +24,9 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from proc import executable
+
+
 import cv2
 import numpy as np
 
@@ -43,10 +46,7 @@ a = ap.parse_args()
 if not os.environ.get("HYPERFRAMES_BROWSER_PATH") or not shutil.which("ffmpeg"):
     print("[!] The environment looks unset. Run `. ./tools/env.sh` first (AGENTS.md, Commands).")
 
-using_npx = "npx.cmd" if os.name == "nt" else "npx"
-npx = shutil.which(using_npx) or shutil.which("npx")
-if not npx:
-    raise SystemExit("npx was not found on PATH.")
+npx = executable("npx")
 pin = re.search(r"hyperframes@([\d.]+)", (PROJECT / "package.json").read_text(encoding="utf-8")).group(1)
 cmd = [npx, "--yes", f"hyperframes@{pin}", "snapshot", a.project,
        "--at", a.at, "--no-end", "--json"]
