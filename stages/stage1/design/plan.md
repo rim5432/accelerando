@@ -66,7 +66,7 @@ Each is a row of [`choices.md`](choices.md), with its row in [`rationale.md`](ra
   in fours. Nine kinds of event, a bed accent under every arrival, a bed and a transient layer and
   a sparse accent, delivered at −14 LUFS and ≤ −1 dBTP; the bed itself is a debt to stage 2 (C32).
 - **The credit.** Ours, and true of us (C33).
-- **The build order.** Nine batches, each boundary a stack change; the slice is slots 2 and 3; one
+- **The build order.** Ten batches, each boundary a stack change; the slice is slots 2 and 3; one
   hardest move per stage from 2 to 6 (C34).
 - **The registry.** No second look (C35).
 - **The six carried questions** from stage 0. Blur radius settled here as a look (C31); flashes
@@ -79,7 +79,7 @@ Each is a row of [`choices.md`](choices.md), with its row in [`rationale.md`](ra
   *proposed*, for the person to approve (C38, and *Done means*).
 
 What this stage does not settle, it names a payer for: the generator's own lines, the bed, the
-probe's camera numbers (C41, C42), and `stage_check`'s one-open-stage rule (C40).
+probe's camera numbers (C41, C42).
 
 No code is written ([`constraints.md`](constraints.md) · K6).
 
@@ -104,9 +104,9 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 - **The table is the only clock.** Every layer reads `timing.js`, and moving one row moves the film
   (`stage0/L19`–`L21`). The generator this stage specifies emits that shape — node rows and gate
   rows, half-open intervals — and the layers go on reading it. Nothing is typed into a layer.
-- **The HUD's contrast against the white-out is unset.** At the gate the stand-in HUD meets white
-  at 1:1 (`stage0/L18`). Whatever type and colour the look decides must survive the white-out; the
-  skeleton hands on the problem, not the answer.
+- **The HUD's contrast against the white-out.** At the gate the stand-in HUD met white
+  (`stage0/L18`); the problem was handed on to the look and answered there: the HUD is covered by
+  the film's one white (`stage1/C31`).
 - **The faces ship by subset, and the subsets are near-empty.** Latin 5,780 B and CJK 7,072 B, the
   CJK face holding no Latin letters (`stage0/L9`). The method is proven; coverage is this stage's,
   with the language of the copy — and a line that mixes scripts needs both faces.
@@ -205,5 +205,6 @@ ours.
 
 ### T11 · The gate
 
-**Status.** Not run. `python tools/stage_check.py` to 0 findings; the person reads the design and
-approves the proposed sentence; then the film is green-lit and stage 2 opens.
+**Status.** Not run. The gate package is ready at [`gate-index.md`](../runtime/gate-index.md); what
+remains is the person reading the design and approving C38, after which the film is green-lit and
+stage 2 opens.
