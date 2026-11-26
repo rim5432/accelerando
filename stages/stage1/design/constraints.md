@@ -28,7 +28,7 @@ The rows the stage before handed on are cited as `stage0/K1`; the rest are this 
 
 ## Hands on
 
-_Drafted with the design; confirmed, corrected or added to as the stage closes._
+_Confirmed with the design on 2026-11-26, at the open; corrected as the stage closes._
 
 | ID | Constraint | Check |
 |---|---|---|
@@ -37,3 +37,4 @@ _Drafted with the design; confirmed, corrected or added to as the stage closes._
 | K9 | The acts, their batches, the slice's two nodes and each stage's hardest move are as the table of [`roadmap.md`](../../roadmap.md) says — the table this stage rewrites | The plan of each stage after this one names a batch of that table, and no other |
 | K10 | The look every composition reads is `frame.md`: the palette, light as meaning, one lighting model to a material family, and type as files that ship | At a gate, a composition that sets a colour, a light or a face not named there does not pass |
 | K11 | Every sound event is a line of the event map in the front matter of `STORYBOARD.md`: the moment, and what it marks | A sound that has no line is not placed |
+| K13 | Every node built carries the copy the node table gives it, and no figure appears on screen that the node's source does not state | The block's strings and the built frame's strings are the same strings; a figure not in the node's source is a change to this row |

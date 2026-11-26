@@ -1,8 +1,10 @@
 # Stage 1 · Design — our film, and the order it is built in
 
-> Not open. Its design-time files are written: what it decides, what it designs under, what its
-> design already rests on, and why. Its tasks are cut when stage 0 closes, from what stage 0 hands
-> on ([`../../stage0/design/plan.md`](../../stage0/design/plan.md), T9).
+> Open — design only. It opens on the person's instruction of 2026-11-26 while stage 0's gate is
+> still closing ([`choices.md`](choices.md) · C5): until stage 0's plan says *Not open*, this stage
+> writes only its own `design/` — no root `BRIEF.md`, `STORYBOARD.md`, `frame.md`, no table in
+> [`roadmap.md`](../../roadmap.md), no film files. Its claims, clock and look are frozen; what waits
+> is the writing of the files that carry them (T9, T10).
 
 > **The one question.** What is our film, and why?
 
@@ -21,6 +23,9 @@ Two things that everything after it stands on:
 2. **The order it is built in.** The acts of our film, each cut into batches; the two nodes of the
    slice; the hardest move of each stage after this one.
 
+Both are decided here, row by row. The root files that carry them are written at the gate (T9), and
+the roadmap's table then (T10), because that is the first moment stage 0's close allows it.
+
 ## What it has in hand
 
 - **The stack, proven and costed** — stage 0's `log.md`: what may be promised, and what may not.
@@ -29,56 +34,52 @@ Two things that everything after it stands on:
   ([`roadmap.md`](../../roadmap.md), *How a stage is cut*), set out in the plans of stages 2 to 6.
 - **The reference's hard scenes**, each with the stage that proves it: in the plans of stages 2 to
   6, under the head probe's task, and in their rationales under that probe's row.
-- **The rebuild deltas** at the end of
-  [`RE-notes.md`](../../../reference/08_notes/RE-notes.md): to be moved into our files, and deleted
-  there.
+- **The reference's own design, read node by node** — the original's device, verb, claim, camera,
+  effect and sound for all twenty-two scenes, which is what each of our nodes is first written as
+  ([`constraints.md`](constraints.md) · K3).
 
-## What it decides
+## What it decided
 
-Each becomes a row of [`choices.md`](choices.md), with its row in [`rationale.md`](rationale.md).
+Each is a row of [`choices.md`](choices.md), with its row in [`rationale.md`](rationale.md).
 
-- **The node table** of our film, and the acts it falls into: each node's date, title and subtitle,
-  and each date, number and claim with the source that was opened for it
-  ([`constraints.md`](constraints.md) · K12). The copy inside the world is decided the same way —
-  a reply, a prompt, an equation, a label.
-- **The clock.** The curve, and where each node sits on it. The speed law: how the red point's place
-  on the curve becomes each window. The pulse grid, and on which of its beats an arrival may fall.
-  And how the two meet, where the curve gives a length that is not a whole pulse. With the windows
-  go the grammar's constants, which the generator gives too: how long a re-aim takes, a decode's
-  rate, the fades, and where the five steps of a change fall about the arrival pulse.
-- **The red point.** The camera rides the line the head rides: every node in one world along the
-  curve, and the change of scene the camera's travel between two stations
-  ([`camera.md`](../../../reference/08_notes/camera.md), §3, §5 — the ride is *inferred* there, and
-  the still star dots are the sky at infinity, not a still camera; the earlier *staged* reading is
-  withdrawn, `stage0/C58`). What it decides is the ride's terms, not whether to ride: the camera's
-  offset from the head, the stations' spacing, and how far the reveal pulls off the line. **The
-  curve is 3D**: it may never be drawn as a flat backdrop — the reveal turns the same object from
-  edge-on to face-on (`stage0/K19`, `stage0/L39`).
-- **The camera.** Its vocabulary, and each node's camera with its motive.
-- **The look.** The palette; light as meaning; one lighting model to a material family; type as
-  files that ship. Written once, in `frame.md`.
-- **The look's first rule, carried in: the HUD against the white-out** (`stage0/K18`) — whether
-  the HUD survives the white-out or is covered by it; and with the cut, whether the film keeps
-  the capture's two whites and two blacks or one of each (C4). Answered here as this stage's
-  rows, or taken from the person's answer to stage 0's *What the person decides*.
-- **The sound.** The grid; the event map; where the bed's accents must fall; the mix's character,
-  and the loudness the film is delivered at; and how the bed is to be had — a means the slice
-  proves on its temp track ([`stage2`](../../stage2/design/plan.md) · T2.1), and until then a debt
-  of this stage naming the slice. The reference's arrivals fall on one beat of the bar in nine of
-  the eleven scenes that keep the frame, which is what lets a bed with a backbeat carry them
-  ([`rhythm.md`](../../../reference/07_timeline/rhythm.md), § 5).
-- **The credit.** Our line, and our name for what made the film, true of us (`stage6/K8`).
-- **The build order.** The batches of each act; the slice's two nodes — its first two after the
-  opening; the hardest move of each stage.
-  Whether any registry block is worth a second look before it is built by hand
-  (`stage0/K15`).
-- **The language of the on-screen copy**, which decides whether a Chinese font ships.
-- **Where the opening is built** — taken with the frame, in stage 6
-  ([`choices.md`](choices.md) · C1); to be confirmed.
-- **The unsettled lines of the spine in `AGENTS.md`** ([`choices.md`](choices.md) · C4). Spine 1
-  names one white flash and one black dip; the capture has two of each — white at 63.3 and 73.3,
-  black at 29.5 and 64.8. If ours keeps the black at 29.5, the months build it (`stage4/K9`).
-  Spine 2 generates durations from the curve, where the reference's are whole pulses.
+- **The acts.** Three, cut from what our claims are about, not from the reference's bins: I *Our
+  games* (slots 2–5), II *The field* (6–10), III *The proof* (11–18); the frame holds 0, 1, 19–21.
+  13.3 s, 20.8 s, 43.2 s, and 3.7 s + 10.2 s (C6).
+- **The node table.** Twenty-two slots, each with its date, title, subtitle, device, verb and the
+  source that was opened for its claim. Three of the reference's scenes are replaced, fourteen
+  changed, five frame scenes and two gates kept (C7–C28). Every date is either a year, a year and
+  a month, or — only in the last node — a range of days, so that no day is claimed anywhere a source
+  does not give one.
+- **The clock.** The curve `x(u)`, its density `1+R·x²`, a 112.5 bpm grid of 16-frame pulses, and
+  windows that are whole pulses: 2739 frames, residual 0, with the opening, the rewind, slot 2,
+  slot 18, the credit, the reveal and the loop as reserves (C29). Three nodes worked by hand from
+  the constants alone; the generator's shape given so stage 2 writes it without invention.
+- **The red point and the camera.** The film rides (C30): one 3D tube and one world, the camera at
+  stations and travelling between them, never a flat backdrop. Five proven moves, the shutter as a
+  tier over them, four curve poses, a line per node with its motive, and the reveal's three
+  continuities — place, angle, glow.
+- **The look.** A palette with one red; light as meaning; one lighting model to each of six
+  material families; one English subset face and no second language on screen; the HUD covered by
+  the film's one white, its date crossing its one black (C31). Three gates, each a hard step.
+- **The sound.** The pulse is accented on every beat, not on a downbeat — arrivals fall on pulses,
+  and the bar carries no hierarchy because snapping arrivals to one beat would have forced windows
+  in fours. Nine kinds of event, a bed accent under every arrival, a bed and a transient layer and
+  a sparse accent, delivered at −14 LUFS and ≤ −1 dBTP; the bed itself is a debt to stage 2 (C32).
+- **The credit.** Ours, and true of us (C33).
+- **The build order.** Nine batches, each boundary a stack change; the slice is slots 2 and 3; one
+  hardest move per stage from 2 to 6 (C34).
+- **The registry.** No second look (C35).
+- **The six carried questions** from stage 0. Blur radius settled here as a look (C31); flashes
+  settled as one white and one black, as steps (C39); HUD against the white settled as covered
+  (C31); the field's count and the shutter's samples handed to stage 3 as debts (C36, C37); the
+  registry answered (C35).
+- **The opening** confirmed with the frame (C1), and **the spine's two unsettled lines** settled in
+  wording `AGENTS.md` can take (C39).
+- **The one sentence** that answers what our version of this film is — drafted and marked
+  *proposed*, for the person to approve (C38, and *Done means*).
+
+What this stage does not settle, it names a payer for: the generator's own lines, the bed, the
+probe's camera numbers (C41, C42), and `stage_check`'s one-open-stage rule (C40).
 
 No code is written ([`constraints.md`](constraints.md) · K6).
 
@@ -101,8 +102,8 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
   sound (`stage0/L37`, C44). The event map this stage designs is the first place it binds:
   every `<audio>` it names is declared with `id` and `data-start`.
 - **The table is the only clock.** Every layer reads `timing.js`, and moving one row moves the film
-  (`stage0/L19`–`L21`). The generator this stage writes emits that shape — node rows and gate rows,
-  half-open intervals — and the layers go on reading it. Nothing is typed into a layer.
+  (`stage0/L19`–`L21`). The generator this stage specifies emits that shape — node rows and gate
+  rows, half-open intervals — and the layers go on reading it. Nothing is typed into a layer.
 - **The HUD's contrast against the white-out is unset.** At the gate the stand-in HUD meets white
   at 1:1 (`stage0/L18`). Whatever type and colour the look decides must survive the white-out; the
   skeleton hands on the problem, not the answer.
@@ -129,6 +130,9 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 - Every date, number and claim of the copy has its source, and each source was opened
   ([`constraints.md`](constraints.md) · K12).
 - One sentence answers *what is our version of this film*, and it is the person's.
+  *Proposed*: "Our film is AI's acceleration told as a ledger of dated claims, ending on a proof
+  the world has not yet checked." (C38 — the sentence is the person's to approve, not this stage's
+  to fix.)
 - The roadmap's table is rewritten for our acts, and the plans of the stages after this one carry
   our nodes.
 - The difficulty of each of our scenes is written where its stage will read it: in the plan of the
@@ -138,6 +142,64 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 
 ## Tasks, in order
 
-Cut when the stage opens. Their order is the order of *What it decides*
-([`choices.md`](choices.md) · C3): the intent and the claims first, since the clock, the camera,
-the look and the sound are decided for them; the build order last, since it follows from all of it.
+Cut at the open. Their order is the order of *What it decides*
+([`choices.md`](choices.md) · C3): the claims first, the clock, camera, look and sound for them,
+the build order last. Statuses are lines, not rows: the work of each is in
+[`choices.md`](choices.md), under the IDs named here.
+
+### T1 · The acts and the node table — claims, copy, sources
+
+**Status.** Done — C6–C28. Twenty-two slots; three of the reference's scenes replaced, fourteen
+changed, five frame scenes and two gates kept; twenty sources opened by a second reader, fourteen
+matching date, number and sentence, six resolving with a date or a figure to be stated less
+precisely, and the copy written to those limits.
+
+### T2 · The clock — the curve, the grid, the windows
+
+**Status.** Done — C29. The table sums to 2739 frames with residual 0 and to 91.3000 s with
+residual 0.0000 s; three nodes worked by hand from the constants alone match the table to the
+frame.
+
+### T3 · The red point and the camera
+
+**Status.** Done — C30. The ride is taken; five moves, four poses, a line per node; the probe's
+numbers and every per-node throw handed to stage 2 as risk.
+
+### T4 · The look
+
+**Status.** Done — C31. Palette, light, six material families, one English subset face, the HUD
+against the film's one white and one black, three gates. `frame.md` is written at the gate (T9).
+
+### T5 · The sound
+
+**Status.** Done — C32. Grid, nine event kinds, the accent rule, the mix's layers, −14 LUFS /
+≤ −1 dBTP; the bed named as a debt to stage 2 (C41).
+
+### T6 · The credit
+
+**Status.** Done — C33.
+
+### T7 · The build order
+
+**Status.** Done — C34. Nine batches, the slice at slots 2 and 3, five hardest moves, the registry
+answered (C35).
+
+### T8 · The six carried questions
+
+**Status.** Done — C31, C35, C36, C37, C39; two handed to stage 3, one to stage 8 (the grade).
+
+### T9 · The root files — `BRIEF.md`, `STORYBOARD.md`, `frame.md`
+
+**Status.** Waiting on stage 0's close. The node table's front matter, the event map, the look as
+`frame.md`, written from the rows above and nothing else; `STORYBOARD.md`'s table is the clock's
+output, recomputed and not retyped.
+
+### T10 · The roadmap's table, and the plans of stages 2 to 6
+
+**Status.** Waiting on stage 0's close. The table rewritten for our acts and batches; each later
+stage's plan naming its nodes and its hardest move, its reference scenes replaced by ours.
+
+### T11 · The gate
+
+**Status.** Not run. `python tools/stage_check.py` to 0 findings; the person reads the design and
+approves the proposed sentence; then the film is green-lit and stage 2 opens.
