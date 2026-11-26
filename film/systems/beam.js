@@ -1,7 +1,9 @@
 // What the beam adds to the head, each a function of the instant: its light — a burst node opens on
 // the head's flicker and its boom — the shockwave of that boom, and the trail the head leaves through
-// a dash. The head itself is the world's; these are drawn at its projected place (stage2/C34).
-import { CHANGE, FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
+// a dash. The head itself is the world's; these are drawn at its projected place (stage2/C34). The
+// arrival is the row's own (systems/change.js).
+import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
+import { changeAt } from "/film/systems/change.js";
 import { journeyAt } from "./journey.js";
 
 const FLICKER = [0.12, 1.3, 0.25, 2.2, 1.5, 1]; // of the head's light, a frame each, from the burst's window
@@ -46,8 +48,8 @@ export function makeBeam(rig) {
   // head's own places on the film would fold into one — and the caller projects them as it stands.
   function trailAt(t) {
     const node = nodeAtFrame(frameOf(t));
-    const still = t * FILM.fps - node.f0 - CHANGE.arrive; // frames since the arrival
-    const fade = still < 0 ? 1 : Math.max(0, 1 - still / WAKE);
+    const since = changeAt(node, t).since; // frames since the arrival, negative through the dash
+    const fade = since < 0 ? 1 : Math.max(0, 1 - since / WAKE);
     if (!fade) return null;
     const points = Array.from({ length: SAMPLES + 1 }, (_, k) => {
       const at = t - TRAIL * (1 - k / SAMPLES);

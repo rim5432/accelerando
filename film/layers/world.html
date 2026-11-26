@@ -40,6 +40,7 @@
         import { FILM, NODES } from "/film/timing.js";
         import { mountLayer } from "/film/systems/layer.js";
         import { PIXEL, makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+        import { changeAt } from "/film/systems/change.js";
         import { makeBeam } from "/film/systems/beam.js";
         import { makeCurveTube } from "/film/systems/curve.js";
         import { makeMaterials } from "/film/systems/materials.js";
@@ -100,7 +101,7 @@
           for (const { node, object, rest, facing, up } of devices) {
             object.position.copy(rest);
             object.quaternion.copy(facing);
-            const u = (t * FILM.fps - node.change.arrive) / KNOCK.frames;
+            const u = changeAt(node, t).since / KNOCK.frames;
             if (u < 0 || u >= 1) continue;
             const swing = Math.exp(-4 * u) * Math.sin(3 * Math.PI * u);
             object.position.addScaledVector(up, KNOCK.px * PIXEL * swing);

@@ -186,6 +186,8 @@ arriving out of focus — are `C35`'s.
 - **T8.4** A frame sought into the middle of a roll or a decode shows the same thing every time.
   *Comes to:* `K6` holds.
 
+**Status.** Done — L17 (T8.1–T8.4).
+
 ### T9 · The post chain, as far as the slice wears it
 
 - **T9.1** The shutter (`film/systems/post.js`): stars and head as segments on the 2D layers; the 3D
@@ -216,6 +218,8 @@ arriving out of focus — are `C35`'s.
   ([`choices.md`](choices.md) · C35).
   *Comes to:* `K10` holds.
 - **T11.2** The seek test at every event of the change.
+
+**Status.** T11.1 done — L17. T11.2 is run on the build the stage closes with.
 
 ### T12 · Two nodes, at final quality
 

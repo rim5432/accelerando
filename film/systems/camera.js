@@ -1,7 +1,8 @@
 // The camera, posed by time from one state: where the film is on the curve. This module is the only
 // writer of a camera's transform in the film (stage2/K3). The world layer applies a pose to its
 // camera; a 2D layer projects through the same pose without touching the world's camera.
-import { CHANGE, FILM, NODES, nodeAtFrame } from "/film/timing.js";
+import { FILM, NODES, nodeAtFrame } from "/film/timing.js";
+import { changeAt } from "/film/systems/change.js";
 import { RISE, RUN, makeCurve, paramOf } from "./curve.js";
 import { journeyAt } from "./journey.js";
 
@@ -34,7 +35,6 @@ const LAG = 2 / FILM.fps; // how far the aim trails the head
 const TIGHT = 5; // the stand a burst opens from: the head fills the frame
 const Z_CRASH = 1.5; // the framing a dash ends in
 const REVEAL = 6; // frames the draw-back takes
-const CLOSE = 5; // frames the push onto the device takes
 const STATION_AIM = AIM_ABOVE / PIXEL; // px: the head's place below the frame's centre at a station
 const CLOSE_AT = 980; // px of the frame's height a device's centre is pushed to
 const FOCUS = { s02: [0, 150] }; // a device's centre from its head, px of the station's frame
@@ -94,13 +94,15 @@ export function makeCameraSystem(THREE) {
   function moveAt(t, journey = journeyAt(t)) {
     const node = journey.node;
     const cam = node.camera ?? {};
-    const arrive = node.f0 + CHANGE.arrive;
-    const frame = t * FILM.fps;
-    const before = node.slot > 0 ? nodeAtFrame(node.f0 - 1) : null;
-    if (before && frame < arrive) {
+    const change = changeAt(node, t);
+    // A window that takes no standard change simply holds at its station.
+    if (!node.change) return { kind: "hold", ...framing(node) };
+    // `since`: the frames since the arrival pulse, negative through the dash.
+    const since = change.since;
+    if (since < 0) {
       // A dash leaves exactly where the window before came to rest, and comes in to the station's
       // own framing — the head at its place — so the device is met below the HUD, not across it.
-      const from = moveAt(node.f0 / FILM.fps - 1e-6, { node: before });
+      const from = moveAt(node.f0 / FILM.fps - 1e-6, { node: nodeAtFrame(node.f0 - 1) });
       const p = journey.progress;
       return {
         kind: "dash",
@@ -110,20 +112,23 @@ export function makeCameraSystem(THREE) {
       };
     }
     const stand = framing(node);
-    const drawn = out(Math.min(Math.max((frame - arrive) / REVEAL, 0), 1));
-    const pushed = ease(Math.min(Math.max((frame - arrive - REVEAL) / CLOSE, 0), 1));
-    if (frame < arrive + REVEAL + CLOSE)
+    const pushed = ease(Math.min(Math.max((since - REVEAL) / change.pushFor, 0), 1));
+    if (since < REVEAL + change.pushFor)
       return {
         kind: "hold",
-        zoom: (Z_CRASH + (1 - Z_CRASH) * drawn) * (1 + (stand.zoom - 1) * pushed),
+        zoom:
+          (Z_CRASH + (1 - Z_CRASH) * out(Math.min(Math.max(since / REVEAL, 0), 1))) *
+          (1 + (stand.zoom - 1) * pushed),
         x: stand.x * pushed,
         y: STATION_AIM + (stand.y - STATION_AIM) * pushed,
       };
-    const since = frame - arrive - REVEAL - CLOSE;
-    const slide = cam.slide ? Math.min(since / (node.f1 - 1 - arrive - REVEAL - CLOSE), 1) : 0;
+    const rest = since - REVEAL - change.pushFor;
+    const slide = cam.slide
+      ? Math.min(rest / (node.f1 - 1 - node.change.arrive - REVEAL - change.pushFor), 1)
+      : 0;
     return {
       kind: "hold",
-      zoom: stand.zoom * (1 + ((cam.creep ?? 0) / 100) * (since / FILM.fps)),
+      zoom: stand.zoom * (1 + ((cam.creep ?? 0) / 100) * (rest / FILM.fps)),
       x: stand.x - SLIDE.right * slide,
       y: stand.y + SLIDE.up * slide,
     };
