@@ -15,6 +15,8 @@ export function makeStars(width, height, count = 150) {
 }
 
 export function drawStars(ctx, stars) {
+  // Every draw starts from an empty canvas: a layer that draws over its last draw carries state.
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.fillStyle = PALETTE.paper;
   for (const star of stars) {
     ctx.globalAlpha = star.a;

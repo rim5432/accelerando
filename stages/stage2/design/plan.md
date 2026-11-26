@@ -89,6 +89,8 @@ they start with `/`, which is the repository root. Sheets are taken with
 - **T1.4** The seam on the single-draw path (`stage0/C62`): a segment's first frame equals that
   frame of a continuous run, at 20–30 s of the film and on the 240,000-box probe.
 
+**Status.** Done — L1 (T1.1), L2 (T1.2), L3 (T1.3), L4 (T1.4).
+
 ### T2 · The grid and the temp track
 
 - **T2.1** `audio/make_track.py` writes the temp track, `/assets/audio/temp/track.wav`, from the
