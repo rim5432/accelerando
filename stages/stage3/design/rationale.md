@@ -22,7 +22,9 @@ is a row in [`choices.md`](choices.md).
 | K9 | K3 | A mechanism with an owner is found by the node that needs it next. |
 | K10 | The person's rule that a stage closes when its stretch plays across every layer | Nodes that each stand alone do not make an act. The act is the unit that is watched. |
 | K11 | K5 | A limit that holds for one act and not for the next is a habit, not a rule. |
+| K12 | `stage1/K10`; the [look seat](../../../agents/seats/look.md) | `frame.md` holds the film-wide tokens; the per-slot look that wears them is this page. A gate that checked only `frame.md` could not catch a colour, material or move this act's own design refused; binding the page's use puts that check on a row a stage fails. |
 | C1 | The reference's act, read on 2026-11-26 | Two nodes of one stack in one batch: the mechanism of the first is warm in the hand when the second begins. |
 | C2 | K1 | The dive, the skim and the blur by depth are the act's hardest move and the one the stack does not ship. Probed first, a failure costs a probe; met in the first node, it costs the node (K1). |
 | C3 | The person's rule that the design decides what is built | A task cut from the reference's node is a task for a node the design may replace. |
 | C4 | K5 | The reference's limit is measured; a limit of our own would be a number with nothing behind it. The design may give one node more, and says so. |
+| C5 | The record system; the [look seat](../../../agents/seats/look.md) | A stage's design page is a sixth document admitted by a system row, as the roadmap's *The five documents* says and `stage1/C50` does for the arc; without the row the page is an unattached note no record owns. The page reads the records and decides nothing, so the five still carry consistency. |

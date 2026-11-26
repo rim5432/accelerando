@@ -7,7 +7,8 @@
 > **The one question.** Does each node stand?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A line is finished
+Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
+Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
@@ -59,6 +60,8 @@ layer, and what belongs to no one node is a task by itself. What stands now:
 
 - **T1.1** On stand-in content, at delivery quality: a camera dives to a surface with a roll, then
   travels low across it, and what is near is soft while what is far is sharp, the camera still.
+  The move is the slot 5 camera, read in [`aesthetic.md`](aesthetic.md) · *Slot 5 · AlphaGo*,
+  *The camera language*.
 - **T1.2** Cost. *Comes to:* seconds per frame, at `--quality draft` and at `--quality delivery`.
 - **T1.3** The seek test.
 
@@ -75,7 +78,9 @@ one batch. Its stack is lit solids.
 | 5 | 400–496 · 96 f | 2016 · "AlphaGo" | "Beats Lee Sedol four to one in Seoul." | A Go board; a ring at move 37, staging in the block; stones played | A dive with a roll; a skim between the stones; a hold; a rise |
 
 This stage builds the act in one batch, slots 4–5, on the lit-solid stack; slots 2–3 are the slice,
-carried over as they stand.
+carried over as they stand. The look each slot builds to is [`aesthetic.md`](aesthetic.md): slot 4
+reads *Slot 4 · AlexNet* — *The imagery*, *The animation language*, *The camera language*; slot 5
+reads *Slot 5 · AlphaGo*, the same sections, with *The sound* and *The curve*.
 
 The head probe is T1, cut at the open: the dive-and-roll into a board with a depth blur inside one
 scene, slot 5, on stand-in content at delivery quality.
