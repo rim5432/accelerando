@@ -8,8 +8,8 @@ resource, and a stage that relies on it links to the place under
 ## The order
 
 Eleven stages. Eight stand whatever our film's acts are: the stack, the design, the slice, the
-frame, the seams, polish, sound, and lock and delivery. One stands to each act of our film — three
-while the reference's acts stand in for them. Each stage's design is in its own `design/plan.md`:
+frame, the seams, polish, sound, and lock and delivery. One stands to each act of our film, and
+our film has three ([`stage1/design/choices.md`](stage1/design/choices.md) · C6). Each stage's design is in its own `design/plan.md`:
 its object, what *done* means, and its tasks cut to lines
 ([`stage0/design/choices.md`](stage0/design/choices.md) · C11). A stage that is not open carries its
 design there and says so.
@@ -17,10 +17,10 @@ design there and says so.
 What the order was cut by. Three things in the film decided it
 ([`stage0/design/choices.md`](stage0/design/choices.md) · C1, C2):
 
-- **The content decides the stages.** What the film shows rises act by act: lit solids in the
-  years, structures and text inside the world in the months, wireframes, particles and a voxel
-  world in the days, then the ending. Each act needs what the act before it built. So each act is
-  one stage, and a stage closes when its stretch of the film plays across every layer.
+- **The content decides the stages.** What the film shows rises act by act: lit solids in *Our
+  games*, structures and text inside the world in *The field*, wireframes, particles and a voxel
+  world in *The proof*, then the ending. Each act needs what the act before it built. So each act
+  is one stage, and a stage closes when its stretch of the film plays across every layer.
 - **The rendering decides the order inside a stage.** A frame is the sum of six tracks in one
   order — void, device, beam, HUD, post, sound — and each rests on the ones below it: the beam
   parks on a device, the HUD stands over both. A stage builds its nodes in that order.
@@ -29,19 +29,19 @@ What the order was cut by. Three things in the film decided it
   device's arrival, the glow to the beam's head
   ([`effects.md`](../reference/08_notes/effects.md), § 1). There is no post stage.
 
-| Stage | The one question it asks | Its counterpart in a traditional production |
-|---|---|---|
-| [0 · Tech init](stage0/design/plan.md) | Can this stack do it, and at what cost? | Pre-production: the technical tests |
-| [1 · Design](stage1/design/plan.md) | What is our film, and why? | Development, and the creative side of pre-production: the script, the storyboard, the schedule |
-| [2 · The slice](stage2/design/plan.md) | Does the grammar hold? | The pilot: one stretch finished at final quality before the rest is made |
-| [3 · The years](stage3/design/plan.md) | Does each node stand? | Production: an act shot whole |
-| [4 · The months](stage4/design/plan.md) | Does each node stand? | Production: an act shot whole |
-| [5 · The days](stage5/design/plan.md) | Does each node stand? | Production: an act shot whole |
-| [6 · The frame](stage6/design/plan.md) | Are the beginning and the end one object? | The opening and closing sequences |
-| [7 · The seams](stage7/design/plan.md) | Is the whole film one shot? | The joins a traditional film makes in the edit |
-| [8 · Polish](stage8/design/plan.md) | Where is it still weak? | The fine cut |
-| [9 · Sound](stage9/design/plan.md) | Does every change have a sound? | Audio post-production, on a locked picture |
-| [10 · Lock and delivery](stage10/design/plan.md) | Is every line right? | Picture lock, the screening, QC and delivery |
+| Stage | The one question it asks | Its counterpart in a traditional production | Its slots, and its seconds |
+|---|---|---|---|
+| [0 · Tech init](stage0/design/plan.md) | Can this stack do it, and at what cost? | Pre-production: the technical tests | none — the stack |
+| [1 · Design](stage1/design/plan.md) | What is our film, and why? | Development, and the creative side of pre-production: the script, the storyboard, the schedule | all 22, as text |
+| [2 · The slice](stage2/design/plan.md) | Does the grammar hold? | The pilot: one stretch finished at final quality before the rest is made | 2–3 · 5.333 s |
+| [3 · Our games](stage3/design/plan.md) | Does each node stand? | Production: an act shot whole | 2–5 · 13.333 s, building 4–5 |
+| [4 · The field](stage4/design/plan.md) | Does each node stand? | Production: an act shot whole | 6–10 · 20.800 s |
+| [5 · The proof](stage5/design/plan.md) | Does each node stand? | Production: an act shot whole | 11–18 · 43.200 s |
+| [6 · The frame](stage6/design/plan.md) | Are the beginning and the end one object? | The opening and closing sequences | 0, 1, 19–21 · 13.966 s |
+| [7 · The seams](stage7/design/plan.md) | Is the whole film one shot? | The joins a traditional film makes in the edit | all, at their boundaries |
+| [8 · Polish](stage8/design/plan.md) | Where is it still weak? | The fine cut | all |
+| [9 · Sound](stage9/design/plan.md) | Does every change have a sound? | Audio post-production, on a locked picture | all |
+| [10 · Lock and delivery](stage10/design/plan.md) | Is every line right? | Picture lock, the screening, QC and delivery | all |
 
 **Why a slice.** The systems serve every scene and are judged across the film; a node is judged in
 its window. Built together into the first act, neither can be judged on its own, and the quality
@@ -59,8 +59,8 @@ acts. Each act builds its own boundaries and gates as it goes; the seams stage t
 together, which is where the first property of the spine — one take — is checked on the whole
 film.
 
-Stages 3 to 5 carry the reference's act names as placeholders. Stage 1 names them after the acts of
-our film, confirms, merges or splits them, and rewrites the table.
+Stages 3 to 5 are named after our film's acts, and their plans carry our nodes
+([`stage1/design/choices.md`](stage1/design/choices.md) · C6, C43).
 
 ## How a stage is cut
 
@@ -75,20 +75,20 @@ A stage is cut into tasks, and a task into lines.
   over the detail: a detail without a line is a detail nobody checks.
 - **A content stage is made in batches.** A batch is a run of neighbouring scenes that share a
   stack, so that a mechanism is built once, where it first appears, and used after. Batches run in
-  time order. The reference's 22 scenes fall into nine
-  ([`nodes.csv`](../reference/07_timeline/nodes.csv)): the slice's two nodes are one and the
-  frame's five scenes are one; the other seven are set out in the plans of stages 3 to 5.
+  time order. Our 22 slots fall into ten
+  ([`stage1/design/choices.md`](stage1/design/choices.md) · C34): the slice's two nodes are one
+  and the frame's five are one; the other eight are set out in the plans of stages 3 to 5.
 - **The hardest move comes first.** Before its first batch, a stage probes the hardest move it
   will need, at delivery quality on stand-in content, and writes down its cost. A risk is met at
   the head of the stage that carries it, not found at its end.
 - Stages 0 and 1, and the passes after the acts, are cut the same way by their own objects: a
   piece of the stack; a document of the design; one pass over the film.
 
-One task, as it stands in a plan (the original's times, for illustration):
+One task, as it stands in a plan (slot 5's, with its lines named by what each comes to):
 
-> **T7 · AlphaGo's device.** The board swings in from below, 12.4 · stones are played one after
-> another, 12.5–13.3 · a black stone lands, 14.2 · a white ring blooms from it and spreads across
-> the board, 14.3–15.0 · the board drops away, 15.0–15.6.
+> **AlphaGo's device.** The board arrives from below · stones are played one after another through
+> the node's hold · one stone lands, its ring blooming from it · the board drops away at the node's
+> departure. Each line carries its frames from the clock, not a number typed here.
 
 ## How a stage is evaluated
 

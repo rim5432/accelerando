@@ -1,10 +1,10 @@
 # Stage 1 · Design — our film, and the order it is built in
 
-> Open — design only. It opens on the person's instruction of 2026-11-26 while stage 0's gate is
-> still closing ([`choices.md`](choices.md) · C5): until stage 0's plan says *Not open*, this stage
-> writes only its own `design/` — no root `BRIEF.md`, `STORYBOARD.md`, `frame.md`, no table in
-> [`roadmap.md`](../../roadmap.md), no film files. Its claims, clock and look are frozen; what waits
-> is the writing of the files that carry them (T9, T10).
+> Open — deliverables, no code. It opens on the person's instruction of 2026-11-26 while stage 0's
+> gate is still closing ([`choices.md`](choices.md) · C5): under `stage0/C59` it writes its own
+> `design/`, the root `BRIEF.md`, `STORYBOARD.md` and `frame.md`, the table in
+> [`roadmap.md`](../../roadmap.md), and the plans of stages 2 to 6 — and no code, no stage 0 row.
+> Its claims, clock and look are frozen; the files that carry them are written now (T9, T10).
 
 > **The one question.** What is our film, and why?
 
@@ -23,8 +23,8 @@ Two things that everything after it stands on:
 2. **The order it is built in.** The acts of our film, each cut into batches; the two nodes of the
    slice; the hardest move of each stage after this one.
 
-Both are decided here, row by row. The root files that carry them are written at the gate (T9), and
-the roadmap's table then (T10), because that is the first moment stage 0's close allows it.
+Both are decided here, row by row. The root files that carry them are written now (T9), and the
+roadmap's table and the later stages' plans with them (T10), under `stage0/C59`.
 
 ## What it has in hand
 
@@ -168,7 +168,7 @@ numbers and every per-node throw handed to stage 2 as risk.
 ### T4 · The look
 
 **Status.** Done — C31. Palette, light, six material families, one English subset face, the HUD
-against the film's one white and one black, three gates. `frame.md` is written at the gate (T9).
+against the film's one white and one black, three gates. `frame.md` carries them (T9).
 
 ### T5 · The sound
 
@@ -181,8 +181,8 @@ against the film's one white and one black, three gates. `frame.md` is written a
 
 ### T7 · The build order
 
-**Status.** Done — C34. Nine batches, the slice at slots 2 and 3, five hardest moves, the registry
-answered (C35).
+**Status.** Done — C34. Ten batches across five stages, the slice at slots 2 and 3, five hardest
+moves, the registry answered (C35).
 
 ### T8 · The six carried questions
 
@@ -192,14 +192,16 @@ registry question with them answered; the spine's flashes are settled in C39.
 
 ### T9 · The root files — `BRIEF.md`, `STORYBOARD.md`, `frame.md`
 
-**Status.** Waiting on stage 0's close. The node table's front matter, the event map, the look as
-`frame.md`, written from the rows above and nothing else; `STORYBOARD.md`'s table is the clock's
-output, recomputed and not retyped.
+**Status.** Done. Three files written from the rows above and nothing else: `BRIEF.md` and
+`STORYBOARD.md` — the node table in its front matter, the event map with it, one block per node —
+and `frame.md` for the look. The clock's windows are in the storyboard's front matter, recomputed
+from C29 and not retyped, and its 22 blocks carry them.
 
 ### T10 · The roadmap's table, and the plans of stages 2 to 6
 
-**Status.** Waiting on stage 0's close. The table rewritten for our acts and batches; each later
-stage's plan naming its nodes and its hardest move, its reference scenes replaced by ours.
+**Status.** Done — C43. The roadmap's table rewritten for our acts, batches and stages; each later
+stage's plan naming the nodes it builds and its hardest move, the reference's scenes replaced by
+ours.
 
 ### T11 · The gate
 

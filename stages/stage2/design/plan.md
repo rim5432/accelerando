@@ -19,7 +19,8 @@ the pilot: the stretch that is finished before the rest is made. Its quality is 
 node is held to. Before any device is built, it shows the whole film twice over, flat: as an
 animatic on the clock, and as two stills in the look.
 
-**Takes from** the design's first two nodes after the opening, its clock and its look (`stage1/K7`
+**Takes from** the design's first two nodes after the opening — slot 2, 1958 Perceptron
+(`stage1/C9`), and slot 3, 1997 Deep Blue (`stage1/C10`) — its clock and its look (`stage1/K7`
 to `stage1/K10`), and the stack as stage 0 proved it (`stage0/K1` to `stage0/K5`). The two nodes
 are one batch. **Hands on** the six systems, the node change, the HUD's places, the bar, and the
 hardest move proven: `K9` to `K13` of [`constraints.md`](constraints.md).
@@ -136,9 +137,9 @@ Each system's first line searches the registry before it is hand-built
 ### T12 · Two nodes, at final quality
 
 - **T12.1** The first, by layer: its device, its camera, what the beam does in it, its copy and its
-  dates, its effects, its sound events. The design's node ([`choices.md`](choices.md) · C2); the
-  reference's Perceptron is the illustration.
-- **T12.2** The second, by layer. In the reference, Deep Blue.
+  dates, its effects, its sound events. Slot 2, 1958 Perceptron, from the design's row
+  (`stage1/C9`).
+- **T12.2** The second, by layer: slot 3, 1997 Deep Blue (`stage1/C10`).
 - **T12.3** Both, with the change between them, watched at speed against the temp track.
 
 ### T13 · Hand-off

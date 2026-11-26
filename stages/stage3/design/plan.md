@@ -1,8 +1,8 @@
-# Stage 3 · The years — the first act, complete across every layer
+# Stage 3 · The first act — Our games, complete across every layer
 
 > Not open. Its design-time files are written: its object, its gate, its order, what it builds
-> under, what its design rests on, and why. Its nodes are the reference's, for illustration. Its
-> tasks are cut when it opens.
+> under, what its design rests on, and why. Its nodes are the design's. Its tasks are cut when it
+> opens.
 
 > **The one question.** Does each node stand?
 
@@ -13,11 +13,12 @@ when it has a row in the log. Each line is worked as
 
 ## Its object
 
-The first act of our film after the slice: each of its nodes complete across every layer, and the
+Our first act, *Our games*, slots 2–5: each of its nodes complete across every layer, and the
 act playing from its entry to its exit. The slice has built the systems; an act only fills them.
 
 **Takes from** the slice (`stage2/K3` to `stage2/K12`) and the design's node table for the act
-(`stage1/K7` to `stage1/K11`). **Hands on** the act's nodes and the mechanisms first built in it:
+(`stage1/K7` to `stage1/K11`), with the rows for its two nodes (`stage1/C11`, `stage1/C12`).
+**Hands on** the act's nodes and the mechanisms first built in it:
 `K9`, `K10` of [`constraints.md`](constraints.md).
 
 ## Done means
@@ -61,14 +62,23 @@ layer, and what belongs to no one node is a task by itself. What stands now:
 - **T1.2** Cost. *Comes to:* seconds per frame, at `--quality draft` and at `--quality delivery`.
 - **T1.3** The seek test.
 
-## The reference's act, for illustration
+## The act's nodes
 
-Two nodes after the slice's two, 6.7 s of the film's 91.3, in one batch. Its stack is lit solids.
+Slots 2–5, 13.3 s of the film's 91.3. Slots 2–3 are the slice's; this stage builds slots 4–5 in
+one batch. Its stack is lit solids.
 
-| Node | Window | The device | The camera |
-|---|---|---|---|
-| AlexNet | 9.7–11.9 | A cat photo as a grid of dots; cubes of grey slices rising above it; three class labels with bars, one growing to a bright head | A lift — the content streams down at about 384 px/s — then a reverse |
-| AlphaGo | 11.9–16.4 | A Go board; stones played one after another; a ring blooms from the chosen move and spreads | A dive with a roll; a skim between the stones; a hold; the board drops away; a rise |
+| Slot | Window | Date · Title | The claim | The device and the verb | The camera |
+|---|---|---|---|---|---|
+| 2 | 112–224 · 112 f | 1958 · "Perceptron" | "Failed guesses correct its weights until it sorts." | A grid slab, two ring-node clusters; verb *fire* | Still, mid |
+| 3 | 224–304 · 80 f | 1997 · "Deep Blue" | "Beats the reigning world champion, 3.5 to 2.5." | A chessboard, a white move ring; verb *move* | Push to ×1.42, then slide along the board |
+| 4 | 304–400 · 96 f | 2012 · "AlexNet" | "15.3% top-5 error against 26.2% for classical." | A halftone cat, feature cubes, class bars; verb *classify* | A lift, then a reverse |
+| 5 | 400–512 · 112 f | 2016 · "AlphaGo" | "Beats Lee Sedol four to one in Seoul." | A Go board; a ring at move 37, staging in the block; stones played | A dive with a roll; a skim between the stones; a hold; a rise |
+
+This stage builds the act in one batch, slots 4–5, on the lit-solid stack; slots 2–3 are the slice,
+carried over as they stand.
+
+The head probe is T1, cut at the open: the dive-and-roll into a board with a depth blur inside one
+scene, slot 5, on stand-in content at delivery quality.
 
 First built here, each with the node that needs it (`K3`, `K9`): an image drawn through layers;
 bars that grow to a head; a dive with a roll and a skim; a blur by depth inside one scene; rain

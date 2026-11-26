@@ -1,0 +1,414 @@
+---
+format: 1080x1920
+duration: 91.3s
+message: "Our film is AI's acceleration told as a ledger of dated claims, ending on a proof the world has not yet checked"
+arc: The island → the rewind → Our games → The field → The proof → the credit → the curve → the island again
+audience: people who argue about how fast AI is moving
+mode: collaborative
+
+acts:
+  - Our games · slots 2–5 · frames 112–512 · 13.333 s
+  - The field · slots 6–10 · frames 512–1136 · 20.800 s
+  - The proof · slots 11–18 · frames 1136–2432 · 43.200 s
+  - Frame · slots 0, 1, 19–21 · frames 0–112, 2432–2739 · 3.733 s + 10.233 s
+
+clock:
+  fps: 30
+  frames: 2739
+  seconds: 91.3000
+  curve: {K: 0.021541, span: 76.75, form: "x(u) = (e^(Ku) − 1) / (e^(K·span) − 1)", anchor: "1990 at x = 0.30"}
+  density: {form: "rho = 1 + R·x^2", R: 3.5, p: 2}
+  grid: {bpm: 112.5, pulse_frames: 16, bar_frames: 64, phase: 0}
+  quantise: whole pulses, floor 5
+  residuals: {frames: 0, seconds: 0.0000}
+  windows_frames: [64, 48, 112, 80, 96, 112, 96, 128, 128, 128, 144, 144, 144, 160, 160, 160, 160, 144, 224, 96, 160, 51]
+  reserves: {0: 64, 1: 48, 2: 112, 18: 224, 19: 96, 20: 160, 21: 51}
+
+gates:
+  - {id: g01, kind: white, slot: 16, frames: "2055–2063 (last 9)", colour: paper}
+  - {id: g02, kind: black, slot: 17, frames: "2196–2207 (last 12)", colour: dip}
+  - {id: g03, kind: hud-fade, slot: 20, frames: "2528–2548 (first 21)", action: "year and both lines leave"}
+
+sound_map:
+  grid: {pulse: 0.5333s, bar: 2.1333s, accent: every pulse equal, no downbeat}
+  mix: {lufs: -14, true_peak: "-1.0 dBTP", source: "full render"}
+  events:
+    - {kind: arrival, where: "one per node, on the node's first frame", layers: "bed accent + transient"}
+    - {kind: departure, where: "one per node, on its last frame", layers: "transient"}
+    - {kind: dart, where: "the head's re-aim across a node boundary", layers: "transient, quiet"}
+    - {kind: decode, where: "slots 4, 8, 10, 11, 12, 18 where a figure resolves", layers: "transient + sparse accent"}
+    - {kind: gate, where: "slots 16 and 17, the two gates", layers: "step, no ramp"}
+    - {kind: fold, where: "slot 10, the chain folding", layers: "transient"}
+    - {kind: burst, where: "slot 2's ring, slot 18's radial burst", layers: "transient + accent"}
+    - {kind: last-node, where: "slot 18, its arrival", layers: "bed accent + transient, the loudest"}
+    - {kind: loop, where: "the seam, 2739 → 0", layers: "nothing added; the bed's last pulse is the first"}
+
+credit:
+  - "Built with HyperFrames and AI coding assistance."
+  - "Every claim checked against its source."
+---
+
+The node table is the design's (`stages/stage1/design/choices.md`, C7–C28), with every date,
+figure and sentence copied from it and none retyped. The windows come from the clock (C29) and
+are recomputed, not typed. One block per node, in time order. `mark` is what we did to the
+reference's scene: kept, changed or replaced.
+
+## Frame 0 — World
+
+- status: outline
+- scene: A voxel island at dawn, flown at ground level with no HUD
+- window: 0–64 (64 f, 2.133 s) · 0.000–2.133 s
+- mark: kept
+- claim: No copy. The HUD reads 2026 from 1.4 s.
+- device: the island — block hills, block trees, sandy cliffs, a cone of strata below
+- verb: reveal
+- camera: fly forward with a slight right turn, then drop back to show the island whole (×0.67); the sky is still throughout
+- joins: hands to Frame 1 with the island leaving the shot up-left and the frame going black
+- source: none — this is a scene of the world, and makes no claim (K12 clear)
+
+The destination before the journey: the state the loop lands in, shown eighty-nine seconds before
+the film can say why it matters. The line under the disc is the steep part of the curve, unnamed.
+
+## Frame 1 — Rewind
+
+- status: outline
+- scene: The island recedes and tumbles out lower-left; backward star streaks; the beam's red head
+- window: 64–112 (48 f, 1.600 s) · 2.133–3.733 s
+- mark: kept
+- claim: No copy. The year rolls 2026 → 1950.
+- device: the same island, leaving; the beam's head swelling before the ring burst
+- verb: rewind
+- camera: fast pull-back, ×0.34 over 0.3 s, then a hold on black with a vertical beam at x = 540
+- joins: arrives from Frame 0's drop, leaves into Frame 2's warp as the head bursts
+- source: none — a transition, no claim
+
+Time runs back to the origin. The year counting down is the film's only backwards motion, and
+the only place the film admits it is a story being told from the end.
+
+## Frame 2 — Perceptron
+
+- status: outline
+- scene: A grid slab in space, two clusters of ring-nodes, a burst at the head
+- window: 112–224 (112 f, 3.733 s) · 3.733–7.467 s
+- mark: changed
+- claim: 1958 · "Perceptron" · "Failed guesses correct its weights until it sorts."
+- device: grid slab, two ring-node clusters wired across it
+- verb: fire
+- camera: warp in; the slab overshoots and settles; then a hold with a push of −1 %/s, the head parked below the slab
+- joins: arrives out of black with a diagonal dash layer, leaves as the discs and slab are flung up-left
+- source: Cornell news of the 1958 demonstration, 2019-09-25 · https://psychology.cornell.edu/news/professors-perceptron-paved-way-ai-60-years-too-soon · Rosenblatt, *Psychol. Rev.* 65(6), https://pubmed.ncbi.nlm.nih.gov/13602029/
+
+The reference's Perceptron sat on the paper alone, with no demonstration. The demonstration exists
+and the copy cites it: a machine whose errors are the thing that teaches it.
+
+## Frame 3 — Deep Blue
+
+- status: outline
+- scene: A chessboard rising from below, one white ring on its far rank
+- window: 224–304 (80 f, 2.667 s) · 7.467–10.133 s
+- mark: changed
+- claim: 1997 · "Deep Blue" · "Beats the reigning world champion, 3.5 to 2.5."
+- device: chessboard, a white move ring
+- verb: move
+- camera: the slab is flung up-left; the board rises from below; push to ×1.42 and slide, the head carried right and up
+- joins: arrives out of Frame 2's fling, leaves as the board tips away up-right under blur
+- source: IBM · https://www.ibm.com/history/deep-blue · IBM THINK, 2017-05-11, https://www.ibm.com/blogs/think/2017/05/deep-blue/
+
+The reference implied the match; the copy states the score, because both IBM pages carry it. The
+node is the first where a machine beats a person at something people thought was theirs.
+
+## Frame 4 — AlexNet
+
+- status: outline
+- scene: A halftone cat photo, feature cubes rising above it, three class bars
+- window: 304–400 (96 f, 3.200 s) · 10.133–13.333 s
+- mark: changed
+- claim: 2012 · "AlexNet" · "15.3% top-5 error against 26.2% for classical."
+- device: halftone cat → feature cubes → class bars, one growing to a bright head
+- verb: classify
+- camera: lift at +384 px/s, then reverse at the node's end; star dots fall with the content
+- joins: arrives from the upper left as the board sweeps out the bottom, leaves in a vertical rain
+- source: Krizhevsky et al., NeurIPS 2012 · https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf · ILSVRC-2012 index, https://image-net.org/challenges/LSVRC/2012/index
+
+15.3% is the two-model ensemble entry, not the single network's 18.2%. The frame says
+"against 26.2% for classical" so the pair is on screen together: the error rate is the news, and
+it is the news only against what came before.
+
+## Frame 5 — AlphaGo
+
+- status: outline
+- scene: A Go board with stones played one after another, a ring blooming from one of them
+- window: 400–512 (112 f, 3.733 s) · 13.333–17.067 s
+- mark: changed
+- claim: 2016 · "AlphaGo" · "Beats Lee Sedol four to one in Seoul."
+- device: Go board, the ring at move 37
+- verb: play
+- camera: drop; the board rises; a hold, then a slow push; a dive with roll at −24 °/s; a skim across the stones; a rise as the board drops away
+- joins: arrives out of Frame 4's rain, leaves upward through a rise, rain leaning with the motion
+- source: Google, 2016-03-08 · https://blog.google/technology/ai/alphagos-ultimate-challenge/ · DeepMind, https://deepmind.google/technologies/alphago/
+
+The reference claimed move 37 was one in ten thousand. Neither page names the move, so the ring
+is staging and the copy is the score. The skim is the film's only macro shot, and it is there
+because a board seen from above is a map, not a game.
+
+## Frame 6 — Transformer
+
+- status: outline
+- scene: A lattice dome woven by the beam, the paper's title on a plane
+- window: 512–608 (96 f, 3.200 s) · 17.067–20.267 s
+- mark: changed
+- claim: 2017 · "Transformer" · "No recurrence; words related by attention alone."
+- device: lattice dome, its outline drawn first, then the shell woven in
+- verb: weave
+- camera: the rise eases out into a near-hold; then a rise past the dome, seen from above
+- joins: arrives as Frame 5's board drops below, leaves as the dome sinks out of frame
+- source: Vaswani et al., arXiv:1706.03762, 12 Jun 2017 · https://arxiv.org/abs/1706.03762
+
+The one sentence is the paper's own: attention replaces recurrence. In the world the paper's
+title hangs as signage — the paper's words, quoted as the paper's.
+
+## Frame 7 — GPT-3
+
+- status: outline
+- scene: A tall hollow column, an open ring climbing it, rain throughout
+- window: 608–736 (128 f, 4.267 s) · 20.267–24.533 s
+- mark: changed
+- claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
+- device: hollow column, open ring
+- verb: scale
+- camera: still, under 22 px/s by the star dots; the column grows upward past a climbing head
+- joins: arrives on Transformer's rise, leaves as the column exits the top
+- source: Brown et al., arXiv:2005.14165, 28 May 2020 · https://arxiv.org/abs/2005.14165
+
+The reference walked 2018 to 2022 through one column. One model and one number say the same thing
+in less time, and the film does not have to pretend a walk is data.
+
+## Frame 8 — ChatGPT
+
+- status: outline
+- scene: A chat panel scaling in, a question typed into its input field
+- window: 736–864 (128 f, 4.267 s) · 24.533–28.800 s
+- mark: changed
+- claim: 2022.11 · "ChatGPT" · "A chat window puts the model in anyone's hands."
+- device: typed panel; in the world the question "Why is this happening so fast?"
+- verb: type
+- camera: the panel scales in; the head free-falls to the input field and parks; a hold with a push of ×1.07; then the panel drops out the bottom
+- joins: arrives out of Frame 7's rain, leaves with the panel's fall
+- source: OpenAI, 2022-11-30 · https://openai.com/blog/chatgpt · the Guardian, 2 Feb 2023 (UBS and Similarweb's estimate of unique visitors)
+
+The reference put "100 million in two months" on screen as fact. It is an estimate of unique
+visitors, so it stays in the world, attributed, and the copy says what the window did.
+
+## Frame 9 — Aurora
+
+- status: outline
+- scene: Racks ringing a dust core, the camera locked inside the ring
+- window: 864–992 (128 f, 4.267 s) · 28.800–33.067 s
+- mark: replaced
+- claim: 2023 · "Aurora" · "63,744 accelerators in 166 racks, 10,624 nodes."
+- device: racks around a dust core, seen from inside
+- verb: wire
+- camera: the tunnel arrives from the left; then the camera holds and a treadmill of racks streams outward from the ring's centre while the ring stays still; head parked beside the core
+- joins: arrives as Frame 8's panel drops, leaves as the tunnel is flung off as a streaked mass
+- source: Argonne National Laboratory · the Aurora SC23 update, 16 Nov 2023, and the factsheet, Jul 2024 · https://www.anl.gov/aurora
+
+The reference ran a generic compute race from 2022.12 to 2024.09 — dates no page carries and a
+machine no one can point at. One named supercomputer with three counts does the same work, and the
+counts are the claim.
+
+## Frame 10 — AlphaFold
+
+- status: outline
+- scene: A chain of strands that folds by itself
+- window: 992–1136 (144 f, 4.800 s) · 33.067–37.867 s
+- mark: changed
+- claim: 2024.10 · "AlphaFold" · "Chemistry Nobel for predicted protein structures."
+- device: a chain that folds, then a tangle that drops out
+- verb: fold
+- camera: the tunnel is flung off; the chain is drawn; a near-hold while it folds; then a release and a glide
+- joins: arrives on the flung tunnel, leaves as the tangle drops out lower-left and the tree's root is found
+- source: the Nobel Prize in Chemistry 2024, 9 Oct 2024 · https://www.nobelprize.org/prizes/chemistry/2024/
+
+The prize is the claim, not the method, because the prize is dated and a prediction's quality is
+not. The fold is the picture doing the work the copy does not describe.
+
+## Frame 11 — DeepSeek-R1
+
+- status: outline
+- scene: A search tree growing outward, one path lit
+- window: 1136–1280 (144 f, 4.800 s) · 37.867–42.667 s
+- mark: changed
+- claim: 2025.01 · "DeepSeek-R1" · "A long chain of reasoning before it answers."
+- device: search tree, one bright path
+- verb: search
+- camera: pull-back ×0.83 while the tree grows, then a punch and a glide right, then a hold
+- joins: arrives as the root is found, leaves as the tree's own lines collapse into vertical streaks
+- source: DeepSeek-R1, arXiv:2501.12948, 22 Jan 2025 · https://arxiv.org/abs/2501.12948
+
+The reference walked a reasoning process with no model named. One model and its counts say it in
+one line, and the tree is the picture of the line: a path taken, not a room explored.
+
+## Frame 12 — IMO 2025
+
+- status: outline
+- scene: A plane figure drawn by the beam, points A–P, a hold
+- window: 1280–1424 (144 f, 4.800 s) · 42.667–47.467 s
+- mark: changed
+- claim: 2025.07 · "IMO 2025" · "IMO graders: 35 of 42 points, gold-medal level."
+- device: beam-drawn plane figure, points A–P as staging
+- verb: prove
+- camera: a punch as the tree shatters, then a hold with a very slow push of ×1.13, the head creeping from the first point
+- joins: arrives out of Frame 11's streaks, leaves as the figure enlarges and flies off up-left
+- source: Google DeepMind, 21 Jul 2025 · https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
+
+The reference reported the model's own claim. The graders' score is the number that survived being
+opened, so it is the number in the copy. The page carries no date; the HUD claims the month only.
+
+## Frame 13 — GR00T N1.7
+
+- status: outline
+- scene: Parts assembling into a body, in steps, then a glide across it
+- window: 1424–1584 (160 f, 5.333 s) · 47.467–52.800 s
+- mark: replaced
+- claim: 2026.04 · "GR00T N1.7" · "A 3B model turns video and words into motion."
+- device: parts assembling into a body
+- verb: build
+- camera: a fling; then a hold while the stack sinks in steps; then a glide right and back, the solids and labels sliding with the frame
+- joins: arrives out of Frame 12's fling, leaves as the frame's objects become spheres
+- source: NVIDIA, Hugging Face blog, 17 Apr 2026 · https://huggingface.co/blog/nvidia/gr00t-n1-7
+
+The reference's claim was machines building machines, which no page in the window could confirm.
+This node keeps the shape of that promise and states the thing that exists: a small model that
+turns video and words into motion, on 20,854 hours of it.
+
+## Frame 14 — Mythos 5
+
+- status: outline
+- scene: A cloud of candidates, condensing onto one site, the sky turning dusky
+- window: 1584–1744 (160 f, 5.333 s) · 52.800–58.133 s
+- mark: replaced
+- claim: 2026.06 · "Mythos 5" · "Unaided, candidates for 9 of 14 drug targets."
+- device: a cloud of candidates condensing onto one site, then a ring where it lands
+- verb: precipitate
+- camera: the cloud fills the frame; a glide left with roll at +10 °/s; then a dive onto the site
+- joins: arrives as the body's parts become spheres, leaves as the world's terrain streams in below
+- source: Anthropic, 9 Jun 2026 · https://www.anthropic.com/news/claude-fable-5-mythos-5
+
+The reference's sphere-into-island promised a model that generates a world, which nothing
+verifiable did. A design condensing out of a cloud of candidates is the same shape and is
+reported: nine of fourteen targets, unaided.
+
+## Frame 15 — One Prompt
+
+- status: outline
+- scene: A prompt typed at the head, then a low fly-through of the world it made
+- window: 1744–1904 (160 f, 5.333 s) · 58.133–63.467 s
+- mark: changed
+- claim: 2026.06 · "One Prompt" · "A builder's demo; a playable world in minutes."
+- device: voxel world; in the world the typed prompt "Make me a Minecraft clone."
+- verb: generate
+- camera: the prompt is typed at the head, then a low fly-through; then a crane up, a pull-back to bare sky, a roll, and a rush forward; the disc is revealed at ×0.67
+- joins: arrives on Frame 14's descent, leaves into the white gate with the disc blowing out
+- source: Anthropic, 9 Jun 2026 · the builder's write-up, 11 Jun 2026 · https://www.saify.me/blog/claude-fable-5-minecraft-clone-one-shot
+
+The reference presented this world as a lab's result. It is a builder's demo on a released model,
+about 3,000 lines, and the copy says so. The film does not need it to be a lab's to be worth
+showing.
+
+## Frame 16 — The white gate
+
+- status: outline
+- scene: The disc blows out to white; the frame holds white
+- window: 1904–2064 (160 f, 5.333 s) · 63.467–68.800 s
+- mark: kept
+- claim: No copy. The year holds 2026.06.
+- device: the disc, blown out; the gate layer
+- verb: none
+- camera: none — the camera stops and the light does it
+- joins: arrives from Frame 15's rush forward, leaves as the whip begins before the white has gone
+- source: none — the film's own step (C39); the capture's first white
+
+The film's only white, nine frames, a step and not a dissolve. The HUD goes under it: paper on
+white is 1.12:1 and the film would rather cover the date than print it illegibly.
+
+## Frame 17 — The fall to black
+
+- status: outline
+- scene: A whip with roll past the receding disc, into black, then a hold on black with the year typed
+- window: 2064–2208 (144 f, 4.800 s) · 68.800–73.600 s
+- mark: kept
+- claim: No copy. The year holds 2026.06 → 09.
+- device: the disc turning from top-down to side view; the origin at the frame's centre
+- verb: none
+- camera: one whip with roll at +87 °/s, three swings, a blurred pass through terrain; then a hold, the head at the centre of black space
+- joins: arrives out of the white, leaves as the equation begins to type
+- source: none — the film's own step (C39); the capture's first black
+
+The film's only black, twelve frames, a step. The date crosses it, because paper on dip is
+18.79:1 and the film has one place where the date can be read in the dark.
+
+## Frame 18 — Navier–Stokes
+
+- status: outline
+- scene: An equation typed, a particle cloud, an orb, a radial burst, terrain
+- window: 2208–2432 (224 f, 7.467 s) · 73.600–81.067 s
+- mark: changed
+- claim: 2026.09.01 → 09.08 · "Navier–Stokes" · "10,000 agents, 88 hours; unconfirmed, disputed."
+- device: typed equation → particle cloud → orb → terrain
+- verb: prove
+- camera: a hold while the equation types, then a sideways track; the cloud condenses to an orb and bursts; then a pull-back down the beam at ×0.42 and a hold
+- joins: arrives on the black's hold, leaves as the beam climbs for the credit
+- source: OpenAI, 8 Sep 2026 · https://openai.com/index/navier-stokes-solution/ · Science/AAAS, 8 Sep 2026, https://www.science.org/content/article/how-ai-math-breakthrough-ignited-controversy
+
+The reference closed on a settled proof. It was announced, unconfirmed, and its priority is
+disputed by working mathematicians the same day; the film says all three on screen. It is the
+loudest node because it is the least certain one, and that is the piece's argument.
+
+## Frame 19 — The credit
+
+- status: outline
+- scene: The beam climbs and signs two lines under the terrain
+- window: 2432–2528 (96 f, 3.200 s) · 81.067–84.267 s
+- mark: changed
+- claim: No date. Two lines, typed.
+- device: the beam's head and its own label
+- verb: sign
+- camera: a climb up the beam at ×3.3, content falling; then a hold and a pull-back
+- joins: arrives out of Frame 18's hold, leaves as the pull-back to the whole curve begins
+- source: none — our own line (C33), true of this build
+
+"Built with HyperFrames and AI coding assistance." / "Every claim checked against its source."
+The second line is the film's rule said out loud at the moment the film stops making claims.
+
+## Frame 20 — The reveal
+
+- status: outline
+- scene: The curve, edge-on, turning face-on, then two seconds of stillness
+- window: 2528–2688 (160 f, 5.333 s) · 84.267–89.600 s
+- mark: kept
+- claim: No date. The HUD leaves in the first 21 frames.
+- device: one 3D curve; year labels 1950 · 1970 · 1990 · 2010 · 2026
+- verb: none
+- camera: pull-back at ×0.34, accelerating; the warp to ×1/75; ease out; a dead hold of 2 s
+- joins: arrives out of the credit's pull-back, leaves as the dive into Frame 0 begins
+- source: none — the film's own structure (K19, `stage0/L39`–`L41`)
+
+The line the film has ridden for eighty seconds, seen whole. No flat backdrop, no HUD, no head:
+the curve is the only thing left, and it is the argument.
+
+## Frame 21 — The loop
+
+- status: outline
+- scene: A dive into Frame 0's island, decelerating into its opening glide
+- window: 2688–2739 (51 f, 1.700 s) · 89.600–91.300 s
+- mark: kept
+- claim: No date.
+- device: the island again, from the canopy
+- verb: none
+- camera: a dive at ×57, the rate doubling every 0.2 s; then a level-out into the opening glide, slowing 22 → 13 px/frame
+- joins: the last four frames match Frame 0's first four in position and speed; the seam is off the pulse grid, as the capture's is
+- source: none — the film's own structure (C28)
+
+The loop is a landing, not a cut. The seam sits 0.5 s off a bar so the bed does not restart on
+it, and the speed is close but not equal across it, which is the capture's own defect and is
+kept.

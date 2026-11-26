@@ -1,8 +1,8 @@
-# Stage 5 · The days — the third act, complete across every layer
+# Stage 5 · The third act — The proof, complete across every layer
 
 > Not open. Its design-time files are written: its object, its gate, its order, what it builds
-> under, what its design rests on, and why. Its nodes are the reference's, for illustration. Its
-> tasks are cut when it opens.
+> under, what its design rests on, and why. Its nodes are the design's. Its tasks are cut when it
+> opens.
 
 > **The one question.** Does each node stand?
 
@@ -13,12 +13,13 @@ when it has a row in the log. Each line is worked as
 
 ## Its object
 
-The third act of our film: each of its nodes complete across every layer, and the act playing from
-its entry to its exit. In the reference it is where the film's weight is: the heaviest devices, the
-longest scenes, the only daylight, and the two white-outs.
+Our third act, *The proof*, slots 11–18: each of its nodes complete across every layer, and the act
+playing from its entry to its exit. This is where the film's weight is: the heaviest
+devices, the longest scenes, the daylight, and the one white and the one black.
 
-**Takes from** the slice, the design's node table for the act, and the mechanisms of the two acts
-before (`stage3/K9`, `stage4/K9`). **Hands on** the act's nodes, the mechanisms first built in it,
+**Takes from** the slice, the design's node table for the act, the rows for its eight slots
+(`stage1/C18` to `stage1/C25`), and the mechanisms of the two acts before
+(`stage3/K9`, `stage4/K9`). **Hands on** the act's nodes, the mechanisms first built in it,
 and the voxel world: `K9` to `K11` of [`constraints.md`](constraints.md).
 
 ## Done means
@@ -59,22 +60,29 @@ island is this task's, before any node's.
   `--quality delivery`.
 - **T1.5** The seek test. *Comes to:* `K8` holds.
 
-## The reference's act, for illustration
+## The act's nodes
 
-Four nodes and two gates, 32.3 s of the film's 91.3, in three batches. Its stack is wireframe,
-particles and voxels.
+Slots 11–18, 43.2 s of the film's 91.3, in four batches. Its stack is wireframe, particles and
+voxels.
 
-| Batch | Node | Window | The device | The camera |
-|---|---|---|---|---|
-| A | Self-Building | 46.7–54.2 | Wireframe solids that build one another under showers of particles, each with a model's name | A hold; a glide; pushes in |
-| B | The world seed | 54.2–57.5 | A sphere becomes a ring, and an island precipitates under it; a prompt is typed | A glide with a roll; a dive onto the island |
-| B | One sentence, one world | 57.5–63.3 | A voxel world in daylight | A fly-through; a climb; the disc from above |
-| B | The white flash | 63.3–63.6 | The island disc blown out to white | None |
-| B | The fall | 63.6–64.8 | The disc recedes; the terrain smears past | A whip with a roll, in three swings |
-| C | Navier–Stokes | 64.8–79.0 | An equation typed, scattered into a cloud, gathered into an orb; a burst; the day reel; terrain rises | A hold; a sideways track; a pull-back down the beam (×0.42) |
+| Slot | Window | Date · Title | The claim | The device and the verb | The camera |
+|---|---|---|---|---|---|
+| 11 | 1136–1280 · 144 f | 2025.01 · "DeepSeek-R1" | "A long chain of reasoning before it answers." | A search tree, one bright path; verb *search* | A pull-back, a punch, a glide, a hold |
+| 12 | 1280–1424 · 144 f | 2025.07 · "IMO 2025" | "IMO graders: 35 of 42 points, gold-medal level." | A beam-drawn plane figure, points A–P as staging; verb *prove* | A hold with a very slow push (×1.13) |
+| 13 | 1424–1584 · 160 f | 2026.04 · "GR00T N1.7" | "A 3B model turns video and words into motion." | Parts assembling into a body; verb *build* | A hold; a glide; pushes in |
+| 14 | 1584–1744 · 160 f | 2026.06 · "Mythos 5" | "Unaided, candidates for 9 of 14 drug targets." | A cloud of candidates condensing onto one site; verb *precipitate* | A glide with a roll; a dive onto the site |
+| 15 | 1744–1904 · 160 f | 2026.06 · "One Prompt" | "A builder's demo; a playable world in minutes." | A voxel world, climbed to top-down; the typed prompt "Make me a Minecraft clone."; verb *generate* | A fly-through; a climb; the world from above |
+| 16 | 1904–2064 · 160 f | 2026.06 · — | No copy; the year holds. | The disc blows out to white; the gate holds the last 9 frames | None |
+| 17 | 2064–2208 · 144 f | 2026.06 → 09 · — | No copy; the year holds. | A whip with roll past the receding disc into black; the gate holds the last 12 frames | A whip with a roll, in three swings |
+| 18 | 2208–2432 · 224 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a particle cloud, an orb, terrain; verb *prove* | A hold; a sideways track; a pull-back down the beam (×0.42) |
 
-First built here, each with the node that needs it (`K3`, `K9`): wireframe solids whose topology
-changes; particles that build; a sphere that becomes a ring and an island; the voxel world, its
-lattice, its sky and its dawn; the fly-through camera; an exposure on one object; a whip with a
-roll; a dive into black with no fade; a white-out of the whole frame for two frames; a day reel;
+The act is built in four batches, in time order: 11–12 line, tree and figure; 13 the wireframe
+body; 14–17 the voxel world, then the white, then the black; 18 the particle finale.
+
+The head probe is T1, cut at the open: the voxel island built by probe and flown on one closed-form
+path, slot 15, at delivery quality.
+
+First built here, each with the node that needs it (`K3`, `K9`): a wireframe body whose parts
+assemble; a cloud that condenses; the voxel world, its lattice, its sky and its dawn; the
+closed-form fly-through; a white-out of the whole frame; the dive into black; a particle cloud;
 terrain that rises.

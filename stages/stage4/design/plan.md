@@ -1,8 +1,8 @@
-# Stage 4 · The months — the second act, complete across every layer
+# Stage 4 · The second act — The field, complete across every layer
 
 > Not open. Its design-time files are written: its object, its gate, its order, what it builds
-> under, what its design rests on, and why. Its nodes are the reference's, for illustration. Its
-> tasks are cut when it opens.
+> under, what its design rests on, and why. Its nodes are the design's. Its tasks are cut when it
+> opens.
 
 > **The one question.** Does each node stand?
 
@@ -13,12 +13,13 @@ when it has a row in the log. Each line is worked as
 
 ## Its object
 
-The second act of our film: each of its nodes complete across every layer, and the act playing from
-its entry to its exit. In the reference it is where the film's grammar grows: the beam learns to
-draw, the odometer learns to walk, the camera goes inside a device, and text appears inside the
-world.
+Our second act, *The field*, slots 6–10: each of its nodes complete across every layer, and the
+act playing from its entry to its exit. This is where the film's grammar grows: the
+beam learns to draw, the odometer learns to walk, the camera goes inside a device, and text appears
+inside the world.
 
-**Takes from** the slice, the design's node table for the act, and the years' mechanisms
+**Takes from** the slice, the design's node table for the act, the rows for its five nodes
+(`stage1/C13` to `stage1/C17`), and the years' mechanisms
 (`stage3/K9`, `stage3/K11`). **Hands on** the act's nodes and the mechanisms first built in it:
 `K9`, `K10` of [`constraints.md`](constraints.md).
 
@@ -57,23 +58,24 @@ layer, and what belongs to no one node is a task by itself. What stands now:
   `--quality delivery`.
 - **T1.4** The seek test.
 
-## The reference's act, for illustration
+## The act's nodes
 
-Seven nodes, 30.3 s of the film's 91.3, in three batches. Its stack is line and node, and type.
+Slots 6–10, 20.8 s of the film's 91.3, in three batches. Its stack is line and node, and type.
 
-| Batch | Node | Window | The device | The camera |
-|---|---|---|---|---|
-| A | Transformer | 16.4–18.6 | The beam draws a dome's outline; the shell weaves in; the paper's title on a plane | A rise that eases out; a near hold; a rise past the dome |
-| A | GPT-3 | 18.6–20.5 | A hollow column of fine lines with an open ring at its top | Still; whether the camera or the column moves, the capture cannot tell |
-| B | ChatGPT | 20.5–24.9 | A chat panel in true perspective; a question and a reply typed | A hold with a slow push (×1.07) |
-| B | Compute Race | 24.9–29.8 | The inside of a ring of racks around a dust core | Locked inside the ring |
-| C | AlphaFold | 29.8–33.7 | A chain drawn, then folded | A hold |
-| C | Reasoning | 33.7–40.2 | A tree grows; one path stays lit; *Wait.* comes and goes | A pull-back, a punch, a glide, a hold |
-| C | IMO Gold | 40.2–46.7 | A plane figure drawn by the beam; lettered points | A hold with a very slow push (×1.13) |
+| Slot | Window | Date · Title | The claim | The device and the verb | The camera |
+|---|---|---|---|---|---|
+| 6 | 512–608 · 96 f | 2017 · "Transformer" | "No recurrence; words related by attention alone." | A lattice dome woven by the beam; verb *weave*; the paper's title "Attention Is All You Need" on a plane | A rise that eases out; a near hold; a rise past the dome |
+| 7 | 608–736 · 128 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | A tall hollow column with an open ring; verb *scale* | Still |
+| 8 | 736–864 · 128 f | 2022.11 · "ChatGPT" | "A chat window puts the model in anyone's hands." | A typed panel; a question and a reply typed; the world's question "Why is this happening so fast?" | A hold with a slow push (×1.07) |
+| 9 | 864–992 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | Racks ringing a dust core, seen from inside; verb *wire* | Locked inside the ring |
+| 10 | 992–1136 · 144 f | 2024.10 · "AlphaFold" | "Chemistry Nobel for predicted protein structures." | A chain that folds; verb *fold* | A hold |
 
-First built here, each with the node that needs it (`K3`, `K9`): ink; a shell woven in; a title on
-a plane in perspective; the odometer's walk; a panel in perspective and the typewriter; a camera
-inside a device; a dust core; a tube along a function of time; a tree that grows; a flat figure
-drawn by the beam; a word in the world that comes and goes; and a gap of black between two scenes,
-if the design keeps the one the reference has at this act's boundary, at 29.5 s
-([`stage1`](../../stage1/design/plan.md) · C4).
+The act is built in three batches, in time order: 6–7 ink and shell, 8–9 panel and interior,
+10 the folding chain.
+
+The head probe is T1, cut at the open: the interior treadmill that lays ink while the camera moves,
+slot 9 — the opening at the centre stands still while the instances stream past.
+
+First built here, each with the node that needs it (`K3`, `K9`): ink that stays on the object while
+the camera moves; a shell woven in; a title on a plane in perspective; a panel in perspective and
+the typewriter; a camera inside a device; a dust core; a chain that folds.

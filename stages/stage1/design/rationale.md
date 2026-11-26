@@ -66,3 +66,4 @@ is a row in [`choices.md`](choices.md).
 | C41 | The sound seat | The bed is the one part of the sound the stack has not proven. Naming stage 2 as its payer keeps the debt visible instead of discovering it at the mix. |
 | C42 | The [camera seat](../../../agents/seats/camera.md) | The probe's geometry is a stand-in on stand-in content. Adopting its numbers unexamined would make the whole camera a guess with a stamp on it. |
 | K13 | Spine 3, *the device carries the meaning* | The copy is the claim's face. A figure retyped at build is a claim without a source, and the row makes the two strings — the table's and the frame's — one string. |
+| C43 | The [structure seat](../../../agents/seats/structure.md) | The table is the design's verdict, not the reference's. Leaving stages 2 to 6 holding the reference's nodes would put a second cut of the film beside ours and make every gate ask which one was built. |
