@@ -83,7 +83,9 @@ Contrast, measured against the surfaces they actually sit on:
 
 ## The gates
 
-Three, all hard steps on the gate layer, no dissolve anywhere.
+Three hard steps, no dissolve anywhere. Two are the gate layer's colour — `paper` at full and
+`dip` at full; the third, the HUD's fade, is the HUD's own exit and not a colour the gate layer
+paints.
 
 | Gate | Where | Frames | What it is |
 |---|---|---|---|
