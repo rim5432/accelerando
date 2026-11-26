@@ -106,4 +106,7 @@ one of each.
   it is redrawn every frame. Rain appears only when the content streams vertically, and it leans
   with the motion.
 - **Roll.** Rare and damped: 2–10 °/s in a glide, once in the dive at slot 5, once in the fall at
-  slot 17. Everything else is roll-free.
+  slot 17. The one roll outside these is a ride's own: between two stations the camera follows half
+  the curve's turn — 11.7° out of 1958, under 1° after 2012
+  ([`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C29). Everything else is
+  roll-free.

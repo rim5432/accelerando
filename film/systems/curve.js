@@ -4,8 +4,8 @@ import { CLOCK } from "/film/timing.js";
 import { PALETTE } from "./tokens.js";
 
 const STEEPNESS = CLOCK.k * CLOCK.span;
-const RUN = 20; // world units from the origin to the end
-const RISE = 30; // world units
+export const RUN = 20; // world units from the origin to the end
+export const RISE = 30; // world units
 const TUBE_RADIUS = 0.009; // about three pixels at a station, the 2 px core inside it (frame.md · Materials)
 
 export const heightAt = (s) => (Math.exp(STEEPNESS * s) - 1) / (Math.exp(STEEPNESS) - 1);

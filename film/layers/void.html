@@ -35,15 +35,16 @@
         ></canvas>
       </div>
       <script type="module">
+        import * as THREE from "/assets/lib/three.module.js";
         import "/film/systems/tokens.js";
-        import { FILM } from "/film/timing.js";
         import { mountLayer } from "/film/systems/layer.js";
-        import { drawStars, makeStars } from "/film/systems/void.js";
+        import { makeCameraSystem } from "/film/systems/camera.js";
+        import { drawSky, makeSky } from "/film/systems/void.js";
 
         const ctx = document.getElementById("layer-void-canvas").getContext("2d");
-        const stars = makeStars(FILM.width, FILM.height);
+        const sky = makeSky(makeCameraSystem(THREE));
 
-        mountLayer("layer-void", () => drawStars(ctx, stars));
+        mountLayer("layer-void", (t) => drawSky(ctx, sky, t));
       </script>
     </template>
   </body>

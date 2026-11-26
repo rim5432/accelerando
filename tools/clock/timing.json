@@ -27,6 +27,7 @@
     {
       "slot": 0,
       "name": "World",
+      "camera": null,
       "date": "2026",
       "dateTo": null,
       "dateAt": 42,
@@ -45,6 +46,7 @@
     {
       "slot": 1,
       "name": "Rewind",
+      "camera": null,
       "date": "2026",
       "dateTo": "1950",
       "dateAt": null,
@@ -63,6 +65,10 @@
     {
       "slot": 2,
       "name": "Perceptron",
+      "camera": {
+        "warp": true,
+        "creep": -1
+      },
       "date": "1958",
       "dateTo": null,
       "dateAt": null,
@@ -87,6 +93,10 @@
     {
       "slot": 3,
       "name": "Deep Blue",
+      "camera": {
+        "push": 1.42,
+        "slide": true
+      },
       "date": "1997",
       "dateTo": null,
       "dateAt": null,
@@ -111,6 +121,7 @@
     {
       "slot": 4,
       "name": "AlexNet",
+      "camera": null,
       "date": "2012",
       "dateTo": null,
       "dateAt": null,
@@ -135,6 +146,7 @@
     {
       "slot": 5,
       "name": "AlphaGo",
+      "camera": null,
       "date": "2016",
       "dateTo": null,
       "dateAt": null,
@@ -159,6 +171,7 @@
     {
       "slot": 6,
       "name": "Transformer",
+      "camera": null,
       "date": "2017",
       "dateTo": null,
       "dateAt": null,
@@ -183,6 +196,7 @@
     {
       "slot": 7,
       "name": "GPT-3",
+      "camera": null,
       "date": "2020",
       "dateTo": null,
       "dateAt": null,
@@ -207,6 +221,9 @@
     {
       "slot": 8,
       "name": "ChatGPT",
+      "camera": {
+        "push": 1.07
+      },
       "date": "2022.11",
       "dateTo": null,
       "dateAt": null,
@@ -231,6 +248,7 @@
     {
       "slot": 9,
       "name": "Aurora",
+      "camera": null,
       "date": "2023",
       "dateTo": null,
       "dateAt": null,
@@ -255,6 +273,7 @@
     {
       "slot": 10,
       "name": "AlphaFold",
+      "camera": null,
       "date": "2024.10",
       "dateTo": null,
       "dateAt": null,
@@ -279,6 +298,7 @@
     {
       "slot": 11,
       "name": "DeepSeek-R1",
+      "camera": null,
       "date": "2025.01",
       "dateTo": null,
       "dateAt": null,
@@ -303,6 +323,9 @@
     {
       "slot": 12,
       "name": "IMO 2025",
+      "camera": {
+        "push": 1.13
+      },
       "date": "2025.07",
       "dateTo": null,
       "dateAt": null,
@@ -327,6 +350,7 @@
     {
       "slot": 13,
       "name": "GR00T N1.7",
+      "camera": null,
       "date": "2026.04",
       "dateTo": null,
       "dateAt": null,
@@ -351,6 +375,7 @@
     {
       "slot": 14,
       "name": "Mythos 5",
+      "camera": null,
       "date": "2026.06",
       "dateTo": null,
       "dateAt": null,
@@ -375,6 +400,7 @@
     {
       "slot": 15,
       "name": "One Prompt",
+      "camera": null,
       "date": "2026.06",
       "dateTo": null,
       "dateAt": null,
@@ -399,6 +425,7 @@
     {
       "slot": 16,
       "name": "The white gate",
+      "camera": null,
       "date": "2026.06",
       "dateTo": null,
       "dateAt": null,
@@ -417,6 +444,7 @@
     {
       "slot": 17,
       "name": "The fall to black",
+      "camera": null,
       "date": "2026.06",
       "dateTo": "2026.09",
       "dateAt": null,
@@ -435,6 +463,7 @@
     {
       "slot": 18,
       "name": "Navier–Stokes",
+      "camera": null,
       "date": "2026.09.01 → 09.08",
       "dateTo": null,
       "dateAt": null,
@@ -453,6 +482,7 @@
     {
       "slot": 19,
       "name": "The credit",
+      "camera": null,
       "date": "2026.09.01 → 09.08",
       "dateTo": null,
       "dateAt": null,
@@ -474,6 +504,7 @@
     {
       "slot": 20,
       "name": "The reveal",
+      "camera": null,
       "date": "",
       "dateTo": null,
       "dateAt": null,
@@ -492,6 +523,7 @@
     {
       "slot": 21,
       "name": "The loop",
+      "camera": null,
       "date": "",
       "dateTo": null,
       "dateAt": null,

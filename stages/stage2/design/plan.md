@@ -85,7 +85,8 @@ sheets lie in its folder. Sheets are taken with
   colour gates as frame runs (`g01`, `g02`); `g03` is the HUD's exit and not a `GATES` row. It also
   writes the windows back into `/STORYBOARD.md`, which is the design's execution copy.
   It holds too what the HUD reads in each window — the date and what the date does there, the
-  title, the subtitle, the credit's two lines (`C15`). *Comes to:* `K1` holds.
+  title, the subtitle, the credit's two lines (`C15`) — and what the camera does in it
+  (`C28`). *Comes to:* `K1` holds.
 - **T1.2** `/index.html` mounts the five compositions by their paths into this stage's folder, in
   the stack's order, and every layer reads `film/timing.js`. *Comes to:* `K2` holds; a change to one row
   moves every layer's frames.
@@ -138,6 +139,8 @@ sheets lie in its folder. Sheets are taken with
   the ride between stations, slot 2's still frame and slot 3's push to ×1.42. *Comes to:* `K3`
   holds; the camera's numbers are rows.
 - **T5.3** A frame sought on its own equals the same frame after its neighbours.
+
+**Status.** Done — L12 (T5.1, T5.2), L13 (T5.3).
 
 ### T6 · The device slot
 

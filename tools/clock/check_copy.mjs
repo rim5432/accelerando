@@ -13,6 +13,7 @@ const text = readFileSync(new URL("../../STORYBOARD.md", import.meta.url), "utf8
 );
 const blocks = text.split(/^## Frame /m).slice(1);
 const faults = [];
+const CAMERA = ["warp", "creep", "push", "slide"];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 if (blocks.length !== NODES.length) faults.push(`${blocks.length} blocks, ${NODES.length} nodes`);
@@ -47,7 +48,22 @@ NODES.forEach((n, i) => {
     lines: typed ? [typed[1], typed[2]] : null,
   };
   held = copy.date;
-  const table = Object.fromEntries(Object.keys(copy).map((k) => [k, n[k]]));
+  // What the camera does: the forms the generator reads, read again here.
+  const cameraLine = (lines.find((l) => l.startsWith("- camera:")) ?? "")
+    .slice("- camera:".length)
+    .trim();
+  const rate = cameraLine.match(/push of ([−-]\d+(?:\.\d+)?) %\/s/);
+  const push = cameraLine.match(/push (?:of|to) ×(\d+(?:\.\d+)?)(?!\d)/);
+  Object.assign(copy, {
+    warp: /\bwarp in\b/.test(cameraLine) || null,
+    creep: rate ? +rate[1].replace("−", "-") : null,
+    push: push ? +push[1] : null,
+    slide: /\bslide\b/.test(cameraLine) || null,
+  });
+  const camera = n.camera ?? {};
+  const table = Object.fromEntries(
+    Object.keys(copy).map((k) => [k, CAMERA.includes(k) ? (camera[k] ?? null) : n[k]]),
+  );
   const differs = Object.keys(copy).filter((k) => !same(copy[k], table[k]));
   if (differs.length)
     faults.push(

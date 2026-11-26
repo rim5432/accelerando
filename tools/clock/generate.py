@@ -1,7 +1,8 @@
 """The film's clock: the one timing table every layer reads, generated.
 
-Reads the design's nodes from STORYBOARD.md — each block's claim: what the HUD reads in it — and
-the clock's constants from the constants below, and writes
+Reads the design's nodes from STORYBOARD.md — each block's claim, what the HUD reads in it, and its
+camera line, what the camera does in it — and the clock's constants from the constants below, and
+writes
 
     film/timing.js          the table: the module every layer imports
     tools/clock/timing.json  the same table, for the Python tools
@@ -115,6 +116,28 @@ def parse_claim(claim: str, lines: list[str]) -> dict:
     return hud
 
 
+def parse_camera(line: str) -> dict:
+    """What the camera does in the window, as far as the grammar is built: a warp in, a hold's creep
+    (percent a second) or push (the magnification it reaches), and a slide. The other moves a line
+    names are read by the stage that builds the node."""
+    camera = {}
+    if re.search(r"\bwarp in\b", line):
+        camera["warp"] = True
+    if m := re.search(r"push of ([−-]\d+(?:\.\d+)?) %/s", line):
+        camera["creep"] = number(m[1])
+    if m := re.search(r"push (?:of|to) ×(\d+(?:\.\d+)?)(?!\d)", line):
+        camera["push"] = number(m[1])
+    if re.search(r"\bslide\b", line):
+        camera["slide"] = True
+    return camera
+
+
+def number(digits: str) -> float | int:
+    """A number as the storyboard writes it: its minus may be the typographic one."""
+    value = float(digits.replace("−", "-"))
+    return int(value) if value.is_integer() else value
+
+
 def year_of(date: str) -> float | None:
     """The date's place in years; a range takes its first day; no date is None."""
     m = re.match(r"(\d{4})(?:\.(\d{2}))?", date)
@@ -138,9 +161,13 @@ def read_storyboard() -> list[dict]:
         if claim is None:
             raise SystemExit(f"block {slot} has no claim line")
         hud = parse_claim(claim[len("- claim:") :].strip(), lines)
+        camera = next((line for line in lines if line.startswith("- camera:")), None)
+        if camera is None:
+            raise SystemExit(f"block {slot} has no camera line")
+        moves = parse_camera(camera[len("- camera:") :].strip())
         if hud["date"] == HELD:
             hud["date"] = nodes[-1]["hud"]["date"]
-        nodes.append({"slot": slot, "name": head.group(2).strip(), "hud": hud})
+        nodes.append({"slot": slot, "name": head.group(2).strip(), "hud": hud, "camera": moves or None})
     return nodes
 
 
@@ -224,7 +251,9 @@ def table_js(t: dict) -> str:
 // its date's density on the design's curve, in whole pulses at a floor, at the least speed that
 // fills the frames the reserves leave; the reserves are the design's (stage2/C10). A node's u is
 // its date's place on the curve, 0 at the base year and 1 a span later; `change` holds the five
-// steps of the node change in frames, for the nodes that take the standard one.
+// steps of the node change in frames, for the nodes that take the standard one. A node's `camera` is
+// what its block's camera line says of the moves the film has built — `warp`, `creep` in percent a
+// second, `push` to a magnification, `slide` — and null where it says none of them.
 //
 // A node's `date` is what the year shows at its window's first frame — held from the last dated claim
 // where the claim brings none — and `dateTo`, with it, what it rolls or is typed to; `dateAt` is the
@@ -243,10 +272,14 @@ export const NODES = [
         c = n["change"]
         change_txt = "null" if c is None else "{ clear: %d, clearEnd: %d, decode: %d, arrive: %d, focusEnd: %d }" % (
             c["clear"], c["clearEnd"], c["decode"], c["arrive"], c["focusEnd"])
+        camera_txt = "null" if n["camera"] is None else "{ %s }" % ", ".join(
+            f"{k}: {js(v)}" for k, v in n["camera"].items()
+        )
         out += (
             f'  {{ slot: {n["slot"]}, id: {js(n["id"])}, kind: {js(n["kind"])}, f0: {n["f0"]}, f1: {n["f1"]}, u: {n["u"]}, at: {n["at"]},\n'
             f'    name: {js(n["name"])}, date: {js(n["date"])}, dateTo: {js(n["dateTo"])}, dateAt: {js(n["dateAt"])},\n'
-            f'    title: {js(n["title"])}, sub: {js(n["sub"])}, lines: {js(n["lines"])}, change: {change_txt} }},\n'
+            f'    title: {js(n["title"])}, sub: {js(n["sub"])}, lines: {js(n["lines"])}, change: {change_txt},\n'
+            f'    camera: {camera_txt} }},\n'
         )
     out += "];\n\nexport const GATES = [\n"
     for g in t["gates"]:
