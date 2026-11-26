@@ -181,7 +181,8 @@ Measured, from `../03_motion/`.
 - **Scene lengths are whole pulses of the bed.** Why a scene gets the pulses it does follows no
   rule found yet ([`axis.md`](axis.md)).
 - **The camera mostly holds.** About a dozen real moves in 91 s, most of them vertical lifts and
-  drops at 230–900 px/s. Between most scenes the star dots do not move.
+  drops at 230–900 px/s. Between most scenes the star dots do not move — the sky is at infinity, so
+  the ride does not show in it.
 - **The beam's head parks.** It sits on a point of the device for most of every scene. It is
   tracked in 1,716 of the 2,739 frames, in 56 stretches; its longest absences are 57.1–64.7 (the
   world, the flash, the fall), 69.5–73.4 (the particle cloud) and 51.4–55.0 (the spheres).
