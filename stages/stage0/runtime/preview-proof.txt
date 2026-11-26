@@ -1,0 +1,110 @@
+Stage 0 · preview transcript — receipt for runtime/log.md · L55 (2026-11-26).
+Verbatim commands and printed output of the real preview run on this machine; the blocks below
+are copied from the run's proof record, not retyped from memory. The persisted Studio log
+(C:\Users\35247\AppData\Local\hyperframes\previews\08941a33988aec77.log, 1,574 B) corroborates
+port 3002 and the six non-fatal thumbnail warnings. Every shell began
+`Set-Location D:\myhyperframes\accelerando; . .\tools\env.ps1`.
+
+1. Pre-flight: render in progress?
+   Get-CimInstance Win32_Process filtered for node.exe / command line hyperframes|render: no node
+   child matched. `.hyperframes/render-outputs-lock` and `.hyperframes/video-state-lock` are empty
+   directories; no fresh lock file. No render was running.
+
+2. `preview --status` (before starting)
+   Command:
+   -----
+   npx --yes hyperframes@0.9.94 preview --status
+   -----
+   Stdout:
+   -----
+  No background preview is running for D:\myhyperframes\accelerando
+   -----
+
+3. Start our own preview
+   Command:
+   -----
+   npx --yes hyperframes@0.9.94 preview --background --no-open
+   -----
+   Wall time to answer: 6,862 ms (Stopwatch around the command).
+   Stdout/stderr:
+   -----
+T  hyperframes preview
+
+  Project   accelerando
+  Studio    http://localhost:3002/#project/accelerando
+  Server    http://localhost:3002
+  Desktop   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?os=windows&src=cli
+
+  Running in the background. Log: C:\Users\35247\AppData\Local\hyperframes\previews\08941a33988aec77.log
+  Changes reload automatically in the studio.
+
+  Stop with: hyperframes preview "D:\myhyperframes\accelerando" --stop
+   -----
+
+4. `preview --status` again, then the HTTP proof
+   Command:
+   -----
+   npx --yes hyperframes@0.9.94 preview --status
+   -----
+   Stdout:
+   -----
+  Project   accelerando
+  Studio    http://127.0.0.1:3002/#project/accelerando
+  Server    http://127.0.0.1:3002
+  Desktop   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?os=windows&src=cli
+
+  Background preview running (PID 43588).
+  Log: C:\Users\35247\AppData\Local\hyperframes\previews\08941a33988aec77.log
+   -----
+
+   Listener corroborated off the process table:
+   - `Get-NetTCPConnection -LocalPort 3002 -State Listen` → `127.0.0.1 : 3002`, OwningProcess 43588.
+   - PID 43588: `node.exe`, command line
+     `"C:\Program Files\nodejs\node.exe" D:\myhyperframes\node_modules\hyperframes\bin\hyperframes.mjs preview --foreground --no-open --force-new`;
+     parent PID 26188 (the `npx` shim), which exited after detaching.
+
+   HTTP proof (no browser launched):
+   Command:
+   -----
+   Invoke-WebRequest -Uri "http://localhost:3002" -UseBasicParsing -TimeoutSec 20
+   -----
+   Result: StatusCode 200, Content-Length 1,314, Content-Type: text/html; charset=UTF-8.
+   Re-fetched once after the interrupted step: still 200, 1,314 B.
+
+5. Stop only what we started
+   The CLI printed its own stop form, so that form was used.
+   Command:
+   -----
+   npx --yes hyperframes@0.9.94 preview "D:\myhyperframes\accelerando" --stop
+   -----
+   Stdout:
+   -----
+  Stopped background preview D:\myhyperframes\accelerando
+   -----
+
+   Final confirmation:
+   Command:
+   -----
+   npx --yes hyperframes@0.9.94 preview --status
+   -----
+   Stdout:
+   -----
+  No background preview is running for D:\myhyperframes\accelerando
+   -----
+
+   - PID 43588: gone (`Get-CimInstance Win32_Process -Filter "ProcessId=43588"` → no record).
+   - Port 3002: not listening; sweep of 3000–3010 shows no listener; no `node.exe` with
+     `hyperframes`/`preview` on the command line remains. Nothing else was killed.
+
+6. Non-fatal warnings (persisted Studio log, repeated six times)
+   -----
+[Studio] Thumbnail generation failed: Cannot access 'Ei' before initialization
+[Studio] Thumbnail generation failed: Cannot access 'Ei' before initialization
+[Studio] Thumbnail generation failed: Cannot access 'Ei' before initialization
+[Studio] Thumbnail generation failed: Cannot access 'Ei' before initialization
+[Studio] Thumbnail generation failed: Cannot access 'Ei' before initialization
+[Studio] Thumbnail generation failed: Cannot access 'Ei' before initialization
+   -----
+
+   Studio-side thumbnail generation failure, non-fatal: the server still bound 127.0.0.1:3002
+   and answered the root with HTTP 200, 1,314 B.
