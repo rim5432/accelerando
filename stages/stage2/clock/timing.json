@@ -1,0 +1,438 @@
+{
+  "film": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 2739,
+    "duration": 91.3
+  },
+  "clock": {
+    "k": 0.021541,
+    "span": 76.75,
+    "base": 1950,
+    "r": 3.5,
+    "speed": 2.165221,
+    "floor": 5,
+    "pulse": 16,
+    "bar": 64
+  },
+  "change": {
+    "clear": 0,
+    "clearFor": 4,
+    "decode": 8,
+    "arrive": 16,
+    "focusFor": 5
+  },
+  "nodes": [
+    {
+      "slot": 0,
+      "name": "World",
+      "date": "",
+      "title": "",
+      "sub": "",
+      "id": "s00",
+      "kind": "reserve",
+      "f0": 0,
+      "f1": 64,
+      "at": 2026.75,
+      "u": 1.0,
+      "change": null
+    },
+    {
+      "slot": 1,
+      "name": "Rewind",
+      "date": "",
+      "title": "",
+      "sub": "",
+      "id": "s01",
+      "kind": "reserve",
+      "f0": 64,
+      "f1": 112,
+      "at": 1950.0,
+      "u": 0.0,
+      "change": null
+    },
+    {
+      "slot": 2,
+      "name": "Perceptron",
+      "date": "1958",
+      "title": "Perceptron",
+      "sub": "Failed guesses correct its weights until it sorts.",
+      "id": "s02",
+      "kind": "reserve",
+      "f0": 112,
+      "f1": 224,
+      "at": 1958.0,
+      "u": 0.044523,
+      "change": {
+        "clear": 112,
+        "clearEnd": 116,
+        "decode": 120,
+        "arrive": 128,
+        "focusEnd": 133
+      }
+    },
+    {
+      "slot": 3,
+      "name": "Deep Blue",
+      "date": "1997",
+      "title": "Deep Blue",
+      "sub": "Beats the reigning world champion, 3.5 to 2.5.",
+      "id": "s03",
+      "kind": "free",
+      "f0": 224,
+      "f1": 304,
+      "at": 1997.0,
+      "u": 0.414833,
+      "change": {
+        "clear": 224,
+        "clearEnd": 228,
+        "decode": 232,
+        "arrive": 240,
+        "focusEnd": 245
+      }
+    },
+    {
+      "slot": 4,
+      "name": "AlexNet",
+      "date": "2012",
+      "title": "AlexNet",
+      "sub": "15.3% top-5 error against 26.2% for classical.",
+      "id": "s04",
+      "kind": "free",
+      "f0": 304,
+      "f1": 400,
+      "at": 2012.0,
+      "u": 0.663359,
+      "change": {
+        "clear": 304,
+        "clearEnd": 308,
+        "decode": 312,
+        "arrive": 320,
+        "focusEnd": 325
+      }
+    },
+    {
+      "slot": 5,
+      "name": "AlphaGo",
+      "date": "2016",
+      "title": "AlphaGo",
+      "sub": "Beats Lee Sedol four to one in Seoul.",
+      "id": "s05",
+      "kind": "free",
+      "f0": 400,
+      "f1": 496,
+      "at": 2016.0,
+      "u": 0.744354,
+      "change": {
+        "clear": 400,
+        "clearEnd": 404,
+        "decode": 408,
+        "arrive": 416,
+        "focusEnd": 421
+      }
+    },
+    {
+      "slot": 6,
+      "name": "Transformer",
+      "date": "2017",
+      "title": "Transformer",
+      "sub": "No recurrence; words related by attention alone.",
+      "id": "s06",
+      "kind": "free",
+      "f0": 496,
+      "f1": 608,
+      "at": 2017.0,
+      "u": 0.765717,
+      "change": {
+        "clear": 496,
+        "clearEnd": 500,
+        "decode": 504,
+        "arrive": 512,
+        "focusEnd": 517
+      }
+    },
+    {
+      "slot": 7,
+      "name": "GPT-3",
+      "date": "2020",
+      "title": "GPT-3",
+      "sub": "175B parameters; few-shot skill arrives with scale.",
+      "id": "s07",
+      "kind": "free",
+      "f0": 608,
+      "f1": 720,
+      "at": 2020.0,
+      "u": 0.832638,
+      "change": {
+        "clear": 608,
+        "clearEnd": 612,
+        "decode": 616,
+        "arrive": 624,
+        "focusEnd": 629
+      }
+    },
+    {
+      "slot": 8,
+      "name": "ChatGPT",
+      "date": "2022.11",
+      "title": "ChatGPT",
+      "sub": "A chat window puts the model in anyone's hands.",
+      "id": "s08",
+      "kind": "free",
+      "f0": 720,
+      "f1": 848,
+      "at": 2022.916667,
+      "u": 0.90198,
+      "change": {
+        "clear": 720,
+        "clearEnd": 724,
+        "decode": 728,
+        "arrive": 736,
+        "focusEnd": 741
+      }
+    },
+    {
+      "slot": 9,
+      "name": "Aurora",
+      "date": "2023",
+      "title": "Aurora",
+      "sub": "63,744 accelerators in 166 racks, 10,624 nodes.",
+      "id": "s09",
+      "kind": "free",
+      "f0": 848,
+      "f1": 976,
+      "at": 2023.0,
+      "u": 0.904026,
+      "change": {
+        "clear": 848,
+        "clearEnd": 852,
+        "decode": 856,
+        "arrive": 864,
+        "focusEnd": 869
+      }
+    },
+    {
+      "slot": 10,
+      "name": "AlphaFold",
+      "date": "2024.10",
+      "title": "AlphaFold",
+      "sub": "Chemistry Nobel for predicted protein structures.",
+      "id": "s10",
+      "kind": "free",
+      "f0": 976,
+      "f1": 1120,
+      "at": 2024.833333,
+      "u": 0.949979,
+      "change": {
+        "clear": 976,
+        "clearEnd": 980,
+        "decode": 984,
+        "arrive": 992,
+        "focusEnd": 997
+      }
+    },
+    {
+      "slot": 11,
+      "name": "DeepSeek-R1",
+      "date": "2025.01",
+      "title": "DeepSeek-R1",
+      "sub": "A long chain of reasoning before it answers.",
+      "id": "s11",
+      "kind": "free",
+      "f0": 1120,
+      "f1": 1264,
+      "at": 2025.083333,
+      "u": 0.956387,
+      "change": {
+        "clear": 1120,
+        "clearEnd": 1124,
+        "decode": 1128,
+        "arrive": 1136,
+        "focusEnd": 1141
+      }
+    },
+    {
+      "slot": 12,
+      "name": "IMO 2025",
+      "date": "2025.07",
+      "title": "IMO 2025",
+      "sub": "IMO graders: 35 of 42 points, gold-medal level.",
+      "id": "s12",
+      "kind": "free",
+      "f0": 1264,
+      "f1": 1408,
+      "at": 2025.583333,
+      "u": 0.969307,
+      "change": {
+        "clear": 1264,
+        "clearEnd": 1268,
+        "decode": 1272,
+        "arrive": 1280,
+        "focusEnd": 1285
+      }
+    },
+    {
+      "slot": 13,
+      "name": "GR00T N1.7",
+      "date": "2026.04",
+      "title": "GR00T N1.7",
+      "sub": "A 3B model turns video and words into motion.",
+      "id": "s13",
+      "kind": "free",
+      "f0": 1408,
+      "f1": 1568,
+      "at": 2026.333333,
+      "u": 0.988949,
+      "change": {
+        "clear": 1408,
+        "clearEnd": 1412,
+        "decode": 1416,
+        "arrive": 1424,
+        "focusEnd": 1429
+      }
+    },
+    {
+      "slot": 14,
+      "name": "Mythos 5",
+      "date": "2026.06",
+      "title": "Mythos 5",
+      "sub": "Unaided, candidates for 9 of 14 drug targets.",
+      "id": "s14",
+      "kind": "free",
+      "f0": 1568,
+      "f1": 1728,
+      "at": 2026.5,
+      "u": 0.993358,
+      "change": {
+        "clear": 1568,
+        "clearEnd": 1572,
+        "decode": 1576,
+        "arrive": 1584,
+        "focusEnd": 1589
+      }
+    },
+    {
+      "slot": 15,
+      "name": "One Prompt",
+      "date": "2026.06",
+      "title": "One Prompt",
+      "sub": "A builder's demo; a playable world in minutes.",
+      "id": "s15",
+      "kind": "free",
+      "f0": 1728,
+      "f1": 1888,
+      "at": 2026.5,
+      "u": 0.993358,
+      "change": {
+        "clear": 1728,
+        "clearEnd": 1732,
+        "decode": 1736,
+        "arrive": 1744,
+        "focusEnd": 1749
+      }
+    },
+    {
+      "slot": 16,
+      "name": "The white gate",
+      "date": "",
+      "title": "",
+      "sub": "",
+      "id": "s16",
+      "kind": "free",
+      "f0": 1888,
+      "f1": 2048,
+      "at": 2026.5,
+      "u": 0.993358,
+      "change": null
+    },
+    {
+      "slot": 17,
+      "name": "The fall to black",
+      "date": "",
+      "title": "",
+      "sub": "",
+      "id": "s17",
+      "kind": "free",
+      "f0": 2048,
+      "f1": 2208,
+      "at": 2026.5,
+      "u": 0.993358,
+      "change": null
+    },
+    {
+      "slot": 18,
+      "name": "Navier–Stokes",
+      "date": "2026.09.01 → 09.08",
+      "title": "Navier–Stokes",
+      "sub": "10,000 agents, 88 hours; unconfirmed, disputed.",
+      "id": "s18",
+      "kind": "reserve",
+      "f0": 2208,
+      "f1": 2432,
+      "at": 2026.75,
+      "u": 1.0,
+      "change": null
+    },
+    {
+      "slot": 19,
+      "name": "The credit",
+      "date": "",
+      "title": "",
+      "sub": "",
+      "id": "s19",
+      "kind": "reserve",
+      "f0": 2432,
+      "f1": 2528,
+      "at": 2026.75,
+      "u": 1.0,
+      "change": null
+    },
+    {
+      "slot": 20,
+      "name": "The reveal",
+      "date": "",
+      "title": "",
+      "sub": "",
+      "id": "s20",
+      "kind": "reserve",
+      "f0": 2528,
+      "f1": 2688,
+      "at": 2026.75,
+      "u": 1.0,
+      "change": null
+    },
+    {
+      "slot": 21,
+      "name": "The loop",
+      "date": "",
+      "title": "",
+      "sub": "",
+      "id": "s21",
+      "kind": "reserve",
+      "f0": 2688,
+      "f1": 2739,
+      "at": 2026.75,
+      "u": 1.0,
+      "change": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "g01",
+      "kind": "white",
+      "f0": 2039,
+      "f1": 2048
+    },
+    {
+      "id": "g02",
+      "kind": "black",
+      "f0": 2196,
+      "f1": 2208
+    }
+  ],
+  "hudExit": {
+    "f0": 2528,
+    "f1": 2549
+  }
+}

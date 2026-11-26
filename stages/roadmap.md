@@ -34,9 +34,9 @@ What the order was cut by. Three things in the film decided it
 | [0 · Tech init](stage0/design/plan.md) | Can this stack do it, and at what cost? | Pre-production: the technical tests | none — the stack |
 | [1 · Design](stage1/design/plan.md) | What is our film, and why? | Development, and the creative side of pre-production: the script, the storyboard, the schedule | all 22, as text |
 | [2 · The slice](stage2/design/plan.md) | Does the grammar hold? | The pilot: one stretch finished at final quality before the rest is made | 2–3 · 6.400 s |
-| [3 · Our games](stage3/design/plan.md) | Does each node stand? | Production: an act shot whole | 2–5 · 13.333 s, building 4–5 |
+| [3 · Our games](stage3/design/plan.md) | Does each node stand? | Production: an act shot whole | 2–5 · 12.800 s, building 4–5 |
 | [4 · The field](stage4/design/plan.md) | Does each node stand? | Production: an act shot whole | 6–10 · 20.800 s |
-| [5 · The proof](stage5/design/plan.md) | Does each node stand? | Production: an act shot whole | 11–18 · 43.200 s |
+| [5 · The proof](stage5/design/plan.md) | Does each node stand? | Production: an act shot whole | 11–18 · 43.733 s |
 | [6 · The frame](stage6/design/plan.md) | Are the beginning and the end one object? | The opening and closing sequences | 0, 1, 19–21 · 13.966 s |
 | [7 · The seams](stage7/design/plan.md) | Is the whole film one shot? | The joins a traditional film makes in the edit | all, at their boundaries |
 | [8 · Polish](stage8/design/plan.md) | Where is it still weak? | The fine cut | all |

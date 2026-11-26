@@ -64,7 +64,7 @@ layer, and what belongs to no one node is a task by itself. What stands now:
 
 ## The act's nodes
 
-Slots 2–5, 13.3 s of the film's 91.3. Slots 2–3 are the slice's; this stage builds slots 4–5 in
+Slots 2–5, 12.8 s of the film's 91.3. Slots 2–3 are the slice's; this stage builds slots 4–5 in
 one batch. Its stack is lit solids.
 
 | Slot | Window | Date · Title | The claim | The device and the verb | The camera |
@@ -72,7 +72,7 @@ one batch. Its stack is lit solids.
 | 2 | 112–224 · 112 f | 1958 · "Perceptron" | "Failed guesses correct its weights until it sorts." | A grid slab, two ring-node clusters; verb *fire* | Still, mid |
 | 3 | 224–304 · 80 f | 1997 · "Deep Blue" | "Beats the reigning world champion, 3.5 to 2.5." | A chessboard, a white move ring; verb *move* | Push to ×1.42, then slide along the board |
 | 4 | 304–400 · 96 f | 2012 · "AlexNet" | "15.3% top-5 error against 26.2% for classical." | A halftone cat, feature cubes, class bars; verb *classify* | A lift, then a reverse |
-| 5 | 400–512 · 112 f | 2016 · "AlphaGo" | "Beats Lee Sedol four to one in Seoul." | A Go board; a ring at move 37, staging in the block; stones played | A dive with a roll; a skim between the stones; a hold; a rise |
+| 5 | 400–496 · 96 f | 2016 · "AlphaGo" | "Beats Lee Sedol four to one in Seoul." | A Go board; a ring at move 37, staging in the block; stones played | A dive with a roll; a skim between the stones; a hold; a rise |
 
 This stage builds the act in one batch, slots 4–5, on the lit-solid stack; slots 2–3 are the slice,
 carried over as they stand.

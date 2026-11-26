@@ -14,6 +14,9 @@ renders/
 stages/**/runtime/
 .zwork-*
 
+# Generated: the film's clock writes it (stages/stage2/clock/generate.py)
+stages/stage2/timing.js
+
 # Written by npm
 node_modules/
 package-lock.json

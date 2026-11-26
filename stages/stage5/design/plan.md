@@ -62,18 +62,18 @@ island is this task's, before any node's.
 
 ## The act's nodes
 
-Slots 11–18, 43.2 s of the film's 91.3, in four batches. Its stack is wireframe, particles and
+Slots 11–18, 43.7 s of the film's 91.3, in four batches. Its stack is wireframe, particles and
 voxels.
 
 | Slot | Window | Date · Title | The claim | The device and the verb | The camera |
 |---|---|---|---|---|---|
-| 11 | 1136–1280 · 144 f | 2025.01 · "DeepSeek-R1" | "A long chain of reasoning before it answers." | A search tree, one bright path; verb *search* | A pull-back, a punch, a glide, a hold |
-| 12 | 1280–1424 · 144 f | 2025.07 · "IMO 2025" | "IMO graders: 35 of 42 points, gold-medal level." | A beam-drawn plane figure, points A–P as staging; verb *prove* | A hold with a very slow push (×1.13) |
-| 13 | 1424–1584 · 160 f | 2026.04 · "GR00T N1.7" | "A 3B model turns video and words into motion." | Parts assembling into a body; verb *build* | A hold; a glide; pushes in |
-| 14 | 1584–1744 · 160 f | 2026.06 · "Mythos 5" | "Unaided, candidates for 9 of 14 drug targets." | A cloud of candidates condensing onto one site; verb *precipitate* | A glide with a roll; a dive onto the site |
-| 15 | 1744–1904 · 160 f | 2026.06 · "One Prompt" | "A builder's demo; a playable world in minutes." | A voxel world, climbed to top-down; the typed prompt "Make me a Minecraft clone."; verb *generate* | A fly-through; a climb; the world from above |
-| 16 | 1904–2064 · 160 f | 2026.06 · — | No copy; the year holds. | The disc blows out to white; the gate holds the last 9 frames | None |
-| 17 | 2064–2208 · 144 f | 2026.06 → 09 · — | No copy; the year holds. | A whip with roll past the receding disc into black; the gate holds the last 12 frames | A whip with a roll, in three swings |
+| 11 | 1120–1264 · 144 f | 2025.01 · "DeepSeek-R1" | "A long chain of reasoning before it answers." | A search tree, one bright path; verb *search* | A pull-back, a punch, a glide, a hold |
+| 12 | 1264–1408 · 144 f | 2025.07 · "IMO 2025" | "IMO graders: 35 of 42 points, gold-medal level." | A beam-drawn plane figure, points A–P as staging; verb *prove* | A hold with a very slow push (×1.13) |
+| 13 | 1408–1568 · 160 f | 2026.04 · "GR00T N1.7" | "A 3B model turns video and words into motion." | Parts assembling into a body; verb *build* | A hold; a glide; pushes in |
+| 14 | 1568–1728 · 160 f | 2026.06 · "Mythos 5" | "Unaided, candidates for 9 of 14 drug targets." | A cloud of candidates condensing onto one site; verb *precipitate* | A glide with a roll; a dive onto the site |
+| 15 | 1728–1888 · 160 f | 2026.06 · "One Prompt" | "A builder's demo; a playable world in minutes." | A voxel world, climbed to top-down; the typed prompt "Make me a Minecraft clone."; verb *generate* | A fly-through; a climb; the world from above |
+| 16 | 1888–2048 · 160 f | 2026.06 · — | No copy; the year holds. | The disc blows out to white; the gate holds the last 9 frames | None |
+| 17 | 2048–2208 · 160 f | 2026.06 → 09 · — | No copy; the year holds. | A whip with roll past the receding disc into black; the gate holds the last 12 frames | A whip with a roll, in three swings |
 | 18 | 2208–2432 · 224 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a particle cloud, an orb, terrain; verb *prove* | A hold; a sideways track; a pull-back down the beam (×0.42) |
 
 The act is built in four batches, in time order: 11–12 line, tree and figure; 13 the wireframe

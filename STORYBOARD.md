@@ -7,25 +7,25 @@ audience: people who argue about how fast AI is moving
 mode: collaborative
 
 acts:
-  - Our games · slots 2–5 · frames 112–512 · 13.333 s
-  - The field · slots 6–10 · frames 512–1136 · 20.800 s
-  - The proof · slots 11–18 · frames 1136–2432 · 43.200 s
+  - Our games · slots 2–5 · frames 112–496 · 12.800 s
+  - The field · slots 6–10 · frames 496–1120 · 20.800 s
+  - The proof · slots 11–18 · frames 1120–2432 · 43.733 s
   - Frame · slots 0, 1, 19–21 · frames 0–112, 2432–2739 · 3.733 s + 10.233 s
 
 clock:
   fps: 30
   frames: 2739
   seconds: 91.3000
-  curve: {K: 0.021541, span: 76.75, form: "x(u) = (e^(Ku) − 1) / (e^(K·span) − 1)", anchor: "1990 at x = 0.30"}
+  curve: {K: 0.021541, span: 76.75, form: "x(u) = (e^(Ku) − 1) / (e^(K·span) − 1)", anchor: "1990 at x = 0.32"}
   density: {form: "rho = 1 + R·x^2", R: 3.5, p: 2}
   grid: {bpm: 112.5, pulse_frames: 16, bar_frames: 64, phase: 0}
   quantise: whole pulses, floor 5
   residuals: {frames: 0, seconds: 0.0000}
-  windows_frames: [64, 48, 112, 80, 96, 112, 96, 128, 128, 128, 144, 144, 144, 160, 160, 160, 160, 144, 224, 96, 160, 51]
+  windows_frames: [64, 48, 112, 80, 96, 96, 112, 112, 128, 128, 144, 144, 144, 160, 160, 160, 160, 160, 224, 96, 160, 51]
   reserves: {0: 64, 1: 48, 2: 112, 18: 224, 19: 96, 20: 160, 21: 51}
 
 gates:
-  - {id: g01, kind: white, slot: 16, frames: "2055–2063 (last 9)", colour: paper}
+  - {id: g01, kind: white, slot: 16, frames: "2039–2047 (last 9)", colour: paper}
   - {id: g02, kind: black, slot: 17, frames: "2196–2207 (last 12)", colour: dip}
   - {id: g03, kind: hud-fade, slot: 20, frames: "2528–2548 (first 21)", action: "year and both lines leave"}
 
@@ -139,7 +139,7 @@ it is the news only against what came before.
 
 - status: outline
 - scene: A Go board with stones played one after another, a ring blooming from one of them
-- window: 400–512 (112 f, 3.733 s) · 13.333–17.067 s
+- window: 400–496 (96 f, 3.200 s) · 13.333–16.533 s
 - mark: changed
 - claim: 2016 · "AlphaGo" · "Beats Lee Sedol four to one in Seoul."
 - device: Go board, the ring at move 37
@@ -156,7 +156,7 @@ because a board seen from above is a map, not a game.
 
 - status: outline
 - scene: A lattice dome woven by the beam, the paper's title on a plane
-- window: 512–608 (96 f, 3.200 s) · 17.067–20.267 s
+- window: 496–608 (112 f, 3.733 s) · 16.533–20.267 s
 - mark: changed
 - claim: 2017 · "Transformer" · "No recurrence; words related by attention alone."
 - device: lattice dome, its outline drawn first, then the shell woven in
@@ -172,7 +172,7 @@ title hangs as signage — the paper's words, quoted as the paper's.
 
 - status: outline
 - scene: A tall hollow column, an open ring climbing it, rain throughout
-- window: 608–736 (128 f, 4.267 s) · 20.267–24.533 s
+- window: 608–720 (112 f, 3.733 s) · 20.267–24.000 s
 - mark: changed
 - claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
 - device: hollow column, open ring
@@ -188,7 +188,7 @@ in less time, and the film does not have to pretend a walk is data.
 
 - status: outline
 - scene: A chat panel scaling in, a question typed into its input field
-- window: 736–864 (128 f, 4.267 s) · 24.533–28.800 s
+- window: 720–848 (128 f, 4.267 s) · 24.000–28.267 s
 - mark: changed
 - claim: 2022.11 · "ChatGPT" · "A chat window puts the model in anyone's hands."
 - device: typed panel; in the world the question "Why is this happening so fast?"
@@ -204,7 +204,7 @@ visitors, so it stays in the world, attributed, and the copy says what the windo
 
 - status: outline
 - scene: Racks ringing a dust core, the camera locked inside the ring
-- window: 864–992 (128 f, 4.267 s) · 28.800–33.067 s
+- window: 848–976 (128 f, 4.267 s) · 28.267–32.533 s
 - mark: replaced
 - claim: 2023 · "Aurora" · "63,744 accelerators in 166 racks, 10,624 nodes."
 - device: racks around a dust core, seen from inside
@@ -221,7 +221,7 @@ counts are the claim.
 
 - status: outline
 - scene: A chain of strands that folds by itself
-- window: 992–1136 (144 f, 4.800 s) · 33.067–37.867 s
+- window: 976–1120 (144 f, 4.800 s) · 32.533–37.333 s
 - mark: changed
 - claim: 2024.10 · "AlphaFold" · "Chemistry Nobel for predicted protein structures."
 - device: a chain that folds, then a tangle that drops out
@@ -237,7 +237,7 @@ not. The fold is the picture doing the work the copy does not describe.
 
 - status: outline
 - scene: A search tree growing outward, one path lit
-- window: 1136–1280 (144 f, 4.800 s) · 37.867–42.667 s
+- window: 1120–1264 (144 f, 4.800 s) · 37.333–42.133 s
 - mark: changed
 - claim: 2025.01 · "DeepSeek-R1" · "A long chain of reasoning before it answers."
 - device: search tree, one bright path
@@ -253,7 +253,7 @@ one line, and the tree is the picture of the line: a path taken, not a room expl
 
 - status: outline
 - scene: A plane figure drawn by the beam, points A–P, a hold
-- window: 1280–1424 (144 f, 4.800 s) · 42.667–47.467 s
+- window: 1264–1408 (144 f, 4.800 s) · 42.133–46.933 s
 - mark: changed
 - claim: 2025.07 · "IMO 2025" · "IMO graders: 35 of 42 points, gold-medal level."
 - device: beam-drawn plane figure, points A–P as staging
@@ -269,7 +269,7 @@ opened, so it is the number in the copy. The page carries no date; the HUD claim
 
 - status: outline
 - scene: Parts assembling into a body, in steps, then a glide across it
-- window: 1424–1584 (160 f, 5.333 s) · 47.467–52.800 s
+- window: 1408–1568 (160 f, 5.333 s) · 46.933–52.267 s
 - mark: replaced
 - claim: 2026.04 · "GR00T N1.7" · "A 3B model turns video and words into motion."
 - device: parts assembling into a body
@@ -286,7 +286,7 @@ turns video and words into motion, on 20,854 hours of it.
 
 - status: outline
 - scene: A cloud of candidates, condensing onto one site, the sky turning dusky
-- window: 1584–1744 (160 f, 5.333 s) · 52.800–58.133 s
+- window: 1568–1728 (160 f, 5.333 s) · 52.267–57.600 s
 - mark: replaced
 - claim: 2026.06 · "Mythos 5" · "Unaided, candidates for 9 of 14 drug targets."
 - device: a cloud of candidates condensing onto one site, then a ring where it lands
@@ -303,7 +303,7 @@ reported: nine of fourteen targets, unaided.
 
 - status: outline
 - scene: A prompt typed at the head, then a low fly-through of the world it made
-- window: 1744–1904 (160 f, 5.333 s) · 58.133–63.467 s
+- window: 1728–1888 (160 f, 5.333 s) · 57.600–62.933 s
 - mark: changed
 - claim: 2026.06 · "One Prompt" · "A builder's demo; a playable world in minutes."
 - device: voxel world; in the world the typed prompt "Make me a Minecraft clone."
@@ -320,7 +320,7 @@ showing.
 
 - status: outline
 - scene: The disc blows out to white; the frame holds white
-- window: 1904–2064 (160 f, 5.333 s) · 63.467–68.800 s
+- window: 1888–2048 (160 f, 5.333 s) · 62.933–68.267 s
 - mark: kept
 - claim: No copy. The year holds 2026.06.
 - device: the disc, blown out; the gate layer
@@ -336,7 +336,7 @@ white is 1.12:1 and the film would rather cover the date than print it illegibly
 
 - status: outline
 - scene: A whip with roll past the receding disc, into black, then a hold on black with the year typed
-- window: 2064–2208 (144 f, 4.800 s) · 68.800–73.600 s
+- window: 2048–2208 (160 f, 5.333 s) · 68.267–73.600 s
 - mark: kept
 - claim: No copy. The year holds 2026.06 → 09.
 - device: the disc turning from top-down to side view; the origin at the frame's centre

@@ -1,0 +1,368 @@
+"""The film's clock: the one timing table every layer reads, generated.
+
+Reads the design's nodes from STORYBOARD.md (each block's claim: its date, title and subtitle) and
+the clock's constants from the constants below, and writes
+
+    stages/stage2/timing.js          the table: the module every layer imports
+    stages/stage2/clock/timing.json  the same table, for the stage's Python tools
+    STORYBOARD.md                    its windows, its acts and its clock block
+    stages/stage3..5/design/plan.md  the window cell of each node's row
+    frame.md                         the white gate's frames
+
+so that every copy of a window equals the clock's output.
+
+    python stages/stage2/clock/generate.py           write them
+    python stages/stage2/clock/generate.py --check   write nothing; exit 0 if each equals what would be written
+
+A free slot's length is its date's density on the design's curve, in whole pulses at a floor, at
+the least speed that fills the frames the reserves leave (stage2/C10). The reserves are the
+design's. Nothing is read back from the table: the table is this file's output, and a window
+typed anywhere else is not read.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+STAGE = HERE.parent
+ROOT = STAGE.parents[1]
+STORYBOARD = ROOT / "STORYBOARD.md"
+FRAME = ROOT / "frame.md"
+TABLE_JS = STAGE / "timing.js"
+TABLE_JSON = HERE / "timing.json"
+PLAN_SLOTS = {3: [2, 3, 4, 5], 4: [6, 7, 8, 9, 10], 5: [11, 12, 13, 14, 15, 16, 17, 18]}
+
+FPS = 30
+FRAMES = 2739
+CURVE = {"k": 0.021541, "span": 76.75, "base": 1950}
+DENSITY_R = 3.5
+PULSE = 16
+BAR = 64
+FLOOR = 5
+RESERVES = {0: 64, 1: 48, 2: 112, 18: 224, 19: 96, 20: 160, 21: 51}
+ACTS = [
+    ("Our games", [2, 3, 4, 5]),
+    ("The field", [6, 7, 8, 9, 10]),
+    ("The proof", [11, 12, 13, 14, 15, 16, 17, 18]),
+    ("Frame", [0, 1, 19, 20, 21]),
+]
+# id, colour, slot, which end of the slot, how many frames
+GATES = [("g01", "white", 16, 9), ("g02", "black", 17, 12)]
+GATE_COLOUR = {"g01": "paper", "g02": "dip"}
+HUD_EXIT = (20, 21)  # the HUD's own exit: the first frames of its slot; not a gate
+# The change's steps, in frames from a node's first frame: the old copy clears as the odometer
+# starts, the new title decodes on the offbeat, the device arrives on the next pulse and pulls in.
+CHANGE = {"clear": 0, "clearFor": 4, "decode": 8, "arrive": 16, "focusFor": 5}
+CHANGED = list(range(2, 16))  # the frame's slots, the two gates and the last node say their own
+ENDS = {0: "end", 1: "origin"}  # the two frame slots that stand where no dated row does
+
+
+def x_of(year: float) -> float:
+    """A date's place on the curve: 0 at the base year, 1 a span later."""
+    u = year - CURVE["base"]
+    return (math.exp(CURVE["k"] * u) - 1) / (math.exp(CURVE["k"] * CURVE["span"]) - 1)
+
+
+def density(year: float) -> float:
+    return 1 + DENSITY_R * x_of(year) ** 2
+
+
+def pulses(speed: float, rho: float) -> int:
+    return max(FLOOR, math.floor(speed * rho + 0.5))
+
+
+def least_speed(rhos: list[float], free_pulses: int) -> float:
+    """The least speed at which the free windows, in pulses, fill what the reserves leave."""
+    lo, hi = 0.0, 100.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if sum(pulses(mid, r) for r in rhos) < free_pulses:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def parse_claim(claim: str) -> tuple[str, str, str]:
+    if claim.startswith("No copy.") or claim.startswith("No date."):
+        return "", "", ""
+    parts = [p.strip() for p in claim.split(" · ")]
+    quoted = re.findall(r'"([^"]*)"', claim)
+    if len(parts) != 3 or len(quoted) != 2:
+        raise SystemExit(f"claim is not date · title · sub: {claim!r}")
+    return parts[0], quoted[0], quoted[1]
+
+
+def year_of(date: str) -> float | None:
+    """The date's place in years; a range takes its first day; no date is None."""
+    m = re.match(r"(\d{4})(?:\.(\d{2}))?", date)
+    if not m:
+        return None
+    return int(m.group(1)) + (int(m.group(2)) / 12 if m.group(2) else 0.0)
+
+
+def read_storyboard() -> list[dict]:
+    text = STORYBOARD.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    blocks = re.split(r"^## Frame ", text, flags=re.M)[1:]
+    if len(blocks) != 22:
+        raise SystemExit(f"expected 22 blocks, found {len(blocks)}")
+    nodes = []
+    for slot, block in enumerate(blocks):
+        lines = block.splitlines()
+        head = re.match(r"(\d+)\s+—\s+(.+)$", lines[0].strip())
+        if not head or int(head.group(1)) != slot:
+            raise SystemExit(f"block {slot} has a bad heading: {lines[0]!r}")
+        claim = next((line for line in lines if line.startswith("- claim:")), None)
+        if claim is None:
+            raise SystemExit(f"block {slot} has no claim line")
+        date, title, sub = parse_claim(claim[len("- claim:") :].strip())
+        nodes.append({"slot": slot, "name": head.group(2).strip(), "date": date, "title": title, "sub": sub})
+    return nodes
+
+
+def table() -> dict:
+    nodes = read_storyboard()
+    years: dict[int, float] = {}
+    held = None
+    for node in nodes:
+        year = year_of(node["date"]) if node["date"] else None
+        if node["slot"] in ENDS:
+            year = CURVE["base"] + (CURVE["span"] if ENDS[node["slot"]] == "end" else 0.0)
+        elif year is None:
+            year = held  # no dated row: the year the last one left
+        else:
+            held = year
+        if year is None:
+            raise SystemExit(f"slot {node['slot']} has no date and none held before it")
+        years[node["slot"]] = year
+
+    free = sorted(set(range(22)) - set(RESERVES))
+    rhos = [density(years[s]) for s in free]
+    speed = least_speed(rhos, (FRAMES - sum(RESERVES.values())) // PULSE)
+    sizes = [0] * 22
+    for slot, frames in RESERVES.items():
+        sizes[slot] = frames
+    for slot, rho in zip(free, rhos):
+        sizes[slot] = pulses(speed, rho) * PULSE
+    if sum(sizes) != FRAMES:
+        raise SystemExit(f"the windows sum to {sum(sizes)}, not {FRAMES}")
+
+    f0 = 0
+    for node, size in zip(nodes, sizes):
+        node.update(
+            id=f"s{node['slot']:02d}",
+            kind="reserve" if node["slot"] in RESERVES else "free",
+            f0=f0,
+            f1=f0 + size,
+            at=round(years[node["slot"]], 6),
+            u=round(x_of(years[node["slot"]]), 6),
+            change=None,
+        )
+        if node["slot"] in CHANGED:
+            node["change"] = {
+                "clear": f0 + CHANGE["clear"],
+                "clearEnd": f0 + CHANGE["clear"] + CHANGE["clearFor"],
+                "decode": f0 + CHANGE["decode"],
+                "arrive": f0 + CHANGE["arrive"],
+                "focusEnd": f0 + CHANGE["arrive"] + CHANGE["focusFor"],
+            }
+            c = node["change"]
+            if not f0 <= c["clear"] < c["clearEnd"] < c["decode"] < c["arrive"] < c["focusEnd"] < node["f1"]:
+                raise SystemExit(f"slot {node['slot']}: its change does not fit its window")
+        f0 = node["f1"]
+
+    gates = [{"id": gid, "kind": kind, "f0": nodes[slot]["f1"] - count, "f1": nodes[slot]["f1"]} for gid, kind, slot, count in GATES]
+    slot, count = HUD_EXIT
+    return {
+        "film": {"width": 1080, "height": 1920, "fps": FPS, "frames": FRAMES, "duration": FRAMES / FPS},
+        "clock": {**CURVE, "r": DENSITY_R, "speed": round(speed, 6), "floor": FLOOR, "pulse": PULSE, "bar": BAR},
+        "change": CHANGE,
+        "nodes": nodes,
+        "gates": gates,
+        "hudExit": {"f0": nodes[slot]["f0"], "f1": nodes[slot]["f0"] + count},
+    }
+
+
+def js(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def table_js(t: dict) -> str:
+    film, clock, change = t["film"], t["clock"], t["change"]
+    out = f"""// The film's clock, generated by stages/stage2/clock/generate.py. Do not edit it: change the
+// generator and run it. Every layer imports this file and reads a time from nowhere else.
+//
+// A window is a run of whole frames, from f0 up to, not including, f1. A free node's length is
+// its date's density on the design's curve, in whole pulses at a floor, at the least speed that
+// fills the frames the reserves leave; the reserves are the design's (stage2/C10). A node's u is
+// its date's place on the curve, 0 at the base year and 1 a span later; `change` holds the five
+// steps of the node change in frames, for the nodes that take the standard one.
+
+export const FILM = {{ width: {film["width"]}, height: {film["height"]}, fps: {film["fps"]}, frames: {film["frames"]}, duration: {film["duration"]} }};
+
+export const CLOCK = {{ k: {clock["k"]}, span: {clock["span"]}, base: {clock["base"]}, r: {clock["r"]}, speed: {clock["speed"]}, floor: {clock["floor"]}, pulse: {clock["pulse"]}, bar: {clock["bar"]} }};
+
+// The change's steps, in frames from a node's first frame.
+export const CHANGE = {{ clear: {change["clear"]}, clearFor: {change["clearFor"]}, decode: {change["decode"]}, arrive: {change["arrive"]}, focusFor: {change["focusFor"]} }};
+
+export const NODES = [
+"""
+    for n in t["nodes"]:
+        c = n["change"]
+        change_txt = "null" if c is None else "{ clear: %d, clearEnd: %d, decode: %d, arrive: %d, focusEnd: %d }" % (
+            c["clear"], c["clearEnd"], c["decode"], c["arrive"], c["focusEnd"])
+        out += (
+            f'  {{ slot: {n["slot"]}, id: {js(n["id"])}, kind: {js(n["kind"])}, f0: {n["f0"]}, f1: {n["f1"]}, u: {n["u"]}, at: {n["at"]},\n'
+            f'    name: {js(n["name"])}, date: {js(n["date"])}, title: {js(n["title"])}, sub: {js(n["sub"])}, change: {change_txt} }},\n'
+        )
+    out += "];\n\nexport const GATES = [\n"
+    for g in t["gates"]:
+        out += f'  {{ id: {js(g["id"])}, kind: {js(g["kind"])}, f0: {g["f0"]}, f1: {g["f1"]} }},\n'
+    e = t["hudExit"]
+    out += f"];\n\n// The HUD's exit is the HUD's own, not a gate: the first frames of its slot.\nexport const HUD_EXIT = {{ f0: {e['f0']}, f1: {e['f1']} }};\n"
+    out += """
+// The frame an instant names: the one it rounds to at four places of a second, so 3.7333 is frame
+// 112 although 112 / 30 is 3.73333… — half of that unit, in frames, is the tolerance. An instant
+// outside the film is its first or its last frame.
+export function frameOf(t) {
+  return Math.min(Math.max(Math.floor(t * FILM.fps + 0.0015), 0), FILM.frames - 1);
+}
+
+// The node whose window holds a frame.
+export function nodeAtFrame(frame) {
+  for (const node of NODES) if (frame >= node.f0 && frame < node.f1) return node;
+  return null;
+}
+
+export function nodeAt(t) {
+  return nodeAtFrame(frameOf(t));
+}
+
+// The gate covering a frame, or null.
+export function gateAtFrame(frame) {
+  for (const gate of GATES) if (frame >= gate.f0 && frame < gate.f1) return gate;
+  return null;
+}
+
+export function gateAt(t) {
+  return gateAtFrame(frameOf(t));
+}
+"""
+    return out
+
+
+def sec(frames: int) -> str:
+    return f"{frames / FPS:.3f}"
+
+
+def runs_of(slots: list[int]) -> list[list[int]]:
+    out = [[slots[0]]]
+    for a, b in zip(slots, slots[1:]):
+        if b == a + 1:
+            out[-1].append(b)
+        else:
+            out.append([b])
+    return out
+
+
+def act_lines(t: dict) -> list[str]:
+    nodes = t["nodes"]
+    lines = []
+    for name, slots in ACTS:
+        runs = runs_of(slots)
+        label = ", ".join(f"{r[0]}–{r[-1]}" if len(r) > 2 else ", ".join(str(s) for s in r) for r in runs)
+        frames = ", ".join(f"{nodes[r[0]]['f0']}–{nodes[r[-1]]['f1']}" for r in runs)
+        secs = " + ".join(f"{sec(nodes[r[-1]]['f1'] - nodes[r[0]]['f0'])} s" for r in runs)
+        lines.append(f"  - {name} · slots {label} · frames {frames} · {secs}")
+    return lines
+
+
+def gate_lines(t: dict) -> list[str]:
+    lines = []
+    for g in t["gates"]:
+        count = g["f1"] - g["f0"]
+        slot = next(n["slot"] for n in t["nodes"] if n["f1"] == g["f1"])
+        lines.append(f'  - {{id: {g["id"]}, kind: {g["kind"]}, slot: {slot}, frames: "{g["f0"]}–{g["f1"] - 1} (last {count})", colour: {GATE_COLOUR[g["id"]]}}}')
+    e = t["hudExit"]
+    slot = next(n["slot"] for n in t["nodes"] if n["f0"] == e["f0"])
+    count = e["f1"] - e["f0"]
+    lines.append(f'  - {{id: g03, kind: hud-fade, slot: {slot}, frames: "{e["f0"]}–{e["f1"] - 1} (first {count})", action: "year and both lines leave"}}')
+    return lines
+
+
+def copies(t: dict) -> dict[Path, list[tuple[str, object, int]]]:
+    """Each file that carries a copy of a window, and the edits that make it the clock's output."""
+    nodes = t["nodes"]
+    windows = iter(nodes)
+    window_line = lambda m: m.group(1) + (
+        f"{(n := next(windows))['f0']}–{n['f1']} ({n['f1'] - n['f0']} f, {sec(n['f1'] - n['f0'])} s) · {sec(n['f0'])}–{sec(n['f1'])} s"
+    )
+    acts = iter(act_lines(t))
+    gates = iter(gate_lines(t))
+    storyboard = [
+        (r"^  windows_frames: \[.*\]$", lambda m: "  windows_frames: [" + ", ".join(str(n["f1"] - n["f0"]) for n in nodes) + "]", 1),
+        (r"^  reserves: \{.*\}$", lambda m: "  reserves: {" + ", ".join(f"{s}: {f}" for s, f in sorted(RESERVES.items())) + "}", 1),
+        (
+            r'^  curve: \{.*\}$',
+            lambda m: (
+                f'  curve: {{K: {CURVE["k"]}, span: {CURVE["span"]}, '
+                f'form: "x(u) = (e^(Ku) − 1) / (e^(K·span) − 1)", anchor: "1990 at x = {x_of(1990):.2f}"}}'
+            ),
+            1,
+        ),
+        (r"^(- window: )\d+–\d+ \(\d+ f, [\d.]+ s\) · [\d.]+–[\d.]+ s$", window_line, 22),
+        (r"^  - (?:Our games|The field|The proof|Frame) · slots .*$", lambda m: next(acts), 4),
+        (r"^  - \{id: g0[123], .*$", lambda m: next(gates), 3),
+    ]
+    out = {STORYBOARD: storyboard}
+    for stage, slots in PLAN_SLOTS.items():
+        edits = []
+        for slot in slots:
+            n = nodes[slot]
+            edits.append((rf"^\| {slot} \| \d+–\d+ · \d+ f \|", lambda m, n=n: f"| {n['slot']} | {n['f0']}–{n['f1']} · {n['f1'] - n['f0']} f |", 1))
+        out[ROOT / "stages" / f"stage{stage}" / "design" / "plan.md"] = edits
+    white = t["gates"][0]
+    out[FRAME] = [(r"(last 9 of the slot, )f\d+–f\d+", lambda m: m.group(1) + f"f{white['f0']}–f{white['f1'] - 1}", 1)]
+    return out
+
+
+def applied(path: Path, edits: list[tuple[str, object, int]]) -> str:
+    """The file as it would be with the edits applied; its line endings kept."""
+    raw = path.read_bytes().decode("utf-8")
+    text = raw.replace("\r\n", "\n")
+    for pattern, repl, count in edits:
+        found = len(re.findall(pattern, text, flags=re.M))
+        if found != count:
+            raise SystemExit(f"{path.relative_to(ROOT).as_posix()}: expected {count} of /{pattern}/, found {found}")
+        text = re.sub(pattern, repl, text, flags=re.M)
+    return text.replace("\n", "\r\n") if "\r\n" in raw else text
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if any file differs from what would be written")
+    args = ap.parse_args()
+    t = table()
+    wanted = {TABLE_JS: table_js(t), TABLE_JSON: json.dumps(t, ensure_ascii=False, indent=2) + "\n"}
+    for path, edits in copies(t).items():
+        wanted[path] = applied(path, edits)
+    if args.check:
+        stale = [p for p, text in wanted.items() if not p.exists() or p.read_bytes().decode("utf-8").replace("\r\n", "\n") != text.replace("\r\n", "\n")]
+        for p in stale:
+            print(f"stale: {p.relative_to(ROOT).as_posix()}")
+        print(f"{'FAIL' if stale else 'ok'}: {len(wanted)} files, {len(stale)} stale")
+        sys.exit(1 if stale else 0)
+    for path, text in wanted.items():
+        path.write_bytes(text.encode("utf-8"))
+    sizes = [n["f1"] - n["f0"] for n in t["nodes"]]
+    print(f"wrote {len(wanted)} files; speed {t['clock']['speed']}; windows {sizes}; sum {sum(sizes)}")
+
+
+if __name__ == "__main__":
+    main()

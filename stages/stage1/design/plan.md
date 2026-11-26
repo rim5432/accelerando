@@ -44,7 +44,8 @@ Each is a row of [`choices.md`](choices.md), with its row in [`rationale.md`](ra
 
 - **The acts.** Three, cut from what our claims are about, not from the reference's bins: I *Our
   games* (slots 2–5), II *The field* (6–10), III *The proof* (11–18); the frame holds 0, 1, 19–21.
-  13.3 s, 20.8 s, 43.2 s, and 3.7 s + 10.2 s (C6).
+  12.8 s, 20.8 s, 43.7 s, and 3.7 s + 10.2 s (C6; the windows as the clock's generator gives
+  them, `stage2/C10`).
 - **The node table.** Twenty-two slots, each with its date, title, subtitle, device, verb and the
   source that was opened for its claim. Three of the reference's scenes are replaced, thirteen
   changed, and six kept — four frame scenes and the two gates (C7–C28). Every date is either a

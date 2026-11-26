@@ -64,11 +64,11 @@ Slots 6–10, 20.8 s of the film's 91.3, in three batches. Its stack is line and
 
 | Slot | Window | Date · Title | The claim | The device and the verb | The camera |
 |---|---|---|---|---|---|
-| 6 | 512–608 · 96 f | 2017 · "Transformer" | "No recurrence; words related by attention alone." | A lattice dome woven by the beam; verb *weave*; the paper's title "Attention Is All You Need" on a plane | A rise that eases out; a near hold; a rise past the dome |
-| 7 | 608–736 · 128 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | A tall hollow column with an open ring; verb *scale* | Still |
-| 8 | 736–864 · 128 f | 2022.11 · "ChatGPT" | "A chat window puts the model in anyone's hands." | A typed panel; a question typed; the world's question "Why is this happening so fast?" | A hold with a slow push (×1.07) |
-| 9 | 864–992 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | Racks ringing a dust core, seen from inside; verb *wire* | Locked inside the ring |
-| 10 | 992–1136 · 144 f | 2024.10 · "AlphaFold" | "Chemistry Nobel for predicted protein structures." | A chain that folds; verb *fold* | A hold |
+| 6 | 496–608 · 112 f | 2017 · "Transformer" | "No recurrence; words related by attention alone." | A lattice dome woven by the beam; verb *weave*; the paper's title "Attention Is All You Need" on a plane | A rise that eases out; a near hold; a rise past the dome |
+| 7 | 608–720 · 112 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | A tall hollow column with an open ring; verb *scale* | Still |
+| 8 | 720–848 · 128 f | 2022.11 · "ChatGPT" | "A chat window puts the model in anyone's hands." | A typed panel; a question typed; the world's question "Why is this happening so fast?" | A hold with a slow push (×1.07) |
+| 9 | 848–976 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | Racks ringing a dust core, seen from inside; verb *wire* | Locked inside the ring |
+| 10 | 976–1120 · 144 f | 2024.10 · "AlphaFold" | "Chemistry Nobel for predicted protein structures." | A chain that folds; verb *fold* | A hold |
 
 The act is built in three batches, in time order: 6–7 ink and shell, 8–9 panel and interior,
 10 the folding chain.
