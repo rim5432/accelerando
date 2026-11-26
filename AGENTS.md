@@ -117,6 +117,24 @@ until it is done. A commit is the build's narrative, and cites the records it ch
 
 **When a document and the data disagree**, the data wins. Correct the document where it stands.
 
+**What the person is shown.** The tools carry the numbers; the person carries the judgment of
+expression. Keep the two apart.
+
+- **A number is never a question.** Windows, pulses, offsets, seams, contrast and byte equality are
+  measured by a script and written in the log. They are not put to the person, and no gate waits on
+  their reading of one.
+- **A flat sketch is not a review.** A stretch with no device, no imagery and no camera change
+  cannot form an impression; showing it asks the person to approve what they cannot see. It is an
+  instrument for us, checked by the machine.
+- **A review shows expression.** A stretch at speed with its devices, its camera and its motion in
+  one frame — the curve's acceleration read through the camera, the head's follow, a node doing its
+  verb — or a still of a composed scene. One node is enough when it carries its device and its
+  intention.
+- **One to three questions, never a parameter.** Does the acceleration read? Does the device perform
+  its verb? Does the scene land? If the answer can be counted, it is not asked.
+- **If the person cannot see it, it is not ready to show.** Build the missing element — the device,
+  the camera move, the imagery — and show it then.
+
 ## Commands
 
 Set the environment first, once per shell session. Without it the CLI tries to download Chrome and

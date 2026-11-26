@@ -92,7 +92,7 @@ One task, as it stands in a plan (slot 5's, with its lines named by what each co
 
 ## How a stage is evaluated
 
-A stage is judged at three levels, each in the place it is made
+A stage is judged at four levels, each in the place it is made
 ([`stage0/design/choices.md`](stage0/design/choices.md) · C12).
 
 | Level | What is judged | How |
@@ -100,6 +100,7 @@ A stage is judged at three levels, each in the place it is made
 | **The line** | One line of one task | Its frames are looked at; `npm run check` is clean if a composition changed; a frame sought on its own equals the same frame played in order; the result is a row in `log.md` |
 | **The unit** | A node, a system, a change of scene | In frames, not on paper: a strip across it, and the stretch played at speed |
 | **The gate** | The stage | The closed list in its `plan.md`, *Done means*, each line with what shows it; the stage's stretch played at speed; the package stands as the record, with the person's direction where given — no separate signature |
+| **The expression** | The stretch at speed, carrying its devices, its camera and its motion | The person: one to three questions about what a number cannot say — does the acceleration read, does the device perform its verb, does the scene land. Never asked of a sketch with no scene in it |
 
 The words the gates use, and the test that settles each:
 
@@ -128,12 +129,17 @@ and three that hold for the whole build: a frame sought on its own equals the sa
 order; the stack's order is not reordered; nothing captured from the reference is used.
 
 **Where the person is.** Where the person chooses to look: the design's green light, the slice that
-sets the bar, the acts, the polish's direction, the lock. A gate does not wait on a signature.
+sets the bar, the acts, the polish's direction, the lock. Not at every line: a line's numbers are
+the tools' to check, and are not put in front of them. A gate does not wait on a signature.
 
 **What the person is given.** At each of these, one package, and nothing to read whole: the
-stretch rendered as a file; a sheet of its stills, one to a node; the debts still open, each with
-the stage that pays it; and the questions that are the person's to decide. The package is the
-record; a gate is read when the person chooses, not signed.
+stretch rendered as a file, carrying its devices, its camera and its motion; a sheet of its stills,
+one to a node; the debts still open, each with the stage that pays it; and one to three questions,
+each about expression — whether the acceleration reads, whether a device performs its verb, whether
+a scene lands. Measurements are not questions: the windows, the pulses, the offsets, the seams and
+the contrast are checked by the tools and stated as passed. A sketch with no scene in it is not
+shown; it cannot form an impression. The package is the record; a gate is read when the person
+chooses, not signed.
 
 **Where a plan says the person has watched or agreed**, the log row or the still is the record of
 that viewing; it is a reading, not a separate signature. The constraints remain the binding check.
@@ -284,7 +290,10 @@ The history is the build's narrative, and each stage reads its own part of it by
    each, naming the row that opened it. Its snapshot script is the stage before's, copied unchanged into its
    `snapshots/`: it finds its stage from its own place.
 2. **Work.** One line at a time. A line is finished when its frames have been looked at, `npm run
-   check` is clean if code changed, and its result is a row in `log.md`. Before a system or a
+   check` is clean if code changed, and its result is a row in `log.md`. A measurement is not shown
+   to the person as a question: the tools carry the numbers, and a review shows a composed
+   stretch's expression ([`AGENTS.md`](../AGENTS.md) · *What the person is shown*). Before a
+   system or a
    named visual is hand-built, the registry is searched, as [`AGENTS.md`](../AGENTS.md) says of
    `/hyperframes-registry`; what it had, and why it was used or not, is a row in the log. A task
    of a
