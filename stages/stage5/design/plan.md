@@ -7,9 +7,9 @@
 > **The one question.** Does each node stand?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A line is finished
-when it has a row in the log. Each line is worked as
-[`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
+Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). Results:
+[`log.md`](../runtime/log.md). A line is finished when it has a row in the log. Each line is worked
+as [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
 ## Its object
 
@@ -54,7 +54,8 @@ island is this task's, before any node's.
 - **T1.1** The island's first whole form — the terrain, its lattice, its sky and its dawn — built
   to the design's size. It is the voxel world's first build, and this task owns it (`K9`, `K10`).
 - **T1.2** On it, at delivery quality: the fly-through with the shutter and the blur by depth, on
-  one closed-form path ([`choices.md`](choices.md) · C2, C3).
+  one closed-form path ([`choices.md`](choices.md) · C2, C3). The move and its reading are in
+  [`aesthetic.md`](aesthetic.md) · *Slot 15*, *The camera language*.
 - **T1.3** A particle cloud of the count the act's longest scene needs, at delivery quality.
 - **T1.4** Cost of each. *Comes to:* seconds per frame, at `--quality draft` and at
   `--quality delivery`.
@@ -81,6 +82,10 @@ body; 14–17 the voxel world, then the white, then the black; 18 the particle f
 
 The head probe is T1, cut at the open: the voxel island built by probe and flown on one closed-form
 path, slot 15, at delivery quality.
+
+Each node's tasks, cut at the open, read [`aesthetic.md`](aesthetic.md) · *Slot N*: *The imagery*
+for the object and material, *The camera language* for the move; the gates read *Slot 16* and
+*Slot 17*.
 
 First built here, each with the node that needs it (`K3`, `K9`): a wireframe body whose parts
 assemble; a cloud that condenses; the voxel world, its lattice, its sky and its dawn; the
