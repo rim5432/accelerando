@@ -74,7 +74,9 @@ pays, which is stage 1's and stage 3's to choose, and this is what choosing cost
   that is what was priced (C38).
 - **Any registry block as it comes.** All four classes were read as metadata and none fits;
   all four are hand-built (C39, `stage0/L13`).
-- **Media without an `id`.** The renderer finds nothing and the audio is silent (C33).
+- **Media without an `id`.** It fails `check` at error level (C33, C44) — and the render is *not*
+  silent: the id-less act was rendered and it played (`stage0/L37`). What binds is the gate, not
+  the sound, so the rule is obeyed for the gate's sake.
 - **A second lane.** One GPU: any measurement taken while something else renders is a wrong
   number, and there is no way to repair it afterwards (C29).
 - **A cheap 240,000-box field.** 3.45 s a frame is what that count costs; the count is a choice,

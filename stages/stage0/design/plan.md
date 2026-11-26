@@ -180,10 +180,11 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
   looked at.
 - **T8.2** An audio file: placed on an `<audio>` that carries an `id` and a `data-start` — an
   untimed `<audio>` is rejected as `media_missing_data_start`, one with `data-start` and no `id` as
-  `media_missing_id` (the renderer finds media by that `id`, so it would be silent), and a file the
-  project does not hold as `audio_src_not_found` — and `npm run check` reports what it says of
-  both. The silent case is not left to the error alone: the pipeline probe holds a timed `<audio>`
-  with an `id` and one without, and the cost lane renders both and compares their loudness.
+  `media_missing_id`, and a file the project does not hold as `audio_src_not_found` — and
+  `npm run check` reports what it says of both. The middle rule's message claims the audio will be
+  silent, and a render says it is not: the pipeline probe holds both cases, they were rendered
+  together, and the id-less act played (`stage0/L37`). So the rule binds through `check` — no
+  element ships without an `id` — and not through the sound.
 - **T8.3** The registry searched once for what this stage builds — a star field, a decode, a line
   that draws, a flash to white: what it had, and what was used or why not, a row in the log. The
   blocks the film itself needs are installed by the first task that needs one, after the design
