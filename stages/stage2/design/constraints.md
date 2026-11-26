@@ -38,7 +38,7 @@ stage's own rows were rewritten as commands at the open ([`choices.md`](choices.
 | K6 | The HUD's three fields never receive a transform, and the HUD is never smeared. A reel inside the odometer travels on its own axis, and nothing else in the HUD moves | `grep -nE "transform ?:" film/layers/hud.html film/systems/hud.js` matches the reel's rule only; the stills of a decode show the type crisp |
 | K7 | The arrival's pull is made by the blur by depth, on the device alone | `grep -rn "createDepthBlur" film --include=*.js --include=*.html` finds one call; the stills of an arrival show the stars and the HUD crisp while the device is soft |
 | K8 | From here to stage 9 the only sound is the temp track: a click on the grid and a placeholder bed | `grep -c "<audio" index.html` is 1 and its `src` is `/assets/audio/temp/track.wav`; `python stages/stage2/audio/measure_onsets.py <render>` finds every pulse's accent within half a frame |
-| K14 | The animatic is watched and agreed before the first device is built | T3's row names the person's agreement, and it stands in the log before the first row that names a device built |
+| K14 | The film's order and rhythm are checked before the first device is built — by measurement, not by the person's eye (`C21`) | `node tools/clock/check_table.mjs` finds each of the 2,739 frames in its row and in no other; `python stages/stage2/audio/measure_onsets.py <render>` finds every pulse within half a frame; the sketch's sheets are under `runtime/snapshots/animatic/` |
 | K15 | The look is seen in two stills and agreed before a system is built to it | Two stills under `runtime/`, named in the log with the person's agreement, stand before T5 in the log |
 
 ## Hands on

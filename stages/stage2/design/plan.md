@@ -46,8 +46,8 @@ and the scripts that take a run; nothing in it ships.
 ## Done means
 
 - Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
-- The person has watched the animatic and agreed to the film's order and rhythm (`K14`), and has
-  seen the two stills and agreed to the look (`K15`), before a device was built on either.
+- The film's order and rhythm are checked by measurement before a device is built (`K14`), and the
+  person has seen the two stills and agreed to the look (`K15`) before one is built to it.
 - The two nodes and the change between them play at speed across all six layers, against the temp
   track, and read as one shot.
 - The seek test at every event of the change has its row in the log.
@@ -113,9 +113,11 @@ sheets lie in its folder. Sheets are taken with
 - **T3.1** The film with no device: every node of the table a still card at its window — its date,
   title and subtitle in the HUD's places — the head travelling on the clock, the gates, against
   the temp track. Rendered whole to `renders/stage2-animatic.mp4`.
-- **T3.2** Watched whole, at speed, by the person, before any device is built. What it shows of the
-  order, the clock or the copy is corrected in the design files, and is a row in
-  [`choices.md`](choices.md). *Comes to:* `K14` holds.
+- **T3.2** The sketch is the stage's own check, not the person's (`C21`): its order, clock and copy
+  are read off its sheets, and what they show wrong is corrected in the design files and is a row
+  in [`choices.md`](choices.md). *Comes to:* `K14` holds.
+
+**Status.** Done — L9 (T3.1, T3.2).
 
 ### T4 · The look, seen — two stills
 
