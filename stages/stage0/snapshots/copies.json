@@ -2,12 +2,16 @@
   "assets/lib/three.module.js": [
     "stages/stage0/probes/device/three.module.js",
     "stages/stage0/probes/curve/three.module.js",
-    "stages/stage0/probes/moves/three.module.js"
+    "stages/stage0/probes/moves/three.module.js",
+    "stages/stage2/probes/handoff/assets/lib/three.module.js",
+    "stages/stage2/probes/flythrough/assets/lib/three.module.js"
   ],
   "assets/lib/three.core.js": [
     "stages/stage0/probes/device/three.core.js",
     "stages/stage0/probes/curve/three.core.js",
-    "stages/stage0/probes/moves/three.core.js"
+    "stages/stage0/probes/moves/three.core.js",
+    "stages/stage2/probes/handoff/assets/lib/three.core.js",
+    "stages/stage2/probes/flythrough/assets/lib/three.core.js"
   ],
   "assets/lib/gsap.min.js": [
     "stages/stage0/probes/void/gsap.min.js",
@@ -15,11 +19,21 @@
     "stages/stage0/probes/device/gsap.min.js",
     "stages/stage0/probes/pipeline/gsap.min.js",
     "stages/stage0/probes/curve/gsap.min.js",
-    "stages/stage0/probes/moves/gsap.min.js"
+    "stages/stage0/probes/moves/gsap.min.js",
+    "stages/stage2/probes/handoff/assets/lib/gsap.min.js",
+    "stages/stage2/probes/flythrough/assets/lib/gsap.min.js"
   ],
   "stages/stage0/effects/shutter.js": ["stages/stage0/probes/device/shutter.js"],
   "stages/stage0/effects/depth-blur.js": ["stages/stage0/probes/device/depth-blur.js"],
   "assets/fonts/standin-latin.woff2": ["stages/stage0/probes/beam-post/fonts/standin-latin.woff2"],
   "assets/fonts/standin-cjk.woff2": ["stages/stage0/probes/beam-post/fonts/standin-cjk.woff2"],
-  "assets/audio/standin-bed.wav": ["stages/stage0/probes/pipeline/standin-bed.wav"]
+  "assets/audio/standin-bed.wav": ["stages/stage0/probes/pipeline/standin-bed.wav"],
+  "film/timing.js": ["stages/stage2/probes/handoff/film/timing.js"],
+  "film/systems/camera.js": ["stages/stage2/probes/handoff/film/systems/camera.js"],
+  "film/systems/change.js": ["stages/stage2/probes/handoff/film/systems/change.js"],
+  "film/systems/curve.js": ["stages/stage2/probes/handoff/film/systems/curve.js"],
+  "film/systems/journey.js": ["stages/stage2/probes/handoff/film/systems/journey.js"],
+  "film/systems/post.js": ["stages/stage2/probes/handoff/film/systems/post.js"],
+  "film/systems/tokens.js": ["stages/stage2/probes/handoff/film/systems/tokens.js"],
+  "film/systems/void.js": ["stages/stage2/probes/handoff/film/systems/void.js"]
 }

@@ -98,10 +98,12 @@ one of each.
 
 ## Motion look
 
-- **Shutter.** A tier per move, 0 / 4 / 8 samples, never a sixth camera move; the smear at 4
-  samples is 0.43 frame, and only the nodes that travel in a lift, a dive or a whip carry the
-  samples. The stars take the smear at every move, each as long as the camera's own travel at it
-  ([`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C33).
+- **Shutter.** A tier per move, never a sixth camera move: one, four or eight instants of 0.43 of a
+  frame, by how far the world slides in a frame — under 8 px one, under 120 four, above eight — so a
+  hold is crisp, a dash takes four and a whip eight, and the world is averaged from its instants
+  ([`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C47). The stars
+  and the head's glow take the smear at every move, each as long as the camera's own travel at it
+  (· C33). The HUD is never smeared.
 - **Depth blur.** Banded by depth inside one scene, not per object: the near band softens first,
   the far band never, so a skim across a board reads as a skim.
 - **Streaks and rain.** The streak overlay lies along the head's path, not the old device's, and

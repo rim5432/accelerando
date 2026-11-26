@@ -30,9 +30,9 @@ export default [
       // carries is held to them by a hash (stages/stage0/snapshots/copies.py), so neither may
       // be reformatted.
       "assets/lib/**",
-      "stages/stage0/probes/**/three.module.js",
-      "stages/stage0/probes/**/three.core.js",
-      "stages/stage0/probes/**/gsap.min.js",
+      "**/probes/**/three.module.js",
+      "**/probes/**/three.core.js",
+      "**/probes/**/gsap.min.js",
     ],
   },
   js.configs.recommended,

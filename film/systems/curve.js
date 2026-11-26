@@ -3,13 +3,13 @@
 // line through the first act, bending after 2005 and rising almost vertically at the end, as the
 // reference's own line is in its scenes and when it is shown whole (stage2/C34). A date's place on
 // the clock, the table's `u`, decides its window and not its height.
-import { CLOCK } from "/film/timing.js";
+import { CLOCK, FILM } from "/film/timing.js";
 import { PALETTE } from "./tokens.js";
 
 const STEEPNESS = 12; // over the span: the rise doubles about every four years and a half of the run
 export const RUN = 20; // world units from the origin to the end
 export const RISE = 30; // world units
-const TUBE_RADIUS = 0.009; // about three pixels at a station, the 2 px core inside it (frame.md · Materials)
+const TUBE_RADIUS = 1.5; // px of the film, at every depth: a 3 px line with a 2 px core inside it (frame.md · Materials)
 
 export const heightAt = (s) => (Math.exp(STEEPNESS * s) - 1) / (Math.exp(STEEPNESS) - 1);
 export const paramOf = (node) => (node.at - CLOCK.base) / CLOCK.span;
@@ -26,27 +26,64 @@ export function makeCurve(THREE) {
 // The curve as the film draws it: emissive along its length, brighter where it is steep — the
 // segment's brightness follows its height, so the last years are the brightest thing in the frame
 // and the origin the dimmest — with a 2 px core inside the tube (frame.md · Light and Materials).
+// One tube radius across the framings (frame.md · Materials): the tube is built a unit wide, and its
+// vertex shader brings every ring of it in to a circle of `radius` px round the ring's centre, wherever
+// the camera stands.
 export function makeCurveTube(THREE, curve, segments = 320) {
   const path = new THREE.CatmullRomCurve3(
     Array.from({ length: 161 }, (_, i) => curve.pointAt(i / 160)),
   );
-  const shadeAt = (y) => 0.35 + 0.65 * Math.min(Math.max(y / RISE, 0), 1);
+  const SIDES = 9; // vertices to a ring of the tube
+  const shadeAt = (y) => 0.55 + 0.45 * Math.min(Math.max(y / RISE, 0), 1);
   const tube = (radius, color, lift) => {
-    const geometry = new THREE.TubeGeometry(path, segments, radius, 8, false);
-    const position = geometry.getAttribute("position");
-    const colors = new Float32Array(position.count * 3);
-    for (let i = 0; i < position.count; i++) {
-      const shade = shadeAt(position.getY(i)) + lift;
-      colors.set([color.r * shade, color.g * shade, color.b * shade], i * 3);
+    const geometry = new THREE.TubeGeometry(path, segments, 1, SIDES - 1, false);
+    const rings = geometry.getAttribute("position").count / SIDES;
+    const centres = new Float32Array(rings * SIDES * 3);
+    const shades = new Float32Array(rings * SIDES * 3);
+    const centre = new THREE.Vector3();
+    for (let i = 0; i < rings; i++) {
+      path.getPointAt(i / segments, centre);
+      const shade = shadeAt(centre.y) + lift;
+      for (let j = 0; j < SIDES; j++) {
+        centres.set([centre.x, centre.y, centre.z], (i * SIDES + j) * 3);
+        shades.set([color.r * shade, color.g * shade, color.b * shade], (i * SIDES + j) * 3);
+      }
     }
-    geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true }));
+    geometry.setAttribute("centre", new THREE.BufferAttribute(centres, 3));
+    geometry.setAttribute("shade", new THREE.BufferAttribute(shades, 3));
+    const mesh = new THREE.Mesh(
+      geometry,
+      new THREE.ShaderMaterial({
+        uniforms: { radius: { value: radius }, frame: { value: [FILM.width, FILM.height] } },
+        vertexShader: `
+          attribute vec3 centre;
+          attribute vec3 shade;
+          uniform float radius;
+          uniform vec2 frame;
+          varying vec3 vShade;
+          void main() {
+            vec4 c = projectionMatrix * modelViewMatrix * vec4(centre, 1.0);
+            vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec2 toPx = 0.5 * frame;
+            vec2 dir = normalize((p.xy / p.w - c.xy / c.w) * toPx);
+            c.xy += dir * radius / toPx * c.w;
+            vShade = shade;
+            gl_Position = c;
+          }`,
+        fragmentShader: `
+          varying vec3 vShade;
+          void main() {
+            gl_FragColor = vec4(vShade, 1.0);
+            #include <colorspace_fragment>
+          }`,
+      }),
+    );
     mesh.frustumCulled = false;
     return mesh;
   };
   const pink = new THREE.Color(PALETTE.beamPink);
   const group = new THREE.Group();
   group.add(tube(TUBE_RADIUS, pink, 0));
-  group.add(tube(TUBE_RADIUS / 2, pink.clone().lerp(new THREE.Color(PALETTE.core), 0.6), 0.15));
+  group.add(tube(TUBE_RADIUS - 0.5, pink.clone().lerp(new THREE.Color(PALETTE.core), 0.6), 0.15));
   return group;
 }

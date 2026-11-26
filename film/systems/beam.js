@@ -1,17 +1,19 @@
 // What the beam adds to the head, each a function of the instant: its light — a burst node opens on
-// the head's flicker and its boom — the shockwave of that boom, and the trail the head leaves through
-// a dash. The head itself is the world's; these are drawn at its projected place (stage2/C34). The
-// arrival is the row's own (systems/change.js).
+// the head's blink and its boom — the shockwave of that boom, and the trail the head leaves through
+// a dash. The head itself is the world's; these are drawn at its projected place (stage2/C34, C43).
+// The arrival is the row's own (systems/change.js).
 import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
 import { changeAt } from "/film/systems/change.js";
 import { journeyAt } from "./journey.js";
 
-const FLICKER = [0.12, 1.3, 0.25, 2.2, 1.5, 1]; // of the head's light, a frame each, from the burst's window
+const FLICKER = [0.35, 1.4, 3.4, 2.6, 1.6, 1]; // of the head's light, a frame each, from the burst's window: a blink, a flare
 const BOOM = 2; // frames after the window opens that the shockwave leaves the head
-const RINGS = 12; // the shockwave's band
-const SPEED = [250, 500]; // px a frame, the band's back to its front
-const LIFE = 4; // frames a ring is drawn for
-const REACH = 1150; // px: past the frame's corner, a ring is let go
+const RINGS = 18; // the shockwave's band, its back at BAND of its front
+const BAND = 0.5;
+const LEAN = (28 * Math.PI) / 180; // of the ellipse's long axis from the picture's upright: a ring seen as a coil, not a target
+const LIFE = 3; // frames the band is drawn for; it leaves the frame, and is not faded out
+const SPEED = [0.17, 0.5, 1.5]; // world units: the front's radius is the first, plus the second times the age in frames to the third
+const YAW = (41 * Math.PI) / 180; // the rings are turned from the camera by this: seen three-quarters wide
 const TRAIL = 0.2; // s of the head's path the trail covers
 const SAMPLES = 10;
 const WAKE = 6; // frames the trail takes to fade once the head has stopped
@@ -28,19 +30,30 @@ export function makeBeam(rig) {
     return FLICKER[low] + (FLICKER[low + 1] - FLICKER[low]) * (x - low);
   }
 
-  // The shockwave: its rings leave the head at once, the front fastest, so the band opens as it
-  // goes, and it stays where it was emitted while the camera travels on.
+  // The shockwave: a ring upright in the picture of the boom, turned YAW from the camera, so it is
+  // seen as an ellipse three-quarters wide. Its rings leave the head at once, the front farthest, and
+  // the band opens as it goes, faster each frame; it stays where it was emitted while the camera
+  // travels on, and the caller projects it as it stands.
   function burstAt(t) {
     if (!burst) return null;
     const age = t * FILM.fps - burst.f0 - BOOM;
     if (age < 0 || age > LIFE) return null;
-    const rings = Array.from({ length: RINGS }, (_, i) => i / (RINGS - 1))
-      .map((k) => ({
-        radius: 40 + (SPEED[0] + (SPEED[1] - SPEED[0]) * k) * age,
-        alpha: 0.75 * (1 - age / LIFE) * (0.45 + 0.55 * k),
-      }))
-      .filter((ring) => ring.radius < REACH);
-    return { origin: rig.headAt((burst.f0 + BOOM) / FILM.fps), rings };
+    const at = (burst.f0 + BOOM) / FILM.fps;
+    const origin = rig.headAt(at);
+    const pose = rig.poseAt(at);
+    const sight = pose.position.clone().sub(origin).normalize();
+    const across = pose.up.clone().cross(sight).normalize();
+    const depth = sight.multiplyScalar(Math.sin(YAW)).addScaledVector(across, Math.cos(YAW));
+    const radius = SPEED[0] + SPEED[1] * age ** SPEED[2];
+    const rings = Array.from({ length: RINGS }, (_, i) => i / (RINGS - 1)).map((k) => ({
+      scale: 1 - (1 - BAND) * k * Math.min(age, 1), // the band opens as it goes: a ring at its birth
+      alpha: 0.7 * (0.45 + 0.55 * k),
+    }));
+    const turn = [
+      pose.up.clone().multiplyScalar(Math.cos(LEAN)).addScaledVector(depth, Math.sin(LEAN)),
+      depth.multiplyScalar(Math.cos(LEAN)).addScaledVector(pose.up, -Math.sin(LEAN)),
+    ];
+    return { origin, up: turn[0], depth: turn[1], radius, rings };
   }
 
   // The stretch of the curve the head has covered in the last TRAIL seconds, oldest first, and how
@@ -58,5 +71,20 @@ export function makeBeam(rig) {
     return { points, fade };
   }
 
-  return { burst, lightAt, burstAt, trailAt };
+  // The shock of an arrival: a small band leaves the head where it strikes the device, and is gone in
+  // three frames.
+  const IMPACT = { rings: 8, speed: 170, life: 3, from: 30 }; // px a frame; frames; px at its birth
+  function impactAt(t) {
+    const node = nodeAtFrame(frameOf(t));
+    const age = t * FILM.fps - node.change?.arrive;
+    if (age < 0 || age > IMPACT.life) return null;
+    return {
+      rings: Array.from({ length: IMPACT.rings }, (_, i) => i / (IMPACT.rings - 1)).map((k) => ({
+        radius: IMPACT.from + IMPACT.speed * (0.55 + 0.45 * k) * age,
+        alpha: 0.9 * (1 - age / IMPACT.life) * (0.4 + 0.6 * k),
+      })),
+    };
+  }
+
+  return { burst, lightAt, burstAt, impactAt, trailAt };
 }

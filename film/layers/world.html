@@ -44,6 +44,7 @@
         import { makeBeam } from "/film/systems/beam.js";
         import { makeCurveTube } from "/film/systems/curve.js";
         import { makeMaterials } from "/film/systems/materials.js";
+        import { makeShutter, shutterAt } from "/film/systems/post.js";
         import { PALETTE } from "/film/systems/tokens.js";
         import { makePerceptron } from "/film/devices/perceptron.js";
         import { makeDeepBlue } from "/film/devices/deepblue.js";
@@ -61,9 +62,10 @@
 
         scene.add(makeCurveTube(THREE, rig.curve));
 
-        // The look's materials, and the two nodes' devices — in the world from the first frame at
-        // their stations: the camera's travel is what brings each into the picture. Each is set
-        // once in the frame of its hold, and knocked when the head crashes into it (stage2/C34).
+        // The look's materials, and the two nodes' devices — in the world from the first frame, each
+        // set so that the point its head parks on (stage2/T7.1) stands on the station where the beam
+        // arrives, facing as the station's frame does: the camera's travel is what brings each into the
+        // picture. Each plays its verb from the arrival pulse, and is knocked on it (stage2/C34).
         const KNOCK = { px: 22, turn: (5 * Math.PI) / 180, frames: 10 };
         const materials = makeMaterials(THREE);
         const devices = [
@@ -72,43 +74,60 @@
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
           const frame = rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
-          const object = make(THREE, materials);
-          object.position.copy(frame.origin);
+          const { object, park, play } = make(THREE, materials);
           object.quaternion.setFromRotationMatrix(frame.basis);
+          object.position.copy(frame.origin).sub(park.clone().applyQuaternion(object.quaternion));
           scene.add(object);
           return {
             node,
             object,
+            play,
             rest: object.position.clone(),
             facing: object.quaternion.clone(),
             up: new THREE.Vector3().setFromMatrixColumn(frame.basis, 1),
           };
         });
 
-        // The head's body; its glow is the beam layer's, drawn where the head projects.
+        // The head: a capsule along the beam, its glow the beam layer's, drawn where the head projects.
+        // Its light lengthens it — at a boom it is a streak (stage2/C43).
+        const UP = new THREE.Vector3(0, 1, 0);
         const head = new THREE.Mesh(
-          new THREE.SphereGeometry(8 * PIXEL, 24, 16),
+          new THREE.CapsuleGeometry(8 * PIXEL, 6 * PIXEL, 6, 16),
           new THREE.MeshBasicMaterial({ color: PALETTE.core }),
         );
         scene.add(head);
 
+        const shutter = makeShutter(THREE, renderer);
         const headWorld = new THREE.Vector3();
-        mountLayer("layer-world", (t) => {
+
+        // Everything of one instant, posed: the camera, the head, the devices' knock.
+        function stand(t) {
           rig.applyPose(camera, rig.poseAt(t));
+          const light = Math.max(beam.lightAt(t), 0.05);
           head.position.copy(rig.headAt(t));
-          head.scale.setScalar(Math.max(beam.lightAt(t), 0.05));
+          head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
+          head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
           // The knock: on the arrival pulse the device lifts and tips, and settles — a damped swing.
-          for (const { node, object, rest, facing, up } of devices) {
+          for (const { node, object, play, rest, facing, up } of devices) {
             object.position.copy(rest);
             object.quaternion.copy(facing);
-            const u = changeAt(node, t).since / KNOCK.frames;
+            const since = changeAt(node, t).since;
+            play(since);
+            const u = since / KNOCK.frames;
             if (u < 0 || u >= 1) continue;
             const swing = Math.exp(-4 * u) * Math.sin(3 * Math.PI * u);
             object.position.addScaledVector(up, KNOCK.px * PIXEL * swing);
             object.rotateX(KNOCK.turn * swing);
           }
           rig.toView(camera, head.getWorldPosition(headWorld), materials.head.value);
-          renderer.render(scene, camera);
+        }
+
+        mountLayer("layer-world", (t) => {
+          // The world is drawn at every instant of the exposure and averaged (systems/post.js).
+          shutter.draw(shutterAt(rig, t).instants, (at) => {
+            stand(at);
+            renderer.render(scene, camera);
+          });
         });
       </script>
     </template>

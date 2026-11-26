@@ -1,0 +1,245 @@
+<!doctype html>
+<!--
+  Stage 2 probe · a fly-through over terrain (T10.2).
+
+  One composition, 1080 × 1920, 30 fps, 2.000 s. Two acts, each a closed form of absolute time:
+
+    blur    0.000–1.000 s  the fly-through with the blur by depth alone, one instant a frame
+    both    1.000–2.000 s  the same fly-through with the shutter at eight instants and the blur by
+                           depth in every one of them
+
+  The terrain is a stand-in: 240,000 columns in one instanced mesh, the load stage 0 priced its
+  device probe at. Every instant of the exposure is rendered whole with its own depth into a
+  half-float target, gathered by depth — the near band softens first, the far band never, as
+  `frame.md` asks — and added; one resolve averages them onto the canvas with the exact sRGB transfer,
+  the function stage 0's effects resolve with (stage0/K13). The frame is a pure function of (t, samples);
+  the readout names the act.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 2 probe · the fly-through</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      #gl {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-flythrough"
+      data-start="0"
+      data-duration="2"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+
+      const DURATION = 2;
+      const FPS = 30;
+      const BOTH = 1; // s: from where the shutter joins the blur
+      const OPEN = 0.43; // of a frame
+      const SAMPLES = 8;
+      const COLS = 600;
+      const ROWS = 400; // 240,000 columns of terrain
+      const SPEED = 60; // world units a second
+      const FOCUS = 30; // world units: this distance stays sharp
+      const RADIUS = 16; // px: the near band's blur at its most
+      const TAPS = 13;
+
+      const readout = document.getElementById("readout");
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("gl"),
+        antialias: false,
+      });
+      renderer.setSize(1080, 1920, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x0a0d14, 1);
+
+      // The terrain: a column to a cell, its height a closed form of its place, coloured by it.
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x0a0d14, 60, 220);
+      const column = new THREE.BoxGeometry(1, 1, 1);
+      column.translate(0, 0.5, 0); // standing on y = 0
+      const terrain = new THREE.InstancedMesh(column, new THREE.MeshLambertMaterial(), COLS * ROWS);
+      const matrix = new THREE.Matrix4();
+      const colour = new THREE.Color();
+      for (let i = 0; i < COLS * ROWS; i++) {
+        const x = (i % COLS) - COLS / 2;
+        const z = -Math.floor(i / COLS);
+        const h =
+          2.5 + 2 * Math.sin(x * 0.11) * Math.cos(z * 0.09) + 1.2 * Math.sin((x + z) * 0.21);
+        terrain.setMatrixAt(i, matrix.makeScale(1, h, 1).setPosition(x, 0, z));
+        terrain.setColorAt(
+          i,
+          colour.setHSL(0.24 + 0.05 * Math.sin(x * 0.05), 0.35, 0.16 + 0.03 * h),
+        );
+      }
+      scene.add(terrain, new THREE.HemisphereLight(0xdde6f0, 0x20261c, 1.4));
+      const sun = new THREE.DirectionalLight(0xfff2e0, 1.6);
+      sun.position.set(-60, 90, 40);
+      scene.add(sun);
+
+      const camera = new THREE.PerspectiveCamera(60, 1080 / 1920, 0.1, 400);
+      const swing = (t) => 14 * Math.sin(t * 0.9); // the path's sway, so the fly-through turns
+      function pose(t) {
+        camera.position.set(swing(t), 7 + 0.4 * Math.sin(t * 2.1), -SPEED * t);
+        camera.lookAt(swing(t + 0.5) * 0.6, 5.5, -SPEED * (t + 0.5) - 30);
+        camera.updateMatrixWorld();
+      }
+
+      // Every instant whole, with its depth; the gathers added; one resolve to the canvas.
+      const size = {
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+        type: THREE.HalfFloatType,
+      };
+      const seen = new THREE.WebGLRenderTarget(1080, 1920, {
+        ...size,
+        depthTexture: new THREE.DepthTexture(1080, 1920),
+      });
+      const sum = new THREE.WebGLRenderTarget(1080, 1920, { ...size, depthBuffer: false });
+      const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+      const pass = new THREE.Scene();
+      const screen = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      pass.add(quad);
+      const vertexShader = `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position.xy, 0.0, 1.0);
+        }`;
+      const disc = [{ x: 0, y: 0 }];
+      for (let i = 0; i < 6; i++)
+        disc.push({
+          x: Math.cos((i / 6) * Math.PI * 2) * 0.5,
+          y: Math.sin((i / 6) * Math.PI * 2) * 0.5,
+        });
+      for (let i = 0; i < 6; i++)
+        disc.push({
+          x: Math.cos(((i + 0.5) / 6) * Math.PI * 2),
+          y: Math.sin(((i + 0.5) / 6) * Math.PI * 2),
+        });
+      const gather = new THREE.ShaderMaterial({
+        uniforms: {
+          seen: { value: seen.texture },
+          depth: { value: seen.depthTexture },
+          near: { value: camera.near },
+          far: { value: camera.far },
+          focus: { value: FOCUS },
+          radius: { value: RADIUS },
+          weight: { value: 1 },
+          disc: { value: disc.map(({ x, y }) => new THREE.Vector2(x, y)) },
+        },
+        vertexShader,
+        fragmentShader: `
+          uniform sampler2D seen;
+          uniform sampler2D depth;
+          uniform float near;
+          uniform float far;
+          uniform float focus;
+          uniform float radius;
+          uniform float weight;
+          uniform vec2 disc[${TAPS}];
+          varying vec2 vUv;
+          void main() {
+            float d = (2.0 * near * far) / (far + near - (texture2D(depth, vUv).x * 2.0 - 1.0) * (far - near));
+            vec2 coc = clamp((focus - d) / max(focus, 1.0), 0.0, 1.0) * radius / vec2(1080.0, 1920.0);
+            vec3 acc = texture2D(seen, vUv).rgb;
+            for (int k = 1; k < ${TAPS}; k++) acc += texture2D(seen, vUv + disc[k] * coc).rgb;
+            gl_FragColor = vec4(acc / float(${TAPS}) * weight, 1.0);
+          }`,
+        depthTest: false,
+        depthWrite: false,
+        // Added into the sum: each instant contributes its share.
+        blending: THREE.CustomBlending,
+        blendSrc: THREE.OneFactor,
+        blendDst: THREE.OneFactor,
+      });
+      const resolve = new THREE.ShaderMaterial({
+        uniforms: { sum: { value: sum.texture } },
+        vertexShader,
+        fragmentShader: `
+          uniform sampler2D sum;
+          varying vec2 vUv;
+          void main() {
+            vec3 c = texture2D(sum, vUv).rgb;
+            vec3 lo = c * 12.92;
+            vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
+            gl_FragColor = vec4(mix(lo, hi, step(vec3(0.0031308), c)), 1.0);
+          }`,
+        depthTest: false,
+        depthWrite: false,
+        blending: THREE.NoBlending,
+      });
+
+      function renderAt(t) {
+        const n = t >= BOTH ? SAMPLES : 1;
+        gather.uniforms.weight.value = 1 / n;
+        renderer.setRenderTarget(sum);
+        renderer.setClearColor(0x000000, 1);
+        renderer.clear(true, false, false);
+        for (let k = 0; k < n; k++) {
+          pose(t - ((k + 0.5) / n) * (OPEN / FPS));
+          renderer.setRenderTarget(seen);
+          renderer.setClearColor(0x0a0d14, 1);
+          renderer.render(scene, camera);
+          quad.material = gather;
+          renderer.setRenderTarget(sum);
+          renderer.autoClear = false;
+          renderer.render(pass, screen);
+          renderer.autoClear = true;
+        }
+        quad.material = resolve;
+        renderer.setRenderTarget(null);
+        renderer.render(pass, screen);
+        readout.textContent =
+          `probe-flythrough · ${t < BOTH ? "blur" : "both"} · t=${t.toFixed(3)}\n` +
+          `samples ${n} · blur by depth ${RADIUS} px at focus ${FOCUS} · ${COLS * ROWS} columns`;
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-flythrough"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

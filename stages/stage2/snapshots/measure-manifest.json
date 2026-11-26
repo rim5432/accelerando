@@ -1,0 +1,46 @@
+[
+  {
+    "id": "handoff-ride",
+    "line": "T10.3",
+    "label": "the ride at \u00d73.3 on the film's curve, one instant",
+    "project": "stages/stage2/probes/handoff",
+    "composition": "index.html",
+    "span": [0, 2],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "handoff-pull",
+    "line": "T10.3",
+    "label": "line to curve, \u00d73.3 to \u00d71/75, the film's shutter at eight instants",
+    "project": "stages/stage2/probes/handoff",
+    "composition": "index.html",
+    "span": [2, 4],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "flythrough-blur",
+    "line": "T10.3",
+    "label": "terrain of 240,000 columns, the blur by depth alone",
+    "project": "stages/stage2/probes/flythrough",
+    "composition": "index.html",
+    "span": [0, 1],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "flythrough-both",
+    "line": "T10.3",
+    "label": "the same fly-through, the shutter at eight instants and the blur by depth in each",
+    "project": "stages/stage2/probes/flythrough",
+    "composition": "index.html",
+    "span": [1, 2],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  }
+]

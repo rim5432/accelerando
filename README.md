@@ -80,7 +80,11 @@ every join. Acceptance looks at the same cuts, seams included.
   roadmap, and the plans of stages 2–6; the gate package is prepared
   ([`stages/stage1/runtime/gate-index.md`](stages/stage1/runtime/gate-index.md)), and the one-line
   thesis is adopted (C38); the gate is a record, not a sign-off.
-- Stage 2: open since 2026-11-26. Its base is in — the clock's generator (T1.1), the root on its
-  own five compositions (T1.2), the seek test and the seam (T1.3, T1.4), the temp track (T2.1);
+- Stage 2: open since 2026-11-26. Every line has its row (L1–L21): the slice is built end to end —
+  the odometer and the decoder, the head leading and the camera swinging past it at the crash, the
+  shutter, two devices that perform, the change read from one row — and `renders/stage2-slice.mp4` is
+  the clip; two probes price the film's hardest moves. Its records say what was reviewed in the
+  person's place on the night of 2026-11-27, and that their look is owed (C42): the closing step,
+  which opens stage 3, waits on it.
   [`stages/stage2/runtime/log.md`](stages/stage2/runtime/log.md) says what is done and
   [`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) what is in progress.

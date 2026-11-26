@@ -6,6 +6,12 @@
 > no file; C9 to C11 settle the three, and every line below names what it produces and the command
 > that shows it.
 
+> **Where it stands (2026-11-27, at the end of its lines).** Every task below has its row, L1 to L21,
+> and the hands-on rows are read as the build left them. The closing step of
+> [`roadmap.md`](../../roadmap.md) — the hands-on rows, every debt's payer, and opening stage 3 — waits
+> on the person's look: on the night of 2026-11-27 they delegated the review ([`choices.md`](choices.md) ·
+> C42), and the gate's last level, the expression, is theirs. The slice is `renders/stage2-slice.mp4`.
+
 > **The one question.** Does the grammar hold?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
@@ -145,10 +151,12 @@ sheets lie in its folder. Sheets are taken with
 - **T5.5** The arrival at the first node (`film/systems/camera.js`, `film/systems/journey.js`;
   [`choices.md`](choices.md) · C35): the head bursts at the stand close on it, dashes, and crashes
   on the arrival pulse; the camera follows it, draws back to the station over six frames and pushes
-  onto the device over five. *Comes to:* a strip across f104–f141 shows the burst, the dash, the
-  crash, the draw-back and the close-up; the seek test at each.
+  onto the device over five ([`choices.md`](choices.md) · C43: the head runs ahead of the frame's
+  centre and the camera swings past it at the crash). *Comes to:* a strip across f104–f141 shows the
+  burst, the dash, the crash, the draw-back and the close-up; the seek test at each.
 
-**Status.** Done — L12 (T5.1, T5.2), L13 (T5.3); L15 (T5.1, `C33`); L16 (T5.4, T5.5 — `C34`, `C35`).
+**Status.** Done — L12 (T5.1, T5.2), L13 (T5.3); L15 (T5.1, `C33`); L16 (T5.4, T5.5 — `C34`, `C35`);
+L18 (T5.5 revised — `C43`, `C44`).
 
 ### T6 · The devices' place
 
@@ -173,7 +181,7 @@ arriving out of focus — are `C35`'s.
 - **T7.3** Its jobs, as far as the slice wears them: to point, and to travel
   ([`choices.md`](choices.md) · C7).
 
-**Status.** T7.2 done — L16. T7.1 and T7.3 are open; where the head parks is `C37`'s.
+**Status.** Done — L16 (T7.2), L18 (T7.2 revised), L19 (T7.1, T7.3 — `C48`).
 
 ### T8 · The HUD
 
@@ -199,6 +207,8 @@ arriving out of focus — are `C35`'s.
   knocked and the camera draws back. A depth blur, where a scene inside the slice asks for one, is
   decided here then.
 
+**Status.** Done — L18 (T9.1, T9.2 — `C47`).
+
 ### T10 · The hardest move of the film, on stand-in content
 
 - **T10.1** `probes/handoff/index.html`: the handoff from line to curve — the line the film has
@@ -210,6 +220,8 @@ arriving out of focus — are `C35`'s.
   *Comes to:* two numbers in the log; `K13` holds.
 - **T10.4** The seek test on each.
 
+**Status.** Done — L20 (`C52`).
+
 ### T11 · The node change, once
 
 - **T11.1** The five steps, read from one row of the table (`film/systems/change.js`): the odometer
@@ -219,19 +231,21 @@ arriving out of focus — are `C35`'s.
   *Comes to:* `K10` holds.
 - **T11.2** The seek test at every event of the change.
 
-**Status.** T11.1 done — L17. T11.2 is run on the build the stage closes with.
+**Status.** Done — L17 (T11.1), L21 (T11.2).
 
 ### T12 · Two nodes, at final quality
 
-- **T12.1** The first, by layer (`film/devices/perceptron/`): its device seen doing its verb in the
+- **T12.1** The first, by layer (`film/devices/perceptron.js`): its device seen doing its verb in the
   close-up of T5.5 — what fires, and what is seen to sort — its copy and its dates, its effects, its
   sound events. Slot 2, 1958 Perceptron, from the design's row (`stage1/C9`). *Comes to:* a still
   from its hold, blurred, shows the device firing, and on a strip across the hold it is never simply
   present ([`roadmap.md`](../../roadmap.md) · *the claim reads*, *the device performs*).
-- **T12.2** The second, by layer (`film/devices/deepblue/`): its device seen doing its verb in its
+- **T12.2** The second, by layer (`film/devices/deepblue.js`): its device seen doing its verb in its
   close-up — the move the ring marks, and what is seen to move. Slot 3, 1997 Deep Blue
   (`stage1/C10`). *Comes to:* the same two tests, for *move*.
-- **T12.3** Both, with the change between them, rendered as a span and watched at speed against the temp track (`renders/stage2-slice.mp4`).
+- **T12.3** Both, with the change between them, rendered as a span and watched at speed   temp track (`renders/stage2-slice.mp4`).
+
+**Status.** Done — L19 (T12.1–T12.3 — `C49`).
 
 ### T13 · Hand-off
 
@@ -239,3 +253,5 @@ arriving out of focus — are `C35`'s.
   [`rationale.md`](rationale.md).
 - **T13.2** The bar: the frames the person agreed to, kept under `runtime/` and named in the log
   (`K12`).
+
+**Status.** Done — L21.
