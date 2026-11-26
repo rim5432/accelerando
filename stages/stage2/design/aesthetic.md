@@ -4,9 +4,9 @@ This is the fifth design page of stage 2, beside [`plan.md`](plan.md) (what is b
 [`choices.md`](choices.md) (what was decided), [`rationale.md`](rationale.md) (why), and
 [`constraints.md`](constraints.md) (how it is checked). It is the content-facing brief for the two
 nodes this stage builds: slot 2, Perceptron, 1958, and slot 3, Deep Blue, 1997. It decides nothing
-by itself: a decision it names is a row in `choices.md`. The page reads the image, the motion, the
-camera and the sound; the bed is film-wide, and this page states what the two nodes sound like and
-what the bed must do there.
+by itself: a decision it names is a row in `choices.md`; C38 admits the page. The page reads the
+image, the motion, the camera and the sound; the bed is film-wide, and this page states what the
+two nodes sound like and what the bed does there.
 
 The reference is evidence, not a model. Its reading is
 [`reference/11_aesthetics/imagery/readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
@@ -264,6 +264,17 @@ shows the board, the white ring and the head; a strip across 7.5–10.1 shows th
 the slide, the tip-away; the copy is the node's own ([`constraints.md`](constraints.md) K13); the
 click and the accent are on the grid (K8); the curve's height is off the chord (K16); the HUD's
 three bands are in place (K11); the still is seen and agreed before T5 (K15).
+
+## The limit
+
+The page cannot say what the two nodes look like on screen. `STORYBOARD.md` holds them `status:
+outline`, the geometry that stands in the film performs nothing ([`choices.md`](choices.md) · C26),
+and the still that would agree the look is owed to T4.1 ([`constraints.md`](constraints.md) · K15) —
+none has been seen. The bed is stage 9's
+([`../../stage1/design/choices.md`](../../stage1/design/choices.md) · C41); the temp track is the proof of
+the means, not the sound, and the three ways it can fail are named in *The bed*. Whether the two
+nodes, seen in order, still read as one batch of lit solids is not a claim this page can make: it is
+what the gate is for.
 
 ## Sources
 

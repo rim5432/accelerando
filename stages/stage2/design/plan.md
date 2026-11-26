@@ -9,7 +9,7 @@
 > **The one question.** Does the grammar hold?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). Results:
+Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). Content register: [`content.md`](content.md). Results:
 [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
@@ -227,8 +227,7 @@ arriving out of focus — are `C35`'s.
 - **T12.2** The second, by layer (`film/devices/deepblue/`): its device seen doing its verb in its
   close-up — the move the ring marks, and what is seen to move. Slot 3, 1997 Deep Blue
   (`stage1/C10`). *Comes to:* the same two tests, for *move*.
-- **T12.3** Both, with the change between them, rendered as a span and watched at speed against the
-  temp track (`renders/stage2-slice.mp4`).
+- **T12.3** Both, with the change between them, rendered as a span and watched at speed against the temp track (`renders/stage2-slice.mp4`).
 
 ### T13 · Hand-off
 

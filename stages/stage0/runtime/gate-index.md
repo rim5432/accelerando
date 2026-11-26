@@ -81,7 +81,7 @@ Open debts, each with its payer (`stage0/design/choices.md`).
 
 ## The six questions
 
-One line each; the row that settled or took it. Numbers are not restated here (`stage0/plan.md` · *What the person decides*).
+One line each; the row that settled or took it. Numbers are not restated here (`stage0/design/plan.md` · *What the person decides*).
 
 1. **The field's count** — handed to stage 3 as a debt · `stage1/C36`.
 2. **The shutter's samples** — handed to the wearing layer as a debt · `stage1/C37`.
