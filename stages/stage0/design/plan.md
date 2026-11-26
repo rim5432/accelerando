@@ -190,6 +190,34 @@ would see the line end-on, and the ride would read as a zoom.
   the first ride. *Comes to:* one hash, twice.
 - **T12.5** The clip: 8.000 s at 30 fps, draft, the file the log names.
 
+### T13 · The camera's grammar — eleven moves on one object, each with its certificate
+
+Probe: [`probes/moves/index.html`](../probes/moves/index.html). Follows `/hyperframes-animation`
+(the `three` adapter) and `/hyperframes-core`.
+
+**Status.** Done — L49 (the eleven certificates, the seek, the check).
+
+T11 and T12 prove the two moves the reference rides: a camera posed on the curve, and one held
+beside the line. The reference's changes are not one move — they push through a floor, pull back out
+of a ring, swing round a subject, rise over a set, roll, and land on the curve face-on — and the
+words that name them are the standard vocabulary: pan, tilt and roll on a fixed axis; dolly, truck,
+boom and arc in translation; zoom and dolly zoom in the lens. A stage that says *camera move* without
+that grammar leaves stage 2 nothing to name a change with. This probe is a card, not a ride: one
+object, eleven acts of 1.2 s on it, each leaving the base pose, holding the moved pose for 0.45 s and
+returning, so every act is read against the frame before it.
+
+- **T13.1** One object and eleven acts: the curve and the three stand-in stations of T12, a base pose
+  3.2 behind, 1.3 aside and 0.8 above the middle station, world up, lens 35°. *Comes to:* the sheet,
+  six of the eleven acts.
+- **T13.2** The certificate, printed from the geometry, says what the move changed — the station's
+  width, where it sits in the frame, and the floor's screen angle — so that a dolly and a zoom are
+  told apart by the floor, and a truck and a pan by whether the look turned. *Comes to:* eleven
+  readouts, quoted in the row, and the grammar they compose.
+- **T13.3** A frame sought on its own equals the same frame after its neighbours, at 6.7 s inside the
+  arc. *Comes to:* one hash, twice.
+- **T13.4** The probe passes `check`, and every act is a closed form of absolute time. *Comes to:*
+  the counts of the check in the row.
+
 ### T2 · The void — a star field in depth, moving, drawn with the shutter smear
 
 Probe: [`probes/void/index.html`](../probes/void/index.html). Follows `/hyperframes-core` and

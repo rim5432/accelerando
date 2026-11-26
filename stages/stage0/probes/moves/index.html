@@ -1,0 +1,523 @@
+<!doctype html>
+<!--
+  Stage 0 probe · the camera's grammar.
+
+  The ride probe held one move — a camera beside the line, sliding along it. The reference's
+  changes do not use one move; they push through a floor, pull back out of a ring, swing round a
+  subject, rise over a set, roll, and land on a curve face-on. The vocabulary is the standard one
+  (StudioBinder's guide; eGyanKosh unit 13):
+
+    rotation, fixed axis:   pan (horizontal), tilt (vertical), roll (long axis)
+    translation:            dolly in / out (push / pull), truck (sideways), boom (vertical),
+                            arc (translation on a curved path, i.e. an orbit)
+    optical:                zoom (focal length; no parallax), dolly zoom (dolly + opposite zoom)
+
+  This probe is a grammar card, not a ride: one curve, three stations, one red head, one sky,
+  and eleven acts on the same object. Each act leaves the base pose, holds the moved pose for
+  about half a second, and returns — so the next act starts from the same place. The readout
+  names the move and prints what the frame did: the station's width, where it sits, the rail's
+  screen angle. A dolly changes width *and* the parallax; a zoom changes width with no parallax;
+  a truck moves the station sideways while the look does not turn; a pan turns the look and
+  moves the station; a roll turns the frame without moving either.
+
+  The base is the forward seat the reference uses for its changes: 3.2 units behind the station,
+  1.3 to its side and 0.8 above it, looking at it, world up. The side and the height are what keep
+  the rail and the floor legible; a camera exactly on the line would see the rail end-on.
+
+  Stand-ins: the same exponential curve as the curve and ride probes (A = 3.2, height 30, span
+  20), station radius 0.35, stations at u = 0.18 / 0.42 / 0.66. The subject is the middle station.
+
+  Readout is a pure function of t: same t, same frame. One draw path: hf-seek.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 0 probe · the camera's grammar</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05060a;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05060a;
+      }
+
+      .layer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+
+      #act {
+        position: absolute;
+        left: 90px;
+        top: 140px;
+        width: 900px;
+        color: #d7e2ea;
+        font: 30px monospace;
+        line-height: 1.35;
+        pointer-events: none;
+      }
+
+      #act .kicker {
+        color: #6d7883;
+        font-size: 28px;
+        letter-spacing: 0.08em;
+      }
+
+      #act .name {
+        margin-top: 8px;
+        font-size: 52px;
+        color: #ffd2a8;
+      }
+
+      #act .note {
+        margin-top: 10px;
+        font-size: 28px;
+        color: #8f9aa6;
+        max-width: 760px;
+      }
+
+      #readout {
+        position: absolute;
+        left: 40px;
+        bottom: 40px;
+        width: 1000px;
+        color: #8f9aa6;
+        background: rgb(5 6 10 / 82%);
+        padding: 10px 14px;
+        font: 28px monospace;
+        line-height: 1.45;
+        white-space: pre-line;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-moves"
+      data-start="0"
+      data-duration="13.2"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas
+        id="sky"
+        class="layer clip"
+        data-start="0"
+        data-duration="13.2"
+        data-track-index="0"
+        data-layout-allow-overflow
+        width="1080"
+        height="1920"
+      ></canvas>
+      <canvas
+        id="gl-layer"
+        class="layer clip"
+        data-start="0"
+        data-duration="13.2"
+        data-track-index="1"
+        data-layout-allow-overflow
+        width="1080"
+        height="1920"
+      ></canvas>
+      <div
+        id="act"
+        class="clip"
+        data-start="0"
+        data-duration="13.2"
+        data-track-index="2"
+        data-layout-allow-safe-zone
+      >
+        <div class="kicker">STAGE 0 · THE CAMERA'S GRAMMAR</div>
+        <div class="name" id="actName">STATIC</div>
+        <div class="note" id="actNote">the camera does not move</div>
+      </div>
+      <div
+        id="readout"
+        class="clip"
+        data-start="0"
+        data-duration="13.2"
+        data-track-index="3"
+        data-layout-allow-safe-zone
+      ></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./three.module.js";
+
+      const W = 1080;
+      const H = 1920;
+      const TOTAL = 13.2;
+
+      // The same stand-in curve as the curve and ride probes, in the plane z = 0.
+      const XS = 20;
+      const H0 = 30;
+      const A = 3.2;
+      const EXP = Math.exp(A) - 1;
+      const onCurve = (u) => new THREE.Vector3(u * XS, (H0 * (Math.exp(A * u) - 1)) / EXP, 0);
+      const tangent = (u) => {
+        const e = 1e-4;
+        return onCurve(Math.min(u + e, 1))
+          .sub(onCurve(Math.max(u - e, 0)))
+          .normalize();
+      };
+      const normal = (u) => {
+        const t = tangent(u);
+        return new THREE.Vector3(-t.y, t.x, 0);
+      };
+
+      const U = [0.18, 0.42, 0.66];
+      const SUBJ = 0.42;
+      const RADIUS = 0.3;
+      const FOV0 = 35;
+      const UP = new THREE.Vector3(0, 0, 1);
+
+      const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
+      const smooth = (a, b, x) => {
+        const p = clamp01((x - a) / (b - a));
+        return p * p * (3 - 2 * p);
+      };
+
+      // ─── the base seat: behind the subject, slightly to its side ──────────────────────────────
+      const C0 = onCurve(SUBJ);
+      const T0 = tangent(SUBJ);
+      const N0 = normal(SUBJ);
+      const BASE_EYE = C0.clone().addScaledVector(T0, -3.2).addScaledVector(N0, 1.3);
+      BASE_EYE.z = 0.8;
+      const BASE_DIR = C0.clone().sub(BASE_EYE).normalize();
+      const BASE_D = C0.distanceTo(BASE_EYE);
+      const BASE_RIGHT = new THREE.Vector3().crossVectors(UP, BASE_DIR).normalize().negate();
+      // Three's lookAt: z = eye - target, x = up × z. The screen right is up × z, i.e.
+      // -(up × dir). BASE_RIGHT above is that vector, normalised.
+
+      const D2R = Math.PI / 180;
+      const widthPx = (d, fov) => Math.round((RADIUS / (d * Math.tan((fov * D2R) / 2))) * H);
+
+      // ─── the acts ───────────────────────────────────────────────────────────────────────────────
+      // Every act is 1.2 s: 0-0.5 out, 0.5-0.95 held, 0.95-1.2 back. k is the move's amount.
+      const ACT = 1.2;
+      const MOVES = [
+        {
+          name: "STATIC",
+          note: "the camera does not move — the frame the other ten are measured against",
+          apply: () => ({ eye: BASE_EYE, target: C0, up: UP, fov: FOV0 }),
+        },
+        {
+          name: "DOLLY IN",
+          note: "the camera advances; the subject grows, the background spreads — parallax",
+          apply: (k) => ({
+            eye: BASE_EYE.clone().addScaledVector(BASE_DIR, 0.9 * k),
+            target: C0,
+            up: UP,
+            fov: FOV0,
+          }),
+        },
+        {
+          name: "DOLLY OUT",
+          note: "the camera retreats; the subject shrinks, the setting returns",
+          apply: (k) => ({
+            eye: BASE_EYE.clone().addScaledVector(BASE_DIR, -2.0 * k),
+            target: C0,
+            up: UP,
+            fov: FOV0,
+          }),
+        },
+        {
+          name: "TRUCK",
+          note: "the camera slides sideways; the look does not turn — the subject slides the other way",
+          apply: (k) => {
+            const o = BASE_RIGHT.clone().multiplyScalar(0.3 * k);
+            return { eye: BASE_EYE.clone().add(o), target: C0.clone().add(o), up: UP, fov: FOV0 };
+          },
+        },
+        {
+          name: "BOOM",
+          note: "the camera rises; the look does not turn — the subject drops in the frame",
+          apply: (k) => {
+            const o = UP.clone().multiplyScalar(0.6 * k);
+            return { eye: BASE_EYE.clone().add(o), target: C0.clone().add(o), up: UP, fov: FOV0 };
+          },
+        },
+        {
+          name: "ARC",
+          note: "the camera orbits the subject on a curved path; the world turns, the subject stays",
+          apply: (k) => {
+            const off = BASE_EYE.clone()
+              .sub(C0)
+              .applyAxisAngle(UP, 35 * D2R * k);
+            return { eye: C0.clone().add(off), target: C0, up: UP, fov: FOV0 };
+          },
+        },
+        {
+          name: "PAN",
+          note: "the camera turns horizontally on its axis; the subject leaves the centre",
+          apply: (k) => {
+            const dir = BASE_DIR.clone().applyAxisAngle(UP, 5 * D2R * k);
+            return {
+              eye: BASE_EYE,
+              target: BASE_EYE.clone().addScaledVector(dir, BASE_D),
+              up: UP,
+              fov: FOV0,
+            };
+          },
+        },
+        {
+          name: "TILT",
+          note: "the camera turns vertically on its axis; the subject rises or falls",
+          apply: (k) => {
+            const dir = BASE_DIR.clone().applyAxisAngle(BASE_RIGHT, 12 * D2R * k);
+            return {
+              eye: BASE_EYE,
+              target: BASE_EYE.clone().addScaledVector(dir, BASE_D),
+              up: UP,
+              fov: FOV0,
+            };
+          },
+        },
+        {
+          name: "ROLL",
+          note: "the camera rotates on its long axis; nothing in the world moves, the horizon tilts",
+          apply: (k) => ({
+            eye: BASE_EYE,
+            target: C0,
+            up: UP.clone().applyAxisAngle(BASE_DIR, 14 * D2R * k),
+            fov: FOV0,
+          }),
+        },
+        {
+          name: "ZOOM",
+          note: "the lens widens; everything scales together — no parallax, the picture is a magnification",
+          apply: (k) => ({ eye: BASE_EYE, target: C0, up: UP, fov: FOV0 + 13 * k }),
+        },
+        {
+          name: "DOLLY ZOOM",
+          note: "dolly in while the lens widens; the subject holds its size and the background warps",
+          apply: (k) => ({
+            eye: BASE_EYE.clone().addScaledVector(BASE_DIR, 1.2 * k),
+            target: C0,
+            up: UP,
+            fov: FOV0 + 16 * k,
+          }),
+        },
+      ];
+
+      const actAt = (t) => Math.min(Math.floor(t / ACT), MOVES.length - 1);
+      const kAt = (t) => {
+        const local = t - actAt(t) * ACT;
+        return smooth(0, 0.5, local) * (1 - smooth(0.95, 1.2, local));
+      };
+
+      // ─── the scene: one curve, three stations, one head, the rail's beads ──────────────────────
+      const canvas = document.getElementById("gl-layer");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const gl = renderer.getContext();
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      const rendererName = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "not reported";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(FOV0, W / H, 0.02, 2000);
+
+      scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x141018, 0.9));
+      const key = new THREE.DirectionalLight(0xffffff, 2.0);
+      key.position.set(6, 12, 10);
+      scene.add(key);
+
+      const samples = [];
+      for (let i = 0; i <= 160; i++) samples.push(onCurve(i / 160));
+      const curveMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(samples), 160, 0.004, 8, false),
+        new THREE.MeshStandardMaterial({
+          color: 0x9fe8ff,
+          emissive: 0x2f7fa0,
+          emissiveIntensity: 0.9,
+          roughness: 0.4,
+          metalness: 0.1,
+        }),
+      );
+      curveMesh.frustumCulled = false;
+      scene.add(curveMesh);
+
+      const stationMat = new THREE.MeshStandardMaterial({
+        color: 0xffd2a8,
+        roughness: 0.55,
+        metalness: 0.15,
+        emissive: 0xff8a3a,
+        emissiveIntensity: 0.6,
+      });
+      for (const u of U) {
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(RADIUS, 48, 32), stationMat);
+        ball.position.copy(onCurve(u));
+        scene.add(ball);
+      }
+
+      const beadMat = new THREE.MeshStandardMaterial({
+        color: 0x8aa0b6,
+        roughness: 0.4,
+        metalness: 0.3,
+        emissive: 0x1b2c3d,
+        emissiveIntensity: 0.8,
+        flatShading: true,
+      });
+      for (let k = 0; k < 6; k++) {
+        const u = 0.56 + k * 0.05;
+        const bead = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), beadMat);
+        bead.position.copy(onCurve(u));
+        bead.position.z = k % 2 ? -0.22 : 0.22;
+        scene.add(bead);
+      }
+
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.05, 16, 12),
+        new THREE.MeshStandardMaterial({
+          color: 0xff4a34,
+          emissive: 0xff2a18,
+          emissiveIntensity: 3.2,
+          roughness: 0.3,
+        }),
+      );
+      head.position.copy(C0).addScaledVector(C0.clone().sub(BASE_EYE).normalize(), 0.36);
+      scene.add(head);
+
+      // The floor: a checker two units under the rail's plane — the reference's chessboard, the
+      // one object with both a near and a far edge. A truck, a boom, an arc and a roll all read
+      // against it; without it the rail and the beads lie in one plane and the picture only shows
+      // size. PlaneGeometry lies in XY (normal z), which is the plane the curve lives in.
+      const checker = document.createElement("canvas");
+      checker.width = 128;
+      checker.height = 128;
+      const cc = checker.getContext("2d");
+      for (let y = 0; y < 8; y++) {
+        for (let x = 0; x < 8; x++) {
+          cc.fillStyle = (x + y) % 2 ? "#0b1a24" : "#14323f";
+          cc.fillRect(x * 16, y * 16, 16, 16);
+        }
+      }
+      const floorTex = new THREE.CanvasTexture(checker);
+      floorTex.wrapS = THREE.RepeatWrapping;
+      floorTex.wrapT = THREE.RepeatWrapping;
+      floorTex.repeat.set(10, 10);
+      const floorMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(80, 80),
+        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.9 }),
+      );
+      floorMesh.position.set(10, 15, -2);
+      scene.add(floorMesh);
+
+      // A marker standing on the floor, off the rail: the parallax witness. A dolly moves it
+      // against the station; a zoom scales the two together.
+      const marker = new THREE.Mesh(
+        new THREE.BoxGeometry(0.2, 0.2, 0.2),
+        new THREE.MeshStandardMaterial({
+          color: 0xd7e2ea,
+          emissive: 0x6d7883,
+          emissiveIntensity: 0.8,
+          roughness: 0.4,
+        }),
+      );
+      marker.position.copy(C0).addScaledVector(T0, 2.0);
+      marker.position.z = -2;
+      scene.add(marker);
+
+      // ─── the camera, as a closed form of absolute time ─────────────────────────────────────────
+      function look(pose) {
+        camera.position.copy(pose.eye);
+        camera.up.copy(pose.up);
+        camera.lookAt(pose.target);
+        camera.fov = pose.fov;
+        camera.updateProjectionMatrix();
+        camera.updateMatrixWorld();
+      }
+
+      function screenOf(v) {
+        const p = v.clone().project(camera);
+        return { x: (p.x + 1) * 0.5 * W, y: (1 - p.y) * 0.5 * H };
+      }
+
+      // The floor marker's screen offset, in station widths: the parallax witness.
+      function markerRatio(s, w) {
+        const m = screenOf(marker.position);
+        return (m.x - s.x) / w;
+      }
+
+      // ─── the sky: a screen layer, redrawn each frame from t alone ──────────────────────────────
+      const sky = document.getElementById("sky");
+      const skyCtx = sky.getContext("2d");
+      const rnd = (i) => {
+        const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+        return x - Math.floor(x);
+      };
+
+      function drawSky() {
+        skyCtx.fillStyle = "#05060a";
+        skyCtx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 220; i++) {
+          const x = rnd(i * 3 + 1) * W;
+          const y = rnd(i * 3 + 2) * H;
+          const r = 0.6 + rnd(i * 3 + 3) * 1.4;
+          skyCtx.globalAlpha = 0.25 + rnd(i * 3 + 4) * 0.55;
+          skyCtx.fillStyle = "#cfd8e2";
+          skyCtx.beginPath();
+          skyCtx.arc(x, y, r, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+        skyCtx.globalAlpha = 1;
+      }
+
+      // ─── the readout ───────────────────────────────────────────────────────────────────────────
+      const readout = document.getElementById("readout");
+      const actName = document.getElementById("actName");
+      const actNote = document.getElementById("actNote");
+
+      function renderAt(t) {
+        const at = Math.min(Math.max(t, 0), TOTAL - 1e-6);
+        const i = actAt(at);
+        const k = kAt(at);
+        const move = MOVES[i];
+        const pose = move.apply(k);
+        look(pose);
+
+        renderer.render(scene, camera);
+        drawSky();
+
+        const s = screenOf(C0);
+        const w = widthPx(camera.position.distanceTo(C0), camera.fov);
+        const floorX = markerRatio(s, w);
+
+        actName.textContent = `${String(i).padStart(2, "0")} / 10 · ${move.name}`;
+        actNote.textContent = move.note;
+
+        readout.textContent =
+          `fov ${camera.fov.toFixed(0)}° · station ${w} px @ ${Math.round(s.x)},${Math.round(s.y)} · floor ${floorX.toFixed(2)} W\n` +
+          `base: 3.2 behind + 1.3 aside + 0.8 above · up = world z · ${rendererName.slice(0, 14)}`;
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: TOTAL }, 0);
+      window.__timelines["probe-moves"] = tl;
+
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>
