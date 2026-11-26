@@ -1,0 +1,544 @@
+<!doctype html>
+<!--
+  Stage 0 probe · the ride's certificate.
+
+  What it certifies: the reading that a change of scene is the camera riding the line, not an
+  overlay drawn over a still camera. The reference's two measurements are a constant framing band
+  (each device fills about half to four fifths of the frame; `reference/08_notes/camera.md`, §5) and
+  a sky that does not move between most changes (`reference/03_motion/stars.csv`). Those two are
+  only compatible if the camera keeps its offset to the station — a fixed camera would read the far
+  station small — and if the dots are a sky at infinity rather than a measure of the camera
+  (`reference/07_timeline/tracks.md`, §3, *What the still dots mean*).
+
+  The camera sits beside the line, not on it: 3.2 world units out along the normal, looking back
+  across the line. That is why the line crosses the frame and each station slides through it —
+  a camera that looked along the tangent would see the line end-on, as a point, and the ride would
+  read as a zoom. In the reference the line is horizontal across the frame for the same reason.
+
+  One composition, 1080 x 1920, 30 fps, 8.000 s. Three stations on one curve, two rides between
+  neighbours — each change is one station spacing, as the reference's changes are:
+
+  | # | Act     | Span (s)    | The camera                                   | What the frame shows                 |
+  |---|---------|-------------|----------------------------------------------|--------------------------------------|
+  | 1 | hold A  | 0.000-2.000 | at A, in the curve's plane                   | A at centre, band A, the line across |
+  | 2 | ride A-B| 2.000-3.200 | along to B, leaned 7 degrees out of the plane| A leaves left, B arrives right       |
+  | 3 | hold B  | 3.200-4.200 | at B, back in the plane                      | B at centre, band B                  |
+  | 4 | ride B-C| 4.200-5.400 | along to C, leaned again                     | B leaves left, C arrives right       |
+  | 5 | hold C  | 5.400-8.000 | at C, back in the plane                      | C at centre, band C                  |
+
+  **One object, one camera.** The curve is one tube over 160 samples of an exponential; three
+  stand-in stations of the same world radius sit on it; the red head is a sphere just off the line
+  ahead of the camera; small cubes mark the rail between the stations. Nothing is switched between
+  the acts. The camera's u and its lean are the only things that move.
+
+  **The certificate, printed.** The panel reads, from the geometry alone: A, B and C each fill the
+  same band (they are read from the same offset, D = 3.2), while B and C read from A's pose — the
+  fixed-camera model — are far smaller, B at 0.33 W and C at 0.17 W, both outside the reference's
+  measured band. The ride from A to C is 10.5 world units: the camera moved, and the band did not.
+  The sky is a screen layer, so its drift is 0.00 px/frame while u changes: the dots' stillness is
+  not evidence of a still camera.
+
+  The numbers are stand-ins: the exponent A = 3.2, the height 30, the span 20, the offset 3.2,
+  the station radius 0.35, the 0.24 station spacing and the 7-degree lean are the design's, not the
+  reference's (`stage0/design/choices.md`, C49). The reference's band is measured at 1/2-4/5 of the
+  frame; this probe reads one stand-in band of 0.62 W. It holds the mechanism up; it does not fit
+  the reference.
+
+  The readout is a pure function of t - the act, u, the offset, the three bands, the ride, the sky
+  - so a frame asked twice is the same frame.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 0 probe · the ride</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05060a;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05060a;
+      }
+
+      .layer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+
+      #cert {
+        position: absolute;
+        left: 120px;
+        top: 200px;
+        width: 400px;
+        color: #8f9aa6;
+        font: 28px monospace;
+        line-height: 1.45;
+        pointer-events: none;
+      }
+
+      #cert .cap {
+        color: #d7e2ea;
+        margin-bottom: 6px;
+      }
+
+      #cert .row {
+        display: grid;
+        grid-template-columns: 150px 150px 70px;
+        gap: 8px;
+        align-items: center;
+      }
+
+      #cert .lab {
+        white-space: nowrap;
+      }
+
+      #cert .bar {
+        position: relative;
+        height: 6px;
+        background: #101722;
+      }
+
+      #cert .bar i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 6px;
+        background: #9fe8ff;
+      }
+
+      #cert .bar i.fixed {
+        background: #ff5a4a;
+      }
+
+      #cert .num {
+        text-align: right;
+        color: #d7e2ea;
+      }
+
+      #cert .note {
+        color: #6d7883;
+        margin-top: 4px;
+      }
+
+      #readout {
+        position: absolute;
+        left: 40px;
+        bottom: 40px;
+        width: 1000px;
+        color: #8f9aa6;
+        background: rgba(5, 6, 10, 0.82);
+        padding: 10px 14px;
+        font: 28px monospace;
+        line-height: 1.4;
+        white-space: pre-line;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-ride"
+      data-start="0"
+      data-duration="8"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas
+        id="sky"
+        class="layer clip"
+        data-start="0"
+        data-duration="8"
+        data-track-index="0"
+        data-layout-allow-overflow
+        width="1080"
+        height="1920"
+      ></canvas>
+      <canvas
+        id="gl-layer"
+        class="layer clip"
+        data-start="0"
+        data-duration="8"
+        data-track-index="1"
+        data-layout-allow-overflow
+        width="1080"
+        height="1920"
+      ></canvas>
+      <canvas
+        id="streaks"
+        class="layer clip"
+        data-start="0"
+        data-duration="8"
+        data-track-index="2"
+        data-layout-allow-overflow
+        width="1080"
+        height="1920"
+      ></canvas>
+      <div
+        id="cert"
+        class="clip"
+        data-start="0"
+        data-duration="8"
+        data-track-index="3"
+        data-layout-allow-safe-zone
+      >
+        <div class="cap">one curve · one camera</div>
+        <div class="row">
+          <span class="lab">A</span><span class="bar"><i id="barA"></i></span>
+          <span class="num" id="numA">—</span>
+        </div>
+        <div class="row">
+          <span class="lab">B</span><span class="bar"><i id="barB"></i></span>
+          <span class="num" id="numB">—</span>
+        </div>
+        <div class="row">
+          <span class="lab">C</span><span class="bar"><i id="barC"></i></span>
+          <span class="num" id="numC">—</span>
+        </div>
+        <div class="row">
+          <span class="lab">A's pose</span><span class="bar"><i id="barF" class="fixed"></i></span>
+          <span class="num" id="numF">—</span>
+        </div>
+        <div class="note" id="fixedNote">from A's pose, C reads —</div>
+        <div class="note" id="rideNote">the camera rode —</div>
+      </div>
+      <div
+        id="readout"
+        class="clip"
+        data-start="0"
+        data-duration="8"
+        data-track-index="4"
+        data-layout-allow-safe-zone
+      ></div>
+    </div>
+    <script type="module">
+      // Probe-only: the folder is served as its own project root, so three is copied beside this
+      // file and imported as a relative sibling. No CDN, no bare specifier.
+      import * as THREE from "./three.module.js";
+
+      const W = 1080;
+      const H = 1920;
+      const TOTAL = 8.0;
+      const FPS = 30.0;
+
+      // The curve: the same stand-in exponential the curve probe uses, in the plane z = 0.
+      const XS = 20;
+      const H0 = 30;
+      const A = 3.2;
+      const EXP = Math.exp(A) - 1;
+      const onCurve = (u) => new THREE.Vector3(u * XS, (H0 * (Math.exp(A * u) - 1)) / EXP, 0);
+      const tangent = (u) => {
+        const e = 1e-4;
+        return onCurve(Math.min(u + e, 1))
+          .sub(onCurve(Math.max(u - e, 0)))
+          .normalize();
+      };
+      const normal = (u) => {
+        const t = tangent(u);
+        return new THREE.Vector3(-t.y, t.x, 0);
+      };
+
+      // The certificate's stand-ins, each a number the design owns (C49).
+      const U = [0.18, 0.42, 0.66];
+      const [U_A, U_B, U_C] = U;
+      const D = 3.2; // the camera's offset from the station it reads
+      const RADIUS = 0.35; // station world radius; the bands are read off it
+      const LEAN = (7 * Math.PI) / 180;
+      const FOV = 35;
+      const VIEW_UP = new THREE.Vector3(0, 0, -1); // the camera's up, across the line
+
+      const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
+      const smooth = (a, b, x) => {
+        const p = clamp01((x - a) / (b - a));
+        return p * p * (3 - 2 * p);
+      };
+
+      // The acts, as closed forms of absolute time.
+      const T_A = 2.0; // hold A ends
+      const T_B = 3.2; // ride A-B ends
+      const T_HOLD_B = 4.2; // hold B ends
+      const T_C = 5.4; // ride B-C ends
+      const RAMP = 0.15; // the lean's in and out
+
+      function uAt(t) {
+        if (t < T_A) return U_A;
+        if (t < T_B) return U_A + (U_B - U_A) * smooth(T_A, T_B, t);
+        if (t < T_HOLD_B) return U_B;
+        if (t < T_C) return U_B + (U_C - U_B) * smooth(T_HOLD_B, T_C, t);
+        return U_C;
+      }
+      function leanAt(t) {
+        if (t < T_A) return 0;
+        if (t < T_A + RAMP) return LEAN * smooth(T_A, T_A + RAMP, t);
+        if (t < T_B - RAMP) return LEAN;
+        if (t < T_B) return LEAN * (1 - smooth(T_B - RAMP, T_B, t));
+        if (t < T_HOLD_B) return 0;
+        if (t < T_HOLD_B + RAMP) return LEAN * smooth(T_HOLD_B, T_HOLD_B + RAMP, t);
+        if (t < T_C - RAMP) return LEAN;
+        if (t < T_C) return LEAN * (1 - smooth(T_C - RAMP, T_C, t));
+        return 0;
+      }
+      function rideAlpha(t) {
+        const a1 = t > T_A && t < T_B ? Math.sin(Math.PI * smooth(T_A, T_B, t)) : 0;
+        const a2 = t > T_HOLD_B && t < T_C ? Math.sin(Math.PI * smooth(T_HOLD_B, T_C, t)) : 0;
+        return Math.max(a1, a2);
+      }
+
+      // ─── the scene: one curve, three stations, one head, the rail ───────────────────────────────
+      const canvas = document.getElementById("gl-layer");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const gl = renderer.getContext();
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      const rendererName = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "not reported";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(FOV, W / H, 0.02, 2000);
+
+      scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x141018, 0.9));
+      const key = new THREE.DirectionalLight(0xffffff, 2.0);
+      key.position.set(6, 12, 10);
+      scene.add(key);
+
+      const samples = [];
+      for (let i = 0; i <= 160; i++) samples.push(onCurve(i / 160));
+      const curveMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(samples), 160, 0.01, 8, false),
+        new THREE.MeshStandardMaterial({
+          color: 0x9fe8ff,
+          emissive: 0x2f7fa0,
+          emissiveIntensity: 1.7,
+          roughness: 0.4,
+          metalness: 0.1,
+        }),
+      );
+      curveMesh.frustumCulled = false;
+      scene.add(curveMesh);
+
+      // A station is a sphere, not a polyhedron: the band the panel prints is a sphere's
+      // silhouette, so the picture and the number measure the same object.
+      const stationMat = new THREE.MeshStandardMaterial({
+        color: 0xffd2a8,
+        roughness: 0.55,
+        metalness: 0.15,
+        emissive: 0xff8a3a,
+        emissiveIntensity: 0.6,
+      });
+      for (const u of U) {
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(RADIUS, 48, 32), stationMat);
+        ball.position.copy(onCurve(u));
+        scene.add(ball);
+      }
+
+      // The rail's beads: small cubes between the stations, off the plane on alternating sides.
+      // They exist so the rides have something to pass.
+      const beadMat = new THREE.MeshStandardMaterial({
+        color: 0x8aa0b6,
+        roughness: 0.4,
+        metalness: 0.3,
+        emissive: 0x1b2c3d,
+        emissiveIntensity: 0.8,
+        flatShading: true,
+      });
+      for (let k = 0; k < 16; k++) {
+        const u = 0.22 + k * 0.04;
+        const bead = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), beadMat);
+        bead.position.copy(onCurve(u));
+        bead.position.z = k % 2 ? -0.22 : 0.22;
+        scene.add(bead);
+      }
+
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.014, 16, 12),
+        new THREE.MeshStandardMaterial({
+          color: 0xff4a34,
+          emissive: 0xff2a18,
+          emissiveIntensity: 3.2,
+          roughness: 0.3,
+        }),
+      );
+      scene.add(head);
+
+      // ─── the camera, as closed forms of absolute time ──────────────────────────────────────────
+      function look(pos, target, up) {
+        camera.position.copy(pos);
+        camera.up.copy(up);
+        camera.lookAt(target);
+        camera.updateMatrixWorld();
+        return pos.distanceTo(target);
+      }
+
+      function poseAt(u, lean) {
+        const g = tangent(u);
+        const n = normal(u);
+        const pos = onCurve(u).addScaledVector(n, D * Math.cos(lean));
+        pos.z = D * Math.sin(lean);
+        const target = onCurve(u);
+        return look(pos, target, VIEW_UP);
+      }
+
+      // The three poses the certificate compares, held once, all edge-on to the line.
+      const POSE_A = onCurve(U_A).addScaledVector(normal(U_A), D);
+      const POSE_B = onCurve(U_B).addScaledVector(normal(U_B), D);
+      const POSE_C = onCurve(U_C).addScaledVector(normal(U_C), D);
+      const RIDE_LEN = POSE_A.distanceTo(POSE_C);
+      const FIXED_B = POSE_A.distanceTo(onCurve(U_B));
+      const FIXED_C = POSE_A.distanceTo(onCurve(U_C));
+
+      // A sphere of radius r at distance d covers this many pixels across at 35 degrees / 1920 px.
+      const TAN_HALF = Math.tan((FOV * Math.PI) / 360);
+      const widthAt = (d) => Math.round((RADIUS / (d * TAN_HALF)) * H);
+      const WIDTH_A = widthAt(D);
+      const WIDTH_B = widthAt(D);
+      const WIDTH_C = widthAt(D);
+      const WIDTH_FIXED_B = widthAt(FIXED_B);
+      const WIDTH_FIXED_C = widthAt(FIXED_C);
+
+      // Dashes on the sky: a screen layer, redrawn each frame from t alone.
+      const sky = document.getElementById("sky");
+      const skyCtx = sky.getContext("2d");
+      const streaks = document.getElementById("streaks");
+      const streaksCtx = streaks.getContext("2d");
+
+      // A deterministic field: no clock, no state. i is the index; the numbers never change.
+      const rnd = (i) => {
+        const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+        return x - Math.floor(x);
+      };
+
+      function drawSky() {
+        skyCtx.fillStyle = "#05060a";
+        skyCtx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 220; i++) {
+          const x = rnd(i * 3 + 1) * W;
+          const y = rnd(i * 3 + 2) * H;
+          const r = 0.6 + rnd(i * 3 + 3) * 1.4;
+          skyCtx.globalAlpha = 0.25 + rnd(i * 3 + 4) * 0.55;
+          skyCtx.fillStyle = "#cfd8e2";
+          skyCtx.beginPath();
+          skyCtx.arc(x, y, r, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+        skyCtx.globalAlpha = 1;
+      }
+
+      function drawStreaks(t, u, alpha) {
+        streaksCtx.clearRect(0, 0, W, H);
+        if (alpha < 0.02) return;
+        const p0 = onCurve(u).clone().project(camera);
+        const p1 = onCurve(Math.min(u + 0.004, 1)).clone().project(camera);
+        let dx = (p1.x - p0.x) * (W / 2);
+        let dy = -(p1.y - p0.y) * (H / 2);
+        const len = Math.hypot(dx, dy);
+        if (len < 1e-3) {
+          dx = 0;
+          dy = 1;
+        } else {
+          dx /= len;
+          dy /= len;
+        }
+        const seed = Math.floor(t * FPS) + 1;
+        streaksCtx.lineCap = "butt";
+        for (let i = 0; i < 90; i++) {
+          const x = rnd(seed * 97 + i * 5 + 1) * W;
+          const y = rnd(seed * 97 + i * 5 + 2) * H;
+          const l = 18 + rnd(seed * 97 + i * 5 + 3) * 92;
+          streaksCtx.globalAlpha = alpha * (0.08 + rnd(seed * 97 + i * 5 + 4) * 0.3);
+          streaksCtx.strokeStyle = "#b9c6d4";
+          streaksCtx.lineWidth = 1 + rnd(seed * 97 + i * 5 + 5) * 1.4;
+          streaksCtx.beginPath();
+          streaksCtx.moveTo(x, y);
+          streaksCtx.lineTo(x + dx * l, y + dy * l);
+          streaksCtx.stroke();
+        }
+        streaksCtx.globalAlpha = 1;
+      }
+
+      // ─── the readout ─────────────────────────────────────────────────────────────────────────
+      const readout = document.getElementById("readout");
+      const barA = document.getElementById("barA");
+      const barB = document.getElementById("barB");
+      const barC = document.getElementById("barC");
+      const barF = document.getElementById("barF");
+      const numA = document.getElementById("numA");
+      const numB = document.getElementById("numB");
+      const numC = document.getElementById("numC");
+      const numF = document.getElementById("numF");
+      const fixedNote = document.getElementById("fixedNote");
+      const rideNote = document.getElementById("rideNote");
+      const BAR_MAX = 900; // the frame's width the bars are scaled against
+      const barPct = (w) => `${((w / BAR_MAX) * 100).toFixed(1)}%`;
+
+      barA.style.width = barPct(WIDTH_A);
+      barB.style.width = barPct(WIDTH_B);
+      barC.style.width = barPct(WIDTH_C);
+      barF.style.width = barPct(WIDTH_FIXED_C);
+      numA.textContent = `${WIDTH_A}`;
+      numB.textContent = `${WIDTH_B}`;
+      numC.textContent = `${WIDTH_C}`;
+      numF.textContent = `${WIDTH_FIXED_C}`;
+      fixedNote.textContent =
+        `from A's pose: B ${WIDTH_FIXED_B} px, C ${WIDTH_FIXED_C} px — both outside the band`;
+      rideNote.textContent = `the camera rode ${RIDE_LEN.toFixed(1)} u in two changes`;
+
+      function renderAt(t) {
+        const at = Math.min(Math.max(t, 0), TOTAL - 1e-6);
+        const u = uAt(at);
+        const lean = leanAt(at);
+        const d = poseAt(u, lean);
+
+        // The head rides just off the line, ahead of the camera: the red point the ride follows.
+        // Its lead is a world distance, and it only opens during a ride: at the holds the head is
+        // parked at the station's face, like the beam's tip, and it leads by 0.2 u while moving.
+        head.position
+          .copy(onCurve(u))
+          .addScaledVector(tangent(u), 0.2 * rideAlpha(at))
+          .addScaledVector(normal(u), 0.36);
+
+        renderer.render(scene, camera);
+
+        const alpha = rideAlpha(at);
+        drawSky();
+        drawStreaks(at, u, alpha);
+
+        let act = "hold C";
+        if (at < T_A) act = "hold A";
+        else if (at < T_B) act = "ride A-B";
+        else if (at < T_HOLD_B) act = "hold B";
+        else if (at < T_C) act = "ride B-C";
+
+        readout.textContent =
+          `probe-ride · ${act} · u=${u.toFixed(3)} · d=${d.toFixed(2)}\n` +
+          `band ${WIDTH_A}/${WIDTH_B}/${WIDTH_C} px · fixed ${WIDTH_FIXED_C} px · ride ${RIDE_LEN.toFixed(1)} u\n` +
+          `sky 0.00 px/frame · one curve, one camera · ${rendererName.slice(0, 14)}`;
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: TOTAL }, 0);
+      window.__timelines["probe-ride"] = tl;
+
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>
