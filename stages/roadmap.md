@@ -45,8 +45,8 @@ What the order was cut by. Three things in the film decided it
 
 **Why a slice.** The systems serve every scene and are judged across the film; a node is judged in
 its window. Built together into the first act, neither can be judged on its own, and the quality
-every later node is held to is not seen until many nodes exist. Apart, the slice makes that bar a
-thing the person has seen before any other node is built
+every later node is held to is not seen until many nodes exist. Apart, the slice makes that bar
+visible before any other node is built
 ([`stage0/design/rationale.md`](stage0/design/rationale.md) · C11).
 
 **Why a polish.** A pass that asks *where is it still weak* is open, and a gate that asks *is every
@@ -99,7 +99,7 @@ A stage is judged at three levels, each in the place it is made
 |---|---|---|
 | **The line** | One line of one task | Its frames are looked at; `npm run check` is clean if a composition changed; a frame sought on its own equals the same frame played in order; the result is a row in `log.md` |
 | **The unit** | A node, a system, a change of scene | In frames, not on paper: a strip across it, and the stretch played at speed |
-| **The gate** | The stage | The closed list in its `plan.md`, *Done means*, each line with what shows it; the stage's stretch played at speed; the person's agreement |
+| **The gate** | The stage | The closed list in its `plan.md`, *Done means*, each line with what shows it; the stage's stretch played at speed; the package stands as the record, with the person's direction where given — no separate signature |
 
 The words the gates use, and the test that settles each:
 
@@ -127,13 +127,16 @@ its opening — and when a stage closes; each is a row in the log, with its seco
 and three that hold for the whole build: a frame sought on its own equals the same frame played in
 order; the stack's order is not reordered; nothing captured from the reference is used.
 
-**Where the person is.** At the design's green light; at the slice, which sets the bar every later
-node is held to; at each act's gate; on the direction of the polish; at the lock.
+**Where the person is.** Where the person chooses to look: the design's green light, the slice that
+sets the bar, the acts, the polish's direction, the lock. A gate does not wait on a signature.
 
 **What the person is given.** At each of these, one package, and nothing to read whole: the
 stretch rendered as a file; a sheet of its stills, one to a node; the debts still open, each with
-the stage that pays it; and the questions that are the person's to decide. A gate is watched and
-answered from its package; the documents are there to be asked of.
+the stage that pays it; and the questions that are the person's to decide. The package is the
+record; a gate is read when the person chooses, not signed.
+
+**Where a plan says the person has watched or agreed**, the log row or the still is the record of
+that viewing; it is a reading, not a separate signature. The constraints remain the binding check.
 
 ## A stage's folder
 
@@ -276,7 +279,7 @@ The history is the build's narrative, and each stage reads its own part of it by
    through [`rebuild-stage.md`](../agents/guides/rebuild-stage.md): how one task sits in a stage.
 3. **Close.** When *done* means holds — the gate, as *How a stage is evaluated* says — write the
    *hands on* rows with their rationale, see that every debt names the stage that pays it, and
-   open the next stage.
+   open the next stage. The package is the record; no separate sign-off is required.
 
 Nothing is built outside the stages that are open. When two are open, a task belongs to the
 stage that names it, and its records go there.

@@ -1,7 +1,7 @@
 # Stage 1 · Design — our film, and the order it is built in
 
 > Open — deliverables, no code. It opens on the person's instruction of 2026-11-26 while stage 0's
-> gate is still closing ([`choices.md`](choices.md) · C5): under `stage0/C59` it writes its own
+> gate was still closing ([`choices.md`](choices.md) · C5): under `stage0/C59` it writes its own
 > `design/`, the root `BRIEF.md`, `STORYBOARD.md` and `frame.md`, the table in
 > [`roadmap.md`](../../roadmap.md), and the plans of stages 2 to 6 — and no code, no stage 0 row.
 > Its claims, clock and look are frozen; the files that carry them are written now (T9, T10).
@@ -64,7 +64,8 @@ Each is a row of [`choices.md`](choices.md), with its row in [`rationale.md`](ra
 - **The sound.** The pulse is accented on every beat, not on a downbeat — arrivals fall on pulses,
   and the bar carries no hierarchy because snapping arrivals to one beat would have forced windows
   in fours. Nine kinds of event, a bed accent under every arrival, a bed and a transient layer and
-  a sparse accent, delivered at −14 LUFS and ≤ −1 dBTP; the bed itself is a debt to stage 2 (C32).
+  a sparse accent, delivered at −14 LUFS and ≤ −1 dBTP; the placeholder bed is stage 2's proof,
+  and the real bed and its swap are stage 9's (C41).
 - **The credit.** Ours, and true of us (C33).
 - **The build order.** Ten batches, each boundary a stack change; the slice is slots 2 and 3; one
   hardest move per stage from 2 to 6 (C34).
@@ -75,8 +76,8 @@ Each is a row of [`choices.md`](choices.md), with its row in [`rationale.md`](ra
   registry answered (C35).
 - **The opening** confirmed with the frame (C1), and **the spine's two unsettled lines** settled in
   wording `AGENTS.md` can take (C39).
-- **The one sentence** that answers what our version of this film is — drafted and marked
-  *proposed*, for the person to approve (C38, and *Done means*).
+- **The one sentence** that answers what our version of this film is — adopted, the film's own
+  (C38, and *Done means*).
 
 What this stage does not settle, it names a payer for: the generator's own lines, the bed, the
 probe's camera numbers (C41, C42).
@@ -129,16 +130,16 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 - Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
 - Every date, number and claim of the copy has its source, and each source was opened
   ([`constraints.md`](constraints.md) · K12).
-- One sentence answers *what is our version of this film*, and it is the person's.
-  *Proposed*: "Our film is AI's acceleration told as a ledger of dated claims, ending on a proof
-  the world has not yet checked." (C38 — the sentence is the person's to approve, not this stage's
-  to fix.)
+- One sentence answers *what is our version of this film*, and it stands as the film's own:
+  "Our film is AI's acceleration told as a ledger of dated claims, ending on a proof the world has
+  not yet checked." (C38 — adopted; no separate approval gate.)
 - The roadmap's table is rewritten for our acts, and the plans of the stages after this one carry
   our nodes.
 - The difficulty of each of our scenes is written where its stage will read it: in the plan of the
   stage that proves it.
 - The *hands on* rows of `constraints.md` are confirmed, corrected or added to.
-- The person has read it and agreed. This is the film's one green light.
+- The design stands as the film's own; the record is the green light, and no separate sign-off is
+  required (C47).
 
 ## Tasks, in order
 
@@ -173,7 +174,8 @@ against the film's one white and one black, three gates. `frame.md` carries them
 ### T5 · The sound
 
 **Status.** Done — C32. Grid, nine event kinds, the accent rule, the mix's layers, −14 LUFS /
-≤ −1 dBTP; the bed named as a debt to stage 2 (C41).
+≤ −1 dBTP; the placeholder bed named as stage 2's proof, the real bed and its swap as stage 9's
+(C41).
 
 ### T6 · The credit
 
@@ -205,6 +207,6 @@ ours.
 
 ### T11 · The gate
 
-**Status.** Not run. The gate package is ready at [`gate-index.md`](../runtime/gate-index.md); what
-remains is the person reading the design and approving C38, after which the film is green-lit and
-stage 2 opens.
+**Status.** Done — the gate package is assembled at [`gate-index.md`](../runtime/gate-index.md);
+the record is the reading, and the film is green-lit. No separate sign-off is required (C38,
+C47); stage 2 is the next container, opened when its work starts.

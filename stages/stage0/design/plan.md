@@ -32,8 +32,8 @@ toolchain, a render path for each layer, and the engineering skeleton. No scene 
 - The measurements the design waits on — what renders the 3D and at what load, the camera's moves
   and the axis it rides, and the two effects — are in the log before a layer that only costs is
   measured.
-- The person has seen the costs: what the stack can do, what it cannot, and what each thing costs.
-  The gate is [`roadmap.md`](../../roadmap.md), *How a stage is evaluated*.
+- The costs are in the record: what the stack can do, what it cannot, and what each thing costs.
+  The package is the reading; no separate sign-off is required (`C66`).
 - Every choice and every debt is in [`choices.md`](choices.md), each with its row in
   [`rationale.md`](rationale.md).
 

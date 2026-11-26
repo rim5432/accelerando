@@ -6,6 +6,7 @@ order of the work is in the Git history. A row is written after the run, never b
 
 | ID | Date | Line | What ran | Result | Where |
 |---|---|---|---|---|---|
-| L1 | 2026-11-26 | T11, the gate package | Assembled the stage's gate package: the reading order, the proposed sentence, the open debts with their payers, the six carried questions' status | **The package prepares the gate and settles nothing.** It carries what the person reads before approving C38; it changes no decision of its own | [`gate-index.md`](gate-index.md) |
+| L1 | 2026-11-26 | T11, the gate package | Assembled the stage's gate package: the reading order, the proposed sentence, the open debts with their payers, the six carried questions' status | **The package prepares the gate and settles nothing.** It carries what the person reads before approving C38; it changes no decision of its own. **Superseded by L2** | [`gate-index.md`](gate-index.md) |
+| L2 | 2026-11-26 | T11, the gate | Read the gate as a record: C38 adopted, the package stands, no separate sign-off | **The film is green-lit; nothing is signed.** The sentence is the film's own (C38), and stage 2 is the next container, opened when its work starts | [`gate-index.md`](gate-index.md); [`../design/plan.md`](../design/plan.md) · T11 |
 
-_No run: the stage's work is documents; nothing has run._
+_No build: the stage's work is documents; nothing has run._

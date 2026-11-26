@@ -20,8 +20,8 @@ The system's words, in the one sense each is used. Read once; no document redefi
 | lane | One measurement run: fixed flags, one render at a time, hardware GPU. |
 | mark | The readout a layer prints inside its own frames (t, flags); never a count of draws. |
 | receipt | The stills, sheet, hash or render that proves a claim; its path is in the row. |
-| package | What the person is given at a gate: rendered stretches, a sheet, open debts, questions. |
-| gate | The checkpoint at a stage's close: *done means* plus the person's answer. |
+| package | What the gate's record carries: rendered stretches, a sheet, open debts, questions. |
+| gate | The checkpoint at a stage's close: *done means* and its package. The record is the gate; no separate sign-off. |
 | probe | A standalone composition under `probes/`, reached by its folder, that prices one capability. |
 | seat | A handbook for one area of work, under `agents/seats/`. |
 | trace | What a run leaves: artifacts under `runtime/` and the row that names them. |

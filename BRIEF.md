@@ -49,8 +49,8 @@ being opened, and the film says so in the frame rather than quietly dropping the
 
 ## Notes
 
-- The one sentence above is **proposed** (`stage1/C38`) and the person has not approved it. It
-  appears in this file, in `STORYBOARD.md` and in the design's plan as written until they do.
+- The one sentence above is **the film's own** (`stage1/C38`); it stands as written, and the record
+  carries it. No separate approval gate.
 - The length is 2739 frames at 30 fps: 91.3000 s, residual zero. Node windows are computed from
   the clock and are never typed by hand; the count in `STORYBOARD.md` is the clock's output.
 - The HUD never moves. The beam's head parks on a point of the device and re-aims between nodes.

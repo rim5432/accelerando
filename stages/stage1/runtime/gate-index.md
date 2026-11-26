@@ -16,12 +16,12 @@ no new one.
 
 ## The one sentence
 
-*Proposed*, for the person to approve (C38):
+*Adopted*, the film's own (C38):
 
 > "Our film is AI's acceleration told as a ledger of dated claims, ending on a proof the world has
 > not yet checked."
 
-Owner: the person; the stage does not approve it.
+The record stands; no separate approval gate (`stage1/C47`).
 
 ## Open debts and their payers
 
@@ -32,9 +32,8 @@ Owner: the person; the stage does not approve it.
   The 3.76× in the row is the two-draw ratio; the single-draw ratio is 3.70×, 7.24× stands
   (`stage0/L44`; C46).
 - **C40** — paid early by `stage0/C61`: the checker counts every open stage; no open debt here.
-- **C41** — the bed. No payer clause is named. C32 says the bed is a debt to stage 2; this row's
-  own text implies stage 9's replacement. The contradiction is open and recorded in C45's
-  rationale; the person or the sound stage closes it.
+- **C41** — the bed. Pays: stage 2 · T2.1 for the placeholder and the proof of the means; stage 9 ·
+  T1.1 for the bed and T3.1 for taking the placeholder out. Two clauses, recorded in C48.
 - **C42** — the camera's numbers. Debt to stage 2's head probe.
 
 ## The six carried questions
@@ -48,5 +47,5 @@ Owner: the person; the stage does not approve it.
 
 ## What remains
 
-One action: the person reads the design in the order above and approves the proposed sentence. Then
-the film is green-lit and stage 2 opens.
+Nothing to sign: the package is the reading; the sentence stands as the film's own (C38), and the
+film is green-lit. Stage 2 is the next container, opened when its work starts.

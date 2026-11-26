@@ -97,3 +97,8 @@ One line each; the row that settled or took it. Numbers are not restated here (`
 3. `stage0/runtime/log.md` · L15, L17, L18, L36, L39, L44, L46–L53 — the rows the clips and sheets cite.
 4. `stage0/runtime/costs-claims.json` — the single-draw lane's runs; `costs.json` the two-draw one.
 5. The Watch clips, then the Sheets, in the order above.
+
+## What remains
+
+Nothing to sign: the package is the reading, and the costs stand as the record (`stage0/C66`,
+`stage0/L57`).

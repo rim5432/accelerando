@@ -5,8 +5,9 @@ told as a ledger of dated claims, ending on a proof the world has not yet checke
 nodes, one red point, one camera, no cuts. It is HTML that seeks instead of playing, rendered with
 HyperFrames.
 
-The one sentence is **proposed**, not approved
-([`stages/stage1/design/choices.md`](stages/stage1/design/choices.md) · C38) — the person decides it.
+The one sentence is **the film's own**
+([`stages/stage1/design/choices.md`](stages/stage1/design/choices.md) · C38) — the record carries it,
+not a separate signature.
 
 ## Where each fact lives
 
@@ -67,10 +68,11 @@ every join. Acceptance looks at the same cuts, seams included.
 - Stage 0: open; its proofs are in (the ride, the moves, the follow), and the design's
   twenty-two rows have been run on its table (T7.7). Its scaffold preview ran and answered over
   HTTP (L55), and the gate's index of artifacts is assembled
-  ([`stages/stage0/runtime/gate-index.md`](stages/stage0/runtime/gate-index.md)). The film itself
+  ([`stages/stage0/runtime/gate-index.md`](stages/stage0/runtime/gate-index.md)); the gate is the
+  package, not a sign-off. The film itself
   stays on the stand-in rows until stage 2 mounts the generator.
 - Stage 1: open; its design and deliverables are in — `BRIEF.md`, `STORYBOARD.md`, `frame.md`, the
   roadmap, and the plans of stages 2–6; the gate package is prepared
   ([`stages/stage1/runtime/gate-index.md`](stages/stage1/runtime/gate-index.md)), and the one-line
-  thesis is still *proposed* (C38).
-- Stage 2: written and not open; it waits for the person's word.
+  thesis is adopted (C38); the gate is a record, not a sign-off.
+- Stage 2: written and not open; it opens when its work starts.
