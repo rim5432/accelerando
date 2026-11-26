@@ -48,6 +48,9 @@ Only the part that concerns your focus:
   [`effects.md`](../../reference/08_notes/effects.md),
   [`rhythm.md`](../../reference/07_timeline/rhythm.md),
   [`tech-stack.md`](../../reference/08_notes/tech-stack.md).
+- Who made it, who it was made for and what was felt:
+  [`11_aesthetics/`](../../reference/11_aesthetics/README.md) — its two dossiers first, then its
+  `correspondence.md`.
 
 ### 4 · The evidence behind it
 
@@ -109,6 +112,7 @@ Every finding goes to the file that owns that kind of fact:
 | How the camera moves, a device's birth and exit, an effect, a sound event | that scene's row in [`07_timeline/tracks.md`](../../reference/07_timeline/tracks.md), and the track's own file: [`08_notes/camera.md`](../../reference/08_notes/camera.md), [`08_notes/effects.md`](../../reference/08_notes/effects.md), [`07_timeline/rhythm.md`](../../reference/07_timeline/rhythm.md) |
 | How a track behaves across the whole film | the shared sections of [`07_timeline/tracks.md`](../../reference/07_timeline/tracks.md), § 3 and § 6 |
 | How it was most plausibly made | [`08_notes/tech-stack.md`](../../reference/08_notes/tech-stack.md) |
+| What an image carries, who the film addresses, or what a viewer left at a second | [`11_aesthetics/`](../../reference/11_aesthetics/README.md): its README says which of its files owns it |
 | What the film argues, or why a decision in it works | [`08_notes/RE-notes.md`](../../reference/08_notes/RE-notes.md) |
 | Something that is now unsettled | [`08_notes/open-questions.md`](../../reference/08_notes/open-questions.md) — and it leaves the list when it is settled |
 | A measurement nobody had made | a script in [`09_scripts/`](../../reference/09_scripts/), and its output beside the data it measures |

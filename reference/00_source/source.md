@@ -8,3 +8,5 @@
 - Note: no-login capture caps at 480P. Everything below is measured on this capture.
   For pixel-accurate reconstruction a 1080P capture (logged-in) is required; the
   480P capture is enough for structure, timing, typography metrics and brightness.
+- The upload itself is 1080 × 1920 (the page's own dimensions), published in Story mode; the
+  page's other facts are in [`../11_aesthetics/author/context.md`](../11_aesthetics/author/context.md).

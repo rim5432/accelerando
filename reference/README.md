@@ -3,8 +3,8 @@
 Everything known about the film this project rebuilds lives here: the capture, what was measured
 from it, how it has been read, and the timeline facts a build consumes. It is evidence and
 specification; a build starts from `07_timeline/` and goes wherever the task needs. Nothing in it
-ships — the capture is third-party footage and the soundtrack belongs to its author
-(`00_source/source.md`).
+ships — the capture is third-party footage, and the soundtrack is neither ours nor, most plausibly,
+its uploader's ([`04_audio/README.md`](04_audio/README.md)).
 
 This folder is the material of the **reference track**
 ([what that means](../agents/README.md#two-tracks)). Here for a build task? Start with *the model*
@@ -37,6 +37,7 @@ Numbered in the order the evidence was derived, and sorted into tiers by who rea
 | Model | [`06_script/`](06_script/script.md) | What happens, scene by scene? | `script.md`; `shots.csv` as a table |
 | Model | [`07_timeline/`](07_timeline/tracks.md) | What are the facts a build reads? | `tracks.md` for all tracks side by side, `axis.md` for the clock, `rhythm.md` for sync, `nodes.csv` |
 | Model | [`08_notes/`](08_notes/RE-notes.md) | How does it work, and what is still uncertain? | `RE-notes.md`, then `camera.md`, `effects.md`, `tech-stack.md`, `open-questions.md` |
+| Model | [`11_aesthetics/`](11_aesthetics/README.md) | Who made it, who was it made for, and was what was arranged what was felt? | its `README.md`, the two dossiers, then [`correspondence.md`](11_aesthetics/correspondence.md) |
 | Method | [`09_scripts/`](09_scripts/) | How was each artifact made? | [What made each artifact](#what-made-each-artifact) |
 | Ours | [`10_verify/`](10_verify/) | How close is a rebuild to the original? | `diff/<sec>.png` overlays, our render against the original |
 
@@ -60,6 +61,11 @@ From strongest to weakest:
    rendering of them.
 4. **Prose readings.** The script, the notes, the timeline tables: a model of the film written from
    the sources above. Useful, and revisable.
+
+**Statements and reception** ([`11_aesthetics/`](11_aesthetics/README.md)) are another kind of
+source, about the people around the film rather than its content. The author's title, a viewer's
+comment and the platform's counters are quoted with the date they were left; they are exact about who
+said what. A viewer's reading of a scene is one viewer's, and a portrait of an audience is a reading.
 
 ## Clocks and coordinates
 
@@ -100,6 +106,9 @@ From strongest to weakest:
 - **`sync.csv`**: one row per picture event, with `t_picture`, the nearest pulse, and the offset in
   ms and in pulses. `offset_ms` is picture minus pulse: positive is after the pulse.
 - **`nodes.csv`**: keep `verb` and `claim` together; device names alone lose the argument.
+- **A danmaku's time** (`11_aesthetics/audience/danmaku.csv`) is the player's position when it was
+  sent: seconds of the upload, which begin with the capture's first frame. Read it to a tenth of a
+  second, beside the capture clock, never to a frame.
 - **`10_verify/` tolerance**: ±2 px on the composition centroid only; typography and brightness are
   checked separately.
 
@@ -129,6 +138,8 @@ Every script's limits are at its top.
 | `05_sheets/g1.jpg` to `g6.jpg`, `gx.jpg` | `09_scripts/contact_sheet.py` | `python reference/09_scripts/contact_sheet.py <mp4> <t> <t> ...`: three tiles to a row, labelled in seconds. It writes `contact_sheet.jpg` into the working folder and leaves its tiles in `/tmp` |
 | `05_sheets/ride.jpg` | `09_scripts/stills.py` | `python -I reference/09_scripts/stills.py <mp4> reference/05_sheets/ride.jpg --list <frames> --cols 6 --scale 0.5`: 18 stills across three changes — 6.3–7.3, 24.4–25.5, 82.3–87.0 — each tile labelled with its frame and time |
 | `06_script/shots.csv`, `07_timeline/nodes.csv` | written from the script | no script |
+| `11_aesthetics/audience/page.csv`, `page.json`, `danmaku.csv`, `comments.csv` | `09_scripts/reception.py` | `. ./tools/env.sh`, then `python -I reference/09_scripts/reception.py reference/11_aesthetics/audience`. No login: every danmaku, and only the three most-approved comment threads and the three newest comments (19 of 108 on 2026-11-26). Each run adds a row to `page.csv`; the other files are of the last run |
+| `11_aesthetics/*.md`, `11_aesthetics/imagery/stills.csv` | `09_scripts/stills.py` | `python -I reference/09_scripts/stills.py reference/00_source/original.mp4 work/aesthetics-sheet.jpg --list reference/11_aesthetics/imagery/stills.frames --cols 4 --scale 0.22`: 22 stills, one per node, at the time in `stills.csv`. The prose also rests on the script and the tables above; its three readers are constructed |
 | `10_verify/diff/` | ours | gitignored: a pair of frames holds one of the original's |
 
 To read a frame's own time, `python -I reference/09_scripts/frame_timebase.py <mp4>
@@ -137,6 +148,8 @@ reference/01_frames/1fps` prints the capture frame behind each `NNN.jpg`.
 ## Reading paths
 
 - *The argument and the craft* — `08_notes/RE-notes.md`, then `06_script/script.md`.
+- *Who made it, who it was made for, and what was felt* — `11_aesthetics/README.md`, its two
+  dossiers (`author/context.md`, `audience/context.md`), then `11_aesthetics/correspondence.md`.
 - *All tracks of one scene* — its rows in `07_timeline/tracks.md`, then the file of the track in
   question.
 - *One track across the film* — `08_notes/camera.md`, `08_notes/effects.md`,
