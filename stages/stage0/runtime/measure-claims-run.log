@@ -1,0 +1,40 @@
+=== device-solid 14:31:36 ===
+[31;1mdevice-solid draft failed (exit 1):[0m
+[31;1mled composition metadata {"entryFile":"index.html","staticDuration":28,"width":1080,"height":1920,"videoCount":0,"audioCount":0,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}[0m
+[31;1m[INFO] [plan] stage {"stage":"compile","ms":41}[0m
+[31;1m[INFO] [plan] stage {"stage":"probe","ms":5}[0m
+[31;1m[INFO] [plan] stage {"stage":"reference_background","ms":1660}[0m
+[31;1m[INFO] [plan] stage {"stage":"extract","ms":0}[0m
+[31;1m[INFO] [plan] stage {"stage":"audio","ms":9}[0m
+[31;1m[INFO] [plan] stage {"stage":"prehash","ms":165}[0m
+[31;1m[INFO] [plan] stage {"stage":"freeze","ms":15}[0m
+[31;1m[non-blocking] Failed to load resource: the server responded with a status of 404 (Not Found)[0m
+[31;1m[Browser:WARN] [.WebGL-0x27bc00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels[0m
+[31;1m[WARN] [renderChunk] Browser capability probe selected screenshot capture for the entire chunk {"chunkIndex":0}[0m
+[31;1m[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":1391,"chunkIndex":0}[0m
+[31;1m[Browser:WARN] [.WebGL-0x27bc00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels[0m
+[31;1m[Browser:WARN] [.WebGL-0x27bc00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels[0m
+[31;1m[Browser:WARN] [.WebGL-0x27bc00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)[0m
+[31;1m[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":8639,"durationMs":7248,"chunkIndex":0}[0m
+[31;1m[0m
+[31;1m✗  Render failed[0m
+[31;1m[0m
+[31;1m   render_cancelled[0m
+[31;1m[0m
+[31;1mRender cancelled: render_cancelled_parent_exited[0m
+[31;1m[0m
+=== device-solid exit=1 14:31:54 ===
+=== device-particles 14:31:54 ===
+
+id                     line   quality   frames  capture s/f              raw  wall s/f            raw
+device-particles       T3.3   draft         60        0.150            0.150     0.340          0.340
+device-particles       T3.3   delivery      60        0.151            0.151     0.360          0.360
+[31;1mTraceback (most recent call last):[0m
+[31;1m  File "D:\myhyperframes\accelerando\stages\stage0\snapshots\measure.py", line 134, in <module>[0m
+[31;1m    print(f"\ncosts: {out_path.relative_to(PROJECT).as_posix()}, {len(merged)} records "[0m
+[31;1m                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31;1m  File "C:\Users\35247\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 683, in relative_to[0m
+[31;1m    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")[0m
+[31;1mValueError: 'stages\\stage0\\runtime\\costs-claims.json' is not in the subpath of 'D:\\myhyperframes\\accelerando'[0m
+=== device-particles exit=1 14:33:18 ===
+=== device-boxes-2400 14:33:18 ===

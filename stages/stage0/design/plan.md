@@ -164,12 +164,38 @@ Probe: [`probes/curve/index.html`](../probes/curve/index.html). Follows
 - **T11.4** A frame sought on its own equals the same frame after its neighbours, at each of the four acts.
 - **T11.5** Cost. *Comes to:* seconds per frame for each act, at `--quality draft` and at `--quality delivery`: two numbers to an act in the log.
 
+### T12 · The ride — the line crossed, the band held, the sky still
+
+Probe: [`probes/ride/index.html`](../probes/ride/index.html). Follows `/hyperframes-animation`
+(the `three` adapter) and `/hyperframes-core`.
+
+**Status.** Done — L46 (the three stations and the certificate), L47 (the seek and the clip).
+
+T11 proves the curve can be one object. T12 proves the *reading* of a change that the reference
+notes had inferred but never measured: the camera keeps its offset to the line, so each station
+fills the same band, and the camera looks *across* the line, not along its tangent — that is why
+the line crosses the frame and the next station arrives from the side. A camera on the tangent
+would see the line end-on, and the ride would read as a zoom.
+
+- **T12.1** One curve, three stand-in stations of the same world radius at u = 0.18, 0.42, 0.66,
+  one camera 3.2 out along the normal and looking back at the line; two rides of one station
+  spacing. *Comes to:* the sheet at the holds and inside both rides.
+- **T12.2** The certificate printed from the geometry: A, B and C each fill 666 px, while B and C
+  read from A's pose are 361 and 179 px — both outside the reference's measured 540-864; the
+  camera rode 10.5 u and the band did not move. *Comes to:* the panel's four bars and the
+  readout's second line.
+- **T12.3** The sky is a screen layer: 0.00 px/frame across both rides while u changes — the dots'
+  stillness is not evidence of a still camera. *Comes to:* the readout's third line.
+- **T12.4** A frame sought on its own equals the same frame after its neighbours, at 3.0 s inside
+  the first ride. *Comes to:* one hash, twice.
+- **T12.5** The clip: 8.000 s at 30 fps, draft, the file the log names.
+
 ### T2 · The void — a star field in depth, moving, drawn with the shutter smear
 
 Probe: [`probes/void/index.html`](../probes/void/index.html). Follows `/hyperframes-core` and
 `/hyperframes-animation` (runtime adapters).
 
-**Status.** Done — L7 (the build), L24 (the cost), L31–L32 (the seek).
+**Status.** Done — L7 (the build), L24 (the cost), L31–L32 (the seek), L45 (the parallel cost).
 
 - **T2.1** Built at 1080 × 1920 with a stand-in load: 300 stars in three depth bands — the
   reference's own count is not measured — each drawn from where it was 0.43 of a frame earlier to
@@ -213,7 +239,7 @@ faces' time to load).
 Follows `/hyperframes-core`. It replaces the scaffold's `index.html`.
 
 **Status.** Done — L17–L23 (the skeleton, its sheet, its mounting, the seek), L35–L36 (the
-receipts). The single-draw seek receipt is pending (L43).
+receipts). L43 (the single-draw seam).
 
 - **T7.1** `index.html` is 1080 × 1920, 30 fps, 91.3 s.
 - **T7.2** The layers are mounted in the stack's order — void, device, beam, HUD, the white-out —

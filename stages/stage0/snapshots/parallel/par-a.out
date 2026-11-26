@@ -1,0 +1,14 @@
+
+◆  Rendering device → D:\myhyperframes\accelerando\work\par\par-6-7.mp4
+   30fps · draft · 1 workers
+   GPU: browser GPU (forced)
+
+
+  Lint: 0 error(s), 1 warning(s) — run `hyperframes lint` for full output.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+
+◇  D:\myhyperframes\accelerando\work\par\par-6-7.mp4
+   55.7 KB · rendered in 1m 28.0s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?os=windows&src=cli
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[0,0,0]}}

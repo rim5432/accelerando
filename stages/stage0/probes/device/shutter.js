@@ -105,11 +105,17 @@ export function createShutter(
       uniform sampler2D tAcc;
       uniform float invN;
       varying vec2 vUv;
-      vec3 toSrgb(vec3 c) { return pow(c, vec3(1.0 / 2.2)); }
+      vec3 toSrgb(vec3 c) {
+        vec3 lo = c * 12.92;
+        vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
+        return mix(lo, hi, step(vec3(0.0031308), c));
+      }
       void main() {
-        vec4 c = texture2D(tAcc, vUv);
-        // Accumulation is linear; the canvas expects sRGB, so encode on the way out.
-        gl_FragColor = vec4(toSrgb(c.rgb * invN), c.a * invN);
+        vec4 c = texture2D(tAcc, vUv) * invN;
+        // The sum is premultiplied linear. Unpremultiply before the transfer, then re-premultiply
+        // for the canvas: encoding a premultiplied colour lifts the edges of moving objects.
+        vec3 straight = c.a > 0.0 ? c.rgb / c.a : vec3(0.0);
+        gl_FragColor = vec4(toSrgb(straight) * c.a, c.a);
       }
     `,
     depthTest: false,
@@ -142,7 +148,8 @@ export function createShutter(
       const tk = t - ((k + 0.5) / n) * exposure;
       pose(tk);
       renderer.setRenderTarget(sampleTarget);
-      // Depth is cleared per sample; the colour target holds the running sum between samples.
+      // The sample target's colour and depth are cleared per sample; the running sum lives in
+      // acc/other and is never written by the scene render.
       renderer.clear(true, true, true);
       renderer.render(scene, camera);
       combineMaterial.uniforms.tAcc.value = acc.texture;

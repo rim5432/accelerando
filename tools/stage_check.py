@@ -22,9 +22,9 @@ On a change, the pending one or one commit:
   A  a tracked constraints.md is modified: the same stage's choices.md and rationale.md changed too
   B  a file of the film changed: some stage's runtime/log.md changed too
   T  something under runtime/ but log.md changed: that stage's log.md changed too
-  O  a stage that is not open — the open one is the first whose design/plan.md does not say
-     *Not open*: anything in it but its design/ and its log is built outside the open stage, and
-     those change only when the same change adds a system row to the open stage's choices.md
+  O  a stage that is not open — every stage whose design/plan.md does not say *Not open* is open:
+     anything in it but its design/ and its log is built outside the open stages, and those change
+     only when the same change adds a system row to an open stage's choices.md
 
 The film's files are index.html, compositions/, assets/, and a stage's features: whatever lies in
 a stage folder outside design/, runtime/, probes/ and snapshots/. The scripts under snapshots/ are
@@ -195,27 +195,28 @@ def system_rows(text):
 
 def check_outside_open(changed, label, text):
     """O. `text(path, after)` gives a file's text after the change, and before it."""
-    stage = next((s for s in stages(ROOT)
-                  if not re.search(r"^>\s*\**Not open", read(s / "design" / "plan.md"), re.M)), None)
-    choices = f"stages/{stage.name}/design/choices.md" if stage else ""
+    open_stages = [s for s in stages(ROOT)
+                   if not re.search(r"^>\s*\**Not open", read(s / "design" / "plan.md"), re.M)]
+    names = {s.name for s in open_stages}
     gained = {}
 
-    def gained_system_rows():
+    def gained_system_rows(stage):
+        choices = f"stages/{stage.name}/design/choices.md"
         if choices not in gained:
             gained[choices] = system_rows(text(choices, True)) - system_rows(text(choices, False))
         return gained[choices]
 
     for path in changed:
         m = re.fullmatch(r"stages/(stage\d+)/(.+)", path)
-        if not m or (stage and m.group(1) == stage.name):
+        if not m or m.group(1) in names:
             continue
         if m.group(2).startswith("design/") or m.group(2) == "runtime/log.md":
-            if not stage:
+            if not open_stages:
                 note(m.group(1), "O", f"{label}: its documents are changed and no stage is open")
-            elif gained_system_rows() <= 0:
-                note(m.group(1), "O", f"{label}: its documents are changed and `{choices}` gains no system row")
+            elif sum(gained_system_rows(s) for s in open_stages) <= 0:
+                note(m.group(1), "O", f"{label}: its documents are changed and no open stage's choices gains a system row")
         else:
-            note(m.group(1), "O", f"{label}: `{path}` is built outside the open stage")
+            note(m.group(1), "O", f"{label}: `{path}` is built outside the open stages")
 
 
 ap = argparse.ArgumentParser()

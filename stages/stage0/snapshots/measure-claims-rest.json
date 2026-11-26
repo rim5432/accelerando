@@ -1,0 +1,366 @@
+[
+  {
+    "id": "void-drift",
+    "line": "T2.1, T2.2",
+    "label": "300 stars, drift",
+    "project": "stages/stage0/probes/void",
+    "composition": "index.html",
+    "span": [
+      0,
+      2
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "void-drift",
+    "line": "T2.1, T2.2",
+    "label": "300 stars, drift",
+    "project": "stages/stage0/probes/void",
+    "composition": "index.html",
+    "span": [
+      0,
+      2
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "void-fall",
+    "line": "T2.1, T2.2",
+    "label": "300 stars, the fall",
+    "project": "stages/stage0/probes/void",
+    "composition": "index.html",
+    "span": [
+      2,
+      4
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "void-fall",
+    "line": "T2.1, T2.2",
+    "label": "300 stars, the fall",
+    "project": "stages/stage0/probes/void",
+    "composition": "index.html",
+    "span": [
+      2,
+      4
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "beam-beam",
+    "line": "T4.1, T4.2",
+    "label": "line, head, glow and capsule",
+    "project": "stages/stage0/probes/beam-post",
+    "composition": "index.html",
+    "span": [
+      0,
+      2
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "beam-beam",
+    "line": "T4.1, T4.2",
+    "label": "line, head, glow and capsule",
+    "project": "stages/stage0/probes/beam-post",
+    "composition": "index.html",
+    "span": [
+      0,
+      2
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "beam-pull",
+    "line": "T5.1, T5.3",
+    "label": "focus pull, the stack's DOM blur",
+    "project": "stages/stage0/probes/beam-post",
+    "composition": "index.html",
+    "span": [
+      2,
+      4
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "beam-pull",
+    "line": "T5.1, T5.3",
+    "label": "focus pull, the stack's DOM blur",
+    "project": "stages/stage0/probes/beam-post",
+    "composition": "index.html",
+    "span": [
+      2,
+      4
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "beam-title",
+    "line": "T6.2, T6.3",
+    "label": "decode and reels, in the stand-in faces",
+    "project": "stages/stage0/probes/beam-post",
+    "composition": "index.html",
+    "span": [
+      6,
+      8
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "beam-title",
+    "line": "T6.2, T6.3",
+    "label": "decode and reels, in the stand-in faces",
+    "project": "stages/stage0/probes/beam-post",
+    "composition": "index.html",
+    "span": [
+      6,
+      8
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "beam-white",
+    "line": "T5.2, T5.3",
+    "label": "white-out gate",
+    "project": "stages/stage0/probes/beam-post",
+    "composition": "index.html",
+    "span": [
+      4,
+      6
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "beam-white",
+    "line": "T5.2, T5.3",
+    "label": "white-out gate",
+    "project": "stages/stage0/probes/beam-post",
+    "composition": "index.html",
+    "span": [
+      4,
+      6
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "device-climb",
+    "line": "T3.7",
+    "label": "climb",
+    "project": "stages/stage0/probes/device",
+    "composition": "index.html",
+    "span": [
+      18,
+      20
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "device-climb",
+    "line": "T3.7",
+    "label": "climb",
+    "project": "stages/stage0/probes/device",
+    "composition": "index.html",
+    "span": [
+      18,
+      20
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "device-dive",
+    "line": "T3.7",
+    "label": "pull-back and dive, \u00d74,000",
+    "project": "stages/stage0/probes/device",
+    "composition": "index.html",
+    "span": [
+      16,
+      18
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "device-dive",
+    "line": "T3.7",
+    "label": "pull-back and dive, \u00d74,000",
+    "project": "stages/stage0/probes/device",
+    "composition": "index.html",
+    "span": [
+      16,
+      18
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "device-whip",
+    "line": "T3.7",
+    "label": "whip with a roll",
+    "project": "stages/stage0/probes/device",
+    "composition": "index.html",
+    "span": [
+      20,
+      22
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "device-whip",
+    "line": "T3.7",
+    "label": "whip with a roll",
+    "project": "stages/stage0/probes/device",
+    "composition": "index.html",
+    "span": [
+      20,
+      22
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "curve-station",
+    "line": "T11.5",
+    "label": "the curve at a station, edge-on",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [
+      0,
+      2
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "curve-station",
+    "line": "T11.5",
+    "label": "the curve at a station, edge-on",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [
+      0,
+      2
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "curve-ride",
+    "line": "T11.5",
+    "label": "riding it, a station passing",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [
+      2,
+      4
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "curve-ride",
+    "line": "T11.5",
+    "label": "riding it, a station passing",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [
+      2,
+      4
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "curve-reveal",
+    "line": "T11.5",
+    "label": "the pull-back to face-on, \u00d775",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [
+      4,
+      8
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "curve-reveal",
+    "line": "T11.5",
+    "label": "the pull-back to face-on, \u00d775",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [
+      4,
+      8
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "curve-hold",
+    "line": "T11.5",
+    "label": "the two-second still",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [
+      8,
+      10
+    ],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "curve-hold",
+    "line": "T11.5",
+    "label": "the two-second still",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [
+      8,
+      10
+    ],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  }
+]

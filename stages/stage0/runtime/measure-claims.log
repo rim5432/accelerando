@@ -1,0 +1,35 @@
+device-solid draft failed (exit 1):
+led composition metadata {"entryFile":"index.html","staticDuration":28,"width":1080,"height":1920,"videoCount":0,"audioCount":0,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+[INFO] [plan] stage {"stage":"compile","ms":41}
+[INFO] [plan] stage {"stage":"probe","ms":5}
+[INFO] [plan] stage {"stage":"reference_background","ms":1660}
+[INFO] [plan] stage {"stage":"extract","ms":0}
+[INFO] [plan] stage {"stage":"audio","ms":9}
+[INFO] [plan] stage {"stage":"prehash","ms":165}
+[INFO] [plan] stage {"stage":"freeze","ms":15}
+[non-blocking] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Browser:WARN] [.WebGL-0x27bc00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[WARN] [renderChunk] Browser capability probe selected screenshot capture for the entire chunk {"chunkIndex":0}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":1391,"chunkIndex":0}
+[Browser:WARN] [.WebGL-0x27bc00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x27bc00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x27bc00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":8639,"durationMs":7248,"chunkIndex":0}
+
+Γ£ù  Render failed
+
+   render_cancelled
+
+Render cancelled: render_cancelled_parent_exited
+
+
+id                     line   quality   frames  capture s/f              raw  wall s/f            raw
+device-particles       T3.3   draft         60        0.150            0.150     0.340          0.340
+device-particles       T3.3   delivery      60        0.151            0.151     0.360          0.360
+Traceback (most recent call last):
+  File "D:\myhyperframes\accelerando\stages\stage0\snapshots\measure.py", line 134, in <module>
+    print(f"\ncosts: {out_path.relative_to(PROJECT).as_posix()}, {len(merged)} records "
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\35247\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 683, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'stages\\stage0\\runtime\\costs-claims.json' is not in the subpath of 'D:\\myhyperframes\\accelerando'

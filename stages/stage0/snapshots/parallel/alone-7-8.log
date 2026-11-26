@@ -1,0 +1,43 @@
+
+◆  Rendering device → D:\myhyperframes\accelerando\work\par\alone-7-8.mp4
+   30fps · draft · 1 workers
+   GPU: browser GPU (forced)
+
+
+  Lint: 0 error(s), 1 warning(s) — run `hyperframes lint` for full output.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+Checking browser...
+Browser: env
+  Waiting for another render to finish (pid 3436, project D:\myhyperframes\accelerando\stages\stage0\probes\curve, running 1m 35s). Renders run one at a time per user account; pass --no-wait to stop instead.
+  Lock: C:\Users\35247\.cache\hyperframes\locks\render.lock
+[INFO] [plan] stage {"stage":"copy","ms":343}
+[INFO] Compiled composition metadata {"entryFile":"index.html","staticDuration":28,"width":1080,"height":1920,"videoCount":0,"audioCount":0,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+[INFO] [plan] stage {"stage":"compile","ms":37}
+[INFO] [plan] stage {"stage":"probe","ms":4}
+[INFO] [plan] stage {"stage":"reference_background","ms":1572}
+[INFO] [plan] stage {"stage":"extract","ms":1}
+[INFO] [plan] stage {"stage":"audio","ms":8}
+[INFO] [plan] stage {"stage":"prehash","ms":141}
+[INFO] [plan] stage {"stage":"freeze","ms":9}
+[non-blocking] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Browser:WARN] [.WebGL-0x284c00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[WARN] [renderChunk] Browser capability probe selected screenshot capture for the entire chunk {"chunkIndex":3}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":1203,"chunkIndex":3}
+[Browser:WARN] [.WebGL-0x284c00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x284c00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":5900,"durationMs":4697,"chunkIndex":3}
+[non-blocking] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Browser:WARN] [.WebGL-0x760c00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[WARN] [renderChunk] Browser capability probe selected screenshot capture for the entire chunk {"chunkIndex":4}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":1307,"chunkIndex":4}
+[Browser:WARN] [.WebGL-0x760c00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x760c00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x760c00427a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"checkpoint","elapsedMs":31308,"message":"stage still running","chunkIndex":4,"heartbeatIndex":1,"stageElapsedMs":30001}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":58379,"durationMs":57072,"chunkIndex":4}
+
+◇  D:\myhyperframes\accelerando\work\par\alone-7-8.mp4
+   102.3 KB · rendered in 1m 7.1s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?os=windows&src=cli
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[0,0,0]}}
