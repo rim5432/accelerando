@@ -126,7 +126,7 @@ sheets lie in its folder. Sheets are taken with
   here, as `frame.md` asks, and is a row of `choices.md`.
 - **T4.2** Looked at by the person before a system is built to that look. *Comes to:* `K15` holds.
 
-**Status.** Open — T4.1 built (L10); T4.2 waits on the person.
+**Status.** Done — L10 (T4.1); the person's agreement, L11 (T4.2).
 
 ### T5 · The void and the camera
 
