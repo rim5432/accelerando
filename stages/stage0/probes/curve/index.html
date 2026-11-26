@@ -1,0 +1,365 @@
+<!doctype html>
+<!--
+  Stage 0 probe · the curve, and one camera posed on it.
+
+  One composition, 1080 × 1920, 30 fps, 10.000 s. Four acts, each a closed form of absolute time:
+
+  | # | Act     | Span (s)     | The camera                                            | What the frame shows          |
+  |---|---------|--------------|-------------------------------------------------------|-------------------------------|
+  | 1 | station | 0.000–2.000  | in the curve's own plane, beside a station, edge-on    | the curve reads as a line     |
+  | 2 | ride    | 2.000–4.000  | travelling along it, leaned 7° out of its plane        | a station passes; depth reads |
+  | 3 | reveal  | 4.000–8.000  | pulls back ×75 and turns from edge-on to face-on       | the whole curve, axis, years  |
+  | 4 | hold    | 8.000–10.000 | dead still — the pose the reveal ends on, unchanged     | the two-second still          |
+
+  **One object in all four acts.** The curve is one tube over 161 samples of an exponential; the
+  twelve stand-in stations are boxes on it; the axis, its ticks and the five year labels are in the
+  same scene. Nothing is switched on or off between the acts and nothing is redrawn in 2D — what
+  changes from act to act is the camera's pose, and nothing else. The flat reading of act 1 is a
+  projection of a 3D object seen edge-on, not a drawing of one.
+
+  The numbers are the probe's stand-ins: the exponent A = 3.2 over 1950–2026, a height of 30 world
+  units, a span of 20, a riding distance of 0.85 and a pull-back of 75 — the last one the
+  reference's, measured (`reference/08_notes/camera.md`, §5: ×1/75 over 82.3–86.3 s, then two
+  seconds of perfect stillness). The reference's own curve was never fitted
+  (`reference/07_timeline/axis.md`, *What is not established*), and whether its camera rides it is
+  inferred there rather than measured. The design owns these numbers; the probe only holds the
+  mechanism up.
+
+  The readout is a pure function of t — the act, the curve's own extent in pixels on this frame,
+  and the framing distance — so a frame asked twice is the same frame.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 0 probe · the curve</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05060a;
+      }
+
+      #gl-layer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        bottom: 24px;
+        right: 24px;
+        color: #8f9aa6;
+        font: 20px monospace;
+        line-height: 1.4;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-curve"
+      data-start="0"
+      data-duration="10"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas
+        id="gl-layer"
+        class="clip"
+        data-start="0"
+        data-duration="10"
+        data-track-index="0"
+        width="1080"
+        height="1920"
+      ></canvas>
+      <div id="readout" class="clip" data-start="0" data-duration="10" data-track-index="1"></div>
+    </div>
+    <script type="module">
+      // Probe-only: the folder is served as its own project root, so shared code is copied beside
+      // this file and imported as a relative sibling. three is vendored; no CDN, no bare specifier.
+      import * as THREE from "./three.module.js";
+
+      const W = 1080;
+      const H = 1920;
+      const TOTAL = 10.0;
+
+      // The curve: an exponential in the plane z = 0, over a stand-in span of 1950 to 2026.
+      const XS = 20;
+      const H0 = 30;
+      const A = 3.2;
+      const EXP = Math.exp(A) - 1;
+      const onCurve = (u) => new THREE.Vector3(u * XS, (H0 * (Math.exp(A * u) - 1)) / EXP, 0);
+      const tangent = (u) => {
+        const e = 1e-4;
+        return onCurve(Math.min(u + e, 1))
+          .sub(onCurve(Math.max(u - e, 0)))
+          .normalize();
+      };
+      // In the curve's plane, a quarter turn from the tangent: the direction the camera stands in
+      // when it looks at the line edge-on.
+      const normal = (u) => {
+        const t = tangent(u);
+        return new THREE.Vector3(-t.y, t.x, 0);
+      };
+
+      const canvas = document.getElementById("gl-layer");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+
+      const gl = renderer.getContext();
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      const rendererName = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "not reported";
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x05060a);
+      const camera = new THREE.PerspectiveCamera(35, W / H, 0.02, 2000);
+
+      scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x141018, 0.9));
+      const key = new THREE.DirectionalLight(0xffffff, 2.0);
+      key.position.set(6, 12, 10);
+      scene.add(key);
+
+      // The curve, as one mesh: a tube over 161 samples of the closed form. Its radius is one
+      // number for a range of framing that runs ×75 — 72 px across at the station, 1 px at the
+      // reveal — and that is the design's to settle, not the probe's to hide.
+      const samples = [];
+      for (let i = 0; i <= 160; i++) samples.push(onCurve(i / 160));
+      const curveMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(samples), 160, 0.01, 8, false),
+        new THREE.MeshStandardMaterial({
+          color: 0x9fe8ff,
+          emissive: 0x2f7fa0,
+          emissiveIntensity: 1.7,
+          roughness: 0.4,
+          metalness: 0.1,
+        }),
+      );
+      curveMesh.frustumCulled = false;
+      scene.add(curveMesh);
+
+      // Twelve stand-in stations on the curve. They are what a station looks like close up and what
+      // a node marker looks like in the reveal — the same boxes, never two drawings.
+      const STATIONS = Array.from({ length: 12 }, (_, k) => (k + 0.5) / 12);
+      const deviceMat = new THREE.MeshStandardMaterial({
+        color: 0xffe0bc,
+        roughness: 0.5,
+        metalness: 0.2,
+        emissive: 0xff9438,
+        emissiveIntensity: 0.85,
+        flatShading: true,
+      });
+      for (const u of STATIONS) {
+        const box = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07, 0), deviceMat);
+        box.position.copy(onCurve(u));
+        scene.add(box);
+      }
+
+      // The axis the reveal reads: a line from 1950 to 2026, a tick at each label, and one sprite
+      // per label. In the same scene, at every act — off-frame when the camera is close.
+      const YEARS = [1950, 1970, 1990, 2010, 2026];
+      const uOfYear = (year) => (year - 1950) / 76;
+      const axisMat = new THREE.MeshStandardMaterial({ color: 0x6f7a86, roughness: 0.9 });
+      const axis = new THREE.Mesh(
+        new THREE.TubeGeometry(
+          new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(XS, 0, 0)),
+          1,
+          0.005,
+          4,
+          false,
+        ),
+        axisMat,
+      );
+      axis.frustumCulled = false;
+      scene.add(axis);
+
+      function labelSprite(text, colour) {
+        const face = document.createElement("canvas");
+        face.width = 256;
+        face.height = 128;
+        const draw = face.getContext("2d");
+        draw.font = "600 58px ui-monospace, monospace";
+        draw.textAlign = "center";
+        draw.textBaseline = "middle";
+        draw.fillStyle = colour;
+        draw.fillText(text, 128, 64);
+        const texture = new THREE.CanvasTexture(face);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const sprite = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }),
+        );
+        sprite.scale.set(1.6, 0.8, 1);
+        return sprite;
+      }
+
+      for (const year of YEARS) {
+        const at = uOfYear(year) * XS;
+        const last = year === YEARS[YEARS.length - 1];
+        const tick = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.34, 0.007), axisMat);
+        tick.position.set(at, -0.17, 0);
+        if (last)
+          tick.material = new THREE.MeshStandardMaterial({ color: 0xd24a3c, roughness: 0.9 });
+        scene.add(tick);
+        const label = labelSprite(String(year), last ? "#ff6a5a" : "#8f9aa6");
+        label.position.set(at, -1.05, 0);
+        scene.add(label);
+      }
+
+      // ─── the camera, as closed forms of absolute time ──────────────────────────────────────────
+      const DR = 0.85; // the riding camera's distance from the curve, world units
+      const LEAN = (7 * Math.PI) / 180; // the ride's tilt out of the curve's plane, so depth reads
+      const PULL = 75; // the reveal's pull-back: the reference's measured ×1/75
+      const STATION = STATIONS[10];
+      const RIDE_FROM = 0.86;
+      const RIDE_TO = 0.89;
+      const C = new THREE.Vector3(XS * 0.5, 13.9, 0); // the frame the whole curve is read in
+
+      const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
+      const smooth = (a, b, x) => {
+        const p = clamp01((x - a) / (b - a));
+        return p * p * (3 - 2 * p);
+      };
+
+      function look(pos, target, up) {
+        camera.position.copy(pos);
+        camera.up.copy(up);
+        camera.lookAt(target);
+        camera.updateMatrixWorld();
+        return pos.distanceTo(target);
+      }
+
+      // Act 1 — at a station, in the curve's plane, edge-on: every point of the plane projects onto
+      // one line, so the scene reads flat, and the only motion is a 2 % push.
+      function stationPose(t) {
+        const push = 0.02 * (t / 2);
+        const d = DR * (1 - push);
+        const p = onCurve(STATION);
+        const n = normal(STATION);
+        const g = tangent(STATION);
+        const pos = p.clone().addScaledVector(n, d).addScaledVector(g, -0.3);
+        return look(pos, p.clone().addScaledVector(n, 0.06), g);
+      }
+
+      // Act 2 — riding it: the same offset, leaned 7° out of the plane, the frame looking a little
+      // ahead so a station passes through the lower half.
+      function ridePose(u) {
+        const g = tangent(u);
+        const n = normal(u);
+        const pos = onCurve(u).addScaledVector(n, DR * Math.cos(LEAN));
+        pos.z = DR * Math.sin(LEAN);
+        const target = onCurve(Math.min(u + 0.003, 1));
+        return look(pos, target, g);
+      }
+
+      // Acts 3 and 4 — the reveal, and the still it ends on. The path is measured from the anchor
+      // the frame looks at, so p = 0 is the ride's own pose and p = 1 is d0 × 75 away, face-on,
+      // looking at the curve's centre; the turn happens late (0.72–0.92 of the pull), as the
+      // reference's does at 85.3–85.9 of 82.3–86.3.
+      function revealPoseAt(p) {
+        const start = onCurve(RIDE_TO);
+        const from = start.clone().addScaledVector(normal(RIDE_TO), DR * Math.cos(LEAN));
+        from.z = DR * Math.sin(LEAN);
+        const look0 = onCurve(Math.min(RIDE_TO + 0.003, 1));
+        const d0 = from.distanceTo(look0);
+        const anchor = look0.clone().lerp(C, smooth(0.15, 0.8, p));
+        const dir0 = from.clone().sub(look0).normalize();
+        const dir1 = new THREE.Vector3(0, 0, 1);
+        const phi = Math.acos(Math.min(Math.max(dir0.dot(dir1), -1), 1));
+        const turn = smooth(0.72, 0.92, p);
+        const dir = dir0
+          .clone()
+          .applyAxisAngle(new THREE.Vector3().crossVectors(dir0, dir1).normalize(), phi * turn);
+        const d = d0 * Math.pow(PULL, smooth(0, 1, p));
+        const pos = anchor.clone().addScaledVector(dir, d);
+        const up = tangent(RIDE_TO)
+          .lerp(new THREE.Vector3(0, 1, 0), turn)
+          .normalize();
+        return look(pos, anchor, up);
+      }
+
+      // How much frame the curve itself covers on this frame, in pixels: the reading that says
+      // "flat" without anyone having to judge it. Off-frame samples are left out; the box is
+      // clipped to the frame.
+      const probe = new THREE.Vector3();
+      function curveExtent() {
+        let x0 = 2;
+        let x1 = -2;
+        let y0 = 2;
+        let y1 = -2;
+        for (let i = 0; i <= 160; i++) {
+          probe.copy(onCurve(i / 160)).project(camera);
+          if (Math.abs(probe.x) > 1.4 || Math.abs(probe.y) > 1.4) continue;
+          x0 = Math.min(x0, probe.x);
+          x1 = Math.max(x1, probe.x);
+          y0 = Math.min(y0, probe.y);
+          y1 = Math.max(y1, probe.y);
+        }
+        if (x0 > x1) return [0, 0];
+        const wide = (Math.min(x1, 1) - Math.max(x0, -1)) * (W / 2);
+        const tall = (Math.min(y1, 1) - Math.max(y0, -1)) * (H / 2);
+        return [Math.round(wide), Math.round(tall)];
+      }
+
+      const readout = document.getElementById("readout");
+
+      function renderAt(t) {
+        const at = Math.min(Math.max(t, 0), TOTAL - 1e-6);
+        let name;
+        let u;
+        let d;
+        if (at < 2) {
+          name = "station";
+          u = STATION;
+          d = stationPose(at);
+        } else if (at < 4) {
+          name = "ride";
+          u = RIDE_FROM + ((at - 2) / 2) * (RIDE_TO - RIDE_FROM);
+          d = ridePose(u);
+        } else if (at < 8) {
+          name = "reveal";
+          u = RIDE_TO;
+          d = revealPoseAt(Math.min((at - 4) / 4, 1));
+        } else {
+          name = "hold";
+          u = RIDE_TO;
+          d = revealPoseAt(1);
+        }
+        renderer.render(scene, camera);
+        const [wide, tall] = curveExtent();
+        readout.textContent =
+          `probe-curve · ${name} · u=${u.toFixed(3)} · d=${d.toFixed(2)} · ` +
+          `curve ${wide}×${tall} px · one object · ${rendererName}`;
+      }
+
+      // Seek contract: the runtime seeks the registered paused root timeline (onUpdate draws),
+      // and then dispatches hf-seek (draws again). renderAt is a pure function of its time, so
+      // the second pass reproduces the same pixels; no state is carried between the two.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+      tl.to({}, { duration: TOTAL }, 0);
+      window.__timelines["probe-curve"] = tl;
+
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

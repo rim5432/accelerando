@@ -1025,6 +1025,262 @@
       "wall_spf": 0.7937,
       "wall_s": 47.62,
       "plan_ms": 1830
+    },
+    {
+      "id": "curve-station",
+      "line": "T11.5",
+      "label": "the curve at a station, edge-on",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "warm",
+      "capture_spf": 0.3212,
+      "wall_spf": 0.6124,
+      "wall_s": 36.75,
+      "plan_ms": 2786
+    },
+    {
+      "id": "curve-station",
+      "line": "T11.5",
+      "label": "the curve at a station, edge-on",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.314,
+      "wall_spf": 0.6093,
+      "wall_s": 36.56,
+      "plan_ms": 2530
+    },
+    {
+      "id": "curve-station",
+      "line": "T11.5",
+      "label": "the curve at a station, edge-on",
+      "quality": "draft",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.2848,
+      "wall_spf": 0.5457,
+      "wall_s": 32.74,
+      "plan_ms": 2339
+    },
+    {
+      "id": "curve-station",
+      "line": "T11.5",
+      "label": "the curve at a station, edge-on",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "warm",
+      "capture_spf": 0.3099,
+      "wall_spf": 0.5722,
+      "wall_s": 34.33,
+      "plan_ms": 2261
+    },
+    {
+      "id": "curve-station",
+      "line": "T11.5",
+      "label": "the curve at a station, edge-on",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.3146,
+      "wall_spf": 0.5819,
+      "wall_s": 34.91,
+      "plan_ms": 2391
+    },
+    {
+      "id": "curve-station",
+      "line": "T11.5",
+      "label": "the curve at a station, edge-on",
+      "quality": "delivery",
+      "span": [
+        0,
+        2
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.2771,
+      "wall_spf": 0.5456,
+      "wall_s": 32.74,
+      "plan_ms": 2350
+    },
+    {
+      "id": "curve-ride",
+      "line": "T11.5",
+      "label": "riding it, a station passing",
+      "quality": "draft",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2845,
+      "wall_spf": 0.54,
+      "wall_s": 32.4,
+      "plan_ms": 2301
+    },
+    {
+      "id": "curve-ride",
+      "line": "T11.5",
+      "label": "riding it, a station passing",
+      "quality": "draft",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.2842,
+      "wall_spf": 0.5414,
+      "wall_s": 32.49,
+      "plan_ms": 2383
+    },
+    {
+      "id": "curve-ride",
+      "line": "T11.5",
+      "label": "riding it, a station passing",
+      "quality": "delivery",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2824,
+      "wall_spf": 0.5436,
+      "wall_s": 32.62,
+      "plan_ms": 2288
+    },
+    {
+      "id": "curve-ride",
+      "line": "T11.5",
+      "label": "riding it, a station passing",
+      "quality": "delivery",
+      "span": [
+        2,
+        4
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.2683,
+      "wall_spf": 0.5329,
+      "wall_s": 31.98,
+      "plan_ms": 2284
+    },
+    {
+      "id": "curve-reveal",
+      "line": "T11.5",
+      "label": "the pull-back to face-on, \u00d775",
+      "quality": "draft",
+      "span": [
+        4,
+        8
+      ],
+      "frames": 120,
+      "run": "a",
+      "capture_spf": 0.2748,
+      "wall_spf": 0.4454,
+      "wall_s": 53.45,
+      "plan_ms": 2061
+    },
+    {
+      "id": "curve-reveal",
+      "line": "T11.5",
+      "label": "the pull-back to face-on, \u00d775",
+      "quality": "delivery",
+      "span": [
+        4,
+        8
+      ],
+      "frames": 120,
+      "run": "a",
+      "capture_spf": 0.2232,
+      "wall_spf": 0.3832,
+      "wall_s": 45.98,
+      "plan_ms": 1932
+    },
+    {
+      "id": "curve-hold",
+      "line": "T11.5",
+      "label": "the two-second still",
+      "quality": "draft",
+      "span": [
+        8,
+        10
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.233,
+      "wall_spf": 0.453,
+      "wall_s": 27.18,
+      "plan_ms": 1852
+    },
+    {
+      "id": "curve-hold",
+      "line": "T11.5",
+      "label": "the two-second still",
+      "quality": "draft",
+      "span": [
+        8,
+        10
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.2357,
+      "wall_spf": 0.4557,
+      "wall_s": 27.34,
+      "plan_ms": 2079
+    },
+    {
+      "id": "curve-hold",
+      "line": "T11.5",
+      "label": "the two-second still",
+      "quality": "delivery",
+      "span": [
+        8,
+        10
+      ],
+      "frames": 60,
+      "run": "a",
+      "capture_spf": 0.2291,
+      "wall_spf": 0.4462,
+      "wall_s": 26.77,
+      "plan_ms": 1722
+    },
+    {
+      "id": "curve-hold",
+      "line": "T11.5",
+      "label": "the two-second still",
+      "quality": "delivery",
+      "span": [
+        8,
+        10
+      ],
+      "frames": 60,
+      "run": "b",
+      "capture_spf": 0.2315,
+      "wall_spf": 0.4496,
+      "wall_s": 26.98,
+      "plan_ms": 1845
     }
   ]
 }

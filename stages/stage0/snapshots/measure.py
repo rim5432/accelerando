@@ -7,6 +7,8 @@ The method is choices.md C29, and it is fixed here rather than in prose: every s
 with `--workers 1`, `--browser-gpu`, the composition's own frame rate, `--format mp4`, over a
 2.000 s span that covers exactly one act of one probe. One warm-up run per (project, quality) is
 discarded; then `repeat` runs are kept and the median reported, with both raw values beside it.
+`--out` is cumulative: a run replaces its own (id, quality, run) and leaves the rest of the record
+standing, so a probe added later is priced on the same lane without re-running the earlier ones.
 
 Two numbers, because they answer different questions:
   capture  s/frame — the sum of the CLI's `capture_chunk` durations ÷ the frames. Browser boot,
@@ -115,6 +117,19 @@ for (id_, quality), runs in by.items():
           f"{statistics.median(w):9.3f} {'/'.join(f'{x:.3f}' for x in w):>14}")
 
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-Path(a.out).write_text(json.dumps({"method": "choices.md C29", "hyperframes": pin,
-                                   "runs": results}, indent=2) + "\n", encoding="utf-8")
-print(f"\ncosts: {Path(a.out).relative_to(PROJECT).as_posix()} — name it in the row it pays for.")
+# The record is cumulative: a new run replaces its own (id, quality, run) and leaves the others
+# standing, so a later probe is priced without re-running the lane for every earlier one.
+kept_ids = {(r["id"], r["quality"], r["run"]) for r in results}
+out_path = Path(a.out)
+merged = []
+if out_path.is_file():
+    try:
+        merged = [r for r in json.loads(out_path.read_text(encoding="utf-8"))["runs"]
+                  if (r["id"], r["quality"], r["run"]) not in kept_ids]
+    except (json.JSONDecodeError, KeyError):
+        merged = []
+merged += results
+out_path.write_text(json.dumps({"method": "choices.md C29", "hyperframes": pin,
+                                "runs": merged}, indent=2) + "\n", encoding="utf-8")
+print(f"\ncosts: {out_path.relative_to(PROJECT).as_posix()}, {len(merged)} records "
+      f"— name it in the row it pays for.")

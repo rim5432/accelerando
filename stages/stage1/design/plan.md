@@ -49,7 +49,10 @@ Each becomes a row of [`choices.md`](choices.md), with its row in [`rationale.md
 - **The red point.** Whether it truly travels — every node in one world along the curve, and the
   camera riding — or whether its travel is staged, as the reference's is: the line real, the camera
   beside it, the warp an overlay
-  ([`camera.md`](../../../reference/08_notes/camera.md), *The big picture*).
+  ([`camera.md`](../../../reference/08_notes/camera.md), *The big picture*). **The curve is 3D in
+  either variant**: the two differ in where the camera stands, not in what the line is, and neither
+  may draw it as a flat backdrop — the reveal turns the same object from edge-on to face-on
+  (`stage0/K19`, `stage0/L39`).
 - **The camera.** Its vocabulary, and each node's camera with its motive.
 - **The look.** The palette; light as meaning; one lighting model to a material family; type as
   files that ship. Written once, in `frame.md`.

@@ -27,8 +27,9 @@ toolchain, a render path for each layer, and the engineering skeleton. No scene 
   canvas, and a blur by depth — are proven the same way ([`choices.md`](choices.md) · C15). A
   capability that cannot be had is a debt in `choices.md`, with the stage that pays it, before the
   design is written on it.
-- The three measurements the design waits on — what renders the 3D and at what load, the camera's
-  moves, and the two effects — are in the log before a layer that only costs is measured.
+- The measurements the design waits on — what renders the 3D and at what load, the camera's moves
+  and the axis it rides, and the two effects — are in the log before a layer that only costs is
+  measured.
 - The person has seen the costs: what the stack can do, what it cannot, and what each thing costs.
   The gate is [`roadmap.md`](../../roadmap.md), *How a stage is evaluated*.
 - Every choice and every debt is in [`choices.md`](choices.md), each with its row in
@@ -62,9 +63,8 @@ one of these stays re-openable by the stage that pays for it.
 ## Tasks, in order
 
 The sections stand in the order they are run
-([`choices.md`](choices.md) · C24): the three measurements the design waits on come before the
-layers that only cost. The numbers are the tasks' IDs and do not run in order; the records cite
-them.
+([`choices.md`](choices.md) · C24): the measurements the design waits on come before the layers that
+only cost. The numbers are the tasks' IDs and do not run in order; the records cite them.
 
 ### T1 · Toolchain — the CLI, the browser and ffmpeg found; each command runs once on the scaffold
 
@@ -139,6 +139,17 @@ motion-blur`.
 - **T5.2** A white-out: a full-frame layer gated by the timeline, in opacity, with no dissolve.
 - **T5.3** Cost, per effect. *Comes to:* seconds per frame, draft and delivery.
 - **T5.4** A frame sought on its own equals the same frame after its neighbours.
+
+### T11 · The axis — the curve as one 3D object, and one camera posed on it
+
+Probe: [`probes/curve/index.html`](../probes/curve/index.html), written; its four acts are stilled, sought and priced.
+Follows `/hyperframes-animation` (the `three` adapter) and `/hyperframes-core`.
+
+- **T11.1** The curve built as one object: an exponential over a stand-in span, twelve stand-in stations on it, the axis and its five year labels in the same scene — nothing swapped, no 2D backdrop, no second graph ([`choices.md`](choices.md) · C47). *Comes to:* one construction in the file, and the sheet.
+- **T11.2** The camera posed on it by time: at a station, edge-on in the curve's own plane, so that the curve projects to a line and the scene reads flat; between stations, travelling along it; then the reveal — a ×75 pull-back over about 4 s that turns from edge-on to face-on, the whole curve with its years — and a 2 s still on the pose it ends on, as the reference's does ([`camera.md`](../../../reference/08_notes/camera.md), §5 — where the riding itself is *inferred*, not measured). *Comes to:* the states of the sheet, and the projection's own extent printed beside each.
+- **T11.3** The same geometry in all four acts. *Comes to:* one curve mesh in the file, no visibility switched between the acts, and the reveal's first pose equal to the ride's last.
+- **T11.4** A frame sought on its own equals the same frame after its neighbours, at each of the four acts.
+- **T11.5** Cost. *Comes to:* seconds per frame for each act, at `--quality draft` and at `--quality delivery`: two numbers to an act in the log.
 
 ### T2 · The void — a star field in depth, moving, drawn with the shutter smear
 

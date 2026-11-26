@@ -178,7 +178,7 @@
   {
     "id": "device-dive",
     "line": "T3.7",
-    "label": "pull-back and dive, ×4,000",
+    "label": "pull-back and dive, \u00d74,000",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
     "span": [16, 18],
@@ -189,7 +189,7 @@
   {
     "id": "device-dive",
     "line": "T3.7",
-    "label": "pull-back and dive, ×4,000",
+    "label": "pull-back and dive, \u00d74,000",
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
     "span": [16, 18],
@@ -435,6 +435,94 @@
     "project": "stages/stage0/probes/device",
     "composition": "index.html",
     "span": [26, 28],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 2
+  },
+  {
+    "id": "curve-station",
+    "line": "T11.5",
+    "label": "the curve at a station, edge-on",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [0, 2],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 2
+  },
+  {
+    "id": "curve-station",
+    "line": "T11.5",
+    "label": "the curve at a station, edge-on",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [0, 2],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 2
+  },
+  {
+    "id": "curve-ride",
+    "line": "T11.5",
+    "label": "riding it, a station passing",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [2, 4],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 2
+  },
+  {
+    "id": "curve-ride",
+    "line": "T11.5",
+    "label": "riding it, a station passing",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [2, 4],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 2
+  },
+  {
+    "id": "curve-reveal",
+    "line": "T11.5",
+    "label": "the pull-back to face-on, \u00d775",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [4, 8],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "curve-reveal",
+    "line": "T11.5",
+    "label": "the pull-back to face-on, \u00d775",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [4, 8],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "curve-hold",
+    "line": "T11.5",
+    "label": "the two-second still",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [8, 10],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 2
+  },
+  {
+    "id": "curve-hold",
+    "line": "T11.5",
+    "label": "the two-second still",
+    "project": "stages/stage0/probes/curve",
+    "composition": "index.html",
+    "span": [8, 10],
     "fps": 30,
     "quality": "delivery",
     "repeat": 2

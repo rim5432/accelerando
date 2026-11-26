@@ -1,11 +1,18 @@
 {
-  "assets/lib/three.module.js": ["stages/stage0/probes/device/three.module.js"],
-  "assets/lib/three.core.js": ["stages/stage0/probes/device/three.core.js"],
+  "assets/lib/three.module.js": [
+    "stages/stage0/probes/device/three.module.js",
+    "stages/stage0/probes/curve/three.module.js"
+  ],
+  "assets/lib/three.core.js": [
+    "stages/stage0/probes/device/three.core.js",
+    "stages/stage0/probes/curve/three.core.js"
+  ],
   "assets/lib/gsap.min.js": [
     "stages/stage0/probes/void/gsap.min.js",
     "stages/stage0/probes/beam-post/gsap.min.js",
     "stages/stage0/probes/device/gsap.min.js",
-    "stages/stage0/probes/pipeline/gsap.min.js"
+    "stages/stage0/probes/pipeline/gsap.min.js",
+    "stages/stage0/probes/curve/gsap.min.js"
   ],
   "stages/stage0/effects/shutter.js": ["stages/stage0/probes/device/shutter.js"],
   "stages/stage0/effects/depth-blur.js": ["stages/stage0/probes/device/depth-blur.js"],

@@ -4,8 +4,8 @@ reference/
 # Vendored third-party bundles: their bytes are their identity, and a copy of
 # them inside a probe is held to them by the same hash (snapshots/copies.py)
 assets/lib/
-stages/stage0/probes/device/three.module.js
-stages/stage0/probes/device/three.core.js
+stages/stage0/probes/**/three.module.js
+stages/stage0/probes/**/three.core.js
 stages/stage0/probes/**/gsap.min.js
 
 # What runs produced
