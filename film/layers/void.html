@@ -35,10 +35,10 @@
         ></canvas>
       </div>
       <script type="module">
-        import "/stages/stage2/systems/tokens.js";
-        import { FILM } from "/stages/stage2/timing.js";
-        import { mountLayer } from "/stages/stage2/systems/layer.js";
-        import { drawStars, makeStars } from "/stages/stage2/systems/void.js";
+        import "/film/systems/tokens.js";
+        import { FILM } from "/film/timing.js";
+        import { mountLayer } from "/film/systems/layer.js";
+        import { drawStars, makeStars } from "/film/systems/void.js";
 
         const ctx = document.getElementById("layer-void-canvas").getContext("2d");
         const stars = makeStars(FILM.width, FILM.height);

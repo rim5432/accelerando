@@ -38,10 +38,10 @@
         // this layer projects through the camera's pose for the same instant and so does not depend
         // on which layer is drawn first.
         import * as THREE from "/assets/lib/three.module.js";
-        import { FILM } from "/stages/stage2/timing.js";
-        import { mountLayer } from "/stages/stage2/systems/layer.js";
-        import { makeCameraSystem } from "/stages/stage2/systems/camera.js";
-        import { PALETTE, rgba } from "/stages/stage2/systems/tokens.js";
+        import { FILM } from "/film/timing.js";
+        import { mountLayer } from "/film/systems/layer.js";
+        import { makeCameraSystem } from "/film/systems/camera.js";
+        import { PALETTE, rgba } from "/film/systems/tokens.js";
 
         const ctx = document.getElementById("layer-beam-canvas").getContext("2d");
         const rig = makeCameraSystem(THREE);

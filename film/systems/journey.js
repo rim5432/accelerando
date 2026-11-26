@@ -1,7 +1,7 @@
 // Where the film is on the curve at an instant. A window opens on its change: the head leaves the
 // node before and rides to this node's station through the gap, arriving on the arrival pulse
 // (stage2/C11), and holds there for the rest of the window.
-import { CHANGE, frameOf, nodeAtFrame } from "/stages/stage2/timing.js";
+import { CHANGE, frameOf, nodeAtFrame } from "/film/timing.js";
 import { paramOf } from "./curve.js";
 
 const ease = (p) => p * p * (3 - 2 * p);

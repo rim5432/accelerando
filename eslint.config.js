@@ -5,7 +5,14 @@ import globals from "globals";
 // The film's code. Wider than the grep of K2 (stages/stage0/design/constraints.md) on purpose, so
 // a layer added later is covered before that row is extended. A probe is exempt from the restricted
 // rules below, as it is there: it may read the clock to measure, and it is not rendered as the film.
-const film = ["index.html", "compositions/**", "assets/**", "stages/**"];
+const film = [
+  "index.html",
+  "compositions/**",
+  "assets/**",
+  "stages/**",
+  "film/**",
+  "tools/clock/**",
+];
 
 const wallClock =
   "It reads the clock, not the timeline. Every frame is computed from its time alone (AGENTS.md, The film's spine, 5).";

@@ -14,6 +14,9 @@
 - **Nothing outside the stages that are open is built.** If the ask is the work of a later stage,
   name the stage it belongs to and stop: it goes into that stage's plan when it opens, or it is a
   debt in the stage's `design/choices.md`.
+- **The code goes to `film/`, the record to the stage.** A task's composition, module or table is
+  written under `film/`; its plan, constraints, log and probes stay in its stage's folder. A
+  composition under a stage folder is a probe and never ships.
 - **Nothing is frozen, and nothing moves without a record.** A constraint that the work shows
   wrong is changed, and the change is written down as this guide says.
 - **Two accountabilities.** The stage records answer for the quality of the build. The film's
@@ -47,7 +50,7 @@ under.
 
 ### 2 · Ours
 
-- What already exists for the task: the features in the stage's folder, the root composition
+- What already exists for the task: the film's tree under `film/`, the root composition
   [`index.html`](../../index.html), and HyperFrames' design files at the root (`STORYBOARD.md`,
   `frame.md`, `BRIEF.md`, once they exist) — the film's design at execution depth, where the
   guide of the task's kind says they are.

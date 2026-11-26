@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-TABLE = HERE.parent / "clock" / "timing.json"
+TABLE = HERE.parents[2] / "tools" / "clock" / "timing.json"
 RATE = 48000
 CLICK_HZ = 1200.0
 HALF_FRAME_SAMPLES = 800  # the test: an onset farther than this from its pulse is late or early

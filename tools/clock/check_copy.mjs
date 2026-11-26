@@ -1,13 +1,13 @@
 // stage1/K13's check: the table's strings and the windows STORYBOARD.md states are the same, node
 // for node. It reads the storyboard its own way, so it is a second reading and not the generator's.
 //
-//   node stages/stage2/clock/check_copy.mjs
+//   node tools/clock/check_copy.mjs
 
 import { readFileSync } from "node:fs";
 
-import { FILM, NODES } from "../timing.js";
+import { FILM, NODES } from "../../film/timing.js";
 
-const text = readFileSync(new URL("../../../STORYBOARD.md", import.meta.url), "utf8").replace(
+const text = readFileSync(new URL("../../STORYBOARD.md", import.meta.url), "utf8").replace(
   /\r\n/g,
   "\n",
 );

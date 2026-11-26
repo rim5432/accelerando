@@ -19,9 +19,9 @@ where a copy and its owner disagree, the owner wins and the copy is corrected.
 | What the stack can do, and what a frame costs | [`stages/stage0/design/`](stages/stage0/design/) · K1–K18, L43–L45 | — |
 | What the film is, and for whom | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C38 | [`BRIEF.md`](BRIEF.md) |
 | The 22 nodes: date, window, claim, device, verb, camera, joins, source | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C28 | [`STORYBOARD.md`](STORYBOARD.md), one block a node |
-| The clock: curve, density, grid, windows, residual | [`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C10 (the law, which moves [`stage1`](stages/stage1/design/choices.md) · C29) | [`stages/stage2/clock/generate.py`](stages/stage2/clock/generate.py) · `CLOCK`; `STORYBOARD.md`, front matter |
+| The clock: curve, density, grid, windows, residual | [`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C10 (the law, which moves [`stage1`](stages/stage1/design/choices.md) · C29) | [`tools/clock/generate.py`](tools/clock/generate.py) · `CLOCK`; `STORYBOARD.md`, front matter |
 | The look: colours, light, materials, type, contrast | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C30–C33 | [`frame.md`](frame.md) |
-| The table every layer reads: each node's window, and the two colour gates as frame runs | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C29 (the rows) · [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C63 (the gate's form) | [`stages/stage2/timing.js`](stages/stage2/timing.js), which [`stages/stage2/clock/generate.py`](stages/stage2/clock/generate.py) writes from the storyboard; [`stages/stage0/timing.js`](stages/stage0/timing.js) is the stand-ins' |
+| The table every layer reads: each node's window, and the two colour gates as frame runs | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C29 (the rows) · [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C63 (the gate's form) | [`film/timing.js`](film/timing.js), which [`tools/clock/generate.py`](tools/clock/generate.py) writes from the storyboard; [`stages/stage0/timing.js`](stages/stage0/timing.js) is the stand-ins' |
 | The sound: grid, mix, the nine events | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C32–C33 | `STORYBOARD.md`, front matter · `sound_map` |
 | The order: eleven stages, ten batches | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C34, C43 | [`stages/roadmap.md`](stages/roadmap.md) |
 | How a run is judged, and how it is accepted | [`stages/roadmap.md`](stages/roadmap.md) · *How a stage is evaluated* | [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C60 |
@@ -35,17 +35,18 @@ changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; th
 
 ## Where things are
 
-- `index.html`, `compositions/`, `assets/` — the film. The root mounts stage 2's five compositions
-  by path into `stages/stage2/` ([`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) ·
+- `index.html`, `compositions/`, `assets/` — the root and its media. The root mounts the five
+  compositions from `film/layers/` by path ([`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) ·
   T1.2) and carries the temp track, which is generated and not kept in Git:
   `python stages/stage2/audio/make_track.py` writes it. Stage 0's stand-ins stay where they were
   built, unmounted.
-- `stages/stage<N>/` — what that stage built: its features, `design/` (plan, constraints, choices,
-  rationale), `runtime/` (log and what runs produced), `snapshots/`, and `probes/` (what will not
-  ship).
-- `renders/` — the files a gate is watched from, not the film.
-- `reference/` — the original: a resource, never a source.
-- `work/` — scratch; nothing here is evidence.
+- `film/` — the film itself: `layers/`, `systems/`, `devices/` as nodes are built, `timing.js`,
+  and `audio/` once the bed is real. A path the film ships through carries no stage number.
+- `stages/stage<N>/` — the record: its `design/` (plan, constraints, choices, rationale), its
+  `runtime/` (log and what runs produced), `snapshots/`, `probes/` and the scripts that take a
+  run. Nothing there ships; a composition there is a probe.
+- `tools/` — what builds and guards: the environment helpers, `stage_check.py`, and `clock/`, the
+  table's generator and its two checks.
 
 ## Working on it
 

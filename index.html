@@ -14,8 +14,8 @@
         4. gate  — full-frame hard-cut rectangle, colour and frames from GATES
         5. hud   — the node's date, title and subtitle; it never moves. Above the gate because the
                    date crosses the black (frame.md); it steps out of the white itself
-      The root owns no pixels and no system. Each layer is mounted from the stage that built it, and
-      every layer reads the one table, stages/stage2/timing.js. One draw path only: each layer draws
+      The root owns no pixels and no system. Each layer is mounted from the film's tree, and every
+      layer reads the one table, film/timing.js. One draw path only: each layer draws
       from the time of its `hf-seek` event.
     -->
     <script src="/assets/lib/gsap.min.js"></script>
@@ -79,7 +79,7 @@
         id="layer-void"
         class="clip"
         data-composition-id="layer-void"
-        data-composition-src="stages/stage2/void/void.html"
+        data-composition-src="film/layers/void.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="0"
@@ -90,7 +90,7 @@
         id="layer-world"
         class="clip"
         data-composition-id="layer-world"
-        data-composition-src="stages/stage2/world/world.html"
+        data-composition-src="film/layers/world.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="1"
@@ -101,7 +101,7 @@
         id="layer-beam"
         class="clip"
         data-composition-id="layer-beam"
-        data-composition-src="stages/stage2/beam/beam.html"
+        data-composition-src="film/layers/beam.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="2"
@@ -112,7 +112,7 @@
         id="layer-gate"
         class="clip"
         data-composition-id="layer-gate"
-        data-composition-src="stages/stage2/gate/gate.html"
+        data-composition-src="film/layers/gate.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="3"
@@ -123,7 +123,7 @@
         id="layer-hud"
         class="clip"
         data-composition-id="layer-hud"
-        data-composition-src="stages/stage2/hud/hud.html"
+        data-composition-src="film/layers/hud.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="4"
@@ -139,7 +139,7 @@
       ></audio>
     </div>
     <script type="module">
-      import { FILM } from "/stages/stage2/timing.js";
+      import { FILM } from "/film/timing.js";
 
       // The root declares the film's length and draws nothing.
       const tl = gsap.timeline({ paused: true });

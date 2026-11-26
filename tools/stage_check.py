@@ -23,12 +23,13 @@ On a change, the pending one or one commit:
   B  a file of the film changed: some stage's runtime/log.md changed too
   T  something under runtime/ but log.md changed: that stage's log.md changed too
   O  a stage that is not open — every stage whose design/plan.md does not say *Not open* is open:
-     anything in it but its design/ and its log is built outside the open stages, and those change
-     only when the same change adds a system row to an open stage's choices.md
+     its design/ and its log change only when the same change adds a system row to an open stage's
+     choices.md; anything else in its folder is built outside the open stages; and a file of the
+     film changed while no stage is open is the same fault
 
-The film's files are index.html, compositions/, assets/, and a stage's features: whatever lies in
-a stage folder outside design/, runtime/, probes/ and snapshots/. The scripts under snapshots/ are
-instruments; what they leave under runtime/ is the run's trace.
+The film's files are index.html, compositions/, assets/, and everything under film/. A stage folder
+holds records: design/, runtime/, probes/, snapshots/, and the scripts that take a run. Nothing
+there ships; a composition there is a probe.
 """
 import argparse
 import re
@@ -147,11 +148,8 @@ def check_records(root):
 
 
 def is_film(path):
-    """A file of the film: the root, a composition, an asset, or a stage's feature."""
-    if path == "index.html" or path.startswith(("compositions/", "assets/")):
-        return True
-    m = re.match(r"stages/stage\d+/(.*)", path)
-    return bool(m) and not m.group(1).startswith(("design/", "runtime/", "probes/", "snapshots/"))
+    """A file of the film: the root, a composition, an asset, or anything under film/."""
+    return path == "index.html" or path.startswith(("compositions/", "assets/", "film/"))
 
 
 def untraced(stage):
@@ -216,7 +214,9 @@ def check_outside_open(changed, label, text):
             elif sum(gained_system_rows(s) for s in open_stages) <= 0:
                 note(m.group(1), "O", f"{label}: its documents are changed and no open stage's choices gains a system row")
         else:
-            note(m.group(1), "O", f"{label}: `{path}` is built outside the open stages")
+            note(m.group(1), "O", f"{label}: `{path}` is built outside the open stages; a stage folder holds records")
+    if not open_stages and any(is_film(p) for p in changed):
+        note("film", "O", f"{label}: a file of the film is changed and no stage is open")
 
 
 ap = argparse.ArgumentParser()

@@ -1,7 +1,7 @@
 // K1's own check: every frame of the film, through the table's lookups, lands in the row the table
 // gives it however the instant is written, and every window, gate and change is well formed.
 //
-//   node stages/stage2/clock/check_table.mjs
+//   node tools/clock/check_table.mjs
 
 import {
   CHANGE,
@@ -15,7 +15,7 @@ import {
   gateAtFrame,
   nodeAt,
   nodeAtFrame,
-} from "../timing.js";
+} from "../../film/timing.js";
 
 const rowOf = (f) => NODES.find((n) => n.f0 <= f && n.f1 > f) ?? null;
 const gateRowOf = (f) => GATES.find((g) => g.f0 <= f && g.f1 > f) ?? null;

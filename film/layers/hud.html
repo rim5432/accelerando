@@ -74,9 +74,9 @@
         // The HUD: fields that never move, each a still of its window's strings. The year is held
         // where the claim brings none, and shows what it rolls or is typed to as one string. The
         // odometer, the decoder and the fades are T8's; the roll and the typing are stage 3's and 5's.
-        import "/stages/stage2/systems/tokens.js";
-        import { HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/stages/stage2/timing.js";
-        import { mountLayer } from "/stages/stage2/systems/layer.js";
+        import "/film/systems/tokens.js";
+        import { HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/film/timing.js";
+        import { mountLayer } from "/film/systems/layer.js";
 
         const root = document.getElementById("layer-hud");
         const field = (name) => document.getElementById(`layer-hud-${name}`);

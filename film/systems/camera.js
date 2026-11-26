@@ -1,7 +1,7 @@
 // The camera, posed by time from one state: where the film is on the curve. This module is the only
 // writer of a camera's transform in the film (stage2/K3). The world layer applies a pose to its
 // camera; a 2D layer projects through the same pose without touching the world's camera.
-import { FILM } from "/stages/stage2/timing.js";
+import { FILM } from "/film/timing.js";
 import { makeCurve, paramOf } from "./curve.js";
 import { journeyAt } from "./journey.js";
 

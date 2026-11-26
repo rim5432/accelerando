@@ -138,20 +138,30 @@ record; a gate is read when the person chooses, not signed.
 **Where a plan says the person has watched or agreed**, the log row or the still is the record of
 that viewing; it is a reading, not a separate signature. The constraints remain the binding check.
 
-## A stage's folder
+## The film's tree, and the stages' folders
 
-Each stage has a folder of its own, and what it builds stays in it.
+The film ships from `film/`: one tree, and no stage number in any path in it. A stage's folder is
+its record; what it builds is written into `film/` while it is open.
+
+| In `film/` | What it holds |
+|---|---|
+| `layers/` | The five mounted compositions: `void.html`, `world.html`, `beam.html`, `gate.html`, `hud.html` |
+| `systems/` | The modules every node uses: the palette, the curve, the camera, the journey, a layer's mount and draw, the sky |
+| `devices/` | One module per device, added as a node's device is built |
+| `timing.js` | The clock's table, generated; the one time every layer reads |
+| `audio/` | The film's sound, from stage 9; until then the temp track is an asset |
 
 | In the stage folder | What it holds |
 |---|---|
-| one sub-folder per feature | The files of what the stage builds: the feature's composition, its modules, what it needs |
 | `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why |
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
-| `snapshots/` | The stage's own snapshot scripts: for a line, which frames at which moments |
-| `probes/` | Compositions and experiments that will not ship |
+| `snapshots/` | The stage's own snapshot scripts and their instruments: for a line, which frames at which moments |
+| `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
 
-The root composition, `index.html`, integrates them: it mounts a stage's feature by a path into
-that stage's folder. The task names the file it produces.
+The root composition, `index.html`, mounts `film/layers/…` by path and reads `film/timing.js`; no
+path it mounts carries a stage number. A stage owns the work in its window, not the files: while it
+is open it writes `film/`, and when it closes no file of `film/` belongs to it — changing one does
+not reopen it. The task names the file it produces, under `film/`.
 
 **Before a stage opens**, its `design/` holds what is settled, and only that
 ([`stage0/design/choices.md`](stage0/design/choices.md) · C16): in the `plan.md` its object, its
@@ -160,7 +170,9 @@ citing those handed on, and its *hands on* drafted; in the `choices.md` the deci
 rests on, each with what was on the table; in the `rationale.md` a row to each; and in the
 `plan.md` a line naming every debt whose payer this stage is, with the row that opened it. The
 stages are joined by the IDs of their constraints: a stage cites `stage2/K5` and does not restate
-it. The log stays empty until a run.
+it. The log stays empty until a run. No composition, module or system of the film sits in the
+folder: what the stage builds goes to `film/`, and a composition it keeps under `probes/` is a
+probe.
 
 ## The five documents
 
@@ -173,7 +185,7 @@ what is convenient at the moment.
 |---|---|---|---|
 | `design/plan.md` | The stage's object, what *done* means, and its tasks in the order they depend on one another, each cut to lines | its object and what *done* means when the stage's order is set; its tasks and lines when it opens, and a task when the stage shows it needs one | task `T<n>`, line `T<n>.<m>` |
 | `design/constraints.md` | What holds. *In force*: the rows the stage builds under — those handed on, cited as `stage0/K3`, and its own. *Hands on*: what the stages after it build on. A row is a command and a path, with the way it is checked | in force drafted with the stage's design and confirmed before the work it governs; hands on drafted with the design and confirmed as the stage closes | constraint `K<n>` |
-| `design/choices.md` | What was decided: a *choice*; a *change* to a constraint, naming its ID; a *debt* — what the stage leaves undone, and the stage that pays it; a *system* row — a change to this page, or to the design a stage carries before it opens, made while another stage was open | as it is decided; the decisions a design rests on are written with it, before the stage opens, and each is confirmed, changed or dropped when the stage opens | `C<n>` |
+| `design/choices.md` | What was decided: a *choice*; a *change* to a constraint, naming its ID; a *debt* — what the stage leaves undone, and the stage that pays it; a *system* row — a change to this page, to the film's tree, or to the design a stage carries before it opens, made while another stage was open | as it is decided; the decisions a design rests on are written with it, before the stage opens, and each is confirmed, changed or dropped when the stage opens | `C<n>` |
 | `design/rationale.md` | Why each constraint holds and each choice was made, seen from the viewpoint it answers to: a property of the spine, a dependency between the layers, the content's structure, or a lens of one of the [seats](../agents/README.md) | with its constraint or its choice | `K<n>`, `C<n>` |
 | `runtime/log.md` | What each run produced: measurements, paths to frames and renders, verdicts | after the run, never before | finished line or task `L<n>` |
 
@@ -242,8 +254,9 @@ the distance between them can be seen, not to keep either from moving.
    and `python tools/stage_check.py --range <a>..<b>` each commit in a range. It reports a
    constraint changed without a choice and a rationale, a choice without its rationale, and a
    build change without a result in a log. It reports a change outside the stages that are open:
-   anything built in a stage that is not open, and a design changed there without a *system* row
-   in an open stage's `choices.md`. It reports; with `--strict` it also fails.
+   a design changed in a stage that is not open without a *system* row in an open stage's
+   `choices.md`, and anything built under a stage folder instead of `film/`. It reports; with
+   `--strict` it also fails.
 5. **This page changes the same way.** So does the design a stage carries before it opens. The
    change is a row of kind *system* in the `choices.md` of a stage that was open.
 
@@ -282,5 +295,5 @@ The history is the build's narrative, and each stage reads its own part of it by
    *hands on* rows with their rationale, see that every debt names the stage that pays it, and
    open the next stage. The package is the record; no separate sign-off is required.
 
-Nothing is built outside the stages that are open. When two are open, a task belongs to the
-stage that names it, and its records go there.
+Nothing is built outside the stages that are open. A stage writes `film/` while it is open; when
+two are open, a task belongs to the stage that names it, and its records go there.

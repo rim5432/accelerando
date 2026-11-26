@@ -1,6 +1,6 @@
 // How a layer draws: one seek path. The timeline only declares the composition's duration; the
 // runtime seeks it and then dispatches `hf-seek`, and the layer draws from the event's time alone.
-import { FILM } from "/stages/stage2/timing.js";
+import { FILM } from "/film/timing.js";
 
 export function mountLayer(id, paint) {
   const tl = gsap.timeline({ paused: true });

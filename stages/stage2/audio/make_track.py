@@ -1,9 +1,9 @@
 """The temp track: a click on every pulse of the film's grid and a placeholder bed, generated.
 
-    python stages/stage2/audio/make_track.py            write assets/audio/temp/track.wav
+    python stages/stage2/audio/make_track.py     write assets/audio/temp/track.wav
     python stages/stage2/audio/make_track.py --check    write nothing; exit 0 if the file is what would be written
 
-Reads the grid and the arrival pulses from the table (stages/stage2/clock/timing.json) and lays
+Reads the grid and the arrival pulses from the table (tools/clock/timing.json) and lays
 every sound at its sample: a frame is 1,600 samples at 48 kHz and a pulse 16 frames, so nothing
 here is timed by a second. The bed is the placeholder stage 9 replaces (stage1/C41); what the file
 proves is the means (stage2/C14): one generated file, mounted once at 0, puts each accent where the
@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-TABLE = HERE.parent / "clock" / "timing.json"
+TABLE = HERE.parents[2] / "tools" / "clock" / "timing.json"
 OUT = HERE.parents[2] / "assets" / "audio" / "temp" / "track.wav"
 RATE = 48000
 

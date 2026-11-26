@@ -27,17 +27,21 @@ to `stage1/K10`), and the stack as stage 0 proved it (`stage0/K1` to `stage0/K5`
 are one batch. **Hands on** the six systems, the node change, the HUD's places, the bar, and the
 hardest move proven: `K9` to `K13` of [`constraints.md`](constraints.md).
 
-**Where the code is.** The root composition, `index.html`, mounts five compositions by their paths
-into this stage's folder, in the stack's order —
-[`void/void.html`](../void/void.html) (the sky), [`world/world.html`](../world/world.html) (one
-three.js scene and one camera: the curve, the stations, the red head, the device on stage),
-[`beam/beam.html`](../beam/beam.html) (the head's glow, band and smear, at its projected place),
-[`gate/gate.html`](../gate/gate.html), [`hud/hud.html`](../hud/hud.html) — the HUD above the gate,
-since the date crosses the black (`C16`) — and carries the temp track. A composition is a mount and a draw loop; its system is a module under
-[`systems/`](../systems/), and a device is a module under [`devices/`](../devices/). Every layer
-reads one table, [`timing.js`](../timing.js), which no hand writes
-([`clock/generate.py`](../clock/generate.py) does). The probes of the hardest move stand under
-[`probes/`](../probes/) and are not mounted.
+**Where the code is.** The root composition, `index.html`, mounts five compositions from the film's
+tree, in the stack's order —
+[`film/layers/void.html`](../../../film/layers/void.html) (the sky),
+[`film/layers/world.html`](../../../film/layers/world.html) (one three.js scene and one camera:
+the curve, the stations, the red head, the device on stage),
+[`film/layers/beam.html`](../../../film/layers/beam.html) (the head's glow, band and smear, at its
+projected place), [`film/layers/gate.html`](../../../film/layers/gate.html),
+[`film/layers/hud.html`](../../../film/layers/hud.html) — the HUD above the gate, since the date
+crosses the black (`C16`) — and carries the temp track. A composition is a mount and a draw loop;
+its system is a module under [`film/systems/`](../../../film/systems/), and a device is a module
+under `film/devices/`, empty until T12. Every layer reads one table,
+[`film/timing.js`](../../../film/timing.js), which no hand writes
+([`tools/clock/generate.py`](../../../tools/clock/generate.py) does). The probes of the hardest
+move stand under [`probes/`](../probes/) and are not mounted. This stage's folder holds the record
+and the scripts that take a run; nothing in it ships.
 
 ## Done means
 
@@ -68,21 +72,22 @@ Named here at the open, as [`roadmap.md`](../../roadmap.md) · *Working a stage*
 ## Tasks, in order
 
 Each system's first line searches the registry before it is hand-built
-([`roadmap.md`](../../roadmap.md), *Working a stage*). Paths are under this stage's folder unless
-they start with `/`, which is the repository root. Sheets are taken with
+([`roadmap.md`](../../roadmap.md), *Working a stage*). The code a line produces is written under
+`film/`; a path that starts with `/` is the repository root, and this stage's own scripts and
+sheets lie in its folder. Sheets are taken with
 [`snapshots/snapshot.py`](../snapshots/snapshot.py) and kept under `runtime/snapshots/`.
 
 ### T1 · The base, finished
 
-- **T1.1** `clock/generate.py` reads the design's nodes from `/STORYBOARD.md` and the clock's
-  constants from its own `CLOCK`, and writes `timing.js` and `clock/timing.json`: each node's
+- **T1.1** `tools/clock/generate.py` reads the design's nodes from `/STORYBOARD.md` and the clock's
+  constants from its own `CLOCK`, and writes `film/timing.js` and `tools/clock/timing.json`: each node's
   window as a run of frames, its arrival pulse and the events of the change before it, and the two
   colour gates as frame runs (`g01`, `g02`); `g03` is the HUD's exit and not a `GATES` row. It also
   writes the windows back into `/STORYBOARD.md`, which is the design's execution copy.
   It holds too what the HUD reads in each window — the date and what the date does there, the
   title, the subtitle, the credit's two lines (`C15`). *Comes to:* `K1` holds.
 - **T1.2** `/index.html` mounts the five compositions by their paths into this stage's folder, in
-  the stack's order, and every layer reads `timing.js`. *Comes to:* `K2` holds; a change to one row
+  the stack's order, and every layer reads `film/timing.js`. *Comes to:* `K2` holds; a change to one row
   moves every layer's frames.
 - **T1.3** The seek test on the base: at three instants a still sought alone equals the same still
   sought after its neighbours, and a control that carries state from one frame to the next fails
@@ -121,10 +126,10 @@ they start with `/`, which is the repository root. Sheets are taken with
 
 ### T5 · The void and the camera
 
-- **T5.1** The star field in three depth bands (`void/void.html`, `systems/void.js`): dots when
+- **T5.1** The star field in three depth bands (`film/layers/void.html`, `film/systems/void.js`): dots when
   still, rain along a real move, and still under a warp.
 - **T5.2** The camera's hold and its first move, posed by time from one state
-  (`systems/camera.js`, `systems/curve.js`): a station per node at its date on the design's curve,
+  (`film/systems/camera.js`, `film/systems/curve.js`): a station per node at its date on the design's curve,
   the ride between stations, slot 2's still frame and slot 3's push to ×1.42. *Comes to:* `K3`
   holds; the camera's numbers are rows.
 - **T5.3** A frame sought on its own equals the same frame after its neighbours.
@@ -132,21 +137,21 @@ they start with `/`, which is the repository root. Sheets are taken with
 ### T6 · The device slot
 
 - **T6.1** One device on stage at a time, inside the window the table declares
-  (`systems/slot.js`). *Comes to:* `K4` holds.
+  (`film/systems/slot.js`). *Comes to:* `K4` holds.
 - **T6.2** It arrives out of focus and pulls in, and it leaves as a smear. *Comes to:* `K7` holds.
 
 ### T7 · The beam
 
 - **T7.1** The head parks on a point of the device and re-aims during the change's gap
-  (`systems/beam.js`): a point of the 3D scene. *Comes to:* `K5` holds, as far as the head.
+  (`film/systems/beam.js`): a point of the 3D scene. *Comes to:* `K5` holds, as far as the head.
 - **T7.2** The line is the curve's own tube; the glow on the head and a capsule as long as its step
-  while it moves are drawn at the projected place (`beam/beam.html`).
+  while it moves are drawn at the projected place (`film/layers/beam.html`).
 - **T7.3** Its jobs, as far as the slice wears them: to point, and to travel
   ([`choices.md`](choices.md) · C7).
 
 ### T8 · The HUD
 
-- **T8.1** The odometer (`hud/hud.html`, `systems/hud.js`): one number, seen through per-digit
+- **T8.1** The odometer (`film/layers/hud.html`, `film/systems/hud.js`): one number, seen through per-digit
   reels. It holds, and it rolls — a short roll and a long one — and the last reel lands last.
 - **T8.2** The decoder: the title laid out whole, centred, and revealed one glyph a frame from the
   left.
@@ -157,7 +162,7 @@ they start with `/`, which is the repository root. Sheets are taken with
 
 ### T9 · The post chain, as far as the slice wears it
 
-- **T9.1** The shutter (`systems/post.js`): stars and head as segments on the 2D layers; the 3D
+- **T9.1** The shutter (`film/systems/post.js`): stars and head as segments on the 2D layers; the 3D
   layer by the sub-frame samples stage 0 measured, a tier per move; the HUD crisp above it. On the
   DOM movers the stack's own blur is tried first (`data-motion-blur`), and a row in the log says
   whether it was kept.
@@ -177,7 +182,7 @@ they start with `/`, which is the repository root. Sheets are taken with
 
 ### T11 · The node change, once
 
-- **T11.1** The five steps, read from one row of the table (`systems/change.js`): the odometer
+- **T11.1** The five steps, read from one row of the table (`film/systems/change.js`): the odometer
   starts and the old device leaves · the old copy clears · the gap — the head darts, and the streak
   layer is redrawn · the new title decodes · the arrival. The steps' places on the grid are rows.
   *Comes to:* `K10` holds.
@@ -185,10 +190,10 @@ they start with `/`, which is the repository root. Sheets are taken with
 
 ### T12 · Two nodes, at final quality
 
-- **T12.1** The first, by layer (`devices/perceptron/`): its device, its camera, what the beam does
+- **T12.1** The first, by layer (`film/devices/perceptron/`): its device, its camera, what the beam does
   in it, its copy and its dates, its effects, its sound events. Slot 2, 1958 Perceptron, from the
   design's row (`stage1/C9`).
-- **T12.2** The second, by layer (`devices/deepblue/`): slot 3, 1997 Deep Blue (`stage1/C10`).
+- **T12.2** The second, by layer (`film/devices/deepblue/`): slot 3, 1997 Deep Blue (`stage1/C10`).
 - **T12.3** Both, with the change between them, rendered as a span and watched at speed against the
   temp track (`renders/stage2-slice.mp4`).
 

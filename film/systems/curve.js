@@ -1,6 +1,6 @@
 // The curve: one object in 3D, the clock made solid (stage0/K19). Its height is the date's place,
 // 0 at the base year and 1 a span later — the table's `u`; its run is the span laid along x.
-import { CLOCK } from "/stages/stage2/timing.js";
+import { CLOCK } from "/film/timing.js";
 import { PALETTE } from "./tokens.js";
 
 const STEEPNESS = CLOCK.k * CLOCK.span;

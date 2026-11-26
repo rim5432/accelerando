@@ -37,11 +37,11 @@
         // The one world: one scene and one camera, posed by time (systems/camera.js). The curve is
         // built here once and nowhere else; the red head rides it.
         import * as THREE from "/assets/lib/three.module.js";
-        import { FILM, NODES } from "/stages/stage2/timing.js";
-        import { mountLayer } from "/stages/stage2/systems/layer.js";
-        import { makeCamera, makeCameraSystem, stationOf } from "/stages/stage2/systems/camera.js";
-        import { makeCurveTube } from "/stages/stage2/systems/curve.js";
-        import { PALETTE } from "/stages/stage2/systems/tokens.js";
+        import { FILM, NODES } from "/film/timing.js";
+        import { mountLayer } from "/film/systems/layer.js";
+        import { makeCamera, makeCameraSystem, stationOf } from "/film/systems/camera.js";
+        import { makeCurveTube } from "/film/systems/curve.js";
+        import { PALETTE } from "/film/systems/tokens.js";
 
         const canvas = document.getElementById("layer-world-canvas");
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
