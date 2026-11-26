@@ -1,0 +1,91 @@
+<!-- T6.1: how long a face takes to be ready for the first frame.
+     Run it beside copies of three files: assets/fonts/standin-latin.woff2,
+     assets/fonts/standin-cjk.woff2, and the 16,437,364 B NotoSansCJKsc-Regular.otf the subsets
+     were cut from. `npx hyperframes snapshot <dir> --at 4 --no-end` prints the numbers into the
+     frame. Each face is injected at the moment it is measured, cache-busted, so nothing is
+     preloaded. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>font load time</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c" width="1080" height="1920"></canvas>
+    <script>
+      /* eslint-disable no-restricted-properties -- this page is an instrument: it measures a clock so that the film never has to read one (stage0/L38). */
+      // One question, asked cold: how long does a face take to be ready for the first frame, on this
+      // machine, for three sizes — a 6 KB subset, a 7 KB subset, and the 16 MB face they came from.
+      // Each face is injected at the moment it is measured, with a cache-busting query, so nothing
+      // is preloaded and the number is the fetch and the parse, not an already-warm lookup.
+      const c = document.getElementById("c");
+      const ctx = c.getContext("2d");
+      let n = 0;
+
+      function say(text, y, colour) {
+        ctx.fillStyle = colour || "#fff";
+        ctx.font = "28px monospace";
+        ctx.fillText(text, 24, y);
+      }
+
+      async function cold(url, format) {
+        n += 1;
+        const family = `f${n}`;
+        const style = document.createElement("style");
+        style.textContent = `@font-face{font-family:"${family}";src:url("${url}?b=${n}") format("${format}");font-display:block;}`;
+        document.head.appendChild(style);
+        await document.fonts.load(`64px "${family}"`, "Latin 中文 A");
+        return family;
+      }
+
+      (async () => {
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, 1080, 1920);
+        say("measuring, each face cold...", 120, "#ff3");
+        let t0 = performance.now();
+        const fLatin = await cold("./standin-latin.woff2", "woff2");
+        const latin = performance.now() - t0;
+        t0 = performance.now();
+        const fSub = await cold("./standin-cjk.woff2", "woff2");
+        const sub = performance.now() - t0;
+        t0 = performance.now();
+        const fFull = await cold("./NotoSansCJKsc-Regular.otf", "opentype");
+        const full = performance.now() - t0;
+
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, 1080, 1920);
+        ctx.font = `64px ${fLatin}`;
+        ctx.fillStyle = "#fff";
+        ctx.fillText("Latin subset — the first frame", 24, 220);
+        ctx.font = `64px ${fSub}`;
+        ctx.fillText("中文替身 — 子集", 24, 320);
+        ctx.font = `64px ${fFull}`;
+        ctx.fillText("中文全字面 — 完整字库", 24, 420);
+        say(`latin 5,780 B -> ${latin.toFixed(1)} ms`, 520, "#f33");
+        say(`cjk subset 7,072 B -> ${sub.toFixed(1)} ms`, 570, "#f33");
+        say(`cjk full 16,437,364 B -> ${full.toFixed(1)} ms`, 620, "#f33");
+        say(
+          `all three, cold, before the first draw -> ${(latin + sub + full).toFixed(1)} ms`,
+          670,
+          "#ff3",
+        );
+        say(
+          `resolved: ${[fLatin, fSub, fFull].every((f) => document.fonts.check(`64px "${f}"`))}`,
+          720,
+          "#9cf",
+        );
+      })();
+    </script>
+  </body>
+</html>
