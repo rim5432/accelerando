@@ -1,6 +1,6 @@
 # Stage 3 · Aesthetic brief — two lit-solid machines: one that names, one that plays
 
-This page stages the act *Our games* after the slice: slot 4, AlexNet (2012), and slot 5,
+This is the fifth design page of stage 3, and it stages the act *Our games* after the slice: slot 4, AlexNet (2012), and slot 5,
 AlphaGo (2016). The act's total is 12.800 s across slots 2–5; these two slots hold 6.400 s,
 96 frames each, the batch of slots four and five. It stands beside [`plan.md`](plan.md) (what
 is built), [`choices.md`](choices.md) (what was decided), [`rationale.md`](rationale.md) (why)
