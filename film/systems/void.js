@@ -1,9 +1,9 @@
 // The sky: stars in three bands of depth behind the curve's plane, each a point of the one world,
-// carried to the film's canvas through the camera's pose at every frame. A hold shows dots; a ride
-// shows rain along the motion, the near band longest; a warp or a push, which travel toward the
-// plane, leaves dots still. Their places are laid out once by a seeded generator; nothing here reads
-// a clock.
-import { FILM } from "/film/timing.js";
+// carried to the film's canvas through the camera's pose at every frame. A star is drawn between
+// where the camera's exposure opened and where it closed, so its trail is the camera's own speed at
+// that star: a dot in a hold, long and near in a ride or a pull. Their places are laid out once by a
+// seeded generator; nothing here reads a clock.
+import { FILM, nodeAt } from "/film/timing.js";
 import { skyBox } from "./camera.js";
 import { PALETTE } from "./tokens.js";
 
@@ -17,9 +17,10 @@ const BANDS = [
   { depth: [5, 14], count: 1000, size: 2.6, alpha: 0.66 },
 ];
 const SHADES = [0.55, 0.8, 1]; // of a band's brightness, one to each star
-// The smear of a move, in seconds of the shutter (frame.md · Motion look): a ride carries the look's
-// middle tier, 0.43 of a frame; a warp and a push carry none.
-const SMEAR = { ride: 0.43 / FILM.fps };
+// The exposure, in seconds: the look's middle tier, 0.43 of a frame (frame.md · Motion look). A
+// warp's first frame takes none: its pose opens from a pull-back the window before did not end in,
+// so the exposure before it lies at another stand.
+const SHUTTER = 0.43 / FILM.fps;
 
 export function makeSky(rig) {
   let seed = 1950;
@@ -43,8 +44,8 @@ export function drawSky(ctx, sky, t) {
   // Every draw starts from an empty canvas: a layer that draws over its last draw carries state.
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   const now = sky.rig.projectorAt(t);
-  const smear = SMEAR[sky.rig.moveAt(t).kind] ?? 0;
-  const was = smear && sky.rig.projectorAt(t - smear);
+  const warpOpens = sky.rig.moveAt(t).kind === "warp" && t * FILM.fps - nodeAt(t).f0 < 1;
+  const was = t >= SHUTTER && !warpOpens && sky.rig.projectorAt(t - SHUTTER);
   const a = {};
   const b = {};
   const rain = [];
@@ -60,7 +61,8 @@ export function drawSky(ctx, sky, t) {
         const y = xyz[i + 1];
         const z = xyz[i + 2];
         if (!now(x, y, z, b).front) continue;
-        if (smear && was(x, y, z, a).front) rain.push(a.x, a.y, b.x, b.y);
+        if (was && was(x, y, z, a).front && Math.hypot(b.x - a.x, b.y - a.y) >= band.size)
+          rain.push(a.x, a.y, b.x, b.y);
         else ctx.fillRect(b.x - band.size / 2, b.y - band.size / 2, band.size, band.size);
       }
       ctx.beginPath();
