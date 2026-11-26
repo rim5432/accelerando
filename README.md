@@ -19,7 +19,8 @@ where a copy and its owner disagree, the owner wins and the copy is corrected.
 | What the film is, and for whom | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C38 | [`BRIEF.md`](BRIEF.md) |
 | The 22 nodes: date, window, claim, device, verb, camera, joins, source | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C28 | [`STORYBOARD.md`](STORYBOARD.md), one block a node |
 | The clock: curve, density, grid, windows, residual | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C29 | `STORYBOARD.md`, front matter |
-| The look: colours, light, materials, type, contrast, gates | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C30–C33 | [`frame.md`](frame.md) |
+| The look: colours, light, materials, type, contrast | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C30–C33 | [`frame.md`](frame.md) |
+| The table every layer reads: each node's window, and the two colour gates as frame runs | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C29 (the rows) · [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C63 (the gate's form) | [`stages/stage0/timing.js`](stages/stage0/timing.js); the generator is stage 2's `T1.1` |
 | The sound: grid, mix, the nine events | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C32–C33 | `STORYBOARD.md`, front matter · `sound_map` |
 | The order: eleven stages, ten batches | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C34, C43 | [`stages/roadmap.md`](stages/roadmap.md) |
 | How a run is judged, and how it is accepted | [`stages/roadmap.md`](stages/roadmap.md) · *How a stage is evaluated* | [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C60 |
