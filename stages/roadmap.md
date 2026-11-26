@@ -33,7 +33,7 @@ What the order was cut by. Three things in the film decided it
 |---|---|---|---|
 | [0 · Tech init](stage0/design/plan.md) | Can this stack do it, and at what cost? | Pre-production: the technical tests | none — the stack |
 | [1 · Design](stage1/design/plan.md) | What is our film, and why? | Development, and the creative side of pre-production: the script, the storyboard, the schedule | all 22, as text |
-| [2 · The slice](stage2/design/plan.md) | Does the grammar hold? | The pilot: one stretch finished at final quality before the rest is made | 2–3 · 5.333 s |
+| [2 · The slice](stage2/design/plan.md) | Does the grammar hold? | The pilot: one stretch finished at final quality before the rest is made | 2–3 · 6.400 s |
 | [3 · Our games](stage3/design/plan.md) | Does each node stand? | Production: an act shot whole | 2–5 · 13.333 s, building 4–5 |
 | [4 · The field](stage4/design/plan.md) | Does each node stand? | Production: an act shot whole | 6–10 · 20.800 s |
 | [5 · The proof](stage5/design/plan.md) | Does each node stand? | Production: an act shot whole | 11–18 · 43.200 s |
@@ -267,7 +267,8 @@ The history is the build's narrative, and each stage reads its own part of it by
    stages before showed them wrong, and cut its tasks to lines from what those stages handed on;
    confirm, change or drop each row of its `choices.md`; confirm its rows in force — those handed
    on, cited as `stage0/K3`, and its own — and add any row it needs before it builds, each with its
-   row in `rationale.md`. Its snapshot script is the stage before's, copied unchanged into its
+   row in `rationale.md`. Take up every debt whose payer this stage is: the plan carries a line for
+   each, naming the row that opened it. Its snapshot script is the stage before's, copied unchanged into its
    `snapshots/`: it finds its stage from its own place.
 2. **Work.** One line at a time. A line is finished when its frames have been looked at, `npm run
    check` is clean if code changed, and its result is a row in `log.md`. Before a system or a

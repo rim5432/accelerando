@@ -119,8 +119,9 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 - **No registry block arrives as it comes.** The four classes are hand-built and the survey read
   metadata only (`stage0/C39`, `stage0/L13`). No decision here may rest on a block being available or
   behaving as its title says.
-- **Colour is a shade unsettled.** At N=0 a frame goes through three's own encode; at N≥1, and
-  through the blur by depth, through a hand-rolled `pow(1/2.2)` (`stage0/C35`). The look is decided here, but
+- **Colour is encoded one way.** Every frame through a resolve — the shutter at N≥1 and the blur by
+  depth — takes the exact sRGB transfer since `stage0/C52`, and tone mapping stays off while that
+  path exists (`stage0/K13`). The look is decided here, but
   no still is a colour reference of record until the film is graded — that debt is stage 8's.
 - **The frame is fixed.** 1080 × 1920, 30 fps, 91.3 s, declared by the root (`stage0/L18`). The node
   table fits inside it; a longer film is a change of the frame, not of the table.
