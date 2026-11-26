@@ -40,12 +40,10 @@ reference film's length and frame rate, taken from its capture
 ([`reference/00_source/probe.json`](reference/00_source/probe.json)), which is 480 × 852. A departure
 from them is a decision, and is written down as one.
 
-**State of the build.** If `index.html` still shows the scaffold's `Title` heading, nothing of the
-film exists yet. That file is an unmodified 1920 × 1080, ten-second placeholder, and none of its
-values is a decision. While that is so, do not change its canvas as a side effect of another task:
-a task about a scene, the look, the soundtrack or a shared layer delivers a written proposal where
-its guide says, and the root composition is rebuilt to the target format when the build's skeleton
-is laid, in stage 0 of [`stages/`](stages/roadmap.md).
+**State of the build.** Read the open stage, not this page: [`stages/roadmap.md`](stages/roadmap.md)
+gives the order, and the first stage whose `design/plan.md` does not say *Not open* is the one in
+progress — its `plan.md` says what it builds, its `runtime/log.md` what is done. The root
+composition is at the target format; what it mounts is what exists.
 
 **Language.** Everything authored in this repository is written in English: documents, comments,
 file names. The reference's own on-screen strings are quoted data.
@@ -57,10 +55,35 @@ file names. The reference's own on-screen strings are quoted data.
 | [`reference/`](reference/README.md) | The reference film: capture, measurements, shot script, timeline facts, notes. Evidence. Nothing captured from it ships. |
 | [`agents/guides/`](agents/guides/README.md) | A reading guide per kind of task. Open one when the task matches. |
 | [`agents/seats/`](agents/seats/) | A handbook per area of work. Optional: open one only when about to work in its area. |
-| [`stages/`](stages/roadmap.md) | The order of the build: one folder per stage, holding the files of what it builds, its plan, its constraints, its choices and debts, their rationale, and its log. |
-| `index.html`, `compositions/`, `assets/` | The film, with its metadata (`meta.json`). `transcript.json` appears if a transcript is generated. |
-| `tools/` | Environment helpers for this machine, and `stage_check.py`. |
+| [`film/`](film/) | The film itself: what the root mounts and what ships — `layers/` (the five compositions), `systems/` (the modules a layer draws from), `devices/` (one module to a node), `timing.js` (the one table), `audio/` once the bed is real. A path the film ships through never carries a stage number. |
+| [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
+| `index.html`, `meta.json`, `assets/` | The root composition, which mounts `film/` in the stack's order; the project's metadata; the media the film and its probes use. `compositions/` is the registry's block path and stays empty unless a block is installed. |
+| `tools/` | What builds and guards, not what a stage owns: the environment helpers, `stage_check.py`, and — once the split lands — `clock/`, the table's generator and its checks. |
 | `eslint.config.js`, `stylelint.config.js`, `.prettierrc.json` | How the code is checked and laid out. `npm run lint` runs them. |
+
+**The film's tree, and the stages'.** Two trees, and each thing has one home: `film/` is what the
+film is, `stages/` is what the build did.
+
+- **The film ships from `film/`.** The root mounts `film/` and nothing else: `index.html` names the
+  stack's order and carries the temp track, and every layer, system and device it mounts is a path
+  under `film/`. Whatever a stage builds or a later pass polishes, it writes in `film/` — a node's
+  device, a frame's module, the one table, the bed — and records it in its own folder.
+- **A stage folder is a record.** `design/`, `runtime/`, `probes/`, `snapshots/`, and the scripts
+  that take a run (a snapshot script, a measurement harness). A composition under `stages/` is a
+  probe — of a capability, a hard move, a gate package — built to be looked at and kept as
+  evidence. It is not a version of the film, and nothing is promoted out of it.
+- **Ownership is by window, not by path.** The open stage writes `film/`; a change there is charged
+  to its `choices.md` and `runtime/log.md` as any build change is. A closed stage owns no file in
+  `film/` and is never reopened to edit one — its records say what it built, and `git` says when.
+
+**Now.** Stage 2's five compositions, its systems and its table were built before this split and
+still stand under `stages/stage2/` — the film's temporary home, listed in
+[`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) · *Where the code is*. The change
+that lands the split — a *system* row of stage 2's `choices.md`, which also rewrites
+[`stages/roadmap.md`](stages/roadmap.md) · *A stage's folder* and `stage_check.py`'s rule about
+what stands outside an open stage — moves them to `film/` and `tools/clock/`. From that change on,
+every file is written in `film/`; nothing new is written under a stage folder but a probe and the
+scripts that read the film.
 
 **Reading the reference.** Open [`reference/README.md`](reference/README.md) first for its map and
 its clock conventions: the per-frame tables, the audio tables, the contact sheets and the prose all
