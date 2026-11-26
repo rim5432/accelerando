@@ -56,13 +56,13 @@ reference's scene: kept, changed or replaced.
 ## Frame 0 — World
 
 - status: outline
-- scene: A voxel island at dawn, flown at ground level with no HUD
+- scene: A voxel island at dawn, flown at ground level with no HUD; the year 2026 fades in at 1.4 s
 - window: 0–64 (64 f, 2.133 s) · 0.000–2.133 s
 - mark: kept
 - claim: No copy. The HUD reads 2026 from 1.4 s.
 - device: the island — block hills, block trees, sandy cliffs, a cone of strata below
 - verb: reveal
-- camera: fly forward with a slight right turn, then drop back to show the island whole (×0.67); the sky is still throughout
+- camera: fly forward with a slight right turn to 1.5 s, then a fast pull-back with radial blur to 1.9 s; the island is a whole disc with the beam's line under it; the sky is still throughout
 - joins: hands to Frame 1 with the island leaving the shot up-left and the frame going black
 - source: none — this is a scene of the world, and makes no claim (K12 clear)
 
@@ -72,18 +72,19 @@ the film can say why it matters. The line under the disc is the steep part of th
 ## Frame 1 — Rewind
 
 - status: outline
-- scene: The island recedes and tumbles out lower-left; backward star streaks; the beam's red head
+- scene: The island recedes and tumbles out lower-left; in the rewind's first third its underside, a strata slab, tumbles past; backward star streaks; at about 0.8 s into the rewind a grid slab with white rings flashes past in reverse; the beam's red head
 - window: 64–112 (48 f, 1.600 s) · 2.133–3.733 s
 - mark: kept
-- claim: No copy. The year rolls 2026 → 1950.
-- device: the same island, leaving; the beam's head swelling before the ring burst
+- claim: No copy. The year rolls 2026 → 1950. The reversed grid slab at 0.8 s is the only later device in the shot.
+- device: the same island, leaving; its underside as one strata slab; one reversed Perceptron grid slab; the beam's head swelling before the ring burst
 - verb: rewind
-- camera: fast pull-back, ×0.34 over 0.3 s, then a hold on black with a vertical beam at x = 540
+- camera: fast pull-back, ×0.34 over 0.3 s; a hold on black with a vertical beam at x = 540; the head left of centre
 - joins: arrives from Frame 0's drop, leaves into Frame 2's warp as the head bursts
-- source: none — a transition, no claim
+- source: none — a transition, no claim (K12 clear)
 
-Time runs back to the origin. The year counting down is the film's only backwards motion, and
-the only place the film admits it is a story being told from the end.
+Time runs back to the origin. This is not a recap montage: the only later device that appears is one reversed Perceptron grid slab at 0.8 s into the rewind; the rest is the island's underside and star streaks. The year counting down is the film's only backwards motion, and the only place the film admits it is a story being told from the end.
+
+The original's cold open is 3.5 s / 105 frames; ours is 3.733 / 112, the 112.5 bpm grid's seven pulses. The order and content are the original's; the seven frames are the clock's, not a new scene.
 
 ## Frame 2 — Perceptron
 
