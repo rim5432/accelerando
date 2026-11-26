@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-world"] {
+          position: absolute;
+          inset: 0;
+          background: transparent;
+        }
+
+        [data-composition-id="layer-world"] canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+        }
+
+        [data-composition-id="layer-world"] .mark {
+          position: absolute;
+          left: 16px;
+          bottom: 28px;
+          font: 16px monospace;
+          color: #666;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+      </style>
+      <div
+        id="root"
+        data-composition-id="layer-world"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <canvas id="world-canvas" width="1080" height="1920" data-layout-allow-overflow></canvas>
+        <div id="world-mark" class="mark" data-layout-ignore></div>
+      </div>
+      <script type="module">
+        // Stage 0 stand-in: the world. One scene, one camera. The curve, the stations and the red
+        // head are the same three.js world, at the same world positions, seen by the one camera
+        // that rides the curve. The old stack put the beam in a CSS layer of its own; a screen
+        // point cannot sit on a 3D curve that another composition owns, so the two layers never
+        // shared a space. This layer is that space.
+        import * as THREE from "/assets/lib/three.module.js";
+        import { FILM, NODES } from "/stages/stage0/timing.js";
+
+        const { width: W, height: H } = FILM;
+        const DURATION = FILM.duration;
+
+        const canvas = document.getElementById("world-canvas");
+        const mark = document.getElementById("world-mark");
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(W, H, false);
+        renderer.setPixelRatio(1);
+        renderer.setClearColor(0x000000, 0);
+
+        // The curve: an exponential in the plane z = 0, the stand-in for the axis the film rides.
+        const XS = 20;
+        const H0 = 30;
+        const A = 3.2;
+        const EXP = Math.exp(A) - 1;
+        const onCurve = (u) => new THREE.Vector3(u * XS, (H0 * (Math.exp(A * u) - 1)) / EXP, 0);
+        const tangent = (u) => {
+          const e = 1e-4;
+          return onCurve(Math.min(u + e, 1))
+            .sub(onCurve(Math.max(u - e, 0)))
+            .normalize();
+        };
+        const normal = (u) => {
+          const t = tangent(u);
+          return new THREE.Vector3(-t.y, t.x, 0);
+        };
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, W / H, 0.02, 2000);
+
+        scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x141018, 0.9));
+        const key = new THREE.DirectionalLight(0xffffff, 2.0);
+        key.position.set(6, 12, 10);
+        scene.add(key);
+
+        // The curve, one mesh, red: the red beam is the film's only red, and the line it rides is
+        // the same object in the same scene.
+        const samples = [];
+        for (let i = 0; i <= 160; i++) samples.push(onCurve(i / 160));
+        const curveMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(samples), 160, 0.02, 8, false),
+          new THREE.MeshStandardMaterial({
+            color: 0xa32a1c,
+            emissive: 0x5a120a,
+            emissiveIntensity: 1.4,
+            roughness: 0.45,
+            metalness: 0.05,
+          }),
+        );
+        curveMesh.frustumCulled = false;
+        scene.add(curveMesh);
+
+        // The stations: one per row of the table, placed at the u the camera reaches at the row's
+        // first frame. The curve is the clock: the date changes exactly when the camera reaches
+        // the station, not on an even spacing of its own.
+        const U0 = 0.06;
+        const U1 = 0.94;
+        const RIDE = 0.6; // the last part of a node's window, riding to the next station
+        const stationMat = new THREE.MeshStandardMaterial({
+          color: 0xc9d2db,
+          roughness: 0.5,
+          metalness: 0.1,
+          emissive: 0x101820,
+          emissiveIntensity: 0.6,
+        });
+
+        const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
+        const smooth = (a, b, x) => {
+          const p = clamp01((x - a) / (b - a));
+          return p * p * (3 - 2 * p);
+        };
+
+        function nodeIndexAt(t) {
+          for (let i = 0; i < NODES.length; i++) {
+            if (t >= NODES[i].t0 && t < NODES[i].t1) return i;
+          }
+          return NODES.length - 1;
+        }
+
+        // The station's u comes from the row's first frame. The camera holds at that station for
+        // the row, then rides to the next in the row's last RIDE seconds, so the date in the HUD
+        // and the station in the scene change on the same frame.
+        const stationU = (i) => U0 + (U1 - U0) * (NODES[i].t0 / DURATION);
+
+        function uAt(t) {
+          const i = nodeIndexAt(t);
+          const u = stationU(i);
+          const t1 = NODES[i].t1;
+          if (i < NODES.length - 1 && t > t1 - RIDE) {
+            return u + (stationU(i + 1) - u) * smooth(t1 - RIDE, t1, t);
+          }
+          return u;
+        }
+
+        for (let i = 0; i < NODES.length; i++) {
+          const ball = new THREE.Mesh(new THREE.SphereGeometry(0.3, 40, 28), stationMat);
+          ball.position.copy(onCurve(stationU(i)));
+          scene.add(ball);
+        }
+
+        // The head: the red point, on the curve, ahead of the camera. One object, not a screen dot.
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.06, 24, 16),
+          new THREE.MeshStandardMaterial({
+            color: 0xff4a34,
+            emissive: 0xff2a18,
+            emissiveIntensity: 3.2,
+            roughness: 0.3,
+            metalness: 0.05,
+          }),
+        );
+        scene.add(head);
+
+        // The glow is a sprite at the head's world position, additive, so it reads as the red
+        // point at any distance and never as a flat disc pasted on the frame.
+        const glowCanvas = document.createElement("canvas");
+        glowCanvas.width = 128;
+        glowCanvas.height = 128;
+        const gctx = glowCanvas.getContext("2d");
+        const grad = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        grad.addColorStop(0, "rgba(255,74,52,0.95)");
+        grad.addColorStop(0.35, "rgba(255,42,24,0.45)");
+        grad.addColorStop(1, "rgba(255,42,24,0)");
+        gctx.fillStyle = grad;
+        gctx.fillRect(0, 0, 128, 128);
+        const glowTex = new THREE.CanvasTexture(glowCanvas);
+        const glow = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTex,
+            color: 0xff4a34,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          }),
+        );
+        glow.scale.set(0.5, 0.5, 1);
+        scene.add(glow);
+
+        const D = 3.8; // the camera's offset from the curve
+        const LEAN = (22 * Math.PI) / 180;
+        const AHEAD = 0; // the camera looks at the station it holds on
+        const HEAD_LEAD = 0.02; // the head's lead over the camera, in u
+        const LOOK_UP = 0.7; // the target's z: the curve sits in the upper third, clear of the HUD
+
+        function poseAt(t) {
+          const u = uAt(t);
+          const n = normal(u);
+          const pos = onCurve(u).addScaledVector(n, D * Math.cos(LEAN));
+          pos.z = D * Math.sin(LEAN);
+          const target = onCurve(u + AHEAD);
+          target.z = LOOK_UP;
+          camera.position.copy(pos);
+          camera.up.set(0, 0, -1);
+          camera.lookAt(target);
+          camera.updateMatrixWorld();
+          head.position.copy(onCurve(u + HEAD_LEAD));
+          glow.position.copy(head.position);
+        }
+
+        function paint(t) {
+          t = Math.min(Math.max(t, 0), DURATION);
+          poseAt(t);
+          renderer.render(scene, camera);
+          mark.textContent = `world · t=${t.toFixed(3)} · u=${uAt(t).toFixed(3)} · nodes=${NODES.length}`;
+        }
+
+        // One draw path: hf-seek. The timeline only declares the duration; seeking it draws nothing.
+        const tl = gsap.timeline({ paused: true });
+        tl.to({}, { duration: DURATION }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["layer-world"] = tl;
+        window.addEventListener("hf-seek", (event) => paint(event.detail.time));
+        paint(0);
+      </script>
+    </template>
+  </body>
+</html>
+
+

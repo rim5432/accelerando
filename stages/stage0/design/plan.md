@@ -303,10 +303,12 @@ Follows `/hyperframes-core`. It replaces the scaffold's `index.html`.
 
 **Status.** Done — L17–L23 (the skeleton, its sheet, its mounting, the seek), L35–L36 (the
 receipts). L43 (the single-draw seam). L53 (the design's rows fit, and the gate's frame run).
+L54 (one world: the curve, the stations and the head under one camera).
 
 - **T7.1** `index.html` is 1080 × 1920, 30 fps, 91.3 s.
-- **T7.2** The layers are mounted in the stack's order — void, device, beam, HUD, the white-out —
-  and the order is named in a comment at the top of the file.
+- **T7.2** The layers are mounted in the stack's order — void (the sky), world (one three.js
+  scene: the curve, the stations and the red head, one camera), HUD, gate — and the order is
+  named in a comment at the top of the file.
 - **T7.3** One timing table that every layer reads. It lives in this stage's folder, not in
   `compositions/`, and `index.html` mounts it by its path. Until stage 1 designs the real one, it
   holds stand-in rows. *Comes to:* it renders through `index.html` in check, preview and render,
@@ -324,6 +326,12 @@ receipts). L43 (the single-draw seam). L53 (the design's rows fit, and the gate'
   every layer unchanged, then the stand-in table is put back. *Comes to:* the check passes; the
   sheet's twenty-two stills show the design's dates and titles in its windows; a gate's last frame
   is the gate and the next frame is the scene. The generator is stage 2's T1, not this stage's.
+- **T7.8** The 3D systems in one composition: the curve, the stations and the red head are one
+  three.js scene under one camera, because a screen point in a layer of its own cannot sit on a
+  curve another layer owns; a station's `u` comes from its row's first frame, so the date and the
+  station change on the same frame. *Comes to:* the stills show the head on the line, the
+  station under it, and the date and the station turning together; the 2D layers are the sky,
+  the HUD and the gate. The camera's path is a stand-in; stage 2's T1.2 mounts the systems.
 
 ### T8 · The pipelines — how a font, an audio file and a registry block get in
 

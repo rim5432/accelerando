@@ -7,11 +7,13 @@
     <!--
       Stack order, bottom → top. The hosts below are mounted in this same order, and the
       z-index rules match it:
-        1. void    — 2D canvas stand-in: black ground, a few dozen slow drifting dots
-        2. device  — three.js stand-in: one lit box, a small instanced field, behind the shutter
-        3. beam    — CSS stand-in: thin line, glowing head, tapered capsule
-        4. hud     — the node's date, title and subtitle in the stand-in faces
-        5. gate    — full-frame hard-cut rectangle, colour and moments from GATES
+        1. void  — 2D canvas stand-in: black ground, a few dozen slow drifting dots, the sky at
+                   infinity, so a ride does not displace them
+        2. world — one three.js scene, one camera: the red curve, the stations on it, the red
+                   head riding it. The 3D systems are one composition because a screen point in
+                   a layer of its own cannot sit on a curve another layer owns.
+        3. hud   — the node's date, title and subtitle in the stand-in faces
+        4. gate  — full-frame hard-cut rectangle, colour and moments from GATES
     -->
     <script src="/assets/lib/gsap.min.js"></script>
     <style>
@@ -45,20 +47,16 @@
         z-index: 0;
       }
 
-      #host-device {
+      #host-world {
         z-index: 1;
       }
 
-      #host-beam {
+      #host-hud {
         z-index: 2;
       }
 
-      #host-hud {
-        z-index: 3;
-      }
-
       #host-gate {
-        z-index: 4;
+        z-index: 3;
       }
     </style>
   </head>
@@ -84,24 +82,13 @@
         data-height="1920"
       ></div>
       <div
-        id="host-device"
+        id="host-world"
         class="clip"
-        data-composition-id="layer-device"
-        data-composition-src="stages/stage0/device/device.html"
+        data-composition-id="layer-world"
+        data-composition-src="stages/stage0/world/world.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="1"
-        data-width="1080"
-        data-height="1920"
-      ></div>
-      <div
-        id="host-beam"
-        class="clip"
-        data-composition-id="layer-beam"
-        data-composition-src="stages/stage0/beam/beam.html"
-        data-start="0"
-        data-duration="91.3"
-        data-track-index="2"
         data-width="1080"
         data-height="1920"
       ></div>
@@ -112,7 +99,7 @@
         data-composition-src="stages/stage0/hud/hud.html"
         data-start="0"
         data-duration="91.3"
-        data-track-index="3"
+        data-track-index="2"
         data-width="1080"
         data-height="1920"
       ></div>
@@ -123,7 +110,7 @@
         data-composition-src="stages/stage0/gate/gate.html"
         data-start="0"
         data-duration="91.3"
-        data-track-index="4"
+        data-track-index="3"
         data-width="1080"
         data-height="1920"
       ></div>
