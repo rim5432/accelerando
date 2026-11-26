@@ -59,7 +59,7 @@ of the twelve each step holds.
 |---|---|---|---|---|
 | 1 | The odometer starts to roll, and the old device leaves — together, or the device a little earlier. | HUD date, device | 0 | 8 of 12 |
 | 2 | The old subtitle clears, and the old title a frame later or with it. | HUD title, subtitle | within 0.25 s of the odometer starting | 10 of 12 |
-| 3 | The gap. The beam's head darts to where the next device will be, and a layer of streaks is redrawn every frame. In most changes the star dots do not move: the travel is an overlay, not a camera move. | Void, beam | +0.1 to +0.6 | — |
+| 3 | The gap. The beam's head darts to where the next device will be, and a layer of streaks is redrawn every frame. The star dots stay where they are — the sky is at infinity, so a ride does not displace it — and the travel is the camera's ride along the line (*inferred*; the earlier *overlay, not a camera move* is withdrawn, *What the still dots mean*). | Void, beam | +0.1 to +0.6 | — |
 | 4 | The new title decodes, from left to right. | HUD title | +0.25 to +0.7 | 11 of 12 |
 | 5 | The arrival. The new device appears in one frame, out of focus, and pulls into focus in 0.07–0.17 s. The new date and the new subtitle land within 0.7 s of it. Which of the three is last varies. | Device, post, HUD | +0.5 to +0.9 | — |
 
@@ -67,6 +67,14 @@ The counts leave out what a change does not have. The rewind has no old device a
 clear, and its title decodes 0.17 s after the odometer restarts. At AlphaGo → Transformer and
 GPT-3 → ChatGPT the old device leaves before the odometer starts, and at Compute Race → AlphaFold
 the odometer is already walking.
+
+**What the still dots mean.** The star field sits at infinity or on the screen layer, so the
+camera's travel along the line does not displace it; the dots' stillness is the sky, not a still
+camera. The ride is *inferred*, from the reveal that turns the line into the curve face-on
+([`axis.md`](axis.md), *The closing curve*) and from every station being framed into the same width
+band — each device fills about half to four fifths of the frame, its pushes ×1.07 to ×1.42
+([`../08_notes/camera.md`](../08_notes/camera.md), §5). The overlay reading is withdrawn
+(2026-11-26); the ride's exact path stays unmeasured.
 
 Worked example, the Perceptron to Deep Blue: the odometer starts at 6.3 and the discs streak away at
 6.4; the old subtitle and title clear at 6.4; the beam travels to 6.9; *深蓝* decodes from 6.9; the

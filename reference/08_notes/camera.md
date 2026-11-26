@@ -107,9 +107,9 @@ A gap lasts 0.3–1.0 s. In it the beam's head darts to where the next device wi
 | 46.8–47.5 IMO → Self-Building | rain | 0.5 | figure enlarges, flies off up-left | out the bottom-right, back up |
 
 - **When they fall like rain.** (*still*) Whenever the content streams vertically: the lifts (10.4–11.8, 17.8–18.6, 24.4–24.8), the drop at 11.8, the rise at 14.7–16.0, and the two axial moves at the end (up in the warp, down in the dive).
-- **When they point sideways.** (*still*) Twice only: dashes about 15°–20° rising to the right, redrawn every frame (3.5–4.0, 9.7–10.3). In both the head darts to the lower left and the new device comes in from the upper left, as if the camera had swung in from the upper right. The star dots do not move.
+- **When they point sideways.** (*still*) Twice only: dashes about 15°–20° rising to the right, redrawn every frame (3.5–4.0, 9.7–10.3). In both the head darts to the lower left and the new device comes in from the upper left, as if the camera had swung in from the upper right. The star dots do not move — the sky is at infinity or on the screen layer, so a swing would not show in them.
 - **When they radiate.** (*still*) Three times: the fan converging on the upper-right corner at 6.55–6.85, with the beam pointing at that corner; the racks of the tunnel, which stream outward from the ring's centre for 3.8 s while the ring holds still; and the orb's burst at 73.35–73.6, which is an explosion, not travel.
-- **How streaks relate to travel** (*inferred*). They take the beam's line, not the old device's: the head leads, the old device is flung another way, and the streaks lie along the head's path or point where it is going.
+- **How streaks relate to travel** (*inferred*). They take the beam's line, not the old device's: the head leads, the old device is flung another way, and the streaks lie along the head's path or point where it is going. The streak layer is an overlay; the travel under it is the camera's ride along the line. The star dots' stillness measures the sky — at infinity or on the screen layer, a ride does not displace it — and not the camera: the earlier reading, *the travel is an overlay, not a camera move*, is withdrawn (2026-11-26). What supports the ride: the reveal turns the line into the curve face-on ([`../07_timeline/axis.md`](../07_timeline/axis.md), *The closing curve*), and each station is framed into the same width band with pushes of ×1.07 to ×1.42 (§5), which is what a camera keeping its offset to the station gives. The ride's own path stays *inferred*.
 
 ## 4. What stays fixed
 
@@ -149,7 +149,7 @@ A gap lasts 0.3–1.0 s. In it the beam's head darts to where the next device wi
 
 1. **Hold the camera while the device works.** A scene is a still frame with a slow push of 2–5 %/s at most. Put the motion in the device and in the beam's head.
 2. **Keep two anchors: the HUD and the parked head.** The HUD never moves. The head parks on a point that belongs to the device, and re-aims in 0.2–0.5 s at 400–1,500 px/s, leaving and re-entering by an edge.
-3. **Do not move the world between most scenes.** A warp is 0.2–0.5 s of streak overlay plus the devices swapping. Star dots stay where they are.
+3. **Ride the line between stations, and keep the sky still.** The change is the camera's travel along the line the head rides — 0.2–0.5 s of ride — and the streak layer is its overlay. Star dots stay where they are because the sky is at infinity, not because the camera stands still (corrected 2026-11-26).
 4. **Save real travel for vertical moves.** Lifts and drops at 230–900 px/s, with rain drawn along the direction of motion.
 5. **Spend roll rarely.** 2–10 °/s in glides, −24 °/s once in AlphaGo's dive, +87 °/s once in the fall after the flash. Everything else is roll-free.
 6. **Pull back to reveal, dive in to commit, and ease both.** The final pair is about ×1/75 over 4.0 s and ×57 over 2.9 s, with a two-second dead hold between them.

@@ -20,7 +20,7 @@ its device's exit. The same windows are a table in `shots.csv` (here) and `nodes
 
 ## The system: six rules
 
-- **One take.** No cuts. The HUD holds still and the beam persists; its head re-aims, and for most of every scene it parks. Between nodes a layer of streaks is drawn while the devices swap (the `coh` column of `frames.csv`), and in most changes the star dots themselves do not move (`08_notes/camera.md`). The only interruptions: the white flash at 63.3, the black at 64.8, and 0.3 s of black at 29.5.
+- **One take.** No cuts. The HUD holds still and the beam persists; its head re-aims, and for most of every scene it parks. Between nodes a layer of streaks is drawn while the devices swap (the `coh` column of `frames.csv`), and in most changes the star dots themselves do not move — the sky is at infinity while the camera rides the line (`08_notes/camera.md`). The only interruptions: the white flash at 63.3, the black at 64.8, and 0.3 s of black at 29.5.
 - **A node is a HUD and a device.** The HUD names; the device performs one verb below it. The copy never says more than the device shows.
 - **The beam is the pen.** A thin line with a glowing red head. It launches with a ring of red circles (3.5), draws the dome's outline (16.1) and the geometry figure (40.8–43.7), parks at the typing position with a red caret for the chat question (21.1), the prompt (55.9) and "Proof complete" (73.7), and ends as the steep part of the curve (85.2).
 - **A ring marks the event** (inf: one motif, reused). Rings bloom from the chosen chess piece (9.0) and from move 37 (14.3); the GPT-3 column is crowned by one (19.3); the racks stand in one (25.3); one is all that is left of the sphere when the island precipitates (55.8).

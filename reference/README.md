@@ -33,7 +33,7 @@ Numbered in the order the evidence was derived, and sorted into tiers by who rea
 | Evidence | [`02_ocr/`](02_ocr/ocr_text.csv) | What text was on screen? | `ocr_text.csv` for the original strings; `type_match.csv` for the type |
 | Evidence | [`03_motion/`](03_motion/) | What does each frame measure? | `hud.csv` for the date and the HUD, `frames.csv` for light, change and the beam, `camera.csv` for camera motion, `stars.csv` for the star drift between scenes and across the loop's seam, `head_runs.csv` for where the beam's head parks and how it moves |
 | Evidence | [`04_audio/`](04_audio/README.md) | What does it sound like, and where is the pulse? | `beat.json` for the grid, `onsets.csv` for the onsets, `sync.csv` for which picture events sit on it |
-| Evidence | [`05_sheets/`](05_sheets/) | The whole film at a glance | `g1.jpg` to `g6.jpg`; `gx.jpg` fills the gaps |
+| Evidence | [`05_sheets/`](05_sheets/) | The whole film at a glance | `g1.jpg` to `g6.jpg`; `gx.jpg` fills the gaps; `ride.jpg` for the three changes read in `camera.md` §3 |
 | Model | [`06_script/`](06_script/script.md) | What happens, scene by scene? | `script.md`; `shots.csv` as a table |
 | Model | [`07_timeline/`](07_timeline/tracks.md) | What are the facts a build reads? | `tracks.md` for all tracks side by side, `axis.md` for the clock, `rhythm.md` for sync, `nodes.csv` |
 | Model | [`08_notes/`](08_notes/RE-notes.md) | How does it work, and what is still uncertain? | `RE-notes.md`, then `camera.md`, `effects.md`, `tech-stack.md`, `open-questions.md` |
@@ -127,6 +127,7 @@ Every script's limits are at its top.
 | `04_audio/beat.json`, `onsets.csv`, `pulse.png` | `09_scripts/audio_grid.py` | `python -I reference/09_scripts/audio_grid.py <mp4> reference/04_audio` |
 | `04_audio/sync.csv` | — | read off `hud.csv`, `frames.csv` and stills against the grid in `beat.json`; the pass's script was not kept. Its `year_land` and `year_tick` rows are the first legible frame of `hud.csv`, exactly; its other HUD rows are within three frames of what the tables show |
 | `05_sheets/g1.jpg` to `g6.jpg`, `gx.jpg` | `09_scripts/contact_sheet.py` | `python reference/09_scripts/contact_sheet.py <mp4> <t> <t> ...`: three tiles to a row, labelled in seconds. It writes `contact_sheet.jpg` into the working folder and leaves its tiles in `/tmp` |
+| `05_sheets/ride.jpg` | `09_scripts/stills.py` | `python -I reference/09_scripts/stills.py <mp4> reference/05_sheets/ride.jpg --list <frames> --cols 6 --scale 0.5`: 18 stills across three changes — 6.3–7.3, 24.4–25.5, 82.3–87.0 — each tile labelled with its frame and time |
 | `06_script/shots.csv`, `07_timeline/nodes.csv` | written from the script | no script |
 | `10_verify/diff/` | ours | gitignored: a pair of frames holds one of the original's |
 

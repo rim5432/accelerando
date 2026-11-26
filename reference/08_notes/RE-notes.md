@@ -76,9 +76,9 @@ of [`nodes.csv`](../07_timeline/nodes.csv); this table says how each scene reads
    lines of copy are a name and a claim.
 2. **A clock you can read.** Time passing is a number rolling. A date that holds is a moment; a
    date that walks is a trend. No fade or camera move has to carry it.
-3. **Continuity by one object.** The beam's line never leaves. Between scenes its head is what
-   moves; in a scene it points, or draws, or parks. The reveal at the end pays for the whole
-   device.
+3. **Continuity by one object.** The beam's line never leaves. Between scenes its head leads and
+   the camera rides the line after it; in a scene it points, or draws, or parks. The reveal at the
+   end pays for the whole device.
 4. **The same frame for every change, on the beat.** The odometer starts as the old device leaves,
    the title decodes half a beat before the arrival, and the new scene lands on an accented pulse
    of the music. The hit at a scene change is the music's own accent: there is no separate effect
@@ -101,8 +101,10 @@ of [`nodes.csv`](../07_timeline/nodes.csv); this table says how each scene reads
    closes the loop: the film was rendered by code written by the model it just described.
 10. **A camera that mostly holds.** The long scenes do not move at all, and inside the others the
     picture scales by at most ×1.4. Real travel is rare: about a dozen moves, mostly vertical
-    lifts and drops at 230–900 px/s. Between most scenes the star dots do not move at all; the
-    change is a layer of streaks drawn over them ([camera](camera.md)).
+    lifts and drops at 230–900 px/s — and between scenes the camera rides the line, keeping its
+    offset to the station. The star dots stay where they are because the sky is at infinity, not
+    because the camera stands still; the change is that ride, drawn over with a layer of streaks
+    ([camera](camera.md)).
 11. **Two anchors.** The HUD never moves, and the beam's head parks on a point of each device. Every
     move in the film is seen against those two fixed things.
 
