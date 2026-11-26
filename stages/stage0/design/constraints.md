@@ -30,7 +30,7 @@ K1 to K5 above are the film's definition, made this stage's own: the stages afte
 
 | ID | Constraint | Check |
 |---|---|---|
-| K7 | Each layer is proven at the target format with the effect it wears, and its cost at draft and at delivery is a row in the log | Stage 1's `choices.md` names those rows where it rests on one |
+| K7 | Each layer is proven at the target format with the effect it wears, and its cost at draft and at delivery is a row in the log — the five stand-ins together by the skeleton's receipt (`stage0/L18`), and each layer's own receipt written by the stage that builds it | Stage 1's `choices.md` names those rows where it rests on one |
 | K8 | The shutter on the 3D canvas and the blur by depth are each built once, under this stage's folder, with their cost; every later layer uses them and builds none | A later task that rebuilds one is a change to this row |
-| K9 | The camera is posed by one closed-form path, and each of its moves has its cost in the log | Stage 2's camera builds on the path, and starts again only where the design's differs |
-| K10 | The timing table stands at its path under this stage's folder, with stand-in rows, until the design's generator replaces them | Stage 2's T1 finds it mounted and read by every layer |
+| K9 | The camera is posed by closed forms — one scheme, a pure function of the act and its progress, realised as one function per move — and each of its moves has its cost in the log | Stage 2's camera builds on the scheme, and starts again only where the design's differs |
+| K10 | The timing table stands at its path under this stage's folder, with stand-in rows, until the design's generator replaces them | Stage 2's T1 finds it mounted and read by every layer, as `stage0/L19` proved it here |

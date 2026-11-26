@@ -72,6 +72,46 @@ Each becomes a row of [`choices.md`](choices.md), with its row in [`rationale.md
 
 No code is written ([`constraints.md`](constraints.md) · K6).
 
+## What stage 0 found
+
+What the stack has proven, and what it has not, each bound by the row that says so. Each of these
+lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
+
+- **Motion is two effects and one hand-drawn smear.** A shutter costs 2N+1 passes and a blur by
+  depth a full-resolution gather (`stage0/L16`, C15). No frame may ask for motion blur on a layer
+  the stack renders as one pass, and each defocused layer in a frame is another render. The 2D
+  layers' smear is a 0.43-frame travel drawn per object (`stage0/L7`, `stage0/L10`), not an effect
+  that can be called on anything.
+- **Nothing dissolves.** The only white-flash blocks the registry offers are dissolves and are
+  refused on the spine (`stage0/L13`). If this stage keeps the white flash and the black dip (C4's
+  spine 1), both are layer steps — the gate layer's hard cut is the proof (`stage0/L11`) — and no
+  fade may be written anywhere.
+- **Every piece of media carries an `id`.** Without one the renderer finds nothing and the audio
+  renders silent (`stage0/L12`, C33). The event map this stage designs is the first place it binds:
+  every `<audio>` it names is declared with `id` and `data-start`.
+- **The table is the only clock.** Every layer reads `timing.js`, and moving one row moves the film
+  (`stage0/L19`–`L21`). The generator this stage writes emits that shape — node rows and gate rows,
+  half-open intervals — and the layers go on reading it. Nothing is typed into a layer.
+- **The HUD's contrast against the white-out is unset.** At the gate the stand-in HUD meets white
+  at 1:1 (`stage0/L18`). Whatever type and colour the look decides must survive the white-out; the
+  skeleton hands on the problem, not the answer.
+- **The faces ship by subset, and the subsets are near-empty.** Latin 5,780 B and CJK 7,072 B, the
+  CJK face holding no Latin letters (`stage0/L9`). The method is proven; coverage is this stage's,
+  with the language of the copy — and a line that mixes scripts needs both faces.
+- **Five camera moves are proven; anything beyond them is stage 2's to re-prove.** `fly`, `dive`,
+  `climb`, `whip` and `pull`, with the shutter sampling over `fly` as an effect tier rather than a
+  sixth move (`stage0/L15`). This stage may promise a move
+  the stack has proven, or name the one it needs as stage 2's risk — not assume it. A camera asked
+  closer than the probe's moves the depth band's risk with it (C37).
+- **No registry block arrives as it comes.** The four classes are hand-built and the survey read
+  metadata only (C39, `stage0/L13`). No decision here may rest on a block being available or
+  behaving as its title says.
+- **Colour is a shade unsettled.** At N=0 a frame goes through three's own encode; at N≥1, and
+  through the blur by depth, through a hand-rolled `pow(1/2.2)` (C35). The look is decided here, but
+  no still is a colour reference of record until the film is graded — that debt is stage 8's.
+- **The frame is fixed.** 1080 × 1920, 30 fps, 91.3 s, declared by the root (`stage0/L18`). The node
+  table fits inside it; a longer film is a change of the frame, not of the table.
+
 ## Done means
 
 - Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
