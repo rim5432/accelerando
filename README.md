@@ -19,9 +19,9 @@ where a copy and its owner disagree, the owner wins and the copy is corrected.
 | What the stack can do, and what a frame costs | [`stages/stage0/design/`](stages/stage0/design/) · K1–K18, L43–L45 | — |
 | What the film is, and for whom | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C38 | [`BRIEF.md`](BRIEF.md) |
 | The 22 nodes: date, window, claim, device, verb, camera, joins, source | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C28 | [`STORYBOARD.md`](STORYBOARD.md), one block a node |
-| The clock: curve, density, grid, windows, residual | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C29 | `STORYBOARD.md`, front matter |
+| The clock: curve, density, grid, windows, residual | [`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C10 (the law, which moves [`stage1`](stages/stage1/design/choices.md) · C29) | [`stages/stage2/clock/generate.py`](stages/stage2/clock/generate.py) · `CLOCK`; `STORYBOARD.md`, front matter |
 | The look: colours, light, materials, type, contrast | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C30–C33 | [`frame.md`](frame.md) |
-| The table every layer reads: each node's window, and the two colour gates as frame runs | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C29 (the rows) · [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C63 (the gate's form) | [`stages/stage0/timing.js`](stages/stage0/timing.js); the generator is stage 2's `T1.1` |
+| The table every layer reads: each node's window, and the two colour gates as frame runs | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C29 (the rows) · [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C63 (the gate's form) | [`stages/stage2/timing.js`](stages/stage2/timing.js), which [`stages/stage2/clock/generate.py`](stages/stage2/clock/generate.py) writes from the storyboard; [`stages/stage0/timing.js`](stages/stage0/timing.js) is the stand-ins' |
 | The sound: grid, mix, the nine events | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C32–C33 | `STORYBOARD.md`, front matter · `sound_map` |
 | The order: eleven stages, ten batches | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C34, C43 | [`stages/roadmap.md`](stages/roadmap.md) |
 | How a run is judged, and how it is accepted | [`stages/roadmap.md`](stages/roadmap.md) · *How a stage is evaluated* | [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C60 |
@@ -35,9 +35,11 @@ changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; th
 
 ## Where things are
 
-- `index.html`, `compositions/`, `assets/` — the film. The root mounts the five systems by path;
-  today those paths are stage 0's stand-ins, and the slice remounts them into its own folder
-  ([`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) · T1.2).
+- `index.html`, `compositions/`, `assets/` — the film. The root mounts stage 2's five compositions
+  by path into `stages/stage2/` ([`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) ·
+  T1.2) and carries the temp track, which is generated and not kept in Git:
+  `python stages/stage2/audio/make_track.py` writes it. Stage 0's stand-ins stay where they were
+  built, unmounted.
 - `stages/stage<N>/` — what that stage built: its features, `design/` (plan, constraints, choices,
   rationale), `runtime/` (log and what runs produced), `snapshots/`, and `probes/` (what will not
   ship).
@@ -69,10 +71,13 @@ every join. Acceptance looks at the same cuts, seams included.
   twenty-two rows have been run on its table (T7.7). Its scaffold preview ran and answered over
   HTTP (L55), and the gate's index of artifacts is assembled
   ([`stages/stage0/runtime/gate-index.md`](stages/stage0/runtime/gate-index.md)); the gate is the
-  package, not a sign-off. The film itself
-  stays on the stand-in rows until stage 2 mounts the generator.
+  package, not a sign-off. The film itself moved on 2026-11-26: its root mounts stage 2's
+  compositions and reads the table the generator writes.
 - Stage 1: open; its design and deliverables are in — `BRIEF.md`, `STORYBOARD.md`, `frame.md`, the
   roadmap, and the plans of stages 2–6; the gate package is prepared
   ([`stages/stage1/runtime/gate-index.md`](stages/stage1/runtime/gate-index.md)), and the one-line
   thesis is adopted (C38); the gate is a record, not a sign-off.
-- Stage 2: written and not open; it opens when its work starts.
+- Stage 2: open since 2026-11-26. Its base is in — the clock's generator (T1.1), the root on its
+  own five compositions (T1.2), the seek test and the seam (T1.3, T1.4), the temp track (T2.1);
+  [`stages/stage2/runtime/log.md`](stages/stage2/runtime/log.md) says what is done and
+  [`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) what is in progress.

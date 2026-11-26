@@ -100,6 +100,8 @@ they start with `/`, which is the repository root. Sheets are taken with
 - **T2.2** Each arrival of the slice falls on a pulse and each title's decode on the offbeat before
   it, by the table's own rows, and the measurement of T2.1 finds them there.
 
+**Status.** Done — L5 (T2.1, T2.2).
+
 ### T3 · The animatic — the whole film, flat
 
 - **T3.1** The film with no device: every node of the table a still card at its window — its date,
