@@ -8,7 +8,7 @@
 - This project rebuilds our own version of a reference film in HyperFrames. Work is split into two
   tracks. **You are on the rebuild track**: you are making *our* film. The reference is the baseline
   you depart from, not a target you have to hit.
-- **You are working inside a stage.** Every rebuild task is a line of the open stage's
+- **You are working inside a stage.** Every rebuild task is a line of its stage's
   `design/plan.md`, under its `design/constraints.md`. [`rebuild-stage.md`](rebuild-stage.md) says
   where the task comes from, what it is under, where each record goes, and how it is committed; it
   is read before this guide.
@@ -133,9 +133,10 @@ Test every idea against one question: *does this make the single take more convi
 
 Questions worth asking before you choose:
 
-- Which act is this scene in? Scenes are 2–4 s long in the years, 4–6 in the months, 6–14 in the
-  days ([`RE-notes.md`](../../reference/08_notes/RE-notes.md), *Six acts*). In the years the moment
-  is brief and the camera may drift; in the days the camera holds and the device does the work.
+- Which of our acts is this scene in — *Our games*, *The field*, *The proof*? Its window is in
+  `STORYBOARD.md`. The reference's own bins (years, months, days) are not our acts, and its 2–4 /
+  4–6 / 6–14 s rule of thumb is not ours: our windows run from 48 to 224 frames, set by the clock.
+  A short window makes the moment brief; a long one can hold and let the device do the work.
 - Does the camera arrive with velocity, and leave with it? A scene that settles before the next one
   begins reads as a cut, however smooth each half is on its own.
 - What does the device's verb suggest? A chain folds — does the camera wait for it? A board fills

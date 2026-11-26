@@ -117,6 +117,9 @@ The words the gates use, and the test that settles each:
 a span, `npx hyperframes render --start <s> --end <s> --quality draft`, which carries the span's
 sound. A preview's playback depends on the machine holding the frame rate, and on this one that is
 not yet measured; a rhythm is judged on a file. A pass looks at a draft span of what it covers.
+The whole film is reviewed in 20–30 s segments, two at a time, stitched; a seam is accepted by the
+first frame of a segment against the same frame of a continuous run
+([`stage0/runtime/log.md`](stage0/runtime/log.md) · L43, [`stage0/design/choices.md`](stage0/design/choices.md) · C60).
 The film whole, at delivery quality, is rendered when a stage first needs its cost — stage 7, at
 its opening — and when a stage closes; each is a row in the log, with its seconds a frame.
 
@@ -235,11 +238,11 @@ the distance between them can be seen, not to keep either from moving.
 4. **The explanation is not optional.** `python tools/stage_check.py` checks the pending change,
    and `python tools/stage_check.py --range <a>..<b>` each commit in a range. It reports a
    constraint changed without a choice and a rationale, a choice without its rationale, and a
-   build change without a result in a log. It reports a change outside the open stage: anything
-   built in a stage that is not open, and a design changed there without a *system* row in the
-   open stage's `choices.md`. It reports; with `--strict` it also fails.
+   build change without a result in a log. It reports a change outside the stages that are open:
+   anything built in a stage that is not open, and a design changed there without a *system* row
+   in an open stage's `choices.md`. It reports; with `--strict` it also fails.
 5. **This page changes the same way.** So does the design a stage carries before it opens. The
-   change is a row of kind *system* in the `choices.md` of the stage that was open.
+   change is a row of kind *system* in the `choices.md` of a stage that was open.
 
 ## Git
 
@@ -275,4 +278,5 @@ The history is the build's narrative, and each stage reads its own part of it by
    *hands on* rows with their rationale, see that every debt names the stage that pays it, and
    open the next stage.
 
-Nothing outside the open stage is built until it closes.
+Nothing is built outside the stages that are open. When two are open, a task belongs to the
+stage that names it, and its records go there.

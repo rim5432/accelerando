@@ -73,9 +73,10 @@ reading. What is not yet known about the original is listed in
 [`reference/08_notes/open-questions.md`](reference/08_notes/open-questions.md).
 
 **Reading the stages.** Open [`stages/roadmap.md`](stages/roadmap.md) for the order of the stages,
-how a stage is cut, and which document holds which record. Then the open stage: the first one
-whose `design/plan.md` does not say *Not open*, with lines not yet in its `runtime/log.md`. Its
-`plan.md` says what is in progress, and its `design/constraints.md` what it is under. For one
+how a stage is cut, and which document holds which record. Then the stage you are working in:
+every stage whose `design/plan.md` does not say *Not open* is open, and more than one may be. A
+task belongs to the stage whose plan names it. Its `plan.md` says what is in progress, and its
+`design/constraints.md` what it is under. For one
 task, [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) is the must-read: where
 the task comes from, how it is worked and checked, where each record goes, and how it is
 committed. Nothing is frozen, but a change is recorded, and `python tools/stage_check.py` says

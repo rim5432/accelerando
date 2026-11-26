@@ -62,8 +62,8 @@ What good looks like:
 5. [`reference/08_notes/open-questions.md`](../../reference/08_notes/open-questions.md) — what is
    not known, so that nothing is built on it.
 6. Our files — `BRIEF.md` and `STORYBOARD.md` at the root — for what has already been decided.
-7. [`stages/`](../../stages/roadmap.md) — which stage the rebuild is in, and the plan and the
-   decisions of the open stage.
+7. [`stages/`](../../stages/roadmap.md) — which stages are open, and the plan and the decisions
+   of the one you are in.
 8. The "On our film" half of every handbook in [this folder](./) — the trade-offs that exist.
 
 ## What drifts, and where the live truth is

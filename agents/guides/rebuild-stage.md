@@ -1,19 +1,19 @@
 # Guide · rebuild inside a stage
 
-> For **any task that builds** — one line of the open stage's plan, whatever its kind. Read it
+> For **any task that builds** — one line of an open stage's plan, whatever its kind. Read it
 > before the guide of the task's kind ([`README.md`](README.md)). It says where the task comes
 > from, what it is under, where each record of it goes, and how it is committed.
 
 ## Orientation
 
-- Two tracks; **you are on the rebuild track**, and the rebuild is built in stages, one at a time.
-  The system is in [`stages/roadmap.md`](../../stages/roadmap.md). This guide is how one task
-  lives in it.
-- **The open stage** is the first stage whose `design/plan.md` does not say *Not open*, with lines
-  not yet in its `runtime/log.md`. Every rebuild task is a line of a task in its plan.
-- **Nothing outside the open stage is built.** If the ask is the work of a later stage, name the
-  stage it belongs to and stop: it goes into that stage's plan when it opens, or it is a debt in
-  the open stage's `design/choices.md`.
+- Two tracks; **you are on the rebuild track**, and the rebuild is built in stages. More than one
+  may be open, and every task belongs to one. The system is in
+  [`stages/roadmap.md`](../../stages/roadmap.md). This guide is how one task lives in it.
+- **The open stages** are every stage whose `design/plan.md` does not say *Not open*. A rebuild
+  task is a line of a task in the plan of the stage that names it.
+- **Nothing outside the stages that are open is built.** If the ask is the work of a later stage,
+  name the stage it belongs to and stop: it goes into that stage's plan when it opens, or it is a
+  debt in the stage's `design/choices.md`.
 - **Nothing is frozen, and nothing moves without a record.** A constraint that the work shows
   wrong is changed, and the change is written down as this guide says.
 - **Two accountabilities.** The stage records answer for the quality of the build. The film's
@@ -24,7 +24,7 @@
 
 | The ask names | If it does not |
 |---|---|
-| The **task** — its ID in the open stage's `design/plan.md` (`T7`, `T3.2`), or what it is in words | Find it in the plan. If it is not there, see the third line of Orientation. |
+| The **task** — its ID in its stage's `design/plan.md` (`T7`, `T3.2`), or what it is in words | Find it in the plan. If it is not there, see the third line of Orientation. |
 | The **kind** of the task — which [guide](README.md#the-guides) it follows | The task's line in the plan names it. Else, the guide whose object the task's is. |
 | What the person wants | Optional. Left open, the choice is yours, inside "What is fixed" and the stage's constraints. |
 
@@ -36,9 +36,9 @@ Four kinds of reading, in this order. Each says when you have read enough.
 
 - [`stages/roadmap.md`](../../stages/roadmap.md), once per session: how the stages are ordered and
   cut, the five documents, what each record carries, how a change is made, how a commit is written.
-- The open stage's `design/plan.md`: the task and its lines, what each line must come to, and the
+- Its stage's `design/plan.md`: the task and its lines, what each line must come to, and the
   task's `Status` line — the rows that finish it.
-- The open stage's `design/constraints.md`: what the task is under — the film's definition in
+- Its stage's `design/constraints.md`: what the task is under — the film's definition in
   [`AGENTS.md`](../../AGENTS.md), what the earlier stages handed on (written `stage0/K3`), and
   this stage's own rows.
 
@@ -99,8 +99,8 @@ One line at a time, in the plan's order or the ask's.
 **Fixed**
 
 - The spine, in [`AGENTS.md`](../../AGENTS.md#the-films-spine).
-- The open stage's constraints in force.
-- The open stage itself: nothing of a later stage is built.
+- The task's stage's constraints in force.
+- The task's stage itself: nothing of a later stage is built.
 - What each record carries: results in the log, decisions in the choices, all explanation in the
   rationale.
 - Where a feature's files live: in the stage that builds them.

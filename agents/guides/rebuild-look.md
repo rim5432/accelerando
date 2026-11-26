@@ -8,7 +8,7 @@
 
 - Two tracks; **you are on the rebuild track**. You are deciding how *our* film looks. The reference
   is a baseline and a lesson, not a colour script to copy.
-- **You are working inside a stage.** Every rebuild task is a line of the open stage's
+- **You are working inside a stage.** Every rebuild task is a line of its stage's
   `design/plan.md`, under its `design/constraints.md`. [`rebuild-stage.md`](rebuild-stage.md) says
   where the task comes from, what it is under, where each record goes, and how it is committed; it
   is read before this guide.

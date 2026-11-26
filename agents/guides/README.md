@@ -16,7 +16,7 @@ the line is yours, in any language.
 
 | You want to… | Say |
 |---|---|
-| Do **any rebuild task**, or one line of the open stage's plan, whatever its kind | `Rebuild · stage <N>: <the task or its line>. Follow agents/guides/rebuild-stage.md.` |
+| Do **any rebuild task**, or one line of a stage's plan, whatever its kind | `Rebuild · stage <N>: <the task or its line>. Follow agents/guides/rebuild-stage.md.` |
 | Innovate, build or revise **one scene** of our film — its device, its motion and camera, its text | `Rebuild · scene <NN>: <job>. Follow agents/guides/rebuild-scene.md.` |
 | Set or change how our film **looks** as a whole | `Rebuild · look: <what you want>. Follow agents/guides/rebuild-look.md.` |
 | Change what **every scene shares** — the beam, the HUD system, the gates, the timeline | `Rebuild · shared layers: <what>. Follow agents/guides/rebuild-shared-layers.md.` |

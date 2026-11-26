@@ -7,7 +7,7 @@
 ## Orientation
 
 - Two tracks; **you are on the rebuild track**.
-- **You are working inside a stage.** Every rebuild task is a line of the open stage's
+- **You are working inside a stage.** Every rebuild task is a line of its stage's
   `design/plan.md`, under its `design/constraints.md`. [`rebuild-stage.md`](rebuild-stage.md) says
   where the task comes from, what it is under, where each record goes, and how it is committed; it
   is read before this guide.
@@ -32,8 +32,8 @@
   [`assets/`](../../assets/).
 - `STORYBOARD.md`, at the root — its front matter for whole-film decisions, its scene blocks for the
   windows the timeline has to place.
-- The film as it renders today, if anything is built: a still from a scene in each act of the film —
-  the years, the months, the days.
+- The film as it renders today, if anything is built: a still from a scene in each of our acts —
+  *Our games*, *The field*, *The proof*.
 
 *Enough when* you can say what the stack is today, and which scenes it will touch.
 
@@ -106,8 +106,8 @@ how long they last.
 - `npm run check`, clean.
 - **Before and after, at the same moments** — stills from before the change, kept beside stills from
   after it.
-- **Across the film** — one scene from each act: the years, the months, the days. A layer that reads
-  well early in the film and badly late in it is not done.
+- **Across the film** — one scene from each of our acts: *Our games*, *The field*, *The proof*. A
+  layer that reads well early in the film and badly late in it is not done.
 - **Direct seeks.** A snapshot renders its moment without the frame before it; playback does not. If
   the two disagree, something is carrying state.
 - **In Studio**, if the change touches tracks or lanes — the timeline should still read: a lane per

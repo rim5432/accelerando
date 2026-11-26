@@ -1,0 +1,69 @@
+# accelerando
+
+A 91.3-second vertical film — 1080 × 1920, 30 fps, 2,739 frames — in one take: AI's acceleration
+told as a ledger of dated claims, ending on a proof the world has not yet checked. Twenty-two
+nodes, one red point, one camera, no cuts. It is HTML that seeks instead of playing, rendered with
+HyperFrames.
+
+The one sentence is **proposed**, not approved
+([`stages/stage1/design/choices.md`](stages/stage1/design/choices.md) · C38) — the person decides it.
+
+## Where each fact lives
+
+One owner per fact. The execution copy is written at the depth a build needs and does not decide:
+where a copy and its owner disagree, the owner wins and the copy is corrected.
+
+| The fact | The owner — the decision | The execution copy |
+|---|---|---|
+| What the stack can do, and what a frame costs | [`stages/stage0/design/`](stages/stage0/design/) · K1–K18, L43–L45 | — |
+| What the film is, and for whom | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C38 | [`BRIEF.md`](BRIEF.md) |
+| The 22 nodes: date, window, claim, device, verb, camera, joins, source | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C28 | [`STORYBOARD.md`](STORYBOARD.md), one block a node |
+| The clock: curve, density, grid, windows, residual | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C29 | `STORYBOARD.md`, front matter |
+| The look: colours, light, materials, type, contrast, gates | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C30–C33 | [`frame.md`](frame.md) |
+| The sound: grid, mix, the nine events | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C32–C33 | `STORYBOARD.md`, front matter · `sound_map` |
+| The order: eleven stages, ten batches | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C34, C43 | [`stages/roadmap.md`](stages/roadmap.md) |
+| How a run is judged, and how it is accepted | [`stages/roadmap.md`](stages/roadmap.md) · *How a stage is evaluated* | [`stage0/design/choices.md`](stages/stage0/design/choices.md) · C60 |
+
+## The build
+
+Eleven stages: 0 the stack, 1 the design, 2 the slice, 3–5 the three acts, 6 the frame, 7 the
+seams, 8 polish, 9 sound, 10 lock. The slice is the pilot — slots 2–3 at final quality — and it
+sets the bar every later node is held to. The 22 slots fall into ten batches, cut where the stack
+changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; this page is the map.
+
+## Where things are
+
+- `index.html`, `compositions/`, `assets/` — the film. The root mounts the five systems by path;
+  today those paths are stage 0's stand-ins, and the slice remounts them into its own folder
+  ([`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) · T1.2).
+- `stages/stage<N>/` — what that stage built: its features, `design/` (plan, constraints, choices,
+  rationale), `runtime/` (log and what runs produced), `snapshots/`, and `probes/` (what will not
+  ship).
+- `renders/` — the files a gate is watched from, not the film.
+- `reference/` — the original: a resource, never a source.
+- `work/` — scratch; nothing here is evidence.
+
+## Working on it
+
+- [`AGENTS.md`](AGENTS.md) — the machine, the commands, the film's spine.
+- [`stages/roadmap.md`](stages/roadmap.md) — how the build is staged, and where each record lives.
+- [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) first, then the guide of the
+  task's kind — [`agents/guides/README.md`](agents/guides/README.md).
+- A run's results go to `runtime/log.md`, its decisions to `design/choices.md`, its reasons to
+  `design/rationale.md`. `python tools/stage_check.py` is run before every commit.
+
+## Watching, and accepting
+
+A review render is 20–30 s segments, two at a time, stitched. A seam is accepted like any other
+frame: the first frame of a segment against the same frame of a continuous run — 45.6 PSNR
+aligned, 24.5 one frame either side
+([`stages/stage0/runtime/log.md`](stages/stage0/runtime/log.md) · L43). Video is stitched with
+`-c copy`; audio is decoded to PCM and encoded once, because AAC priming would put about 20 ms at
+every join. Acceptance looks at the same cuts, seams included.
+
+## Now
+
+- Stage 0: open; its probes are still arriving (the ride, the moves), and it does not gate stage 1.
+- Stage 1: its design and deliverables are in — `BRIEF.md`, `STORYBOARD.md`, `frame.md`, the
+  roadmap, and the plans of stages 2–6.
+- Stage 2: written and not open; it waits for the person's word.
