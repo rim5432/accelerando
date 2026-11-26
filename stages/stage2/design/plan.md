@@ -47,7 +47,9 @@ Each system's first line searches the registry before it is hand-built
 ### T1 · The base, finished
 
 - **T1.1** The timing generator on the design's curve, speed law, grid and grammar: each node's
-  window, its arrival pulse, and the events of the change before it. *Comes to:* `K1` holds.
+  window, its arrival pulse, and the events of the change before it; the two colour gates as
+  frame runs (`g01`, `g02`), since `g03` is the HUD's exit and not a `GATES` row. *Comes to:* `K1`
+  holds.
 - **T1.2** The root composition mounts each system by its path into this stage's folder, in the
   stack's order, and every layer reads the one table. *Comes to:* `K2` holds; a change to one row
   moves every layer's frames.

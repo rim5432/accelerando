@@ -302,7 +302,7 @@ faces' time to load).
 Follows `/hyperframes-core`. It replaces the scaffold's `index.html`.
 
 **Status.** Done — L17–L23 (the skeleton, its sheet, its mounting, the seek), L35–L36 (the
-receipts). L43 (the single-draw seam).
+receipts). L43 (the single-draw seam). L53 (the design's rows fit, and the gate's frame run).
 
 - **T7.1** `index.html` is 1080 × 1920, 30 fps, 91.3 s.
 - **T7.2** The layers are mounted in the stack's order — void, device, beam, HUD, the white-out —
@@ -318,6 +318,12 @@ receipts). L43 (the single-draw seam).
   [`constraints.md`](constraints.md) is empty.
 - **T7.6** The seek test on the skeleton: frames sought out of order against the same frames
   played in order.
+- **T7.7** The design's rows in the table: [`probes/fit/make_table.py`](../probes/fit/make_table.py)
+  reads `STORYBOARD.md` and writes the table's shape — twenty-two windows, the dates, titles and
+  subs, and the two colour gates — with no hand-typed number; the film is run once on it with
+  every layer unchanged, then the stand-in table is put back. *Comes to:* the check passes; the
+  sheet's twenty-two stills show the design's dates and titles in its windows; a gate's last frame
+  is the gate and the next frame is the scene. The generator is stage 2's T1, not this stage's.
 
 ### T8 · The pipelines — how a font, an audio file and a registry block get in
 

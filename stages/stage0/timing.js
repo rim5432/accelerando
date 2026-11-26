@@ -54,11 +54,13 @@ export const NODES = [
   { id: "n06", t0: 73.5, t1: 91.3, date: "2026", title: "STAND-IN SIX", sub: "to the last frame" },
 ];
 
-// A gate is a hard cut to the colour, held for its length, and a hard cut back. No dissolve.
+// A gate is a hard cut to the colour, held for its whole frames, and a hard cut back. No
+// dissolve. The run is in frames, not seconds: 73.2 + 0.4 adds to 73.60000000000001, which
+// would hold one frame too many at the end. The design's gates are frame runs too.
 export const GATES = [
-  { id: "g01", at: 45.5, hold: 0.333, kind: "white" },
-  { id: "g02", at: 68.9, hold: 0.333, kind: "white" },
-  { id: "g03", at: 91.0, hold: 0.3, kind: "black" },
+  { id: "g01", f0: 1365, f1: 1375, kind: "white" },
+  { id: "g02", f0: 2067, f1: 2077, kind: "white" },
+  { id: "g03", f0: 2730, f1: 2739, kind: "black" },
 ];
 
 // The node holding an instant, or null in a gap. Half-open on the left so instants that fall on
@@ -68,8 +70,9 @@ export function nodeAt(nodes, t) {
   return null;
 }
 
-// The gate covering an instant, or null.
+// The gate covering an instant, or null. In frames, for the reason above.
 export function gateAt(gates, t) {
-  for (const gate of gates) if (t >= gate.at && t < gate.at + gate.hold) return gate;
+  const frame = Math.floor(t * FILM.fps + 1e-6);
+  for (const gate of gates) if (frame >= gate.f0 && frame < gate.f1) return gate;
   return null;
 }
