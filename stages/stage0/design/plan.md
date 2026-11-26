@@ -39,28 +39,20 @@ toolchain, a render path for each layer, and the engineering skeleton. No scene 
 
 ## What the person decides
 
-Six questions this stage cannot answer for itself. An answer given now is a *choice* row in
-[`choices.md`](choices.md); the same question answered later is a *change* row naming the
-constraint it moves. Nothing here is frozen: the gate is a checkpoint and not a lock, and every
-one of these stays re-openable by the stage that pays for it.
+Six questions this stage could not answer for itself. Each was settled or handed on in
+stage 1; the rows there are the record, and this stage's own rows do not re-decide them.
+What follows names that row, whether it settled the question or carried it as a debt, and
+the constraint each one moves.
 
-1. **The field's count.** 240,000 boxes costs 2.008 capture and 2.197 wall seconds a frame at
-   draft — 1 h 40 min for a film that were nothing else (K14, `stage0/L44`). Hold it, cut to 24,000
-   (0.699 wall, 32 min), or leave the count to stage 3's camera? A choice row now; a change to K14 later.
-2. **The shutter's samples.** Four costs 3.70× the same move and eight 7.24×; the smear is 0.43 of
-   a frame either way, and the samples only smooth its edge (`stage0/L44`). A choice row now; a
-   change to K8 later.
-3. **The blur's radius.** 12 px and 26 px differ by 1.3% — 0.562 and 0.555 capture at draft — so
-   this is a look and not a budget. A choice row now; a change to K8 later.
-4. **The spine's flashes.** The capture has two whites and two blacks; spine 1 names one of each
-   (C4). Which does our film keep? A choice row now; a change to C4's line later, and stage 1's
-   cut carries it.
-5. **The registry.** All four classes were read as metadata and none fits; all four are hand-built
-   (K15, `stage0/L13`). Build them and move on, or spend a day looking again before stage 1
-   commits? A choice row now; a change to K15 later.
-6. **The HUD against the white-out.** At 45.65 s the stand-in HUD meets white at 1:1 (K18,
-   `stage0/L18`). Does the HUD survive the white-out, or is it covered by it? A choice row here,
-   and a row of stage 1's *What it decides* either way.
+1. **The field's count.** Debt — `stage1/C36`, paid by stage 3 before its first field node;
+   moves `stage0/K14`.
+2. **The shutter's samples.** Debt — `stage1/C37`, paid by stage 3, chosen per move at build;
+   moves `stage0/K8`.
+3. **The blur's radius.** Settled as a look — `stage1/C31`; no constraint moved.
+4. **The spine's flashes.** Settled as one white and one black, both hard steps — `stage1/C39`;
+   changes C4's spine line in `AGENTS.md`.
+5. **The registry.** Answered, no second look — `stage1/C35`; moves `stage0/K15`.
+6. **The HUD against the white-out.** Settled as covered — `stage1/C31`; moves `stage0/K18`.
 
 ## Tasks, in order
 
@@ -72,15 +64,17 @@ only cost. The numbers are the tasks' IDs and do not run in order; the records c
 
 Follows `/hyperframes-cli`.
 
-**Status.** Done — L1–L6. The preview was never started; T1.3 says so rather than implying a row.
+**Status.** Done — L1–L6, L55. The preview was started on this machine, served HTTP 200 on
+127.0.0.1:3002, and was stopped through the CLI; L55 carries the listening line and the proof.
 
 - **T1.1** The environment helper sets the CLI's browser and ffmpeg for the shell. *Comes to:*
   `. ./tools/env.sh`, then `npx hyperframes --version` answers.
 - **T1.2** `npm run check` runs on the scaffold. *Comes to:* its result is a row in the log.
-- **T1.3** `npx hyperframes snapshot --at 1` and `npm run render` each run once on the scaffold;
-  `npx hyperframes preview --status` was not taken because no preview was ever started, so there
-  was nothing to stop. *Comes to:* two rows in the log (L3, L4), and the absence of a preview row
-  stated rather than implied.
+- **T1.3** `npx hyperframes snapshot --at 1`, `npm run render` and `npx hyperframes preview
+  --background --no-open` each run once on the scaffold; the preview was confirmed serving over
+  HTTP and stopped through the CLI's own `--stop`, with a final `--status` showing none running.
+  *Comes to:* three rows in the log — the render (L3), the snapshot (L4) and the preview (L55),
+  whose row carries the listening line, the HTTP proof and the clean stop.
 - **T1.4** The stage's snapshot script, [`snapshots/snapshot.py`](../snapshots/snapshot.py): a
   line's frames in one labelled sheet under `runtime/snapshots/`, and the row the run owes the
   log, printed. *Comes to:* a sheet from the scaffold, and its row in the log.
