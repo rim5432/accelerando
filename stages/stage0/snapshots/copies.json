@@ -17,19 +17,9 @@
     "stages/stage0/probes/curve/gsap.min.js",
     "stages/stage0/probes/moves/gsap.min.js"
   ],
-  "stages/stage0/effects/shutter.js": [
-    "stages/stage0/probes/device/shutter.js"
-  ],
-  "stages/stage0/effects/depth-blur.js": [
-    "stages/stage0/probes/device/depth-blur.js"
-  ],
-  "assets/fonts/standin-latin.woff2": [
-    "stages/stage0/probes/beam-post/fonts/standin-latin.woff2"
-  ],
-  "assets/fonts/standin-cjk.woff2": [
-    "stages/stage0/probes/beam-post/fonts/standin-cjk.woff2"
-  ],
-  "assets/audio/standin-bed.wav": [
-    "stages/stage0/probes/pipeline/standin-bed.wav"
-  ]
+  "stages/stage0/effects/shutter.js": ["stages/stage0/probes/device/shutter.js"],
+  "stages/stage0/effects/depth-blur.js": ["stages/stage0/probes/device/depth-blur.js"],
+  "assets/fonts/standin-latin.woff2": ["stages/stage0/probes/beam-post/fonts/standin-latin.woff2"],
+  "assets/fonts/standin-cjk.woff2": ["stages/stage0/probes/beam-post/fonts/standin-cjk.woff2"],
+  "assets/audio/standin-bed.wav": ["stages/stage0/probes/pipeline/standin-bed.wav"]
 }

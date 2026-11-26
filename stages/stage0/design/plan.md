@@ -195,7 +195,7 @@ would see the line end-on, and the ride would read as a zoom.
 Probe: [`probes/moves/index.html`](../probes/moves/index.html). Follows `/hyperframes-animation`
 (the `three` adapter) and `/hyperframes-core`.
 
-**Status.** Done — L49 (the eleven certificates, the seek, the check).
+**Status.** Done — L49 (the eleven certificates, the seek, the check), L50 (the clip).
 
 T11 and T12 prove the two moves the reference rides: a camera posed on the curve, and one held
 beside the line. The reference's changes are not one move — they push through a floor, pull back out
@@ -207,16 +207,22 @@ object, eleven acts of 1.2 s on it, each leaving the base pose, holding the move
 returning, so every act is read against the frame before it.
 
 - **T13.1** One object and eleven acts: the curve and the three stand-in stations of T12, a base pose
-  3.2 behind, 1.3 aside and 0.8 above the middle station, world up, lens 35°. *Comes to:* the sheet,
-  six of the eleven acts.
+  3.2 behind, 1.3 aside and 0.8 above the middle station, world up, lens 35°, each act leaving the
+  base, holding the moved pose and returning. *Comes to:* `snapshots/T13.1.jpg`, six of the eleven.
 - **T13.2** The certificate, printed from the geometry, says what the move changed — the station's
-  width, where it sits in the frame, and the floor's screen angle — so that a dolly and a zoom are
-  told apart by the floor, and a truck and a pan by whether the look turned. *Comes to:* eleven
-  readouts, quoted in the row, and the grammar they compose.
-- **T13.3** A frame sought on its own equals the same frame after its neighbours, at 6.7 s inside the
-  arc. *Comes to:* one hash, twice.
-- **T13.4** The probe passes `check`, and every act is a closed form of absolute time. *Comes to:*
-  the counts of the check in the row.
+  width, where it sits in the frame, and the floor marker's offset in station widths — and the
+  translations are read together, because a dolly grows the subject and moves the floor while a
+  truck slides it across with the look unturned. *Comes to:* `snapshots/T13.2.jpg`, and the eleven
+  readouts quoted in L49.
+- **T13.3** The rotations and the lens: a pan, a tilt and a roll hold the width and turn the frame's one
+  axis, while a zoom changes the width with the lens and leaves the floor where the dolly left it, and a
+  dolly zoom holds the width and opens the field around it. No act is drawn by anything but absolute
+  time, so a frame sought on its own equals the same frame after its neighbours, at 6.7 s inside the arc.
+  *Comes to:* `snapshots/T13.3.jpg`, and one hash twice.
+- **T13.4** Where the subject slides while the camera does not travel, the certificate's x and y are the
+  only things that say whether the look turned; the probe passes `check`, and every act is a closed form
+  of absolute time. *Comes to:* `snapshots/T13.4.jpg`, and the check's counts in L49.
+- **T13.5** The clip: 13.200 s at 30 fps, draft, 396 frames, the file L50 names.
 
 ### T2 · The void — a star field in depth, moving, drawn with the shutter smear
 
