@@ -42,11 +42,17 @@
           letter-spacing: 0.06em;
         }
 
-        #layer-hud-sub {
+        #layer-hud-sub,
+        #layer-hud-line-1,
+        #layer-hud-line-2 {
           top: 628px;
           font-size: 38px;
           line-height: 52px;
           color: var(--smoke);
+        }
+
+        #layer-hud-line-2 {
+          top: 680px;
         }
       </style>
       <div
@@ -61,23 +67,38 @@
         <div id="layer-hud-date" class="hud-field" data-layout-allow-safe-zone></div>
         <div id="layer-hud-title" class="hud-field" data-layout-allow-safe-zone></div>
         <div id="layer-hud-sub" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-line-1" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-line-2" class="hud-field" data-layout-allow-safe-zone></div>
       </div>
       <script type="module">
-        // The HUD: three fields that never move. Their strings are the table's, node by node; the
-        // odometer, the decoder and the fades are T8's.
+        // The HUD: fields that never move, each a still of its window's strings. The year is held
+        // where the claim brings none, and shows what it rolls or is typed to as one string. The
+        // odometer, the decoder and the fades are T8's; the roll and the typing are stage 3's and 5's.
         import "/stages/stage2/systems/tokens.js";
-        import { nodeAt } from "/stages/stage2/timing.js";
+        import { HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/stages/stage2/timing.js";
         import { mountLayer } from "/stages/stage2/systems/layer.js";
 
-        const date = document.getElementById("layer-hud-date");
-        const title = document.getElementById("layer-hud-title");
-        const sub = document.getElementById("layer-hud-sub");
+        const root = document.getElementById("layer-hud");
+        const field = (name) => document.getElementById(`layer-hud-${name}`);
 
         mountLayer("layer-hud", (t) => {
-          const node = nodeAt(t);
-          date.textContent = node.date;
-          title.textContent = node.title;
-          sub.textContent = node.sub;
+          const frame = frameOf(t);
+          // The HUD's exit: what the window before it showed leaves over the exit's frames.
+          const leaving = frame >= HUD_EXIT.f0 && frame < HUD_EXIT.f1;
+          const node = nodeAtFrame(leaving ? HUD_EXIT.f0 - 1 : frame);
+          const text = (s) => (node.dateAt === null || frame >= node.dateAt ? s : "");
+          field("date").textContent = text(node.date + (node.dateTo ? ` → ${node.dateTo}` : ""));
+          field("title").textContent = text(node.title);
+          field("sub").textContent = text(node.sub);
+          field("line-1").textContent = text(node.lines?.[0] ?? "");
+          field("line-2").textContent = text(node.lines?.[1] ?? "");
+          root.style.opacity = leaving
+            ? 1 - (frame - HUD_EXIT.f0 + 1) / (HUD_EXIT.f1 - HUD_EXIT.f0)
+            : 1;
+          // The white gate covers the HUD: paper on paper is 1.12:1 (frame.md). The HUD sits above
+          // the gate, since the date crosses the black, so it steps out of the white itself, on the
+          // gate's own frame.
+          root.style.visibility = gateAtFrame(frame)?.kind === "white" ? "hidden" : "";
         });
       </script>
     </template>

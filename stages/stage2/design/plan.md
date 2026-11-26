@@ -32,8 +32,8 @@ into this stage's folder, in the stack's order —
 [`void/void.html`](../void/void.html) (the sky), [`world/world.html`](../world/world.html) (one
 three.js scene and one camera: the curve, the stations, the red head, the device on stage),
 [`beam/beam.html`](../beam/beam.html) (the head's glow, band and smear, at its projected place),
-[`hud/hud.html`](../hud/hud.html), [`gate/gate.html`](../gate/gate.html) — and carries the temp
-track. A composition is a mount and a draw loop; its system is a module under
+[`gate/gate.html`](../gate/gate.html), [`hud/hud.html`](../hud/hud.html) — the HUD above the gate,
+since the date crosses the black (`C16`) — and carries the temp track. A composition is a mount and a draw loop; its system is a module under
 [`systems/`](../systems/), and a device is a module under [`devices/`](../devices/). Every layer
 reads one table, [`timing.js`](../timing.js), which no hand writes
 ([`clock/generate.py`](../clock/generate.py) does). The probes of the hardest move stand under
@@ -79,7 +79,8 @@ they start with `/`, which is the repository root. Sheets are taken with
   window as a run of frames, its arrival pulse and the events of the change before it, and the two
   colour gates as frame runs (`g01`, `g02`); `g03` is the HUD's exit and not a `GATES` row. It also
   writes the windows back into `/STORYBOARD.md`, which is the design's execution copy.
-  *Comes to:* `K1` holds.
+  It holds too what the HUD reads in each window — the date and what the date does there, the
+  title, the subtitle, the credit's two lines (`C15`). *Comes to:* `K1` holds.
 - **T1.2** `/index.html` mounts the five compositions by their paths into this stage's folder, in
   the stack's order, and every layer reads `timing.js`. *Comes to:* `K2` holds; a change to one row
   moves every layer's frames.
@@ -89,7 +90,7 @@ they start with `/`, which is the repository root. Sheets are taken with
 - **T1.4** The seam on the single-draw path (`stage0/C62`): a segment's first frame equals that
   frame of a continuous run, at 20–30 s of the film and on the 240,000-box probe.
 
-**Status.** Done — L1 (T1.1), L2 (T1.2), L3 (T1.3), L4 (T1.4).
+**Status.** Done — L1 (T1.1), L2 (T1.2), L3 (T1.3), L4 (T1.4); amended by L6 and L7 (C15, C16).
 
 ### T2 · The grid and the temp track
 

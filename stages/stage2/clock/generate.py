@@ -1,6 +1,6 @@
 """The film's clock: the one timing table every layer reads, generated.
 
-Reads the design's nodes from STORYBOARD.md (each block's claim: its date, title and subtitle) and
+Reads the design's nodes from STORYBOARD.md — each block's claim: what the HUD reads in it — and
 the clock's constants from the constants below, and writes
 
     stages/stage2/timing.js          the table: the module every layer imports
@@ -55,7 +55,6 @@ ACTS = [
 # id, colour, slot, which end of the slot, how many frames
 GATES = [("g01", "white", 16, 9), ("g02", "black", 17, 12)]
 GATE_COLOUR = {"g01": "paper", "g02": "dip"}
-HUD_EXIT = (20, 21)  # the HUD's own exit: the first frames of its slot; not a gate
 # The change's steps, in frames from a node's first frame: the old copy clears as the odometer
 # starts, the new title decodes on the offbeat, the device arrives on the next pulse and pulls in.
 CHANGE = {"clear": 0, "clearFor": 4, "decode": 8, "arrive": 16, "focusFor": 5}
@@ -89,14 +88,32 @@ def least_speed(rhos: list[float], free_pulses: int) -> float:
     return hi
 
 
-def parse_claim(claim: str) -> tuple[str, str, str]:
-    if claim.startswith("No copy.") or claim.startswith("No date."):
-        return "", "", ""
-    parts = [p.strip() for p in claim.split(" · ")]
-    quoted = re.findall(r'"([^"]*)"', claim)
-    if len(parts) != 3 or len(quoted) != 2:
-        raise SystemExit(f"claim is not date · title · sub: {claim!r}")
-    return parts[0], quoted[0], quoted[1]
+HELD = "\0held"  # a claim that brings no date of its own: the year the last one left stays on
+HUD_KEYS = ("date", "dateTo", "dateAt", "title", "sub", "lines", "exit")
+
+
+def parse_claim(claim: str, lines: list[str]) -> dict:
+    """What the HUD reads in the window: the date and what it does there, the title, the subtitle."""
+    hud = dict.fromkeys(HUD_KEYS)
+    hud.update(date="", title="", sub="", exit=0, dated=False)
+    m = re.fullmatch(r'(.+) · "([^"]*)" · "([^"]*)"', claim)
+    if m:
+        hud.update(date=m[1].strip(), title=m[2], sub=m[3], dated=True)
+    elif m := re.match(r"No copy\. The HUD reads (\d{4}) from ([\d.]+) s\.", claim):
+        hud.update(date=m[1], dateAt=round(float(m[2]) * FPS), dated=True)
+    elif m := re.match(r"No copy\. The year (?:holds|rolls) (\d{4}(?:\.\d+)?)(?: → (\d+))?\.", claim):
+        to = m[2] and (f"{m[1][:4]}.{m[2]}" if "." in m[1] else m[2])  # "2026.06 → 09": a month alone is that year's
+        hud.update(date=m[1], dateTo=to, dated=True)
+    elif claim.startswith("No date. Two lines, typed."):
+        typed = next((re.match(r'"([^"]+)" / "([^"]+)"', line) for line in lines if line.startswith('"')), None)
+        if not typed:
+            raise SystemExit(f"a claim names two lines and its block has none: {claim!r}")
+        hud.update(date=HELD, lines=[typed[1], typed[2]])
+    elif m := re.match(r"No date\. The HUD leaves in the first (\d+) frames\.", claim):
+        hud.update(exit=int(m[1]))  # what leaves is the window before's: this one brings no date
+    elif re.search(r"year|HUD|date|lines", re.sub(r"^No (?:copy|date)\.\s*", "", claim)):
+        raise SystemExit(f"the claim says something of the HUD in a form not read: {claim!r}")
+    return hud
 
 
 def year_of(date: str) -> float | None:
@@ -121,8 +138,10 @@ def read_storyboard() -> list[dict]:
         claim = next((line for line in lines if line.startswith("- claim:")), None)
         if claim is None:
             raise SystemExit(f"block {slot} has no claim line")
-        date, title, sub = parse_claim(claim[len("- claim:") :].strip())
-        nodes.append({"slot": slot, "name": head.group(2).strip(), "date": date, "title": title, "sub": sub})
+        hud = parse_claim(claim[len("- claim:") :].strip(), lines)
+        if hud["date"] == HELD:
+            hud["date"] = nodes[-1]["hud"]["date"]
+        nodes.append({"slot": slot, "name": head.group(2).strip(), "hud": hud})
     return nodes
 
 
@@ -131,7 +150,7 @@ def table() -> dict:
     years: dict[int, float] = {}
     held = None
     for node in nodes:
-        year = year_of(node["date"]) if node["date"] else None
+        year = year_of(node["hud"]["date"]) if node["hud"]["dated"] else None
         if node["slot"] in ENDS:
             year = CURVE["base"] + (CURVE["span"] if ENDS[node["slot"]] == "end" else 0.0)
         elif year is None:
@@ -155,6 +174,8 @@ def table() -> dict:
 
     f0 = 0
     for node, size in zip(nodes, sizes):
+        node.update({k: node["hud"][k] for k in HUD_KEYS})
+        del node["hud"]
         node.update(
             id=f"s{node['slot']:02d}",
             kind="reserve" if node["slot"] in RESERVES else "free",
@@ -178,14 +199,16 @@ def table() -> dict:
         f0 = node["f1"]
 
     gates = [{"id": gid, "kind": kind, "f0": nodes[slot]["f1"] - count, "f1": nodes[slot]["f1"]} for gid, kind, slot, count in GATES]
-    slot, count = HUD_EXIT
+    leaving = [node for node in nodes if node["exit"]]
+    if len(leaving) != 1:
+        raise SystemExit(f"{len(leaving)} claims name the HUD's exit; one was expected")
     return {
         "film": {"width": 1080, "height": 1920, "fps": FPS, "frames": FRAMES, "duration": FRAMES / FPS},
         "clock": {**CURVE, "r": DENSITY_R, "speed": round(speed, 6), "floor": FLOOR, "pulse": PULSE, "bar": BAR},
         "change": CHANGE,
         "nodes": nodes,
         "gates": gates,
-        "hudExit": {"f0": nodes[slot]["f0"], "f1": nodes[slot]["f0"] + count},
+        "hudExit": {"f0": leaving[0]["f0"], "f1": leaving[0]["f0"] + leaving[0]["exit"]},
     }
 
 
@@ -203,6 +226,10 @@ def table_js(t: dict) -> str:
 // fills the frames the reserves leave; the reserves are the design's (stage2/C10). A node's u is
 // its date's place on the curve, 0 at the base year and 1 a span later; `change` holds the five
 // steps of the node change in frames, for the nodes that take the standard one.
+//
+// A node's `date` is what the year shows at its window's first frame — held from the last dated claim
+// where the claim brings none — and `dateTo`, with it, what it rolls or is typed to; `dateAt` is the
+// frame the date first shows. `lines` are the credit's two, typed in their window.
 
 export const FILM = {{ width: {film["width"]}, height: {film["height"]}, fps: {film["fps"]}, frames: {film["frames"]}, duration: {film["duration"]} }};
 
@@ -219,7 +246,8 @@ export const NODES = [
             c["clear"], c["clearEnd"], c["decode"], c["arrive"], c["focusEnd"])
         out += (
             f'  {{ slot: {n["slot"]}, id: {js(n["id"])}, kind: {js(n["kind"])}, f0: {n["f0"]}, f1: {n["f1"]}, u: {n["u"]}, at: {n["at"]},\n'
-            f'    name: {js(n["name"])}, date: {js(n["date"])}, title: {js(n["title"])}, sub: {js(n["sub"])}, change: {change_txt} }},\n'
+            f'    name: {js(n["name"])}, date: {js(n["date"])}, dateTo: {js(n["dateTo"])}, dateAt: {js(n["dateAt"])},\n'
+            f'    title: {js(n["title"])}, sub: {js(n["sub"])}, lines: {js(n["lines"])}, change: {change_txt} }},\n'
         )
     out += "];\n\nexport const GATES = [\n"
     for g in t["gates"]:

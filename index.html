@@ -11,8 +11,9 @@
         2. world — one three.js scene and one camera: the curve, the stations, the red head, the
                    device on stage
         3. beam — 2D canvas: the head's glow, band and smear at its projected place
-        4. hud   — the node's date, title and subtitle; it never moves
-        5. gate  — full-frame hard-cut rectangle, colour and frames from GATES
+        4. gate  — full-frame hard-cut rectangle, colour and frames from GATES
+        5. hud   — the node's date, title and subtitle; it never moves. Above the gate because the
+                   date crosses the black (frame.md); it steps out of the white itself
       The root owns no pixels and no system. Each layer is mounted from the stage that built it, and
       every layer reads the one table, stages/stage2/timing.js. One draw path only: each layer draws
       from the time of its `hf-seek` event.
@@ -55,11 +56,11 @@
         z-index: 2;
       }
 
-      #layer-hud {
+      #layer-gate {
         z-index: 3;
       }
 
-      #layer-gate {
+      #layer-hud {
         z-index: 4;
       }
     </style>
@@ -108,10 +109,10 @@
         data-height="1920"
       ></div>
       <div
-        id="layer-hud"
+        id="layer-gate"
         class="clip"
-        data-composition-id="layer-hud"
-        data-composition-src="stages/stage2/hud/hud.html"
+        data-composition-id="layer-gate"
+        data-composition-src="stages/stage2/gate/gate.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="3"
@@ -119,10 +120,10 @@
         data-height="1920"
       ></div>
       <div
-        id="layer-gate"
+        id="layer-hud"
         class="clip"
-        data-composition-id="layer-gate"
-        data-composition-src="stages/stage2/gate/gate.html"
+        data-composition-id="layer-hud"
+        data-composition-src="stages/stage2/hud/hud.html"
         data-start="0"
         data-duration="91.3"
         data-track-index="4"

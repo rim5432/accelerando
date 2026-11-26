@@ -5,7 +5,7 @@
 
 import { readFileSync } from "node:fs";
 
-import { NODES } from "../timing.js";
+import { FILM, NODES } from "../timing.js";
 
 const text = readFileSync(new URL("../../../STORYBOARD.md", import.meta.url), "utf8").replace(
   /\r\n/g,
@@ -13,9 +13,11 @@ const text = readFileSync(new URL("../../../STORYBOARD.md", import.meta.url), "u
 );
 const blocks = text.split(/^## Frame /m).slice(1);
 const faults = [];
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 if (blocks.length !== NODES.length) faults.push(`${blocks.length} blocks, ${NODES.length} nodes`);
 
+let held = "";
 NODES.forEach((n, i) => {
   const block = blocks[i];
   if (!block) return;
@@ -23,13 +25,49 @@ NODES.forEach((n, i) => {
   if (!lines[0].startsWith(`${i} `))
     faults.push(`block ${i + 1} is numbered ${lines[0].split(" ")[0]}`);
   const claim = (lines.find((l) => l.startsWith("- claim:")) ?? "").slice("- claim:".length).trim();
-  const date = claim.split(" · ")[0]?.trim() ?? "";
+  const own = /^(No copy\.|No date\.)/.test(claim) ? "" : (claim.split(" · ")[0]?.trim() ?? "");
   const quoted = [...claim.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
-  const copy = /^(No copy\.|No date\.)/.test(claim) ? ["", "", ""] : [date, quoted[0], quoted[1]];
-  if (copy.join("\u0000") !== [n.date, n.title, n.sub].join("\u0000"))
+  const shown = claim.match(
+    /The year (?:holds|rolls) (\d{4}(?:\.\d+)?)(?: → (\d+))?\.|The HUD reads (\d{4}) from ([\d.]+) s\./,
+  );
+  const typed = claim.startsWith("No date. Two lines, typed.")
+    ? lines.map((l) => l.match(/^"([^"]+)" \/ "([^"]+)"/)).find(Boolean)
+    : null;
+  const exits = claim.match(/The HUD leaves in the first (\d+) frames\./);
+  const copy = {
+    date: shown ? (shown[3] ?? shown[1]) : typed ? held : own,
+    dateTo: shown?.[2]
+      ? shown[1].includes(".")
+        ? `${shown[1].slice(0, 4)}.${shown[2]}`
+        : shown[2]
+      : null,
+    dateAt: shown?.[4] ? Math.round(+shown[4] * FILM.fps) : null,
+    title: own ? quoted[0] : "",
+    sub: own ? quoted[1] : "",
+    lines: typed ? [typed[1], typed[2]] : null,
+  };
+  held = copy.date;
+  const table = Object.fromEntries(Object.keys(copy).map((k) => [k, n[k]]));
+  const differs = Object.keys(copy).filter((k) => !same(copy[k], table[k]));
+  if (differs.length)
     faults.push(
-      `${n.id}: the storyboard's claim is ${JSON.stringify(copy)}, the table's ${JSON.stringify([n.date, n.title, n.sub])}`,
+      `${n.id}: ` +
+        differs
+          .map(
+            (k) =>
+              `the storyboard's ${k} is ${JSON.stringify(copy[k])}, the table's ${JSON.stringify(table[k])}`,
+          )
+          .join("; "),
     );
+  if (
+    !own &&
+    !shown &&
+    !typed &&
+    !exits &&
+    /year|HUD|date|lines/.test(claim.replace(/^No (?:copy|date)\.\s*/, ""))
+  )
+    faults.push(`${n.id}: its claim says something of the HUD in a form not read: ${claim}`);
+  if (+NODES.at(-1).f1 !== FILM.frames) faults.push("the last window does not end the film");
   const window = (lines.find((l) => l.startsWith("- window:")) ?? "").match(
     /window: (\d+)–(\d+) \((\d+) f,/,
   );
@@ -40,7 +78,7 @@ NODES.forEach((n, i) => {
 });
 
 console.log(
-  `${NODES.length} nodes: strings and windows against STORYBOARD.md, ${faults.length} faults`,
+  `${NODES.length} nodes: what the HUD reads, and the windows, against STORYBOARD.md, ${faults.length} faults`,
 );
 for (const f of faults) console.log("  " + f);
 if (faults.length) globalThis.process.exitCode = 1;
