@@ -197,8 +197,9 @@ what is convenient at the moment.
 
 A stage may also carry `design/aesthetic.md` — a design page for the look and expression of what
 it builds, not one of the five records. It reads the records and decides nothing; a decision it
-names is a row of `choices.md`. Stage 2's [`aesthetic.md`](stage2/design/aesthetic.md) is the
-precedent; stage 0's is admitted by [`C70`](stage0/design/choices.md).
+names is a row of `choices.md`. Stage 1's [`arc`](stage1/design/aesthetic.md) and stage 2's
+[`node brief`](stage2/design/aesthetic.md) are the precedents; stage 0's is admitted by
+[`C70`](stage0/design/choices.md).
 
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
 

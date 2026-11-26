@@ -9,7 +9,8 @@
 > **The one question.** What is our film, and why?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md).
+Why: [`rationale.md`](rationale.md). Aesthetic arc: [`aesthetic.md`](aesthetic.md). Results:
+[`log.md`](../runtime/log.md).
 
 ## Its object
 
