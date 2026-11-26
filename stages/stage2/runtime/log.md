@@ -6,5 +6,3 @@ order of the work is in the Git history. A row is written after the run, never b
 
 | ID | Date | Line | What ran | Result | Where |
 |---|---|---|---|---|---|
-
-_Not written: the stage is not open._

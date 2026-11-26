@@ -1,8 +1,10 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
-> Not open. Its design-time files are written: its tasks, what it builds under, what its design
-> already rests on, and why. A line that names a node takes the design's; the rest stand as
-> written.
+> Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
+> ([`choices.md`](choices.md) · C8). It opened on a base that had just been reviewed: the table's
+> seconds started ten nodes a frame late, the clock's windows had no generator, and this plan named
+> no file; C9 to C11 settle the three, and every line below names what it produces and the command
+> that shows it.
 
 > **The one question.** Does the grammar hold?
 
@@ -25,6 +27,18 @@ to `stage1/K10`), and the stack as stage 0 proved it (`stage0/K1` to `stage0/K5`
 are one batch. **Hands on** the six systems, the node change, the HUD's places, the bar, and the
 hardest move proven: `K9` to `K13` of [`constraints.md`](constraints.md).
 
+**Where the code is.** The root composition, `index.html`, mounts five compositions by their paths
+into this stage's folder, in the stack's order —
+[`void/void.html`](../void/void.html) (the sky), [`world/world.html`](../world/world.html) (one
+three.js scene and one camera: the curve, the stations, the red head, the device on stage),
+[`beam/beam.html`](../beam/beam.html) (the head's glow, band and smear, at its projected place),
+[`hud/hud.html`](../hud/hud.html), [`gate/gate.html`](../gate/gate.html) — and carries the temp
+track. A composition is a mount and a draw loop; its system is a module under
+[`systems/`](../systems/), and a device is a module under [`devices/`](../devices/). Every layer
+reads one table, [`timing.js`](../timing.js), which no hand writes
+([`clock/generate.py`](../clock/generate.py) does). The probes of the hardest move stand under
+[`probes/`](../probes/) and are not mounted.
+
 ## Done means
 
 - Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
@@ -36,113 +50,142 @@ hardest move proven: `K9` to `K13` of [`constraints.md`](constraints.md).
 - The hardest move of the film (T10) has its cost at delivery quality in the log, and its frames
   under `runtime/`.
 - `npm run check` is clean.
-- Every debt is a row of `choices.md`, naming the stage that pays it.
-- The person has watched it and agreed: this is the bar (`constraints.md` · K12).
+- Every debt is a row of `choices.md`, naming the stage that pays it; and every debt this stage
+  pays (below) has its line's row in the log.
+
+## Debts this stage pays
+
+Named here at the open, as [`roadmap.md`](../../roadmap.md) · *Working a stage* asks.
+
+- `stage0/C62` — the stills taken before the one-draw path are re-photographed on the slice
+  (T4.1, T13.2); the seam is re-tested on the single-draw path at 20–30 s and at the 240,000 load
+  (T1.4), since `stage0/L43` proves 2 s on the opening only.
+- `stage1/C42` and `stage0/C49` — the camera's numbers: the probe's stand-ins are replaced by
+  numbers this stage decides on the design's own curve, each a row of `choices.md` (T5.2, T7.1,
+  T10).
+- `stage1/C41`, its stage-2 clause — the placeholder bed, and the proof of the means (T2.1).
 
 ## Tasks, in order
 
 Each system's first line searches the registry before it is hand-built
-([`roadmap.md`](../../roadmap.md), *Working a stage*).
+([`roadmap.md`](../../roadmap.md), *Working a stage*). Paths are under this stage's folder unless
+they start with `/`, which is the repository root. Sheets are taken with
+[`snapshots/snapshot.py`](../snapshots/snapshot.py) and kept under `runtime/snapshots/`.
 
 ### T1 · The base, finished
 
-- **T1.1** The timing generator on the design's curve, speed law, grid and grammar: each node's
-  window, its arrival pulse, and the events of the change before it; the two colour gates as
-  frame runs (`g01`, `g02`), since `g03` is the HUD's exit and not a `GATES` row. *Comes to:* `K1`
-  holds.
-- **T1.2** The root composition mounts each system by its path into this stage's folder, in the
-  stack's order, and every layer reads the one table. *Comes to:* `K2` holds; a change to one row
+- **T1.1** `clock/generate.py` reads the design's nodes from `/STORYBOARD.md` and the clock's
+  constants from its own `CLOCK`, and writes `timing.js` and `clock/timing.json`: each node's
+  window as a run of frames, its arrival pulse and the events of the change before it, and the two
+  colour gates as frame runs (`g01`, `g02`); `g03` is the HUD's exit and not a `GATES` row. It also
+  writes the windows back into `/STORYBOARD.md`, which is the design's execution copy.
+  *Comes to:* `K1` holds.
+- **T1.2** `/index.html` mounts the five compositions by their paths into this stage's folder, in
+  the stack's order, and every layer reads `timing.js`. *Comes to:* `K2` holds; a change to one row
   moves every layer's frames.
-- **T1.3** The seek test on the base.
+- **T1.3** The seek test on the base: at three instants a still sought alone equals the same still
+  sought after its neighbours, and a control that carries state from one frame to the next fails
+  the same test.
+- **T1.4** The seam on the single-draw path (`stage0/C62`): a segment's first frame equals that
+  frame of a continuous run, at 20–30 s of the film and on the 240,000-box probe.
 
 ### T2 · The grid and the temp track
 
-- **T2.1** A click on the design's grid, and a placeholder bed had by the means the design named
-  for the real one ([`choices.md`](choices.md) · C4). It is the proof of that means: an accent of
-  the bed placed where the grid says, measured to half a frame. Where the means cannot do it, the
-  row says so, and the design's means is changed. *Comes to:* `K8` holds; the measurement is a row
-  in the log.
-- **T2.2** Each arrival of the slice on a pulse the design allows; each title's decode on the
-  offbeat before it.
+- **T2.1** `audio/make_track.py` writes the temp track, `/assets/audio/temp/track.wav`, from the
+  table's grid: a click on every pulse and a placeholder bed, one file mounted once at 0 by
+  `/index.html`. It is the proof of the means: in a render, each accent's onset is measured to half
+  a frame of its pulse (`audio/measure_onsets.py`). *Comes to:* `K8` holds.
+- **T2.2** Each arrival of the slice falls on a pulse and each title's decode on the offbeat before
+  it, by the table's own rows, and the measurement of T2.1 finds them there.
 
 ### T3 · The animatic — the whole film, flat
 
-- **T3.1** Every node of the design's table a still card at its window: its date, title and
-  subtitle in the HUD's places, the beam's head travelling on the clock, against the temp track.
-  No device.
-- **T3.2** Watched whole, at speed, by the person, before any device is built. What it shows of
-  the order, the clock or the copy is corrected in the design files, and is a row in
+- **T3.1** The film with no device: every node of the table a still card at its window — its date,
+  title and subtitle in the HUD's places — the head travelling on the clock, the gates, against
+  the temp track. Rendered whole to `renders/stage2-animatic.mp4`.
+- **T3.2** Watched whole, at speed, by the person, before any device is built. What it shows of the
+  order, the clock or the copy is corrected in the design files, and is a row in
   [`choices.md`](choices.md). *Comes to:* `K14` holds.
 
 ### T4 · The look, seen — two stills
 
-- **T4.1** Each of the slice's two nodes as one still at final quality: stand-in geometry in the
-  design's palette, light and type (`stage1/K10`).
-- **T4.2** Looked at by the person before a system is built to that look. *Comes to:* `K15` holds;
-  the stills under `runtime/`, named in the log.
+- **T4.1** Each of the slice's two nodes as one still at final quality under `runtime/stills/`:
+  stand-in geometry in the design's palette, light and type (`stage1/K10`). The face is fixed
+  here, as `frame.md` asks, and is a row of `choices.md`.
+- **T4.2** Looked at by the person before a system is built to that look. *Comes to:* `K15` holds.
 
 ### T5 · The void and the camera
 
-- **T5.1** The star field in three depth bands: dots when still, rain along a real move, and still
-  under a warp.
-- **T5.2** The camera's hold, and its first move. *Comes to:* `K3` holds.
+- **T5.1** The star field in three depth bands (`void/void.html`, `systems/void.js`): dots when
+  still, rain along a real move, and still under a warp.
+- **T5.2** The camera's hold and its first move, posed by time from one state
+  (`systems/camera.js`, `systems/curve.js`): a station per node at its date on the design's curve,
+  the ride between stations, slot 2's still frame and slot 3's push to ×1.42. *Comes to:* `K3`
+  holds; the camera's numbers are rows.
 - **T5.3** A frame sought on its own equals the same frame after its neighbours.
 
 ### T6 · The device slot
 
-- **T6.1** One device on stage at a time. *Comes to:* `K4` holds.
+- **T6.1** One device on stage at a time, inside the window the table declares
+  (`systems/slot.js`). *Comes to:* `K4` holds.
 - **T6.2** It arrives out of focus and pulls in, and it leaves as a smear. *Comes to:* `K7` holds.
 
 ### T7 · The beam
 
-- **T7.1** The head parks on a point of the device and re-aims: in 0.2–0.5 s in the reference,
-  ours as the design's grammar says. *Comes to:* `K5` holds, as far as the head.
-- **T7.2** The line, from the head to an edge of the frame; the glow on the head; a capsule as long
-  as its step while it moves.
+- **T7.1** The head parks on a point of the device and re-aims during the change's gap
+  (`systems/beam.js`): a point of the 3D scene. *Comes to:* `K5` holds, as far as the head.
+- **T7.2** The line is the curve's own tube; the glow on the head and a capsule as long as its step
+  while it moves are drawn at the projected place (`beam/beam.html`).
 - **T7.3** Its jobs, as far as the slice wears them: to point, and to travel
   ([`choices.md`](choices.md) · C7).
 
 ### T8 · The HUD
 
-- **T8.1** The odometer: one number, seen through per-digit reels. It holds, and it rolls — a short
-  roll and a long one — and the last reel lands last.
+- **T8.1** The odometer (`hud/hud.html`, `systems/hud.js`): one number, seen through per-digit
+  reels. It holds, and it rolls — a short roll and a long one — and the last reel lands last.
 - **T8.2** The decoder: the title laid out whole, centred, and revealed one glyph a frame from the
   left.
-- **T8.3** The subtitle's fade in, and the old title's and subtitle's fade out — 0.13 s in the
-  reference; ours as the design's grammar says.
+- **T8.3** The subtitle's fade in, and the old title's and subtitle's fade out; the lengths are
+  rows, on the grid's fractions.
 - **T8.4** A frame sought into the middle of a roll or a decode shows the same thing every time.
   *Comes to:* `K6` holds.
 
 ### T9 · The post chain, as far as the slice wears it
 
-- **T9.1** The shutter on what moves: stars and head as segments on the 2D layer; the 3D layer by
-  the sub-frame samples stage 0 measured; the HUD crisp above it. On the DOM movers the stack's
-  own blur is tried first (`data-motion-blur`), and a row in the log says whether it was kept.
+- **T9.1** The shutter (`systems/post.js`): stars and head as segments on the 2D layers; the 3D
+  layer by the sub-frame samples stage 0 measured, a tier per move; the HUD crisp above it. On the
+  DOM movers the stack's own blur is tried first (`data-motion-blur`), and a row in the log says
+  whether it was kept.
 - **T9.2** The glow, on the head alone: per element, never over the whole frame.
 - **T9.3** The arrival pull, made by the blur by depth ([`choices.md`](choices.md) · C5).
 
 ### T10 · The hardest move of the film, on stand-in content
 
-- **T10.1** The handoff from line to curve: the line the film has ridden and the curve the reveal
-  shows, continuous in place, angle and glow at the instant they meet.
-- **T10.2** A fly-through over terrain, with the shutter and the blur by depth.
-- **T10.3** Cost of each, at delivery quality. *Comes to:* two numbers in the log; `K13` holds.
+- **T10.1** `probes/handoff/index.html`: the handoff from line to curve — the line the film has
+  ridden and the curve the reveal shows, continuous in place, angle and glow at the instant they
+  meet.
+- **T10.2** `probes/flythrough/index.html`: a fly-through over terrain, with the shutter and the
+  blur by depth in one frame.
+- **T10.3** Cost of each, at delivery quality, on the lane (`/stages/stage0/snapshots/measure.py`).
+  *Comes to:* two numbers in the log; `K13` holds.
 - **T10.4** The seek test on each.
 
 ### T11 · The node change, once
 
-- **T11.1** The five steps, read from one row of the table: the odometer starts and the old device
-  leaves · the old copy clears · the gap — the head darts, and the streak layer is redrawn · the
-  new title decodes · the arrival. *Comes to:* `K10` holds.
+- **T11.1** The five steps, read from one row of the table (`systems/change.js`): the odometer
+  starts and the old device leaves · the old copy clears · the gap — the head darts, and the streak
+  layer is redrawn · the new title decodes · the arrival. The steps' places on the grid are rows.
+  *Comes to:* `K10` holds.
 - **T11.2** The seek test at every event of the change.
 
 ### T12 · Two nodes, at final quality
 
-- **T12.1** The first, by layer: its device, its camera, what the beam does in it, its copy and its
-  dates, its effects, its sound events. Slot 2, 1958 Perceptron, from the design's row
-  (`stage1/C9`).
-- **T12.2** The second, by layer: slot 3, 1997 Deep Blue (`stage1/C10`).
-- **T12.3** Both, with the change between them, watched at speed against the temp track.
+- **T12.1** The first, by layer (`devices/perceptron/`): its device, its camera, what the beam does
+  in it, its copy and its dates, its effects, its sound events. Slot 2, 1958 Perceptron, from the
+  design's row (`stage1/C9`).
+- **T12.2** The second, by layer (`devices/deepblue/`): slot 3, 1997 Deep Blue (`stage1/C10`).
+- **T12.3** Both, with the change between them, rendered as a span and watched at speed against the
+  temp track (`renders/stage2-slice.mp4`).
 
 ### T13 · Hand-off
 
