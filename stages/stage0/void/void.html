@@ -47,9 +47,7 @@
         // slowly; each dot is a streak from where it was 0.43 of a frame earlier to where it
         // is. The act boundaries come from the node table: each node's own velocity applies
         // inside its own span, so a boundary is a change the dots can see.
-        const W = 1080;
-        const H = 1920;
-        const FPS = 30;
+        const { width: W, height: H, fps: FPS } = FILM;
         const SHUTTER = 0.43 / FPS;
         const COUNT = 36;
 

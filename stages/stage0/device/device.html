@@ -48,9 +48,7 @@
         import { createShutter } from "/stages/stage0/effects/shutter.js";
         import { FILM, NODES } from "/stages/stage0/timing.js";
 
-        const W = 1080;
-        const H = 1920;
-        const FPS = 30;
+        const { width: W, height: H, fps: FPS } = FILM;
         const FIELD_COUNT = 240;
 
         const canvas = document.getElementById("device-canvas");
