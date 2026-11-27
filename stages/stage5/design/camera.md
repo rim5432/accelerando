@@ -6,6 +6,11 @@
 > [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md). Every measured number rests on its
 > ledger row in [`evidence.md`](evidence.md). Grammar and bands:
 > [`stage1/design/camera.md`](../../stage1/design/camera.md).
+>
+> Reached from [`plan.md`](plan.md) · *Design pages*; read by T1.2 and the per-slot camera
+> tasks 11–18. Admitted in [`choices.md`](choices.md) · C8; bound by
+> [`constraints.md`](constraints.md) · K14, K15, K17, K18; why:
+> [`rationale.md`](rationale.md) · C8, K14, K15, K17, K18.
 
 ## The act's camera in one paragraph
 
@@ -37,8 +42,9 @@ measured rows on the 480 × 852 capture (px/s, %/s, °/s); our design bands are 
 
 ## Slot 11 · DeepSeek-R1 · reference f1011–1206 · ours f1120–1264
 
-Set: Volume, the search tree ([`space.md`](space.md) · Slot 11). Reference row: `camera.md`
-§ 2, row 10.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 11; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K14, K15, K17; [`rationale.md`](rationale.md) · C10, K14, K15, K17.
+
+Set: Volume, the search tree ([`space.md`](space.md) · Slot 11). Reference row: `reference/08_notes/camera.md` § 2, row 10.
 
 | State | Shot | Path and states | Speed (ref. measured) | Zoom | Roll | Focus · blur | Anchors · occlusions |
 |---|---|---|---|---|---|---|---|
@@ -48,16 +54,32 @@ Set: Volume, the search tree ([`space.md`](space.md) · Slot 11). Reference row:
 | D · hold | frontal hold | nothing moves but the tree's own lines | 0, +2 px/s (f1149–1203); ok 55/55 | 0 | 0 | focus the path's end; crisp | head rides right at 86 px/s, parks (312, 467) from 38.9 |
 
 - **Transition out.** The tree's own lines collapse into vertical streaks; the gap is a warp,
-  the head out the bottom and back up to slot 12's point A (`camera.md` § 3, gap 40.2–41.0).
+  the head out the bottom and back up to slot 12's point A (`reference/08_notes/camera.md` § 3, gap 40.2–41.0).
 - **Why this move.** A volume is read by parallax and the order its layers cross the frame.
   The pull-back gives the canopy room to grow; the punch brings the lit path forward; the glide
   follows the search front; the hold lets the path be read. A dive or a roll would have no
   surface to act on.
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
+- **Station.** P(s = 0.9750) = (156.000, 177.796, 0), P(s = 0.9783) = (156.528, 184.978, 0) [`computed`] on P(s) = (160s, 240·(e^{12s}−1)/(e^{12}−1), 0); the roll +1.49° at this station (rig law).
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot; the view direction fixed 16° left of and 9° above the station normal; position = target + view/zoom, up = `along` rotated by the roll. Hold: zoom 1, d = 15.401 u; pull-back endpoint ×0.83, d 18.55 u.
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset is held in screen pixels; the track follows the head along the curve through the dash law; the zoom eases with the state's move (rig easing: smoothstep the push and aim lead, cubic-out the draw-back, linear creep in the hold).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.401 u at the hold, 18.55 u at the pull-back endpoint [`computed`]. v and a split into the track (the curve's tangent times ṡ) and the dolly; no speed in the hold. Per-frame peaks are module-as-stands, not design values.
+- **Curvature.** κ_c(s) = 0.0004 u⁻¹ (radius ≈ 2,500 u) [`computed`]; the camera's own path adds the dolly term −V·zoom′/zoom² to the track curvature; κ = 0 in the hold, where the path is a point or a straight dolly.
+- **Length.** Track arc 7.1 u plus dolly 0 u = 7.1 u over the slot [`computed`].
+- **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; the crash px/unit = 179.9·zoom_arrival, computed when the arrival pose is posed and not claimed here; a point 6 u behind the station reads at ≈0.720 of the station's scale at the hold [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 11); this block is geometry, not a second speed column.
+- **Smooth / broken.** Smooth through the travel and the hold; the derivative breaks at the phase meets — the gap's start, the arrival pulse, the draw-back's end, the push's end; position continuous, speed not; break frames f1120, f1124, f1128, f1136, f1141 [`our window marks, `film/timing.js` s11; module phase frame counts are not design values].
+- **Measured, computed, designed.** The reference side is screen only (`reference/03_motion/camera.csv` per-phase rows; [`evidence.md`](evidence.md) · Slot 11): a 3-D reference path is not recoverable and is never claimed. Ours is computed from the rig; the pull-back, punch, glide and hold are the designed move (`C10`); the pose triples are owed to this stage's camera task when it opens (`film/systems/camera.js` pose function).
+- **What the set pays for.** A volume affords a lift or a drop along its stacked layers and a parallax glide across the search front; the tree's depth pays for the pull-back and the glide, the lit path pays for the punch ([`space.md`](space.md) · Slot 11; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 11. Proof: [`evidence.md`](evidence.md) · Slot 11. Rig: [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*. Decided by `C10`; bound by `K14, K15, K17`; reasons: [`rationale.md`](rationale.md) · C10, K14, K15, K17; block admitted by `C19`, bound by `K21`.
+
 ## Slot 12 · IMO 2025 · reference f1206–1401 · ours f1264–1408
 
-Set: Paper, the labelled diagram ([`space.md`](space.md) · Slot 12). Reference row: `camera.md`
-§ 2, row 11.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 12; [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K14, K15, K17; [`rationale.md`](rationale.md) · C11, K14, K15, K17.
+
+Set: Paper, the labelled diagram ([`space.md`](space.md) · Slot 12). Reference row: `reference/08_notes/camera.md` § 2, row 11.
 
 | State | Shot | Path and states | Speed (ref. measured) | Zoom | Roll | Focus · blur | Anchors · occlusions |
 |---|---|---|---|---|---|---|---|
@@ -71,10 +93,26 @@ Set: Paper, the labelled diagram ([`space.md`](space.md) · Slot 12). Reference 
   ([`stage1/design/camera.md`](../../stage1/design/camera.md) · Paper). The push stays inside
   the ×1.4 inside-node limit.
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
+- **Station.** P(s = 0.9783) = (156.528, 184.978, 0), P(s = 0.9848) = (157.568, 199.984, 0) [`computed`]; the roll +1.56° at this station.
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot; view direction fixed 16° left, 9° above the normal; position = target + view/zoom. Hold: zoom 1.13, d = 15.4008/1.13 = 13.629 u.
+- **Rule.** position = target + view/zoom: the dolly along the normal is the slow push; the aim's offset is held in screen pixels; the track keeps the figure on one reading distance; the push is smoothstep, the creep linear (rig easing).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 13.629 u at the hold [`computed`]. v and a split into the track and the dolly; the push is where the dolly term, not the track, does the work; no speed in the hold.
+- **Curvature.** κ_c(s) = 0.0003 u⁻¹ (radius ≈ 3,333 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
+- **Length.** Track arc 15.1 u plus dolly 1.8 u = 16.9 u over the slot [`computed`].
+- **Screen.** 203 px/unit at the hold (179.9·1.13 = 203.3) [`computed`]; the crash px/unit is computed when the arrival pose is posed and not claimed here; a point 6 u behind reads ≈0.694 of the station's scale [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 12); this block is geometry, not a second speed column.
+- **Smooth / broken.** Smooth through the punch and the hold; breaks at the gap's start, the arrival pulse, the push's end; position continuous, speed not; break frames f1264, f1268, f1272, f1280, f1285 [`our window marks, `film/timing.js` s12].
+- **Measured, computed, designed.** The reference side is screen only (`reference/03_motion/camera.csv` per-phase rows; [`evidence.md`](evidence.md) · Slot 12): a 3-D reference path is not recoverable and is never claimed. Ours is computed from the rig; the punch and the one-distance hold are the designed move (`C11`); the pose triples are owed to this stage's camera task when it opens.
+- **What the set pays for.** Paper affords a long hold at one scale; the dolly along the normal is the slow push, and no slide crosses the labels ([`space.md`](space.md) · Slot 12; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 12. Proof: [`evidence.md`](evidence.md) · Slot 12. Rig: [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*. Decided by `C11`; bound by `K14, K15, K17`; reasons: [`rationale.md`](rationale.md) · C11, K14, K15, K17; block admitted by `C19`, bound by `K21`.
+
 ## Slot 13 · GR00T N1.7 · reference f1401–1626 · ours f1408–1568
 
-Set: Volume, the assembling body ([`space.md`](space.md) · Slot 13). Reference row: `camera.md`
-§ 2, row 12.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K14, K15, K17; [`rationale.md`](rationale.md) · C12, K14, K15, K17.
+
+Set: Volume, the assembling body ([`space.md`](space.md) · Slot 13). Reference row: `reference/08_notes/camera.md` § 2, row 12.
 
 | State | Shot | Path and states | Speed (ref. measured) | Zoom | Roll | Focus · blur | Anchors · occlusions |
 |---|---|---|---|---|---|---|---|
@@ -88,10 +126,27 @@ Set: Volume, the assembling body ([`space.md`](space.md) · Slot 13). Reference 
   of the assembled body. A lift past the body is available but not used: the claim is the
   assembly, not the stacking order.
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
+- **Station.** P(s = 0.9848) = (157.568, 199.984, 0), P(s = 0.9946) = (159.136, 224.941, 0) [`computed`]; the roll +1.67° at this station.
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot; view direction fixed 16° left, 9° above the normal; position = target + view/zoom. Hold: zoom 1, d = 15.401 u.
+- **Rule.** position = target + view/zoom; the aim's offset held in screen pixels; the track follows the head; the glide linear, the dolly on the rebuilt top solid smoothstep (rig easing).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.401 u at the hold [`computed`]. v and a split into the track and the dolly; no speed in the stepwise hold. Per-frame peaks are module-as-stands.
+- **Curvature.** κ_c(s) = 0.0003 u⁻¹ (radius ≈ 3,333 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
+- **Length.** Track arc 24.9 u plus dolly 1.8 u = 26.7 u over the slot [`computed`].
+- **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; the crash px/unit is computed when the arrival pose is posed and not claimed here; a point 6 u behind reads ≈0.720 of the station's scale [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 13); this block is geometry, not a second speed column.
+- **Smooth / broken.** Smooth through the fling, the stepwise hold and the out-and-back glide; breaks at the gap's start, each step's settle, the glide's turn; position continuous, speed not; break frames f1408, f1412, f1416, f1424, f1429 [`our window marks, `film/timing.js` s13].
+- **Measured, computed, designed.** The reference side is screen only (`reference/03_motion/camera.csv` per-phase rows; [`evidence.md`](evidence.md) · Slot 13): a 3-D reference path is not recoverable and is never claimed. Ours is computed from the rig; the fling, stepwise hold and glide are the designed move (`C12`); the pose triples are owed to this stage's camera task when it opens.
+- **What the set pays for.** The assembled body's layers pay for the out-and-back glide; the dolly closes on the rebuilt top solid; a lift past the body is available but unused ([`space.md`](space.md) · Slot 13; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 13. Proof: [`evidence.md`](evidence.md) · Slot 13. Rig: [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*. Decided by `C12`; bound by `K14, K15, K17`; reasons: [`rationale.md`](rationale.md) · C12, K14, K15, K17; block admitted by `C19`, bound by `K21`.
+
 ## Slot 14 · Mythos 5 · reference f1626–1725 · ours f1568–1728
 
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K14, K15, K17; [`rationale.md`](rationale.md) · C13, K14, K15, K17.
+
 Set: Volume / instanced field, the candidate cloud ([`space.md`](space.md) · Slot 14). Reference
-row: `camera.md` § 2, row 12b.
+row: `reference/08_notes/camera.md` § 2, row 12b.
 
 | State | Shot | Path and states | Speed (ref. measured) | Zoom | Roll | Focus · blur | Anchors · occlusions |
 |---|---|---|---|---|---|---|---|
@@ -104,14 +159,30 @@ row: `camera.md` § 2, row 12b.
   broad, and the dive commits the frame to the one target. The roll is the glide roll, inside the
   band the grammar names; it is not the fall's exception roll.
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
+- **Station.** P(s = 0.9946) = (159.136, 224.941, 0), P(s = 0.9967) = (159.472, 230.682, 0) [`computed`]; the roll +1.69° at this station.
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the site ring; view direction fixed 16° left, 9° above the normal; position = target + view/zoom. Hold: zoom 1, d = 15.401 u.
+- **Rule.** position = target + view/zoom; the aim's offset held in screen pixels; the track drifts left over the field; the dive closes along the normal onto the site (rig easing).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.401 u at the hold [`computed`]. v and a split into the track and the dive dolly; no speed in the field's broad hold.
+- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (radius ≈ 5,000 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
+- **Length.** Track arc 5.9 u plus dolly 0 u = 5.9 u over the slot [`computed`].
+- **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; the dive px/unit is computed when the dive pose is posed and not claimed here; a point 6 u behind reads ≈0.720 of the station's scale [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 14); this block is geometry, not a second speed column.
+- **Smooth / broken.** Smooth through the fill, the roll glide and the dive; breaks at the gap's start, the glide's roll entry, the dive's commit; position continuous, speed not; break frames f1568, f1572, f1576, f1584, f1589 [`our window marks, `film/timing.js` s14].
+- **Measured, computed, designed.** The reference side is screen only (`reference/03_motion/camera.csv` per-phase rows; [`evidence.md`](evidence.md) · Slot 14): a 3-D reference path is not recoverable and is never claimed. Ours is computed from the rig; the fill, roll glide and dive are the designed move (`C13`); the pose triples are owed to this stage's camera task when it opens.
+- **What the set pays for.** The field has no plane edge to slide along; the glide keeps the candidates broad, the dive commits to the one site, and the ring is the target the dolly closes on ([`space.md`](space.md) · Slot 14; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 14. Proof: [`evidence.md`](evidence.md) · Slot 14. Rig: [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*. Decided by `C13`; bound by `K14, K15, K17`; reasons: [`rationale.md`](rationale.md) · C13, K14, K15, K17; block admitted by `C19`, bound by `K21`.
+
 ## Slot 15 · One Prompt · reference f1725–1899 · ours f1728–1888
 
-Set: World, the voxel world ([`space.md`](space.md) · Slot 15). Reference row: `camera.md`
-§ 2, row 13.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C14; [`constraints.md`](constraints.md) · K14, K15, K17; [`rationale.md`](rationale.md) · C14, K14, K15, K17.
+
+Set: World, the voxel world ([`space.md`](space.md) · Slot 15). Reference row: `reference/08_notes/camera.md` § 2, row 13.
 
 | State | Shot | Path and states | Speed (ref. measured) | Zoom | Roll | Focus · blur | Anchors · occlusions |
 |---|---|---|---|---|---|---|---|
-| A · prompt typed; low fly-through | fly-through at player height | low glide over hills and block trees; the prompt typed at the head | fails 0/88 (f1707–1794); parallax everywhere; near terrain about 150 px/s down | — | — | banded depth blur, near band softens first | head absent while the world takes over (`camera.md` § 4, 57.1–64.7) |
+| A · prompt typed; low fly-through | fly-through at player height | low glide over hills and block trees; the prompt typed at the head | fails 0/88 (f1707–1794); parallax everywhere; near terrain about 150 px/s down | — | — | banded depth blur, near band softens first | head absent while the world takes over (`reference/08_notes/camera.md` § 4, 57.1–64.7) |
 | B · crane up, pull-back to bare sky, roll, rush forward | crane up, then pull-back | climb past the lake and the dome; the island shrinks to a strip; terrain rushes back in | −582, −566 (61.0–61.7); then −465, −339 px/s (f1794–1878); ok 12/85 | −29 then −21 %/s | −6 then +24 °/s | focus the retreating terrain; four instants | HUD reads on the brightest sky (K5); no scrim |
 | C · rise: the disc revealed | rise to above ground | the island disc rises from the bottom edge, top-down | −20, −147 px/s (f1875–1896); ok 22/22 | −39 %/s, endpoint ×0.67 | +1 °/s | focus the whole disc | disc centred against black space |
 
@@ -122,23 +193,56 @@ Set: World, the voxel world ([`space.md`](space.md) · Slot 15). Reference row: 
   (`stage1/design/space.md` · World). The reference's washed-out HUD on white sky is not
   carried over.
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
+- **Station.** One point: P(s = 0.9967) = (159.472, 230.682, 0) [`computed`]; the roll +1.69° at this station. The slot sits at the same clock place as 14: on the rig the camera does not travel this slot, and the device carries the whole change.
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: one station pose; target the station foot, d = 15.401 u at zoom 1; view direction fixed 16° left, 9° above the normal.
+- **Rule.** position = target + view/zoom; the aim's offset held in screen pixels; no track, no dolly this slot.
+- **d(t), v(t), a(t).** d = 15.401 u, constant; track 0, dolly 0, so v = a = 0 on the rig as the rig stands. The shot list's fly-through, crane up and pull-back leave two readings open: the world moves past a fixed camera, or the camera leaves the track; the block asserts neither. That stands in record as `C20`, with the payer this stage's camera task at its open.
+- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (radius ≈ 5,000 u) at the station [`computed`]; the path is a point, so κ = 0 on the slot's own path.
+- **Length.** 0 u: track 0, dolly 0 [`computed`].
+- **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; a point 6 u behind reads ≈0.720 of the station's scale [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 15); this block is geometry, not a second speed column.
+- **Smooth / broken.** No travel break inside the slot; the phase meets are the world's own content steps at f1728, f1732, f1736, f1744, f1749 [`our window marks, `film/timing.js` s15].
+- **Measured, computed, designed.** The reference side is screen only (`reference/03_motion/camera.csv` per-phase rows; [`evidence.md`](evidence.md) · Slot 15): a 3-D reference path is not recoverable and is never claimed. Ours is computed from the rig; the held station over the world is the designed read (`C14`); the pose triples are owed to this stage's camera task when it opens.
+- **What the set pays for.** The world affords a fly-through along its own axis and a climb; held at one station, its own terrain, trees and pond pass under the framing and pay for the read ([`space.md`](space.md) · Slot 15; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 15. Proof: [`evidence.md`](evidence.md) · Slot 15. Rig: [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*. Decided by `C14`; bound by `K14, K15, K17`; reasons: [`rationale.md`](rationale.md) · C14, K14, K15, K17; block admitted by `C19`, bound by `K21`.
+
 ## Slot 16 · The white gate · reference f1899–1908 · ours f1888–2048
 
-Set: Void, no set ([`space.md`](space.md) · Slot 16). Reference row: `camera.md` § 2, row G.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 16; [`choices.md`](choices.md) · C15; [`constraints.md`](constraints.md) · K14, K15; [`rationale.md`](rationale.md) · C15, K14, K15.
+
+Set: Void, no set ([`space.md`](space.md) · Slot 16). Reference row: `reference/08_notes/camera.md` § 2, row G.
 
 | State | Shot | Path and states | Speed | Zoom | Roll | Focus · blur | Anchors |
 |---|---|---|---|---|---|---|---|
 | — | none | the camera stops; the light does it | no tracked row (f1899–1908) | — | — | none | HUD steps out itself under the gate |
 
-- **Transition out.** The whip into slot 17 begins before the white has gone (`camera.md` § 2,
+- **Transition out.** The whip into slot 17 begins before the white has gone (`reference/08_notes/camera.md` § 2,
   row G).
 - **Why this move.** There is no station to frame: a hold is the only move a void affords, and
   the gate layer is the change, not the camera.
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
+- **Station.** One point: P(s = 0.9967) = (159.472, 230.682, 0) [`computed`]; the roll +1.69° at this station. The white gate is not a station: there is no point of the curve the camera frames, and the camera does not travel.
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: one held pose; d = 15.401 u at zoom 1.
+- **Rule.** position = target + view/zoom; no track, no dolly; the blow-out is the gate layer's change, not the camera's.
+- **d(t), v(t), a(t).** d = 15.401 u, constant; track 0, dolly 0, so v = a = 0 on the rig.
+- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (radius ≈ 5,000 u) at the station [`computed`]; the path is a point, so κ = 0 on the slot's own path.
+- **Length.** 0 u: track 0, dolly 0 [`computed`].
+- **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]. The reference row carries no tracked fit ([`evidence.md`](evidence.md) · Slot 16); this block is geometry, not a second speed column.
+- **Smooth / broken.** No travel break; the gate's own hold is the last nine frames of g01, f2039–2047 [`our window marks, `film/timing.js` s16].
+- **Measured, computed, designed.** No 3-D reference path is recoverable or claimed; the stop and the white-out are the designed read (`C15`); the pose triples are owed to this stage's camera task when it opens.
+- **What the set pays for.** A void affords no surface to hold; the camera stops and the gate layer pays for the change ([`space.md`](space.md) · Slot 16; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 16. Proof: [`evidence.md`](evidence.md) · Slot 16. Rig: [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*. Decided by `C15`; bound by `K14, K15`; reasons: [`rationale.md`](rationale.md) · C15, K14, K15; block admitted by `C19`, bound by `K21`.
+
 ## Slot 17 · The fall to black · reference f1908–1944 · ours f2048–2208
 
-Set: Void, the origin at centre ([`space.md`](space.md) · Slot 17). Reference row: `camera.md`
-§ 2, row 13b.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 17; [`choices.md`](choices.md) · C16; [`constraints.md`](constraints.md) · K14, K15, K17; [`rationale.md`](rationale.md) · C16, K14, K15, K17.
+
+Set: Void, the origin at centre ([`space.md`](space.md) · Slot 17). Reference row: `reference/08_notes/camera.md` § 2, row 13b.
 
 | State | Shot | Path and states | Speed (ref. measured) | Zoom | Roll | Focus · blur | Anchors · occlusions |
 |---|---|---|---|---|---|---|---|
@@ -151,10 +255,27 @@ Set: Void, the origin at centre ([`space.md`](space.md) · Slot 17). Reference r
   HUD keeps its place. This is one of the two roll exceptions the constitution names
   (`frame.md` · *Motion look*, *Roll*). The fall is a dive and not a fade (K7).
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
+- **Station.** One point: P(s = 0.9967) = (159.472, 230.682, 0) [`computed`]; the rig station roll +1.69° at this point. The fall is the erasure's own: the whip's screen sweep is the streaks' motion in the void, not a 3-D track along the curve.
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: one held pose on black; target the origin, d = 15.401 u at zoom 1.
+- **Rule.** position = target + view/zoom; no track, no dolly along the rig; the three swings read in screen space against the streaks.
+- **d(t), v(t), a(t).** d = 15.401 u, constant; track 0, dolly 0, so v = a = 0 on the rig. The +87 °/s whip roll is the named exception in the screen column, not the station's rig roll.
+- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (radius ≈ 5,000 u) at the station [`computed`]; the path is a point, so κ = 0 on the slot's own path.
+- **Length.** 0 u: track 0, dolly 0 [`computed`].
+- **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]. The whip's px/s and °/s are the screen column ([`evidence.md`](evidence.md) · Slot 17); this block is geometry, not a second speed column.
+- **Smooth / broken.** No rig-travel break; the hold's own boundary is the last twelve frames of g02, f2196–2207 [`our window marks, `film/timing.js` s17].
+- **Measured, computed, designed.** The reference side is screen only (`reference/03_motion/camera.csv` per-phase rows; [`evidence.md`](evidence.md) · Slot 17): a 3-D reference path is not recoverable and is never claimed. Ours is computed from the rig; the whip and the black hold are the designed move (`C16`); the pose triples are owed to this stage's camera task when it opens.
+- **What the set pays for.** A void affords a dive to one point; the fall's surface is the streaks themselves, and the black hold pays for the origin ([`space.md`](space.md) · Slot 17; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 17. Proof: [`evidence.md`](evidence.md) · Slot 17. Rig: [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*. Decided by `C16`; bound by `K14, K15, K17`; reasons: [`rationale.md`](rationale.md) · C16, K14, K15, K17; block admitted by `C19`, bound by `K21`.
+
 ## Slot 18 · Navier–Stokes · reference f1944–2370 · ours f2208–2432
 
-Set: four handed-off states — flat station, volume, orb, world-style field
-([`space.md`](space.md) · Slot 18). Reference row: `camera.md` § 2, row 14.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 18; [`choices.md`](choices.md) · C17; [`constraints.md`](constraints.md) · K14, K15, K16, K17; [`rationale.md`](rationale.md) · C17, K14, K15, K16, K17.
+
+Set: four handed-off states — flat station, volume, orb, terrain field
+([`space.md`](space.md) · Slot 18). Reference row: `reference/08_notes/camera.md` § 2, row 14.
 
 | State | Shot | Path and states | Speed (ref. measured) | Zoom | Roll | Focus · blur | Anchors · occlusions |
 |---|---|---|---|---|---|---|---|
@@ -169,10 +290,25 @@ Set: four handed-off states — flat station, volume, orb, world-style field
   pull-back down the beam is the one travel the line itself invites. The four states are one
   camera through one continuity — no state asks for a cut.
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
+- **Station.** P(s = 0.9967) = (159.472, 230.682, 0), P(s = 1.0000) = (160.000, 240.000, 0) [`computed`]; the roll +1.72° at s = 1. The four states are four poses of one path, not four cuts: typed equation (flat station) → particle cloud → orb → terrain field, one beam line and one head through them; the state hand-offs are the four ledger boundaries in [`evidence.md`](evidence.md) · Slot 18.
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot for the equation, the cloud's centre for the track, the orb's centre for the locked pose, the beam's far point for the pull-back; view direction fixed 16° left, 9° above the normal. Equation hold: zoom 1, d = 15.401 u; pull-back endpoint ×0.42, d = 36.67 u.
+- **Rule.** position = target + view/zoom; the aim's offset held in screen pixels; the track reads the two lobes, the locked centre holds the orb and burst, the dolly pulls back down the beam; the state hand-offs hold one continuity (rig easing).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.401 u at the equation hold, 36.67 u at the pull-back endpoint [`computed`]. v and a split into the track and the dolly; no speed in the locked centre. Per-frame peaks are module-as-stands, not design values.
+- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (radius ≈ 5,000 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the locked centre.
+- **Length.** Track arc 9.2 u plus dolly 0 u = 9.2 u over the slot [`computed`].
+- **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; the pull-back reads at the endpoint scale 179.9·0.42; a point 6 u behind the station reads ≈0.720 of the station's scale at the hold [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 18); this block is geometry, not a second speed column.
+- **Smooth / broken.** Smooth through the hold, the track, the locked centre and the pull-back; the derivative breaks at the state hand-offs (equation → cloud → orb → terrain), each a ledger boundary; position continuous, speed not. The slot has no `change` mark in `film/timing.js`; module phase frame counts are not design values.
+- **Measured, computed, designed.** The reference side is screen only (`reference/03_motion/camera.csv` per-phase rows; [`evidence.md`](evidence.md) · Slot 18): a 3-D reference path is not recoverable and is never claimed. Ours is computed from the rig; the hold, track, locked centre and beam pull-back are the designed move (`C17`); the four pose triples are owed to this stage's camera task when it opens.
+- **What the set pays for.** Flat station, volume, orb and terrain field hand off along one ray: the hold pays for the equation, the track reads the two lobes, the locked centre holds the orb, the dolly pulls back down the beam to the terrain ([`space.md`](space.md) · Slot 18; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 18. Proof: [`evidence.md`](evidence.md) · Slot 18. Rig: [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*. Decided by `C17`; bound by `K14, K15, K16, K17`; reasons: [`rationale.md`](rationale.md) · C17, K14, K15, K16, K17; block admitted by `C19`, bound by `K21`.
+
 ## Anchors across the act
 
 - **The HUD does not move** in any slot: year centred, title and subtitle on their baselines,
-  through every push, glide and whip (`camera.md` § 4; `stage2/K6`).
+  through every push, glide and whip (`reference/08_notes/camera.md` § 4; `stage2/K6`).
 - **The head parks on the device.** Slot 11 on the lit path's front; slot 12 at point A; slot 13
   where the last part joins; slot 14 at the landing ring; slot 15 absent in the world; slot 16
   none; slot 17 at the origin; slot 18 at the right edge, then on the beam. It re-aims by an

@@ -22,7 +22,7 @@ longest scenes, the daylight, and the one white and the one black.
 - **What stands in each node** is [`space.md`](space.md): the set family, the depth band, the
   support and the void, the extent at the hold, and what the geometry affords.
 - **What the camera does in each node** is [`camera.md`](camera.md): the shot, the path and its
-  states, the anchors and the transition out, and why the set entails the move.
+  states, the anchors and the transition out, why the set entails the move, and the rig's own path in the block per slot.
 - **What matches the reference** is [`evidence.md`](evidence.md): the eight ledger rows, frames,
   stills, measured rows and differences.
 - **What the nodes express** is [`aesthetic.md`](aesthetic.md); the plan carries no reading of it.
@@ -47,7 +47,21 @@ and the voxel world: `K9` to `K11` of [`constraints.md`](constraints.md).
 - Each of the act's own rows — `K5` to `K8`, and `K13` to `K18` — is answered in the film or in `choices.md`.
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
+- Each explanatory page is reached from *Design pages* and names back its tasks, `C`/`K` and
+  rationale rows (K19, K20).
 - The person has watched the act.
+
+## Design pages
+
+The stage's explanatory pages, and what each task reads them for. The plan enters through this
+table; no line below restates a value the page owns ([`constraints.md`](constraints.md) · K19).
+
+| Page | What it explains | Tasks that read it | Records that admit and bind it |
+|---|---|---|---|
+| [`space.md`](space.md) | The eight stations and two erasures: family, depth band, support · ground · void, hold extent, what the geometry affords; no move and no expression | T1.1; the per-slot set tasks 11–18 | C7; K13, K14 |
+| [`camera.md`](camera.md) | The eight shot lists: shot, path and states, speed, zoom, roll, focus, anchors, transition out, and the affordance that entails the move; each slot's *The path curve* block carries the rig's world-space trajectory; no set dimension | T1.2; the per-slot camera tasks 11–18 | C8, C19; K14, K15, K17, K18, K21 |
+| [`evidence.md`](evidence.md) | The eight ledger rows: reference frames and times, still, set observed, measured camera row, RE source, our side, difference, status; the 16–18 re-segmentation | the per-slot tasks, before each camera task | C9; K18 |
+| [`aesthetic.md`](aesthetic.md) | The expression per slot — imagery, material, stance, expression — read as look only; no dimension, magnitude or clock frame number | the per-slot tasks at the gate | C6; K12 |
 
 ## The order
 
@@ -69,7 +83,7 @@ island is this task's, before any node's.
   to the design's size. It is the voxel world's first build, and this task owns it (`K9`, `K10`).
 - **T1.2** On it, at delivery quality: the fly-through with the shutter and the blur by depth, on
   one closed-form path ([`choices.md`](choices.md) · C2, C3). The move and its reading are in
-  [`camera.md`](camera.md) · Slot 15, and the set in [`space.md`](space.md) · Slot 15.
+  [`camera.md`](camera.md) · Slot 15 and its *The path curve* block, and the set in [`space.md`](space.md) · Slot 15.
 - **T1.3** A particle cloud of the count the act's longest scene needs, at delivery quality.
 - **T1.4** Cost of each. *Comes to:* seconds per frame, at `--quality draft` and at
   `--quality delivery`.
@@ -102,35 +116,35 @@ it, its copy and dates, its effects, its sound events. The set and camera tasks 
 node's first two layers; the layer order and the checks are `K2` and the constraints' rows.
 
 - **Slot 11 · DeepSeek-R1.** Set: the tree grows out of slot 10's tangle; the lit path climbs while
-  dim branches spread. Camera: the four phases of [`camera.md`](camera.md) · Slot 11; the head
+  dim branches spread. Camera: the four phases of [`camera.md`](camera.md) · Slot 11, and its *The path curve* block; the head
   parks on the path's front. Check: the hold still shows tree, lit path and head; the strip shows
   pull-back, punch, glide and streak-away.
 - **Slot 12 · IMO 2025.** Set: the beam draws the figure line by line; the labels land as it
-  resolves. Camera: the Paper hold and slow push of [`camera.md`](camera.md) · Slot 12; no glide, no
+  resolves. Camera: the Paper hold and slow push of [`camera.md`](camera.md) · Slot 12, and its *The path curve* block; no glide, no
   roll. Check: the hold still shows figure, points and head at the first point; the strip shows
   punch, draw-on and push.
 - **Slot 13 · GR00T N1.7.** Set: the parts land and join the frame in steps; no second solid beside
   the body. Camera: the fling, the stepwise hold, the out-and-back glide of
-  [`camera.md`](camera.md) · Slot 13. Check: the hold still shows the assembled body and the head
+  [`camera.md`](camera.md) · Slot 13, and its *The path curve* block. Check: the hold still shows the assembled body and the head
   on its frame; the strip shows fling, steps, glide.
 - **Slot 14 · Mythos 5.** Set: the candidates drift toward the site and settle on the ring; no
   island, no world token. Camera: the fill, the roll glide, the dive of
-  [`camera.md`](camera.md) · Slot 14. Check: the hold still shows cloud, site and ring; the strip
+  [`camera.md`](camera.md) · Slot 14, and its *The path curve* block. Check: the hold still shows cloud, site and ring; the strip
   shows glide, roll, dive.
 - **Slot 15 · One Prompt.** Set: the world fills the lattice; the prompt types at the head. Camera:
-  the fly-through, crane, pull-back and reveal of [`camera.md`](camera.md) · Slot 15; the HUD reads
+  the fly-through, crane, pull-back and reveal of [`camera.md`](camera.md) · Slot 15 and its *The path curve* block; the HUD reads
   on the brightest sky (K5). Check: the hold still shows world, prompt and HUD bands; the contrast
   pass is clean.
 - **Slot 16 · The white gate.** Set: the disc blows out; the gate layer holds its last frames at
-  full `paper`; the HUD is under it. Camera: none. Check: the strip shows blow-out, held white, step
+  full `paper`; the HUD is under it. Camera: none; the slot's *The path curve* block records the held station. Check: the strip shows blow-out, held white, step
   out; no white before the gate's window (K6).
 - **Slot 17 · The fall to black.** Set: the disc turns top-down to side, the terrain smears past, the
   frame holds black with the head at the origin. Camera: the whip and hold of
-  [`camera.md`](camera.md) · Slot 17; the head's glow under the gate answers `stage2/C17`. Check:
+  [`camera.md`](camera.md) · Slot 17, and its *The path curve* block; the head's glow under the gate answers `stage2/C17`. Check:
   motion to the last lit frame, then black (K7); the date reads on `dip`.
 - **Slot 18 · Navier–Stokes.** Set: the equation scatters to particles, the cloud contracts to the
   orb, the burst thins, the terrain rises; one beam line through all four. Camera: the hold, track,
-  locked centre and beam pull-back of [`camera.md`](camera.md) · Slot 18. Check: the hold still shows
+  locked centre and beam pull-back of [`camera.md`](camera.md) · Slot 18, and its *The path curve* block. Check: the hold still shows
   equation, cloud and orb; the strip shows typing, scatter, burst, terrain rise, pull-back; the copy
   carries all three states and no verdict.
 

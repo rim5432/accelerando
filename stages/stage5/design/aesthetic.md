@@ -9,6 +9,10 @@ names is a row in `choices.md`; C6 admits the page. It reads the object, the mat
 stance and the expression; it carries no set dimension and no camera magnitude — those are
 measured on the pages above and cited here. The bed is film-wide, and this page states what the
 act's nodes sound like and what the bed does there.
+>
+> Reached from [`plan.md`](plan.md) · *Design pages*; read by the per-slot tasks at the gate.
+> Admitted in [`choices.md`](choices.md) · C6; bound by [`constraints.md`](constraints.md) · K12;
+> why: [`rationale.md`](rationale.md) · C6, K12.
 
 No agreed still exists yet. The motion grammar this page reads is [`frame.md`](../../../frame.md)
 · *Motion look*; the probe's real-island build and fly-through are [`plan.md`](plan.md) · T1.1,
@@ -66,6 +70,8 @@ exists ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C20, C21
 reference's own readers are absent from this page.
 
 ## Slot 11 · DeepSeek-R1 · 2025.01
+
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 11; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C10, K12.
 
 **The content.** "DeepSeek-R1" · "A long chain of reasoning before it answers." The source and its
 date are the node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C18;
@@ -138,6 +144,8 @@ imagery* and *The camera language* at the gate (K12).
 
 ## Slot 12 · IMO 2025 · 2025.07
 
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 12; [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C11, K12.
+
 **The content.** "IMO 2025" · "IMO graders: 35 of 42 points, gold-medal level." The source is the
 node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C19;
 [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 12). The claim is the graders' score, not the model's
@@ -202,6 +210,8 @@ punch, the draw-on and the push; the copy is the node's own; the decode and arri
 grid; the still is set beside *The imagery* and *The camera language* at the gate (K12).
 
 ## Slot 13 · GR00T N1.7 · 2026.04
+
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C12, K12.
 
 **The content.** "GR00T N1.7" · "A 3B model turns video and words into motion." The source and its
 hours of egocentric video are the node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md)
@@ -274,6 +284,8 @@ the glide; the copy is the node's own; the arrival is on the grid; the still is 
 imagery* and *The camera language* at the gate (K12).
 
 ## Slot 14 · Mythos 5 · 2026.06
+
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C13, K12.
 
 **The content.** "Mythos 5" · "Unaided, candidates for 9 of 14 drug targets." The source is the
 node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C21;
@@ -348,6 +360,8 @@ camera language* at the gate (K12).
 
 ## Slot 15 · One Prompt · 2026.06
 
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C14; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C14, K12.
+
 **The content.** "One Prompt" · "A builder's demo; a playable world in minutes." The source and the
 line count are the node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C22;
 [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 15). In the world the typed prompt "Make me a
@@ -421,6 +435,8 @@ the fly-through, the climb and the reveal; the copy is the node's own; the contr
 
 ## Slot 16 · The white gate · 2026.06
 
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 16; [`choices.md`](choices.md) · C15; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C15, K12.
+
 **The content.** No copy. The year holds 2026.06. The gate layer holds the last frames of the slot
 (`g01`, [`film/timing.js`](../../../film/timing.js) · s16, `GATES`;
 [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 16; [`stage1/design/choices.md`](../../stage1/design/choices.md)
@@ -484,6 +500,8 @@ window, nowhere before it (K6); the gate is a hard step, not a dissolve; the sti
 *The imagery* at the gate (K12).
 
 ## Slot 17 · The fall to black · 2026.06 → 09
+
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 17; [`choices.md`](choices.md) · C16; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C16, K12.
 
 **The content.** No copy. The year holds 2026.06 and types to 2026.09. The gate layer holds the
 last frames of the slot (`g02`, [`film/timing.js`](../../../film/timing.js) · s17, `GATES`;
@@ -551,6 +569,8 @@ step; the head's place in the black answers `stage2/C17`; the still is set besid
 the gate (K12).
 
 ## Slot 18 · Navier–Stokes · 2026.09.01 → 09.08
+
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 18; [`choices.md`](choices.md) · C17; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C17, K12.
 
 **The content.** "Navier–Stokes" · "10,000 agents, 88 hours; unconfirmed, disputed." The sources
 are the node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C25;

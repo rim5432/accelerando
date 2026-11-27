@@ -5,6 +5,10 @@
 > It decides nothing: a set is admitted in [`choices.md`](choices.md), a move in
 > [`camera.md`](camera.md), and every row rests on its ledger row in
 > [`evidence.md`](evidence.md). Grammar: [`stage1/design/space.md`](../../stage1/design/space.md).
+>
+> Reached from [`plan.md`](plan.md) · *Design pages*; read by T1.1 and the per-slot set tasks
+> 11–18. Admitted in [`choices.md`](choices.md) · C7; bound by [`constraints.md`](constraints.md) ·
+> K13, K14; why: [`rationale.md`](rationale.md) · C7, K13, K14.
 
 ## The act's sets in order
 
@@ -17,7 +21,7 @@
 | 15 | **World** | the voxel world: block hills, block trees, a pond; the only made landscape of the history | terrain plane, horizon of sorts |
 | 16 | **Void** | no set: the disc's last lit frames washed to `paper`; the gate holds the white | none |
 | 17 | **Void** | no set: the receding disc smeared past, then black; the origin at the frame's centre | none |
-| 18 | **Flat station → Volume → Volume (orb) → World-style field** | four sets in one node, handed off without a cut: typed equation, particle cloud, orb, rising terrain | none until the terrain rises; no world token |
+| 18 | **Flat station → Volume → Volume (orb) → Volume (terrain field)** | four sets in one node, handed off without a cut: typed equation, particle cloud, orb, rising terrain | none until the terrain rises; no world token |
 
 The four world tokens (`leaf`, `loam`, `water`, `sky`) appear in slot 15 and nowhere else in
 this act ([`frame.md`](../../../frame.md) · *Palette*). Slot 18's terrain is the instanced field
@@ -43,9 +47,10 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 ## The eight rows
 
 ### Slot 11 · DeepSeek-R1 · reference f1011–1206 · ours f1120–1264
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 11; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C10, K13, K14.
 
 - **Family.** Volume: a tree of links with depth in its branches, read by the order its
-  layers cross the frame ([`stage1/design/space.md`](../../stage1/design/space.md) · *Six set
+  layers cross the frame ([`stage1/design/space.md`](../../stage1/design/space.md) · *Seven set
   families*, Volume).
 - **What stands.** A search tree of `wire` links; one path lit from root to its end, the beam's
   head at the path's front. Unlit branches are the candidates not taken. No surface, no solid,
@@ -66,9 +71,10 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   board surface to cross.
 
 ### Slot 12 · IMO 2025 · reference f1206–1401 · ours f1264–1408
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 12; [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C11, K13, K14.
 
 - **Family.** **Paper**: a drawn figure on a plane — lines and labels, nothing lit
-  ([`stage1/design/space.md`](../../stage1/design/space.md) · *Six set families*, Paper; the
+  ([`stage1/design/space.md`](../../stage1/design/space.md) · *Seven set families*, Paper; the
   reference member is the plane figure 41.3–46.7 s).
 - **What stands.** The beam-drawn plane figure: circles, a diameter, chords, secants; points
   A–P as staging, one letter a point. The beam is the pen; the ink is `wire`. There is no
@@ -89,6 +95,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   Paper). The reference's flare at point E is not carried here.
 
 ### Slot 13 · GR00T N1.7 · reference f1401–1626 · ours f1408–1568
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C12, K13, K14.
 
 - **Family.** Volume: a body with depth, its parts landing along a frame
   ([`stage1/design/space.md`](../../stage1/design/space.md) · Volume).
@@ -110,11 +117,12 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   body is one station, not a board.
 
 ### Slot 14 · Mythos 5 · reference f1626–1725 · ours f1568–1728
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C13, K13, K14.
 
 - **Family.** Volume / instanced field: a cloud of candidates in depth, condensing onto one
   site. The reference member is the world-seed's mesh sphere
   ([`stage1/design/space.md`](../../stage1/design/space.md) · Volume); our object replaces the
-  sphere with a particle field (`choices.md` · C21).
+  sphere with a particle field ([`choices.md`](choices.md) · C13).
 - **What stands.** Square `dust` sprites, additive, clamped so a thick cloud saturates to
   `dust` and never to white ([`frame.md`](../../../frame.md) · *Light*, *Materials* 3). The
   cloud condenses onto one site; a ring marks where it lands.
@@ -132,6 +140,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   plane under the cloud.
 
 ### Slot 15 · One Prompt · reference f1725–1899 · ours f1728–1888
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C14; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C14, K13, K14.
 
 - **Family.** **World**: terrain with a ground plane, a horizon of sorts, the camera at player
   height ([`stage1/design/space.md`](../../stage1/design/space.md) · World; members: the island
@@ -156,6 +165,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   ([`stage1/design/space.md`](../../stage1/design/space.md) · World).
 
 ### Slot 16 · The white gate · reference f1899–1908 · ours f1888–2048
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 16; [`choices.md`](choices.md) · C15; [`constraints.md`](constraints.md) · K13; [`rationale.md`](rationale.md) · C15, K13.
 
 - **Family.** **Void**: no set at all. What the white covers is the disc's last lit frames and
   the HUD; there is no tree, no body, no world in this window.
@@ -173,6 +183,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   move a void does not entail is named here.
 
 ### Slot 17 · The fall to black · reference f1908–1944 · ours f2048–2208
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 17; [`choices.md`](choices.md) · C16; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C16, K13, K14.
 
 - **Family.** **Void**: no set at all. The reference's disc turns from top-down to side view
   and smears past; after the dive the frame is black with a thin beam.
@@ -192,17 +203,19 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   · Void). The fall is a dive, not a fade ([`constraints.md`](constraints.md) · K7).
 
 ### Slot 18 · Navier–Stokes · reference f1944–2370 · ours f2208–2432
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 18; [`choices.md`](choices.md) · C17; [`constraints.md`](constraints.md) · K13, K14, K16; [`rationale.md`](rationale.md) · C17, K13, K14, K16.
 
 - **Family.** Four sets in one node, handed off without a cut:
   1. **Flat station** — the typed equation, flat ink on `void`.
   2. **Volume** (instanced field) — the particle cloud, two lobes drifting.
   3. **Volume** (orb) — the condensed glowing core, then the radial burst.
-  4. **World-style field** — the rising terrain, instanced cubes in `dust` and `wire` tones,
-     no world token.
+  4. **Volume** (instanced field, terrain) — the rising terrain, instanced cubes in `dust` and
+     `wire` tones; it carries the world's look without the World family's ground plane or
+     horizon, and no world token.
 - **What stands.** A typed equation in the one face; glyphs that scatter into particles; a
   cloud that contracts to an orb; an orb that whites out and bursts radially; terrain that
   rises below. The head is a thin red line through the scene. No model label beside the beam,
-  no proof-complete line, no goal readout (`choices.md` · C25).
+  no proof-complete line, no goal readout ([`choices.md`](choices.md) · C17).
 - **Support · ground · void.** The first three states float over `void`; the terrain rises from
   below in the last state and is the only ground the node builds.
 - **Extent at the holds** (`frames.csv`):
