@@ -48,6 +48,13 @@ one batch: the dash that leaves slot 2 is the arrival of slot 3
 ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 2–3, *joins*; [`constraints.md`](constraints.md)
 K10; T11).
 
+Two of the stage's shapes are its own. The boom is a ring of the head's light — a thin annulus, as
+wide as the frame when it leaves, its lines reading as striations, the spokes it drags outside it —
+so the crash arrives as a wall crossing the picture and not as a ring that blinks. And the air thins
+about whatever a frame is showing: the stars nearest a device carry a share only of their light, a
+cosine bell with no rim, so the subject reads against fewer of them and the field keeps its density
+at the frame's edges ([`choices.md`](choices.md) · C75, C76).
+
 The stage's look is the film's first built look: no world tokens, no landscape; lit solids in
 the void; `paper`, `wire`, `ember`, with `panel` and `void` as grounds; two colours are the
 devices' own — `amber`, a failed guess, and `smoke`, the board's light squares and the

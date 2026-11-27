@@ -121,10 +121,13 @@
               origin.y + (up.y * Math.cos(angle) + depth.y * Math.sin(angle)) * r,
               origin.z + (up.z * Math.cos(angle) + depth.z * Math.sin(angle)) * r,
             );
-          const centre = project(origin.x, origin.y, origin.z);
-          if (Math.hypot(at(radius, 0).x - centre.x, at(radius, 0).y - centre.y) > REACH) return;
-          if (flash > 0) drawGlow(centre.x, centre.y, 240 + 260 * flash, 0.9 * flash);
-          ctx.lineWidth = 4;
+          // The projector hands back one object per call, so the centre is read off before the rim
+          // point takes it: the flash belongs to the head, not to the rim the front is tested on.
+          const { x: centreX, y: centreY } = project(origin.x, origin.y, origin.z);
+          const rim = at(radius, 0);
+          if (Math.hypot(rim.x - centreX, rim.y - centreY) > REACH) return;
+          if (flash > 0) drawGlow(centreX, centreY, 140 + 160 * flash, 0.8 * flash);
+          ctx.lineWidth = 2.5;
           for (const { scale, alpha } of rings) {
             ctx.strokeStyle = rgba(PALETTE.ember, alpha);
             ctx.beginPath();
@@ -137,12 +140,13 @@
           }
           ctx.lineWidth = 2;
           for (const { angle, length, alpha } of spokes) {
-            const from = at(radius * 0.97, angle);
-            const to = at(radius * (1 + length), angle);
+            // Each call takes the projector's one object, so both ends are read before the next one.
+            const { x: fromX, y: fromY } = at(radius * 1.02, angle);
+            const { x: toX, y: toY } = at(radius * (1 + length), angle);
             ctx.strokeStyle = rgba(PALETTE.paper, alpha);
             ctx.beginPath();
-            ctx.moveTo(from.x, from.y);
-            ctx.lineTo(to.x, to.y);
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
             ctx.stroke();
           }
         }

@@ -3,8 +3,8 @@
 // of focus — soft discs. A star is drawn between where the camera's exposure opened and where it
 // closed, so its trail is the camera's own speed at that star: a dot in a hold, long and near in a
 // ride or a pull. Their places are laid out once by a seeded generator; nothing here reads a clock.
-import { FILM } from "/film/timing.js";
-import { LENS, skyBox } from "./camera.js";
+import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
+import { LENS, PIXEL, skyBox } from "./camera.js";
 import { PALETTE, rgba } from "./tokens.js";
 
 // A band: its range of depth behind the plane, how many stars a unit of its plane carries, and the
@@ -34,6 +34,18 @@ const TWINKLE = {
   rate: [0.55, 1.7],
   alpha: [0.1, 0.4],
 };
+// The air around what a frame is showing: a device stands in the sky through its node's hold, and the
+// stars inside its silhouette read as dust on its face. A clearing is the void's own — a soft ellipse
+// of the picture's pixels about the device's centre, the air thinned to `least` at its middle and full
+// again at its rim: no light added, none taken from the subject (stage2/C76). The shape is keyed by
+// slot as the devices are authored: the Perceptron's slab is 78 px above the head's park, Deep Blue's
+// board 149 px above it and a little to its right.
+const CLEARING = {
+  s02: { up: 78, right: 0, rx: 500, ry: 380, least: 0.12 },
+  s03: { up: 149, right: -18, rx: 620, ry: 470, least: 0.12 },
+};
+const CLEAR_IN = 8; // frames the clearing opens over, from the arrival
+const CLEAR_OUT = 4; // frames it closes over, into the dash that leaves
 // The exposure, in seconds: the look's middle tier, 0.43 of a frame (frame.md · Motion look). The
 // camera's pose is continuous from frame to frame — every move leaves where the last came to rest —
 // so an exposure may cross a frame's edge.
@@ -54,6 +66,64 @@ function windowAt(rig, t, depth) {
     x1: position.x + (target.x - position.x) * reach + half,
     y1: position.y + (target.y - position.y) * reach + half,
   };
+}
+
+// Where a frame's subject stands on the film, and how much sky it clears: the centre is a point of the
+// station's frame — the device's own place above the head's park — so it is projected through the same
+// pose as the stars, and its radii are pixels of that frame, which grow with the magnification as the
+// device does. The clearing opens from the arrival and closes over the first frames of the dash that
+// leaves, while the device is still the thing the camera is drawing back from.
+function clearingOf(sky, t, project) {
+  const frame = frameOf(t);
+  const node = nodeAtFrame(frame);
+  const since = node.change ? frame - node.change.arrive : 0;
+  const leaving = since < 0;
+  const shape = leaving
+    ? NODES[node.slot - 1] && CLEARING[NODES[node.slot - 1].id]
+    : CLEARING[node.id];
+  if (!shape) return null;
+  const open = leaving
+    ? Math.max(0, 1 - (frame - node.f0) / CLEAR_OUT)
+    : Math.min(1, since / CLEAR_IN);
+  if (open <= 0) return null;
+  const station = sky.rig.stationFrameAt(t);
+  const e = station.basis.elements;
+  const x = station.origin.x + e[0] * shape.right * PIXEL + e[4] * shape.up * PIXEL;
+  const y = station.origin.y + e[1] * shape.right * PIXEL + e[5] * shape.up * PIXEL;
+  const z = station.origin.z + e[2] * shape.right * PIXEL + e[6] * shape.up * PIXEL;
+  const centre = project(x, y, z, {});
+  if (!centre.front) return null;
+  const zoom = sky.rig.moveAt(t).zoom;
+  return {
+    x: centre.x,
+    y: centre.y,
+    rx: shape.rx * zoom,
+    ry: shape.ry * zoom,
+    least: shape.least,
+    open,
+  };
+}
+
+// A clearing's veil: a disc whose alpha is a cosine bell — `dim` at its middle, nothing at its rim, so
+// no line shows where the air stops being thin. Baked at 64 px and drawn scaled, cached by its
+// strength: the clearing opens over eight frames and a hold makes one or two of them.
+const VEILS = new Map();
+function veilOf(dim) {
+  const key = Math.max(0, Math.min(32, Math.round(dim * 32)));
+  let veil = VEILS.get(key);
+  if (veil) return veil;
+  veil = document.createElement("canvas");
+  veil.width = veil.height = 64;
+  const ctx = veil.getContext("2d");
+  const bell = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  for (let i = 0; i <= 10; i++) {
+    const r = i / 10;
+    bell.addColorStop(r, `rgba(0, 0, 0, ${(key / 32) * (0.5 + 0.5 * Math.cos(Math.PI * r))})`);
+  }
+  ctx.fillStyle = bell;
+  ctx.fillRect(0, 0, 64, 64);
+  VEILS.set(key, veil);
+  return veil;
 }
 
 function disc() {
@@ -211,6 +281,22 @@ export function drawSky(ctx, sky, t) {
     ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x));
     ctx.drawImage(sky.sprite, -star.r, -star.r, moved + 2 * star.r, 2 * star.r);
     ctx.restore();
+  }
+  // The air thins where the frame is showing something: the sky's ink is taken away over the device
+  // and its neighbourhood, so the field reads sparser about the subject and the subject reads. It is
+  // a cosine bell, not a plate with a rim — the ink goes at the middle and comes back at the edge with
+  // no line where it stops, and the frame's corners keep their stars.
+  const clearing = clearingOf(sky, t, now);
+  if (clearing) {
+    const { x, y, rx, ry, least, open } = clearing;
+    const dim = (1 - least) * open;
+    // The bell is baked at its own size and drawn scaled: a radial gradient used through a scale is
+    // painted in the space it was made in and comes out empty, so the veil is a sprite, cached by its
+    // strength — one 64 px disc, its alpha a cosine from the middle to the rim.
+    const veil = veilOf(dim);
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.globalAlpha = 1;
+    ctx.drawImage(veil, x - rx, y - ry, 2 * rx, 2 * ry);
   }
   ctx.globalCompositeOperation = "source-over";
   ctx.globalAlpha = 1;

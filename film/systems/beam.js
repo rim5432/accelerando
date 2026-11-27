@@ -8,12 +8,12 @@ import { journeyAt } from "./journey.js";
 
 const FLICKER = [0.3, 1.5, 5.4, 3.8, 2.4, 1.4, 1]; // of the head's light, a frame each, from the burst's window: a blink, a flare, its afterlight
 const BOOM = 2; // frames after the window opens that the shockwave leaves the head
-const RINGS = 16; // the shockwave's band, its back at BAND of its front
-const BAND = 0.36;
+const RINGS = 30; // the shockwave's band, its back at BAND of its front
+const BAND = 0.88;
 const LEAN = (14 * Math.PI) / 180; // of the ellipse's long axis from the picture's upright: a shockwave, not a coil
-const LIFE = 6; // frames the band is drawn for: long enough to cross the frame at a stand on the head
-const SPEED = [0.19, 0.62, 1.5]; // world units: the front's radius is the first, plus the second times the age in frames to the third
-const YAW = (26 * Math.PI) / 180; // the rings are turned from the camera by this: seen nearly facing it
+const LIFE = 3; // frames the band is drawn for: long enough to cross the frame at a stand on the head
+const SPEED = [0.78, 0.4, 1.35]; // world units: the front's radius is the first, plus the second times the age in frames to the third
+const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse two-thirds wide
 const TRAIL = 0.2; // s of the head's path the trail covers
 const SAMPLES = 10;
 const WAKE = 6; // frames the trail takes to fade once the head has stopped
@@ -31,9 +31,10 @@ export function makeBeam(rig) {
   }
 
   // The shockwave: a ring upright in the picture of the boom, turned YAW from the camera, so it is
-  // seen as an ellipse three-quarters wide. Its rings leave the head at once, the front farthest, and
-  // the band opens as it goes, faster each frame; it stays where it was emitted while the camera
-  // travels on, and the caller projects it as it stands.
+  // seen as an ellipse three-quarters wide. Its rings are a thin annulus at the front, the ones behind
+  // the front within an eighth of it — a wire brush's edge, not rings across the whole disc — and the
+  // front leaves the head already at the frame's size, faster each frame; it stays where it was
+  // emitted while the camera travels on, and the caller projects it as it stands.
   function burstAt(t) {
     if (!burst) return null;
     const age = t * FILM.fps - burst.f0 - BOOM;
@@ -46,8 +47,8 @@ export function makeBeam(rig) {
     const depth = sight.multiplyScalar(Math.sin(YAW)).addScaledVector(across, Math.cos(YAW));
     const radius = SPEED[0] + SPEED[1] * age ** SPEED[2];
     const rings = Array.from({ length: RINGS }, (_, i) => i / (RINGS - 1)).map((k) => ({
-      scale: 1 - (1 - BAND) * k * Math.min(age, 1), // the band opens as it goes: a ring at its birth
-      alpha: 0.8 * (0.45 + 0.55 * k) * (1 - 0.4 * (age / LIFE)), // and thins as it leaves
+      scale: 1 - (1 - BAND) * k, // a thin annulus at the front, not rings across the whole disc: a shockwave at its own edge
+      alpha: 0.78 * (0.45 + 0.55 * k) * (1 - 0.45 * (age / LIFE)), // and thins as it leaves
     }));
     // The flash at the head for the first frames, and the spokes the front throws as it leaves: a
     // shockwave is read by its burst of light and the lines it drags, not by the ring alone.
@@ -55,7 +56,7 @@ export function makeBeam(rig) {
     const spokes = Array.from({ length: 22 }, (_, i) => ({
       angle: (i / 22) * 2 * Math.PI + (i % 2 ? 0.045 : 0),
       length: 0.24 + 0.34 * (((i * 7) % 13) / 12),
-      alpha: 0.4 * (1 - 0.55 * (age / LIFE)),
+      alpha: 0.3 * (1 - 0.55 * (age / LIFE)),
     }));
     const turn = [
       pose.up.clone().multiplyScalar(Math.cos(LEAN)).addScaledVector(depth, Math.sin(LEAN)),
