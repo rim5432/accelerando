@@ -5,6 +5,10 @@
 > speeds, anchors and transitions, and why the set entails it. It decides nothing: a move is
 > admitted in [`choices.md`](choices.md). Grammar and bands:
 > [`stage1/design/camera.md`](../../stage1/design/camera.md), cited and not restated.
+>
+> **Reads.** Plan: [`plan.md`](plan.md) · T1.6, T2.5, T3.5, T4.7, T5.5. Admitted:
+> [`choices.md`](choices.md) · C8. Bound: [`constraints.md`](constraints.md) · K14, K15, K16.
+> Why: [`rationale.md`](rationale.md) · C8, K14–K16.
 
 Speeds are content speeds at the frame centre, capture pixels of the 480 × 852 frame; ours is
 ×2.25 in 1080 × 1920. Means over the passing frames, a peak in brackets where a spike hides
@@ -22,6 +26,8 @@ dive, with the two-second dead hold between them (`stage1/design/camera.md` · *
 it is allowed*). One path crosses the seam; there is no cut.
 
 ## Slot 0 · Opening world · 2026 · 0.000–2.133
+
+**Reads.** Plan T1.6; choice C10; constraints K14, K15, K16, K18; rationale C10, K14–K16, K18.
 
 ### The shot list
 
@@ -41,13 +47,29 @@ pull-back).
 
 ### Why this move, and not another
 
-The ground plane is the only set with a distance to travel *over* (`space.md` · Slot 0, *What it
+The ground plane is the only set with a distance to travel *over* ([`space.md`](space.md) · Slot 0, *What it
 affords*; grammar *World*): parallax is free, so the glide at player height supplies the scale
 the film otherwise lacks. A frontal hold would leave the terrain as a texture with no travel in
 it; a lift would read as leaving before the world has stood. The drop back turns the place into
 a disc on the line — the steep part of the curve, shown before it is named
 ([`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 5). Ours takes the
-same two phases from `timing.js` `s00` arrival f0 to its leave f64.
+same two phases from [`film/timing.js`](../../../film/timing.js) `s00` arrival f0 to its leave f64.
+
+### The path curve
+
+- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
+- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent at the s = 1 end; roll +1.72°.
+- **Poses.** The module as it stands holds one point (*computed*): start f0, arrive f18, mid f32, end f63 — position (155.7093, 242.2969, 14.7161), target (159.9776, 240.7469, 0.0), up (−0.03, 0.9995, 0), zoom 1, d 15.4008 u. The fly-through, the drop back and the pull-back leave are *designed*: their poses are not yet posed by the module; the block names the move, the direction and the order, and invents no track or dolly number (debt C17).
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset held in screen pixels; the track follows the head along the curve through the dash law; the rig's ease is the module's, not this page's.
+- **d(t), v(t), a(t).** d = 15.4008/zoom; at the held point d 15.4008 u, v 0, a 0 — no speed in the hold. The designed phases' d, v, a wait on the pose function.
+- **Curvature.** κ_c(s = 1) = 0.0002 u⁻¹ (a 4,340-unit radius); the dolly term is zero at zoom 1, so κ(t) = 0 in the held point.
+- **Length.** Track arc 0 u plus dolly 0 u = 0 u over the held window (*computed* at the module as it stands); the designed glide and pull-back leave's length is not yet posed.
+- **Screen.** 180 px/unit at the station's depth (179.9·zoom); the %/s and °/s are the shot list's screen figures, not a second speed column. A point 6 u behind the station reads at 0.72 of the station's scale.
+- **Smooth / broken.** The held point is smooth; the module's phase breaks at f2, 16, 22, 27, 32 (*computed at the module as it stands*; module easing counts, not design values).
+- **Measured, computed, designed.** The reference's side is screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f0–45 ok 6/45, f45–57 ok 1/13, f57–66 ok 3/10): a 3-D reference path is not recoverable. Ours: the held pose computed from the rig; the three phases designed, owed to C17.
+- **What the set pays for.** The World family affords a fly-through along its own axis ([`space.md`](space.md) · Slot 0).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 0. Proof: [`evidence.md`](evidence.md) · row 0. Rig: stage1 `camera.md` · *The rig*. Decided by C10, C16; bound by K14, K15, K16, K21; reasons: [`rationale.md`](rationale.md) · C10, C16, K14–K16, K21.
+- **Seam clause.** This held pose is the landing pose of slot 21's path; the two sides are the same function of time (K2), not two paths that meet.
 
 ### The leave
 
@@ -56,6 +78,8 @@ measurable; the head is absent until 2.4 (`reference/08_notes/camera.md` § 3, g
 1.9–2.4). The black hands to slot 1.
 
 ## Slot 1 · Rewind · 2026 → 1950 · 2.133–3.733
+
+**Reads.** Plan T2.5; choice C11; constraints K14, K15, K16, K18; rationale C11, K14–K16, K18.
 
 ### The shot list
 
@@ -74,10 +98,25 @@ frames, and the ledger carries that split.
 
 ### Why this move, and not another
 
-With no set in frame, only the rate of change reads (`space.md` · Slot 1, *What it affords*;
+With no set in frame, only the rate of change reads ([`space.md`](space.md) · Slot 1, *What it affords*;
 grammar *Void*). The hold keeps the odometer's place while the year rolls; the pull-back that
 precedes it is what turns the world into an object. A lateral glide would slide a set that is not
 there; a second pull-back inside the hold would compete with the year.
+
+### The path curve
+
+- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
+- **Station.** P(s = 0.0000) = (0.0, 0.0, 0); tangent at the origin; roll runs +1.72° → −19.98°.
+- **Poses.** *Computed* at the module as it stands: start f64 hold — position (159.1419, 240.4594, 2.9432), target (159.9955, 240.1494, 0.0), up (−0.03, 0.9995, 0), zoom 5, d 3.0802 u; arrive f80 hold — position (−0.6274, 0.7442, 2.9432), target (0.0511, 0.1404, 0.0), up (0.3417, 0.9398, 0), zoom 5, d 3.0802 u; mid f88 and end f111 hold at the arrival pose.
+- **Rule.** The track follows the head backwards along the whole curve through the dash law; the dolly runs along the station's ray; the aim's offset is held in screen pixels; zoom 5 at the hold; ease per the rig's draw-back.
+- **d(t), v(t), a(t).** d = 15.4008/zoom = 3.0802 u at zoom 5; arrival v 194.744 u/s (the track term: tangent × ṡ), a 23,369.26 u/s² arrival pulse; hold v 0, a 0.
+- **Curvature.** κ_c(s = 0) ≈ 0; the fixed-zoom hold adds no dolly term; κ = 0 in the hold, curvature only at the arrival pulse.
+- **Length.** Track arc 357.0 u plus dolly 12.3 u = 369.3 u over the window, ≈ 222 u/s — the film's longest path, the whole curve backwards (*computed* geometry; the peaks depend on the module's easing counts).
+- **Screen.** 899 px/unit at the hold (179.9·5); the screen %/s and °/s read in the shot list; parallax is the depth separation behind the station.
+- **Smooth / broken.** Phase breaks at f66, 80, 86, 91, 96 (*computed at the module as it stands*): position continuous, speed not at the phase joins.
+- **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f57–66 ok 3/10; f66–105 ok 14/40); a 3-D reference path is not recoverable. Ours posed from the rig; the head and odometer carry the hold while the camera holds.
+- **What the set pays for.** The Void affords a pull-back to the whole ([`space.md`](space.md) · Slot 1).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 1. Proof: [`evidence.md`](evidence.md) · row 1. Rig: stage1 `camera.md` · *The rig*. Decided by C11, C16; bound by K14, K15, K16, K21; reasons: [`rationale.md`](rationale.md) · C11, C16, K14–K16, K21.
 
 ### The leave
 
@@ -89,11 +128,13 @@ close burst on the head at the origin is owed to this stage and stands in for it
 
 ## Slot 19 · The credit · 2026.09.27 · 81.067–84.267
 
+**Reads.** Plan T3.5; choice C12; constraints K14, K15, K16, K18; rationale C12, K14–K16, K18.
+
 ### The shot list
 
 | State | Frames | Time (s) | Content x, y (px/s) | Zoom (%/s) | Roll (°/s) | Anchor | Reveals · hides |
 |---|---|---|---|---|---|---|---|
-| climb | f2370–2436 | 79.000–81.200 (ref 78.4–81.2) | −60, +325 (peak 687) | +42 (×3.3; peak +82) | +1 | head descends steadily at 237 px/s to (101, 443) | terrain drops out below by 79.6; the label sits beside the head |
+| climb (lift/drop along the line) | f2370–2436 | 79.000–81.200 (ref 78.4–81.2) | −60, +325 (peak 687) | +42 (×3.3; peak +82) | +1 | head descends steadily at 237 px/s to (101, 443) | terrain drops out below by 79.6; the label sits beside the head |
 | hold | f2437–2449 | 81.233–81.633 (ref 81.2–81.6) | 0, +5 | 0 | 0 | head parked at (101, 443) | the two lines hold |
 | pull-back | f2450–2468 | 81.667–82.267 (ref 81.6–82.3) | +165, −67 | −52 | +1 | head slides to (237, 427) | the line carried toward the curve |
 
@@ -101,11 +142,26 @@ Fit note: climb `ok` 84/85; hold and pull-back `ok` 34/34.
 
 ### Why this move, and not another
 
-The head's own label is the station's point (`space.md` · Slot 19, *What it affords*), so the
+The head's own label is the station's point ([`space.md`](space.md) · Slot 19, *What it affords*), so the
 climb rides the line the film has ridden and signs it from below; the head descends to its label
 rather than the device drawing one. The hold lets the two lines be read; the pull-back is the
 first move toward the whole curve. A frontal push would enlarge a label that is already the
 HUD's own face.
+
+### The path curve
+
+- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
+- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent at the s = 1 end; roll +1.72°.
+- **Poses.** The module as it stands holds one point (*computed*): start f2432, arrive f2448, mid f2480, end f2527 — position (155.7093, 242.2969, 14.7161), target (159.9776, 240.7469, 0.0), up (−0.03, 0.9995, 0), zoom 1, d 15.4008 u. The climb up the line, the hold and the pull-back are *designed*: their poses are not yet posed; direction and order are named, no track or dolly number is invented (debt C18).
+- **Rule.** Track along the line the head rides; dolly on the station's ray; the aim's offset held in screen pixels; the climb rides the head's station point.
+- **d(t), v(t), a(t).** Held point: d 15.4008 u, v 0, a 0; the climb's and pull-back's terms wait on the pose function.
+- **Curvature.** κ_c(s = 1) = 0.0002 u⁻¹ (a 4,340-unit radius); the dolly term is zero at zoom 1; κ = 0 in the held point.
+- **Length.** Track arc 0 u plus dolly 0 u today; the designed climb's arc and pull-back dolly are not yet posed.
+- **Screen.** 180 px/unit at the station's depth; the screen speeds read in the shot list, not here.
+- **Smooth / broken.** Module breaks at f2434, 2448, 2454, 2459, 2464 (*computed at the module as it stands*; easing counts, not design values).
+- **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f2352–2436 ok 84/85; f2436–2469 ok 34/34); a 3-D reference path is not recoverable. The held pose is computed; the climb, hold and pull-back are designed, owed to C18.
+- **What the set pays for.** The Void, with the head's own label as the station point ([`space.md`](space.md) · Slot 19).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 19. Proof: [`evidence.md`](evidence.md) · row 19. Rig: stage1 `camera.md` · *The rig*. Decided by C12, C16; bound by K14, K15, K16, K21; reasons: [`rationale.md`](rationale.md) · C12, C16, K14–K16, K21.
 
 ### The leave
 
@@ -115,6 +171,8 @@ stretch 51). The credit lines and the year fade into the reveal's first frames; 
 `HUD_EXIT` f2528–2549 in `film/timing.js`.
 
 ## Slot 20 · The reveal · no date · 84.267–89.600
+
+**Reads.** Plan T4.7; choice C13; constraints K14, K15, K16, K18; rationale C13, K14–K16, K18.
 
 ### The shot list
 
@@ -134,20 +192,37 @@ peak **×0.052**, easing to ×0.69; the dead hold is **two seconds** (86.3–88.
 
 ### Why this move, and not another
 
-The curve is the only object in the void (`space.md` · Slot 20, *What it affords*), so pulling
+The curve is the only object in the void ([`space.md`](space.md) · Slot 20, *What it affords*), so pulling
 back to show it whole is the one move that reads the argument as a shape; the head's last park
 is the fixed point the shrink holds to. The turn from edge-on to face-on runs late in the pull,
 so place, angle and glow carry across the instant (`K5`). The dead hold lets the graph be read;
 any travel in it would compete with the stillness the claim needs. A frontal hold on the line
 would never show it as a curve.
 
+### The path curve
+
+- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
+- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent at the s = 1 end; roll +1.72°.
+- **Poses.** The module as it stands holds one point (*computed*): start f2528, arrive f2544, mid f2608, end f2687 — the same held pose as slot 0. The pull-back to the whole, the warp across and the dead hold are *designed*; the dive start is booked to slot 21. Their poses are not yet posed; move, direction and order are named, no dolly number is invented (debt C19).
+- **Rule.** Pull-back dolly along the station's ray, the rig's cubic-out draw-back from the crash; the warp is the track between stations; the aim's offset held in screen pixels.
+- **d(t), v(t), a(t).** Held d 15.4008 u, v 0, a 0; the pull-back's and warp's terms wait on the pose function.
+- **Curvature.** κ_c(s = 1) = 0.0002 u⁻¹ (a 4,340-unit radius); the dolly term is zero at zoom 1; κ = 0 in the held point.
+- **Length.** Track arc 0 u plus dolly 0 u today; the designed pull-back dolly and warp arc are not yet posed.
+- **Screen.** 180 px/unit held; the widest reading the pull-back reaches is the shot list's ×0.052 peak easing to ×0.69; the screen %/s read in the list, not here.
+- **Smooth / broken.** Module breaks at f2530, 2544, 2550, 2555, 2560 (*computed at the module as it stands*; easing counts, not design values).
+- **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f2469–2517 ok 47/49; f2517–2589 ok 62/73; f2589–2649 ok 61/61); a 3-D reference path is not recoverable. The held pose is computed; the pull-back and warp are designed, owed to C19.
+- **What the set pays for.** The curve in the Void: pulling back to show it whole ([`space.md`](space.md) · Slot 20).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 20. Proof: [`evidence.md`](evidence.md) · row 20. Rig: stage1 `camera.md` · *The rig*. Decided by C13, C16; bound by K6, K7, K11, K13, K14, K15, K16, K21; reasons: [`rationale.md`](rationale.md) · C13, C16, K6, K7, K11, K13–K16, K21.
+
 ### The leave
 
 The dive begins at 88.4, inside the reference's reveal window; our split books its build to slot
-21 (`plan.md` · T5.1). The head does not return after 85.7
+21 ([`plan.md`](plan.md) · T5.1). The head does not return after 85.7
 ([`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 4).
 
 ## Slot 21 · The loop · no date · 89.600–91.300
+
+**Reads.** Plan T5.5; choice C14; constraints K14, K15, K16, K18; rationale C14, K14–K16, K18.
 
 ### The shot list
 
@@ -163,11 +238,27 @@ Fit note: dive `ok` 38/61; level-out `ok` 11/26. The dive's zoom rate doubles ev
 
 ### Why this move, and not another
 
-The loop needs a landing, not a cut (`space.md` · Slot 21, *What it affords*; grammar rule 7):
+The loop needs a landing, not a cut ([`space.md`](space.md) · Slot 21, *What it affords*; grammar rule 7):
 the dive commits to the last node, and the level-out decelerates into the opening's own glide. A
 cut back to frame 0 would advertise the loop; a stop at the level-out would read as a freeze. The
 seam is one path's pose on both sides (`K2`); the reference's step in speed is kept as the
 capture's own defect, and ours is taken continuous in position and in speed (`C3`, `K3`).
+
+### The path curve
+
+- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
+- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent at the s = 1 end; roll +1.72°.
+- **Poses.** The module as it stands holds one point (*computed*): start f2688, arrive f2704, mid f2713, end f2738 — the same held pose as slot 0. The dive and the level-out are *designed*; the dive's dolly law is the rig's squared log-space dolly — it leaves the wide at rest and is fastest on the crash frame. Their poses are not yet posed; move, direction and order are named, no track or dolly number is invented (debt C20).
+- **Rule.** Track to the last node; log-space dolly; the aim's offset held in screen pixels; the level-out decelerates into the opening glide.
+- **d(t), v(t), a(t).** Held d 15.4008 u, v 0, a 0; the dive's and level-out's terms wait on the pose function.
+- **Curvature.** κ_c(s = 1) = 0.0002 u⁻¹ (a 4,340-unit radius); the dolly term is zero at zoom 1; κ = 0 in the held point.
+- **Length.** Track arc 0 u plus dolly 0 u today; the dive's track and dolly are not yet posed.
+- **Screen.** 180 px/unit held; the dive's crash scale is the shot list's ×57 compound; the screen speeds read in the list, not here.
+- **Smooth / broken.** Module breaks at f2690, 2704, 2710, 2715, 2720 (*computed at the module as it stands*; easing counts, not design values).
+- **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f2652–2712 ok 38/61; f2712–2738 ok 11/27); a 3-D reference path is not recoverable. The held pose is computed; the dive and level-out are designed, owed to C20.
+- **What the set pays for.** The World island: a dive to the last node, then the level-out to the stand ([`space.md`](space.md) · Slot 21).
+- **Seam clause.** The end pose here equals slot 0's start pose: one path's pose on both sides (K2). The measured drift is the [`reference/03_motion/stars.csv`](../../../reference/03_motion/stars.csv) seam reading in [`evidence.md`](evidence.md) · seam — a star-drift reading, not a camera fit.
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 21. Proof: [`evidence.md`](evidence.md) · row 21, seam. Rig: stage1 `camera.md` · *The rig*. Decided by C14, C16; bound by K2, K3, K4, K13, K14, K15, K16, K21; reasons: [`rationale.md`](rationale.md) · C14, C16, K2, K3, K4, K13–K16, K21.
 
 ### The leave
 

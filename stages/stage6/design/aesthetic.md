@@ -5,7 +5,7 @@
 This is the look page of stage 6, beside [`plan.md`](plan.md),
 [`choices.md`](choices.md), [`rationale.md`](rationale.md) and
 [`constraints.md`](constraints.md). It decides nothing by itself: a decision it
-names is a row in `choices.md`; `C6` is the row that admits the page. What stands
+names is a row in [`choices.md`](choices.md); `C6` is the row that admits the page. What stands
 in each slot is read in [`space.md`](space.md); where the camera stands and how it
 moves, in [`camera.md`](camera.md); the measured check against the original, in
 [`evidence.md`](evidence.md). The five scenes here are read against
@@ -23,6 +23,11 @@ This page carries expression only: no set dimension, no camera magnitude, no
 value. Extents and geometry are [`space.md`](space.md); speeds, zoom, roll and
 focus are [`camera.md`](camera.md); the measured numbers against the original are
 [`evidence.md`](evidence.md).
+
+**Reads.** Plan: [`plan.md`](plan.md) · T1.1–T1.4, T2.1–T2.3, T3.1–T3.3,
+T4.1–T4.5, T5.1–T5.3. Admitted: [`choices.md`](choices.md) · C6. Bound:
+[`constraints.md`](constraints.md) · K12. Why: [`rationale.md`](rationale.md) ·
+C6, K12.
 
 ## The stage
 
@@ -65,7 +70,7 @@ Frame 0, device). Its tokens are the four world tokens — `leaf`, `loam`, `wate
 nowhere else; the history nodes are built things in space, not landscape
 (*Palette*). The sky is still throughout the slot. The line under the disc is the
 beam's own line, `beam-pink` at rest. What hangs below is the design's answer,
-settled in this block: the strata cone (`choices.md` · C4; `K9`). What is
+settled in this block: the strata cone ([`choices.md`](choices.md) · C4; `K9`). What is
 withheld: no horizon reading, no device, no second colour. The set and its depth
 are in [`space.md`](space.md) · Slot 0.
 
@@ -482,7 +487,7 @@ What this act has not settled, and the row that owns each debt:
 | What stands in each slot | [`space.md`](space.md) · Slots 0, 1, 19, 20, 21 |
 | Where the camera stands and how it moves | [`camera.md`](camera.md) · Slots 0, 1, 19, 20, 21 |
 | The measured check against the original | [`evidence.md`](evidence.md) · ledger, seam row |
-| The build and its debts | [`plan.md`](plan.md) · T1–T5; [`choices.md`](choices.md) · C1–C14; [`constraints.md`](constraints.md) · K1–K18; [`rationale.md`](rationale.md) |
+| The build and its debts | [`plan.md`](plan.md) · T1–T5; [`choices.md`](choices.md) · C1–C15; [`constraints.md`](constraints.md) · K1–K20; [`rationale.md`](rationale.md) |
 | The film-wide look | [`frame.md`](../../../frame.md) · *Palette*, *Light*, *Materials*, *Type*, *Motion look*, gates |
 | The film's argument and grid | [`BRIEF.md`](../../../BRIEF.md) · *Intent*, *Customizations* |
 | The reference's reading | [`reference/11_aesthetics/imagery/readings.md`](../../../reference/11_aesthetics/imagery/readings.md) · § 0, 1, 19–21; [`imagery/scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) · nodes 0, 1, 19–21; [`correspondence.md`](../../../reference/11_aesthetics/correspondence.md) · nodes 0, 1, 19–21 (arrangement only) |

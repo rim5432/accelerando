@@ -22,7 +22,8 @@ one batch: frames 0–112 and 2432–2739, 13.966 s
 
 What stands in each slot is read in [`space.md`](space.md); where the camera stands and how it
 moves, in [`camera.md`](camera.md); the measured check against the original, in
-[`evidence.md`](evidence.md). The three pages decide no value: the decisions are this file's and
+[`evidence.md`](evidence.md); the look's expression, in [`aesthetic.md`](aesthetic.md). The plan
+cites these pages and restates none of their values; the decisions are this file's and
 [`choices.md`](choices.md)'s.
 
 **Takes from** every act, for each node's place on the curve; the voxel world (`stage5/K10`); and
@@ -39,6 +40,20 @@ the curve as an object: `K10`, `K11` of [`constraints.md`](constraints.md).
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - The node's set stands from its first frame; its camera is the one [`camera.md`](camera.md)
   names; its ledger row in [`evidence.md`](evidence.md) is complete.
+- The set the task builds is the one [`space.md`](space.md) names; the look's expression reads
+  [`aesthetic.md`](aesthetic.md) · Slot N.
+
+## Design pages
+
+The stage's explanatory pages, and what each task reads them for. The plan enters through this
+table; no line below restates a value the page owns ([`constraints.md`](constraints.md) · K19, K20).
+
+| Page | What it explains | Tasks that read it | Records that admit and bind it |
+|---|---|---|---|
+| [`space.md`](space.md) | What stands in each slot: family, extent, depth band, support · ground · void, light, what the set affords | T1.5, T2.4, T3.4, T4.6, T5.4 | C7; K13 |
+| [`camera.md`](camera.md) | The shot list per slot: move, path, speed, zoom, roll where named, anchor, transition out; why the set entails it | T1.6, T2.5, T3.5, T4.7, T5.5 | C8; K14, K15, K16 |
+| [`evidence.md`](evidence.md) | The reference check: five ledger rows plus the seam, frames, still, measured row, our side, difference, status | T1.6, T2.5, T3.5, T4.7, T5.3, T5.5 | C9; K18 |
+| [`aesthetic.md`](aesthetic.md) | The expression only: imagery, camera language, content, sound, expression per slot; no dimension and no magnitude | T1.1–T1.4, T2.1–T2.3, T3.1–T3.3, T4.1–T4.5, T5.1–T5.3 | C6; K12 |
 
 ## Staging and camera
 
@@ -75,7 +90,8 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 - **T1.5** The set: the island stands from the slot's first frame, the row in
   [`space.md`](space.md) · Slot 0.
 - **T1.6** The camera: the glide and the drop back are the one move
-  [`camera.md`](camera.md) · Slot 0 names.
+  [`camera.md`](camera.md) · Slot 0 names; its world pose reads
+  [`camera.md`](camera.md) · Slot 0 · *The path curve*.
 
 ### T2 · The rewind
 
@@ -89,7 +105,8 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 - **T2.4** The set: the void holds the odometer, the head and the one reversed slab;
   [`space.md`](space.md) · Slot 1.
 - **T2.5** The camera: the pull-back tail and the black hold are
-  [`camera.md`](camera.md) · Slot 1; the move starts before the node's window.
+  [`camera.md`](camera.md) · Slot 1; the move starts before the node's window; the path
+  reads [`camera.md`](camera.md) · Slot 1 · *The path curve*.
 
 ### T3 · The credit
 
@@ -105,7 +122,8 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 - **T3.4** The set: the beam, the head and the label stand in the void;
   [`space.md`](space.md) · Slot 19.
 - **T3.5** The camera: the climb, the hold and the pull-back are
-  [`camera.md`](camera.md) · Slot 19.
+  [`camera.md`](camera.md) · Slot 19; the path reads
+  [`camera.md`](camera.md) · Slot 19 · *The path curve*.
 
 ### T4 · The reveal
 
@@ -127,7 +145,8 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 - **T4.6** The set: the curve stands as the slot's one object;
   [`space.md`](space.md) · Slot 20.
 - **T4.7** The camera: the pull-back, the warp and the dead hold are
-  [`camera.md`](camera.md) · Slot 20.
+  [`camera.md`](camera.md) · Slot 20; the path reads
+  [`camera.md`](camera.md) · Slot 20 · *The path curve*.
 
 ### T5 · The dive and the loop
 
@@ -143,7 +162,8 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 - **T5.4** The set: the island again, entered through the canopy;
   [`space.md`](space.md) · Slot 21.
 - **T5.5** The camera: the dive and the level-out are one path to the seam;
-  [`camera.md`](camera.md) · Slot 21.
+  [`camera.md`](camera.md) · Slot 21; the path reads
+  [`camera.md`](camera.md) · Slot 21 · *The path curve*.
 
 ### T6 · Hand-off
 
