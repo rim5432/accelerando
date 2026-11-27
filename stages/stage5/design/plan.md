@@ -155,7 +155,8 @@ top measured rung, stated with its assumptions). Seek is 0 on the island, on the
 hills and the tree line sit outside this frame at player height, so its forward parallax comes
 from water and shore — owed to slot 15's camera line at the mount. Also owed: the film's pose
 function and the arrival derivatives (`C23`), the island's world scale, seed and lighting
-(`C24` · T6.1).
+(`C24` · T6.1). The voxel world is now a film-owned device, `film/devices/voxel-world.js`
+(C26); the probe copies remain byte copies until the mount.
 
 ### T2 · Slot 11 · DeepSeek-R1
 
@@ -178,6 +179,8 @@ its outer branches draw out across the pull-back. The hold reads 93.1 % × 76.6 
 leave; the window is rendered at draft (140 f, 4.22 MB); the 24 px blur keeps the fan, the head's
 pool and the lit path's wash; seek is 0. Owed: the head glow, the branch counts and seed, the world
 scale and the exit's streak magnitude to the mount (`C24` · T6.1) and slot 11's camera line.
+The probe window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not the
+film clock's (1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anchor owed before the mount (`C27`).
 
 ### T3 · Slot 12 · IMO 2025
 
@@ -201,7 +204,9 @@ draw-on and the very slow push read in the strip with no roll and no glide, the 
 point throughout; the exit enlarges and flies up-left, no fade; the 24 px blur keeps the figure,
 the stations and the head; seek is 0. Owed: the head glow to the mount (`C24` · T6.1), and the
 letter sprites, label offsets, world scale and the exit's flight magnitude to slot 12's camera
-line.
+line. The probe window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not
+the film clock's (1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anchor owed before the mount
+(`C27`).
 
 ### T4 · Slot 13 · GR00T N1.7
 
@@ -217,7 +222,9 @@ line.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the leave is the parts becoming
   spheres, not a fade.
 
-**Status.** Built, L12–L14. One body, one strand frame: seven parts join in steps and the block closes into lit-solid faces (v1 read as chips and wireframe and is recorded as the reason for v2), 556 body voxels in one InstancedMesh, five draw calls; the hold f1828 reads 42.5 % × 50.0 % of the frame against the Slot 13 band 41.2 % × 51.6 %, and at 24 px the assembled silhouette and the head's frame still read. The exit is seven spheres, a shape change and not a fade. Seek 0/0; `check` 0 errors (two known X3595 gather warnings). Proportion, voxel side and exit morph are stand-ins owed to the mount (`C24` · T6.1).
+**Status.** Built, L12–L14. One body, one strand frame: seven parts join in steps and the block closes into lit-solid faces (v1 read as chips and wireframe and is recorded as the reason for v2), 556 body voxels in one InstancedMesh, five draw calls; the hold f1828 reads 42.5 % × 50.0 % of the frame against the Slot 13 band 41.2 % × 51.6 %, and at 24 px the assembled silhouette and the head's frame still read. The exit is seven spheres, a shape change and not a fade. Seek 0/0; `check` 0 errors (two known X3595 gather warnings). Proportion, voxel side and exit morph are stand-ins owed to the mount (`C24` · T6.1). The probe
+window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not the film clock's
+(1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anchor owed before the mount (`C27`).
 
 ### T5 · Slot 14 · Mythos 5
 
@@ -233,7 +240,9 @@ line.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the exit hands the site's ground to
   slot 15, not a fade.
 
-**Status.** Built, L18–L20. The dust field stands from the first frame and converges on one landing ring; the hold f1939 reads 100.0 % × 66.0 % of the frame on any lit pixel (dense band 76.7 % × 37.4 %) against the Slot 14 band 64.6 % × 74.6 % — width met, the band's height still short, recorded as the void stand-in's exposure and not a system fault. The exit holds ring and ground with no fade; the head's ember is a five-pixel core. Seek 0/0; lint 0/0. Geometry, radii and seed are stand-ins owed to the mount and slot 14's camera line.
+**Status.** Built, L18–L20. The dust field stands from the first frame and converges on one landing ring; the hold f1939 reads 100.0 % × 66.0 % of the frame on any lit pixel (dense band 76.7 % × 37.4 %) against the Slot 14 band 64.6 % × 74.6 % — width met, the band's height still short, recorded as the void stand-in's exposure and not a system fault. The exit holds ring and ground with no fade; the head's ember is a five-pixel core. Seek 0/0; lint 0/0. Geometry, radii and seed are stand-ins owed to the mount and slot 14's camera line. The probe
+window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not the film clock's
+(1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anchor owed before the mount (`C27`).
 
 ### T6 · Slot 15 · One Prompt
 
@@ -281,7 +290,7 @@ line.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the black only inside the gate's
   window; the full-frame proof waits for the mount (`C24`).
 
-**Status.** Built, L27–L29. The four states in one uncut shot: the equation types and stands whole from the first frame (three stacked lines, 87.6 % width; the band's 65.5 % height carries the reference's HUD group, which waits for stage 1's strings), scatters into T1.3's copied cloud (71,584 particles), contracts to an orb that grows to a half-frame white-out (50.8 % × 28.9 % core, 89.8 % × 68.5 % with its halo), bursts, and the terrain rises (94.6 % × 25.1 %, width met and the lower-band height recorded as framing debt). One beam line and one head through all four (`K16`). Six-state seek 0/0; `check` 0 errors; draft window 225 frames, 1080 × 1920, 30 fps. Beat timings, orb radius, terrain profile and world scale are stand-ins owed to the mount and slot 18's camera line.
+**Status.** Built, L24–L26. The void holds only its streaks (240, three token classes, three draw calls) and the head at the origin; the camera holds slot 17's zero-travel pose while three swings roll ±124.62° (the booked +87 °/s exception) and the zoom runs 1.000 → 1.215, eight instants on the swings and one on the hold. The gate's twelve frames read 99.94 % dip with the one exception the design asks for: a 38 × 38 px ember core and its halo at the frame centre — 0.056 % of the picture — so the head's glow under the gate answers `stage2/C17`; the frame before the window reads mean 8.97 and is not black, so the black arrives as one hard step and not a fade (`K7`). Seek 0/0 on both the pre-gate and the gate frame; lint 0/0; `check` clean but for one known edge finding. Streak counts, widths and the head's halo are stand-ins owed to the mount.
 
 ### T9 · Slot 18 · Navier–Stokes
 
@@ -298,7 +307,7 @@ line.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the copy's three states and no
   verdict wait for stage 1's strings at the mount (`C24`).
 
-**Status.** Built, L24–L26. The void holds only its streaks (240, three token classes, three draw calls) and the head at the origin; the camera holds slot 17's zero-travel pose while three swings roll ±124.62° (the booked +87 °/s exception) and the zoom runs 1.000 → 1.215, eight instants on the swings and one on the hold. The gate's twelve frames read 99.94 % dip with the one exception the design asks for: a 38 × 38 px ember core and its halo at the frame centre — 0.056 % of the picture — so the head's glow under the gate answers `stage2/C17`; the frame before the window reads mean 8.97 and is not black, so the black arrives as one hard step and not a fade (`K7`). Seek 0/0 on both the pre-gate and the gate frame; lint 0/0; `check` clean but for one known edge finding. Streak counts, widths and the head's halo are stand-ins owed to the mount.
+**Status.** Built, L27–L29. The four states in one uncut shot: the equation types and stands whole from the first frame (three stacked lines, 87.6 % width; the band's 65.5 % height carries the reference's HUD group, which waits for stage 1's strings), scatters into T1.3's copied cloud (71,584 particles), contracts to an orb that grows to a half-frame white-out (50.8 % × 28.9 % core, 89.8 % × 68.5 % with its halo), bursts, and the terrain rises (94.6 % × 25.1 %, width met and the lower-band height recorded as framing debt). One beam line and one head through all four (`K16`). Six-state seek 0/0; `check` 0 errors; draft window 225 frames, 1080 × 1920, 30 fps. Beat timings, orb radius, terrain profile and world scale are stand-ins owed to the mount and slot 18's camera line.
 
 ## Staging and camera
 
