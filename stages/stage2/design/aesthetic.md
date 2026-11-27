@@ -185,7 +185,11 @@ f5, the pawn that takes it, the rook that takes the queen ([`choices.md`](choice
 **The look.** A lit board in the void, the game's own position standing on the ranks, a white ring
 opening on a square and a grey ring answering for the champion; a map, a terrain, a stage — not a
 collector's table. Each ring sits on a bloom of paper light that opens with it and goes with it, so
-a move leaves the square it lands on lit ([`choices.md`](choices.md) · C74). The set's
+a move leaves the square it lands on lit ([`choices.md`](choices.md) · C74). The camera is the
+second half of that stage: it lands on the board and then travels it — 38 % of the frame's width
+across the near rank over thirty frames while the magnification keeps growing, the board's rim
+arriving at the end — so the hold is a camera taken along a board and not a board looked at
+([`choices.md`](choices.md) · C81). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
 [`camera.md`](camera.md) · Slot 3.
 

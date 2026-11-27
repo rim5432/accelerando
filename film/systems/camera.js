@@ -60,8 +60,10 @@ const FOCUS = { s02: [0, 78] }; // a device's centre from its head, px of the st
 const SLIDE = { right: 160, up: 90 }; // px the head is carried, right and up, by the window's end — a slot with no second change
 // The hold's second change: a set that is given one glides along it after the push has landed — the
 // camera translates, so the near rank and the far rank slide by different amounts, where a drift of
-// the aim would only pan. A slot's numbers are this module's, as its path is (stage2/C68).
-const GLIDE = { s03: { right: 320, up: 46, after: 20, frames: 26 } };
+// the aim would only pan. The glide keeps pushing as it goes (`zoom`), so the board is still growing
+// under the camera through the travel and the second change is a move and not a pause
+// (stage2/C68, C81). A slot's numbers are this module's, as its path is.
+const GLIDE = { s03: { right: 410, up: 66, after: 8, frames: 30, zoom: 0.1 } };
 const ease = (p) => p * p * (3 - 2 * p);
 const within = (p) => ease(Math.min(Math.max(p, 0), 1));
 const out = (p) => 1 - (1 - p) ** 3; // a draw-back: quick out of the crash, settling
@@ -253,6 +255,7 @@ export function makeCameraSystem(THREE) {
       zoom:
         (Z_CRASH + (1 - Z_CRASH) * drawn) *
         (1 + (stand.zoom - 1) * pushed) *
+        (1 + (beat?.zoom ?? 0) * glided) *
         (1 + ((cam.creep ?? 0) / 100) * (Math.max(since - REVEAL - BREATH - held, 0) / FILM.fps)),
       x:
         SWEEP * (1 - drawn) +

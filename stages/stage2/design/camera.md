@@ -167,11 +167,15 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
   - **Breath** (f252–255, 8.333–8.467 s, `BREATH` 4): it stands there, the board seen whole
     (`choices.md` · C68).
   - **Push and slide** (f256–303, 8.467–10.100 s): one named move in two beats. The push
-    commits to the board over its first twenty frames and lands at f276 (×1.42); from
-    f276 the slide carries the picture along the near rank — the camera translated 320 px
-    across the frame and 46 px up over the last twenty-six frames, so the near rank travels
-    further on screen than the far one and the board reads as a plane, not a card — and the
-    head is carried right and up with the content (`choices.md` · C50, C68, C71).
+    commits to the board over its first eight frames and lands at f264 (×1.42); from f264
+    the slide carries the picture along the near rank — the camera translated 410 px
+    across the frame and 66 px up over thirty frames, so the near rank travels further on
+    screen than the far one and the board reads as a plane, not a card — and the head is
+    carried right and up with the content (`choices.md` · C50, C68, C71, C81). The screen
+    travel is 38 % of the frame's width where it was 30 %, and the glide keeps pushing as
+    it goes: ×1.42 → ×1.56 across the same thirty frames, so the board is still growing
+    under the camera while it travels and the second beat is a move, not a pause. It
+    settles at f294, nine frames before the leave.
   - **Leave** (f304, 10.133 s): the head dashes on; the board is left behind on the
     line.
 - **Speed.** The ride runs with the head; the reference push-slide mean travel +72, −41 px/s
@@ -183,7 +187,9 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
   (`choices.md` · C68). The push goes to ×1.42 (`timing.js` s03 `camera.push: 1.42`). This
   is the reference's own measured ceiling, not inside the ×1.4 working bound: it is the
   recorded bend `C65` under `stage1/C67`, reachable only because the bend is on a row. No
-  pull-back inside the node after the push.
+  pull-back inside the node after the push; the glide adds a further tenth
+  (`GLIDE.s03.zoom` 0.1) and ends at ×1.56, which is the same ceiling read as the travel's
+  own growth rather than a second magnification (`choices.md` · C81).
 - **Roll.** No named roll this slot. The reference push-slide carries −2 °/s inside the
   glide band ([`evidence.md`](evidence.md) · Slot 3); ours names none, and the dive/skim
   pair belongs to slot 5
