@@ -544,7 +544,7 @@ look carries:
 | [`space.md`](space.md) | The five stations' geometry, extent, depth band, support, light and affordance |
 | [`camera.md`](camera.md) | The five slots' shot lists, states, measured reference rows, anchors and transitions |
 | [`evidence.md`](evidence.md) | The ledger: frames, times, stills, observed sets, measured rows, our side, difference, status |
-| [`stage1/design/choices.md`](../../stage1/design/choices.md) | `C13`–`C17`: the five slots' copy, verb and world strings; `C28` camera debts; `C31` palette; `C32` sound; `C34` build batches; `C36` field count; `C41` bed; `C49` no reply in slot 8 |
+| [`stage1/design/choices.md`](../../stage1/design/choices.md) | `C13`–`C17`: the five slots' copy, verb and world strings; `C28` the loop's dive; `C31` palette; `C32` sound; `C34` build batches; `C36` field count; `C41` bed; `C49` no reply in slot 8 |
 | [`stage4/design/choices.md`](choices.md) | `C1` act and batches; `C2`–`C4` the stand-in probe; `C6` this page; the page admissions and per-slot pairings |
 | [`stage4/design/constraints.md`](constraints.md) | The probe, layer order, mechanism ownership, generality, line weight, held date, ink, typewriter, hands-on mechanisms, the act's play; the rows binding the three object pages |
 | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) | § 6–10: what the reference's nodes resolve into, and each node's stated limit |

@@ -40,8 +40,9 @@ and the voxel world: `K9` to `K11` of [`constraints.md`](constraints.md).
   verb on a strip across it.
 - Each slot's set stands from the first frame of its window; no empty lead-in
   ([`space.md`](space.md) · the slot's row).
-- Each slot's camera row follows a complete ledger row in [`evidence.md`](evidence.md); a slot
-  whose row is unresolved admits no camera choice.
+- Each slot's camera row in [`camera.md`](camera.md) follows a complete ledger row in
+  [`evidence.md`](evidence.md), shot list and path block together; a slot whose row is unresolved
+  admits no camera choice.
 - The head probe has its cost and its frames in the log.
 - The act's cost at delivery quality, by node, is in the log.
 - Each of the act's own rows — `K5` to `K8`, and `K13` to `K18` — is answered in the film or in `choices.md`.
