@@ -171,6 +171,10 @@ the grammar every stage's pages are written to, and the arc-level claims those p
   `camera.md` and `evidence.md`, in that order, and its `aesthetic.md` reads what the three make
   visible. Stage 2 for slots 2–3, stage 3 for 4–5, stage 4 for 6–10, stage 5 for 11–18, stage 6 for
   0, 1, 19–21 — the twenty-two nodes no page of this stage may speak for.
+- **The rig, and a path per node** — [`camera.md`](camera.md) · *The rig, and the camera's own path*
+  gives the camera as an object in the world: the frame, the pose, the dolly law, d(t), the curve's
+  own curvature, the easing and where it breaks. Each reproduction stage's `camera.md` carries its
+  nodes' `Camera path curve` blocks under that rig ([`constraints.md`](constraints.md) · K19).
 - **Stage 0 is ground** and carries none of the three: its probe sets the near/far, the focus and the
   gather the grammar stands on.
 

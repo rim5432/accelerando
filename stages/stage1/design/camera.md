@@ -115,6 +115,78 @@ Ours names, per node, which of the four kinds it uses — **warp** (a station ch
 - **The loop lands**: ×57 over 2.9 s, decelerating into the first frame's glide, HUD off on both
   sides of the seam.
 
+## The rig, and the camera's own path
+
+Everything above is the camera read on the screen — speeds, zoom, roll, what holds still. This
+section gives the camera as an object in the film's world: where it stands, what it looks at, how
+far, which way is up, and what its own path through space is. It is **not** the film's clock curve
+([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md) — the exponential the dates
+sit on) and **not** the arc told by moves above; it is the camera's trajectory P(t), which the set's
+geometry pays for (C69).
+
+**The world frame.** x is the curve's run (0–160 units, eight units a year), y its rise (0–240), z
+toward the viewer; the curve is the plane curve P(s) = (160s, 240·(e^{12s} − 1)/(e^{12} − 1), 0), and
+a station is a point of it.
+
+**The station frame.** Origin at the head's point; the picture's right `across` and up `along` are
+the plane's axes rotated by the roll: roll = anchor + ¼·(tangent angle − anchor) − 20°, so the picture
+leans one quarter of the curve's turn and never follows the head's kick. The anchor is the tangent at
+the first node that takes a change (slot 2, s = 0.104), where roll = −19.98°; at s = 1 it is +1.72°.
+
+**The pose.** Lens 38° (near 0.05, far 500). At magnification 1 the camera stands 15.5 units from the
+station on a fixed direction 16° left of, and 9° above, the station's normal; the frame there is
+10.674 units high, so 1 px of our 1920 is 0.00556 units and 179.9 px/unit is the scale at a station's
+depth. Magnification is a **dolly along that ray**: position = target + view/zoom, hence
+d(t) = 15.4008/zoom(t) and px/unit = 179.9·zoom at the station.
+
+**The aim.** target = foot + along·(y·PIXEL/zoom) + across·(x·PIXEL/zoom): the aim's offset is held in
+screen pixels while the camera dollies, so a device keeps its place on the film as it is magnified.
+
+**The path's derivatives.** With V fixed at a station and turning only with the roll,
+P(t) = T(t) + V/zoom(t), so P′ = T′ − V·zoom′/zoom² and P″ = T″ + V·(2·zoom′²/zoom³ − zoom″/zoom²).
+T′ = J·P_c′(s)·ṡ, J the roll's rotation, and the track's own curvature is the plane curve's,
+κ_c(s) = |x′y″ − y′x″| / (x′² + y′²)^{3/2} with x′ = 160 and y′ = 240·12·e^{12s}/(e^{12} − 1): 0 at
+the origin, its maximum 0.0155 u⁻¹ at s = 0.808 (a 64-unit radius, AlexNet's station), 0.0002 at
+s = 1.
+
+**The easing, and where it breaks.** Smoothstep for the push and the aim's lead; a cubic-out for the
+draw-back from the crash; a squared log-space dolly for the dive, so the camera leaves the wide at rest
+and is fastest on the crash frame; a linear creep; the head's dash is an impulse (at its speed within
+0.12 of the gap). The derivative breaks where the phases meet: the gap's start, 0.07 and 0.55 of the
+dash, the arrival pulse, the end of the draw-back, the end of the breath, and the push's end. The
+draw-back's and the breath's frame counts are the module's, not this page's.
+
+**Smooth, and where it is not.** In a hold with a fixed zoom the path is a point or a straight dolly
+and κ = 0. All curvature is at the dash — the pull-back and the dive — and at the push, where the
+aim's offset moves in screen space. The spatial path is not a spline: it is a straight dolly plus a
+tracked aim, and the smoothness the eye reads is the screen's, not the path's.
+
+**The screen projection of the same path.** px/unit = 179.9·zoom, so the path reads at ×0.30 during
+a dash and ×2.2 at the crash, the film's widest; the scale change is the zoom column's %/s, and
+parallax is the depth separation — a point 6 units behind the station is seen at 0.72 of the station's
+scale at zoom 1.
+
+**What the reference gives.** The screen only: `camera.csv` (dx, dy, zoom, roll per frame) and
+`head_runs.csv` (the head's screen positions). The capture cannot separate the camera's motion from
+the devices', so a 3-D reference path is **not recoverable** and is never claimed; the reference's
+path is measured on the screen and unresolved in depth.
+
+**What each family's path is.** A flat station affords a hold on the normal or a dolly along it, and
+no lateral travel — a plane has no depth to slide through. A board with a rim affords a push along the
+normal to the rim, then a slide in the plane. A volume affords a lift or a drop along the stack, since
+its layers are separated only by vertical travel. An interior affords a locked radial: the ring
+surrounds the camera, so no travel reads. A world affords a fly-through along its own axis. Paper
+affords a long hold at one scale. A void affords a pull-back to the whole and a dive to one point,
+because it has no surface to hold.
+
+**Per node.** Each reproduction stage's [`camera.md`](../../stage3/design/camera.md) carries, for its
+own nodes, the *Camera path curve* block this section defines (K19): the station's point and its s,
+the poses at the start, the arrival and the hold, d(t), the roll, κ_c at the station, the path's
+length as the track's arc plus the dolly, the frames where the derivative breaks, the screen reading,
+and a debt where a designed move is not yet expressible. Slots 0, 16, 17, 19, 20 and 21 stand at one
+point today: the reveal's pull-back and the loop's dive are designed and not yet posed by the module,
+and stage 6 records them as owed.
+
 ## What this camera never does
 
 No cut. No roll outside a named move. No travel sideways except a named glide. No push past ×1.42
