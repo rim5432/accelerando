@@ -4,15 +4,20 @@
 
 This is the fifth design page of stage 4, beside [`plan.md`](plan.md),
 [`choices.md`](choices.md), [`rationale.md`](rationale.md) and
-[`constraints.md`](constraints.md). It decides nothing by itself: a decision it
-names is a row in `choices.md`; `C6` is the row that admits the page. It reads
-the five built nodes of act II, *The field*, as the node-brief precedent
-[`stage2/design/aesthetic.md`](../../stage2/design/aesthetic.md) reads its two;
-the film's arc across the whole runtime is stage 1's
+[`constraints.md`](constraints.md). It decides nothing by itself: a decision it names is a
+row in `choices.md`. It reads the five built nodes of act II, *The field*, as the node-brief
+precedent [`stage2/design/aesthetic.md`](../../stage2/design/aesthetic.md) reads its two; the
+film's arc across the whole runtime is stage 1's
 [`aesthetic.md`](../../stage1/design/aesthetic.md).
 
-The reference is evidence, not a model. The evidence behind these readings,
-recorded on 2026-11-26:
+The set each node stands in, its geometry and extent, are [`space.md`](space.md); the move
+the camera makes, its states and its measured row, are [`camera.md`](camera.md); the frame
+and-time proof of correspondence is [`evidence.md`](evidence.md). This page reads what those
+three make visible, what they withhold, and what the viewer must bring; it carries no set
+dimension and no camera magnitude (stage 1 · K15).
+
+The reference is evidence, not a model. The evidence behind these readings, recorded on
+2026-11-26:
 [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6–10;
 [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) nodes 6–10;
 [`correspondence.md`](../../../reference/11_aesthetics/correspondence.md)
@@ -28,8 +33,8 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 
 ## The stage
 
-Act II, *The field*, slots 6–10, frames 496–1120, 20.800 s of the film's
-91.300 s ([`STORYBOARD.md`](../../../STORYBOARD.md) · front matter;
+Act II, *The field*, slots 6–10, frames 496–1120, of the film's 91.300 s
+([`STORYBOARD.md`](../../../STORYBOARD.md) · front matter;
 [`plan.md`](plan.md) · *The act's nodes*). Three batches: slots 6–7 on ink and
 shell, slots 8–9 on panel and interior, slot 10 the folding chain
 (`C1`; `stage1/C34`). The stack inherits the constitution of
@@ -71,7 +76,8 @@ struts ([`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node
 6; [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6).
 The beam draws the outline first, then the shell weaves in
 ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6;
-[`effects.md`](../../../reference/08_notes/effects.md) E5, E13).
+[`effects.md`](../../../reference/08_notes/effects.md) E5, E13). The station's
+geometry, band and extent are [`space.md`](space.md) · Slot 6.
 
 The dome is the line idea family: drawn lines in `wire`, the beam that draws
 them in `beam-pink`, the head `core` against the `void`
@@ -90,15 +96,12 @@ pulse knocks it; its weave is the hold's motion, not a repeating loop. The slot
 arrives as Frame 5's board drops below, and leaves as the dome sinks out of
 frame (Frame 6).
 
-**The camera language.** The table's camera for this slot is null ([`timing.js`](../../../film/timing.js)
-· s06). The storyboard reads the move as the rise easing out into a near-hold,
-then a rise past the dome seen from above (Frame 6); the reference keeps the
-same two-part shape — rise to 16.1–17.7 easing out to a near-hold, then rise
-past the dome 17.8–18.6, above it by 18.6
-([`camera.md`](../../../reference/08_notes/camera.md) § 2 row 5). The numbers
-of the ease-out and the overpass are owed to this node's camera line when the
-stage opens (`stage1/C28`; `stage3/K11`). The pose at station reads the dome's
-mid first, then its open crown from above.
+**The camera language.** The states, the anchors and the measured reference row
+for this slot are [`camera.md`](camera.md) · Slot 6; our window and settled
+throw are the ledger's row in [`evidence.md`](evidence.md). What the move makes
+visible here: the pose reads the dome's mid first, then its open crown from
+above. The ease-out and the overpass are owed to the node's camera line when
+the stage opens (`stage1/C28`; `stage3/K11`).
 
 **The sound.** Arrival at f496: a bed accent plus a transient (event map · arrival). Departure
 at f607: a transient (event map · departure). The decode event is not mapped
@@ -115,8 +118,8 @@ shown before it is explained.
 | Element | The reference (node 6) | Ours (slot 6) | Where |
 |---|---|---|---|
 | Copy | "The attention architecture — the common foundation of today's models." | "No recurrence; words related by attention alone." | [`script.md`](../../../reference/06_script/script.md) § 5; [`timing.js`](../../../film/timing.js) · s06; `stage1/C13` |
-| Device | White lattice dome; dashed arc outline 16.1–16.7; shell weaves in 17.1–17.6; title below the dome | Dome woven by the beam; outline drawn first, shell woven in; paper title on a perspective plane | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`effects.md`](../../../reference/08_notes/effects.md) E5, E13; Frame 6 |
-| Camera | Rise eases out to a near-hold, then rises past the dome, above by 18.6 | The same two-part shape; numbers owed to the node line at open | [`camera.md`](../../../reference/08_notes/camera.md) § 2 row 5; [`timing.js`](../../../film/timing.js) · s06 |
+| Device | White lattice dome; dashed arc outline; shell weaves in; title below the dome | Dome woven by the beam; outline drawn first, shell woven in; paper title on a perspective plane | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`effects.md`](../../../reference/08_notes/effects.md) E5, E13; Frame 6; [`space.md`](space.md) · Slot 6 |
+| Camera | Rise eases out to a near-hold, then rises past the dome to above it | The same two-part shape; states and owed numbers in the camera page | [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
 | Material · colour | White lattice on dark | `wire` lines; `beam-pink` beam; `ember` head only; no second red | [`frame.md`](../../../frame.md) · Palette |
 | Type | Paper title in an italic serif, small | One Latin-subset grotesque, three sizes; flat ink on the plane | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6; [`frame.md`](../../../frame.md) · Type; `stage2/C24` |
 | Window | 2.2 s, 8 pulses | 112 f, 3.733 s, 7 pulses | [`nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 6; [`timing.js`](../../../film/timing.js) · s06 |
@@ -168,8 +171,9 @@ The rain is star dots streaming vertically, leaning with the motion
 ([`frame.md`](../../../frame.md) · Motion look;
 [`tracks.md`](../../../reference/07_timeline/tracks.md) row 134). The column
 is hollow: its capacity is mostly void, and its size is said by the copy, not
-read off the object. Withheld: any visible count of parameters, a body or face
-at the top, and the four-year walk.
+read off the object. The station's geometry, band and extent are
+[`space.md`](space.md) · Slot 7. Withheld: any visible count of parameters, a
+body or face at the top, and the four-year walk.
 
 **The animation language.** The verb is *scale*. The column grows upward past a climbing head; the open ring
 climbs the shaft; the rain streams through (Frame 7). The change steps
@@ -177,17 +181,12 @@ climbs the shaft; the rain streams through (Frame 7). The change steps
 decode f616, arrive f624, focusEnd f629. The slot arrives on Transformer's rise
 and leaves as the column exits the top (Frame 7).
 
-**The camera language.** The table's camera is null ([`timing.js`](../../../film/timing.js) · s07). The
-storyboard holds the camera still, under 22 px/s by the star dots; the column
-grows upward past the climbing head (Frame 7). The reference is the same held
-still: under 22 px/s the dots do not move, and whether the camera rides the
-column cannot be told from the capture
-([`camera.md`](../../../reference/08_notes/camera.md) § 2 row 6). Ours decides
-it: the camera holds, the column rises past the frame; the content streams, not
-the camera. The 22 px/s bound is the reference's measured number, not ours;
-our stillness check is the dot drift in the hold. Any camera travel in the
-shot, if the node line takes one, is written there before it is built
-(`stage3/K11`).
+**The camera language.** The held camera and the column's own rise are chosen in
+[`camera.md`](camera.md) · Slot 7; the reference's still reading and the capture's
+ambiguity are the ledger's row in [`evidence.md`](evidence.md). What the hold
+makes visible: a shaft you cannot see the top of, rising past a fixed frame.
+Any camera travel a later probe finds is written in the camera page before the
+node is built (`stage3/K11`).
 
 **The sound.** Arrival at f608: bed accent plus transient. Departure at f719: transient. No
 decode event maps to this slot. The rain carries no separate event; the bed
@@ -204,8 +203,8 @@ output on screen.
 |---|---|---|---|
 | Copy | "175 billion parameters: bigger models, stronger abilities." | "175B parameters; few-shot skill arrives with scale." | [`script.md`](../../../reference/06_script/script.md) § 6; [`timing.js`](../../../film/timing.js) · s07; `stage1/C14` |
 | Date | Odometer walks 2018 → 2022, five ticks | Holds 2020; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; [`timing.js`](../../../film/timing.js) · s07 (`dateTo` null) |
-| Device | Hollow column of fine vertical lines, open ring crown, head inside, rain overlay | Same column and ring; held, not walked; rain throughout | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; Frame 7; `stage1/C14` |
-| Camera | Still under 22 px/s; ride ambiguous from the capture | Held still; the column rises past, the camera does not climb | [`camera.md`](../../../reference/08_notes/camera.md) § 2 row 6 |
+| Device | Hollow column of fine vertical lines, open ring crown, head inside, rain overlay | Same column and ring; held, not walked; rain throughout | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; Frame 7; `stage1/C14`; [`space.md`](space.md) · Slot 7 |
+| Camera | Still by the star dots; ride ambiguous from the capture | Held camera; the column rises past, the camera does not climb | [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | Type | Title and subtitle in grey, low contrast | HUD type holds the design's contrast (`paper`/`smoke` on `void`) | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 7; [`frame.md`](../../../frame.md) · Palette |
 | Window | 1.9 s, 4 pulses | 112 f, 3.733 s, 7 pulses | [`nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 7; [`timing.js`](../../../film/timing.js) · s07 |
 
@@ -229,7 +228,7 @@ the slice's 60.9° at 2012 and 86.8° at the end bracket it (`stage2/K16`).
 - One line weight down the shaft (`K5`); the rain is tilted along the rise and
   uses the stage 3 mechanism, not a rebuilt one (`stage3/K9`).
 - The held camera: a strip across the hold shows the dots' drift under the bound
-  the node line sets; one camera writer (`stage2/K3`).
+  the camera page sets; one camera writer (`stage2/K3`).
 - The date field holds and never rolls (`K6`).
 
 ## Slot 8 · ChatGPT · 2022 · 24.000–28.267
@@ -259,36 +258,33 @@ panel's top edge, no gradient, no blur
 ([`frame.md`](../../../frame.md) · Light · The DOM panel). Surface `panel`
 #1C1F26; type `paper` on it; the caret `ember`. The head drops to the input
 field and parks as that caret (Frame 8;
-[`camera.md`](../../../reference/08_notes/camera.md) § 4 row 7).
+[`camera.md`](../../../reference/08_notes/camera.md) § 4 row 7). The panel's
+geometry, band and extent are [`space.md`](space.md) · Slot 8.
 
 The reference panel is translucent: stars show through it, and the effect is
 subtle at 480p ([`readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
-§ 8). Ours is an opaque flat panel; the void does not bleed through. The panel
-is smaller on screen than the dome before it; what rises is how much a device
-can be said to do, not its extent (`K4`; the reference's own screen-extent rule,
+§ 8). Ours is an opaque flat panel; the void does not bleed through. What rises
+here is how much a device can be said to do, not its extent
+(`K4`; the reference's own screen-extent rule,
 [`script.md`](../../../reference/06_script/script.md) · six rules).
 
 **The animation language.** The verb is *type*. The question types in, glyph by glyph, in the panel; the
 head free-falls to the input field and parks as the caret (Frame 8). The change
 steps ([`timing.js`](../../../film/timing.js) · s08): clear f720, clearEnd
 f724, decode f728, arrive f736, focusEnd f741. The panel scales in; the hold
-runs a push of ×1.07; the panel then drops out the bottom (Frame 8). The
-reference's panel tilts in blurred and sharpens
+runs a slow push while the question types; the panel then drops out the bottom
+(Frame 8). The reference's panel tilts in blurred and sharpens
 ([`effects.md`](../../../reference/08_notes/effects.md) E8); our storyboard
 scales it in and names no tilt or arrival blur, and the stage 2 drop of the
 focus pull stands (`stage2/C35`) — a tilt-in blur would be a change to that
 row. The slot arrives out of Frame 7's rain and leaves with the panel's fall
 (Frame 8).
 
-**The camera language.** The table carries the one settled throw for this slot: a push of ×1.07
-([`timing.js`](../../../film/timing.js) · s08 `camera.push`). The storyboard
-holds on the panel through the push, then drops the panel out the bottom
-(Frame 8). The reference moves the head from (256,36) to (85,613) in a 0.5 s
-free-fall, holds 21.4–24.8 on the smallest push in the film, ×1.07, and drops
-the panel 24.4–24.9 with the head parked at (83,616)
-([`camera.md`](../../../reference/08_notes/camera.md) § 4 row 7). Our
-free-fall's number is owed to the node's camera line at open; the ×1.07 push is
-inside the ≤ ×1.4 bound (`stage3/K11`).
+**The camera language.** The frontal hold, the settled push and the panel's fall
+are [`camera.md`](camera.md) · Slot 8; the reference free-fall and park are the
+ledger's row in [`evidence.md`](evidence.md). What the hold makes visible: the
+interface held as something reached for, the typing the only motion inside it.
+The free-fall's number is owed to the node's camera line at open.
 
 **The sound.** Arrival at f720: bed accent plus transient. Decode at f728: a figure resolves —
 transient plus sparse accent (event map · decode, slot 8). Departure at f847:
@@ -308,12 +304,12 @@ string; it never becomes the subtitle's claim.
 | Copy | "Anyone can talk to AI; 100M users in two months." | "A chat window puts the model in anyone's hands." | [`script.md`](../../../reference/06_script/script.md) § 7; [`timing.js`](../../../film/timing.js) · s08; `stage1/C15` |
 | World text | Question "Can machines think?"; reply "That depends on how we define 'thinking'." | Question "Why is this happening so fast?"; no reply bubble | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; Frame 8; `stage1/C15`; `stage1/C49` |
 | The figure | "100M in two months" on screen as fact | In the world only, attributed to UBS/Similarweb's estimate of unique visitors, reported by the Guardian; wording owed to the copy layer | Frame 8 block; `stage1/C15` |
-| Device | Dark translucent rounded panel; stars show through; red caret; send button | Opaque flat panel; one top inner shadow; no gradient, no blur; caret `ember` | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; [`frame.md`](../../../frame.md) · Light · The DOM panel |
-| Camera | Free-fall 0.5 s to the input field; hold, push ×1.07; panel drops 24.4–24.9 | Free-fall to the caret; hold on the settled ×1.07 push; panel drops the bottom; free-fall number owed at open | [`camera.md`](../../../reference/08_notes/camera.md) § 4 row 7; [`timing.js`](../../../film/timing.js) · s08 |
+| Device | Dark translucent rounded panel; stars show through; red caret; send button | Opaque flat panel; one top inner shadow; no gradient, no blur; caret `ember` | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; [`frame.md`](../../../frame.md) · Light · The DOM panel; [`space.md`](space.md) · Slot 8 |
+| Camera | Free-fall to the input field; hold on the film's smallest push; panel drops with the head | Free-fall to the caret; hold on the settled push; panel drops the bottom; free-fall number owed at open | [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
 | Type | Question and reply typed, typewriter | One question typed; glyphs crisp, never smeared | [`effects.md`](../../../reference/08_notes/effects.md) E11; `K8` |
 | Window | 4.4 s, 4 pulses | 128 f, 4.267 s, 8 pulses | [`nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 8; [`timing.js`](../../../film/timing.js) · s08 |
 
-Borrowed: the panel, the typed question, the caret-park and the ×1.07 hold.
+Borrowed: the panel, the typed question, the caret-park and the held push.
 Changed: the copy to the hands claim; the adoption figure demoted from on-screen
 fact to an attributed world string. Refused: the reply bubble, the panel's
 translucency, and the tilt-in blur. The reference's stillness — its drama all in
@@ -325,8 +321,7 @@ why this slot carries more of the page than the dome before it.
 
 **The curve.** Slot 8, f720–848, 128 f (8 pulses, 4.267 s), u 0.90198
 ([`timing.js`](../../../film/timing.js) · s08). Neighbours: 112 f before, 128 f
-after. The hinge sits high on the rise; the panel's smaller screen extent does
-not contradict the climb — generality rises, not size (`K4`).
+after. The hinge sits high on the rise; generality rises, not size (`K4`).
 
 **The failure / the check.**
 
@@ -335,7 +330,7 @@ not contradict the climb — generality rises, not size (`K4`).
 - Every typed glyph stays crisp; no smear on the DOM text (`K8`).
 - The panel carries one inner shadow, no gradient, no blur
   ([`frame.md`](../../../frame.md) · Light; `stage1/K10`).
-- The ×1.07 push stays inside the ≤ ×1.4 bound (`stage3/K11`); one camera
+- The push stays inside the inside-node bound (`stage3/K11`); one camera
   writer (`stage2/K3`); a frame sought mid-typewriter shows the same partial
   text (`stage2/K6`).
 - The world's attributed figure names its source on the panel's own plane; if
@@ -358,8 +353,9 @@ the family that holds slabs, boards, columns, racks and a body's parts
 ([`frame.md`](../../../frame.md) · Light). The dust core is the instanced field
 and particles family, `dust` #D8D2C4; the lit slots carry the small warm light
 that family allows. This is the act's only enclosed space: the camera never
-leaves the ring (Frame 9). Withheld: the core's internals, any person, and a map
-of where the racks stand.
+leaves the ring (Frame 9). The station's geometry, its depth band and its
+extent are [`space.md`](space.md) · Slot 9; the band has no far side.
+Withheld: the core's internals, any person, and a map of where the racks stand.
 
 **The animation language.** The verb is *wire*. The racks ring the core; a treadmill of racks streams
 outward from the ring's centre while the ring stays still (Frame 9;
@@ -368,17 +364,14 @@ outward from the ring's centre while the ring stays still (Frame 9;
 decode f856, arrive f864, focusEnd f869. The slot arrives as Frame 8's panel
 drops, and leaves as the tunnel is flung off as a streaked mass (Frame 9).
 
-**The camera language.** The table's camera is null ([`timing.js`](../../../film/timing.js) · s09). The
-storyboard: the tunnel arrives from the left; then the camera holds inside the
-ring, the treadmill streaming outward while the ring stays still; the head
-parked beside the core (Frame 9). The reference locks the camera inside the
-ring: the racks stream past as a treadmill, the camera does not move; the fit
-compounds ×316 but the opening stays at x199–215, y444–459, so the streaming
-is inferred to be a treadmill, not a camera move
-([`camera.md`](../../../reference/08_notes/camera.md) § 2 row 8). Ours takes
-that reading: the racks travel past a held station. The treadmill's speed and
-the ring's scale are owed to the node line; the head probe prices the ring's
-instance count first ([`plan.md`](plan.md) · T1.1; `C4`).
+**The camera language.** The locked hold and the radial stream are
+[`camera.md`](camera.md) · Slot 9; the treadmill's inference, defended from the
+fit's low inlier count and the fixed opening, and the reference's measured row,
+are the ledger's row in [`evidence.md`](evidence.md). What the interior makes
+visible: a wall around you, an unresolved cloud at the centre, nobody in it.
+The treadmill's speed and the ring's scale are owed to the node line; the head
+probe prices the ring's instance count first ([`plan.md`](plan.md) · T1.1;
+`C4`).
 
 **The sound.** Arrival at f848: bed accent plus transient. Departure at f975: transient. No
 decode event maps to this slot. The treadmill carries no whoosh and no riser
@@ -394,9 +387,9 @@ benchmarks, the name of any race, and the core's purpose.
 |---|---|---|---|
 | Copy | "Tens of thousands of GPUs wired into one supercomputer." | "63,744 accelerators in 166 racks, 10,624 nodes." | [`script.md`](../../../reference/06_script/script.md) § 8; [`timing.js`](../../../film/timing.js) · s09; `stage1/C16` |
 | Date | Month-a-step walk, 2022.12 → 2024.09, 22 ticks | Holds 2023; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; [`tracks.md`](../../../reference/07_timeline/tracks.md) row 136 |
-| Device | Ring of racks around an unresolved dust core; head left of the core | Same ring and core; head parked beside it; racks named Aurora | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; Frame 9 |
-| Camera | Locked inside the ring; treadmill of slabs; ×316 compound fit, opening still; inferred treadmill | Hold inside the ring; treadmill outward, ring still; instances priced by T1.1 | [`camera.md`](../../../reference/08_notes/camera.md) § 2 row 8; [`plan.md`](plan.md) · T1.1 |
-| Effects | Dust core as soft discs; month ticks; radial warp 29.37–29.47 | Core as the instanced field; exit is the flung tunnel, not the reference's radial warp | [`effects.md`](../../../reference/08_notes/effects.md) E14 (dust core), E9 (month ticks), E3 (radial warp); Frame 9 |
+| Device | Ring of racks around an unresolved dust core; head left of the core | Same ring and core; head parked beside it; racks named Aurora | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; Frame 9; [`space.md`](space.md) · Slot 9 |
+| Camera | Locked inside the ring; treadmill of slabs; inferred from the fixed opening | Hold inside the ring; treadmill outward, ring still; instances priced by T1.1 | [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
+| Effects | Dust core as soft discs; month ticks; radial warp at the exit | Core as the instanced field; exit is the flung tunnel, not the reference's radial warp | [`effects.md`](../../../reference/08_notes/effects.md) E14 (dust core), E9 (month ticks), E3 (radial warp); Frame 9 |
 | Window | 4.9 s, 7 pulses | 128 f, 4.267 s, 8 pulses | [`nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 9; [`timing.js`](../../../film/timing.js) · s09 |
 
 Borrowed: the ring, the unresolved core, the interior hold and the treadmill.
@@ -444,27 +437,25 @@ colour. `amber` is held in the palette for a fold's heat
 ([`frame.md`](../../../frame.md) · Palette); whether the fold takes it is the
 node's line, settled when the slot is built. The bundle turns slowly while it
 folds (Frame 10; [`tracks.md`](../../../reference/07_timeline/tracks.md) row
-137). Withheld: the protein's name and structure, the prediction's accuracy, and
-any ribbon-diagram detail.
+137). The station's geometry, band and extent are
+[`space.md`](space.md) · Slot 10. Withheld: the protein's name and structure,
+the prediction's accuracy, and any ribbon-diagram detail.
 
 **The animation language.** The verb is *fold*. The chain is drawn, contracts and folds by itself; a
 near-hold reads the fold; then a release and a glide; the tangle drops out to
-the lower left (Frame 10). The reference draws the chain 30.07–30.67 and folds
-30.7–31.2 ([`effects.md`](../../../reference/08_notes/effects.md) E13;
+the lower left (Frame 10). The reference draws and folds on its own interval
+([`effects.md`](../../../reference/08_notes/effects.md) E13;
 [`script.md`](../../../reference/06_script/script.md) § 9). The
 change steps ([`timing.js`](../../../film/timing.js) · s10): clear f976,
 clearEnd f980, decode f984, arrive f992, focusEnd f997. The slot arrives on the
 flung tunnel and leaves as the tangle drops out lower-left and the tree's root
 is found (Frame 10).
 
-**The camera language.** The table's camera is null ([`timing.js`](../../../film/timing.js) · s10). The
-storyboard: the tunnel is flung off; the chain is drawn; a near-hold while it
-folds; then a release and a glide (Frame 10). The reference holds through the
-fold, tracks right after the head, and lets the tangle fly off lower-left
-([`camera.md`](../../../reference/08_notes/camera.md) § 2 row 9). Our hold
-reads the fold; the glide after release carries out to the join with slot 11.
-The hold's length and the glide's throw are owed to the node line; the zoom
-stays within ≤ ×1.4 (`stage3/K11`).
+**The camera language.** The near-hold through the fold, the release and the glide are
+[`camera.md`](camera.md) · Slot 10; the reference's hold and release are the
+ledger's row in [`evidence.md`](evidence.md). What the hold makes visible: a
+line contracting into a body by its own motion. The hold's length and the
+glide's throw are owed to the node line.
 
 **The sound.** Arrival at f976: bed accent plus transient. Decode at f984: the figure resolves
 — transient plus sparse accent (event map · decode, slot 10). Fold as the chain
@@ -481,8 +472,8 @@ What it withholds: which protein, how the prediction was scored, any lab bench.
 | Element | The reference (node 10) | Ours (slot 10) | Where |
 |---|---|---|---|
 | Copy | "AI predicts protein structures; Nobel Prize in Chemistry." | "Chemistry Nobel for predicted protein structures." | [`script.md`](../../../reference/06_script/script.md) § 9; [`timing.js`](../../../film/timing.js) · s10; `stage1/C17` |
-| Device | Blue tangled tube, soft-shaded, green and yellow ends, matte soft highlights | `strand` chain, tube family; no second biological colour; `amber` for the fold's heat only if the node line takes it | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 10; [`frame.md`](../../../frame.md) · Palette, Materials |
-| Camera | Hold; near-hold while the folds; bundle slow rotation; focus-out exit 33.60–33.87 | Near-hold through the fold; release and glide; exit by the tangle dropping lower-left, not a focus-out | [`camera.md`](../../../reference/08_notes/camera.md) § 2 row 9; [`effects.md`](../../../reference/08_notes/effects.md) E8; Frame 10 |
+| Device | Blue tangled tube, soft-shaded, green and yellow ends, matte soft highlights | `strand` chain, tube family; no second biological colour; `amber` for the fold's heat only if the node line takes it | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 10; [`frame.md`](../../../frame.md) · Palette, Materials; [`space.md`](space.md) · Slot 10 |
+| Camera | Hold; near-hold while the chain folds; bundle slow rotation; focus-out exit | Near-hold through the fold; release and glide; exit by the tangle dropping lower-left, not a focus-out | [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10; [`effects.md`](../../../reference/08_notes/effects.md) E8; Frame 10 |
 | Effects | Soft coloured object among the dark; glow only at the object | Strand chain lit by the tube model; glow on the chain alone where used | [`effects.md`](../../../reference/08_notes/effects.md) E6; [`frame.md`](../../../frame.md) · Light |
 | Window | 3.9 s, 9 pulses | 144 f, 4.800 s, 9 pulses | [`nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 10; [`timing.js`](../../../film/timing.js) · s10 |
 
@@ -502,7 +493,7 @@ the fold's hold is the act's last stillness before act III's reasoning tree.
 
 **The failure / the check.**
 
-- The chain reads as folding by itself, not dragged; with the copy off and the
+- The chain reads as folding by itself, not dragged; with the copy off the
   picture blurred, the Nobel claim still stands.
 - One material and one line weight for the chain (`K5`); the drawn chain stays
   in the 3D scene (`K7`).
@@ -519,10 +510,10 @@ the gate, not a claim this design page has already seen. The debts this act's
 look carries:
 
 1. **Camera numbers for slots 6, 7, 9, 10.** The table's camera is null in each
-   ([`timing.js`](../../../film/timing.js)); only slot 8's ×1.07 push is
-   settled. The rise, near-hold, free-fall, treadmill and glide numbers are owed
-   to each node's camera line when the stage opens (`stage1/C28`; `stage3/K11`;
-   [`plan.md`](plan.md) · T1).
+   ([`timing.js`](../../../film/timing.js)); only slot 8's push is settled. The
+   rise, near-hold, free-fall, treadmill and glide numbers are owed to each
+   node's camera line in [`camera.md`](camera.md) when the stage opens
+   (`stage1/C28`; `stage3/K11`; [`plan.md`](plan.md) · T1).
 2. **The first mechanisms.** Ink on the moving object, the woven shell, the
    title on a perspective plane, the panel in perspective with its typewriter,
    the interior treadmill, the dust core, the folding chain. They are proven on
@@ -532,7 +523,8 @@ look carries:
    on-screen wording is settled with the copy layer when slot 8 is built
    (`stage1/C15`; `K2`'s copy order); the question string is the table's.
 4. **The fold's warm.** Whether `amber` marks the fold's heat is the node's
-   line (`frame.md` · Palette; `stage1/C31`); it is not settled here.
+   line ([`frame.md`](../../../frame.md) · Palette; `stage1/C31`); it is not
+   settled here.
 5. **Rack and core instance count.** The device's own budget against the priced
    upper bound (`stage1/C36`); the probe's per-node cost lands in the log (`K1`).
 6. **The bed.** This act plays against the temp track; the real bed is stage 9's
@@ -551,9 +543,12 @@ look carries:
 | [`frame.md`](../../../frame.md) | Palette and tokens; light as meaning; the six material families; type; the motion look |
 | [`STORYBOARD.md`](../../../STORYBOARD.md) | Frames 6–10: claim, device, verb, camera line, join; the event map; the act's 20.8 s |
 | [`timing.js`](../../../film/timing.js) | Each slot's window, frames, u, change steps and settled camera throw |
+| [`space.md`](space.md) | The five stations' geometry, extent, depth band, support, light and affordance |
+| [`camera.md`](camera.md) | The five slots' shot lists, states, measured reference rows, anchors and transitions |
+| [`evidence.md`](evidence.md) | The ledger: frames, times, stills, observed sets, measured rows, our side, difference, status |
 | [`stage1/design/choices.md`](../../stage1/design/choices.md) | `C13`–`C17`: the five slots' copy, verb and world strings; `C28` camera debts; `C31` palette; `C32` sound; `C34` build batches; `C36` field count; `C41` bed; `C49` no reply in slot 8 |
-| [`stage4/design/choices.md`](choices.md) | `C1` act and batches; `C2`–`C4` the stand-in probe; `C6` this page |
-| [`stage4/design/constraints.md`](constraints.md) | `K1`–`K10`: the probe, layer order, mechanism ownership, generality, line weight, held date, ink, typewriter, hands-on mechanisms, the act's play; `K11` binds this page's use |
+| [`stage4/design/choices.md`](choices.md) | `C1` act and batches; `C2`–`C4` the stand-in probe; `C6` this page; the page admissions and per-slot pairings |
+| [`stage4/design/constraints.md`](constraints.md) | The probe, layer order, mechanism ownership, generality, line weight, held date, ink, typewriter, hands-on mechanisms, the act's play; the rows binding the three object pages |
 | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) | § 6–10: what the reference's nodes resolve into, and each node's stated limit |
 | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) | Nodes 6–10: object, components, material and light on the reference capture |
 | [`correspondence.md`](../../../reference/11_aesthetics/correspondence.md) | Nodes 6–10: reference copy, device, camera, resolution, and the constructed readers' reading (not our audience) |
