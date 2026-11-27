@@ -6,16 +6,21 @@ extent bands and depth bands is stage 1's, cited not restated
 ([`stage1/design/space.md`](../../stage1/design/space.md)); the frame-by-frame evidence is
 this stage's [`evidence.md`](evidence.md). A station not yet built is marked *designed*.
 
+Read by [`plan.md`](plan.md) · T2.1 (Slot 4), T3.1 (Slot 5). Admitted as a page by
+[`choices.md`](choices.md) · C6; each station chosen by C9 (Slot 4), C10 (Slot 5); bound by
+[`constraints.md`](constraints.md) · K4, K6, K13, K20; the reasons are
+[`rationale.md`](rationale.md) · C6, C9, C10, K13, K20.
+
 Both stations float on the act's black void; neither has a floor, a room, a scale reference
 or colour carried as evidence (stage 1 · The ground). This act carries the film's only macro
 shot: slot 5's skim reads the Go stones at body scale, and that scale is measured below.
 
-## Slot 4 · AlexNet, 2012 · designed
+## Slot 4 · AlexNet, 2012 · designed — T2.1 · C9, K13
 
-- **Station.** The slot's own set, in the family *plane against plane* (stage 1 · Space): a
-  halftone cat photo, two stacks of dotted wireframe feature cubes above and to the right of
-  it, and three class bars with their labels across the upper band. The photo, the cubes and
-  the bars are one assembly built from the device's verb, *classify*
+- **Station.** The slot's own set, in the family **Volume** (stage 1 · Space, Volume; the film's
+  alexnet cubes are a member of that family): a halftone cat photo, two stacks of dotted wireframe
+  feature cubes above and to the right of it, and three class bars with their labels across the
+  upper band. The photo, the cubes and the bars are one stacked assembly
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 4).
 - **Geometry.** Three planes stacked in depth: the cat photo nearest, the two cube stacks
   behind it, the bars farthest. The cubes rise out of the photo in layers; the bars stand at
@@ -39,17 +44,21 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
 - **Entrance · exit.** Arrives from the upper left out of slot 3's board sweep; leaves in a
   vertical rain as the assembly breaks into streaks
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 4, joins).
-- **Rhymes.** Plane against plane with the paper figure late in the film (41.3–46.7 s), the
-  other flat station read from the front (stage 1 · Rhymes); the act's two boards pair slot 3 and
-  slot 5, not this slot.
-- **What it affords.** A vertical move can raise the cube layers out of the photo and stack
-  them over the image; the bars above read as the classification the device performs; a
-  reverse at the node's end can pull the assembly back and hand the rain to the next board.
-  The geometry does not decide the move — that is [`camera.md`](camera.md).
+- **Rhymes.** The photo plane rhymes plane against plane with the paper figure late in the film
+  (41.3–46.7 s), the other flat station read from the front (stage 1 · Rhymes, Plane against
+  plane); the station itself is a volume, and the act's two boards pair slot 3 and slot 5, not
+  this slot.
+- **What it affords.** Three planes stand in depth — photo near, cube stacks mid, bars far — and
+  stacked layers are separated only by vertical travel; horizontal travel would slide them past
+  unread (stage 1 · Space, Volume). A lift past the stack can raise the mid and far planes past
+  the near one, so the cube layers read as drawn out of the photo and the bars at the far plane
+  settle as the classification the set performs; the leave at the node's end pulls the stack back
+  and hands the rain to the next board. The geometry does not decide the move — that is
+  [`camera.md`](camera.md).
 
-## Slot 5 · AlphaGo, 2016 · designed
+## Slot 5 · AlphaGo, 2016 · designed — T3.1 · C10, K6, K13
 
-- **Station.** The slot's own set, in the family *board with rim* (stage 1 · Space), opened
+- **Station.** The slot's own set, in the family **Board with a rim** (stage 1 · Space), opened
   to the family's macro close-up: a thick Go board slab with grid lines, stones played one
   after another on it, a thin ring blooming from one black stone. The slab and the stones are
   one station; no second board sits behind it ([`STORYBOARD.md`](../../../STORYBOARD.md) ·

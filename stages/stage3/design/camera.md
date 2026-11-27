@@ -8,7 +8,13 @@ are this stage's [`evidence.md`](evidence.md), and the set each move serves is
 slots are *designed* — the `camera` field of each row in [`film/timing.js`](../../../film/timing.js)
 is null, and no camera number is ours yet.
 
-## Slot 4 · AlexNet, 2012 · designed
+Read by [`plan.md`](plan.md) · T1.1 (the head probe), T2.2 (Slot 4), T3.2 (Slot 5). Admitted as
+a page by [`choices.md`](choices.md) · C7; the path-curve blocks admitted by C13; each slot's move
+paired by C9 (Slot 4), C10 (Slot 5); bound by
+[`constraints.md`](constraints.md) · K5, K14, K15, K17, K20, K21; the reasons are
+[`rationale.md`](rationale.md) · C7, C9, C10, C13, K14, K15, K17, K20, K21.
+
+## Slot 4 · AlexNet, 2012 · designed — T2.2 · C9, K14, K15
 
 - **Shot size.** Medium on the assembly — photo, cube stacks, bars; its extent on screen is
   [`space.md`](space.md) · Slot 4.
@@ -24,16 +30,17 @@ is null, and no camera number is ours yet.
     (`film/timing.js`, slot 4 `change`).
   - **Lift** (reference f312–354, 10.400–11.800 s): the camera rises with the assembly, the
     cube layers stacking above the photo through the hold.
-  - **Reverse** (reference f355–357, 11.833–11.900 s): at the node's end the path reverses
-    and the assembly leaves upward in the vertical rain.
-- **Speed.** Measured on the reference, evidence only: the lift's content travel and the reverse
+  - **Leave** (reference f355–357, 11.833–11.900 s): the lift's counter-state at the node's end
+    — the path turns back and the assembly leaves upward in the vertical rain, carried out under
+    the gap's leave grammar (stage 1 · Camera, Warp between stations). It is not a ninth move.
+- **Speed.** Measured on the reference, evidence only: the lift's content travel and the leave
   read in the [`evidence.md`](evidence.md) ledger row, with their frame ranges and inlier counts.
   Our speed is the camera task's to settle; the reference's measured speed is not a number we
   carry.
 - **Zoom.** Reference lift zoom recorded in the ledger row; ours not set
   (`reference/08_notes/camera.md` § 2 row 3).
-- **Roll.** Reference lift roll inside the glide band, recorded in the ledger row; this slot
-  takes no named roll (`frame.md` · Motion look, Roll). The one dive roll belongs to slot 5.
+- **Roll.** Reference lift roll, recorded in the ledger row as evidence only; this slot takes no
+  named roll (`frame.md` · Motion look, Roll). The one dive roll belongs to slot 5.
 - **Focus.** Arrival out of focus, pulled in by focusEnd; the hold is crisp; the depth blur
   bands by depth, near soft and far sharp (`frame.md` · Motion look, Depth blur).
 - **Motion blur.** Shutter tier by how far the world slides in a frame; the stars and the
@@ -45,14 +52,69 @@ is null, and no camera number is ours yet.
   of the device and re-aims between nodes (`head_runs.csv` stretch 6).
 - **Occlusions.** The bars sit above the cube stacks in frame; the head stays clear of the
   cubes.
-- **Transition out.** The reverse carries the assembly upward; the rain streams vertically
-  and hands off to slot 5's drop (`STORYBOARD.md` · Frame 4, joins).
-- **Why this move.** The device classifies: the lift lets the features rise out of the photo
-  and stack over the image, so the bars above read as the answer; the reverse at the end
-  releases the assembly to the next station. The move follows the station's affordance — the
-  three stacked planes in [`space.md`](space.md) · Slot 4 — it does not decorate it.
+- **Transition out.** The leave counter-state carries the assembly upward; the rain streams
+  vertically and hands off to slot 5's drop (`STORYBOARD.md` · Frame 4, joins).
+- **Why this move.** The station stacks three planes in depth — photo near, cube stacks mid, bars
+  far — and stacked layers are separated only by vertical travel
+  ([`space.md`](space.md) · Slot 4; stage 1 · Space, Volume). The lift rides that depth: raising
+  the stack past the camera brings the mid and far planes past the near one, the cubes drawn out
+  of the photo and the bars settling at the far plane; the set performs *classify* as those bars
+  settle. The leave counter-state at the end releases the stack to the next station. The move
+  follows the station's affordance; it does not decorate it.
 
-## Slot 5 · AlphaGo, 2016 · designed
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (the rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*).
+- **Station.** P(s = 0.8078) = (129.251, 23.912, 0); the tangent at 60.9°, roll −4.77°
+  (computed). The slot's track runs s 0.6124 → 0.8078.
+- **Poses** (computed from the rig; the module's current stand-in framing — see *Measured,
+  computed, designed*):
+  - start f304 (dash): position (94.958, 4.667, 10.364), target (97.436, 2.645, 0), up
+    (0.302, 0.954, 0), zoom 1.42, d 10.846 u.
+  - arrival f320 (hold): position (127.904, 25.373, 6.689), target (129.752, 24.454, 0), up
+    (0.083, 0.997, 0), zoom 2.2, d 7.000 u.
+  - hold f352 · end f399: position (125.247, 26.680, 14.716), target (129.313, 24.657, 0), up
+    (0.083, 0.997, 0), zoom 1.0, d 15.401 u.
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset held
+  in screen pixels; the track follows the head along the curve through the dash law; the draw-back
+  eases cubic-out and the push smoothstep (rig, stage 1 `camera.md` · *The easing, and where it
+  breaks*).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 10.846 u at the start zoom 1.42, 7.000 u at the arrival
+  crash zoom 2.2, 15.401 u at the hold zoom 1.0. At the arrival v 82.3 u/s, a 15,263.7 u/s²
+  (computed at the module as it stands): the track term is the curve's tangent times ṡ, the dolly
+  term the zoom change along the ray. v and a are zero in the hold, where the path is a point.
+- **Curvature.** κ_c(s = 0.808) = 0.0155 u⁻¹, a 64-unit radius — the film's highest curvature,
+  AlexNet's station. The camera's own path adds the dolly term, so κ at the arrival reads 0.900
+  (computed), zero in the hold. The lift climbs through this steepest bend: the station sits where
+  the curve turns most, which is why this path bends where slot 5's is nearly straight.
+- **Length.** Track arc 39.6 u plus the dolly 4.6 u = 44.2 u over the 96-frame window,
+  ≈ 13.8 u/s (computed).
+- **Screen.** 180 px/unit at the station's depth at the hold (zoom 1); the arrival crash reads at
+  398.3 px/unit (zoom 2.2). Parallax: a point 6 u behind the station reads at 0.72 of the
+  station's scale at zoom 1 (computed 130.3 px/unit). The zoom %/s and roll °/s are the screen
+  column's, quoted in [`evidence.md`](evidence.md) · Slot 4; this block carries world geometry
+  only.
+- **Smooth / broken.** Smooth through the dash; the derivative breaks at f306 (the gap's start),
+  f320 (the arrival pulse), f326, f331 and f336 (the breath and the push's end) — position
+  continuous, speed not. These are the module's phase frames, computed, not design values.
+- **Measured, computed, designed.** The reference side is screen only
+  ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f312–354, ok 32/43;
+  [`evidence.md`](evidence.md) · Slot 4): a 3-D reference path is not recoverable. The poses, d,
+  κ_c, arc and parallax above are computed from the rig. Our lift and leave are **designed**:
+  `timing.js` s04 `camera` is null, the rig's poses here are the module's current stand-in, and
+  the slot's own path is the open camera task's to pose — a debt under K21.
+- **What the set pays for.** The Volume family affords a lift or a drop past the stack: three
+  planes stacked in depth are separated only by vertical travel, so the path's vertical term
+  follows the layers ([`space.md`](space.md) · Slot 4; stage 1 `camera.md` · *What each family's
+  path is*).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 4. Proof: [`evidence.md`](evidence.md)
+  · Slot 4. Rig: stage 1 `camera.md` · *The rig*. Decided by C9, admitted as a block by C13; bound
+  by K14, K15, K21; reasons: [`rationale.md`](rationale.md) · C9, C13, K21.
+
+## Slot 5 · AlphaGo, 2016 · designed — T3.2 · C10, K14, K15, K17
 
 - **Shot size.** Two sizes in one node: the board hold is a medium on the whole slab; the skim
   and macro hold are the film's only macro, stones as bodies across the plain
@@ -83,8 +145,8 @@ is null, and no camera number is ours yet.
 - **Zoom.** Reference zooms per state recorded in the ledger row; ours not set
   (`reference/08_notes/camera.md` § 2 row 4).
 - **Roll.** The dive carries the one roll the look names this side of the film; the other beats
-  stay roll-free or inside the glide band. Reference roll per state is recorded in the ledger
-  row (`frame.md` · Motion look, Roll). The dive roll is kept as the named exception.
+  stay roll-free. Reference roll per state is recorded in the ledger row
+  (`frame.md` · Motion look, Roll). The dive roll is kept as the named exception.
 - **Focus.** Board in focus through the hold and push; the dive carries the motion; the skim
   reads through the banded depth blur — near stones soften first, the far band never; the
   macro hold on the ring is crisp (`frame.md` · Motion look, Depth blur).
@@ -105,3 +167,55 @@ is null, and no camera number is ours yet.
   names the staged move; the rise gives slot 6 its upward handoff. The sequence follows the
   station's affordance in [`space.md`](space.md) · Slot 5 — oblique whole board, then stone
   level, then lift away.
+
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (the rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*).
+- **Station.** P(s = 0.8599) = (137.590, 44.694, 0); the tangent at 73.4°, roll −1.64°
+  (computed). The slot's track runs s 0.8078 → 0.8599.
+- **Poses** (computed from the rig; the module's current stand-in framing — see *Measured,
+  computed, designed*):
+  - start f400 (dash): position (125.247, 26.680, 14.716), target (129.313, 24.657, 0), up
+    (0.083, 0.997, 0), zoom 1.0, d 15.401 u.
+  - arrival f416 (hold): position (136.165, 46.079, 6.689), target (138.061, 45.262, 0), up
+    (0.029, 1.000, 0), zoom 2.2, d 7.000 u.
+  - hold f448 · end f495: position (133.441, 47.238, 14.716), target (137.611, 45.441, 0), up
+    (0.029, 1.000, 0), zoom 1.0, d 15.401 u.
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset held
+  in screen pixels; the track follows the head along the curve through the dash law; the draw-back
+  eases cubic-out and the push smoothstep (rig, stage 1 `camera.md` · *The easing, and where it
+  breaks*).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.401 u at the start and hold zoom 1.0, 7.000 u at the
+  arrival crash zoom 2.2; the dolly nets 0 u across the slot, the crash dollied out and back by
+  the hold. At the arrival v 52.0 u/s, a 12,995.1 u/s² (computed at the module as it stands):
+  the track term the curve's tangent times ṡ, the dolly term the zoom change along the ray. v and
+  a are zero in the hold.
+- **Curvature.** κ_c(s = 0.860) = 0.0059 u⁻¹, a 170-unit radius; the board sits just past the
+  film's steepest bend, so the track here is nearly straight. The camera's own path adds the
+  dolly term, so κ at the arrival reads 1.529 (computed), zero in the hold.
+- **Length.** Track arc 22.4 u plus the dolly 0 u = 22.4 u over the 96-frame window,
+  ≈ 7.0 u/s (computed).
+- **Screen.** 180 px/unit at the station's depth at the hold (zoom 1); the arrival crash reads at
+  398.3 px/unit (zoom 2.2). Parallax: a point 6 u behind the station reads at 0.72 of the
+  station's scale at zoom 1 (computed 130.3 px/unit). The zoom %/s and roll °/s are the screen
+  column's, quoted in [`evidence.md`](evidence.md) · Slot 5; this block carries world geometry
+  only.
+- **Smooth / broken.** Smooth through the dash; the derivative breaks at f402 (the gap's start),
+  f416 (the arrival pulse), f422, f427 and f432 (the breath and the push's end) — position
+  continuous, speed not. These are the module's phase frames, computed, not design values.
+- **Measured, computed, designed.** The reference side is screen only — drop f357–378 ok 4/22,
+  dive f402–407 ok 6/6, skim f408–431 ok 3/24, macro hold f432–441 ok 10/10
+  ([`evidence.md`](evidence.md) · Slot 5): a 3-D reference path is not recoverable. The poses, d,
+  κ_c, arc and parallax above are computed from the rig. Our five-beat path — drop, hold, slow
+  push, dive with the one named roll, skim, macro hold, rise — is **designed**: `timing.js` s05
+  `camera` is null, the rig's poses here are the module's current stand-in, and the slot's own
+  path is the open camera task's to pose — a debt under K21.
+- **What the set pays for.** A board with a rim affords a push along the normal to the rim, then a
+  slide in the plane; the pieces give the macro scale, so the low skim reads the stones as bodies
+  ([`space.md`](space.md) · Slot 5; stage 1 `camera.md` · *What each family's path is*).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 5. Proof: [`evidence.md`](evidence.md)
+  · Slot 5. Rig: stage 1 `camera.md` · *The rig*. Decided by C10, admitted as a block by C13;
+  bound by K6, K14, K15, K17, K21; reasons: [`rationale.md`](rationale.md) · C10, C13, K21.
