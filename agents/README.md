@@ -54,7 +54,7 @@ reason is a row of `rationale.md`. The explanatory pages are admitted by the pla
 table — each page, the tasks that read it and the `C`/`K` rows that admit and bind it, and the page
 names the same back ([`stage1`](../stages/stage1/design/constraints.md) · K17, K18); a page no plan
 line reaches is an orphan. The content register is a page of state, not of explanation: it is
-reached from the plan's header, by the row that admits it (`stage1` · C52). `choices.md` records the
+reached from the plan's header, by the row that admits it (`stage1` · C52, C79). `choices.md` records the
 decision that put a page there, and `rationale.md` cites it for the reading behind a choice, by
 link; no other record restates what the page says. A page is a reading, not a result: a stage that
 is not open carries its pages written, not yet read by a build.

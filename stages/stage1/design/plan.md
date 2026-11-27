@@ -192,7 +192,9 @@ table; no line below restates a value the page owns ([`constraints.md`](constrai
 
 No evidence page here: the ledger is per reproduction stage, because a node is the only unit with
 frames, a still, a measured row and a difference (C62). Stage 0 is ground and carries none of the
-three pages; stages 7 to 10 are passes and carry no page of their own (C57).
+three pages; stages 7 to 10 are passes and carry no page of their own (C57). The content register
+is not a row of this table: it is a register, entered from this plan's header and admitted by C52
+(C79).
 
 ## Tasks, in order
 

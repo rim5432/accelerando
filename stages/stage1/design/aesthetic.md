@@ -1,7 +1,7 @@
 # Stage 1 · The aesthetic arc — from the island to the island
 
-This is the fifth design page of stage 1, beside [`plan.md`](plan.md), [`choices.md`](choices.md),
-[`rationale.md`](rationale.md) and [`constraints.md`](constraints.md). It is not
+This is one of stage 1's design pages, beside [`space.md`](space.md) and [`camera.md`](camera.md).
+It is not
 [`frame.md`](../../../frame.md); `frame.md` is the constitution. This page is the arc: how the look
 moves across the film's length, act by act, and where the stages after this one take it. It decides nothing by
 itself: a decision it names is a row in `choices.md`.

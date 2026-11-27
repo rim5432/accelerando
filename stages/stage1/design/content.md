@@ -6,6 +6,9 @@ nothing, holds no string, no check and no reason, and points at the file that ow
 each. The strings stay in [`STORYBOARD.md`](../../../STORYBOARD.md); the checks in
 [`constraints.md`](constraints.md); the reasons in [`rationale.md`](rationale.md).
 
+It is a register, not an explanatory page: the plan enters it at its top pointer
+([`plan.md`](plan.md)), C52 admits it, and no task reads it (C79).
+
 **Statuses.** `designed` · `checked` · `placed` · `built`. A row turns `checked` when
 `node tools/clock/check_copy.mjs` re-reads its block against the node table and finds
 no fault (`K13`); it turns `placed` when a built frame carries its copy, and `built`
