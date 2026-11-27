@@ -244,7 +244,7 @@ and the register are separate records.
 | `design/choices.md` | Decisions, changes, debts, system rows: what was on the table, what was taken | Binding statements (those are `K`), reasons (`rationale.md`), the reading of expression |
 | `design/rationale.md` | Why each `K` holds and each `C` was taken, from the viewpoint it answers to | New decisions, results |
 | `design/space.md` | The set: what stands in a node, its geometry, its extent, its depth band, its support, ground and void, its light, its occlusion, and what the geometry affords | Any camera number, any transition, any reading of meaning |
-| `design/camera.md` | The camera: shot size, angle, height, lens, path and states, speed, zoom, roll, focus, blur, anchors, the transition out, and why the set entails the move | Any set dimension, any expression reading |
+| `design/camera.md` | The camera: shot size, angle, height, lens, path and states, speed, zoom, roll, focus, blur, anchors, the transition out, and why the set entails the move — and, per node, its own `Camera path curve` block under stage 1's rig: the poses, `d(t)`, the curve's curvature, the length, where a derivative breaks and what the screen reads | Any set dimension, any expression reading, the rig itself (stage 1's), a 3-D path for the reference |
 | `design/evidence.md` | The proof of correspondence: per node, the original's frames and times, the still, the set observed, the measured camera row, the RE source, our side, the difference, the status | A decision, a defence, a value of ours that the film has not set |
 | `design/aesthetic.md` | The expression reading: what space, camera and animation make visible, what they withhold, what the viewer must bring, where they fail, slot by slot and act by act, and the borrow/change/refuse line to the reference | Any set dimension, any camera magnitude, any decision, any binding number, any task, any result, any feeling attributed to an audience, or an audience of the reference's taken as ours |
 | `content.md` (in `design/`) | The register of content state (IDs, owner file, status, source dossier, asset, licence, hash) and the change flow | The strings (the storyboard owns them), the checks (constraints own them), the reasons |
@@ -268,6 +268,12 @@ The weights, in order:
 - **Camera composes.** A `camera.md` chooses the position and the move a set entails, at the speeds
   the grammar allows. It holds no set dimension and no reading of meaning, and it is written only
   after its node's `evidence.md` row is complete.
+- **The camera is an object, and the rig is written once.** Stage 1's `camera.md` holds the rig —
+  the frame, the pose, the dolly law, the curve and its curvature, the easing and where it breaks —
+  and every reproduction stage carries one `Camera path curve` block per node under it
+  (`stage1/K19`). A block states a node's trajectory in the world, never the film's clock and never
+  the narrative arc; a designed move the module cannot yet pose is a debt with a payer; and the
+  reference's path stays on the screen, because it never gave one in depth.
 - **Evidence proves.** An `evidence.md` is the only page that may claim correspondence with the
   original: frames and times, the still, the measured row, our side, the difference. A node without
   a complete row is not evidenced, whatever the prose says.
