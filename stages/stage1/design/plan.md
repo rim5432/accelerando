@@ -1,7 +1,7 @@
 # Stage 1 · Design — our film, and the order it is built in
 
-> Open — deliverables, no code. It opens on the person's instruction of 2026-11-26 while stage 0's
-> gate was still closing ([`choices.md`](choices.md) · C5): under `stage0/C59` it writes its own
+> Open — deliverables, no code, and one standing reading of the code (C80). It opens on the
+> person's instruction of 2026-11-26 while stage 0's gate was still closing ([`choices.md`](choices.md) · C5): under `stage0/C59` it writes its own
 > `design/`, the root `BRIEF.md`, `STORYBOARD.md` and `frame.md`, the table in
 > [`roadmap.md`](../../roadmap.md), and the plans of stages 2 to 6 — and no code, no stage 0 row.
 > Its claims, clock and look are frozen; the files that carry them are written (T9, T10).
@@ -87,7 +87,8 @@ Each is a row of [`choices.md`](choices.md), with its row in [`rationale.md`](ra
 What this stage does not settle, it names a payer for: the generator's own lines, the bed, the
 probe's camera numbers (C41, C42).
 
-No code is written ([`constraints.md`](constraints.md) · K6).
+No code is written ([`constraints.md`](constraints.md) · K6). The code the stages write is read
+here at their gates ([`choices.md`](choices.md) · C80, [`constraints.md`](constraints.md) · K20).
 
 ## What stage 0 found
 
@@ -195,6 +196,29 @@ frames, a still, a measured row and a difference (C62). Stage 0 is ground and ca
 three pages; stages 7 to 10 are passes and carry no page of their own (C57). The content register
 is not a row of this table: it is a register, entered from this plan's header and admitted by C52
 (C79).
+
+## Code maintenance
+
+The film's code is written by the stage that owns it and read here. This stage owns the standard
+and the reading — the code's design and its comments — not the edit: K6 stands, and a change to a
+file is paid by the stage that owns it (C80, K20).
+
+The reading is [`AGENTS.md`](../../../AGENTS.md) · *Code*, applied to `film/`, in four passes:
+
+1. **The module.** A file opens with what it is for, what it takes and what it gives; one concern
+   to a module; a shared scalar or a clock value has one owner, and a device does not grow a second
+   copy of another's helper.
+2. **The comment.** A comment carries a why, a constraint, a pitfall or a non-obvious decision. It
+   does not narrate the line below, restate a value the clock or a page owns, or survive the change
+   that made it false.
+3. **The state.** Every frame is a function of its time alone: no clock, no unseeded chance, no
+   value carried from the frame before, and one `hf-seek` path.
+4. **The dead.** No unused export, no commented-out code, and no helper copied into a second
+   module without an owner.
+
+The four passes are read at each stage's gate, on that stage's `film/` files, before its cut is
+accepted. A finding is a debt row in the paying stage's `choices.md`; a finding with no row is a
+gate finding, not a note. This stage's own commits touch no file under `film/` (K6).
 
 ## Tasks, in order
 

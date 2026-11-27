@@ -263,6 +263,9 @@ The weights, in order:
   table naming each explanatory page, what it explains, the task IDs that read it and the `C`/`K`
   rows that admit and bind it. Every plan line that executes a page names it, and no plan line
   restates a page's value.
+- **The code is written by its stage, read here.** Stage 1 owns the standard and the gate reading of
+  `film/`'s module design and comment hygiene; the stage that owns the file pays every edit
+  (`stage1/C80`, `stage1/K20`), and `stage1/K6` keeps this stage from writing it.
 - **Space describes.** A `space.md` says what stands and what it affords; it decides no move and
   reads no meaning. Stage 1's grammar holds the set families; a stage's page holds its own nodes.
 - **Camera composes.** A `camera.md` chooses the position and the move a set entails, at the speeds
