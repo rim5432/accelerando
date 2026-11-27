@@ -11,8 +11,8 @@ decision it names is a row in `choices.md`; C38 admits the page. The set geometr
 `evidence.md`; this page carries neither a set dimension nor a camera number.
 
 **Reached from** [`plan.md`](plan.md) · T4.1, T4.2, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C38, C55, C24. **Bound by** [`constraints.md`](constraints.md) ·
-K17, K16, K8. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8. This page
+[`choices.md`](choices.md) · C38, C55, C24, C94. **Bound by** [`constraints.md`](constraints.md) ·
+K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94. This page
 is an explanatory design page: the plan reads it, and it decides nothing by itself.
 
 The reference is evidence, not a model. Its reading is
@@ -60,6 +60,15 @@ just covered; once it has struck, that stretch is frozen where it landed and coo
 line stands under the dot through the push and most of the glide and thins to a hair before the win
 — the light is still coming from somewhere while the board is read, which is the reference's own
 figure ([`choices.md`](choices.md) · C89).
+
+The note's line is the fourth — and it is not the film's `paper`. Where a node lends the thing in
+the frame a word (*Got it.*, *AI wins.*), that word is drawn in the dot's own `ember`, the one
+colour the light has, so the remark reads as spoken by the thing that is lit and not captioned by
+the film; it is the stage's only line that is neither `paper` nor `smoke`. And it answers the
+head's ring: from the frame the words are in, they take a shadow of their own red for nine frames
+while the dot flares on the same instant, so the word and the light go brighter together and
+settle together, on one clock rather than one borrowing the other's light
+([`choices.md`](choices.md) · C79, C94).
 
 The stage's look is the film's first built look: no world tokens, no landscape; lit solids in
 the void; `paper`, `wire`, `ember`, with `panel` and `void` as grounds; two colours are the
@@ -139,7 +148,8 @@ second spill under it, a pulse's a bead — and the face is three tiers (cell li
 lattice, the crossings as dust), with the slab at 1.12 so the board fills the frame as the
 reference's does ([`choices.md`](choices.md) · C80). At the frame it sorts, the rule and the face
 take `leaf` for twelve frames, and the machine says so in its own line under the film's: **"Got it."**
-([`choices.md`](choices.md) · C79). The set's geometry
+— in `ember`, the dot's own red, and lit by the dot's answering flare a beat after it lands
+([`choices.md`](choices.md) · C79, C94). The set's geometry
 and its depth bands are [`space.md`](space.md) · Slot 2; the camera that meets it is
 [`camera.md`](camera.md) · Slot 2.
 
@@ -152,7 +162,9 @@ score the error, it holds. The ring here is an eye that can be wrong, not yet a 
 hold has one frame that is the claim itself: at the settled line the rule and the board's own grid
 take `leaf` for twelve frames, a green wave runs out over the face, and under the film's subtitle
 the machine says **"Got it."** — the only line in the film spoken by a thing on the screen rather
-than by the film ([`choices.md`](choices.md) · C79).
+than by the film ([`choices.md`](choices.md) · C79), and the only line in the stage that wears the
+dot's red: when it is whole, both it and the dot take one flare and settle
+([`choices.md`](choices.md) · C94).
 
 **What is withheld.** The weights' values, the third cluster, the direction of the error; the chord
 withholds its third, and with it the judgment. The reference's own in-world labels are arrangement
@@ -199,8 +211,10 @@ camera taken into the play, the only thing growing being the rings and the piece
 ([`choices.md`](choices.md) · C84). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
 [`camera.md`](camera.md) · Slot 3. At the frame the machine's rook lands, the win is a word in the
-film's own row — **AI wins.**, under the copy, whole within two frames and held until the cut takes
-it, so the node ends on the statement instead of fading it ([`choices.md`](choices.md) · C88); the
+film's own row — **AI wins.**, in the same `ember` the dot is drawn in, under the copy, whole
+within two frames and held until the cut takes it, so the node ends on the statement instead of
+fading it ([`choices.md`](choices.md) · C88); the word and the dot answer each other on one flare,
+nine frames on both, so the win lands lit and leaves lit ([`choices.md`](choices.md) · C94); the
 three pulses sit thirteen frames apart, which leaves the winning landing eleven frames clear of the
 boundary (C77, C78 revised in the numbers).
 

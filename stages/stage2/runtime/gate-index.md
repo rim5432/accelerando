@@ -106,9 +106,9 @@ person is given*):
 
 1. [`../design/constraints.md`](../design/constraints.md) · the rows in force and the hands on, each
    with its check.
-2. [`../design/choices.md`](../design/choices.md) · `C43`–`C90` — the night's decisions and
+2. [`../design/choices.md`](../design/choices.md) · `C43`–`C94` — the night's decisions and
    the debts; [`../design/rationale.md`](../design/rationale.md) to each.
-3. [`log.md`](log.md) · L17–L36 — the rows the clips and sheets cite.
+3. [`log.md`](log.md) · L17–L39 — the rows the clips and sheets cite.
 4. [`../design/aesthetic.md`](../design/aesthetic.md) · the two slots, read to the build.
 5. The two clips, then the sheets, in the order above.
 

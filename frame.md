@@ -11,7 +11,7 @@ so, and says which task fixes it.
 | `void` | `#06070B` | the world's space; every frame's background |
 | `dip` | `#000000` | the black gate, and nothing else |
 | `panel` | `#1C1F26` | the chat panel's surface, the recess of an interior |
-| `paper` | `#F5F2EC` | the HUD's ink, the white gate, type on dark |
+| `paper` | `#F5F2EC` | the HUD's ink, the white gate, type on dark — but for the note row a node lends its own thing, which wears `ember` (stage 2 · C94) |
 | `smoke` | `#ACB1BB` | the HUD's subtitle, secondary type |
 | `wire` | `#C9CDD4` | every drawn line that is not the beam: links, lattices, equations |
 | `core` | `#FFF1EE` | the beam's head and its glow, nothing else |
@@ -25,8 +25,9 @@ so, and says which task fixes it.
 | `water` | `#4E7FA8` | world only: the island's ponds |
 | `sky` | `#B7C5D3` | world only: dawn over the island |
 
-`ember` is the film's only red. No surface, glow, streak or type may come within 12° of its hue;
-where a scene needs warmth it takes `amber`. `core` and `beam-pink` are light, not paint: they
+`ember` is the film's only red. No surface, glow, streak or type may come within 12° of its hue
+unless it *is* that red — a node's note row is set in it, the dot's own light said as type
+(`stage2/C94`) — and where a scene needs warmth it takes `amber`. `core` and `beam-pink` are light, not paint: they
 may bleed onto a surface, never fill one. The four world tokens appear in slots 0, 1, 15, 21 and
 nowhere else — the history nodes are built things in space, not landscape. One exception, and it
 is a verdict rather than a paint: `leaf` is the Perceptron's green at the frame it sorts, the rule
@@ -77,6 +78,8 @@ them.
 Contrast, measured against the surfaces they actually sit on:
 
 - `paper` on `void` — passes AA at every size.
+- `ember` on `void` — 5.2:1, passes AA at the note row's size; on the white gate 3.46:1, large-text
+  AA only, so the row clears a gate at 38 px and never smaller.
 - `smoke` on `void` — passes AA at the subtitle's size, and only there.
 - `paper` on the white gate — 1.12:1, fails, which is why the HUD is covered by it.
 - `smoke` on the white gate — 2.15:1, fails likewise.
