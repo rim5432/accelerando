@@ -31,8 +31,8 @@
 > is left standing in a bench. The last pass put the camera inside the play (`C84`), the win on the
 > frame it happens (`C88`), the head's line left cooling behind the dot (`C89`), and stage 9's
 > stage-2 cue table re-pinned to the build's own frames (`C90`) — so the pilot's sound and the
-> picture it was written against now agree. The slice is `renders/stage2-node3.mp4` at the camera's
-> last numbers (L35). `C42` stands: none of it has been signed by the person, and what they overturn
+> picture it was written against now agree. The stage's sample is the cut the sound bench is
+> built against — f96–f303, `renders/stage2-full-aiwin.mp4` (L37); the node3 fragment is `renders/stage2-node3.mp4` (L35). `C42` stands: none of it has been signed by the person, and what they overturn
 > is a row of the stage they name. The stage's question — does the grammar hold? — is answered by
 > use: the later stages are building on it. Stage 3 is the container now.
 
