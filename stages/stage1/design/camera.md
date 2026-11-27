@@ -6,6 +6,11 @@
 > admitted in its `choices.md`. Sets: [`space.md`](space.md). Per-node shot lists: the reproduction
 > stages' pages. Measured evidence for every number here:
 > [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md).
+>
+> **Reached from** [`plan.md`](plan.md) · *Design pages*, by T3 and T10. **Decided by**
+> [`choices.md`](choices.md) · C61, C67, C69. **Bound by** [`constraints.md`](constraints.md) ·
+> K17, K19. **Answers to** [`rationale.md`](rationale.md) · C61, C67, C69, K17, K19. It is an
+> explanatory page: the plan reads it and it decides nothing by itself.
 
 ## The camera in one paragraph
 
@@ -95,22 +100,26 @@ of its own `choices.md` (C67). No node exceeds ×1.42: a frame that does is a de
 
 A gap lasts 0.3–1.0 s and has four parts: the head darts to the next park, the old set is flung off
 under blur, a streak layer flickers redrawn every frame, the new set arrives from an edge
-(*measured* per gap, `camera.md` § 3). The streak direction is the head's line, not the old set's.
+(*measured* per gap, [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 3). The streak direction is the head's line, not the old set's.
 Ours names, per node, which of the four kinds it uses — **warp** (a station change), **rise** and
 **drop** (a vertical hand-off between volumes), **fall** (the erasures) — and the gap is the
 `change.clear → change.arrive` interval of the timing table, never a cut.
 
-## The arc, as the camera tells it
+## The film's camera arc, shot by shot
 
-- **The opening is a miniature of the ending** (*still*; the line's identity is *inferred*): ground
+These are the camera's own states across the twenty-two nodes — where it stands, how much of the
+frame the subject fills, how far it travels. What the sequence means is [`aesthetic.md`](aesthetic.md)'s
+to read.
+
+- **The opening is the ending's miniature** (*still*; the line's identity is *inferred*): ground
   level on the island, a drop back to a disc on a thin line at 1.5 s, one more pull-back into black
   at 1.9–2.2 — the steep part of the curve, shown 80 s before it is named.
 - **The subject grows and the camera keeps its distance**: slab, board, photo, board, dome, column,
-  panel, each filling half to four fifths of the frame's width.
+  panel, each filling half to four fifths of the frame's width (*measured* extent, `space.md`).
 - **Inside, then macro, then ground again**: Compute Race is the first interior, AlphaGo's skim the
   only macro, and the world at 56.9 is the second time the camera is at ground level.
-- **The world scene repeats the opening and answers it**: the same fly-through, a crane up, a
-  pull-back to a disc, then the flash and the fall.
+- **The world scene repeats the opening's moves**: the same fly-through, a crane up, a pull-back to
+  a disc, then the flash and the fall.
 - **The longest travel runs along the beam**: down it 73.9–78.4 (×0.42), up it 78.4–81.2 (×3.3).
 - **The loop lands**: ×57 over 2.9 s, decelerating into the first frame's glide, HUD off on both
   sides of the seam.
@@ -121,7 +130,7 @@ Everything above is the camera read on the screen — speeds, zoom, roll, what h
 section gives the camera as an object in the film's world: where it stands, what it looks at, how
 far, which way is up, and what its own path through space is. It is **not** the film's clock curve
 ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md) — the exponential the dates
-sit on) and **not** the arc told by moves above; it is the camera's trajectory P(t), which the set's
+sit on) and **not** the film's arc of shot sizes told above; it is the camera's trajectory P(t), which the set's
 geometry pays for (C69).
 
 **The world frame.** x is the curve's run (0–160 units, eight units a year), y its rise (0–240), z

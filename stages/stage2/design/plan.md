@@ -192,8 +192,8 @@ sheets lie in its folder. Sheets are taken with
   end. *Comes to:* `K16`'s heights and tangents; the lean is a row.
 - **T5.5** The arrival at the first node (`film/systems/camera.js`, `film/systems/journey.js`;
   [`choices.md`](choices.md) · C35): the head bursts at the stand close on it, dashes, and crashes
-  on the arrival pulse; the camera follows it, draws back to the station over six frames and pushes
-  onto the device over five ([`choices.md`](choices.md) · C43: the head runs ahead of the frame's
+  on the arrival pulse; the camera follows it through the slot's draw-back and close-up, whose
+  states and frames are [`camera.md`](camera.md) · Slot 2 · *Path and states* ([`choices.md`](choices.md) · C43: the head runs ahead of the frame's
   centre and the camera swings past it at the crash). The camera's own world path is read from
   [`camera.md`](camera.md) · Slot 2 · *The path curve*; the plan restates none of its figures.
   *Comes to:* a strip across f104–f141 shows the

@@ -25,7 +25,8 @@ act playing from its entry to its exit. The slice has built the systems; an act 
 `K9`, `K10` of [`constraints.md`](constraints.md).
 
 The set each station carries is written in [`space.md`](space.md), the camera that serves it in
-[`camera.md`](camera.md), and the reference frames both rest on in [`evidence.md`](evidence.md).
+[`camera.md`](camera.md), the expression each slot reads in [`aesthetic.md`](aesthetic.md), and
+the reference frames both rest on in [`evidence.md`](evidence.md).
 The plan names the work each slot does; it carries no set dimension and no camera magnitude, and
 cites the page that owns each value rather than restating it
 (`stage1/design/constraints.md` · K15; [`constraints.md`](constraints.md) · K19).
@@ -38,8 +39,8 @@ table; no line below restates a value the page owns
 
 | Page | What it explains | Tasks that read it | Records that admit and bind it |
 |---|---|---|---|
-| [`space.md`](space.md) | The two stations: set family, geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the geometry affords | T2.1, T3.1 | C6, C9, C10; K4, K6, K13, K20 |
-| [`camera.md`](camera.md) | Each slot's shot list and path states, the speed, zoom and roll bands, focus, motion blur, anchors, transition out, why the set entails the move, and the camera's own world path (the path-curve block) | T1.1, T2.2, T3.2 | C7, C13, C9, C10; K5, K14, K15, K17, K20, K21 |
+| [`space.md`](space.md) | The two stations: set family, geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the geometry affords | T2.1, T3.1 | C6, C9, C12, C10; K13, K20 |
+| [`camera.md`](camera.md) | Each slot's shot list and path states, the speed, zoom and roll bands, focus, motion blur, anchors, transition out, why the set entails the move, and the camera's own world path (the path-curve block) | T1.1, T2.2, T3.2 | C7, C13, C14, C9, C10; K5, K14, K15, K17, K20, K21 |
 | [`evidence.md`](evidence.md) | The two ledger rows and slot 5's state boundaries: arrival, hold, departure, still, set observed, measured row, our side, difference, status | T2.2, T3.2 | C8; K16, K18, K20 |
 | [`aesthetic.md`](aesthetic.md) | The expression each slot reads as: imagery, materials, animation language, camera motive, sound, curve, the check | T1.1, T2.4, T3.4 | C5; K12, K20 |
 
@@ -84,6 +85,8 @@ owns the numbers. No speed or size is typed here; each value lives in the page t
 - `stage0/C38` — the half-resolution gather: only if the 26 px number misses the per-frame budget.
 - `stage0/C53` — the 3D focus pull, and the shutter and the depth blur on one frame: stage 0 proved
   each effect alone; this stage composes them for the arrival.
+- `C14` — slot 4's lift and slot 5's five-beat board path, with their poses and arrival
+  derivatives, are designed and not yet placed; this stage's camera task at the open poses them.
 
 ## The order
 

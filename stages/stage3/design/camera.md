@@ -9,12 +9,12 @@ slots are *designed* — the `camera` field of each row in [`film/timing.js`](..
 is null, and no camera number is ours yet.
 
 Read by [`plan.md`](plan.md) · T1.1 (the head probe), T2.2 (Slot 4), T3.2 (Slot 5). Admitted as
-a page by [`choices.md`](choices.md) · C7; the path-curve blocks admitted by C13; each slot's move
-paired by C9 (Slot 4), C10 (Slot 5); bound by
+a page by [`choices.md`](choices.md) · C7; the path-curve blocks admitted by C13, the unposed
+paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bound by
 [`constraints.md`](constraints.md) · K5, K14, K15, K17, K20, K21; the reasons are
-[`rationale.md`](rationale.md) · C7, C9, C10, C13, K14, K15, K17, K20, K21.
+[`rationale.md`](rationale.md) · C7, C9, C10, C13, C14, K14, K15, K17, K20, K21.
 
-## Slot 4 · AlexNet, 2012 · designed — T2.2 · C9, K14, K15
+## Slot 4 · AlexNet, 2012 · designed — T2.2 · C9, C12, K14, K15
 
 - **Shot size.** Medium on the assembly — photo, cube stacks, bars; its extent on screen is
   [`space.md`](space.md) · Slot 4.
@@ -105,14 +105,15 @@ paired by C9 (Slot 4), C10 (Slot 5); bound by
   [`evidence.md`](evidence.md) · Slot 4): a 3-D reference path is not recoverable. The poses, d,
   κ_c, arc and parallax above are computed from the rig. Our lift and leave are **designed**:
   `timing.js` s04 `camera` is null, the rig's poses here are the module's current stand-in, and
-  the slot's own path is the open camera task's to pose — a debt under K21.
+  the slot's own path is the open camera task's to pose — a debt owned by C14, bound by K21.
 - **What the set pays for.** The Volume family affords a lift or a drop past the stack: three
   planes stacked in depth are separated only by vertical travel, so the path's vertical term
   follows the layers ([`space.md`](space.md) · Slot 4; stage 1 `camera.md` · *What each family's
   path is*).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 4. Proof: [`evidence.md`](evidence.md)
-  · Slot 4. Rig: stage 1 `camera.md` · *The rig*. Decided by C9, admitted as a block by C13; bound
-  by K14, K15, K21; reasons: [`rationale.md`](rationale.md) · C9, C13, K21.
+  · Slot 4. Rig: stage 1 `camera.md` · *The rig*. Decided by C9, C12, admitted as a block by C13;
+  the unposed path owed to C14; bound by K14, K15, K21; reasons: [`rationale.md`](rationale.md) ·
+  C9, C12, C13, C14, K21.
 
 ## Slot 5 · AlphaGo, 2016 · designed — T3.2 · C10, K14, K15, K17
 
@@ -212,10 +213,11 @@ paired by C9 (Slot 4), C10 (Slot 5); bound by
   κ_c, arc and parallax above are computed from the rig. Our five-beat path — drop, hold, slow
   push, dive with the one named roll, skim, macro hold, rise — is **designed**: `timing.js` s05
   `camera` is null, the rig's poses here are the module's current stand-in, and the slot's own
-  path is the open camera task's to pose — a debt under K21.
+  path is the open camera task's to pose — a debt owned by C14, bound by K21.
 - **What the set pays for.** A board with a rim affords a push along the normal to the rim, then a
   slide in the plane; the pieces give the macro scale, so the low skim reads the stones as bodies
   ([`space.md`](space.md) · Slot 5; stage 1 `camera.md` · *What each family's path is*).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 5. Proof: [`evidence.md`](evidence.md)
-  · Slot 5. Rig: stage 1 `camera.md` · *The rig*. Decided by C10, admitted as a block by C13;
-  bound by K6, K14, K15, K17, K21; reasons: [`rationale.md`](rationale.md) · C10, C13, K21.
+  · Slot 5. Rig: stage 1 `camera.md` · *The rig*. Decided by C10, admitted as a block by C13; the
+  unposed path owed to C14; bound by K6, K14, K15, K17, K21; reasons:
+  [`rationale.md`](rationale.md) · C10, C13, C14, K21.

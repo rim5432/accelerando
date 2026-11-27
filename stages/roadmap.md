@@ -159,7 +159,7 @@ its record; what it builds is written into `film/` while it is open.
 
 | In the stage folder | What it holds |
 |---|---|
-| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why; and, where a stage carries them, `aesthetic.md` (the expression reading) and `content.md` (the content register), which decide nothing |
+| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why; and, where a stage carries them, the four explanatory pages `space.md` (the set), `camera.md` (the camera and its path block), `evidence.md` (the correspondence ledger) and `aesthetic.md` (the expression reading), plus `content.md` (the content register) — none of which decide anything |
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
 | `snapshots/` | The stage's own snapshot scripts and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |

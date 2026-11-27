@@ -42,20 +42,20 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
     rings fire, the line swings, the wave answers, all under a held framing.
   - **Leave** (f224, 7.467 s): the head dashes on; the camera follows and the slab is
     left behind on the line.
-- **Speed.** The ride runs with the head; reference head velocity in the gap is evidence
-  only, not a number we carry (`head_runs.csv` stretch 1, f188–194;
-  [`evidence.md`](evidence.md)). The hold's own travel is a slow creep, not a glide.
+- **Speed.** The ride runs with the head; the reference head velocity in the gap is evidence
+  only, not a number we carry ([`evidence.md`](evidence.md) · Slot 2). The hold's own travel
+  is a slow creep, not a glide.
 - **Zoom.** The hold closes to a close-up; the creep is −1 %/s through the hold
   (`timing.js` s02 `camera.creep: -1`; `choices.md` · C27). The close-up stands at ×2
   (`timing.js` s02 `camera.close: 2`): it is above the ×1.4 working bound and above the
-  reference's own ceiling. The reference's cumulative zoom over its Perceptron window
-  f105–189 pulls back to 0.810, and its largest inside-scene push anywhere is Deep Blue's
-  ×1.42 (`stage1/C67`). It is not claimed inside the bound; the excess is debt `C66`, paid
+  reference's own measured ceiling, Deep Blue's ×1.42 (`stage1/C67`). It is not claimed inside
+  the bound; the excess is debt `C66`, paid
   at the next open of `film/systems/camera.js`'s `cam.close`. No second push inside the
   node: one approach is the grammar's rule for a station this size
   (stage 1 · The moves, rule 8).
 - **Roll.** No named roll this slot. The reference settle carries +3 °/s inside the glide
-  band; ours names none (`frame.md` · Motion look, Roll).
+  band ([`evidence.md`](evidence.md) · Slot 2); ours names none
+  (`frame.md` · Motion look, Roll).
 - **Focus.** Arrival out of focus, pulled in by `focusEnd` f133; the hold is crisp on the
   line and the clusters. Depth blur bands by depth: rings on the plane stay sharp, the
   star void behind softens first (`frame.md` · Motion look, Depth blur).
@@ -66,7 +66,7 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
 - **Anchors.** The HUD's three fields keep their bands fixed through the move
   (`hud.csv` f144: year x 198–282, title y 132–171, subtitle y 174–199). The head parks
   on the middle of the slab's lower edge, clear of the rings; it re-aims between nodes,
-  not on the station (`head_runs.csv` stretch 1, parked f159–187; `choices.md` · C34).
+  not on the station (`choices.md` · C48).
 - **Occlusions.** The head sits below the slab; the bar and the two clusters read above
   it. No ring or wire is covered by the parked head.
 - **Transition out.** The head darts off the lower edge; the old station is flung up-left
@@ -147,7 +147,7 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
 - **Height.** Above the far rim through the hold; the head's park is in clear sky beyond
   the rim, not over a square.
 - **Lens · distance.** The station stand; the push reaches the reference's own ceiling
-  (`C65`), the scale's first step up from slot 2 (`choices.md` · C29;
+  (`C65`), the scale's first step up from slot 2 (`choices.md` · C27;
   stage 1 · Shot sizes).
 - **Path and states.** States stand on `timing.js` s03 `change`; reference boundaries are
   evidence in [`evidence.md`](evidence.md):
@@ -162,16 +162,16 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
     content (`choices.md` · C50).
   - **Leave** (f304, 10.133 s): the head dashes on; the board is left behind on the
     line.
-- **Speed.** The ride runs with the head; reference push-slide mean travel +72, −41 px/s
-  is evidence only (`reference/08_notes/camera.md` § 2 row 2; [`evidence.md`](evidence.md)). The slide's
+- **Speed.** The ride runs with the head; the reference push-slide mean travel +72, −41 px/s
+  is evidence only ([`evidence.md`](evidence.md) · Slot 3). The slide's
   carried head moves right and up with the board's content, not ahead of it.
-- **Zoom.** Push to ×1.42 (`timing.js` s03 `camera.push: 1.42`); the reference compound
-  zoom lands at the same factor (`evidence.md` · cumulative ×1.41). This is the reference's
+- **Zoom.** Push to ×1.42 (`timing.js` s03 `camera.push: 1.42`). This is the reference's
   own measured ceiling, not inside the ×1.4 working bound: it is the recorded bend `C65`
   under `stage1/C67`, reachable only because the bend is on a row. No pull-back inside
   the node after the push.
 - **Roll.** No named roll this slot. The reference push-slide carries −2 °/s inside the
-  glide band; ours names none, and the dive/skim pair belongs to slot 5
+  glide band ([`evidence.md`](evidence.md) · Slot 3); ours names none, and the dive/skim
+  pair belongs to slot 5
   (`frame.md` · Motion look, Roll; stage 1 · The moves, rule 5).
 - **Focus.** Arrival out of focus, pulled in by `focusEnd` f245; the hold is crisp on the
   board and the ring. Near tokens soften first under the depth blur; the far rank stays
@@ -182,8 +182,7 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
 - **Anchors.** The HUD's three fields keep their bands fixed (`hud.csv` f279: year x
   198–282, title y 132–171, subtitle y 185–199). The head parks in clear sky above the
   far rim, a little right of centre, then rides with the content right and up
-  (`head_runs.csv` stretch 3: parked f229–238 at 149–151, 359; carried f239–293 to
-  433,257; `choices.md` · C48).
+  (`choices.md` · C48).
 - **Occlusions.** Near tokens read large and leave the lower frame; the far rim is out of
   frame at the push. The head stays clear above the board, never over a token.
 - **Transition out.** The board tips away up-right under heavy blur; the head sweeps

@@ -7,15 +7,15 @@ extent bands and depth bands is stage 1's, cited not restated
 this stage's [`evidence.md`](evidence.md). A station not yet built is marked *designed*.
 
 Read by [`plan.md`](plan.md) · T2.1 (Slot 4), T3.1 (Slot 5). Admitted as a page by
-[`choices.md`](choices.md) · C6; each station chosen by C9 (Slot 4), C10 (Slot 5); bound by
-[`constraints.md`](constraints.md) · K4, K6, K13, K20; the reasons are
-[`rationale.md`](rationale.md) · C6, C9, C10, K13, K20.
+[`choices.md`](choices.md) · C6; each station chosen by C9, C12 (Slot 4), C10 (Slot 5); bound
+by [`constraints.md`](constraints.md) · K13, K20; the reasons are
+[`rationale.md`](rationale.md) · C6, C9, C12, C10, K13, K20.
 
 Both stations float on the act's black void; neither has a floor, a room, a scale reference
 or colour carried as evidence (stage 1 · The ground). This act carries the film's only macro
 shot: slot 5's skim reads the Go stones at body scale, and that scale is measured below.
 
-## Slot 4 · AlexNet, 2012 · designed — T2.1 · C9, K13
+## Slot 4 · AlexNet, 2012 · designed — T2.1 · C9, C12, K13
 
 - **Station.** The slot's own set, in the family **Volume** (stage 1 · Space, Volume; the film's
   alexnet cubes are a member of that family): a halftone cat photo, two stacks of dotted wireframe
@@ -35,9 +35,9 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
   `frame.md` · Motion look, Depth blur).
 - **Support · ground · void.** The assembly floats on void `#06070B` with star particles;
   no ground, no pedestal, no cast shadow on a floor.
-- **Light.** One key from above-left at about 45°, one third-fill from the right, no rim
-  (`frame.md` · Light, The lit solid). The photo takes the act's one warm organic surface;
-  the cubes and bars take the cold smoke and wire family.
+- **Light.** One key and a third-fill from the right, no rim, in the lit-solid model's
+  direction (`frame.md` · Light, The lit solid). The photo takes the act's one warm organic
+  surface; the cubes and bars take the cold smoke and wire family.
 - **Occlusion.** The bars read above the cube stacks; the stacks sit above the photo. The
   head parks on a point of the assembly's lower right, clear of the cubes
   (`head_runs.csv` stretch 6: parks f320 at 245,659; eases to 251,715 across f321–325).
@@ -56,7 +56,7 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
   and hands the rain to the next board. The geometry does not decide the move — that is
   [`camera.md`](camera.md).
 
-## Slot 5 · AlphaGo, 2016 · designed — T3.1 · C10, K6, K13
+## Slot 5 · AlphaGo, 2016 · designed — T3.1 · C10, K13
 
 - **Station.** The slot's own set, in the family **Board with a rim** (stage 1 · Space), opened
   to the family's macro close-up: a thick Go board slab with grid lines, stones played one
@@ -79,9 +79,8 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
 - **Support · ground · void.** The slab floats on the void; no ground, no table, no shadow on
   a floor. Its median brightness stands apart from the dark field, as the reference's board
   does (`constraints.md` · K6).
-- **Light.** The lit-solid model: one key above-left about 45°, a third-fill from the right,
-  no rim; board and stones are matte lit solids, one tone per plane, no specular
-  (`frame.md` · Light, Materials 1).
+- **Light.** The lit-solid model's key and third-fill, no rim; board and stones are matte lit
+  solids, one tone per plane, no specular (`frame.md` · Light, Materials 1).
 - **Occlusion.** At the skim the nearest stones soften and leave the frame's lower band; the
   board rim is occluded by the close framing. The head parks clear above the far rim at the
   board hold, then rides to the right edge for the macro hold

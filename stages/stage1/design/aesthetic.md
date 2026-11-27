@@ -3,8 +3,13 @@
 This is the fifth design page of stage 1, beside [`plan.md`](plan.md), [`choices.md`](choices.md),
 [`rationale.md`](rationale.md) and [`constraints.md`](constraints.md). It is not
 [`frame.md`](../../../frame.md); `frame.md` is the constitution. This page is the arc: how the look
-moves across 91.3 s, act by act, and where the stages after this one take it. It decides nothing by
-itself: a decision it names is a row in `choices.md`; C50 admits the page.
+moves across the film's length, act by act, and where the stages after this one take it. It decides nothing by
+itself: a decision it names is a row in `choices.md`.
+
+> **Reached from** [`plan.md`](plan.md) · *Design pages*, by T4 and T10. **Decided by**
+> [`choices.md`](choices.md) · C50. **Bound by** [`constraints.md`](constraints.md) · K14.
+> **Answers to** [`rationale.md`](rationale.md) · C50, K14. It reads what the three pages
+> make visible and carries none of their numbers.
 
 **The arc in one sentence.** The film looks at a table, stands inside a structure, makes a world,
 loses it to white and black, shows the proof it cannot check, and ends on the line that was under
@@ -17,7 +22,7 @@ Each refusal has a row; a look that breaks one is a different film.
 
 | The rule | What it refuses | The row |
 |---|---|---|
-| One red, `#E8483F` | a second red, a warm that competes with the clock | C31 |
+| One red (`frame.md` · Palette) | a second red, a warm that competes with the clock | C31 |
 | One white `paper`, one black `dip` | a second gate, a grey that softens the step | C39 |
 | Flat lit solids | texture, specular, a second key | C31 |
 | No dissolve anywhere | a fade, a wipe, a seam that hides itself | C39 |
@@ -44,10 +49,10 @@ one shot.
 ### Frame — the island, twice
 
 **The look.** The film opens on a voxel island at dawn, flown at ground level with no HUD; the year
-2026 fades in at 1.4 s. The camera flies forward with a slight right turn, then pulls back fast
+2026 fades in early. The camera flies forward with a slight right turn, then pulls back fast
 with a radial blur; the island becomes a whole disc with the beam's line under it, and the sky is
 still. The island leaves up-left and the frame goes black. Then the rewind: the island recedes and
-tumbles out lower-left; its underside is a strata slab; backward star streaks; at 0.8 s a reversed
+tumbles out lower-left; its underside is a strata slab; backward star streaks; a beat later a reversed
 Perceptron grid slab flashes past; the beam's red head swells before the ring burst; the year rolls
 2026 → 1950.
 
@@ -142,8 +147,10 @@ hinge: from looking to using.
 
 ### The white — slot 16
 
-The disc blows out; the gate holds the last nine frames; the HUD is under it; no camera; the light
-does it. The white is a step, not a fade; it covers the date because `paper` on white is 1.12:1, and
+The disc blows out; the gate holds for the node's last frames (`film/timing.js` · s19); the HUD is
+under it; no camera; the light
+does it. The white is a step, not a fade; it covers the date because the contrast check clears
+`paper` on white by the margin `frame.md` · Contrast requires, and
 the film would rather cover it than print it illegibly. The arc's second hinge: from world to
 blank.
 
@@ -151,7 +158,8 @@ blank.
 
 The curve edge-on, turning face-on; the pull-back to the whole curve
 ([`camera.md` · *The arc*](camera.md)); the labels 1950 · 1970 · 1990 · 2010 · 2026; the HUD leaves in
-the first 21 frames; the 2 s dead hold; no head. The line is the only object
+the node's opening frames; the dead hold `film/timing.js` · s21 defines; no head. The line is the
+only object
 without a device; the film's thesis is the shape of the journey; the island returns. The arc's
 third hinge: from blank to line.
 

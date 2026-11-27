@@ -5,6 +5,11 @@
 > It decides nothing: a set that stands in a node is chosen in that node's `space.md` and admitted in
 > its `choices.md`; a move is chosen in its `camera.md`. Grammar: [`space.md`](space.md) (this page)
 > and [`camera.md`](camera.md). Per-node readings: the reproduction stages' own pages.
+>
+> **Reached from** [`plan.md`](plan.md) · *Design pages*, by T3 and T10. **Decided by**
+> [`choices.md`](choices.md) · C60. **Bound by** [`constraints.md`](constraints.md) · K15.
+> **Answers to** [`rationale.md`](rationale.md) · C60, K15. It is an explanatory page: the
+> plan reads it and it decides nothing by itself.
 
 ## The one rule the film keeps
 
@@ -42,9 +47,9 @@ stage's `space.md`.
 
 | Band | What sits in it | On the capture | On our render | What it obeys |
 |---|---|---|---|---|
-| **Screen** | HUD year, title, subtitle, chat text, beam labels, typed prompt | fixed boxes, measured in `03_motion/hud.csv`; the year's centre is x = 240 in all 1,770 legible frames | x = 540, same rows, ×2.25 | never moves, never occluded, never in the world's depth |
-| **Station** | the set and its pieces | fills 1/2 to 4/5 of frame width at the hold | same fraction (*designed*) | may be approached to ×1.42 and no closer inside a node (rule 8) |
-| **Void** | stars, dust, streaks, rain, the axis line | behind everything, drift under 1 px/frame in seven of thirteen scene changes | same drift (*designed*) | never parallaxes with a station's travel; a ride does not displace it (camera.md § 3) |
+| **Screen** | HUD year, title, subtitle, chat text, beam labels, typed prompt | fixed boxes, measured in `03_motion/hud.csv`; the year, title and subtitle sit on one anchor line in every legible frame | the same anchor line, at our frame's scale (`frame.md`) | never moves, never occluded, never in the world's depth |
+| **Station** | the set and its pieces | fills 1/2 to 4/5 of frame width at the hold | the same fraction (*designed*) | what it may be approached to is the camera's in-node bound (`camera.md` · Scale, rule 8) |
+| **Void** | stars, dust, streaks, rain, the axis line | behind everything, and nearly still: the reference's star field drifts by a few tenths of a pixel a frame | the same, *designed* | never parallaxes with a station's travel; a ride does not displace it (`camera.md` · its parallax) |
 | **Overlay** | streaks, rain, the beam's line, the glow | drawn above the world, below the HUD | same | carries the motion's direction; it is not evidence of the camera |
 
 *Measured* for the screen band (`hud.csv`) and the station fraction (`frames.csv` `obj_*` over 22
@@ -59,14 +64,14 @@ holds); *inferred* for the void's parallax rule (`stars.csv` plus camera.md § 3
   over. Everywhere else the bottom of the frame is black or empty sky.
 - **Void.** The default background is black, with stars as dots and dust as a field. It is a *place*
   only when the axis curve uses it as one (82.3–91.3).
-- **Consequence for us.** A node's first frame must show its set: the set is present from the frame
-  the clear ends, not faded in afterwards. This is the stage constraint `stage1/K15`, checked on a
-  still at each node's `change.clear`.
+- **Consequence for us.** A node's first frame shows its set: the set is present from the frame the
+  clear ends, not faded in afterwards (`stage1/K15`).
 
 ## Entrance and exit
 
-A set arrives from an edge and leaves by one, under blur, inside a gap of 0.3–1.0 s; nothing cuts
-(`reference/08_notes/camera.md` § 3, measured per gap). The directions are set by the head's dart,
+A set arrives from an edge and leaves by one, under blur, inside a gap; nothing cuts. The gap's
+duration and its four parts are the camera's transition (`camera.md` · *Transitions*), measured
+per gap in [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 3. The directions are set by the head's dart,
 not by the set: the head leads to where the next set will stand, the old set is flung another way.
 Ours keeps the rule and drops the theatre: the new set slides in along the head's line, the old one
 leaves along a different edge, and the gap lasts the `change.clear → change.arrive` interval the
@@ -77,18 +82,20 @@ timing table already defines.
 What pairs across the film, and why the pairing is not decoration:
 
 - **The island twice.** The opening island is a cone of strata seen from the ground; the loop's last
-  dive lands in the same canopy (89.4–91.3, camera.md § 5, *measured* seam: 6.6 px/frame across it).
-  The rhyme is the loop: the film's first and last frames are one place.
+  dive lands in the same canopy (*still*; the seam's measured speed is `camera.md` · Slot 21's block).
+  What pairs is the loop: the film's first and last frames stand in one place.
 - **The line under the island and the axis.** At 1.9–2.2 the island hangs on a thin vertical line;
   at 82.3–86.3 that line is revealed as the curve and the island is its last node (*inferred*
-  identification, camera.md § 5). The rhyme is the argument: the clock was the curve.
+  identification, `camera.md` · its fifth note). What pairs is the line: the one the island
+  hangs on is the one the dates run along.
 - **Plane against plane.** The halftone photograph (10.4–11.8) and the paper figure (41.3–46.7) are
-  both flat, both read from the front, both hold; one is the machine reading a picture, the other is
-  the machine writing mathematics. The rhyme is the pair of directions: seeing, then proving.
+  both flat, both read from the front, both hold; one carries a picture, the other a figure.
+  What pairs is the direction they are read from — front, at rest, twice.
 - **Dome against tunnel.** The lattice dome is a structure seen from outside and above; the ring of
-  racks is the same structure seen from inside. The rhyme is the film moving in.
+  racks is the same structure seen from inside. What pairs is the point of view: outside, then
+  inside.
 - **The world's two births.** The sphere that precipitates into an island (54.2–57.5) and the prompt
-  that builds one (57.5–63.2) are the same set made twice, once as matter and once as a sentence.
+  that builds one (57.5–63.2) are one set made twice — once as matter, once as a written prompt.
 
 ## What the space refuses
 
@@ -98,8 +105,8 @@ What pairs across the film, and why the pairing is not decoration:
 - **No scale reference.** Nothing in frame is a known object (no hands, no desks, no people). Every
   size is relative to the station beside it, which is why the station's fraction of frame width is the
   only ruler the film has.
-- **No colour as evidence.** The capture is 480 × 852 and structural; our palette is `frame.md`'s, and
-  a set's colour is never read off the reference.
+- **No colour as evidence.** Our palette is `frame.md`'s; a set's colour never comes off the
+  reference's capture.
 
 ## Sources
 

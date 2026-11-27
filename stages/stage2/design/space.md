@@ -56,8 +56,9 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
 - **Light.** One key from above-left about 45°, a third-fill from the right, no rim
   (`frame.md` · Light, The lit solid). The slab and rings are matte lit solids; `ember`
   is the beam's head alone, one accent on the station; `amber` lights one ring on the
-  wrong side of the line, a failed guess held until the line carries it over
-  (`choices.md` · C49).
+  slab's face — a ring of the wrong class, on the wrong side of the bar; it holds there
+  until the line swings it to its own side and it turns white again. What the ring reads
+  as is [`aesthetic.md`](aesthetic.md) · Slot 2 (`choices.md` · C49).
 - **Occlusion.** The two clusters read one on each side of the bar; the parked head sits
   below the slab's lower edge, clear of the rings (`head_runs.csv` stretch 1: parks
   f159–187 at 239,668 → 238,672; camera.md § 4, 5.3–6.2). The head never covers a ring

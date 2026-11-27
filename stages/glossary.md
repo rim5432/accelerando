@@ -13,9 +13,9 @@ The system's words, in the one sense each is used. Read once; no document redefi
 | in force | The constraints a stage builds under: those handed on, cited as `stage0/K3`, and its own. |
 | hands on | The constraints a stage leaves for the stages after it. |
 | choice `C<n>` | What was decided. Kinds: choice, change, debt, system. |
-| change | A decision that moves a constraint, and names the `K` it moves. |
-| debt | Work left undone, with the stage that pays it. |
-| payer | The stage that pays a debt. |
+| change | A decision that moves a constraint, and names the `K` it moves. A row that revises an earlier choice's clause without moving a constraint stays a `choice` and names the row it revises (`revises C<n>`) in its Changes column; the same operation is not a `change` there. |
+| debt | Work left undone, with the stage that pays it. A debt row is kept after it is paid: the row then names the paying row, so the record shows when the work closed. |
+| payer | The stage that pays a debt. Where no stage is open yet, the payer is named as precisely as the obligation: a person, the next open of a stage's task, or the module's pose function, with its file. |
 | system | A change to the record system itself, not to the film. |
 | space page | A stage's `design/space.md`: the set, node by node — geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance and exit, and what the geometry affords. The film-wide set grammar is stage 1's. It decides no move and reads no meaning. |
 | camera page | A stage's `design/camera.md`: the camera, node by node — shot size, angle, height, lens, path and states, speed, zoom, roll, focus, blur, anchors, the transition out, and the move the set entails. The film-wide move grammar is stage 1's. It holds no set dimension, and it is written only after the node's evidence row is complete. |

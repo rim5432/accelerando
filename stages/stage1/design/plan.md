@@ -165,8 +165,9 @@ the grammar every stage's pages are written to, and the arc-level claims those p
   volume, interior, world, paper, void), what each is made of, the three depth bands and the overlay,
   support · ground · void, entrance and exit, the set rhymes, and what the space refuses.
 - **The camera grammar** — [`camera.md`](camera.md): the set → move → why table, the eight moves as
-  our bands, the ×1.4 limit inside a node, with ×1.42 the reference's own ceiling and reachable only by a recorded bend (C67), the eight rules applied or bent, the anchors (HUD fixed,
-  head parked), the transition kinds, and the arc as the camera tells it.
+  our bands, the in-node scale bound and the reference's ceiling and the bend they leave open
+  (C67), the eight rules applied or bent, the anchors (HUD fixed, head parked), the transition
+  kinds, and the film's arc of shot sizes.
 - **Per stage, not here** — each reproduction stage writes its own nodes into `space.md`,
   `camera.md` and `evidence.md`, in that order, and its `aesthetic.md` reads what the three make
   visible. Stage 2 for slots 2–3, stage 3 for 4–5, stage 4 for 6–10, stage 5 for 11–18, stage 6 for
@@ -186,7 +187,7 @@ table; no line below restates a value the page owns ([`constraints.md`](constrai
 | Page | What it explains | Tasks that read it | Records that admit and bind it |
 |---|---|---|---|
 | [`space.md`](space.md) | The seven set families, the three depth bands and the overlay, support · ground · void, entrance and exit, the set rhymes, what the space refuses | T3, T10 | C60; K15 |
-| [`camera.md`](camera.md) | The set → move → why table, the eight moves as our bands, the ×1.4 bound and its one ceiling (C67), the eight rules applied or bent, the anchors, the four transition kinds, the arc | T3, T10 | C61, C67; K17 |
+| [`camera.md`](camera.md) | The set → move → why table, the eight moves as our bands, the in-node scale band and its one ceiling (C67), the eight rules applied or bent, the anchors, the four transition kinds, the arc of shot sizes | T3, T10 | C61, C67; K17 |
 | [`aesthetic.md`](aesthetic.md) | The constitution of the look: the act sections and the 22-slot index, read as expression only | T4, T10 | C50; K14 |
 
 No evidence page here: the ledger is per reproduction stage, because a node is the only unit with
