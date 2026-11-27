@@ -149,10 +149,12 @@ test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway
 
 ### T2 · Slot 4 · AlexNet
 
-- **T2.1** Set. `film/devices/alexnet.js`, mounted in `film/layers/world.html`: the halftone cat
-  drawn through layers, the two cube stacks and the three class bars on the lit-solid stack, placed
-  and lit to [`space.md`](space.md) · Slot 4; the two mechanisms first built here — the image drawn
-  through layers, the bars that grow to a head (`K9`). **Comes to:** the assembly stands in the
+- **T2.1** Set. `film/devices/alexnet.js`, mounted in `film/layers/world.html`: a real photograph
+  printed as a translucent screen of dots, the copies it sends upward with their decks, and the
+  readout's three class bars ([`choices.md`](choices.md) · C19), placed to
+  [`space.md`](space.md) · Slot 4; the two mechanisms first built here — the image drawn through
+  layers, a photograph printed on the palette by `tools/picture.py`, and the bars that grow to a
+  head (`K9`). **Comes to:** the assembly stands in the
   world from the window's first frame, sized in pixels of the film at the station's depth
   (`K13`), and its park point is the one the head takes.
 - **T2.2** Camera. `film/systems/camera.js`, the generator and `STORYBOARD.md`'s slot 4 camera line:
@@ -163,7 +165,8 @@ test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway
   [`evidence.md`](evidence.md) ledger row. **Comes to:** a strip across f304–400 reads the arrival,
   the lift past the stack and the leave; no move outside the grammar's band, no roll (`K5`, `K14`,
   `K15`).
-- **T2.3** Beam. `film/systems/beam.js`: the head parks on a point of the assembly's lower right, is
+- **T2.3** Beam. `film/systems/beam.js`: the head parks on the photograph's eye
+  ([`choices.md`](choices.md) · C19), is
   knocked with it, re-aims across the boundary, and the stretch it covered is lit through the dash.
   **Comes to:** the park matches `head_runs.csv` stretch 6, the glow takes the knock, and the beam
   does not leave the frame (`stage2/K5`, `K17`).
@@ -176,13 +179,15 @@ test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway
   (`K8`); the near band softens first (`frame.md` · Motion look, Depth blur).
 - **T2.6** Check. A still from the hold with the sound off and the picture blurred, and a strip
   across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 4. **Comes to:** the cat is
-  seen sliced to the bars, and the device performs *classify* on the strip.
+  seen through its copies to the bars, and the device performs *classify* on the strip.
 
 **Status.** Done — the set (T2.1), the camera (T2.2), the effects (T2.5) and the strip that reads
 them (T2.2, L8) are built and measured (`runtime/log.md` · L2, L4, L6, L8); the verify (T2.6) is
 signed off in L6/L8. The beam (T2.3) and the copy (T2.4) are named against their rows in that same
 read — the glow's park and emission come from the device's station and the head's lit centre, and
 the HUD's strings carry the table's line verbatim — with the film's own render to confirm them.
+The set was rebuilt on a real photograph as [`choices.md`](choices.md) · C19, on the person's
+reading of the original; its run is [`runtime/log.md`](../runtime/log.md) · L15.
 
 ### T3 · Slot 5 · AlphaGo
 

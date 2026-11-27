@@ -50,42 +50,50 @@ proven first on stand-in content at the head probe, before the batch
 [`plan.md`](plan.md) · T1). The reference's constructed readers are not our audience; this page
 writes no reading for them.
 
-## Slot 4 · AlexNet · 2012 · 10.133–13.333 — T2.6 · C9, C12
+## Slot 4 · AlexNet · 2012 · 10.133–13.333 — T2.6 · C9, C12, C19
 
 **The content.** The slot sits at date 2012.0; its date, window, frame count, span and `u` are
 the clock's row for this slot ([`film/timing.js`](../../../film/timing.js), slot 4). The HUD
 carries the claim: title `AlexNet`, subtitle `15.3% top-5 error against 26.2% for classical.`
 ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 4; `timing.js` `title`, `sub`). The
-device is a halftone cat photo that breaks into a stack of feature-map cubes, then three class
-bars, one growing to a bright head; its verb is *classify* (STORYBOARD.md · Frame 4;
+device is one real photograph printed as a translucent screen of dots; the photograph sends
+copies of itself upward — each smaller, coarser and grey, each fronting a deck of slices — to a
+readout of three class bars, the long one to a bright head; its verb is *classify*
+([`choices.md`](choices.md) · C19; STORYBOARD.md · Frame 4;
 [`stage1/design/choices.md`](../../stage1/design/choices.md) · C11). The copy is settled: the
 15.3% is a two-model ensemble, not the single-model 18.2%, and the pair is shown together
 (STORYBOARD.md · Frame 4 note; `stage1/C11`). The source is Krizhevsky, NeurIPS 2012,
 ILSVRC-2012 (STORYBOARD.md · Frame 4).
 
-**The imagery.** The cat is the slot's first solid: a halftone dot photo. In the reference it is
-the one warm organic image in the film, warm orange and brown with blue eyes
-(`readings.md` § 4); ours maps that warmth onto the paper, dust and amber tokens the palette
-names, lit by the lit-solid model's key and fill, no rim, each flat face one tone
-([`frame.md`](../../../frame.md) · Light, Palette). The feature-map cubes are a
-cold, grid-like set of matte solids in the smoke and wire tokens the palette names; their placing
-and the bars' are in [`space.md`](space.md) · Slot 4 (`readings.md` § 4; `frame.md` · Materials). The
-three bars stand at the head's place; the long bar grows to a bright head, whose emphasis token —
-the ember token or the core token — is settled at the open's still, not typed here
-(`frame.md` · Palette; [`BRIEF.md`](../../../BRIEF.md) · Customizations). The background is the
-void token the palette names, with star particles; no second red appears
-(`frame.md` · Palette; `BRIEF.md`).
+**The imagery.** The cat is the slot's first image: a real photograph, our own and CC0
+([`assets/img/README.md`](../../../assets/img/README.md)), printed once onto the palette — each
+cell of a 54 × 60 grid the nearest mix of the tokens `frame.md` names, at the tone of its light
+([`tools/picture.py`](../../../tools/picture.py)) — and drawn as its dots and nothing else, so
+it is translucent and the void and the stars are seen through it. In the reference it is the one
+warm organic image in the film, warm orange and brown with blue eyes (`readings.md` § 4); ours
+carries that warmth in the paper, dust and amber tokens, unlit — a print, not a lit solid
+([`frame.md`](../../../frame.md) · Palette). The copies above it are the same print at fewer
+cells and in grey, each on a pane of the panel's tone and fronting a deck of outlined slices in
+the wire token; their placing and the bars' are in [`space.md`](space.md) · Slot 4 (`readings.md`
+§ 4; `frame.md` · Materials). The three bars stand in three grey steps — wire, smoke, dust; the
+long bar grows to a bright head in the core token, the beam's own (`frame.md` · Palette;
+[`choices.md`](choices.md) · C19). The background is the void token the palette names, with star
+particles; no second red appears (`frame.md` · Palette; `BRIEF.md`).
 
 **The animation language.** The grammar of the change stands from the slice: the old slot leaves
 in vertical rain; our change runs clear, clearEnd, decode, arrive, focusEnd
 (`film/timing.js`, slot 4 `change`). The device is present from the first frame of its window;
 the arrival is a meeting, not a summoning
-([`stage2/design/choices.md`](../../stage2/design/choices.md) · C35). Inside the stay the photo
-resolves, the cubes rise above it in layers, and the bars grow, the long one to its head: two
-mechanisms are first built here, the image drawn through layers and the bars that grow to a head
-([`constraints.md`](constraints.md) · K9; [`plan.md`](plan.md) · The act's nodes). At the leave
-the device breaks into vertical streaks; the rain streams vertically, the exit smear runs its
-short streak and goes dark, never a fade (`frame.md` · Motion look, Rain; `constraints.md` · K8).
+([`stage2/design/choices.md`](../../stage2/design/choices.md) · C35). Inside the stay the print's
+screen settles into the photograph in five frames, the column then sinks through the frame while
+each copy rises out of the top of the one below, fronting its deck, and the bars grow, the long
+one to its head: two mechanisms are first built here, the image drawn through layers — a
+photograph printed on the palette and passed upward as its own copies — and the bars that grow
+to a head ([`constraints.md`](constraints.md) · K9; [`plan.md`](plan.md) · The act's nodes). A
+pixel is a vertical pill: round at rest, a streak as long as its travel, so a print in motion
+reads as a comb and settles back into the photograph. At the leave the device breaks into
+vertical streaks, the top first; the rain streams vertically, the exit smear runs its short
+streak and goes dark, never a fade (`frame.md` · Motion look, Rain; `constraints.md` · K8).
 The depth blur is banded by depth, near soft and far sharp (`frame.md` · Motion look;
 [`plan.md`](plan.md) · T1). The shutter tiers are set by `frame.md` · Motion
 look; which tier each move takes is not owned yet — it is owed to the camera/post task at the
@@ -101,10 +109,11 @@ are the open's camera task to settle inside the grammar's band
 ([`constraints.md`](constraints.md) · K5, K11). This slot takes no named roll; the reference's
 small lift roll is evidence only in the ledger. The one dive roll belongs to slot 5
 (`frame.md` · Motion look, Roll; [`camera.md`](camera.md) · Slot 4). The slot's camera row in `timing.js` is null;
-the head parks on a point of the device and re-aims between nodes
-([`BRIEF.md`](../../../BRIEF.md) · Notes; [`stage2/design/constraints.md`](../../stage2/design/constraints.md)
-· K5). The motive is a climb from the photo through the slices toward the bars; in the reference's
-own framing the head waits below the photo (`readings.md` § 4; `scenes.md` row 4).
+the head parks on the kitten's left eye, where the reference's head waits on the cat's, and
+re-aims between nodes ([`BRIEF.md`](../../../BRIEF.md) · Notes;
+[`stage2/design/constraints.md`](../../stage2/design/constraints.md)
+· K5; [`choices.md`](choices.md) · C19). The motive is a climb from the photograph through its own
+copies toward the bars (`readings.md` § 4; `scenes.md` row 4).
 
 **The sound.** The bed is the stage 2 temp track, running through this slot; no bed is written
 here ([`stage2/design/choices.md`](../../stage2/design/choices.md) · C14;
@@ -120,9 +129,10 @@ evidence only: the arrival, leave, title and device offsets are its ledger's ref
 [`evidence.md`](evidence.md) · Slot 4). There is no
 whoosh and no riser; every sound event is a line of the map (`BRIEF.md` · Customizations).
 
-**The expression.** Read without sound, from a still in the hold: the cat has been sliced into
-cubes and the bars say which class; the long bar's head is the confidence. The device performs
-*classify* ([`roadmap.md`](../../roadmap.md) · *The claim reads*). It does not say which
+**The expression.** Read without sound, from a still in the hold: a cat's photograph under the
+head's eye, and above it the column it has been passed through — each copy coarser, each
+fronting its layers — to the bars that say which class; the long bar's head is the confidence.
+The device performs *classify* ([`roadmap.md`](../../roadmap.md) · *The claim reads*). It does not say which
 architecture won, what the training data were, or any number outside the subtitle's pair. The
 reference's insider joke and its three constructed readings are evidence of how the reference
 arranged its node; they are not our copy (`readings.md` § 4;
@@ -133,12 +143,12 @@ row 4).
 
 | Element | Reference (node 4) | Ours (slot 4) | Where |
 |---|---|---|---|
-| Device chain | Cat photo → feature-map cubes → three bars, bright head at the long bar's end (`script.md` § 3; `scenes.md` row 4; `readings.md` § 4) | The same chain, drawn in our layers | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 4; `stage1/C11`; `constraints.md` · K9 |
-| Warm/cold opposition | Soft warm halftone cat against a cold cube grid (`readings.md` § 4) | Cat and cubes mapped to our palette and material families | [`frame.md`](../../../frame.md) · Palette, Materials; `stage0/K5` |
+| Device chain | Cat photo → feature-map cubes → three bars, bright head at the long bar's end (`script.md` § 3; `scenes.md` row 4; `readings.md` § 4) | The same chain on a photograph of our own: the print, its grey copies each fronting a deck, three bars | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 4; `stage1/C11`; `constraints.md` · K9; [`choices.md`](choices.md) · C19 |
+| Warm/cold opposition | Soft warm halftone cat against a cold cube grid (`readings.md` § 4) | The warm print against grey copies and wire decks, all in palette tokens | [`frame.md`](../../../frame.md) · Palette, Materials; `stage0/K5` |
 | In-world labels | 虎斑猫 / 埃及猫 / 猞猁 beside the bars (`script.md` § 3) | English HUD copy only; no in-world labels in our frame | [`frame.md`](../../../frame.md) · Type; `stage1/C11` |
 | Copy | Subtitle `Neural networks learn to see — the deep learning era begins.` (`nodes.csv` idx 4; `script.md` § 3) | Our subtitle `15.3% top-5 error against 26.2% for classical.` | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 4; `stage1/C11`; `stage1/K13` |
 | Camera | Lift then reverse; star dots fall with the content (`camera.md` § 2 row 3; measured row in [`evidence.md`](evidence.md)) | Lift then the leave counter-state; the path, speeds and zoom settled at the open, inside K11's band | [`camera.md`](camera.md) · Slot 4; [`evidence.md`](evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T2.6 |
-| Leave | Photo breaks into upward streaks; cubes rise above (`effects.md` § 4 scene row 3) | Leave streams vertically; cubes and bars ride the leave | [`frame.md`](../../../frame.md) · Motion look, Rain; `constraints.md` · K8 |
+| Leave | Photo breaks into upward streaks; cubes rise above (`effects.md` § 4 scene row 3) | Leave streams vertically; the copies and bars ride the leave, the top first | [`frame.md`](../../../frame.md) · Motion look, Rain; `constraints.md` · K8 |
 
 Borrowed: the device chain, the warm/cold opposition, the lift-and-leave, the vertical leave.
 Changed: the claim and its copy, the palette and materials, the measured camera numbers; the
@@ -156,10 +166,10 @@ lean; this slot takes no named roll
 
 **The failure / the check.**
 
-- The claim does not read: a blurred still from the hold does not show the cat sliced to bars; or
-  the device sits still on screen and leaves as a present thing, not an event. Checked on a still
-  off sound and on a strip across the window ([`roadmap.md`](../../roadmap.md) · *The claim reads*,
-  *The device performs*).
+- The claim does not read: a blurred still from the hold does not show the cat, or the column of
+  copies above it; or the device sits still on screen and leaves as a present thing, not an
+  event. Checked on a still off sound and on a strip across the window
+  ([`roadmap.md`](../../roadmap.md) · *The claim reads*, *The device performs*).
 - Scale drops below slot 3's device; a colour, material or light the page does not name appears;
   a camera move outside K11's band or the roll limits; a sound event with no line in the map.
   Checked against K4, K5, K11, this page and `frame.md`.

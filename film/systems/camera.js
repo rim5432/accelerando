@@ -72,7 +72,7 @@ const out = (p) => 1 - (1 - p) ** 3; // a draw-back: quick out of the crash, set
 // from the node's table row (`camera.beats`, storyboard camera line → generator → timing.js). The
 // stand geometry below is this module's; the beat frames, magnifications, roll rate and speeds are
 // the table's. No other module writes a camera transform (stage2/K3).
-const LIFT_UP = 4.6; // world units the camera rises with the slot 4 assembly through its lift
+const LIFT_UP = 3.55; // world units the camera rises with the slot 4 assembly through its lift
 const SKIM_X = 1.6; // units the aim travels across the stones on the skim
 // Each beat's stand: the rig's own picture-up boom, and the aim's across offset in station units.
 // A beat's world-space drop (below the station bench, world −Y) comes from the table row, never a
