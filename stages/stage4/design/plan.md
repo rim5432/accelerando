@@ -24,12 +24,26 @@ inside the world.
 What each station is, where it stands and what it affords is in [`space.md`](space.md); the shot,
 its states and its anchors are in [`camera.md`](camera.md); the frames that prove the
 correspondence are in [`evidence.md`](evidence.md). The pages split set, move and proof; no
-dimension or magnitude is copied into this plan or into [`aesthetic.md`](aesthetic.md).
+dimension or magnitude is copied into this plan or into [`aesthetic.md`](aesthetic.md). The plan
+enters through the *Design pages* table below; it cites the pages and restates no value they own
+(`constraints.md` · K19).
 
 **Takes from** the slice, the design's node table for the act, the rows for its five nodes
 (`stage1/C13` to `stage1/C17`), and the years' mechanisms
 (`stage3/K9`, `stage3/K11`). **Hands on** the act's nodes and the mechanisms first built in it:
 `K9`, `K10` of [`constraints.md`](constraints.md).
+
+## Design pages
+
+The stage's explanatory pages, and what each task reads them for. The plan enters through this
+table; no line below restates a value the page owns (`constraints.md` · K19).
+
+| Page | What it explains | Tasks that read it | Records that admit and bind it |
+|---|---|---|---|
+| [`space.md`](space.md) | The five stations: family, geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the geometry affords | T1.2; the per-slot set tasks cut at the open (`C5`) | C7; K12, K16 |
+| [`camera.md`](camera.md) | Each slot's shot list and path states, speed, zoom, roll, focus, motion blur, anchors, transition out, and why the set entails the move | T1.1, T1.2; the per-slot camera tasks cut at the open (`C5`) | C8; K13, K14, K16, K17 |
+| [`evidence.md`](evidence.md) | The five ledger rows: arrival, hold, departure, still, set observed, measured row, RE source, our side, difference, status | T1.1, T1.4 | C9; K17 |
+| [`aesthetic.md`](aesthetic.md) | The expression each slot reads as: imagery, materials, animation language, camera motive, sound, curve, the check | T1.1, T1.2 | C6; K11 |
 
 ## Done means
 
@@ -42,11 +56,13 @@ dimension or magnitude is copied into this plan or into [`aesthetic.md`](aesthet
 - The three object pages agree: the set in [`space.md`](space.md), the move in
   [`camera.md`](camera.md), the proof in [`evidence.md`](evidence.md); no station dimension or
   camera magnitude appears in [`aesthetic.md`](aesthetic.md) or in this plan (K15).
+- The *Design pages* table above names every page; each page names back the tasks, the `C` rows,
+  the `K` rows and the rationale rows it answers to (K19, K20).
 - The holds at slots 7, 8, 9, 10 read as the device moving under a fixed station frame, not as a
   camera move (K13).
 - The head probe has its cost and its frames in the log.
 - The act's cost at delivery quality, by node, is in the log.
-- Each of the act's own rows — `K5` to `K8`, `K12` to `K17` — is answered in the film or in `choices.md`.
+- Each of the act's own rows — `K5` to `K8`, `K12` to `K17`, `K19`, `K20` — is answered in the film or in `choices.md`.
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - The person has watched the act.
@@ -59,61 +75,16 @@ dimension or magnitude is copied into this plan or into [`aesthetic.md`](aesthet
 
 ## Staging and camera
 
-The station is [`space.md`](space.md), the move is [`camera.md`](camera.md), the proof is
-[`evidence.md`](evidence.md). The row below points each slot at its three pages; the tasks name the
-set work and the camera work per slot, with no values in this plan (K15).
+One row per slot: the set task, the camera task, the test the line passes, and the page that owns
+the numbers. No speed or size is typed here; each value lives in the page the row points to (K15).
 
-| Slot | Station | Move | Evidence |
-|---|---|---|---|
-| 6 | [`space.md`](space.md) · Slot 6 | [`camera.md`](camera.md) · Slot 6 | [`evidence.md`](evidence.md) · Slot 6 |
-| 7 | [`space.md`](space.md) · Slot 7 | [`camera.md`](camera.md) · Slot 7 | [`evidence.md`](evidence.md) · Slot 7 |
-| 8 | [`space.md`](space.md) · Slot 8 | [`camera.md`](camera.md) · Slot 8 | [`evidence.md`](evidence.md) · Slot 8 |
-| 9 | [`space.md`](space.md) · Slot 9 | [`camera.md`](camera.md) · Slot 9 | [`evidence.md`](evidence.md) · Slot 9 |
-| 10 | [`space.md`](space.md) · Slot 10 | [`camera.md`](camera.md) · Slot 10 | [`evidence.md`](evidence.md) · Slot 10 |
-
-### Slot 6 · Transformer
-
-- **Set task.** Stand the lattice dome — outline first, then the woven shell — and the title plane
-  in perspective; reads [`space.md`](space.md) · Slot 6.
-- **Camera task.** Pose the ease-out near-hold and the rise past the dome; reads
-  [`camera.md`](camera.md) · Slot 6.
-- **The test.** Arrival, hold and departure stills match the ledger row; the dome reads one
-  structure, not a knot; the ink stays on the shell through the rise.
-
-### Slot 7 · GPT-3
-
-- **Set task.** Stand the tall hollow column with its open ring; reads
-  [`space.md`](space.md) · Slot 7.
-- **Camera task.** Hold the station frame; let the column rise past it; reads
-  [`camera.md`](camera.md) · Slot 7.
-- **The test.** A strip across the hold: the station fixed, the column rising; the date holds; no
-  camera travel inside the window.
-
-### Slot 8 · ChatGPT
-
-- **Set task.** Stand the panel in the station band; the typed strings live in the screen band;
-  reads [`space.md`](space.md) · Slot 8.
-- **Camera task.** Frontal hold with the settled push; reads [`camera.md`](camera.md) · Slot 8.
-- **The test.** The panel reads as one flat UI; the glyphs are crisp at each typed beat; the head
-  parks on the caret; the push stays inside the zoom bound.
-
-### Slot 9 · Aurora
-
-- **Set task.** Stand the ring of racks around the dust core; the wall is the only moving surface;
-  reads [`space.md`](space.md) · Slot 9.
-- **Camera task.** Lock inside; the racks stream outward as the treadmill; reads
-  [`camera.md`](camera.md) · Slot 9.
-- **The test.** A strip across the hold: the opening fixed at the centre, the racks radial; the core
-  stays unresolved; the instance count is priced in T1.1.
-
-### Slot 10 · AlphaFold
-
-- **Set task.** Stand the chain along the function of time; reads
-  [`space.md`](space.md) · Slot 10.
-- **Camera task.** Near-hold while it folds; release and glide at the leave; reads
-  [`camera.md`](camera.md) · Slot 10.
-- **The test.** Still at the three fold states — zigzag, mid-fold, bundle; one material and one line
-  weight; the tangle drops to the lower-left at the leave.
+| Slot | Set task | Camera task | The test | Pointer |
+|---|---|---|---|---|
+| 6 · Transformer | Stand the lattice dome — outline first, then the woven shell — and the title plane in perspective; the shell is the act's only enclosure | Ease-out near-hold, then rise past the dome and look down; the act's one named bend to the hold rule; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Arrival, hold and departure stills match the ledger row; the dome reads one structure, not a knot; the ink stays on the shell through the rise | [`space.md`](space.md) · Slot 6; [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
+| 7 · GPT-3 | Stand the tall hollow column with its open ring; rain overlay through the shaft | Hold the station frame; the column rises past it; no camera travel inside the window; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station fixed and the column rising; the date holds; no travel inside the window | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
+| 8 · ChatGPT | Stand the panel in the station band; the typed strings live in the screen band | Frontal hold with the settled push; the panel drops out the bottom at the leave; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The panel reads one flat UI; the glyphs are crisp at each typed beat; the head parks on the caret; the push stays inside the zoom bound | [`space.md`](space.md) · Slot 8; [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
+| 9 · Aurora | Stand the ring of racks around the dust core; the wall is the only moving surface | Lock inside; the racks stream outward as the inferred treadmill; no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the opening fixed at centre and the racks radial; the core stays unresolved; the instance count is priced in T1.1 | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
+| 10 · AlphaFold | Stand the chain along the function of time: unfolded zigzag to folded bundle | Near-hold while it folds; the bundle releases and drops out lower-left on the drop handoff; no glide, no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Still at the three fold states — zigzag, mid-fold, bundle; one material and one line weight; the tangle drops lower-left at the leave | [`space.md`](space.md) · Slot 10; [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10 |
 
 ## Tasks, in order
 

@@ -13,10 +13,18 @@ interior: slot 9's ring is the second place the camera is inside a set, after th
 (stage 1 · Space, The one rule). The act's other four stations are volumes and one flat
 station, read from the front.
 
+**Owner.** Entered through [`plan.md`](plan.md) · *Design pages* and *Staging and camera*.
+Admitted by [`choices.md`](choices.md) · C7; bound by [`constraints.md`](constraints.md) ·
+K12, K16; answered in [`rationale.md`](rationale.md) · C7, K12. Per slot: C10 (6), C11 (7),
+C12 (8), C13 (9), C14 (10).
+
 ## Stations
 
 ### Slot 6 · Transformer, 2017 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6 (T1.2, the ink probe);
+  [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K12, K16;
+  [`rationale.md`](rationale.md) · C10.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a lattice dome,
   many thin lines woven into a half-sphere over a base of vertical struts, with the paper's
   title on a perspective plane beneath it. The dome and the title plane are one assembly built
@@ -59,6 +67,9 @@ station, read from the front.
 
 ### Slot 7 · GPT-3, 2020 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
+  [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K12, K16;
+  [`rationale.md`](rationale.md) · C11.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a tall hollow
   column of fine vertical lines with an open ring at its crown; rain overlay through the
   shaft. The column and its ring are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
@@ -94,6 +105,9 @@ station, read from the front.
 
 ### Slot 8 · ChatGPT, 2022.11 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 8;
+  [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K12, K16;
+  [`rationale.md`](rationale.md) · C12.
 - **Station.** The slot's own set, in the family *Flat station* (stage 1 · Space): one dark
   rounded panel floating in the void, with an input field across its lower edge and a send
   place at the field's end. The panel is screen content that lives in the station band; its
@@ -131,6 +145,9 @@ station, read from the front.
 
 ### Slot 9 · Aurora, 2023 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T1.1, the treadmill probe);
+  [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K12, K16;
+  [`rationale.md`](rationale.md) · C13.
 - **Station.** The slot's own set, in the family *Interior* (stage 1 · Space): a circular
   wall of rack slabs around an unresolved dust core, seen from inside. The ring and the core
   are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9). This act's only
@@ -172,6 +189,9 @@ station, read from the front.
 
 ### Slot 10 · AlphaFold, 2024.10 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 10;
+  [`choices.md`](choices.md) · C14, C15; [`constraints.md`](constraints.md) · K12, K16;
+  [`rationale.md`](rationale.md) · C14, C15.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a smooth tube
   chain drawn as a zigzag, then folded into a bundle; two free ends. The chain and its bundle
   are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10).
@@ -198,15 +218,17 @@ station, read from the front.
   (`head_runs.csv` stretch 15: M f896–903 from 58,688 to 76,473; P f904–912 at 79,471;
   stretch 16 M f934–940; stretch 19 M f953–956; stretch 20 M f963–966; stretch 21 M
   f972–1002 to 407,453; M f1007–1098 to 115,479).
-- **Entrance · exit.** Arrives on the flung tunnel; leaves as the tangle drops out lower-left,
-  the join finding slot 11's root ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10,
-  joins).
+- **Entrance · exit.** Arrives on the flung tunnel; leaves as the tangle drops out lower-left on
+  the drop hand-off, the join finding slot 11's root
+  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10, joins).
 - **Rhymes.** Volume with the dome and column before it; the tube chain has no earlier pair.
   The self-fold is the act's closing verb.
 - **What it affords.** A near-hold while it folds: the object performs, a camera move would
-  compete with the verb; after the fold, a release and a glide carry the bundle out to the
-  join. The geometry does not decide the move — that is
-  [`camera.md`](camera.md).
+  compete with the verb; after the fold the bundle releases and drops out lower-left along the
+  drop hand-off to slot 11. A Volume affords no horizontal travel: stacked layers are separated
+  only by vertical travel, so the leave is the bundle dropping, not a glide across the frame
+  (stage 1 · Volume; [`camera.md`](camera.md) · Rule 4). The geometry does not decide the move —
+  that is [`camera.md`](camera.md).
 
 ## What this act's space refuses
 

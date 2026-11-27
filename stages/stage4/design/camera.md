@@ -16,8 +16,16 @@ the device doing the moving; slot 6 is the act's one vertical pass past a shell;
 the film's first interior, locked inside the ring. Between stations the ride follows stage 1's
 gap grammar; no cut.
 
+**Owner.** Entered through [`plan.md`](plan.md) · *Design pages* and *Staging and camera*.
+Admitted by [`choices.md`](choices.md) · C8, C16; bound by [`constraints.md`](constraints.md) ·
+K13, K14, K16, K17, K18; answered in [`rationale.md`](rationale.md) · C8, C16, K13, K14,
+K16, K17, K18. Per slot: C10 (6), C11 (7), C12 (8), C13 (9), C14 / C15 (10).
+
 ## Slot 6 · Transformer, 2017 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6 (T1.2);
+  [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
+  [`rationale.md`](rationale.md) · C10.
 - **Shot size.** Medium-wide on the volume; the dome and its strut base fill half to four
   fifths of frame width at the hold. The station's extent on screen is
   [`space.md`](space.md) · Slot 6.
@@ -62,8 +70,56 @@ gap grammar; no cut.
   weave read while the shell stands. The geometry does not ask for lateral travel: stacked
   layers are separated only by vertical travel.
 
+### The path curve
+
+- **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*).
+- **Station.** P(s = 0.8730) = (139.674, 52.258, 0); tangent 75.7°; roll −1.06°
+  (*computed*).
+- **Poses** (*computed at the module as it stands*; the posed move is *designed*, owed to the
+  node camera line at open):
+  - **Start.** position (133.44, 47.24, 14.72), target (137.61, 45.44, 0), up (0.029,
+    0.9996, 0), zoom 1.0, d 15.40 u.
+  - **Arrival.** position (138.24, 53.63, 6.69), target (140.14, 52.83, 0), up (0.019,
+    0.9998, 0), zoom 2.2, d 7.00 u.
+  - **Hold · end.** position (135.50, 54.76, 14.72), target (139.69, 53.00, 0), up (0.019,
+    0.9998, 0), zoom 1.0, d 15.40 u.
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset
+  is held in screen pixels; the track follows the head along the curve through the dash;
+  smoothstep on the push, cubic-out on the draw-back (rig easing).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.40 u at the hold, 7.00 u at the crash. The
+  arrival mark reads v 44.18 u/s, a 12,632 u/s² (*computed at the module*); the hold carries
+  no speed.
+- **Curvature.** κ_c(s) = 0.0044 u⁻¹ (a 225-unit radius); the dolly term is zero (dolly 0 u),
+  so κ(t) follows κ_c on the track and reads 0 in the hold, where the path is a point.
+- **Length.** Track 7.8 u plus dolly 0 u = 7.8 u over the window, ≈ 2.1 u/s (*computed*).
+  The act's shortest travel, and it sits where the curve still bends hard: the rise turns the
+  surface into a volume.
+- **Screen.** 180 px/unit at the hold (zoom 1); the crash reads 398.3 px/unit (zoom 2.2); a
+  point 6 u behind the station reads 130.3 px at the hold, 214.5 px at the crash
+  (*computed*).
+- **Smooth / broken.** Smooth through the dash; the derivative breaks at the gap's start, the
+  arrival pulse and the push's end (position continuous, speed not). Frame receipts in
+  [`evidence.md`](evidence.md) · Slot 6.
+- **Measured / computed / designed.** The reference side is screen-only (`camera.csv`
+  f483–558, ok 14/49 and 23/25; ledger row · Slot 6): a 3-D reference path is not
+  recoverable. Our poses are computed from the rig; the ease-out near-hold and the rise past
+  are *designed*, not yet posed.
+- **What the set pays for.** The Volume shell affords a rise past it and a look down; stacked
+  layers are separated only by vertical travel, so the track is the rise, not a lateral slide
+  ([`space.md`](space.md) · Slot 6).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 6. Proof:
+  [`evidence.md`](evidence.md) · Slot 6. Rig: stage1/design/camera.md · *The rig*. Decided by
+  [`choices.md`](choices.md) · C10; bound by [`constraints.md`](constraints.md) · K13, K14,
+  K16, K17; reasons: [`rationale.md`](rationale.md) · C10.
+
 ## Slot 7 · GPT-3, 2020 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
+  [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
+  [`rationale.md`](rationale.md) · C11.
 - **Shot size.** Medium on a held volume; the column holds about half the frame's width at
   the hold. The station's extent on screen is [`space.md`](space.md) · Slot 7.
 - **Angle.** Level, the shaft in the lower-centre band; no high or low angle.
@@ -77,10 +133,10 @@ gap grammar; no cut.
   - *Leave.* The column exits the top; the empty rain hands to slot 8.
 - **Speed.** Reference, measured: a still, under 22 px/s by the star dots; the fit fails over
   the whole phase, and the capture cannot separate a camera ride from the column's own rise
-  (`camera.md` § 2 row 6; ledger row · Slot 7). Ours, designed: a hold under the hold band
-  (under 11 px/s); no travel. The stillness check is the star dots' drift across the hold.
-  Any travel a later probe finds is written in this row before the node is built
-  (`stage3/K11`).
+  (`camera.md` § 2 row 6; ledger row · Slot 7). Ours, designed: a hold under the Volume
+  near-hold band (under 22 px/s; stage 1 · Volume, near-hold while it grows or folds); no
+  travel. The stillness check is the star dots' drift across the hold. Any travel a later
+  probe finds is written in this row before the node is built (`stage3/K11`).
 - **Zoom.** The reference fit produces no zoom; ours carries none — the hold has no push.
 - **Roll.** The reference fit produces no roll; ours carries none.
 - **Focus.** The hold is crisp on the shaft; no focus rack is named. The crown ring reads
@@ -99,8 +155,55 @@ gap grammar; no cut.
   compete with the verb. The hollow shaft has no depth to travel through, so the hold reads
   the rise as the column's own (stage 1 · Volume, near-hold while it grows).
 
+### The path curve
+
+- **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*).
+- **Station.** P(s = 0.9121) = (145.928, 83.534, 0); tangent 80.9°; roll +0.25°
+  (*computed*).
+- **Poses** (*computed at the module as it stands*; the posed hold is *designed*, owed to the
+  node camera line at open):
+  - **Start.** position (135.50, 54.76, 14.72), target (139.69, 53.00, 0), up (0.019,
+    0.9998, 0), zoom 1.0, d 15.40 u.
+  - **Arrival.** position (144.46, 84.87, 6.69), target (146.38, 84.12, 0), up (−0.004,
+    1.000, 0), zoom 2.2, d 7.00 u.
+  - **Hold · end.** position (141.70, 85.94, 14.72), target (145.93, 84.28, 0), up
+    (−0.004, 1.000, 0), zoom 1.0, d 15.40 u.
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset
+  is held in screen pixels; the track follows the head along the curve through the dash; the
+  hold keeps the aim fixed on the shaft's lower-mid height (rig easing).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.40 u at the hold, 7.00 u at the crash. The
+  arrival mark reads v 58.77 u/s, a 13,267 u/s² (*computed at the module*); the hold carries
+  no speed.
+- **Curvature.** κ_c(s) = 0.0018 u⁻¹ (a 543-unit radius); the dolly term is zero (dolly 0 u),
+  so κ(t) follows κ_c on the track and reads 0 in the hold, where the path is a point.
+- **Length.** Track 31.9 u plus dolly 0 u = 31.9 u over the window, ≈ 8.6 u/s (*computed*).
+  The hold itself pays none of this travel: the column rises past a held station.
+- **Screen.** 180 px/unit at the hold (zoom 1); the crash reads 398.3 px/unit (zoom 2.2); a
+  point 6 u behind the station reads 130.3 px at the hold, 214.5 px at the crash
+  (*computed*).
+- **Smooth / broken.** Smooth through the dash; the derivative breaks at the gap's start, the
+  arrival pulse and the push's end (position continuous, speed not). Frame receipts in
+  [`evidence.md`](evidence.md) · Slot 7.
+- **Measured / computed / designed.** The reference side is screen-only (`camera.csv`
+  f561–615, ok 0/55: the fit fails outright; ledger row · Slot 7): a 3-D reference path is not
+  recoverable, and the capture cannot separate a camera ride from the column's own rise. Our
+  poses are computed from the rig; the held camera is *designed*, not yet posed.
+- **What the set pays for.** The hollow column affords only a near-hold while it grows upward;
+  it has no depth to travel through, so no track is paid in the hold
+  ([`space.md`](space.md) · Slot 7).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 7. Proof:
+  [`evidence.md`](evidence.md) · Slot 7. Rig: stage1/design/camera.md · *The rig*. Decided by
+  [`choices.md`](choices.md) · C11; bound by [`constraints.md`](constraints.md) · K13, K14,
+  K16, K17; reasons: [`rationale.md`](rationale.md) · C11.
+
 ## Slot 8 · ChatGPT, 2022.11 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 8;
+  [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
+  [`rationale.md`](rationale.md) · C12.
 - **Shot size.** Frontal medium on a flat station; the panel holds about four fifths of frame
   width at the hold. The station's extent on screen is [`space.md`](space.md) · Slot 8.
 - **Angle.** Level, the panel faces the camera; no tilt, no oblique.
@@ -145,8 +248,57 @@ gap grammar; no cut.
   push adds pressure without moving the frame's geometry (stage 1 · Flat station). The
   typing is the hold's motion; a travel would slide the plane past unread.
 
+### The path curve
+
+- **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*).
+- **Station.** P(s = 0.9501) = (152.009, 131.800, 0); tangent 84.2°; roll +1.07°
+  (*computed*).
+- **Poses** (*computed at the module as it stands*; the posed hold and push are *designed*,
+  the one settled throw of the act):
+  - **Start.** position (141.70, 85.94, 14.72), target (145.93, 84.28, 0), up (−0.004,
+    1.000, 0), zoom 1.0, d 15.40 u.
+  - **Arrival.** position (150.52, 133.12, 6.69), target (152.45, 132.39, 0), up (−0.019,
+    0.9998, 0), zoom 2.2, d 7.00 u.
+  - **Hold · end.** position (148.02, 133.99, 13.75), target (152.00, 132.50, 0), up
+    (−0.019, 0.9998, 0), zoom 1.07, d 14.39 u.
+- **Rule.** position = target + view/zoom: the push dollies 1.0 u along the station's ray;
+  the aim's offset is held in screen pixels; the track follows the head along the curve
+  through the dash; smoothstep on the push, the aim's lead held in screen space.
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.40 u at zoom 1, 14.39 u at the settled push
+  ×1.07, 7.00 u at the crash. The arrival mark reads v 77.99 u/s, a 14,557 u/s² (*computed
+  at the module*); the hold's push carries the panel's own slow scale, not a track speed.
+- **Curvature.** κ_c(s) = 0.0008 u⁻¹ (a 1,323-unit radius); the 1.0 u dolly contributes no
+  track curvature — κ(t) follows κ_c on the track and reads 0 in the hold, where the path is
+  the dolly along the normal.
+- **Length.** Track 48.7 u plus dolly 1.0 u = 49.7 u over the window, ≈ 11.7 u/s (*computed*).
+  The hold pays the dolly only; the track is the arrival, not the typing.
+- **Screen.** 192 px/unit at the hold (zoom 1.07); the crash reads 398.3 px/unit (zoom 2.2);
+  a point 6 u behind the station reads 136.7 px at the hold, 214.5 px at the crash
+  (*computed*).
+- **Smooth / broken.** Smooth through the dash; the derivative breaks at the gap's start, the
+  arrival pulse and the push's end (position continuous, speed not). Frame receipts in
+  [`evidence.md`](evidence.md) · Slot 8.
+- **Measured / computed / designed.** The reference side is screen-only (`camera.csv`
+  f621–639, ok 4/19; f642–746, ok 100/105; ledger row · Slot 8): a 3-D reference path is not
+  recoverable. Our poses are computed from the rig; the frontal hold and the settled ×1.07
+  push are *designed*, posed on the module today, the free-fall speed and the drop throw owed
+  to the node line at open.
+- **What the set pays for.** The flat panel affords a hold on the normal plus a push along
+  it; a plane has no lateral travel, so the pressure comes from the dolly, not a slide
+  ([`space.md`](space.md) · Slot 8).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 8. Proof:
+  [`evidence.md`](evidence.md) · Slot 8. Rig: stage1/design/camera.md · *The rig*. Decided by
+  [`choices.md`](choices.md) · C12; bound by [`constraints.md`](constraints.md) · K13, K14,
+  K16, K17; reasons: [`rationale.md`](rationale.md) · C12.
+
 ## Slot 9 · Aurora, 2023 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T1.1);
+  [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
+  [`rationale.md`](rationale.md) · C13.
 - **Shot size.** Inside the interior; the ring wall at the frame's perimeter, the dust core at
   centre. The wall fills the frame, the core unresolved. The station's extent on screen is
   [`space.md`](space.md) · Slot 9.
@@ -161,13 +313,18 @@ gap grammar; no cut.
     doing the moving.
   - *Leave.* The tunnel is flung off as a streaked mass; the black gap hands to slot 10.
 - **Speed.** Reference, measured and inferred (`camera.md` § 2 row 8; ledger row · Slot 9):
-  the arrival phase's fit fails; the locked-hold fit clears 10 of 118 frames and compounds
-  to ×316. *Inferred* treadmill, defended from the numbers: the fit's compounded ×316
-  contradicts a fixed opening, and the dark opening stays at x 199–215, y 444–459; the dust
-  centroid across f765–875 holds x 202.8–230.4, y 446.0–455.3, and the rack slabs streak
-  radially at the perimeter while the core keeps its place. Read against that, the streaming
-  is the racks travelling past a held station, not a camera move (`camera.md` § 3, *When
-  they radiate*: the racks stream outward for 3.8 s while the ring holds still). Ours,
+  the arrival phase's fit fails; the locked-hold fit clears 10 of 118 frames. The note's own
+  fit compounds to ×316 `[note]`; that figure does not reproduce from `camera.csv` f765–882 —
+  the frame-by-frame product is ×1.589 over both passing and all frames, and the mean-rate
+  compound ×1.589 / ×1.605 — so it is carried as the note's contested compound, not as a
+  measurement. Our own bracketed dx/dy/zoom/roll in the ledger are the only values presented
+  as measurements. *Inferred* treadmill, defended from the numbers: the contested compound
+  contradicts a fixed opening, and the dark opening stays at x 199–215, y 444–459; a probe
+  over the opened frames f765–875 holds the dust centroid x 202.8–230.4, y 446.0–455.3 (no
+  committed table; `work/evidence/s4-9-core.jpg`, `s4-camera-means.txt`), and the rack slabs
+  streak radially at the perimeter while the core keeps its place. Read against that, the
+  streaming is the racks travelling past a held station, not a camera move (`camera.md` § 3,
+  *When they radiate*: the racks stream outward for 3.8 s while the ring holds still). Ours,
   designed: a locked hold with a radial stream; no camera travel. The treadmill's speed is
   owed to the node line and the probe.
 - **Zoom.** The fit's compounded zoom is recorded in the ledger row and rejected against the
@@ -196,33 +353,84 @@ gap grammar; no cut.
   second set the camera is inside, after the world (stage 1 · The one rule), applied as the
   Interior family's grammar, not invented for this slot.
 
+### The path curve
+
+- **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*).
+- **Station.** P(s = 0.9511) = (152.182, 133.528, 0); tangent 84.3°; roll +1.09°
+  (*computed*).
+- **Poses** (*computed at the module as it stands*; the posed hold is *designed*, owed to the
+  node camera line at open):
+  - **Start.** position (148.02, 133.99, 13.75), target (152.00, 132.50, 0), up (−0.019,
+    0.9998, 0), zoom 1.07, d 14.39 u.
+  - **Arrival.** position (150.69, 134.84, 6.69), target (152.63, 134.12, 0), up (−0.019,
+    0.9998, 0), zoom 2.2, d 7.00 u.
+  - **Hold · end.** position (147.92, 135.87, 14.72), target (152.17, 134.28, 0), up
+    (−0.019, 0.9998, 0), zoom 1.0, d 15.40 u.
+- **Rule.** position = target + view/zoom: the 1.0 u dolly along the station's ray; the aim's
+  offset is held in screen pixels; the track follows the head along the curve through the dash;
+  the hold keeps the camera on the locked radial facing the core.
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.40 u at the hold, 14.39 u at the start's carry
+  zoom, 7.00 u at the crash. The arrival mark reads v 44.45 u/s, a 12,668 u/s² (*computed at
+  the module*); the hold carries no speed.
+- **Curvature.** κ_c(s) = 0.0007 u⁻¹; the 1.0 u dolly contributes no track curvature — κ(t)
+  follows κ_c on the track and reads 0 in the hold, where the path is a point on the radial.
+- **Length.** Track 1.7 u plus dolly 1.0 u = 2.7 u over the window, ≈ 0.63 u/s (*computed*).
+  The interior's locked radial: the camera moves 1.7 u of track across the whole window, almost
+  stationary on a path that is a point with a slow drift; the streaming is the wall's own
+  treadmill, not camera travel.
+- **Screen.** 180 px/unit at the hold (zoom 1); the crash reads 398.3 px/unit (zoom 2.2); a
+  point 6 u behind the station reads 130.3 px at the hold, 214.5 px at the crash
+  (*computed*).
+- **Smooth / broken.** Smooth through the dash; the derivative breaks at the gap's start, the
+  arrival pulse and the push's end (position continuous, speed not). Frame receipts in
+  [`evidence.md`](evidence.md) · Slot 9.
+- **Measured / computed / designed.** The reference side is screen-only (`camera.csv`
+  f759–768, ok 0/10; f765–882, ok 10/118, thin fit; ledger row · Slot 9): a 3-D reference path
+  is not recoverable, and the treadmill is inferred from the thin fit and the fixed opening,
+  not measured. Our poses are computed from the rig; the locked hold is *designed*, not yet
+  posed.
+- **What the set pays for.** The interior surrounds the camera on every side with no far side,
+  so the only affordance is the locked radial; the racks stream outward while the ring holds
+  ([`space.md`](space.md) · Slot 9).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 9. Proof:
+  [`evidence.md`](evidence.md) · Slot 9. Rig: stage1/design/camera.md · *The rig*. Decided by
+  [`choices.md`](choices.md) · C13; bound by [`constraints.md`](constraints.md) · K13, K14,
+  K16, K17; reasons: [`rationale.md`](rationale.md) · C13.
+
 ## Slot 10 · AlphaFold, 2024.10 · designed
 
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 10;
+  [`choices.md`](choices.md) · C14, C15; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
+  [`rationale.md`](rationale.md) · C14, C15.
 - **Shot size.** Medium on a volume; the chain and its bundle hold about three quarters of
   frame width at the hold. The station's extent on screen is [`space.md`](space.md) · Slot 10.
 - **Angle.** Frontal, with a slight turn as the bundle forms; no dive, no oblique glide.
 - **Height.** At the chain's mid-height; the free ends clear at the bundle's lower left.
-- **Lens · distance.** One fixed lens, the station stand; the hold's length and the glide's
+- **Lens · distance.** One fixed lens, the station stand; the hold's length and the drop's
   throw are owed to the node line at open.
 - **Path and states.**
   - *Arrive.* On the flung tunnel; the chain is drawn across the frame as a zigzag.
   - *Hold (near-hold while it folds).* The camera holds near-still while the chain contracts
     and folds by itself; the bundle turns slowly. The fold is the device doing the moving.
-  - *Leave (release and glide).* After the fold, a release and a glide carry the bundle out;
-    the tangle drops out lower-left to the join with slot 11.
+  - *Leave (release and drop).* After the fold the bundle releases and drops out lower-left on
+    the drop hand-off to slot 11; the camera holds through the leave. No glide, no lateral
+    travel.
 - **Speed.** Reference, measured in two phases — the flung-off draw and hold, then the
   near-hold and release; the phase speeds, ok counts and our recomputation are the ledger
   row ([`evidence.md`](evidence.md) · Slot 10; `camera.md` § 2 row 9). Ours, designed: a
-  near-hold under 22 px/s through the fold; the release glide inside the stage's
-  lateral/vertical band. The hold's length and the glide's throw are owed to the node line at
-  open.
+  near-hold under 22 px/s through the fold; the leave is the bundle's own drop in the vertical
+  drop hand-off band, not camera travel. The hold's length and the drop's throw are owed to
+  the node line at open.
 - **Zoom.** The reference's phase zooms are recorded in the ledger row. Ours: zoom within
   the ≤ ×1.4 inside-node limit; no pull-back to show the bundle whole.
 - **Roll.** The reference's release roll is recorded in the ledger row; ours holds roll at 0
   unless the node line names it (rule 5).
 - **Focus.** The near-hold is crisp on the chain; the reference's focus-out exit 33.60–33.87
   (E8) is not carried. Ours exits by the tangle dropping lower-left.
-- **Motion blur.** The release glide takes its shutter tier; the near-hold is crisp. Tier
+- **Motion blur.** The bundle's drop takes its shutter tier; the near-hold is crisp. Tier
   per move is owed to the camera/post task at the open. The stars and the head's glow take
   the smear; the HUD never (`frame.md` · Motion look, Shutter).
 - **Anchors.** The HUD holds its fixed slots. The head rises to the chain's left end, parks
@@ -235,8 +443,55 @@ gap grammar; no cut.
 - **Transition out.** The tangle drops out lower-left; rain follows; the head dips to the
   bottom and rises to slot 11's root (`camera.md` § 3, 34.0–34.4).
 - **Why this move.** The object performs the fold; a camera move would compete with the verb,
-  so the near-hold reads the contraction, and only after it does the release carry the bundle
-  out (stage 1 · Volume, near-hold while it grows or folds).
+  so the near-hold reads the contraction, and only after it does the bundle release and drop
+  out along the vertical hand-off (stage 1 · Volume, near-hold while it grows or folds; Rule 4,
+  real travel is vertical). A Volume affords no horizontal travel, so there is no glide.
+
+### The path curve
+
+- **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*).
+- **Station.** P(s = 0.9750) = (156.004, 177.854, 0); tangent 85.7°; roll +1.44°
+  (*computed*).
+- **Poses** (*computed at the module as it stands*; the posed hold and drop are *designed*, owed
+  to the node camera line at open):
+  - **Start.** position (147.92, 135.87, 14.72), target (152.17, 134.28, 0), up (−0.019,
+    0.9998, 0), zoom 1.0, d 15.40 u.
+  - **Arrival.** position (154.51, 179.16, 6.69), target (156.44, 178.45, 0), up (−0.025,
+    0.9997, 0), zoom 2.2, d 7.00 u.
+  - **Hold · end.** position (151.72, 180.17, 14.72), target (155.99, 178.60, 0), up
+    (−0.025, 0.9997, 0), zoom 1.0, d 15.40 u.
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset
+  is held in screen pixels; the track follows the head along the curve through the dash; the
+  hold keeps the aim on the chain's mid-height, and the leave hands off by the bundle's own
+  vertical drop, not a camera travel.
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.40 u at the hold, 7.00 u at the crash. The
+  arrival mark reads v 68.27 u/s, a 13,758 u/s² (*computed at the module*); the hold carries
+  no speed.
+- **Curvature.** κ_c(s) = 0.0004 u⁻¹ (a 2,392-unit radius); the dolly term is zero (dolly 0 u),
+  so κ(t) follows κ_c on the track and reads 0 in the hold, where the path is a point.
+- **Length.** Track 44.5 u plus dolly 0 u = 44.5 u over the window, ≈ 9.3 u/s (*computed*).
+  The act's longest track, all of it along the rise; this is what makes the release read as a
+  glide of the world past the camera, not of the camera itself — the leave the camera holds.
+- **Screen.** 180 px/unit at the hold (zoom 1); the crash reads 398.3 px/unit (zoom 2.2); a
+  point 6 u behind the station reads 130.3 px at the hold, 214.5 px at the crash
+  (*computed*).
+- **Smooth / broken.** Smooth through the dash; the derivative breaks at the gap's start, the
+  arrival pulse and the push's end (position continuous, speed not). Frame receipts in
+  [`evidence.md`](evidence.md) · Slot 10.
+- **Measured / computed / designed.** The reference side is screen-only (`camera.csv`
+  f882–930, ok 16/49; f930–1011, ok 65/82; ledger row · Slot 10): a 3-D reference path is not
+  recoverable. Our poses are computed from the rig; the near-hold and the drop hand-off are
+  *designed*, not yet posed.
+- **What the set pays for.** The volume affords a near-hold while the chain folds, then a
+  vertical drop hand-off; stacked layers are separated only by vertical travel, so the leave
+  drops lower-left with the bundle, not across frame ([`space.md`](space.md) · Slot 10).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 10. Proof:
+  [`evidence.md`](evidence.md) · Slot 10. Rig: stage1/design/camera.md · *The rig*. Decided by
+  [`choices.md`](choices.md) · C14, C15; bound by [`constraints.md`](constraints.md) · K13, K14,
+  K16, K17; reasons: [`rationale.md`](rationale.md) · C14, C15.
 
 ## The eight rules, applied or bent in this act
 
@@ -245,7 +500,7 @@ gap grammar; no cut.
 | 1 Hold while the device works | Slots 7, 8, 9, 10: the column rises, the panel types, the racks stream, the chain folds, each under a held camera | Slot 6: the camera rises past the dome while the shell weaves — the device works and the camera moves, the act's one bend, following the recorded bends at AlphaGo's dive and skim (stage 1 · The eight rules) |
 | 2 Two anchors: HUD and parked head | All five slots: the HUD holds its three fixed slots; the head parks on a point of the device and re-aims between parks | None in this act |
 | 3 Ride the line between stations, keep the sky still | The four gaps follow the ride grammar: rise 6→7, rain warp 7→8, panel fall 8→9, flung tunnel 9→10; the star dots measure the sky, not the camera | None; the ride stays inferred where the reference's does |
-| 4 Save real travel for vertical moves | Slot 6's rise is the act's real travel, vertical | Slot 7's upward stream is the column's own rise, not camera travel |
+| 4 Save real travel for vertical moves | Slot 6's rise is the act's real travel, vertical | Slot 7's upward stream is the column's own rise; slot 10's leave is the bundle's own drop — neither is camera travel |
 | 5 Spend roll rarely | No roll carried in any of the five slots | The reference's overpass roll (slot 6) and release roll (slot 10) are recorded in the ledger row; ours carries neither unless the node line names it |
 | 6 Pull back to reveal, dive in to commit, ease both | Not used in this act | — |
 | 7 Make the loop a landing, not a cut | Not used in this act | — |
@@ -253,10 +508,10 @@ gap grammar; no cut.
 
 ## What this camera never does in this act
 
-No cut between the five slots. No roll outside a named move. No sideways travel except a
-named glide. No push past ×1.4 inside a node. No move of the HUD. No second camera, no lens
-change, no depth-of-field rack outside a declared focus move (stage 1 · What this camera never
-does).
+No cut between the five slots. No roll outside a named move. No sideways travel; no glide is
+named in this act. No push past ×1.4 inside a node. No move of the HUD. No second camera, no
+lens change, no depth-of-field rack outside a declared focus move (stage 1 · What this camera
+never does).
 
 ## Sources
 
