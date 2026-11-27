@@ -27,14 +27,14 @@ const BARS = [
 const PARK = [130, -150, 0];
 
 // The stay's events, frames after the arrival pulse.
-const RESOLVE = 22; // the dot screen settles into the cat
-const STAGGER = 5; // frames the resolve's column bands trail one another by
-const CUBE_START = 8; // the first layer rises
-const CUBE_EVERY = 7; // between layers
-const CUBE_RISE = 12; // frames a layer takes
-const BAR_START = 6; // the first bar grows
-const BAR_EVERY = 5;
-const BAR_GROW = 12;
+const RESOLVE = 16; // the dot screen settles into the cat
+const STAGGER = 3; // frames the resolve's column bands trail one another by
+const CUBE_START = 3; // the first layer rises
+const CUBE_EVERY = 5; // between layers
+const CUBE_RISE = 10; // frames a layer takes
+const BAR_START = 2; // the first bar grows
+const BAR_EVERY = 3;
+const BAR_GROW = 9;
 const LEAVE = 52; // the assembly breaks into vertical streaks (camera leave beat f372)
 const LEAVE_FOR = 27;
 
