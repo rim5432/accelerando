@@ -15,7 +15,6 @@
 > task.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
-
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). The
 set per station: [`space.md`](space.md); the camera per slot: [`camera.md`](camera.md); the
