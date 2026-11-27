@@ -138,7 +138,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`stage2`](../../stage2/design/plan.md) · T10.1, on the real curve. *Comes to:* `K5` holds. Reads
   [`aesthetic.md`](aesthetic.md) · *Slot 20*, *The animation language*.
 - **T4.4** The axis, labelled in our dates — 1950 · 1970 · 1990 · 2010 · 2026 — and nothing else on
-  it: no marker per node, no pulse (C27). Reads [`aesthetic.md`](aesthetic.md) · *Slot 20*,
+  it: no marker per node, no pulse ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C27). Reads [`aesthetic.md`](aesthetic.md) · *Slot 20*,
   *The content*, *The curve*.
 - **T4.5** The hold, two seconds dead, with nothing moving (`K7`). Reads
   [`aesthetic.md`](aesthetic.md) · *Slot 20*, *The failure / the check*.

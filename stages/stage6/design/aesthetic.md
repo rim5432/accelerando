@@ -255,7 +255,7 @@ typed text is free of the grid in the reference's measurement
 § 4). There is no fanfare under the sign: the bed does not take a third, and the
 credit is a claim about the method, not a climax. The reference's credit lands at
 an arrival pulse ([`rhythm.md`](../../../reference/07_timeline/rhythm.md) § 3);
-ours falls on our own grid, reserved with the frame (C29).
+ours falls on our own grid, reserved with the frame ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C29).
 
 **The expression.** The imagery makes the beam the signer, the animation makes
 the line a signature, the camera carries the viewer up the last piece of the
@@ -295,7 +295,7 @@ continuously into the reveal (`K5`); the credit's still sits beside this page's
 
 **The content.** No date. The HUD exits early in the slot (the HUD's own exit;
 `HUD_EXIT`). The axis carries our dates only: 1950 · 1970 · 1990 · 2010 · 2026;
-nothing else on it — no per-node pulse, no extra label (T4.4; C27). Source: none,
+nothing else on it — no per-node pulse, no extra label (T4.4; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C27). Source: none,
 the film's own structure (Frame 20 source: K19, `stage0/L39`–`L41`).
 
 **The imagery.** One 3D curve; no flat backdrop
@@ -336,7 +336,8 @@ by sound; the stillness is the hold's own. The bed itself is the stage 9 swap
 
 **The expression.** The imagery gives the argument one object, the animation
 turns it from edge-on to face-on, the camera pulls back to the whole, the sound
-keeps the room thin and plain. Together they carry the film's thesis: the line
+keeps the room thin and plain. The argument is made spatial here: the beam, shown
+whole as the exponential curve. Together they carry the film's thesis: the line
 ridden for eighty seconds was the curve all along. What is withheld: the head,
 the devices, the copy, every node's name on the axis; the parked places are on
 the curve, but the axis says nothing beyond the five dates.
@@ -347,7 +348,7 @@ the curve, but the axis says nothing beyond the five dates.
 |---|---|---|---|
 | Device | the beam revealed as the exponential curve; the island its last node | one 3D curve, no flat backdrop; the places the head parked sit on the curve, at the nodes' places | [`space.md`](space.md) · Slot 20; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C27; `K6` |
 | Camera | pull-back accelerating; warp to the farthest stand; ease out; dead hold | the same three phases; the hold still | [`camera.md`](camera.md) · Slot 20; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 16 |
-| Labels | 1950 1970 1990 2010 white, 2026 red with halo; markers pulse in turn | 1950 · 1970 · 1990 · 2010 · 2026; no per-node pulse, no label beyond the five | [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 16; [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) · E17; T4.4; C27 |
+| Labels | 1950 1970 1990 2010 white, 2026 red with halo; markers pulse in turn | 1950 · 1970 · 1990 · 2010 · 2026; no per-node pulse, no label beyond the five | [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 16; [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) · E17; T4.4; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C27 |
 | Material | a thin white line on black, small blue/white dots | emissive tube, brighter with the steepness; one tube radius; a 2 px core | [`frame.md`](../../../frame.md) · *Materials* 4; *Light*, the curve's tube |
 
 Borrow: the edge-on turn, the pull-back to the whole, the dead hold, the five
@@ -359,7 +360,8 @@ can jump if place, angle or glow is not continuous at the handoff; the hold can
 read as a freeze if anything drifts in it.
 
 **The curve.** This slot is the curve seen face-on: the bend the clock's density
-hides node by node is the shape the hold shows whole. The reference's axis
+hides node by node is the shape the hold shows whole. The rhyme of the opening and the
+reveal is the argument: the clock was the curve. The reference's axis
 reading: the film does not cut to a graph at the end; it pulls back far enough to
 show the path was a graph all along
 ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md) ·
@@ -385,7 +387,7 @@ speed; the wearing stage settles them (`stage1/C42`; `stage2/C31`).
 
 **The content.** No date. The device is the island again, from the canopy
 ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 21). Source: none, the film's
-own structure (C28). The claim the slot carries is structural: the end is the
+own structure ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C28). The claim the slot carries is structural: the end is the
 start.
 
 **The imagery.** The island from slot 0, re-entered through the canopy; the four

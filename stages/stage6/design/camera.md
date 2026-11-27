@@ -7,8 +7,9 @@
 > [`stage1/design/camera.md`](../../stage1/design/camera.md), cited and not restated.
 >
 > **Reads.** Plan: [`plan.md`](plan.md) · T1.6, T2.5, T3.5, T4.7, T5.5. Admitted:
-> [`choices.md`](choices.md) · C8. Bound: [`constraints.md`](constraints.md) · K14, K15, K16.
-> Why: [`rationale.md`](rationale.md) · C8, K14–K16.
+> [`choices.md`](choices.md) · C8, C16; bound: [`constraints.md`](constraints.md) · K14, K15, K16,
+> K21. Why: [`rationale.md`](rationale.md) · C8, C16–C20, K14–K16, K21. Each slot's own
+> *Camera path curve* block is where its trajectory in the world stands (`C16`, `K21`).
 
 Speeds are content speeds at the frame centre, capture pixels of the 480 × 852 frame; ours is
 ×2.25 in 1080 × 1920. Means over the passing frames, a peak in brackets where a spike hides
@@ -58,13 +59,13 @@ same two phases from [`film/timing.js`](../../../film/timing.js) `s00` arrival f
 ### The path curve
 
 - **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
-- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent at the s = 1 end; roll +1.72°.
+- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent 86.8° at the s = 1 end; roll +1.72°.
 - **Poses.** The module as it stands holds one point (*computed*): start f0, arrive f18, mid f32, end f63 — position (155.7093, 242.2969, 14.7161), target (159.9776, 240.7469, 0.0), up (−0.03, 0.9995, 0), zoom 1, d 15.4008 u. The fly-through, the drop back and the pull-back leave are *designed*: their poses are not yet posed by the module; the block names the move, the direction and the order, and invents no track or dolly number (debt C17).
 - **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset held in screen pixels; the track follows the head along the curve through the dash law; the rig's ease is the module's, not this page's.
 - **d(t), v(t), a(t).** d = 15.4008/zoom; at the held point d 15.4008 u, v 0, a 0 — no speed in the hold. The designed phases' d, v, a wait on the pose function.
 - **Curvature.** κ_c(s = 1) = 0.0002 u⁻¹ (a 4,340-unit radius); the dolly term is zero at zoom 1, so κ(t) = 0 in the held point.
 - **Length.** Track arc 0 u plus dolly 0 u = 0 u over the held window (*computed* at the module as it stands); the designed glide and pull-back leave's length is not yet posed.
-- **Screen.** 180 px/unit at the station's depth (179.9·zoom); the %/s and °/s are the shot list's screen figures, not a second speed column. A point 6 u behind the station reads at 0.72 of the station's scale.
+- **Screen.** 180 px/unit at the station's depth (179.9·zoom); the %/s and °/s are the shot list's screen figures, not a second speed column. A point 6 u behind the station reads at 0.72 of the station's scale on the rig base (zoom 1).
 - **Smooth / broken.** The held point is smooth; the module's phase breaks at f2, 16, 22, 27, 32 (*computed at the module as it stands*; module easing counts, not design values).
 - **Measured, computed, designed.** The reference's side is screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f0–45 ok 6/45, f45–57 ok 1/13, f57–66 ok 3/10): a 3-D reference path is not recoverable. Ours: the held pose computed from the rig; the three phases designed, owed to C17.
 - **What the set pays for.** The World family affords a fly-through along its own axis ([`space.md`](space.md) · Slot 0).
@@ -106,13 +107,13 @@ there; a second pull-back inside the hold would compete with the year.
 ### The path curve
 
 - **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
-- **Station.** P(s = 0.0000) = (0.0, 0.0, 0); tangent at the origin; roll runs +1.72° → −19.98°.
+- **Station.** Runs s = 1.0000 → 0.0000: start P(s = 1) = (160.0, 240.0, 0), tangent 86.8° at s = 1; arrive P(s = 0) = (0.0, 0.0, 0), tangent 0° at the origin; roll runs +1.72° → −19.98°.
 - **Poses.** *Computed* at the module as it stands: start f64 hold — position (159.1419, 240.4594, 2.9432), target (159.9955, 240.1494, 0.0), up (−0.03, 0.9995, 0), zoom 5, d 3.0802 u; arrive f80 hold — position (−0.6274, 0.7442, 2.9432), target (0.0511, 0.1404, 0.0), up (0.3417, 0.9398, 0), zoom 5, d 3.0802 u; mid f88 and end f111 hold at the arrival pose.
 - **Rule.** The track follows the head backwards along the whole curve through the dash law; the dolly runs along the station's ray; the aim's offset is held in screen pixels; zoom 5 at the hold; ease per the rig's draw-back.
 - **d(t), v(t), a(t).** d = 15.4008/zoom = 3.0802 u at zoom 5; arrival v 194.744 u/s (the track term: tangent × ṡ), a 23,369.26 u/s² arrival pulse; hold v 0, a 0.
 - **Curvature.** κ_c(s = 0) ≈ 0; the fixed-zoom hold adds no dolly term; κ = 0 in the hold, curvature only at the arrival pulse.
-- **Length.** Track arc 357.0 u plus dolly 12.3 u = 369.3 u over the window, ≈ 222 u/s — the film's longest path, the whole curve backwards (*computed* geometry; the peaks depend on the module's easing counts).
-- **Screen.** 899 px/unit at the hold (179.9·5); the screen %/s and °/s read in the shot list; parallax is the depth separation behind the station.
+- **Length.** Track arc 357.0 u plus dolly 12.3 u = 369.3 u over our window f64–112 (2.133–3.733 s, 1.600 s): a block mean ≈ 222 u/s over that window, whole track plus dolly — not the arrival derivative v 194.744 u/s. The film's longest path, the whole curve backwards (*computed* geometry; the peaks depend on the module's easing counts).
+- **Screen.** 899 px/unit at the hold zoom 5 (179.9·5); the screen %/s and °/s read in the shot list; parallax is the depth separation behind the station.
 - **Smooth / broken.** Phase breaks at f66, 80, 86, 91, 96 (*computed at the module as it stands*): position continuous, speed not at the phase joins.
 - **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f57–66 ok 3/10; f66–105 ok 14/40); a 3-D reference path is not recoverable. Ours posed from the rig; the head and odometer carry the hold while the camera holds.
 - **What the set pays for.** The Void affords a pull-back to the whole ([`space.md`](space.md) · Slot 1).
@@ -151,13 +152,13 @@ HUD's own face.
 ### The path curve
 
 - **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
-- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent at the s = 1 end; roll +1.72°.
+- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent 86.8° at the s = 1 end; roll +1.72°.
 - **Poses.** The module as it stands holds one point (*computed*): start f2432, arrive f2448, mid f2480, end f2527 — position (155.7093, 242.2969, 14.7161), target (159.9776, 240.7469, 0.0), up (−0.03, 0.9995, 0), zoom 1, d 15.4008 u. The climb up the line, the hold and the pull-back are *designed*: their poses are not yet posed; direction and order are named, no track or dolly number is invented (debt C18).
 - **Rule.** Track along the line the head rides; dolly on the station's ray; the aim's offset held in screen pixels; the climb rides the head's station point.
 - **d(t), v(t), a(t).** Held point: d 15.4008 u, v 0, a 0; the climb's and pull-back's terms wait on the pose function.
 - **Curvature.** κ_c(s = 1) = 0.0002 u⁻¹ (a 4,340-unit radius); the dolly term is zero at zoom 1; κ = 0 in the held point.
 - **Length.** Track arc 0 u plus dolly 0 u today; the designed climb's arc and pull-back dolly are not yet posed.
-- **Screen.** 180 px/unit at the station's depth; the screen speeds read in the shot list, not here.
+- **Screen.** 180 px/unit at the station's depth; the screen speeds read in the shot list, not here. A point 6 u behind the station reads at 0.72 of the station's scale on the rig base (zoom 1).
 - **Smooth / broken.** Module breaks at f2434, 2448, 2454, 2459, 2464 (*computed at the module as it stands*; easing counts, not design values).
 - **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f2352–2436 ok 84/85; f2436–2469 ok 34/34); a 3-D reference path is not recoverable. The held pose is computed; the climb, hold and pull-back are designed, owed to C18.
 - **What the set pays for.** The Void, with the head's own label as the station point ([`space.md`](space.md) · Slot 19).
@@ -202,13 +203,13 @@ would never show it as a curve.
 ### The path curve
 
 - **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
-- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent at the s = 1 end; roll +1.72°.
+- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent 86.8° at the s = 1 end; roll +1.72°.
 - **Poses.** The module as it stands holds one point (*computed*): start f2528, arrive f2544, mid f2608, end f2687 — the same held pose as slot 0. The pull-back to the whole, the warp across and the dead hold are *designed*; the dive start is booked to slot 21. Their poses are not yet posed; move, direction and order are named, no dolly number is invented (debt C19).
 - **Rule.** Pull-back dolly along the station's ray, the rig's cubic-out draw-back from the crash; the warp is the track between stations; the aim's offset held in screen pixels.
 - **d(t), v(t), a(t).** Held d 15.4008 u, v 0, a 0; the pull-back's and warp's terms wait on the pose function.
 - **Curvature.** κ_c(s = 1) = 0.0002 u⁻¹ (a 4,340-unit radius); the dolly term is zero at zoom 1; κ = 0 in the held point.
 - **Length.** Track arc 0 u plus dolly 0 u today; the designed pull-back dolly and warp arc are not yet posed.
-- **Screen.** 180 px/unit held; the widest reading the pull-back reaches is the shot list's ×0.052 peak easing to ×0.69; the screen %/s read in the list, not here.
+- **Screen.** 180 px/unit held; the widest reading the pull-back reaches is the shot list's ×0.052 peak easing to ×0.69; the screen %/s read in the list, not here. A point 6 u behind the station reads at 0.72 of the station's scale on the rig base (zoom 1).
 - **Smooth / broken.** Module breaks at f2530, 2544, 2550, 2555, 2560 (*computed at the module as it stands*; easing counts, not design values).
 - **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f2469–2517 ok 47/49; f2517–2589 ok 62/73; f2589–2649 ok 61/61); a 3-D reference path is not recoverable. The held pose is computed; the pull-back and warp are designed, owed to C19.
 - **What the set pays for.** The curve in the Void: pulling back to show it whole ([`space.md`](space.md) · Slot 20).
@@ -230,7 +231,7 @@ The dive begins at 88.4, inside the reference's reveal window; our split books i
 |---|---|---|---|---|---|---|---|
 | dive | f2682–2712 | 89.400–90.400 (ref 88.4–90.4) | −116, +342 (peak 1,355) | +80 (peak +427; **×57**) | 0 | no head | disc fills the frame by 90.1; blurred pass through the canopy 90.2–90.4 |
 | level-out | f2712–2738 | 90.400–91.267 (ref 90.4–91.3) | +2, +700 easing to +390; then 0, +150 | +52; then +26 | +2; then −7 | — | slows 22 → 13 px/frame over the last 0.2 s; levels into the opening glide |
-| seam | f2738 → f0 | 91.267 → 0.000 | dx 0.42, dy 6.6 px/frame (12.5, 198.0 px/s); mad 21.1 luma | — | — | — | position continuous; speed nearly: head pair f0→f1 dy 5.04 px/frame (151.1 px/s); tail last pair f2737→2738 dy 12.74 (382.1) |
+| seam | f2738 → f0 | 91.267 → 0.000 | — | — | — | — | the seam's measured drift, head-pair and tail-pair speeds and luma are the [`evidence.md`](evidence.md) · seam row; the camera side: one pose of the same time function on both sides, not two paths that meet |
 
 Fit note: dive `ok` 38/61; level-out `ok` 11/26. The dive's zoom rate doubles every 0.2 s, from
 +3 to +270 %/s; the compound over 88.4–91.3 is **×57**
@@ -247,13 +248,13 @@ capture's own defect, and ours is taken continuous in position and in speed (`C3
 ### The path curve
 
 - **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)).
-- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent at the s = 1 end; roll +1.72°.
+- **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent 86.8° at the s = 1 end; roll +1.72°.
 - **Poses.** The module as it stands holds one point (*computed*): start f2688, arrive f2704, mid f2713, end f2738 — the same held pose as slot 0. The dive and the level-out are *designed*; the dive's dolly law is the rig's squared log-space dolly — it leaves the wide at rest and is fastest on the crash frame. Their poses are not yet posed; move, direction and order are named, no track or dolly number is invented (debt C20).
 - **Rule.** Track to the last node; log-space dolly; the aim's offset held in screen pixels; the level-out decelerates into the opening glide.
 - **d(t), v(t), a(t).** Held d 15.4008 u, v 0, a 0; the dive's and level-out's terms wait on the pose function.
 - **Curvature.** κ_c(s = 1) = 0.0002 u⁻¹ (a 4,340-unit radius); the dolly term is zero at zoom 1; κ = 0 in the held point.
 - **Length.** Track arc 0 u plus dolly 0 u today; the dive's track and dolly are not yet posed.
-- **Screen.** 180 px/unit held; the dive's crash scale is the shot list's ×57 compound; the screen speeds read in the list, not here.
+- **Screen.** 180 px/unit held; the dive's crash scale is the shot list's ×57 compound; the screen speeds read in the list, not here. A point 6 u behind the station reads at 0.72 of the station's scale on the rig base (zoom 1).
 - **Smooth / broken.** Module breaks at f2690, 2704, 2710, 2715, 2720 (*computed at the module as it stands*; easing counts, not design values).
 - **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f2652–2712 ok 38/61; f2712–2738 ok 11/27); a 3-D reference path is not recoverable. The held pose is computed; the dive and level-out are designed, owed to C20.
 - **What the set pays for.** The World island: a dive to the last node, then the level-out to the stand ([`space.md`](space.md) · Slot 21).
