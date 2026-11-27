@@ -1,0 +1,90 @@
+# Stage 3 · Space
+
+The two stations of act *Our games* — slot 4, AlexNet (2012), and slot 5, AlphaGo
+(2016) — what stands in each and what the geometry affords. The grammar of set families,
+extent bands and depth bands is stage 1's, cited not restated
+([`stage1/design/space.md`](../../stage1/design/space.md)); the frame-by-frame evidence is
+this stage's [`evidence.md`](evidence.md). A station not yet built is marked *designed*.
+
+Both stations float on the act's black void; neither has a floor, a room, a scale reference
+or colour carried as evidence (stage 1 · The ground). This act carries the film's only macro
+shot: slot 5's skim reads the Go stones at body scale, and that scale is measured below.
+
+## Slot 4 · AlexNet, 2012 · designed
+
+- **Station.** The slot's own set, in the family *plane against plane* (stage 1 · Space): a
+  halftone cat photo, two stacks of dotted wireframe feature cubes above and to the right of
+  it, and three class bars with their labels across the upper band. The photo, the cubes and
+  the bars are one assembly built from the device's verb, *classify*
+  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 4).
+- **Geometry.** Three planes stacked in depth: the cat photo nearest, the two cube stacks
+  behind it, the bars farthest. The cubes rise out of the photo in layers; the bars stand at
+  the head's place, the long one growing to the bright head.
+- **Extent on screen.** From `frames.csv` `obj_*` at the reference still:
+  - f345, 11.500 s: bbox x0 0, y0 337, x1 333, y1 851 capture px — 333/480 ≈ 69 % of frame
+    width, band 39.5 %–99.6 % of frame height.
+  - f309, 10.300 s, arrival: bbox 73,375–468,823 — ≈ 82 % of frame width.
+  - f351, 11.700 s, second hold: bbox 19,357–351,851 — ≈ 69 % of frame width.
+- **Depth band.** Photo plane near, cube stacks mid, bars far; the banding holds through the
+  lift, and the near band softens first on any focus pull (stage 1 · The depth bands;
+  `frame.md` · Motion look, Depth blur).
+- **Support · ground · void.** The assembly floats on void `#06070B` with star particles;
+  no ground, no pedestal, no cast shadow on a floor.
+- **Light.** One key from above-left at about 45°, one third-fill from the right, no rim
+  (`frame.md` · Light, The lit solid). The photo takes the act's one warm organic surface;
+  the cubes and bars take the cold smoke and wire family.
+- **Occlusion.** The bars read above the cube stacks; the stacks sit above the photo. The
+  head parks on a point of the assembly's lower right, clear of the cubes
+  (`head_runs.csv` stretch 6: parks f320 at 245,659; eases to 251,715 across f321–325).
+- **Entrance · exit.** Arrives from the upper left out of slot 3's board sweep; leaves in a
+  vertical rain as the assembly breaks into streaks
+  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 4, joins).
+- **Rhymes.** Plane against plane with the paper figure late in the film (41.3–46.7 s), the
+  other flat station read from the front (stage 1 · Rhymes); the act's two boards pair slot 3 and
+  slot 5, not this slot.
+- **What it affords.** A vertical move can raise the cube layers out of the photo and stack
+  them over the image; the bars above read as the classification the device performs; a
+  reverse at the node's end can pull the assembly back and hand the rain to the next board.
+  The geometry does not decide the move — that is [`camera.md`](camera.md).
+
+## Slot 5 · AlphaGo, 2016 · designed
+
+- **Station.** The slot's own set, in the family *board with rim* (stage 1 · Space), opened
+  to the family's macro close-up: a thick Go board slab with grid lines, stones played one
+  after another on it, a thin ring blooming from one black stone. The slab and the stones are
+  one station; no second board sits behind it ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
+  Frame 5).
+- **Geometry.** The board plane carries two corner groups of black and white stones; the ring
+  lies on the board's plane and spreads from the landed stone. At the hold the board is seen
+  obliquely, rim and near edge in view; at the skim the camera is at stone level and the slab
+  edge leaves the frame.
+- **Extent on screen.** From `frames.csv` `obj_*`:
+  - f381, 12.700 s, board hold: bbox 24,215–472,727 — 448/480 ≈ 93 % of frame width,
+    band 25.2 %–85.1 % of frame height.
+  - f399, 13.300 s, slow push: bbox 12,215–479,827 — ≈ 97 % of frame width.
+  - f427, 14.233 s, skim; f435, 14.500 s, macro hold; f438, 14.600 s, still: bbox
+    0,215/235–479,851 — the board plane fills the frame width, no rim or edge in frame.
+- **Depth band.** Board slab mid at the hold; stones near at the skim, the ring on the stone
+  plane. The near band softens first under the depth blur, the far band never, so a skim
+  across the board reads as a skim (`frame.md` · Motion look, Depth blur).
+- **Support · ground · void.** The slab floats on the void; no ground, no table, no shadow on
+  a floor. Its median brightness stands apart from the dark field, as the reference's board
+  does (`constraints.md` · K6).
+- **Light.** The lit-solid model: one key above-left about 45°, a third-fill from the right,
+  no rim; board and stones are matte lit solids, one tone per plane, no specular
+  (`frame.md` · Light, Materials 1).
+- **Occlusion.** At the skim the nearest stones soften and leave the frame's lower band; the
+  board rim is occluded by the close framing. The head parks clear above the far rim at the
+  board hold, then rides to the right edge for the macro hold
+  (`head_runs.csv` stretch 7: parks 380–394 at 279,179 → 277,177; moves 395–432 to
+  479,301; parks 433–441 at the right edge 479,300; leaves 442–470 to 170,795).
+- **Entrance · exit.** Arrives out of slot 4's rain; leaves upward through a rise, the board
+  dropping below the frame and the rain leaning with the motion
+  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 5, joins).
+- **Rhymes.** The second of the film's two boards, with slot 3's chessboard (stage 1 ·
+  Rhymes): that one reads pawn-height pieces from just above, this one reads stones at body
+  level. The macro skim has no earlier station to rhyme with.
+- **What it affords.** The oblique hold lets the whole board read as a map; lowering to stone
+  level turns the stones into bodies across a plain, which is what the skim exploits; the
+  ring on one stone gives the dive and the macro hold their centre. The geometry does not
+  decide the move — that is [`camera.md`](camera.md).
