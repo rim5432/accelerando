@@ -117,6 +117,34 @@ One line at a time, in the plan's order or the ask's.
 7. **Check the records.** `python tools/stage_check.py` on the pending change, before it is
    committed.
 
+## A sample, while another agent works
+
+A sample is a span, not a still: `npx hyperframes render <dir> --start <s> --end <s> --quality
+draft` writes mp4 only, at a whole frame rate, the clip starting at 0 and carrying the span's
+sound. A still is cheaper: `npx hyperframes snapshot <dir> --at <s>,<s>` writes the stills and a
+contact sheet and takes no render slot. Look with stills; render a span only when rhythm or
+motion is the question.
+
+**The slot is one per account, not one per project.** Every render, CLI or Studio, claims
+`~/.cache/hyperframes/locks/render.lock`, whose record names the holder's pid, project and start;
+the default waits, polling a second, and `--no-wait` fails at once (`render_locked`).
+`HYPERFRAMES_RENDER_LOCK=off` lets renders run side by side, and they starve each other;
+`HYPERFRAMES_RENDER_LOCK_DIR` shares one slot across accounts. A live pid holds the slot however
+long it lives, hung or not: read the record before calling a render slow, and kill only your own.
+
+**The cost is the whole project, not the span.** The plan copies the project into
+`%TEMP%\hf-render-span-*` — everything but `node_modules`, `.git`, `.cache`, `output`,
+`failures`, `dist`, `.next` and `.turbo` — then compiles the whole film before the span's first
+frame. Measured here on 2026-11-27: the 2.37 GB root, two draft seconds, 331 s, 60 s of it
+capture; `stages/stage2/probes/handoff` (2.2 MB), two seconds, 77 s; three stills, 13.8 s. So a
+sample runs in the stage's probe, where the film is the node's own, with its copies synced from
+`film/` first; the root is rendered for a gate, not for iteration, and a span stays at two or
+three seconds.
+
+A sample is not a record. `renders/` is ignored; the log row carries the command, the span and
+the tree it was taken on — `git status` before the render, so a frame that looks wrong can be
+traced to a change that is not yours.
+
 ## What is fixed, and what is open
 
 **Fixed**
