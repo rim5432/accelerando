@@ -35,7 +35,7 @@ export const BAND = 0.3;
 const v = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
 export function seamPose(THREE_, u) {
-  const T = THREE_ ?? THREE;
+  // The pose is built from the module's own THREE: `v` below closes over it.
   return {
     position: v(SEAM.position).addScaledVector(v(SEAM.velocity), u),
     target: v(SEAM.target).addScaledVector(v(SEAM.targetVelocity), u),
