@@ -377,7 +377,7 @@ The history is the build's narrative, and each stage reads its own part of it by
 
 A stage opens when what it takes from the stages before stands — their *hands on* rows, drafted with
 their design and confirmed as they close, and the rows it builds on — not when those stages have
-closed. Two stages may be open at once ([`stage0/design/choices.md`](stage0/design/choices.md) · C59,
+closed. More than one stage may be open at once ([`stage0/design/choices.md`](stage0/design/choices.md) · C59,
 C61): one film has one writer, so the overlap is a row of kind *system* in an open stage's
 `choices.md`, naming the boundary between the stages' files, and a row taken from a stage that is
 still open is its draft until that stage confirms it at its close.
