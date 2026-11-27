@@ -1,0 +1,35 @@
+{
+  "video": "renders\\s6-s20-draft.mp4",
+  "frames": 160,
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration": 5.333333333333333,
+  "hold": {
+    "frames": [
+      61,
+      121
+    ],
+    "film": [
+      2589,
+      2649
+    ],
+    "pairs": 60,
+    "mad_luma": 0.0059,
+    "mad_min": 0.0,
+    "mad_median": 0.0004,
+    "mad_max": 0.1691
+  },
+  "hold_bbox_analytic": [
+    217.2,
+    475.8,
+    862.8,
+    1444.2
+  ],
+  "hold_extent_pct": [
+    59.8,
+    50.4
+  ]
+}

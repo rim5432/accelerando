@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  Stage 6 · probe s21 · the loop (T5): the dive and the level-out into the opening glide.
+
+  One composition, 1080 × 1920, 30 fps, 51 frames (film f2688–2738, 1.700 s). Composition time t
+  maps to film frame f = 2688 + round(30 t); every frame is drawn from its time alone through the
+  hf-seek path, and the timeline only declares the duration — so a frame sought alone equals the
+  same frame after its neighbours.
+
+  Two states of one move (camera.md · Slot 21, posed in modules/pose.js): the dive into the last
+  node, the disc arriving small and growing through the blurred canopy pass; the level-out that
+  decelerates into the opening's own glide. The pose is the seam's one function plus this slot's
+  offset (modules/seam.js), read with u = t − 50/30, so the last frame f2738 is the pose and speed
+  slot 0 opens on.
+
+  The world is the same stage 5 build the opening stands in, reused and not rebuilt (stage5/K10):
+  modules/island.js is a byte copy of the opening's. No second world, no new device, no title and
+  no caption marks the return, and the HUD is zero on this side of the seam (K4).
+
+  The frame carries no readout unless ?debug=1.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 6 · probe s21 · the loop</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #2c3540;
+        font: 13px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s6-s21"
+      data-start="0"
+      data-duration="1.7000"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="bg" width="1080" height="1920"></canvas>
+      <canvas id="stars" width="1080" height="1920"></canvas>
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { PALETTE } from "/film/systems/tokens.js";
+      import { FILM } from "/film/timing.js";
+      import { makeSky, drawSky } from "/film/systems/void.js";
+      import { buildIsland } from "./modules/island.js";
+      import { makeRig } from "./modules/rig.js";
+      import { poseAt } from "./modules/pose.js";
+      import { SEAM, seamSpeed, bandGate } from "./modules/seam.js";
+
+      const DEBUG = new URLSearchParams(location.search).has("debug");
+      const START = 2688; // film frame 2688
+      const FRAMES = 51;
+      const DURATION = FRAMES / FILM.fps; // 1.7000 s
+      const T_END = 50 / FILM.fps; // f2738, the seam
+
+      const bgCtx = document.getElementById("bg").getContext("2d");
+      const starCanvas = document.getElementById("stars");
+      const starCtx = starCanvas.getContext("2d");
+      const readout = document.getElementById("readout");
+      readout.style.display = DEBUG ? "block" : "none";
+      const log = [];
+
+      const rig = makeRig(THREE, poseAt);
+      const sky = makeSky(rig);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+
+      // The world: the same island the opening stands on, whole, in its own frame. The fog its
+      // material carries reads toward `sky` from 34 to 130 units; the wide dive stand sits past
+      // that, so the probe re-homes the fog toward `void` and pushes its far distance with the
+      // stand (choices.md · C26), mirroring the opening.
+      const island = buildIsland(THREE);
+      scene.add(island.object);
+      window.__islandFacts = island.facts;
+
+      // The line under the disc: the beam's line at rest, drawn as its own thin solid so the disc
+      // hangs on it. 2 px of the film's frame at the disc stand.
+      const lineMat = new THREE.MeshBasicMaterial({ color: PALETTE.beamPink });
+      const line = new THREE.Mesh(new THREE.BoxGeometry(0.09, 42, 0.09), lineMat);
+      line.position.set(0, -41, 0);
+      scene.add(line);
+
+      const skyAt = (t) => {
+        // The dive comes out of the black; the world sky switches on under it (effects E16),
+        // across the canopy pass f2700–f2712. `w` is the world-sky fraction, `v` the void.
+        const k = Math.min(Math.max((t - 12 / FILM.fps) / (24 / FILM.fps - 12 / FILM.fps), 0), 1);
+        const w = k * k * (3 - 2 * k);
+        const v = 1 - w;
+        const mixed = new THREE.Color(PALETTE.void).lerp(new THREE.Color(PALETTE.sky), w);
+        return { mixed, w, v };
+      };
+
+      function renderAt(t) {
+        const pose = poseAt(t);
+        rig.applyPose(rig.lens, pose);
+        const { mixed, w, v } = skyAt(t);
+
+        // The world's material fogs to sky at ground level and to the void around the wide disc.
+        const d = pose.position.distanceTo(pose.target);
+        const mat = island.object.material.uniforms;
+        mat.fogColor.value.copy(mixed);
+        mat.fogNear.value = v > 0 ? Math.max(34, 0.9 * d) : 34;
+        mat.fogFar.value = v > 0 ? Math.max(130, 1.9 * d) : 130;
+
+        renderer.render(scene, rig.lens);
+
+        bgCtx.clearRect(0, 0, FILM.width, FILM.height);
+        bgCtx.fillStyle = `#${mixed.getHexString()}`;
+        bgCtx.fillRect(0, 0, FILM.width, FILM.height);
+
+        starCanvas.style.opacity = v.toFixed(3);
+        if (v > 0) drawSky(starCtx, sky, t);
+        else starCtx.clearRect(0, 0, FILM.width, FILM.height);
+
+        const u = t - T_END;
+        const filmFrame = START + Math.round(FILM.fps * t);
+        const line =
+          `probe-s6-s21 · t=${t.toFixed(3)} · film f${filmFrame} · ` +
+          `d=${d.toFixed(2)}u · zoom=${pose.zoom} · sky=${mixed.getHexString()} · ` +
+          `world=${w.toFixed(2)} · gate=${bandGate(u).toFixed(2)} · ` +
+          `calls=${renderer.info.render.calls}`;
+        if (DEBUG) readout.textContent = line;
+        else log.push(line);
+        window.__probe = {
+          t,
+          filmFrame,
+          u,
+          pose: {
+            position: pose.position.toArray(),
+            target: pose.target.toArray(),
+            up: pose.up.toArray(),
+          },
+          d,
+          skyW: w,
+          seam: { pose: SEAM, speed: seamSpeed() },
+        };
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s6-s21"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+      if (!DEBUG) console.log(log.join("\n"));
+    </script>
+  </body>
+</html>

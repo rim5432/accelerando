@@ -101,7 +101,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 0 names; its world pose reads
   [`camera.md`](camera.md) · Slot 0 · *The path curve*.
 
-**Status.** Open — L1–L8: the probe's skeleton, the strip and the copy guard; T1.6's posed path stands in the probe, its own row pending.
+**Status.** Done — L1–L8 and L16: the probe renders the whole slot, `T1.5` reads its three phases, and the disc stand measures 51.9 % against the design's 52.7 %.
 
 ### T2 · The rewind
 
@@ -118,7 +118,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 1; the move starts before the node's window; the path
   reads [`camera.md`](camera.md) · Slot 1 · *The path curve*.
 
-**Status.** Open.
+**Status.** Done — L9–L10: the tail carries in lit (masked luma 66.2 against 66.4 on slot 0's f63), the year rolls 2026 → 1950, one slab passes and one burst opens; what is stand-in is `C32`'s.
 
 ### T3 · The credit
 
@@ -137,7 +137,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 19; the path reads
   [`camera.md`](camera.md) · Slot 19 · *The path curve*.
 
-**Status.** Open.
+**Status.** Done — L15: both strings typed from the film's own lines and found in no `reference/` file, the head parks at 21.1 % W / 52.5 % H against 21.0 % / 51.9 %, and the handoff to the reveal's first frame is measured.
 
 ### T4 · The reveal
 
@@ -163,7 +163,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 20; the path reads
   [`camera.md`](camera.md) · Slot 20 · *The path curve*.
 
-**Status.** Open.
+**Status.** Done — L11: 160 frames of pull-back, turn and dead hold; the curve holds 59.8 % × 50.4 % against the reference's 65.8 % × 50.5 % (the width shortfall is `C32`'s) and the hold measures 0.0059 MAD against the reference's 61/61 still frames.
 
 ### T5 · The dive and the loop
 
@@ -182,11 +182,11 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 21; the path reads
   [`camera.md`](camera.md) · Slot 21 · *The path curve*.
 
-**Status.** Open.
+**Status.** Done — L12–L14: the loop lands on slot 0's pose to the digit in position and in speed, its tail pairs sit inside the opening's own band, and the joint is one strip.
 
 ### T6 · Hand-off
 
 - **T6.1** The *hands on* rows of [`constraints.md`](constraints.md), each with its row in
   [`rationale.md`](rationale.md).
 
-**Status.** Open.
+**Status.** Done — the three hands-on rows (K10, K11, K12) stand as drafted, each with its rationale row; what the mount still owes is `C25`–`C32`, each naming its payer.

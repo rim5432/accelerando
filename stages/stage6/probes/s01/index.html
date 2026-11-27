@@ -1,0 +1,421 @@
+<!doctype html>
+<!--
+  Stage 6 · probe s01 · the rewind (T2): 2026 → 1950, film f64–111, 48 frames, 1.6000 s.
+
+  One composition, 1080 × 1920, 30 fps. Composition time t maps to film frame f = 64 + round(30 t);
+  every frame is drawn from its time alone through the hf-seek path, and the timeline only declares
+  the duration — so a frame sought alone equals the same frame after its neighbours (stage0/K2).
+
+  The grammar is leave → black → roll → reverse-pass → burst (aesthetic.md · Slot 1):
+    · pull-back tail f64–66: the island's last frames tumble out lower-left, black by f66 (2.200 s),
+      the slot's only roll at −3 °/s (camera.md · Slot 1).
+    · black hold f66–105: the frame centre holds still while the odometer reels 2026 → 1950, the red
+      head swells near centre-left and parks at (144, 461) of the capture, one reversed Perceptron
+      slab flashes past early, and the stars run in backward streaks.
+    · leave f105–111: one ring of red circles round the head, once in the film — the leave, not a cut.
+
+  The set — head, reel, slab — stands from the first frame (K13); the only warm is the head (`ember`
+  at rest, `core` at the head); the rest is `void` and streaks. No recap montage, no second later
+  device, no title: the reel's stop is our odometer, not a copy. The frame carries no readout unless
+  ?debug=1.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 6 · probe s01 · the rewind</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #2c3540;
+        font: 13px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s6-s01"
+      data-start="0"
+      data-duration="1.6"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="bg" width="1080" height="1920"></canvas>
+      <canvas id="stars" width="1080" height="1920"></canvas>
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <canvas id="fx" width="1080" height="1920"></canvas>
+      <canvas id="hud" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { PALETTE, rgba } from "/film/systems/tokens.js";
+      import { FILM } from "/film/timing.js";
+      import { makeSky, drawSky } from "/film/systems/void.js";
+      import { buildSet } from "./modules/set.js";
+      import { makeRig } from "./modules/rig.js";
+      import { poseAt, headPark, SLOT_TIMES } from "./modules/pose.js";
+
+      const DEBUG = new URLSearchParams(location.search).has("debug");
+      const START = 64; // film frame the window opens on
+      const FRAMES = 48;
+      const DURATION = FRAMES / FILM.fps; // 1.6000 s
+      const { T_TAIL, T_HOLD } = SLOT_TIMES;
+
+      // The hold's own schedule, in local seconds (film time − 64/30).
+      const HEAD_IN = (72 - START) / FILM.fps; // 0.2667 — the head is absent until 2.4 s
+      const HEAD_PARK = (90 - START) / FILM.fps; // 0.8667 — settled near the park well before 3.2 s
+      const SLAB_F0 = 68; // the reversed slab flashes past early in the rewind
+      const SLAB_F1 = 80;
+      const SLAB_T0 = (SLAB_F0 - START) / FILM.fps;
+      const SLAB_T1 = (SLAB_F1 - START) / FILM.fps;
+
+      const bgCtx = document.getElementById("bg").getContext("2d");
+      const starCanvas = document.getElementById("stars");
+      const starCtx = starCanvas.getContext("2d");
+      const fxCtx = document.getElementById("fx").getContext("2d");
+      const hudCtx = document.getElementById("hud").getContext("2d");
+      const readout = document.getElementById("readout");
+      readout.style.display = DEBUG ? "block" : "none";
+      const log = [];
+
+      const rig = makeRig(THREE, poseAt);
+
+      // The sky's exposure spans SHUTTER around the instant. Across the tail→hold seam the two ends
+      // would read two stands, and the near stars trail across the jump and white out the black
+      // frame; so the sky's own time clamps to the hold stand once the hold's exposure begins.
+      const SHUTTER = 0.43 / FILM.fps;
+      const skyTime = (t) => (t >= T_TAIL - SHUTTER ? T_TAIL : t);
+      const seamRig = {
+        ...rig,
+        poseAt: (t) => poseAt(skyTime(t)),
+        projectorAt: (t) => rig.projectorAt(skyTime(t)),
+        moveAt: (t) => rig.moveAt(skyTime(t)),
+      };
+      const sky = makeSky(seamRig);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const set = buildSet(THREE);
+      scene.add(set.island.object);
+      scene.add(set.head);
+      scene.add(set.beam);
+      scene.add(set.slab);
+      window.__setFacts = { island: set.island.facts };
+
+      const park = headPark();
+
+      // Backward star streaks: segments of the star field along the head's reversed path, one
+      // direction. Seeded once; nothing reads a clock but the instant's offset along the trail.
+      const STREAKS = (() => {
+        let seed = 1950;
+        const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        return Array.from({ length: 34 }, () => ({
+          x: chance() * FILM.width,
+          y: chance() * FILM.height,
+          len: 14 + chance() * 22,
+          alpha: 0.28 + chance() * 0.32,
+          speed: 42 + chance() * 40, // px/s along the trail
+        }));
+      })();
+      // The trail runs down-left: the reversed path (the leave leads the head down-left).
+      const STREAK_DIR = { x: -0.514, y: -0.857 };
+
+      const ease = (p) => {
+        const k = Math.min(Math.max(p, 0), 1);
+        return k * k * (3 - 2 * k);
+      };
+      const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+
+      // The head's place at an instant: off-right until it darts to the park, then parked, then the
+      // first lead down-left on the leave. The camera holds; this is the head's own motion.
+      const headAt = (t) => {
+        const out = new THREE.Vector3(1.5, 0.4, 0);
+        if (t < HEAD_IN) return out;
+        if (t < HEAD_PARK) {
+          const u = ease((t - HEAD_IN) / (HEAD_PARK - HEAD_IN));
+          return out.lerp(park, u);
+        }
+        const leave = clamp01((t - T_HOLD) / (DURATION - T_HOLD));
+        return park.clone().add(new THREE.Vector3(-0.16 * leave, -0.13 * leave, 0));
+      };
+
+      // The odometer value: 2026 held through the tail, rolling back to 1950 over the hold.
+      const yearAt = (t) => {
+        const p = ease(clamp01((t - T_TAIL) / (T_HOLD - T_TAIL)));
+        return 2026 + (1950 - 2026) * p;
+      };
+
+      // The film's reel carry (systems/hud.js · places): a reel turns only while the reel below it
+      // carries, so the units reel is the last still moving and the last to land.
+      function places(value, count) {
+        const out = [];
+        let below = ((value % 10) + 10) % 10;
+        for (let k = 0; k < count; k++) {
+          out.unshift(Math.floor(value / 10 ** k) % 10 + Math.max(0, below - 9));
+          below = out[0];
+        }
+        return out;
+      }
+
+      // The head's halo: a white-hot core inside a red glow, light not paint (frame.md · Light).
+      const GLOW = 18;
+      const glowSprite = (() => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 64;
+        const g = c.getContext("2d");
+        const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, PALETTE.core);
+        grad.addColorStop(0.1, PALETTE.core);
+        grad.addColorStop(0.32, rgba(PALETTE.ember, 0.85));
+        grad.addColorStop(1, rgba(PALETTE.ember, 0));
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 64, 64);
+        return c;
+      })();
+
+      function drawGlow(x, y, radius, alpha) {
+        fxCtx.save();
+        fxCtx.translate(x, y);
+        fxCtx.scale(radius / GLOW, radius / GLOW);
+        fxCtx.globalAlpha = alpha;
+        fxCtx.drawImage(glowSprite, -GLOW, -GLOW, 2 * GLOW, 2 * GLOW);
+        fxCtx.restore();
+        fxCtx.globalAlpha = 1;
+      }
+
+      // The leave: one ring burst round the head, once. A thin annulus band at the front, spokes on
+      // the rim, a flash at the head — the shockwave the beam layer draws in the film, stood in here.
+      function drawBurst(t, headScreen) {
+        const age = t - T_HOLD;
+        if (age < 0 || age > DURATION - T_HOLD) return;
+        const LIFE = DURATION - T_HOLD;
+        const k = age / LIFE;
+        const radius = 30 + 620 * Math.pow(k, 0.6);
+        fxCtx.lineWidth = 2.5;
+        const rings = Array.from({ length: 12 }, (_, i) => {
+          const band = 1 - 0.12 * (i / 11);
+          return { scale: band, alpha: 0.78 * (0.45 + 0.55 * (i / 11)) * (1 - 0.45 * k) };
+        });
+        for (const { scale, alpha } of rings) {
+          fxCtx.strokeStyle = rgba(PALETTE.ember, alpha);
+          fxCtx.beginPath();
+          fxCtx.arc(headScreen.x, headScreen.y, radius * scale, 0, 2 * Math.PI);
+          fxCtx.stroke();
+        }
+        fxCtx.lineWidth = 2;
+        for (let i = 0; i < 22; i++) {
+          const angle = (i / 22) * 2 * Math.PI + (i % 2 ? 0.045 : 0);
+          const r0 = radius * 1.02;
+          const r1 = radius * (1 + 0.24 + 0.34 * (((i * 7) % 13) / 12));
+          fxCtx.strokeStyle = rgba(PALETTE.paper, 0.3 * (1 - 0.55 * k));
+          fxCtx.beginPath();
+          fxCtx.moveTo(
+            headScreen.x + Math.cos(angle) * r0,
+            headScreen.y + Math.sin(angle) * r0,
+          );
+          fxCtx.lineTo(
+            headScreen.x + Math.cos(angle) * r1,
+            headScreen.y + Math.sin(angle) * r1,
+          );
+          fxCtx.stroke();
+        }
+        const flash = Math.max(0, 1 - age / 0.5);
+        if (flash > 0) drawGlow(headScreen.x, headScreen.y, 140 + 160 * flash, 0.8 * flash);
+      }
+
+      // The odometer reel: four per-digit strips, one window high, rolling 2026 → 1950 in place.
+      // The film's own date layout (hud.html): top 340, step 120, font 96, centred on x 540.
+      const REEL = { top: 340, step: 120, font: 96, colW: 108 };
+      const ROWS = "01234567890";
+      function drawReel(t) {
+        hudCtx.clearRect(0, 0, FILM.width, FILM.height);
+        const value = yearAt(t);
+        const digits = 4;
+        const reels = places(value, digits);
+        hudCtx.font = `500 ${REEL.font}px/1 "Helvetica Neue", Arial, sans-serif`;
+        hudCtx.textAlign = "center";
+        hudCtx.textBaseline = "middle";
+        hudCtx.fillStyle = PALETTE.paper;
+        const total = digits * REEL.colW;
+        for (let k = 0; k < digits; k++) {
+          const power = 10 ** (digits - 1 - k);
+          const at = reels[k];
+          // The sub-digit slide: only the units reel rides its own fraction; the others step.
+          const frac = k === digits - 1 ? (value / power) % 1 : 0;
+          const cx = FILM.width / 2 - total / 2 + REEL.colW * (k + 0.5);
+          hudCtx.save();
+          hudCtx.beginPath();
+          hudCtx.rect(cx - REEL.colW / 2, REEL.top, REEL.colW, REEL.step);
+          hudCtx.clip();
+          // A reel at rest shows its own digit only; the neighbours ride in/out on the units slide.
+          const rows = frac > 0 ? [-1, 0, 1] : [0];
+          for (let n of rows) {
+            const digit = (((at + n) % 10) + 10) % 10;
+            hudCtx.fillText(ROWS[digit], cx, REEL.top + REEL.step * (n + frac + 0.5));
+          }
+          hudCtx.restore();
+        }
+      }
+
+      function renderAt(t) {
+        const pose = poseAt(t);
+        rig.applyPose(rig.lens, pose);
+        const filmFrame = START + Math.round(FILM.fps * t);
+        const inTail = t < T_TAIL;
+
+        // The world: the island over the tail only. The fog its material carries reads toward void
+        // around the disc; the stand sits wide, so the probe re-homes the fog's near/far with the
+        // stand distance (choices.md · C26, as s00 does): the island leaves lit, not popped to black.
+        set.island.object.visible = inTail;
+        if (inTail) {
+          const dTail = pose.position.distanceTo(pose.target);
+          const mat = set.island.object.material.uniforms;
+          mat.fogColor.value.set(PALETTE.void);
+          mat.fogNear.value = Math.max(34, 0.9 * dTail);
+          mat.fogFar.value = Math.max(130, 1.9 * dTail);
+        }
+
+        const headWorld = headAt(t);
+        const headOn = t >= HEAD_IN;
+        set.head.visible = headOn;
+        if (headOn) {
+          set.head.position.copy(headWorld);
+          set.head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pose.up);
+          // The head swells slowly before the burst; the capsule keeps the beam's vertical axis.
+          const swell = 1 + 0.35 * ease(clamp01((t - HEAD_PARK) / (T_HOLD - HEAD_PARK)));
+          set.head.scale.set(swell, swell, swell);
+        }
+
+        // The beam's vertical line carries through the black, held at the park's own place so the
+        // hold does not read as a cut; aligned to the stand's up so it reads vertical on the picture.
+        set.beam.visible = !inTail;
+        if (!inTail) {
+          set.beam.position.copy(park);
+          set.beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pose.up);
+        }
+
+        // The reversed slab: one reverse pass early in the rewind, a single object out of time.
+        const slabOn = t >= SLAB_T0 && t <= SLAB_T1;
+        set.slab.visible = slabOn;
+        if (slabOn) {
+          const u = ease((t - SLAB_T0) / (SLAB_T1 - SLAB_T0));
+          set.slab.position.set(1.3 - 2.6 * u, 0.5, -1.5);
+          set.slab.rotation.set(-0.25, 0.22 - 0.44 * u, 0.06 * (u - 0.5));
+          const bell = Math.sin(Math.PI * u);
+          set.slab.traverse((child) => {
+            if (child.material) {
+              child.material.opacity = (child.material.userData.baseOpacity ?? 1) * bell;
+            }
+          });
+        }
+
+        renderer.render(scene, rig.lens);
+
+        // The void field behind everything.
+        bgCtx.clearRect(0, 0, FILM.width, FILM.height);
+        bgCtx.fillStyle = PALETTE.void;
+        bgCtx.fillRect(0, 0, FILM.width, FILM.height);
+
+        // The film's own sky, plus the backward streaks on top of it.
+        starCtx.clearRect(0, 0, FILM.width, FILM.height);
+        drawSky(starCtx, sky, t);
+        starCtx.strokeStyle = PALETTE.paper;
+        starCtx.lineCap = "butt";
+        for (const s of STREAKS) {
+          const off = (s.speed * t) % FILM.height;
+          const x = ((s.x + STREAK_DIR.x * off) % FILM.width + FILM.width) % FILM.width;
+          const y = ((s.y + STREAK_DIR.y * off) % FILM.height + FILM.height) % FILM.height;
+          starCtx.globalAlpha = s.alpha;
+          starCtx.lineWidth = 2;
+          starCtx.beginPath();
+          starCtx.moveTo(x, y);
+          starCtx.lineTo(x - STREAK_DIR.x * s.len, y - STREAK_DIR.y * s.len);
+          starCtx.stroke();
+        }
+        starCtx.globalAlpha = 1;
+
+        // The head's glow and the burst, projected through the same pose.
+        fxCtx.clearRect(0, 0, FILM.width, FILM.height);
+        const project = rig.projectorAt(t);
+        const headScreen = project(headWorld.x, headWorld.y, headWorld.z);
+        if (headOn && headScreen.front) {
+          const swell = 1 + 0.35 * ease(clamp01((t - HEAD_PARK) / (T_HOLD - HEAD_PARK)));
+          fxCtx.globalCompositeOperation = "lighter";
+          drawGlow(headScreen.x, headScreen.y, GLOW * Math.sqrt(pose.zoom) * swell, 0.9);
+          fxCtx.globalCompositeOperation = "source-over";
+          drawBurst(t, headScreen);
+        }
+
+        drawReel(t);
+
+        const d = pose.position.distanceTo(pose.target);
+        const line =
+          `probe-s6-s01 · t=${t.toFixed(3)} · film f${filmFrame} · ` +
+          `d=${d.toFixed(2)}u · zoom=${pose.zoom} · head=(${headScreen.x.toFixed(0)}, ${headScreen.y.toFixed(0)}) · ` +
+          `year=${yearAt(t).toFixed(1)} · tail=${inTail ? 1 : 0} · calls=${renderer.info.render.calls}`;
+        if (DEBUG) readout.textContent = line;
+        else log.push(line);
+        window.__probe = {
+          t,
+          filmFrame,
+          pose: {
+            position: pose.position.toArray(),
+            target: pose.target.toArray(),
+            up: pose.up.toArray(),
+          },
+          d,
+          head: { world: headWorld.toArray(), screen: { x: headScreen.x, y: headScreen.y } },
+          year: yearAt(t),
+          tail: inTail,
+        };
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s6-s01"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+      if (!DEBUG) console.log(log.join("\n"));
+    </script>
+  </body>
+</html>

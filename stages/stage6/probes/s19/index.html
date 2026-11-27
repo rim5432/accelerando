@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+  Stage 6 · probe s19 · the credit (T3): the beam's head on its line, the two credit lines typed
+  in the screen band, sparse stars in the void.
+
+  One composition, 1080 × 1920, 30 fps, 96 frames (film f2432–2527, 3.2000 s). Composition time
+  t maps to film frame f = 2432 + round(30 t); every frame is drawn from its time alone through the
+  hf-seek path, and the timeline only declares the duration — so a frame sought alone equals the
+  same frame after its neighbours (stage0/K2).
+
+  Three phases of one move (camera.md · Slot 19, posed in modules/pose.js): the climb tail settling
+  onto the label, the hold while the two lines type (the type moves; the frame centre holds still,
+  K14), and the pull-back that hands to the reveal. The set stands from the first frame (K13): no
+  terrain — it has dropped out below — only the beam's line, the head, its marker and the stars.
+
+  The copy is ours and only ours: the two strings read from film/timing.js `s19.lines` (K8). No
+  person line, no product name, no date. The head is the beam's `core` on an `ember` halo, the line
+  `beam-pink`; the type is `paper` flat ink on `void`, no glow. The head stays a projected point of
+  the 3D scene (stage2/K5).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 6 · probe s19 · the credit</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      .hud-line {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        text-align: center;
+        white-space: nowrap;
+        color: #f5f2ec;
+        font: 400 34px/1.2 "Helvetica Neue", Arial, sans-serif;
+        letter-spacing: 0.02em;
+        opacity: 0;
+      }
+
+      #line-1 {
+        top: 236px;
+      }
+
+      #line-2 {
+        top: 296px;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #f5f2ec;
+        font: 13px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s6-s19"
+      data-start="0"
+      data-duration="3.2000"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="bg" width="1080" height="1920"></canvas>
+      <canvas id="stars" width="1080" height="1920"></canvas>
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <canvas id="beam" width="1080" height="1920"></canvas>
+      <div id="line-1" class="hud-line"></div>
+      <div id="line-2" class="hud-line"></div>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { PALETTE, rgba } from "/film/systems/tokens.js";
+      import { FILM, NODES } from "/film/timing.js";
+      import { makeSky, drawSky } from "/film/systems/void.js";
+      import { makeRig } from "./modules/rig.js";
+      import { poseAt, headAt } from "./modules/pose.js";
+
+      const DEBUG = new URLSearchParams(location.search).has("debug");
+      const START = 2432; // film frame of the slot's first frame
+      const FRAMES = 96;
+      const DURATION = FRAMES / FILM.fps; // 3.2000 s
+
+      // The credit's own two strings, read from the clock's node table, never retyped (K8).
+      const node = NODES.find((n) => n.id === "s19");
+      const LINES = node.lines;
+      // Typewriter start, in composition frames: one glyph a frame, under the hold.
+      const TYPE_START = [6, 14];
+
+      const bgCtx = document.getElementById("bg").getContext("2d");
+      const starCanvas = document.getElementById("stars");
+      const starCtx = starCanvas.getContext("2d");
+      const beamCtx = document.getElementById("beam").getContext("2d");
+      const lineEls = [document.getElementById("line-1"), document.getElementById("line-2")];
+      const readout = document.getElementById("readout");
+      readout.style.display = DEBUG ? "block" : "none";
+      const log = [];
+
+      const rig = makeRig(THREE, poseAt);
+      // The sky's own share gate keeps the square of the stand's magnification (void.js · share).
+      // This stand sits at the station's depth, so the gate would keep the whole field; the credit
+      // window reads sparse stars (space.md · Slot 19), so the stand's reported magnification is
+      // thinned through that same gate — no copied module changes, only this probe's adapter value.
+      const STAR_ZOOM = 0.3;
+      const baseMoveAt = rig.moveAt.bind(rig);
+      rig.moveAt = (t) => ({ zoom: baseMoveAt(t).zoom * STAR_ZOOM });
+      const sky = makeSky(rig);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+
+      // The beam's line: the one thin solid the head rides, `beam-pink`, vertical on the scene's
+      // own frame. No terrain stands under it.
+      const lineMat = new THREE.MeshBasicMaterial({ color: PALETTE.beamPink });
+      const beamLine = new THREE.Mesh(new THREE.BoxGeometry(0.022, 44, 0.022), lineMat);
+      scene.add(beamLine);
+
+      // The head: a `core` point of the scene; its ember halo is drawn on the beam overlay at its
+      // projected place, like the film's own beam layer.
+      const headMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.045, 16, 12),
+        new THREE.MeshBasicMaterial({ color: PALETTE.core }),
+      );
+      scene.add(headMesh);
+
+      // The head's halo: a white-hot core inside an ember falloff, light not paint (frame.md).
+      // The gradient is baked once into an offscreen sprite, like the sibling probes' glow.
+      const GLOW = 18; // radius on the film's canvas at a station, px
+      const glowSprite = (() => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 64;
+        const g = c.getContext("2d");
+        const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, PALETTE.core);
+        grad.addColorStop(0.1, PALETTE.core);
+        grad.addColorStop(0.32, rgba(PALETTE.ember, 0.85));
+        grad.addColorStop(1, rgba(PALETTE.ember, 0));
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 64, 64);
+        return c;
+      })();
+
+      function drawHead(x, y, radius, alpha) {
+        beamCtx.save();
+        beamCtx.translate(x, y);
+        beamCtx.scale(radius / GLOW, radius / GLOW);
+        beamCtx.globalAlpha = alpha;
+        beamCtx.drawImage(glowSprite, -GLOW, -GLOW, 2 * GLOW, 2 * GLOW);
+        beamCtx.restore();
+        beamCtx.globalAlpha = 1;
+      }
+
+      function typeState(frame) {
+        return LINES.map((text, i) => {
+          const shown = Math.min(Math.max(frame - TYPE_START[i], 0), [...text].length);
+          return { text, shown, startFrame: TYPE_START[i], finishFrame: TYPE_START[i] + [...text].length };
+        });
+      }
+
+      function renderAt(t) {
+        const pose = poseAt(t);
+        rig.applyPose(rig.lens, pose);
+
+        // The head rides the line; its mesh follows the scene point.
+        const head = headAt(t);
+        headMesh.position.copy(head);
+
+        renderer.render(scene, rig.lens);
+
+        // The void behind: flat black, the set's surround.
+        bgCtx.clearRect(0, 0, FILM.width, FILM.height);
+        bgCtx.fillStyle = PALETTE.void;
+        bgCtx.fillRect(0, 0, FILM.width, FILM.height);
+
+        // Sparse stars, drawn by the film's own sky module from this probe's pose.
+        starCtx.clearRect(0, 0, FILM.width, FILM.height);
+        drawSky(starCtx, sky, t);
+
+        // The beam overlay: project the head and the line's ends through the same pose, the rig's
+        // own projector (the film's 2D layer path).
+        beamCtx.clearRect(0, 0, FILM.width, FILM.height);
+        const project = rig.projectorAt(t);
+        const h = project(head.x, head.y, head.z);
+        const atHead = { x: h.x, y: h.y, front: h.front };
+        const tp = project(0, 22, 0);
+        const atTop = { x: tp.x, y: tp.y };
+        const bp = project(0, -22, 0);
+        const atBottom = { x: bp.x, y: bp.y };
+        if (atHead.front) {
+          const radius = GLOW * Math.sqrt(pose.zoom);
+          beamCtx.globalCompositeOperation = "lighter";
+          drawHead(atHead.x, atHead.y, radius, 0.9);
+          beamCtx.globalCompositeOperation = "source-over";
+          // The marker beside the head: the station's own dot, empty of copy (K8).
+          beamCtx.fillStyle = rgba(PALETTE.paper, 0.8);
+          beamCtx.beginPath();
+          beamCtx.arc(atHead.x + 16, atHead.y + 12, 3.5, 0, 2 * Math.PI);
+          beamCtx.fill();
+        }
+        const beamAngle =
+          (Math.atan2(atBottom.y - atTop.y, atBottom.x - atTop.x) * 180) / Math.PI;
+
+        // The two credit lines: flat ink, typed glyph by glyph, no transform on the field (K6).
+        const frame = START + Math.round(FILM.fps * t);
+        const fLocal = frame - START;
+        const typed = typeState(fLocal);
+        for (let i = 0; i < LINES.length; i++) {
+          const { text, shown } = typed[i];
+          const chars = [...text];
+          lineEls[i].textContent = chars.slice(0, shown).join("");
+          lineEls[i].style.opacity = shown > 0 ? "1" : "0";
+        }
+
+        const d = pose.position.distanceTo(pose.target);
+        const read =
+          `head=(${atHead.x.toFixed(0)}, ${atHead.y.toFixed(0)}) front=${atHead.front} ` +
+          `top=(${atTop.x.toFixed(0)}, ${atTop.y.toFixed(0)}) bot=(${atBottom.x.toFixed(0)}, ${atBottom.y.toFixed(0)}) ` +
+          `beam=${beamAngle.toFixed(1)}°`;
+        if (DEBUG) readout.textContent = read;
+        if (!DEBUG) log.push(read);
+
+        window.__probe = {
+          t,
+          filmFrame: frame,
+          pose: {
+            position: pose.position.toArray(),
+            target: pose.target.toArray(),
+            up: pose.up.toArray(),
+          },
+          zoom: pose.zoom,
+          head: { x: atHead.x, y: atHead.y, front: atHead.front },
+          beam: { angleDeg: beamAngle, glowRadius: GLOW * Math.sqrt(pose.zoom) },
+          lines: typed,
+        };
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s6-s19"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+      if (!DEBUG) console.log(log.join("\n"));
+    </script>
+  </body>
+</html>
