@@ -1,0 +1,46 @@
+[
+  {
+    "id": "head-a-dive",
+    "line": "T1.1",
+    "label": "the dive with the one roll, four instants, the per-instant depth gather (order A)",
+    "project": "stages/stage3/probes/head",
+    "composition": "index.html",
+    "span": [1.2, 2.4],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "head-a-dive",
+    "line": "T1.1",
+    "label": "the dive with the one roll, four instants, the per-instant depth gather (order A)",
+    "project": "stages/stage3/probes/head",
+    "composition": "index.html",
+    "span": [1.2, 2.4],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "head-a-skim",
+    "line": "T1.1",
+    "label": "the low skim over the stones, four instants, the per-instant gather (order A)",
+    "project": "stages/stage3/probes/head",
+    "composition": "index.html",
+    "span": [2.4, 4.2],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "head-a-macro",
+    "line": "T1.1",
+    "label": "the macro still, one instant, the near band soft and the far band sharp",
+    "project": "stages/stage3/probes/head",
+    "composition": "index.html",
+    "span": [4.2, 6],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  }
+]

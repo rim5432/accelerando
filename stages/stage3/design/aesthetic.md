@@ -279,8 +279,8 @@ Roll; [`camera.md`](camera.md) · Slot 5). The window is the clock's output, not
 ## The limit
 
 Both nodes this act builds are `status: outline` (STORYBOARD.md · Frames 4–5); no final frame of
-either exists, and stage 3 is not open ([`plan.md`](plan.md) · header). What this page writes is
-the look the open will build to, not a still that has passed a gate. The debts the act's look
+either exists yet, and the stage is building ([`plan.md`](plan.md) · header, Open). What this page
+writes is the look the stage builds to, not a still that has passed a gate. The debts the act's look
 carries, with the row that owns each:
 
 | Debt | Owning row | Payer |

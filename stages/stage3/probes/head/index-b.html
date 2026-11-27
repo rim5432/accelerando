@@ -1,0 +1,371 @@
+<!doctype html>
+<!--
+  Stage 3 probe · the head, order B comparison: average the exposure first, blur after.
+
+  The same stand-in set and path as `index.html`, one composition 1080 × 1920, 30 fps, 6.000 s.
+  This composition exists only to price and read the other order: the instants are averaged first
+  (the film's own ping-pong shutter, stage0/effects/shutter.js), and one depth gather runs on the
+  averaged frame, using the final instant's depth. It is the order the film does not keep;
+  `index.html` (order A) is the probe's primary.
+
+  Stand-in content only: a board plane, a ring on it, a near rank of stones and a far rank of
+  columns. Nothing from the reference, no capture.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 3 probe · the head · order B</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      #gl {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-head-b"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import "/film/systems/tokens.js";
+      import { FILM } from "/film/timing.js";
+
+      const DURATION = 6;
+      const FPS = FILM.fps;
+      const OPEN = 0.43;
+      const DIVE_FROM = 1.2;
+      const DIVE_ROLL = 0.2;
+      const SKIM_FROM = 2.4;
+      const MACRO_FROM = 4.2;
+      const FOCUS = 12;
+      const RADIUS = 26;
+      const TAPS = 13;
+      const clamp = (v) => Math.min(Math.max(v, 0), 1);
+      const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
+
+      const readout = document.getElementById("readout");
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("gl"),
+        antialias: false,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x06070b, 40, 160);
+      const board = new THREE.Mesh(
+        new THREE.BoxGeometry(70, 0.5, 90),
+        new THREE.MeshLambertMaterial({ color: 0x1c1f26 }),
+      );
+      board.position.set(0, -0.25, -18);
+      scene.add(board);
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.6, 0.18, 10, 32),
+        new THREE.MeshLambertMaterial({ color: 0xf5f2ec }),
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(0, 0.05, -22);
+      scene.add(ring);
+
+      const seeded = (() => {
+        let s = 1950;
+        return () => (s = (s * 16807) % 2147483647) / 2147483647;
+      })();
+      const stone = new THREE.BoxGeometry(1, 1, 1);
+      const near = new THREE.InstancedMesh(
+        stone,
+        new THREE.MeshLambertMaterial({ color: 0xb98a63 }),
+        54,
+      );
+      const m = new THREE.Matrix4();
+      for (let i = 0; i < 54; i++) {
+        const x = (seeded() - 0.5) * 18;
+        const z = -10 - seeded() * 4;
+        const h = 0.5 + seeded() * 0.6;
+        near.setMatrixAt(
+          i,
+          m.makeScale(0.8 + seeded(), h, 0.8 + seeded()).setPosition(x, h / 2, z),
+        );
+      }
+      scene.add(near);
+      const far = new THREE.InstancedMesh(
+        stone,
+        new THREE.MeshLambertMaterial({ color: 0x9aa1ad }),
+        36,
+      );
+      for (let i = 0; i < 36; i++) {
+        const x = (seeded() - 0.5) * 26;
+        const z = -30 - seeded() * 12;
+        const h = 3 + seeded() * 5;
+        far.setMatrixAt(i, m.makeScale(1.2, h, 1.2).setPosition(x, h / 2, z));
+      }
+      scene.add(far);
+      scene.add(new THREE.HemisphereLight(0xdde6f0, 0x20261c, 1.4));
+      const sun = new THREE.DirectionalLight(0xfff2e0, 1.6);
+      sun.position.set(-20, 40, 20);
+      scene.add(sun);
+
+      const camera = new THREE.PerspectiveCamera(38, FILM.width / FILM.height, 0.05, 500);
+
+      const HIGH = { y: 7.0, z: 6, lookZ: -14, zoom: 1.0 };
+      const DIVE_END = { y: 1.6, z: -6, lookZ: -16, zoom: 1.25 };
+      const SKIM_END = { y: 1.4, z: -12, lookZ: -28, zoom: 1.3 };
+      const MACRO = { y: 2.0, z: -8, lookZ: -24, zoom: 1.3 };
+
+      function diveRoll(t) {
+        const k = t - DIVE_FROM;
+        if (k < 0 || k > DIVE_ROLL) return 0;
+        const half = DIVE_ROLL / 2;
+        if (k < half) return -24 * k;
+        return -24 * half * (1 - (k - half) / (DIVE_ROLL - half));
+      }
+      function poseAt(t) {
+        let a;
+        let end;
+        let u = 0;
+        if (t >= DIVE_FROM && t < SKIM_FROM) {
+          a = HIGH;
+          end = DIVE_END;
+          u = within((t - DIVE_FROM) / (SKIM_FROM - DIVE_FROM));
+        } else if (t < MACRO_FROM) {
+          a = DIVE_END;
+          end = SKIM_END;
+          u = within((t - SKIM_FROM) / (MACRO_FROM - SKIM_FROM));
+        } else {
+          a = MACRO;
+          end = MACRO;
+        }
+        return {
+          position: new THREE.Vector3(0, a.y + (end.y - a.y) * u, a.z + (end.z - a.z) * u),
+          target: new THREE.Vector3(0, 0, a.lookZ + (end.lookZ - a.lookZ) * u),
+          zoom: a.zoom + (end.zoom - a.zoom) * u,
+          roll: diveRoll(t),
+        };
+      }
+      function applyPose(pose) {
+        camera.position.copy(pose.position);
+        camera.up.set(0, 1, 0);
+        camera.lookAt(pose.target);
+        if (pose.roll) camera.rotateZ((pose.roll * Math.PI) / 180);
+        camera.updateMatrixWorld();
+      }
+
+      // The film's own shutter accumulation: one sample target with depth, two ping-pong colour
+      // accumulators. The average colour lands in `avg`; no depth survives it.
+      const size = {
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+        type: THREE.HalfFloatType,
+      };
+      const sample = new THREE.WebGLRenderTarget(FILM.width, FILM.height, {
+        ...size,
+        depthBuffer: true,
+      });
+      const accA = new THREE.WebGLRenderTarget(FILM.width, FILM.height, {
+        ...size,
+        depthBuffer: false,
+      });
+      const accB = new THREE.WebGLRenderTarget(FILM.width, FILM.height, {
+        ...size,
+        depthBuffer: false,
+      });
+      const avg = new THREE.WebGLRenderTarget(FILM.width, FILM.height, {
+        ...size,
+        depthBuffer: false,
+      });
+      const seen = new THREE.WebGLRenderTarget(FILM.width, FILM.height, {
+        ...size,
+        depthTexture: new THREE.DepthTexture(FILM.width, FILM.height),
+      });
+      const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+      const pass = new THREE.Scene();
+      const screen = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      pass.add(quad);
+      const vertexShader = `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position.xy, 0.0, 1.0);
+        }`;
+
+      const combine = new THREE.ShaderMaterial({
+        uniforms: { tAcc: { value: accA.texture }, tSample: { value: sample.texture } },
+        vertexShader,
+        fragmentShader: `
+          uniform sampler2D tAcc;
+          uniform sampler2D tSample;
+          varying vec2 vUv;
+          void main() {
+            gl_FragColor = texture2D(tAcc, vUv) + texture2D(tSample, vUv);
+          }`,
+        depthTest: false,
+        depthWrite: false,
+        blending: THREE.NoBlending,
+      });
+      const resolveAvg = new THREE.ShaderMaterial({
+        uniforms: { tAcc: { value: accA.texture }, invN: { value: 1 } },
+        vertexShader,
+        fragmentShader: `
+          uniform sampler2D tAcc;
+          uniform float invN;
+          varying vec2 vUv;
+          void main() {
+            gl_FragColor = texture2D(tAcc, vUv) * invN;
+          }`,
+        depthTest: false,
+        depthWrite: false,
+        blending: THREE.NoBlending,
+      });
+
+      const disc = [{ x: 0, y: 0 }];
+      for (let i = 0; i < 6; i++)
+        disc.push({
+          x: Math.cos((i / 6) * Math.PI * 2) * 0.5,
+          y: Math.sin((i / 6) * Math.PI * 2) * 0.5,
+        });
+      for (let i = 0; i < 6; i++)
+        disc.push({
+          x: Math.cos(((i + 0.5) / 6) * Math.PI * 2),
+          y: Math.sin(((i + 0.5) / 6) * Math.PI * 2),
+        });
+      const gather = new THREE.ShaderMaterial({
+        uniforms: {
+          colour: { value: avg.texture },
+          depth: { value: seen.depthTexture },
+          near: { value: camera.near },
+          far: { value: camera.far },
+          focus: { value: FOCUS },
+          radius: { value: RADIUS },
+          disc: { value: disc.map(({ x, y }) => new THREE.Vector2(x, y)) },
+        },
+        vertexShader,
+        fragmentShader: `
+          uniform sampler2D colour;
+          uniform sampler2D depth;
+          uniform float near;
+          uniform float far;
+          uniform float focus;
+          uniform float radius;
+          uniform vec2 disc[${TAPS}];
+          varying vec2 vUv;
+          vec3 toSrgb(vec3 c) {
+            vec3 lo = c * 12.92;
+            vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
+            return mix(lo, hi, step(vec3(0.0031308), c));
+          }
+          void main() {
+            float d = (2.0 * near * far) / (far + near - (texture2D(depth, vUv).x * 2.0 - 1.0) * (far - near));
+            vec2 coc = clamp((focus - d) / max(focus, 1.0), 0.0, 1.0) * radius / vec2(1080.0, 1920.0);
+            vec3 acc = texture2D(colour, vUv).rgb;
+            for (int k = 1; k < ${TAPS}; k++) acc += texture2D(colour, vUv + disc[k] * coc).rgb;
+            gl_FragColor = vec4(toSrgb(acc / float(${TAPS})), 1.0);
+          }`,
+        depthTest: false,
+        depthWrite: false,
+        blending: THREE.NoBlending,
+      });
+
+      function samplesAt(t) {
+        if (t < DIVE_FROM || t >= MACRO_FROM) return 1;
+        return 4;
+      }
+
+      function renderAt(t) {
+        const n = samplesAt(t);
+        const pose = poseAt(t);
+        let acc = accA;
+        let other = accB;
+        renderer.setRenderTarget(accA);
+        renderer.setClearColor(0x000000, 1);
+        renderer.clear(true, false, false);
+        for (let k = 0; k < n; k++) {
+          const tk = n === 1 ? t : t - ((k + 0.5) / n) * (OPEN / FPS);
+          applyPose(poseAt(tk));
+          renderer.setRenderTarget(sample);
+          renderer.setClearColor(0x06070b, 1);
+          renderer.render(scene, camera);
+          combine.uniforms.tAcc.value = acc.texture;
+          combine.uniforms.tSample.value = sample.texture;
+          quad.material = combine;
+          renderer.setRenderTarget(other);
+          renderer.render(pass, screen);
+          const swap = acc;
+          acc = other;
+          other = swap;
+        }
+        // Average the accumulated colour into `avg`; the averaged frame has no depth of its own.
+        resolveAvg.uniforms.tAcc.value = acc.texture;
+        resolveAvg.uniforms.invN.value = 1 / n;
+        quad.material = resolveAvg;
+        renderer.setRenderTarget(avg);
+        renderer.render(pass, screen);
+        // One depth render at the final instant.
+        applyPose(pose);
+        renderer.setRenderTarget(seen);
+        renderer.setClearColor(0x06070b, 1);
+        renderer.render(scene, camera);
+        quad.material = gather;
+        renderer.setRenderTarget(null);
+        renderer.render(pass, screen);
+
+        const nearP = new THREE.Vector3(0, 0.5, -12);
+        const farP = new THREE.Vector3(0, 4, -36);
+        const nearD = Math.abs(nearP.clone().applyMatrix4(camera.matrixWorldInverse).z);
+        const farD = Math.abs(farP.clone().applyMatrix4(camera.matrixWorldInverse).z);
+        const act =
+          t < DIVE_FROM ? "high" : t < SKIM_FROM ? "dive" : t < MACRO_FROM ? "skim" : "macro";
+        readout.textContent =
+          `probe-head-b · ${act} · t=${t.toFixed(3)} (order B: average, then blur)\n` +
+          `zoom ×${pose.zoom.toFixed(2)} · roll ${pose.roll.toFixed(2)}° · samples ${n}\n` +
+          `focus ${FOCUS}u · radius ${RADIUS}px · near ${nearD.toFixed(1)}u · far ${farD.toFixed(1)}u`;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-head-b"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

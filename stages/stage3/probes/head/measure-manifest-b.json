@@ -1,0 +1,13 @@
+[
+  {
+    "id": "head-b-dive",
+    "line": "T1.1",
+    "label": "order B: four instants averaged first, one gather on the final instant's depth",
+    "project": "stages/stage3/probes/head",
+    "composition": "index.html",
+    "span": [1.2, 2.4],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  }
+]

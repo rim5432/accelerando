@@ -117,11 +117,17 @@ def parse_claim(claim: str, lines: list[str]) -> dict:
     return hud
 
 
+# The named beats of a slot's own path (stage3/C10, C12): each a state of the one rig, its
+# boundary frames and magnitudes read from the storyboard's camera line, never typed in a layer.
+BEAT_WORDS = ("drop", "push", "dive", "skim", "macro", "rise", "lift", "leave", "hold")
+
+
 def parse_camera(line: str) -> dict:
     """What the camera does in the window, as far as the grammar is built: the head's burst, a
     close-up (the magnification it pushes to), a hold's creep (percent a second) or push (the
-    magnification it reaches), and a slide. The other moves a line names are read by the stage that
-    builds the node."""
+    magnification it reaches), a slide, and the slot's own beat path — each beat a state of the one
+    rig with its boundary frames and magnitudes. The other moves a line names are read by the stage
+    that builds the node."""
     camera = {}
     if re.search(r"\bhead bursts\b", line):
         camera["burst"] = True
@@ -133,6 +139,32 @@ def parse_camera(line: str) -> dict:
         camera["push"] = number(m[1])
     if re.search(r"\bslide\b", line):
         camera["slide"] = True
+    # The station's park point on the screen: x across, y below the centre in film pixels, the
+    # framing that clears the HUD band (K17); a static offset, not a move.
+    if m := re.search(r"aim\s+x\s*([−+-]?\d+(?:\.\d+)?)\s*,?\s*y\s*([−+-]?\d+(?:\.\d+)?)", line):
+        camera["aim"] = {"x": number(m[1]), "y": number(m[2])}
+
+    beats = []
+    for segment in line.split(";"):
+        word = next((w for w in BEAT_WORDS if re.search(rf"\b{w}\b", segment)), None)
+        frames = re.search(r"f(\d+)\s*[–-]\s*(\d+)", segment)
+        if not word or not frames:
+            continue
+        beat = {"name": word, "f0": int(frames.group(1)), "f1": int(frames.group(2))}
+        if m := re.search(r"×\s*(\d+(?:\.\d+)?)(?!\d)", segment):
+            beat["zoom"] = number(m[1])
+        if m := re.search(r"roll\s*([−+\-]\d+(?:\.\d+)?)", segment):
+            beat["roll"] = number(m[1])
+        if m := re.search(r"([−+\-]?\d+(?:\.\d+)?)\s*px/s", segment):
+            beat["vy"] = number(m[1])
+        if m := re.search(r"([−+\-]?\d+(?:\.\d+)?)\s*%/s", segment):
+            beat["pct"] = number(m[1])
+        if m := re.search(r"aim\s+([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
+            beat["aimY"] = number(m[1])
+        beats.append(beat)
+    if beats:
+        beats.sort(key=lambda b: b["f0"])
+        camera["beats"] = beats
     return camera
 
 
@@ -226,6 +258,14 @@ def table() -> dict:
             c = node["change"]
             if not f0 <= c["clear"] < c["clearEnd"] < c["decode"] < c["arrive"] < c["focusEnd"] < node["f1"]:
                 raise SystemExit(f"slot {node['slot']}: its change does not fit its window")
+        for beat in (node.get("camera") or {}).get("beats", []):
+            if not node["f0"] <= beat["f0"] < beat["f1"] <= node["f1"]:
+                raise SystemExit(
+                    f"slot {node['slot']}: beat {beat['name']} f{beat['f0']}–f{beat['f1']} "
+                    f"is outside f{node['f0']}–f{node['f1']}"
+                )
+            if "roll" in beat and beat["name"] != "dive":
+                raise SystemExit(f"slot {node['slot']}: only the dive carries a roll (K15): {beat['name']}")
         f0 = node["f1"]
 
     gates = [{"id": gid, "kind": kind, "f0": nodes[slot]["f1"] - count, "f1": nodes[slot]["f1"]} for gid, kind, slot, count in GATES]

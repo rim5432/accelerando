@@ -144,7 +144,8 @@ and kept under `runtime/snapshots/`.
 - **T1.3** The seek test on the probe: a frame sought alone equals the same frame after its
   neighbours (`stage0/K2`).
 
-**Status.** Open.
+**Status.** Done (`runtime/log.md` · L1): the probe ran before the batch, its cost and its seek
+test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway.
 
 ### T2 · Slot 4 · AlexNet
 
@@ -177,7 +178,8 @@ and kept under `runtime/snapshots/`.
   across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 4. **Comes to:** the cat is
   seen sliced to the bars, and the device performs *classify* on the strip.
 
-**Status.** Open.
+**Status.** Under way — the set (T2.1) and the camera (T2.2) are built (`runtime/log.md` · L2, L4);
+the beam, the copy check and the effects run next.
 
 ### T3 · Slot 5 · AlphaGo
 
@@ -208,7 +210,8 @@ and kept under `runtime/snapshots/`.
   strip across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 5. **Comes to:** stones
   placed and the ring about one group are seen, and the device performs *play* on the strip.
 
-**Status.** Open.
+**Status.** Under way — the set (T3.1) and the camera (T3.2) are built (`runtime/log.md` · L3, L5);
+the beam, the copy check and the effects run next.
 
 ## The act's nodes
 

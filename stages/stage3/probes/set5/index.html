@@ -1,0 +1,173 @@
+<!doctype html>
+<!--
+  Stage 3 probe · slot 5, the AlphaGo node's board (T3.1).
+
+  One composition, 1080 × 1920, 30 fps, 4.000 s. The first 3.200 s are the node's own window,
+  f400–496, mapped to local time 0.000–3.200 s: one object, the film's own board assembly
+  (`film/devices/alphago.js`), placed in the station's frame as the world layer places it, against
+  the film's own sky. What it does across the window is its `play(since)`: the stones are placed one
+  after another, and one black stone lands and the ring blooms from it on the board's plane. The
+  pose over the strip is one function of the instant through the film's camera system; the device
+  carries no state between frames.
+
+  The last 0.800 s are probe-only stand-ins for the skim and macro holds (the slot's own camera path
+  is T3.2's debt, not this probe's): bands at 3.300 skim low across the plane, 3.600 settled at
+  stone height on the ring. The stand-ins pose the camera; the device still draws its own state.
+
+  A probe is served with its own folder as the project root, which is why the copies sit under
+  `film/` and `assets/` here: the film's modules import one another from the server's root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 3 probe · slot 5 board</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-set5"
+      data-start="0"
+      data-duration="4.0"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="sky" width="1080" height="1920"></canvas>
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import "/film/systems/tokens.js";
+      import { FILM, NODES } from "/film/timing.js";
+      import { changeAt } from "/film/systems/change.js";
+      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+      import { makeMaterials } from "/film/systems/materials.js";
+      import { drawSky, makeSky } from "/film/systems/void.js";
+      import { makeAlphaGo } from "/film/devices/alphago.js";
+
+      const STRIP = 3.2; // s the window f400–496 fills
+      const node = NODES.find((n) => n.id === "s05");
+      const HOLD_SINCE = 70; // a late-hold state for the stand-in stills: all placed, ring spread
+
+      const skyCtx = document.getElementById("sky").getContext("2d");
+      const readout = document.getElementById("readout");
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = makeCamera(THREE);
+      const rig = makeCameraSystem(THREE);
+      const sky = makeSky(rig);
+
+      // The device, set so its park point stands on the station where the head arrives, facing as
+      // the station's frame does — the world layer's own placement (film/layers/world.html).
+      const materials = makeMaterials(THREE);
+      const { object, park, play } = makeAlphaGo(THREE, materials);
+      const frame = rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
+      object.quaternion.setFromRotationMatrix(frame.basis);
+      object.position.copy(frame.origin).sub(park.clone().applyQuaternion(object.quaternion));
+      scene.add(object);
+
+      // The board group and the ring, read off the mounted assembly for the probe-only stand-ins.
+      const boardGroup = object.children[0];
+      let ringMesh = null;
+      object.traverse((part) => {
+        if (part.geometry && part.geometry.type === "TorusGeometry") ringMesh = part;
+      });
+      const boardCenter = new THREE.Vector3();
+      const ringPos = new THREE.Vector3();
+
+      // Probe-only camera stands for the skim and macro holds. The slot's own path is T3.2's; these
+      // pose only this probe, close enough to read the stones' scale and the ring's group.
+      function standIn(kind) {
+        boardGroup.getWorldPosition(boardCenter);
+        ringMesh.getWorldPosition(ringPos);
+        const rigPose = rig.poseAt(node.f0 / FILM.fps);
+        const dir = rigPose.position.clone().sub(boardCenter).normalize();
+        const azimuth = new THREE.Vector3(dir.x, 0, dir.z).normalize();
+        const macro = kind === "macro";
+        const dist = macro ? 3.4 : 7.5;
+        const aim = macro ? ringPos : boardCenter;
+        const pos = aim.clone().addScaledVector(azimuth, dist);
+        pos.y = aim.y + (macro ? 0.6 : 1.2);
+        camera.position.copy(pos);
+        camera.up.set(0, 1, 0);
+        camera.lookAt(aim);
+      }
+
+      function renderAt(t) {
+        let tFilm;
+        let since;
+        let act;
+        if (t < STRIP) {
+          tFilm = node.f0 / FILM.fps + t;
+          rig.applyPose(camera, rig.poseAt(tFilm));
+          // The probe carries no beam head: keep its spill off the solids.
+          materials.head.value.set(0, 0, -1000);
+          since = changeAt(node, tFilm).since;
+          act = since < 0 ? "dash" : since < 36 ? "play" : since < 51 ? "ring" : "hold";
+          play(since);
+        } else {
+          tFilm = node.f0 / FILM.fps + STRIP;
+          standIn(t >= 3.5 ? "macro" : "skim");
+          since = HOLD_SINCE;
+          act = t >= 3.5 ? "macro-stand-in" : "skim-stand-in";
+          play(since);
+        }
+        renderer.render(scene, camera);
+        drawSky(skyCtx, sky, tFilm);
+
+        readout.textContent = `probe-set5 · ${act} · t=${t.toFixed(3)} · since=${since.toFixed(1)} f`;
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 4.0 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-set5"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

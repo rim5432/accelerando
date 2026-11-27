@@ -1,0 +1,294 @@
+{
+  "method": "choices.md C29",
+  "hyperframes": "0.9.94",
+  "runs": [
+    {
+      "id": "head-a-dive",
+      "line": "T1.1",
+      "label": "the dive with the one roll, four instants, the per-instant depth gather (order A)",
+      "quality": "draft",
+      "span": [
+        1.2,
+        2.4
+      ],
+      "frames": 36,
+      "run": "warm",
+      "capture_spf": 1.2056,
+      "wall_spf": 1.7223,
+      "wall_s": 62.0,
+      "plan_ms": 3355
+    },
+    {
+      "id": "head-a-dive",
+      "line": "T1.1",
+      "label": "the dive with the one roll, four instants, the per-instant depth gather (order A)",
+      "quality": "draft",
+      "span": [
+        1.2,
+        2.4
+      ],
+      "frames": 36,
+      "run": "a",
+      "capture_spf": 1.144,
+      "wall_spf": 1.6157,
+      "wall_s": 58.17,
+      "plan_ms": 2804
+    },
+    {
+      "id": "head-a-dive",
+      "line": "T1.1",
+      "label": "the dive with the one roll, four instants, the per-instant depth gather (order A)",
+      "quality": "delivery",
+      "span": [
+        1.2,
+        2.4
+      ],
+      "frames": 36,
+      "run": "warm",
+      "capture_spf": 1.135,
+      "wall_spf": 1.5967,
+      "wall_s": 57.48,
+      "plan_ms": 2895
+    },
+    {
+      "id": "head-a-dive",
+      "line": "T1.1",
+      "label": "the dive with the one roll, four instants, the per-instant depth gather (order A)",
+      "quality": "delivery",
+      "span": [
+        1.2,
+        2.4
+      ],
+      "frames": 36,
+      "run": "a",
+      "capture_spf": 1.1728,
+      "wall_spf": 1.6438,
+      "wall_s": 59.18,
+      "plan_ms": 2866
+    },
+    {
+      "id": "head-a-skim",
+      "line": "T1.1",
+      "label": "the low skim over the stones, four instants, the per-instant gather (order A)",
+      "quality": "delivery",
+      "span": [
+        2.4,
+        4.2
+      ],
+      "frames": 54,
+      "run": "a",
+      "capture_spf": 1.1771,
+      "wall_spf": 1.5791,
+      "wall_s": 85.27,
+      "plan_ms": 3003
+    },
+    {
+      "id": "head-a-macro",
+      "line": "T1.1",
+      "label": "the macro still, one instant, the near band soft and the far band sharp",
+      "quality": "delivery",
+      "span": [
+        4.2,
+        6
+      ],
+      "frames": 54,
+      "run": "a",
+      "capture_spf": 0.5006,
+      "wall_spf": 0.8906,
+      "wall_s": 48.09,
+      "plan_ms": 2796
+    },
+    {
+      "id": "head-b-dive",
+      "line": "T1.1",
+      "label": "order B: four instants averaged first, one gather on the final instant's depth",
+      "quality": "delivery",
+      "span": [
+        1.2,
+        2.4
+      ],
+      "frames": 36,
+      "run": "warm",
+      "capture_spf": 0.8373,
+      "wall_spf": 1.3826,
+      "wall_s": 49.78,
+      "plan_ms": 3209
+    },
+    {
+      "id": "head-b-dive",
+      "line": "T1.1",
+      "label": "order B: four instants averaged first, one gather on the final instant's depth",
+      "quality": "delivery",
+      "span": [
+        1.2,
+        2.4
+      ],
+      "frames": 36,
+      "run": "a",
+      "capture_spf": 0.8177,
+      "wall_spf": 1.3323,
+      "wall_s": 47.96,
+      "plan_ms": 3288
+    },
+    {
+      "id": "t2.5-arrive",
+      "line": "T2.5",
+      "label": "slot 4 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive\u2192focusEnd",
+      "quality": "delivery",
+      "span": [
+        10.667,
+        10.933
+      ],
+      "frames": 8,
+      "run": "warm",
+      "capture_spf": 2.2526,
+      "wall_spf": 8.1527,
+      "wall_s": 65.22,
+      "plan_ms": 31998
+    },
+    {
+      "id": "t2.5-arrive",
+      "line": "T2.5",
+      "label": "slot 4 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive\u2192focusEnd",
+      "quality": "delivery",
+      "span": [
+        10.667,
+        10.933
+      ],
+      "frames": 8,
+      "run": "a",
+      "capture_spf": 2.2452,
+      "wall_spf": 8.0389,
+      "wall_s": 64.31,
+      "plan_ms": 29534
+    },
+    {
+      "id": "t2.5-hold-sharp",
+      "line": "T2.5",
+      "label": "slot 4 hold between focusEnd and the lift, no depth gather",
+      "quality": "delivery",
+      "span": [
+        10.933,
+        11.167
+      ],
+      "frames": 7,
+      "run": "a",
+      "capture_spf": 0.6193,
+      "wall_spf": 7.072,
+      "wall_s": 49.5,
+      "plan_ms": 30638
+    },
+    {
+      "id": "t3.5-skim",
+      "line": "T3.5",
+      "label": "slot 5 skim over the stones, near stones soft, board plain and far sharp",
+      "quality": "delivery",
+      "span": [
+        15.167,
+        15.667
+      ],
+      "frames": 15,
+      "run": "a",
+      "capture_spf": 0.3916,
+      "wall_spf": 3.3098,
+      "wall_s": 49.65,
+      "plan_ms": 28854
+    },
+    {
+      "id": "t3.5-macro",
+      "line": "T3.5",
+      "label": "slot 5 macro hold on the ring, near band soft, board plane readable",
+      "quality": "delivery",
+      "span": [
+        15.7,
+        15.9
+      ],
+      "frames": 6,
+      "run": "a",
+      "capture_spf": 0.9825,
+      "wall_spf": 8.367,
+      "wall_s": 50.2,
+      "plan_ms": 28395
+    },
+    {
+      "id": "t3.5-hold-sharp",
+      "line": "T3.5",
+      "label": "slot 5 hold after the drop, no depth gather",
+      "quality": "delivery",
+      "span": [
+        14.233,
+        14.467
+      ],
+      "frames": 7,
+      "run": "a",
+      "capture_spf": 0.7003,
+      "wall_spf": 7.0737,
+      "wall_s": 49.52,
+      "plan_ms": 28850
+    },
+    {
+      "id": "t3.5-arrive",
+      "line": "T3.5",
+      "label": "slot 5 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive\u2192focusEnd",
+      "quality": "delivery",
+      "span": [
+        13.867,
+        14.133
+      ],
+      "frames": 8,
+      "run": "warm",
+      "capture_spf": 2.4885,
+      "wall_spf": 9.8227,
+      "wall_s": 78.58,
+      "plan_ms": 43058
+    },
+    {
+      "id": "t3.5-arrive",
+      "line": "T3.5",
+      "label": "slot 5 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive\u2192focusEnd",
+      "quality": "delivery",
+      "span": [
+        13.867,
+        14.133
+      ],
+      "frames": 8,
+      "run": "a",
+      "capture_spf": 2.4826,
+      "wall_spf": 8.1807,
+      "wall_s": 65.45,
+      "plan_ms": 28557
+    },
+    {
+      "id": "t2.5-lift",
+      "line": "T2.5",
+      "label": "slot 4 lift past the stacked planes, near band soft, far band sharp",
+      "quality": "delivery",
+      "span": [
+        11.2,
+        12.367
+      ],
+      "frames": 35,
+      "run": "warm",
+      "capture_spf": 1.8235,
+      "wall_spf": 5.0781,
+      "wall_s": 177.73,
+      "plan_ms": 43449
+    },
+    {
+      "id": "t2.5-lift",
+      "line": "T2.5",
+      "label": "slot 4 lift past the stacked planes, near band soft, far band sharp",
+      "quality": "delivery",
+      "span": [
+        11.2,
+        12.367
+      ],
+      "frames": 35,
+      "run": "a",
+      "capture_spf": 0.2813,
+      "wall_spf": 5.461,
+      "wall_s": 191.14,
+      "plan_ms": 27776
+    }
+  ]
+}

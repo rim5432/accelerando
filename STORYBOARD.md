@@ -127,7 +127,7 @@ node is the first where a machine beats a person at something people thought was
 - claim: 2012 · "AlexNet" · "15.3% top-5 error against 26.2% for classical."
 - device: halftone cat → feature cubes → class bars, one growing to a bright head
 - verb: classify
-- camera: lift at +384 px/s, then reverse at the node's end; star dots fall with the content
+- camera: crash on the pulse; a lift f336–371 at +700 px/s, zoom ×1.00; the leave counter-state f372–399 at −700 px/s; no roll; park aim x 0, y 110 px
 - joins: arrives from the upper left as the board sweeps out the bottom, leaves in a vertical rain
 - source: Krizhevsky et al., NeurIPS 2012 · https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf · ILSVRC-2012 index, https://image-net.org/challenges/LSVRC/2012/index
 
@@ -144,7 +144,7 @@ it is the news only against what came before.
 - claim: 2016 · "AlphaGo" · "Beats Lee Sedol four to one in Seoul."
 - device: Go board, the ring at move 37
 - verb: play
-- camera: drop; the board rises; a hold, then a slow push; a dive with roll at −24 °/s; a skim across the stones; a rise as the board drops away
+- camera: drop f417–426; hold f427–434; slow push f435–448 to ×1.05 aim +20 px; dive f449–454 to ×1.25 with roll −24 °/s aim +237 px; skim f455–470 to ×1.30 aim +237 px; macro hold f471–477 aim +237 px; rise f478–495 to ×1.00 aim +237 px; park aim x 0, y 0 px
 - joins: arrives out of Frame 4's rain, leaves upward through a rise, rain leaning with the motion
 - source: Google, 2016-03-08 · https://blog.google/technology/ai/alphagos-ultimate-challenge/ · DeepMind, https://deepmind.google/technologies/alphago/
 

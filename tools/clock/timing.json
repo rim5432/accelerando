@@ -122,7 +122,27 @@
     {
       "slot": 4,
       "name": "AlexNet",
-      "camera": null,
+      "camera": {
+        "aim": {
+          "x": 0,
+          "y": 110
+        },
+        "beats": [
+          {
+            "name": "lift",
+            "f0": 336,
+            "f1": 371,
+            "zoom": 1,
+            "vy": 700
+          },
+          {
+            "name": "leave",
+            "f0": 372,
+            "f1": 399,
+            "vy": -700
+          }
+        ]
+      },
       "date": "2012",
       "dateTo": null,
       "dateAt": null,
@@ -147,7 +167,59 @@
     {
       "slot": 5,
       "name": "AlphaGo",
-      "camera": null,
+      "camera": {
+        "aim": {
+          "x": 0,
+          "y": 0
+        },
+        "beats": [
+          {
+            "name": "drop",
+            "f0": 417,
+            "f1": 426
+          },
+          {
+            "name": "hold",
+            "f0": 427,
+            "f1": 434
+          },
+          {
+            "name": "push",
+            "f0": 435,
+            "f1": 448,
+            "zoom": 1.05,
+            "aimY": 20
+          },
+          {
+            "name": "dive",
+            "f0": 449,
+            "f1": 454,
+            "zoom": 1.25,
+            "roll": -24,
+            "aimY": 237
+          },
+          {
+            "name": "skim",
+            "f0": 455,
+            "f1": 470,
+            "zoom": 1.3,
+            "aimY": 237
+          },
+          {
+            "name": "macro",
+            "f0": 471,
+            "f1": 477,
+            "aimY": 237
+          },
+          {
+            "name": "rise",
+            "f0": 478,
+            "f1": 495,
+            "zoom": 1,
+            "aimY": 237
+          }
+        ]
+      },
       "date": "2016",
       "dateTo": null,
       "dateAt": null,

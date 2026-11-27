@@ -1,0 +1,130 @@
+<!doctype html>
+<!--
+  Stage 3 probe · slot 4, AlexNet's device (T2.1).
+
+  One composition, 1080 × 1920, 30 fps, 3.200 s — the node's own window, f304–400, mapped to local
+  time 0.000–3.200 s. One object: the film's own AlexNet assembly (`film/devices/alexnet.js`), placed
+  in the station's frame as the world layer places it, against the film's own sky. What the device
+  does across the window is its `play(since)`: the dot screen settles into the cat, the cube stacks
+  rise in layers, the bars grow, the long one to its head, and at the leave the assembly breaks into
+  vertical streaks. The pose is one function of the instant through the film's camera system; the
+  device carries no state between frames.
+
+  A probe is served with its own folder as the project root, which is why the copies sit under
+  `film/` and `assets/` here: the film's modules import one another from the server's root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 3 probe · slot 4 AlexNet</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-set4"
+      data-start="0"
+      data-duration="3.2"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="sky" width="1080" height="1920"></canvas>
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import "/film/systems/tokens.js";
+      import { FILM, NODES } from "/film/timing.js";
+      import { changeAt } from "/film/systems/change.js";
+      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+      import { makeMaterials } from "/film/systems/materials.js";
+      import { drawSky, makeSky } from "/film/systems/void.js";
+      import { makeAlexNet } from "/film/devices/alexnet.js";
+
+      const DURATION = 3.2;
+      const node = NODES.find((n) => n.id === "s04");
+
+      const skyCtx = document.getElementById("sky").getContext("2d");
+      const readout = document.getElementById("readout");
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = makeCamera(THREE);
+      const rig = makeCameraSystem(THREE);
+      const sky = makeSky(rig);
+
+      // The device, set so its park point stands on the station where the beam arrives, facing as
+      // the station's frame does — the world layer's own placement (film/layers/world.html).
+      const materials = makeMaterials(THREE);
+      const { object, park, play } = makeAlexNet(THREE, materials);
+      const frame = rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
+      object.quaternion.setFromRotationMatrix(frame.basis);
+      object.position.copy(frame.origin).sub(park.clone().applyQuaternion(object.quaternion));
+      scene.add(object);
+
+      function renderAt(t) {
+        const tFilm = node.f0 / FILM.fps + t;
+        const since = changeAt(node, tFilm).since;
+        rig.applyPose(camera, rig.poseAt(tFilm));
+        // The probe carries no beam head: keep its spill off the solids.
+        materials.head.value.set(0, 0, -1000);
+        play(since);
+        renderer.render(scene, camera);
+        drawSky(skyCtx, sky, tFilm);
+
+        const act = since < 0 ? "dash" : since < 52 ? "hold" : "leave";
+        readout.textContent = `probe-set4 · ${act} · t=${t.toFixed(3)} · since=${since.toFixed(1)}`;
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-set4"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

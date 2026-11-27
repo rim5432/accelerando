@@ -9,14 +9,24 @@ import { paramOf } from "./curve.js";
 export const OPEN = 0.43; // of a frame
 const MOST = 8;
 const TIERS = [8, 120]; // px a frame of the world's slide at the station's depth: under the first, one instant; under the second, four; above, eight
+// The exit's smear is the shutter's top tier over its last frames (K8: two to three frames, then
+// dark, never a fade): the leave/rise beat's last frames take MOST regardless of the slide.
+const EXIT_TAIL = 3;
 
 // The instants of a frame, the last the frame itself, and how many there are.
 export function shutterAt(rig, t) {
-  const station = rig.curve.pointAt(paramOf(nodeAtFrame(frameOf(t))));
+  const frame = frameOf(t);
+  const node = nodeAtFrame(frame);
+  const station = rig.curve.pointAt(paramOf(node));
   const was = rig.projectAt(t - 1 / FILM.fps, station);
   const now = rig.projectAt(t, station);
   const slide = was.front && now.front ? Math.hypot(now.x - was.x, now.y - was.y) : Infinity;
-  const samples = slide < TIERS[0] ? 1 : slide < TIERS[1] ? 4 : MOST;
+  let samples = slide < TIERS[0] ? 1 : slide < TIERS[1] ? 4 : MOST;
+  const beats = node?.camera?.beats;
+  if (beats && beats.length) {
+    const last = beats[beats.length - 1];
+    if (frame >= last.f1 - EXIT_TAIL && frame < last.f1) samples = MOST;
+  }
   return {
     samples,
     instants: Array.from({ length: samples }, (_, k) =>
@@ -85,7 +95,7 @@ export function makeShutter(THREE, renderer) {
     warm(render) {
       targets.forEach((target) => {
         renderer.setRenderTarget(target);
-        render();
+        render(target);
       });
       average(
         targets.map((target) => target.texture),
@@ -95,12 +105,12 @@ export function makeShutter(THREE, renderer) {
     draw(instants, render) {
       if (instants.length === 1) {
         renderer.setRenderTarget(null);
-        render(instants[0]);
+        render(instants[0], null);
         return;
       }
       instants.forEach((at, k) => {
         renderer.setRenderTarget(targets[k]);
-        render(at);
+        render(at, targets[k]);
       });
       const last = instants.length - 1;
       average(

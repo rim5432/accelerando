@@ -10,6 +10,7 @@ assets/lib/
 
 # A probe's byte copies of the film's own modules (the same check)
 stages/stage2/probes/handoff/film/
+stages/stage3/probes/*/film/
 
 # What runs produced
 .hyperframes/

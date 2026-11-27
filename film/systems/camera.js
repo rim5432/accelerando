@@ -66,6 +66,39 @@ const ease = (p) => p * p * (3 - 2 * p);
 const within = (p) => ease(Math.min(Math.max(p, 0), 1));
 const out = (p) => 1 - (1 - p) ** 3; // a draw-back: quick out of the crash, settling
 
+// The act's own beats (stage3/C9, C10, C12): states of this same rig after the arrival, each read
+// from the node's table row (`camera.beats`, storyboard camera line → generator → timing.js). The
+// stand geometry below is this module's; the beat frames, magnifications, roll rate and speeds are
+// the table's. No other module writes a camera transform (stage2/K3).
+const LIFT_UP = 4.6; // world units the camera rises with the slot 4 assembly through its lift
+const DROP_UP = 1.6; // units the slot 5 stand settles below the station after its drop
+const DIVE_UP = 2.2; // units the dive carries the camera toward the board's surface
+const SKIM_X = 1.6; // units the aim travels across the stones on the skim
+// Each beat's stand: the rig's own up offset, and the aim's across offset in station units.
+const BEAT_UP = {
+  lift: LIFT_UP,
+  leave: 0,
+  drop: -DROP_UP,
+  hold: -DROP_UP,
+  push: -DROP_UP,
+  dive: -DIVE_UP,
+  skim: -DIVE_UP,
+  macro: -DIVE_UP,
+  rise: 0,
+};
+const BEAT_X = { skim: SKIM_X };
+
+// The dive's one named roll (K15): a triangle inside the dive's own frames — down at the table's
+// rate for the first half, back to level in the second, so no other beat carries a roll.
+function diveRoll(beat, frame) {
+  if (!("roll" in beat)) return 0;
+  const len = beat.f1 - beat.f0;
+  const half = len / 2;
+  const k = frame - beat.f0;
+  if (k < half) return (beat.roll * k) / FILM.fps;
+  return ((beat.roll * half) / FILM.fps) * (1 - (k - half) / (len - half));
+}
+
 const HALF_ANGLE = (LENS.fov * Math.PI) / 360;
 const SKY_STAND = WIDE_LEAST; // the magnification the sky's box is laid out for: wider than any stand before the reveal
 
@@ -95,10 +128,12 @@ export function makeCameraSystem(THREE) {
   const anchor = tangentAngle(paramOf(first)); // the curve's tangent where CROSSING was set
 
   // A node's hold: how far in the camera pushes, and where it looks from the head in pixels of the
-  // picture — the table's close-up or push, on the device's centre where one stands; else the
-  // station's framing. The window before a burst holds close on the head, where the burst finds it.
+  // picture — the table row, the stand geometry from the constants above. The aim's `x`/`y` are the
+  // node's park offset in screen pixels (`y` below the centre): the framing that drops the station
+  // clear of the HUD band (K17), carried in the row's `camera.aim`, not typed in a layer.
   function framing(node) {
     const cam = node.camera ?? {};
+    const aim = cam.aim ?? { x: 0, y: 0 };
     const zoom = cam.close ?? cam.push;
     if (zoom) {
       // The aim's offset keeps the head at one place on the film whatever the magnification, so a
@@ -106,12 +141,49 @@ export function makeCameraSystem(THREE) {
       const focus = FOCUS[node.id];
       return {
         zoom,
-        x: focus?.[0] ?? 0,
-        y: focus ? focus[1] * zoom + CLOSE_AT - FILM.height / 2 : STATION_AIM,
+        x: focus?.[0] ?? aim.x,
+        y: focus ? focus[1] * zoom + CLOSE_AT - FILM.height / 2 : STATION_AIM + aim.y,
       };
     }
     const next = NODES.find((n) => n.slot === node.slot + 1);
-    return next?.camera?.burst ? { zoom: TIGHT, x: 0, y: 0 } : { zoom: 1, x: 0, y: STATION_AIM };
+    return next?.camera?.burst
+      ? { zoom: TIGHT, x: 0, y: 0 }
+      : { zoom: 1, x: aim.x, y: STATION_AIM + aim.y };
+  }
+
+  // The slot's own beat path: each beat an endpoint pose the rig interpolates to, zoom and offsets
+  // from the table row, the stand geometry from the constants above. Before the first beat the rig
+  // holds the station stand; after the last it rests on that beat's endpoint.
+  function beatPose(node, frame) {
+    const beats = node.camera?.beats;
+    if (!beats) return null;
+    let prev = { zoom: 1, x: 0, up: 0, aimY: 0 };
+    for (const b of beats) {
+      if (frame < b.f0) return { name: "stand", ...prev, rollDeg: 0 };
+      // A beat without a zoom token holds the previous endpoint's magnification. The beat's
+      // `aimY` is its own screen-park offset below the stand (K17): the station drops into the
+      // subtitle band as the camera dives and skims, so the low beats carry their own aim down.
+      const end = {
+        zoom: b.zoom ?? prev.zoom,
+        x: BEAT_X[b.name] ?? 0,
+        up: BEAT_UP[b.name] ?? 0,
+        aimY: b.aimY ?? 0,
+      };
+      if (frame < b.f1) {
+        const u = within((frame - b.f0) / (b.f1 - b.f0));
+        return {
+          name: b.name,
+          zoom: prev.zoom + (end.zoom - prev.zoom) * u,
+          x: prev.x + (end.x - prev.x) * u,
+          up: prev.up + (end.up - prev.up) * u,
+          aimY: prev.aimY + (end.aimY - prev.aimY) * u,
+          rollDeg: diveRoll(b, frame),
+        };
+      }
+      prev = end;
+    }
+    const last = beats[beats.length - 1];
+    return { name: last.name, ...prev, rollDeg: 0 };
   }
 
   // What the camera does at an instant: the move's kind, its magnification, and where it looks — so
@@ -172,7 +244,11 @@ export function makeCameraSystem(THREE) {
     const pushed = within((since - REVEAL - BREATH) / pushFor);
     const carried = cam.slide && !beat ? pushed : 0;
     const glided = beat ? within((since - REVEAL - BREATH - pushFor) / beat.frames) : 0;
-    return {
+    // The node's own park aim (table `camera.aim`) rides the station baseline from the reveal; the
+    // pushed term above carries only the close-up's own move onto the device's centre.
+    const aimX = cam.aim?.x ?? 0;
+    const aimY = cam.aim?.y ?? 0;
+    const hold = {
       kind: "hold",
       zoom:
         (Z_CRASH + (1 - Z_CRASH) * drawn) *
@@ -180,15 +256,30 @@ export function makeCameraSystem(THREE) {
         (1 + ((cam.creep ?? 0) / 100) * (Math.max(since - REVEAL - BREATH - held, 0) / FILM.fps)),
       x:
         SWEEP * (1 - drawn) +
-        stand.x * pushed -
+        aimX +
+        (stand.x - aimX) * pushed -
         SLIDE.right * carried -
         (beat?.right ?? 0) * glided,
       y:
         STATION_AIM +
+        aimY +
         (CRASH_AIM - STATION_AIM) * (1 - drawn) +
-        (stand.y - STATION_AIM) * pushed -
+        (stand.y - STATION_AIM - aimY) * pushed -
         SLIDE.up * carried -
         (beat?.up ?? 0) * glided,
+    };
+    // The act's own beats take the station stand over after the arrival: the table's path for slot
+    // 4 (lift, leave) and slot 5 (drop, hold, push, dive, skim, macro, rise). They overlay the
+    // settled stand; the recoil and breath above still play through the crash.
+    const bp = beatPose(node, node.change.arrive + Math.round(since));
+    if (!bp) return hold;
+    return {
+      kind: bp.name,
+      zoom: bp.zoom ?? hold.zoom,
+      x: hold.x + bp.x,
+      y: hold.y + (bp.aimY ?? 0),
+      up: bp.up,
+      rollDeg: bp.rollDeg,
     };
   }
 
@@ -196,21 +287,23 @@ export function makeCameraSystem(THREE) {
   function poseAt(t) {
     const journey = journeyAt(t);
     // The frame's roll turns evenly from the station's tangent to the next's; it does not follow
-    // the head's kick.
+    // the head's kick. A beat may add its own roll — the slot 5 dive's, and no other beat's.
     const turning = journey.from + (journey.s - journey.from) * ease(journey.progress);
     const foot = curve.pointAt(journey.s);
-    const roll = anchor + LEAN * (tangentAngle(turning) - anchor) - CROSSING;
+    const { zoom, x, y, up = 0, rollDeg = 0 } = moveAt(t, journey);
+    const roll =
+      anchor + LEAN * (tangentAngle(turning) - anchor) - CROSSING + (rollDeg * Math.PI) / 180;
     const across = new THREE.Vector3(Math.cos(roll), Math.sin(roll), 0); // the picture's right, in the plane
     const along = new THREE.Vector3(-Math.sin(roll), Math.cos(roll), 0); // the picture's up, in it
-    const { zoom, x, y } = moveAt(t, journey);
     // The aim's offset from the head is in pixels of the film, divided by the magnification, so a
     // point keeps its place on the film while the camera dollies; at a station this is the pose the
-    // stills were agreed in.
+    // stills were agreed in. A beat's up offset carries the whole stand along the picture's up.
     const unit = PIXEL / zoom;
     const target = foot
       .clone()
       .addScaledVector(along, y * unit)
-      .addScaledVector(across, x * unit);
+      .addScaledVector(across, x * unit)
+      .addScaledVector(along, up);
     const view = across
       .clone()
       .multiplyScalar(-DISTANCE * Math.sin(AZIMUTH) * Math.cos(ELEVATION))

@@ -4,13 +4,13 @@ The camera on this act's two stations. The grammar of shot sizes, angles, height
 moves and their bands is stage 1's, cited not restated
 ([`stage1/design/camera.md`](../../stage1/design/camera.md)); the measured rows they rest on
 are this stage's [`evidence.md`](evidence.md), and the set each move serves is
-[`space.md`](space.md). A slot whose ledger row is incomplete admits no camera choice; both
-slots are *designed* — the `camera` field of each row in [`film/timing.js`](../../../film/timing.js)
-is null, and no camera number is ours yet.
+[`space.md`](space.md). Both slots are *designed*: each row's `camera` field in
+[`film/timing.js`](../../../film/timing.js) carries its beat states and park aim as the table's
+tokens, posed by the rig and measured off it.
 
 Read by [`plan.md`](plan.md) · T1.1 (the head probe), T2.2 (Slot 4), T3.2 (Slot 5). Admitted as
-a page by [`choices.md`](choices.md) · C7; the path-curve blocks admitted by C13, the unposed
-paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bound by
+a page by [`choices.md`](choices.md) · C7; the path-curve blocks admitted by C13, C14's two paths
+posed and measured; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bound by
 [`constraints.md`](constraints.md) · K5, K14, K15, K17, K20, K21; the reasons are
 [`rationale.md`](rationale.md) · C7, C9, C10, C13, C14, K14, K15, K17, K20, K21.
 
@@ -21,7 +21,11 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
 - **Angle.** Level, facing the assembly's plane; no high or low angle. The reference reads as
   a frontal hold on the photo with the head waiting below (`readings.md` § 4;
   `scenes.md` row 4).
-- **Height.** At the station's mid-height, on the photo plane.
+- **Height.** The park aims x 0, y +110 px below the station stand (**designed**, the row's
+  `camera.aim` token, carried through the storyboard camera line and the generator; K17, K20).
+  Measured off the rig at the hold (f330): park screen y 1,202.7 px; the long bar's head top lands at
+  742.3 px, 62.3 px below the subtitle band's 680 px bottom — the 60 px clearance K17 keeps over the
+  HUD. The photo plane sits on the stand once the aim lands it.
 - **Lens · distance.** The station stand; first numbers are the open's camera task to settle,
   within the grammar's band (`constraints.md` · K5, K11).
 - **Path and states.**
@@ -33,11 +37,12 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
   - **Leave** (reference f355–357, 11.833–11.900 s): the lift's counter-state at the node's end
     — the path turns back and the assembly leaves upward in the vertical rain, carried out under
     the gap's leave grammar (stage 1 · Camera, Warp between stations). It is not a ninth move.
-- **Speed.** Measured on the reference, evidence only: the lift's content travel and the leave
-  read in the [`evidence.md`](evidence.md) ledger row, with their frame ranges and inlier counts.
-  Our speed is the camera task's to settle; the reference's measured speed is not a number we
-  carry.
-- **Zoom.** Reference lift zoom recorded in the ledger row; ours not set
+- **Speed.** Reference content travel and leave are the [`evidence.md`](evidence.md) ledger row's
+  evidence only, with frame ranges and inlier counts; our lift/leave speeds are the measured rows in
+  *The path curve* below (1,059.9 / 1,373.6 px/s), inside the K11 lift/drop band. The reference's
+  measured speed is not a number we carry.
+- **Zoom.** Reference lift zoom is ledger evidence; ours is ×1.00 on both beats, the table's token,
+  measured ×1.00 → ×1.00 in the beat states below
   (`reference/08_notes/camera.md` § 2 row 3).
 - **Roll.** Reference lift roll, recorded in the ledger row as evidence only; this slot takes no
   named roll (`frame.md` · Motion look, Roll). The one dive roll belongs to slot 5.
@@ -78,6 +83,12 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
     (0.083, 0.997, 0), zoom 2.2, d 7.000 u.
   - hold f352 · end f399: position (125.247, 26.680, 14.716), target (129.313, 24.657, 0), up
     (0.083, 0.997, 0), zoom 1.0, d 15.401 u.
+- **Beat states** (measured off the rig over f336–399; stand geometry this module's, the frame
+  ranges the table's; checked against K5, K11, K15):
+  - **Lift** f336–371: zoom ×1.00 → ×1.00; peak vertical 5.892 u/s = 1,059.9 px/s; 0 %/s; no
+    roll (measured).
+  - **Leave** f372–399: zoom ×1.00; peak vertical 7.637 u/s = 1,373.6 px/s; 0 %/s; no roll
+    (measured).
 - **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset held
   in screen pixels; the track follows the head along the curve through the dash law; the draw-back
   eases cubic-out and the push smoothstep (rig, stage 1 `camera.md` · *The easing, and where it
@@ -103,17 +114,22 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
 - **Measured, computed, designed.** The reference side is screen only
   ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f312–354, ok 32/43;
   [`evidence.md`](evidence.md) · Slot 4): a 3-D reference path is not recoverable. The poses, d,
-  κ_c, arc and parallax above are computed from the rig. Our lift and leave are **designed**:
-  `timing.js` s04 `camera` is null, the rig's poses here are the module's current stand-in, and
-  the slot's own path is the open camera task's to pose — a debt owned by C14, bound by K21.
+  κ_c, arc and parallax above are computed from the rig. The lift and leave are **designed**: their
+  frame ranges and the ×1.00 zoom are the table's camera tokens (`timing.js` s04 `camera.beats`), the
+  rig's stand geometry is this module's, and the per-beat speeds and roll above are **measured**
+  off that rig. The two-beat path is now posed by the rig's `beatPose`/`poseAt` and measured off it;
+  what remains this module's is the stage-1 stand geometry (station stand, dolly law, lean) — not an
+  unposed path. C14's slot 4 pose debt is paid; no path debt is open (K21). The park aim x 0,
+  y +110 px is a **designed** table token (`camera.aim`); its resulting park and bar-top screen y are
+  **measured** off the rig.
 - **What the set pays for.** The Volume family affords a lift or a drop past the stack: three
   planes stacked in depth are separated only by vertical travel, so the path's vertical term
   follows the layers ([`space.md`](space.md) · Slot 4; stage 1 `camera.md` · *What each family's
   path is*).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 4. Proof: [`evidence.md`](evidence.md)
   · Slot 4. Rig: stage 1 `camera.md` · *The rig*. Decided by C9, C12, admitted as a block by C13;
-  the unposed path owed to C14; bound by K14, K15, K21; reasons: [`rationale.md`](rationale.md) ·
-  C9, C12, C13, C14, K21.
+  C14's slot 4 path posed and measured; bound by K14, K15, K17, K20, K21; reasons:
+  [`rationale.md`](rationale.md) · C9, C12, C13, C14, K21.
 
 ## Slot 5 · AlphaGo, 2016 · designed — T3.2 · C10, K14, K15, K17
 
@@ -123,8 +139,19 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
 - **Angle.** Oblique, from just above the board, through the hold and push; the dive lowers
   to the stones' level; the skim is a grazing angle on the plane; the macro hold stays at
   stone height; the rise tips away back toward an oblique view.
-- **Height.** Low above the rim at the hold, stone level through the skim and macro hold,
-  lifting with the rise.
+- **Height.** Low above the rim at the hold, stone level through the skim and macro hold, lifting with
+  the rise. The stand park aims x 0, y 0 px (**designed**, the row's `camera.aim` token: the station
+  stand itself, no extra re-aim; K17, K20). The low beats carry their own per-beat aim down
+  (**designed**, each beat's `aimY` token in screen px below the stand, carried through the
+  storyboard camera line and the generator; K17, K20): drop 0, hold 0, push +20, dive +237,
+  skim +237, macro +237, rise +237. The station rises into the subtitle band as the camera drops and
+  skims; the beat aim keeps the head clear of it. Measured off the rig: hold/push park screen y
+  805.6 px, the far rim 927.1 px — 247.1 px below the subtitle band's 680 px bottom. Head-centre
+  minima per beat: drop 817.1 @f425, hold 805.6 @f428, push 805.6 @f435, dive 811.3 @f449,
+  skim 816.4 @f469, macro 816.1 @f476, rise 816.1 @f478. Over f304–496 the global head-centre
+  minimum is **805.6 px @f428** (the hold, which carries no beat aim); the worst glow radius is
+  ≈ 65.8 px at zoom 1.30 (56 px station radius × √zoom × light factor), so its top edge lands
+  ≈ 750 px, below the subtitle band's 732 px bottom.
 - **Lens · distance.** The macro stand at the skim; first numbers are the open's camera task
   to settle (`constraints.md` · K5, K11).
 - **Path and states.** Measured on the reference, state boundaries in frames; the measured row
@@ -140,11 +167,11 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
   - **Hold** (f432–441, 14.400–14.700 s): settled on the ring at the chosen stone.
   - **Rise** (f442–480, 14.733–16.000 s): the board drops below the frame as the camera
     lifts, against the stars.
-- **Speed.** Reference means per state, evidence only, with their frame ranges and inlier
-  counts, are in the [`evidence.md`](evidence.md) ledger row and its state-boundary table. Our
-  speeds are the camera task's to settle; none is carried as ours.
-- **Zoom.** Reference zooms per state recorded in the ledger row; ours not set
-  (`reference/08_notes/camera.md` § 2 row 4).
+- **Speed.** Reference means per state, with frame ranges and inlier counts, are the
+  [`evidence.md`](evidence.md) ledger row's evidence only; our seven-beat speeds and zoom rates are
+  the measured rows in *The path curve* below, checked against the K11 bands.
+- **Zoom.** Reference zooms per state are ledger evidence; ours are the table's beat zoom tokens,
+  measured in the beat states below (`reference/08_notes/camera.md` § 2 row 4).
 - **Roll.** The dive carries the one roll the look names this side of the film; the other beats
   stay roll-free. Reference roll per state is recorded in the ledger row
   (`frame.md` · Motion look, Roll). The dive roll is kept as the named exception.
@@ -185,6 +212,22 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
     (0.029, 1.000, 0), zoom 2.2, d 7.000 u.
   - hold f448 · end f495: position (133.441, 47.238, 14.716), target (137.611, 45.441, 0), up
     (0.029, 1.000, 0), zoom 1.0, d 15.401 u.
+- **Beat states** (measured off the rig over f417–495; stand geometry this module's, the frame
+  ranges, zoom/roll and per-beat aimY tokens the table's; checked against K5, K11, K15):
+  - **Drop** f417–426: aimY 0; zoom ×1.00; peak vertical 9.072 u/s = 1,631.9 px/s; 0 %/s; no roll
+    (measured).
+  - **Hold** f427–434: aimY 0; still, 1.6 px/s; zoom ×1.00 (measured).
+  - **Push** f435–448: aimY +20 px; zoom ×1.00 → ×1.049; 16.9 %/s; vertical 75.2 px/s; no roll
+    (measured).
+  - **Dive** f449–454: aimY +237 px; zoom ×1.05 → ×1.25 (×1.229 at the last inside frame);
+    158.51 %/s; vertical 1,679.6 px/s; the one roll: max 1.6°, peak 24 °/s, 4 nonzero frames, on
+    the dive only (measured).
+  - **Skim** f455–470: aimY +237 px; zoom ×1.25 → ×1.299; 11.77 %/s; vertical 52.8 px/s; no roll
+    (measured).
+  - **Macro hold** f471–477: aimY +237 px; zoom ×1.30; still, 0.3 px/s; 0 %/s; no roll (measured).
+  - **Rise** f478–495: aimY +237 px; zoom ×1.30 → ×1.00; 68.81 %/s contraction; vertical
+    1,716.5 px/s; no roll (measured). The aim is a static per-beat offset: it moves the park point
+    down the screen but no frame-to-frame speed, so the K11 bands above are unchanged by it.
 - **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset held
   in screen pixels; the track follows the head along the curve through the dash law; the draw-back
   eases cubic-out and the push smoothstep (rig, stage 1 `camera.md` · *The easing, and where it
@@ -210,14 +253,20 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
 - **Measured, computed, designed.** The reference side is screen only — drop f357–378 ok 4/22,
   dive f402–407 ok 6/6, skim f408–431 ok 3/24, macro hold f432–441 ok 10/10
   ([`evidence.md`](evidence.md) · Slot 5): a 3-D reference path is not recoverable. The poses, d,
-  κ_c, arc and parallax above are computed from the rig. Our five-beat path — drop, hold, slow
-  push, dive with the one named roll, skim, macro hold, rise — is **designed**: `timing.js` s05
-  `camera` is null, the rig's poses here are the module's current stand-in, and the slot's own
-  path is the open camera task's to pose — a debt owned by C14, bound by K21.
+  κ_c, arc and parallax above are computed from the rig. The seven-beat path — drop, hold, slow
+  push, dive with the one named roll, skim, macro hold, rise — is **designed**: its frame ranges,
+  zoom tokens, the −24 °/s roll and the per-beat aimY offsets are the table's (`timing.js` s05
+  `camera.beats`), the rig's stand geometry is this module's, and the per-beat speeds, zoom ranges,
+  roll and head-centre minima above are **measured** off that rig. The seven-beat path is now posed
+  by the rig's `beatPose`/`poseAt` and measured off it; what remains this module's is the stage-1
+  stand geometry (station stand, dolly law, lean) — not an unposed path. C14's slot 5 pose debt is
+  paid; no path debt is open (K21). The stand park aim x 0, y 0 px and the beat aimY rows are
+  **designed** table tokens (`camera.aim`, `beats[].aimY`); their resulting park, rim and head screen
+  y are **measured** off the rig.
 - **What the set pays for.** A board with a rim affords a push along the normal to the rim, then a
   slide in the plane; the pieces give the macro scale, so the low skim reads the stones as bodies
   ([`space.md`](space.md) · Slot 5; stage 1 `camera.md` · *What each family's path is*).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 5. Proof: [`evidence.md`](evidence.md)
-  · Slot 5. Rig: stage 1 `camera.md` · *The rig*. Decided by C10, admitted as a block by C13; the
-  unposed path owed to C14; bound by K6, K14, K15, K17, K21; reasons:
+  · Slot 5. Rig: stage 1 `camera.md` · *The rig*. Decided by C10, admitted as a block by C13; C14's
+  slot 5 path posed and measured; bound by K6, K14, K15, K17, K20, K21; reasons:
   [`rationale.md`](rationale.md) · C10, C13, C14, K21.
