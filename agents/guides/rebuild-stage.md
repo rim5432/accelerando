@@ -7,27 +7,31 @@
 ## Orientation
 
 - Two tracks; **you are on the rebuild track**, and the rebuild is built in stages. More than one
-  may be open, and every task belongs to one. The system is in
+  may be building, and every task belongs to one. The system is in
   [`stages/roadmap.md`](../../stages/roadmap.md). This guide is how one task lives in it.
-- **The open stages** are every stage whose `design/plan.md` does not say *Not open*. A rebuild
-  task is a line of a task in the plan of the stage that names it.
-- **Nothing outside the stages that are open is built.** If the ask is the work of a later stage,
-  name the stage it belongs to and stop: it goes into that stage's plan when it opens, or it is a
-  debt in the stage's `design/choices.md`.
+- **A plan stays open; its policy sheet says what is building.** Where a stage carries
+  `design/policy.md`, read it before the plan: its `Plan` column admits the task, and its line says
+  what is sealed, open, frozen or out. A rebuild task is a line of a task the policy admits. Where
+  a stage has no policy sheet, its plan's *Open* / *Not open* line is the only state.
+- **Nothing outside a scope the policy admits is built.** If the ask is the work of a later stage,
+  name the stage it belongs to and stop: it goes into that stage's plan when its period admits it,
+  or it is a debt in the stage's `design/choices.md`.
 - **The code goes to `film/`, the record to the stage.** A task's composition, module or table is
   written under `film/`; its records and probes stay in its stage's folder. A
   composition under a stage folder is a probe and never ships.
-- **Records and design pages are two kinds of writing.** The records are `plan.md`,
-  `constraints.md`, `choices.md`, `rationale.md` and `runtime/log.md`; the design pages are
-  `space.md`, `camera.md`, `evidence.md`, `aesthetic.md` and `content.md`. A page reads and decides
-  nothing: a decision it names is a row of `choices.md`, a thing it needs true is a row of
-  `constraints.md`, and a reason is a row of `rationale.md`. Cite a page where its reading is
-  needed: `choices.md` for the decision that admitted it, `rationale.md` for the depth behind a
-  choice, by link. A `K` row is technical — a command, a path, its check and where a value lives —
-  not what the look means. Editing a page settles no question, measures nothing into the record
-  and stands in for no log row.
-- **Nothing is frozen, and nothing moves without a record.** A constraint that the work shows
-  wrong is changed, and the change is written down as this guide says.
+- **Records, design pages and a policy sheet are three kinds of writing.** The records are
+  `plan.md`, `constraints.md`, `choices.md`, `rationale.md` and `runtime/log.md`; the design pages
+  are `space.md`, `camera.md`, `evidence.md`, `aesthetic.md` and `content.md`; `design/policy.md`
+  is the period's macro line, not a page and not a constraint. A page reads and decides nothing: a
+  decision it names is a row of `choices.md`, a thing it needs true is a row of `constraints.md`,
+  and a reason is a row of `rationale.md`. Cite a page where its reading is needed: `choices.md`
+  for the decision that admitted it, `rationale.md` for the depth behind a choice, by link. A `K`
+  row is technical — a command, a path, its check and where a value lives — not what the look
+  means. Editing a page settles no question, measures nothing into the record and stands in for no
+  log row. Editing a policy sheet is a period row, not a task.
+- **Nothing is frozen but a policy line, and nothing moves without a record.** A scope the policy
+  seals reopens only by a new period row. A constraint that the work shows wrong is changed, and
+  the change is written down as this guide says.
 - **Two accountabilities.** The stage records answer for the quality of the build. The film's
   design answers through HyperFrames' design files at the root (`BRIEF.md`, `STORYBOARD.md`,
   `frame.md`), which this task reads and may write, as the guide of its kind says.

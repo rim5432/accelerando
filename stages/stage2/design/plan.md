@@ -26,7 +26,7 @@
 > Deep Blue's marks a bloom, and slot 3's hold split into two beats — the push lands, then the camera
 > glides. The slice was rendered again (L25); the whole film is L24's build, not this one.
 
-> **Closed (2026-11-27, on the person's word).** The production *is* `film/`: the six systems, the
+> **Build finished (2026-11-27); the plan stays open.** The production *is* `film/`: the six systems, the
 > two devices and the five layers this stage built are the film's own code, and nothing of the stage
 > is left standing in a bench. The last pass put the camera inside the play (`C84`), the win on the
 > frame it happens (`C88`), the head's line left cooling behind the dot (`C89`), and stage 9's
@@ -37,6 +37,9 @@
 > use: the later stages are building on it. Stage 3 is the container now.
 
 > **The one question.** Does the grammar hold?
+
+> **The plan stays open.** The policy line seals T1–T14, opens C42, and freezes the later acts.
+> No stage close; a new build task is a period row, not a task.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).

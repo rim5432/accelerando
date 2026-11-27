@@ -1,12 +1,15 @@
 # Stage 1 · Design — our film, and the order it is built in
 
-> Open — deliverables, no code, and one standing reading of the code (C80). It opens on the
+> Open — permanent; deliverables, no code, and one standing reading of the code (C80). It opens on the
 > person's instruction of 2026-11-26 while stage 0's gate was still closing ([`choices.md`](choices.md) · C5): under `stage0/C59` it writes its own
 > `design/`, the root `BRIEF.md`, `STORYBOARD.md` and `frame.md`, the table in
 > [`roadmap.md`](../../roadmap.md), and the plans of stages 2 to 6 — and no code, no stage 0 row.
 > Its claims, clock and look are frozen; the files that carry them are written (T9, T10).
 
 > **The one question.** What is our film, and why?
+
+> **The plan stays open.** The policy line seals T1–T11; the code reading is its only open scope.
+> A new design task is a period row, not a task.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
@@ -290,3 +293,4 @@ ours.
 **Status.** Done — the gate package is assembled at [`gate-index.md`](../runtime/gate-index.md);
 the record is the reading, and the film is green-lit. No separate sign-off is required (C38,
 C47); stage 2 opened on 2026-11-26 ([`../../stage2/design/choices.md`](../../stage2/design/choices.md) · C8).
+

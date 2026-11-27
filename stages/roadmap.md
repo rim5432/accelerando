@@ -11,7 +11,7 @@ Eleven stages. Eight stand whatever our film's acts are: the stack, the design, 
 frame, the seams, polish, sound, and lock and delivery. One stands to each act of our film, and
 our film has three ([`stage1/design/choices.md`](stage1/design/choices.md) · C6). Each stage's design is in its own `design/plan.md`:
 its object, what *done* means, and its tasks cut to lines
-([`stage0/design/choices.md`](stage0/design/choices.md) · C11). A stage that is not open carries its
+([`stage0/design/choices.md`](stage0/design/choices.md) · C11). A stage that is not building carries its
 design there and says so.
 
 What the order was cut by. Three things in the film decided it
@@ -159,15 +159,16 @@ its record; what it builds is written into `film/` while it is open.
 
 | In the stage folder | What it holds |
 |---|---|
-| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why; and, where a stage carries them, the four explanatory pages `space.md` (the set), `camera.md` (the camera and its path block), `evidence.md` (the correspondence ledger) and `aesthetic.md` (the expression reading), plus `content.md` (the content register) — none of which decide anything |
+| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why; and, where a stage carries them, the four explanatory pages `space.md` (the set), `camera.md` (the camera and its path block), `evidence.md` (the correspondence ledger) and `aesthetic.md` (the expression reading), plus `content.md` (the content register) — none of which decide anything; and, where a period is worth labelling, `policy.md` — the macro line, not a page and not a constraint |
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
 | `snapshots/` | The stage's own snapshot scripts and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
 
 The root composition, `index.html`, mounts `film/layers/…` by path and reads `film/timing.js`; no
-path it mounts carries a stage number. A stage owns the work in its window, not the files: while it
-is open it writes `film/`, and when it closes no file of `film/` belongs to it — changing one does
-not reopen it. The task names the file it produces, under `film/`.
+path it mounts carries a stage number. A stage owns the work in its window, not the files: while
+its build scope is open it writes `film/`, and when that build has finished no file of `film/`
+belongs to it; a sealed scope is not reopened without a new period row. The task names the file it
+produces, under `film/`.
 
 **Before a stage opens**, its `design/` holds what is settled, and only that
 ([`stage0/design/choices.md`](stage0/design/choices.md) · C16): in the `plan.md` its object, its
@@ -222,6 +223,11 @@ the three: the probe it sets is the ground the grammar stands on. Stages 7 to 10
 carry no page of their own (stage1 · C57). Each stage's pages are admitted by
 its own `system` row and bound by its own `K` rows; those stages have not opened, so their pages are
 written but not yet read by a build.
+
+A stage may also carry a policy sheet, `design/policy.md`, where a period is worth labelling. It is
+not a page and not a constraint: it compresses an open plan, gives each scope a status — sealed,
+open, frozen or out — and ties it to a `Plan` task range. It is entered from the plan header,
+admitted by a `system` row; no `K` row binds it. Only stage 1 and stage 2 carry one today.
 
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
 

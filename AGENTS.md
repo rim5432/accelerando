@@ -40,10 +40,12 @@ reference film's length and frame rate, taken from its capture
 ([`reference/00_source/probe.json`](reference/00_source/probe.json)), which is 480 × 852. A departure
 from them is a decision, and is written down as one.
 
-**State of the build.** Read the open stage, not this page: [`stages/roadmap.md`](stages/roadmap.md)
-gives the order, and the first stage whose `design/plan.md` does not say *Not open* is the one in
-progress — its `plan.md` says what it builds, its `runtime/log.md` what is done. The root
-composition is at the target format; what it mounts is what exists.
+**State of the build.** Read the stage's policy sheet first, not this page:
+[`stages/roadmap.md`](stages/roadmap.md) gives the order. A plan stays open; its policy sheet says
+which scope is in, sealed, frozen or out, and the stage with an open scope is the one in progress.
+Its `plan.md` says what it builds, its `runtime/log.md` what is done. Where a stage carries no policy
+sheet, its plan's *Open* / *Not open* line is the only state it has. The root composition is at the
+target format; what it mounts is what exists.
 
 **Language.** Everything authored in this repository is written in English: documents, comments,
 file names. The reference's own on-screen strings are quoted data.
@@ -56,7 +58,7 @@ file names. The reference's own on-screen strings are quoted data.
 | [`agents/guides/`](agents/guides/README.md) | A reading guide per kind of task. Open one when the task matches. |
 | [`agents/seats/`](agents/seats/) | A handbook per area of work. Optional: open one only when about to work in its area. |
 | [`film/`](film/) | The film itself: what the root mounts and what ships — `layers/` (the five compositions), `systems/` (the modules a layer draws from), `devices/` (one module to a node), `timing.js` (the one table), `audio/` — the soundtrack's Csound orchestra now, the bed once it is real. A path the film ships through never carries a stage number. |
-| [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run. Its `design/` may also carry the object pages — `space.md` (the set), `camera.md` (the camera over it) and `evidence.md` (the ledger against the original, one row per node) — and `aesthetic.md` (the expression reading) and `content.md` (the content register): design pages that decide nothing — the records still hold the decisions, the bindings and the reasons, and no page carries another's. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
+| [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run — and, where it carries one, `design/policy.md`, the period's line. Its `design/` may also carry the object pages — `space.md` (the set), `camera.md` (the camera over it) and `evidence.md` (the ledger against the original, one row per node) — and `aesthetic.md` (the expression reading) and `content.md` (the content register): design pages that decide nothing — the records still hold the decisions, the bindings and the reasons, and no page carries another's. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
 | `index.html`, `meta.json`, `assets/` | The root composition, which mounts `film/` in the stack's order; the project's metadata; the media the film and its probes use. `compositions/` is the registry's block path and stays empty unless a block is installed. |
 | `tools/` | What builds and guards, not what a stage owns: the environment helpers, `stage_check.py`, and `clock/` — the table's generator and its two checks. |
 | `eslint.config.js`, `stylelint.config.js`, `.prettierrc.json` | How the code is checked and laid out. `npm run lint` runs them. |
@@ -72,9 +74,10 @@ film is, `stages/` is what the build did.
   that take a run (a snapshot script, a measurement harness). A composition under `stages/` is a
   probe — of a capability, a hard move, a gate package — built to be looked at and kept as
   evidence. It is not a version of the film, and nothing is promoted out of it.
-- **Ownership is by window, not by path.** The open stage writes `film/`; a change there is charged
-  to its `choices.md` and `runtime/log.md` as any build change is. A closed stage owns no file in
-  `film/` and is never reopened to edit one — its records say what it built, and `git` says when.
+- **Ownership is by window, not by path.** The stage with an open build scope writes `film/`; a
+  change there is charged to its `choices.md` and `runtime/log.md` as any build change is. A stage
+  whose build has finished owns no file in `film/`; its policy sheet seals that scope, and reopening
+  it takes a new period row — its records say what it built, and `git` says when.
 
 **Now.** The split has landed, as stage 2's `C20`: the five compositions stand in `film/layers/`,
 the six systems in `film/systems/`, the one table in `film/timing.js`, and its generator and two
@@ -94,18 +97,27 @@ reading. What is not yet known about the original is listed in
 
 **Reading the stages.** Open [`stages/roadmap.md`](stages/roadmap.md) for the order of the stages,
 how a stage is cut, and which document holds which record. Then the stage you are working in:
-every stage whose `design/plan.md` does not say *Not open* is open, and more than one may be. A
-task belongs to the stage whose plan names it. Stages are growable: an open stage may gain tasks
-as the work shows them necessary, and closing is a record call — *done means* holds and the
-constraints pass — not the absence of new lines. No separate sign-off is required. Its `plan.md`
-says what is in progress, and its
-`design/constraints.md` what it is under. Its object pages say the rest: `design/space.md` what its
-nodes stand in, `design/camera.md` how the camera moves over them and why the set affords it, and
+read its `design/policy.md` first, where it carries one — its `Plan` column admits the tasks, and
+its line says what is sealed, open, frozen or out. Every plan stays open; a plan's *Open* /
+*Not open* line is only a fallback for a stage with no policy sheet. A task belongs to the stage
+whose policy admits it. Stages are growable, but growth is a period row, not a plan reopening:
+an open scope may gain a task, and a sealed scope needs a new period row and its rationale. A
+build finishing is not a plan close — *done means* holds, the constraints pass, and no separate
+sign-off is required. Its `plan.md` says what is in progress, and its `design/constraints.md` what
+it is under. Its object pages say the rest: `design/space.md` what its nodes stand in,
+`design/camera.md` how the camera moves over them and why the set affords it, and
 `design/evidence.md` whether each node matches the original, frame by frame. For one
 task, [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) is the must-read: where
 the task comes from, how it is worked and checked, where each record goes, and how it is
-committed. Nothing is frozen, but a change is recorded, and `python tools/stage_check.py` says
-whether the pending change carries its records.
+committed. Nothing is frozen but a policy line, and a change is recorded; `python
+tools/stage_check.py` says whether the pending change carries its records.
+
+**Policy.** A `design/policy.md` is a policy sheet, not a page and not a constraint: it explains
+nothing, it compresses an open plan for a period, and it points to the rows that decide. It owns
+the macro line — what is sealed, open, frozen or out — and the `Plan` admission that ties each
+scope to a task range. It is entered from the plan header, admitted by a `system` row; no `K` row
+binds it. It is read before the plan. Only stage 1 and stage 2 carry one today; a stage without
+one keeps the older *Open* / *Not open* plan line until it has a period worth labelling.
 
 **Two kinds of task.** *What does the original do?* is reference work. It is answered from the
 evidence and written into the reference's script, timeline and notes. *What should our film do?* is

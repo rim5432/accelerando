@@ -34,7 +34,7 @@ do its own files at the root: `STORYBOARD.md`, `frame.md`, `BRIEF.md`. Then:
   guessed.
 
 The rebuild track advances in stages, in the order of
-[`stages/`](../stages/roadmap.md). The stages that are open have their `plan.md` say what is in
+[`stages/`](../stages/roadmap.md). A plan stays open; its policy sheet says which scope is in
 progress. Each stage writes two kinds of page, and the difference between them is what keeps a
 moving build readable.
 
@@ -57,7 +57,13 @@ line reaches is an orphan. The content register is a page of state, not of expla
 reached from the plan's header, by the row that admits it (`stage1` · C52, C79). `choices.md` records the
 decision that put a page there, and `rationale.md` cites it for the reading behind a choice, by
 link; no other record restates what the page says. A page is a reading, not a result: a stage that
-is not open carries its pages written, not yet read by a build.
+is not building carries its pages written, not yet read by a build.
+
+**Its policy sheet** — `design/policy.md`, where the stage carries one. It is neither a record nor
+a page: it explains nothing, it compresses an open plan for a period, and it gives each scope a
+status — sealed, open, frozen or out — with a `Plan` task range and the `C`/`K` rows that decide.
+It is entered from the plan header and admitted by a `system` row; no `K` row binds it. Read it
+before the plan. Only stage 1 and stage 2 carry one today.
 
 A stage says what is built, when and under which constraints; a guide says how to do one kind of
 task. A task in a content stage's plan names the guide it follows. The stage records are answerable
@@ -116,6 +122,9 @@ files.
 - **A design page** — `space.md`, `camera.md`, `evidence.md`, `aesthetic.md` or `content.md`: a
   reading carried beside the records, admitted by the plan's *Design pages* table, cited for depth
   from `rationale.md` by link, and deciding nothing (`stage1` · K17).
+- **A policy sheet** — `design/policy.md`, where the stage carries one: the period's macro line,
+  not a page and not a constraint. It compresses an open plan and admits a `Plan` range; it is read
+  from the plan header, not the *Design pages* table.
 - **Our files** — `BRIEF.md`, `STORYBOARD.md` and `frame.md` at the root, with `compositions/` and
   `assets/`: our film. The three documents are HyperFrames' design files at execution depth: they
   answer to its design requirements, may name the stage and the task that build each part, and
