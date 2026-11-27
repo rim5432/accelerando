@@ -44,6 +44,10 @@ Four kinds of reading, in this order. Each says when you have read enough.
 - Its stage's `design/constraints.md`: what the task is under — the film's definition in
   [`AGENTS.md`](../../AGENTS.md), what the earlier stages handed on (written `stage0/K3`), and
   this stage's own rows.
+- Its stage's `design/space.md`, `design/camera.md` and `design/evidence.md`, where they exist: what
+  the task's node stands in, how the camera moves over it and why the set affords that move, and the
+  ledger row that proves the node corresponds to the original. A number is read there and not
+  restated; a node whose ledger row is incomplete has no camera to build.
 - Its stage's `design/aesthetic.md`, where one exists: the look and expression this task's lines
   execute. It reads the records and decides nothing; a decision it names is a row of `choices.md`.
 

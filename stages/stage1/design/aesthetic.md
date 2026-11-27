@@ -135,7 +135,8 @@ they are steps that remove the picture, and the film's argument is what survives
 ### The panel — slot 8
 
 The first flat UI; the only screen; the head becomes a cursor; the question "Why is this happening
-so fast?" is typed; the panel scales in; the hold is ×1.07; the panel drops out. The look becomes
+so fast?" is typed; the panel scales in; the hold is the slow push [`camera.md` · Slot 8](camera.md)
+names; the panel drops out. The look becomes
 the object the audience owns; the red head is inside the interface, not over it. The arc's first
 hinge: from looking to using.
 
@@ -148,8 +149,9 @@ blank.
 
 ### The line — slot 20
 
-The curve edge-on, turning face-on; the pull-back ×75; the labels 1950 · 1970 · 1990 · 2010 · 2026;
-the HUD leaves in the first 21 frames; the 2 s dead hold; no head. The line is the only object
+The curve edge-on, turning face-on; the pull-back to the whole curve
+([`camera.md` · *The arc*](camera.md)); the labels 1950 · 1970 · 1990 · 2010 · 2026; the HUD leaves in
+the first 21 frames; the 2 s dead hold; no head. The line is the only object
 without a device; the film's thesis is the shape of the journey; the island returns. The arc's
 third hinge: from blank to line.
 

@@ -9,7 +9,8 @@
 > **The one question.** What is our film, and why?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Aesthetic arc: [`aesthetic.md`](aesthetic.md). Content register: [`content.md`](content.md). Results:
+Why: [`rationale.md`](rationale.md). Aesthetic arc: [`aesthetic.md`](aesthetic.md). Content register: [`content.md`](content.md).
+Set: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Results:
 [`log.md`](../runtime/log.md).
 
 ## Its object
@@ -141,10 +142,34 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 - The difficulty of each of our scenes is written where its stage will read it: in the plan of the
   stage that proves it.
 - The *hands on* rows of `constraints.md` are confirmed, corrected or added to.
+- The grammar stands and is used: every reproduction stage's `space.md`, `camera.md` and
+  `evidence.md` cite [`space.md`](space.md) and [`camera.md`](camera.md) for a move's band, and no
+  set dimension or camera magnitude appears in that stage's `aesthetic.md` or `plan.md`
+  ([`constraints.md`](constraints.md) · K15, K16).
 - The design stands as the film's own; the record is the green light, and no separate sign-off is
   required (C47).
 
+## Staging and camera
+
+The arc has no per-node ledger of its own: its nodes are the reproduction stages'. What it owns is
+the grammar every stage's pages are written to, and the arc-level claims those pages are held to.
+
+- **The set grammar** — [`space.md`](space.md): six families (flat station, board with a rim,
+  volume, interior, world, paper, void), what each is made of, the three depth bands and the overlay,
+  support · ground · void, entrance and exit, the set rhymes, and what the space refuses.
+- **The camera grammar** — [`camera.md`](camera.md): the set → move → why table, the eight moves as
+  our bands, the ×1.4 limit inside a node, the eight rules applied or bent, the anchors (HUD fixed,
+  head parked), the transition kinds, and the arc as the camera tells it.
+- **Per stage, not here** — each reproduction stage writes its own nodes into `space.md`,
+  `camera.md` and `evidence.md`, in that order, and its `aesthetic.md` reads what the three make
+  visible. Stage 2 for slots 2–3, stage 3 for 4–5, stage 4 for 6–10, stage 5 for 11–18, stage 6 for
+  0, 1, 19–21 — the twenty-two nodes no page of this stage may speak for.
+- **Stage 0 is ground** and carries none of the three: its probe sets the near/far, the focus and the
+  gather the grammar stands on.
+
 ## Tasks, in order
+
+
 
 Cut at the open. Their order is the order of *What it decided*
 ([`choices.md`](choices.md) · C3): the claims first, the clock, camera, look and sound for them,

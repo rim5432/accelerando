@@ -56,7 +56,7 @@ file names. The reference's own on-screen strings are quoted data.
 | [`agents/guides/`](agents/guides/README.md) | A reading guide per kind of task. Open one when the task matches. |
 | [`agents/seats/`](agents/seats/) | A handbook per area of work. Optional: open one only when about to work in its area. |
 | [`film/`](film/) | The film itself: what the root mounts and what ships — `layers/` (the five compositions), `systems/` (the modules a layer draws from), `devices/` (one module to a node), `timing.js` (the one table), `audio/` once the bed is real. A path the film ships through never carries a stage number. |
-| [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run. Its `design/` may also carry `aesthetic.md` (the expression reading) and `content.md` (the content register): design pages that decide nothing — the records still hold the decisions, the bindings and the reasons. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
+| [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run. Its `design/` may also carry the object pages — `space.md` (the set), `camera.md` (the camera over it) and `evidence.md` (the ledger against the original, one row per node) — and `aesthetic.md` (the expression reading) and `content.md` (the content register): design pages that decide nothing — the records still hold the decisions, the bindings and the reasons, and no page carries another's. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
 | `index.html`, `meta.json`, `assets/` | The root composition, which mounts `film/` in the stack's order; the project's metadata; the media the film and its probes use. `compositions/` is the registry's block path and stays empty unless a block is installed. |
 | `tools/` | What builds and guards, not what a stage owns: the environment helpers, `stage_check.py`, and `clock/` — the table's generator and its two checks. |
 | `eslint.config.js`, `stylelint.config.js`, `.prettierrc.json` | How the code is checked and laid out. `npm run lint` runs them. |
@@ -99,7 +99,9 @@ task belongs to the stage whose plan names it. Stages are growable: an open stag
 as the work shows them necessary, and closing is a record call — *done means* holds and the
 constraints pass — not the absence of new lines. No separate sign-off is required. Its `plan.md`
 says what is in progress, and its
-`design/constraints.md` what it is under. For one
+`design/constraints.md` what it is under. Its object pages say the rest: `design/space.md` what its
+nodes stand in, `design/camera.md` how the camera moves over them and why the set affords it, and
+`design/evidence.md` whether each node matches the original, frame by frame. For one
 task, [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) is the must-read: where
 the task comes from, how it is worked and checked, where each record goes, and how it is
 committed. Nothing is frozen, but a change is recorded, and `python tools/stage_check.py` says

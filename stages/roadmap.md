@@ -195,21 +195,26 @@ what is convenient at the moment.
 | `design/rationale.md` | Why each constraint holds and each choice was made, seen from the viewpoint it answers to: a property of the spine, a dependency between the layers, the content's structure, or a lens of one of the [seats](../agents/README.md) | with its constraint or its choice | `K<n>`, `C<n>` |
 | `runtime/log.md` | What each run produced: measurements, paths to frames and renders, verdicts | after the run, never before | finished line or task `L<n>` |
 
-Two design pages are carried beside these, and are not records.
+Five design pages are carried beside these, and are not records.
 
 | Page | Carries | Written | Ids |
 |---|---|---|---|
-| `design/aesthetic.md` | The expression reading: what each object, material, camera move, light, sound and copy does, slot by slot and act by act, and the borrow/change/refuse line to the reference. It decides nothing, binds nothing, requires nothing | with the stage's design, where the look can be read from the records; what is not designed is marked owed, with the stage that pays it | no ID — a slot or an act |
+| `design/space.md` | The set, per node: geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance and exit, the rhymes, and what the geometry affords. It decides nothing, binds nothing, requires nothing | with the stage's design, from `frames.csv` and stills; a node not yet built is marked designed | no ID — a slot |
+| `design/camera.md` | The camera, per node: shot size, angle, height, lens, path and states, speed, zoom, roll, focus, blur, anchors, the transition out, and the move the set entails. The grammar of sets and moves is stage 1's | with the stage's design, after its evidence row; a slot whose ledger row is incomplete admits no camera | no ID — a slot |
+| `design/evidence.md` | The proof of correspondence, one ledger row per node: the original's frames and times, the still, the set observed, the measured camera row, the RE source, our side, the difference, the status. It decides nothing | before a node's camera is chosen, and updated when the ledger changes | no ID — a slot |
+| `design/aesthetic.md` | The expression reading: what space, camera and animation make visible, what they withhold, what the viewer must bring, where they fail, and the borrow/change/refuse line to the reference. It reads no set dimension and no camera magnitude — those are cited from the pages above | with the stage's design, where the look can be read from the records; what is not designed is marked owed, with the stage that pays it | no ID — a slot or an act |
 | `content.md` (in `design/`) | The register of content state: content IDs, owner file, status, source dossier, asset, licence, hash, and the change flow. The strings stay in `STORYBOARD.md`, the checks in `constraints.md`; it tracks and decides nothing, duplicates no value, and points to its owner | as content enters the stage; updated when a row's source, asset or status changes | one row per content ID |
 
-Both pages decide nothing: a decision either names is a row of `choices.md`, a thing it needs true
-is a row of `constraints.md`, and a reason belongs to `rationale.md`. Stage 1's
-[`arc`](stage1/design/aesthetic.md) and stage 2's [`node brief`](stage2/design/aesthetic.md) are the
-aesthetic precedents; stage 0's is admitted by [`C70`](stage0/design/choices.md). Stages 3 to 6
-carry their own pages — [`stage3`](stage3/design/aesthetic.md),
-[`stage4`](stage4/design/aesthetic.md), [`stage5`](stage5/design/aesthetic.md),
-[`stage6`](stage6/design/aesthetic.md) — each admitted by its own `system` row and bound by its own
-`K` row; those stages have not opened, so their pages are written but not yet read by a build.
+These pages decide nothing: a decision any of them names is a row of `choices.md`, a thing it needs
+true is a row of `constraints.md`, and a reason belongs to `rationale.md`. Stage 1 carries the
+grammar — every set family and every move, [`space`](stage1/design/space.md) and
+[`camera`](stage1/design/camera.md) — and each reproduction stage carries its own nodes' three pages
+beside its aesthetic page: [`stage2`](stage2/design/space.md), [`stage3`](stage3/design/space.md),
+[`stage4`](stage4/design/space.md), [`stage5`](stage5/design/space.md),
+[`stage6`](stage6/design/space.md). Stage 0 is ground, not a reproduction stage, and carries none of
+the three: the probe it sets is the ground the grammar stands on. Each stage's pages are admitted by
+its own `system` row and bound by its own `K` rows; those stages have not opened, so their pages are
+written but not yet read by a build.
 
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
 
@@ -231,7 +236,10 @@ and the register are separate records.
 | `design/constraints.md` | What holds, as a command and a path with its check | The reasoning, the meaning of the look |
 | `design/choices.md` | Decisions, changes, debts, system rows: what was on the table, what was taken | Binding statements (those are `K`), reasons (`rationale.md`), the reading of expression |
 | `design/rationale.md` | Why each `K` holds and each `C` was taken, from the viewpoint it answers to | New decisions, results |
-| `design/aesthetic.md` | The expression reading: what each object, material, camera move, light, sound and copy does, slot by slot and act by act, and the borrow/change/refuse line to the reference | Any decision, any binding number, any task, any result, any feeling attributed to an audience, or an audience of the reference's taken as ours |
+| `design/space.md` | The set: what stands in a node, its geometry, its extent, its depth band, its support, ground and void, its light, its occlusion, and what the geometry affords | Any camera number, any transition, any reading of meaning |
+| `design/camera.md` | The camera: shot size, angle, height, lens, path and states, speed, zoom, roll, focus, blur, anchors, the transition out, and why the set entails the move | Any set dimension, any expression reading |
+| `design/evidence.md` | The proof of correspondence: per node, the original's frames and times, the still, the set observed, the measured camera row, the RE source, our side, the difference, the status | A decision, a defence, a value of ours that the film has not set |
+| `design/aesthetic.md` | The expression reading: what space, camera and animation make visible, what they withhold, what the viewer must bring, where they fail, slot by slot and act by act, and the borrow/change/refuse line to the reference | Any set dimension, any camera magnitude, any decision | Any decision, any binding number, any task, any result, any feeling attributed to an audience, or an audience of the reference's taken as ours |
 | `content.md` (in `design/`) | The register of content state (IDs, owner file, status, source dossier, asset, licence, hash) and the change flow | The strings (the storyboard owns them), the checks (constraints own them), the reasons |
 | `runtime/log.md` | Results: what a run measured or produced | Reasons, the narrative |
 | `reference/` | Evidence about the reference film, its aesthetic reverse-engineering included | Anything about our film, and our audience |
@@ -244,8 +252,16 @@ The weights, in order:
 - **Choices decide.** A `C` row records what was on the table and what was taken.
 - **Rationale answers.** It says why each `K` holds and each `C` was taken, from the viewpoint it
   answers to.
+- **Space describes.** A `space.md` says what stands and what it affords; it decides no move and
+  reads no meaning. Stage 1's grammar holds the set families; a stage's page holds its own nodes.
+- **Camera composes.** A `camera.md` chooses the position and the move a set entails, at the speeds
+  the grammar allows. It holds no set dimension and no reading of meaning, and it is written only
+  after its node's `evidence.md` row is complete.
+- **Evidence proves.** An `evidence.md` is the only page that may claim correspondence with the
+  original: frames and times, the still, the measured row, our side, the difference. A node without
+  a complete row is not evidenced, whatever the prose says.
 - **The aesthetic page reads and decides nothing.** Its only authority is over the meaning of what
-  is already designed.
+  is already designed, and it carries no dimension or magnitude: it cites the page that does.
 - **The register tracks and decides nothing.** It holds where the content's state lives, not the
   content itself.
 
