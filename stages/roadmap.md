@@ -227,7 +227,7 @@ written but not yet read by a build.
 A stage may also carry a policy sheet, `design/policy.md`, where a period is worth labelling. It is
 not a page and not a constraint: it compresses an open plan, gives each scope a status — sealed,
 open, frozen or out — and ties it to a `Plan` task range. It is entered from the plan header,
-admitted by a `system` row; no `K` row binds it. Only stage 1 and stage 2 carry one today.
+admitted by a `system` row; no `K` row binds it. Only stages 1–3 carry one today.
 
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
 

@@ -116,7 +116,7 @@ tools/stage_check.py` says whether the pending change carries its records.
 nothing, it compresses an open plan for a period, and it points to the rows that decide. It owns
 the macro line — what is sealed, open, frozen or out — and the `Plan` admission that ties each
 scope to a task range. It is entered from the plan header, admitted by a `system` row; no `K` row
-binds it. It is read before the plan. Only stage 1 and stage 2 carry one today; a stage without
+binds it. It is read before the plan. Only stages 1–3 carry one today; a stage without
 one keeps the older *Open* / *Not open* plan line until it has a period worth labelling.
 
 **Two kinds of task.** *What does the original do?* is reference work. It is answered from the
