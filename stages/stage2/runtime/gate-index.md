@@ -14,8 +14,8 @@ they regenerate on render ([`log.md`](log.md) · L19, L22, L23).
 
 | Clip | Duration · frames · size | What it shows |
 |---|---|---|
-| `renders/stage2-slice.mp4` | 6.933 s · 208 frames · 23.6 MB | The slice — the burst and the crash at the Perceptron, its hold, the change, the crash at Deep Blue and its hold — against the temp track, from a start on the audio's grid (L19, L22) |
-| `renders/stage2-whole.mp4` | 91.3 s · 2739 frames · 31.5 MB | The whole film as the root mounts it, at delivery quality, one worker: the slice where it sits, the flat animatic elsewhere (L23) |
+| `renders/stage2-slice.mp4` | 6.933 s · 208 frames · 35.0 MB | The slice — the burst and the crash at the Perceptron, its hold, the change, the crash at Deep Blue and its hold — against the temp track, from a start on the audio's grid (L19, L22; rendered again on the revised build, L24) |
+| `renders/stage2-whole.mp4` | 91.3 s · 2739 frames · 55.3 MB | The whole film as the root mounts it, at delivery quality, one worker: the slice where it sits, the flat animatic elsewhere (L23; rendered again on the revised build, L24) |
 
 ## Sheets
 
@@ -47,7 +47,7 @@ Delivery quality unless said; capture and wall seconds a frame where both were t
 | The same fly-through, the shutter at eight instants and the blur in each | 14.24 / 15.20 | `flythrough-both` · L20 |
 | The slice's sweep — 13 frames of the render command, one worker, `--crf 0`, its start included | 3.51 | L22 |
 | A hold — 12 frames of the same | 2.72 | L22 |
-| The whole film at delivery quality — 2739 frames in 276 s, wall | 0.101 | L23 |
+| The whole film at delivery quality — 2739 frames in 374 s, wall | 0.137 | L23, L24 |
 
 ## *Done means*, each line with what shows it
 

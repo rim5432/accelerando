@@ -3,12 +3,18 @@
 // line through the first act, bending after 2005 and rising almost vertically at the end, as the
 // reference's own line is in its scenes and when it is shown whole (stage2/C34). A date's place on
 // the clock, the table's `u`, decides its window and not its height.
+//
+// The run is eight units to a year. A station's frame is six units wide, and the camera's legs
+// between two stations — the draw-back that leaves, the travel, the dive that arrives — need room
+// the first length did not give them: at a quarter of a unit a year the origin lay under the
+// Perceptron's slab (stage2/C59). The rise keeps its ratio to the run, so the curve's shape, and
+// every framing at a station, are what they were.
 import { CLOCK, FILM } from "/film/timing.js";
 import { PALETTE } from "./tokens.js";
 
 const STEEPNESS = 12; // over the span: the rise doubles about every four years and a half of the run
-export const RUN = 20; // world units from the origin to the end
-export const RISE = 30; // world units
+export const RUN = 160; // world units from the origin to the end
+export const RISE = 240; // world units
 const TUBE_RADIUS = 1.5; // px of the film, at every depth: a 3 px line with a 2 px core inside it (frame.md · Materials)
 
 export const heightAt = (s) => (Math.exp(STEEPNESS * s) - 1) / (Math.exp(STEEPNESS) - 1);

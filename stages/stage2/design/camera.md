@@ -36,27 +36,34 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
     its station.
   - **Crash** (f128, 4.267 s, `change.arrive`): the camera swings past the head onto the
     slab; the station catches the impact.
-  - **Draw-back** (f128–133, 4.267–4.433 s, `change.focusEnd`): six frames back to the
-    station framing; the station's own overshoot settles (`choices.md` · C35).
-  - **Hold** (f133–223, 4.433–7.433 s): the close-up attends to the operation; the
-    rings fire, the line swings, the wave answers, all under a held framing.
+  - **Draw-back** (f128–139, 4.267–4.667 s, `REVEAL` 12): the camera recoils from the
+    crash and settles on the station framing — the framing the stills were agreed in
+    (`choices.md` · C35, C68).
+  - **Breath** (f140–143, 4.667–4.800 s, `BREATH` 4): it stands there, the slab seen whole
+    (`choices.md` · C68).
+  - **Hold** (f144–223, 4.800–7.433 s): the close-up is pushed onto over `change.pushFor`'s
+    eight frames (f144–151) and held; the rings fire, the line swings, the wave answers
+    under it.
   - **Leave** (f224, 7.467 s): the head dashes on; the camera follows and the slab is
     left behind on the line.
 - **Speed.** The ride runs with the head; the reference head velocity in the gap is evidence
   only, not a number we carry ([`evidence.md`](evidence.md) · Slot 2). The hold's own travel
   is a slow creep, not a glide.
-- **Zoom.** The hold closes to a close-up; the creep is −1 %/s through the hold
+- **Zoom.** The dash ends at ×2.2 (`Z_CRASH`) — nearer than any close-up, so the crash is
+  the nearest the camera comes to a device — and that magnification is above the reference's
+  own measured ceiling (`stage1/C67`): a bend recorded as `C69` (`choices.md` · C68). The
+  hold closes to a close-up; the creep is −1 %/s through the hold
   (`timing.js` s02 `camera.creep: -1`; `choices.md` · C27). The close-up stands at ×2
-  (`timing.js` s02 `camera.close: 2`): it is above the ×1.4 working bound and above the
-  reference's own measured ceiling, Deep Blue's ×1.42 (`stage1/C67`). It is not claimed inside
-  the bound; the excess is debt `C66`, paid
-  at the next open of `film/systems/camera.js`'s `cam.close`. No second push inside the
-  node: one approach is the grammar's rule for a station this size
+  (`timing.js` s02 `camera.close: 2`), also above the bound: `C66`'s excess was opened with
+  `C68` and not re-set, so it and the crash's ×2.2 stand together (`C69`). No second push
+  inside the node: one approach is the grammar's rule for a station this size
   (stage 1 · The moves, rule 8).
 - **Roll.** No named roll this slot. The reference settle carries +3 °/s inside the glide
   band ([`evidence.md`](evidence.md) · Slot 2); ours names none
   (`frame.md` · Motion look, Roll).
-- **Focus.** Arrival out of focus, pulled in by `focusEnd` f133; the hold is crisp on the
+- **Focus.** No focus pull: the arrival is in focus and the draw-back is the camera's own
+  recoil (`choices.md` · C35, T9.3). The table's `focusEnd` f136 is the fifth step's mark
+  and, on this slot, the close-up's push length (`change.pushFor`). The hold is crisp on the
   line and the clusters. Depth blur bands by depth: rings on the plane stay sharp, the
   star void behind softens first (`frame.md` · Motion look, Depth blur).
 - **Motion blur.** Ride and crash take the faster shutter tiers; the hold is crisp; tier
@@ -155,27 +162,33 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
     follows the head, the board waiting at its station.
   - **Crash** (f240, 8.000 s, `change.arrive`): onto the board; the station catches the
     impact and the ring blooms on the chosen square.
-  - **Draw-back** (f240–245, 8.000–8.167 s, `change.focusEnd`): five frames back to the
-    station framing (`choices.md` · C35).
-  - **Push and slide** (f245–303, 8.167–10.100 s): the push commits to the board, then
+  - **Draw-back** (f240–251, 8.000–8.333 s, `REVEAL` 12): the camera recoils from the
+    crash and settles on the station framing (`choices.md` · C35, C68).
+  - **Breath** (f252–255, 8.333–8.467 s, `BREATH` 4): it stands there, the board seen whole
+    (`choices.md` · C68).
+  - **Push and slide** (f256–303, 8.467–10.100 s): the push commits to the board, then
     the slide carries the view along the rank; the head is carried right and up with the
-    content (`choices.md` · C50).
+    content (`choices.md` · C50, C68).
   - **Leave** (f304, 10.133 s): the head dashes on; the board is left behind on the
     line.
 - **Speed.** The ride runs with the head; the reference push-slide mean travel +72, −41 px/s
   is evidence only ([`evidence.md`](evidence.md) · Slot 3). The slide's
   carried head moves right and up with the board's content, not ahead of it.
-- **Zoom.** Push to ×1.42 (`timing.js` s03 `camera.push: 1.42`). This is the reference's
-  own measured ceiling, not inside the ×1.4 working bound: it is the recorded bend `C65`
-  under `stage1/C67`, reachable only because the bend is on a row. No pull-back inside
-  the node after the push.
+- **Zoom.** The dash ends at ×2.2 (`Z_CRASH`), the bend `C69` as at slot 2
+  (`choices.md` · C68). The push goes to ×1.42 (`timing.js` s03 `camera.push: 1.42`). This
+  is the reference's own measured ceiling, not inside the ×1.4 working bound: it is the
+  recorded bend `C65` under `stage1/C67`, reachable only because the bend is on a row. No
+  pull-back inside the node after the push.
 - **Roll.** No named roll this slot. The reference push-slide carries −2 °/s inside the
   glide band ([`evidence.md`](evidence.md) · Slot 3); ours names none, and the dive/skim
   pair belongs to slot 5
   (`frame.md` · Motion look, Roll; stage 1 · The moves, rule 5).
-- **Focus.** Arrival out of focus, pulled in by `focusEnd` f245; the hold is crisp on the
-  board and the ring. Near tokens soften first under the depth blur; the far rank stays
-  sharp (`frame.md` · Motion look, Depth blur).
+- **Focus.** No focus pull: the arrival is in focus and the draw-back is the camera's own
+  recoil (`choices.md` · C35, T9.3). The table's `focusEnd` f248 is the fifth step's mark;
+  the push here is the hold's own travel from the breath's end, not the step's length
+  (`choices.md` · C68). The hold is crisp on the board and the ring. Near tokens soften
+  first under the depth blur; the far rank stays sharp
+  (`frame.md` · Motion look, Depth blur).
 - **Motion blur.** Ride and crash take the faster tiers; the push-slide and hold stay
   crisp; tier per move owed to the camera/post task at the open (`choices.md` · C31, C33).
   The board's leave takes the heavy blur as it tips away.

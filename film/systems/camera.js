@@ -24,20 +24,33 @@ const AIM_ABOVE = (STATION_AT - 0.5) * FRAME_HEIGHT; // the camera aims this far
 // A pixel of the film at a station's depth, in world units: a device is sized in the picture's terms.
 export const PIXEL = FRAME_HEIGHT / FILM.height;
 
-// The arrival (stage2/C34, C43). The camera is the head's follower, never its lock. Through a dash the
-// head runs ahead of the frame's centre and the camera comes up to speed a beat after it; at the crash
-// the camera swings on past the head on to the device, so the head crosses the frame from right to
-// left, and catches it again as it draws back. A dash opens where the window before stood, and its
-// framing widens to Z_CRASH; the device the head crashes into is in the world throughout. On the
-// arrival pulse the head stops and the device is knocked. Over REVEAL frames the camera draws back to
-// the station's framing — the one the stills were agreed in — and over the row's own frames it pushes
-// onto the device for the hold. Every magnification is a dolly, so perspective and parallax hold.
+// The arrival (stage2/C34, C43, C54, C59). The camera is the head's follower, never its lock. A dash
+// is two legs, each toward a pose written first: the camera draws back from the close-up it is
+// leaving as the head gets away — a boom throws it back — to the framing a dash travels in, wide
+// enough for the room between two stations; and from DIVE_FROM it dives with the head onto the
+// device, the framing gathering speed to the crash as the head does: the crash is the nearest the
+// camera comes to a device. Through the dash the head runs ahead of the frame's centre and rides
+// low; from SWEEP_FROM the aim crosses past it onto the device. On the arrival pulse the head stops
+// and the device is knocked. Over REVEAL frames the camera recoils from the crash to the station's
+// framing — the one the stills were agreed in — a recoil that settles, as the reference's own settle
+// does at about this length; it stands there for BREATH frames, the device seen whole; then it attends:
+// a close-up is pushed onto over the row's own frames and held, a push is the hold's own travel and
+// rides with the slide. Every magnification is a dolly, so perspective and parallax hold.
 const TIGHT = 5; // the stand a burst opens from: the head fills the frame
-const Z_CRASH = 1.9; // the framing a dash ends in: a device four-fifths of the frame's width
-const REVEAL = 6; // frames the draw-back takes
-const LEAD = 300; // px: how far ahead of the frame's centre the head runs, at its most
-const LEAD_FOR = 0.4; // of a dash: by when it is that far ahead
-const SWEEP_FROM = 0.42; // of a dash: from where the camera swings past the head
+const WIDE = 0.3; // the framing a dash travels in: twenty units of the run across the frame
+const WIDE_LEAST = 0.15; // and no wider, on the longest dashes: the head keeps its glow
+const PULL_FROM = 0.07; // of a dash: until the head is away, the framing holds; then a boom throws the camera back
+const DIVE_FROM = 0.55; // of a dash: from where the camera dives with the head onto the device
+const Z_CRASH = 2.2; // the framing a dash ends in: nearer than any close-up, so the crash is the nearest the camera comes
+const REVEAL = 12; // frames the draw-back takes
+const BREATH = 4; // frames the camera stands on the station's framing before it attends
+const LEAD = 300; // px: how far ahead of the frame's centre the head bolts, at its most
+const LEAD_FOR = 0.3; // of a dash: by when it is that far ahead
+const LOOK = 120; // px: how far ahead it rides once the camera is up to speed, so what it nears is seen ahead of it
+// The wide is the dash's own: with the head at LOOK, a frame this many units wide takes the next device in
+// for the last sixth of a dash, so it is seen before the head reaches it (stage2/K4).
+const WIDE_ROOM = ((FILM.width / 2 - LOOK) / FILM.width) * PIXEL * FILM.width * 6;
+const SWEEP_FROM = DIVE_FROM; // of a dash: from where the camera swings past the head, as it dives
 const SWEEP = 180; // px: how far past the head the camera has swung by the crash
 const CRASH_AIM = 230; // px: how far below the frame's centre the head is at the crash, so the device above it stays under the HUD
 const LOW = 300; // px: how far below the frame's centre the head rides through a dash, so a device above it comes in under the HUD
@@ -50,7 +63,7 @@ const within = (p) => ease(Math.min(Math.max(p, 0), 1));
 const out = (p) => 1 - (1 - p) ** 3; // a draw-back: quick out of the crash, settling
 
 const HALF_ANGLE = (LENS.fov * Math.PI) / 360;
-const SKY_STAND = 0.34; // the magnification the sky's box is laid out for: wider than any stand before the reveal
+const SKY_STAND = WIDE_LEAST; // the magnification the sky's box is laid out for: wider than any stand before the reveal
 
 // The box of the sky this far behind the curve's plane: what a slab must fill for the camera to find
 // stars in it at every stand it takes — the curve's box, and the view's extent at the farthest.
@@ -114,36 +127,53 @@ export function makeCameraSystem(THREE) {
       // on the device, so it arrives at its fastest and is not eased onto it; a quarter of the crossing
       // is even, so the head does not hang at the turn. Through the lead the head rides LOW, and rises
       // to its station as the camera swings.
-      const from = moveAt(node.f0 / FILM.fps - 1e-6, { node: nodeAtFrame(node.f0 - 1) });
+      const before = nodeAtFrame(node.f0 - 1);
+      const from = moveAt(node.f0 / FILM.fps - 1e-6, { node: before });
+      const wide = Math.max(
+        WIDE_LEAST,
+        Math.min(
+          WIDE,
+          WIDE_ROOM / curve.pointAt(paramOf(node)).distanceTo(curve.pointAt(paramOf(before))),
+        ),
+      );
       const p = journey.progress;
       const turn = Math.min(Math.max((p - SWEEP_FROM) / (1 - SWEEP_FROM), 0), 1);
       const past = turn * (0.25 + 0.75 * turn);
+      const dive = Math.min(Math.max((p - DIVE_FROM) / (1 - DIVE_FROM), 0), 1);
+      // The head bolts to LEAD ahead of the frame; the camera, up to speed, draws back to LOOK, looking
+      // past the head to what it nears, before it swings on past it.
+      const lead = LEAD - (LEAD - LOOK) * within((p - LEAD_FOR) / (DIVE_FROM - LEAD_FOR));
       return {
         kind: "dash",
-        zoom: from.zoom + (Z_CRASH - from.zoom) * ease(p), // the dolly waits for the dash to be under way, so the stars' streaks lie along the travel
-        x: (from.x + (-LEAD - from.x) * within(p / LEAD_FOR)) * (1 - past) + SWEEP * past,
+        // A dolly's even steps are ratios, so both legs are even in the logarithm of the magnification:
+        // the draw-back in and out, the dive squared — it leaves the wide at rest and is fastest on the
+        // crash frame, where the camera stops with the head.
+        zoom:
+          p < DIVE_FROM
+            ? from.zoom * (wide / from.zoom) ** within((p - PULL_FROM) / (DIVE_FROM - PULL_FROM))
+            : wide * (Z_CRASH / wide) ** (dive * dive),
+        x: (from.x + (-lead - from.x) * within(p / LEAD_FOR)) * (1 - past) + SWEEP * past,
         y: from.y + (LOW - from.y) * within(p / 0.3) + (CRASH_AIM - LOW) * within((p - 0.5) / 0.5),
       };
     }
     const stand = framing(node);
     const drawn = out(Math.min(Math.max(since / REVEAL, 0), 1));
-    const pushed = ease(Math.min(Math.max((since - REVEAL) / change.pushFor, 0), 1));
-    if (since < REVEAL + change.pushFor)
-      return {
-        kind: "hold",
-        zoom: (Z_CRASH + (1 - Z_CRASH) * drawn) * (1 + (stand.zoom - 1) * pushed),
-        x: SWEEP * (1 - drawn) + stand.x * pushed,
-        y: STATION_AIM + (CRASH_AIM - STATION_AIM) * (1 - drawn) + (stand.y - STATION_AIM) * pushed,
-      };
-    const rest = since - REVEAL - change.pushFor;
-    const slide = cam.slide
-      ? Math.min(rest / (node.f1 - 1 - node.change.arrive - REVEAL - change.pushFor), 1)
-      : 0;
+    // What the camera does from the breath's end: a close-up is pushed onto over the row's frames and
+    // held; a push is the hold's own travel, and the slide rides it to the window's end.
+    const held = cam.close ? change.pushFor : node.f1 - 1 - node.change.arrive - REVEAL - BREATH;
+    const pushed = within((since - REVEAL - BREATH) / held);
+    const slide = cam.slide ? pushed : 0;
     return {
       kind: "hold",
-      zoom: stand.zoom * (1 + ((cam.creep ?? 0) / 100) * (rest / FILM.fps)),
-      x: stand.x - SLIDE.right * slide,
-      y: stand.y - SLIDE.up * slide,
+      zoom:
+        (Z_CRASH + (1 - Z_CRASH) * drawn) *
+        (1 + (stand.zoom - 1) * pushed) *
+        (1 + ((cam.creep ?? 0) / 100) * (Math.max(since - REVEAL - BREATH - held, 0) / FILM.fps)),
+      x: SWEEP * (1 - drawn) + (stand.x - SLIDE.right * slide) * pushed,
+      y:
+        STATION_AIM +
+        (CRASH_AIM - STATION_AIM) * (1 - drawn) +
+        (stand.y - STATION_AIM - SLIDE.up * slide) * pushed,
     };
   }
 

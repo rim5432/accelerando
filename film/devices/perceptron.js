@@ -7,11 +7,12 @@
 // machine is a line that divides: a bright bar across the slab is its weights, and the rings are what
 // it sorts — small ones to the left of it, large ones to the right. The head crashes into the slab
 // with the rings scattered, five of them on the wrong side, and they light at the contact. The rings
-// on their own side gather into their clusters; on every pulse a signal runs along the wires. A ring
-// on the wrong side lights `amber` and stays lit — a failed guess held — until the line swings past
-// it and carries it over to its own side, white again: two swings. After the second, every pulse finds
-// nothing wrong and the rings answer with a wave of white: it sorts. Every state is a function of the
-// frames since the head arrived.
+// on their own side gather into their clusters; on every pulse a trial runs along the wires. A ring on
+// the wrong side lights `amber` at the trial's verdict and stays lit — a failed guess held — until,
+// after the next trial, the line swings past it and carries it over to its own side, white again: two
+// swings, each clearing what the pulses before it lit, and nothing lit while anything is held. After
+// the second, every pulse finds nothing wrong and the rings answer with a wave of white: it sorts.
+// Every state is a function of the frames since the head arrived.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
 
@@ -24,10 +25,11 @@ const FIRST = 16; // frames after the arrival pulse that the first pulse of the 
 const TRIAL = 16; // frames: a trial to a pulse
 const SWING = 6; // frames a correction takes: the line swings, and the rings it passes cross over
 const GATHER = [2, 16]; // frames after the arrival that the rings on their own side gather in
-// Each correction: when its rings light, and when the line swings for them.
+// Each correction: when its rings light — the verdict on the trial the pulse before ran — and when the
+// line swings for them, after the next trial.
 const CORRECTIONS = [
-  { lit: FIRST + 6, swing: FIRST + 30 },
-  { lit: FIRST + 24, swing: FIRST + 46 },
+  { lit: FIRST + 6, swing: FIRST + 22 },
+  { lit: FIRST + 38, swing: FIRST + 54 },
 ];
 const LINE = [-24, -8, 6].map((d) => (d * Math.PI) / 180); // the line's lean: at the crash, after each swing
 const WEIGHT = [0.18, 0.4, 0.7]; // the wires', as each correction leaves them
@@ -101,7 +103,8 @@ export function makePerceptron(THREE, { solid, line }) {
   drawn(lattice, 0.5);
 
   // The rings, scattered at the crash; a wire from every small ring's slot to every large one's, drawn
-  // to the weights; the line that divides; a pulse along the wires as each trial opens.
+  // to the weights; the line that divides; a pulse along the wires as each trial opens — the wires'
+  // own colour lit: amber is a failed guess's, and nothing else on the slab wears it (stage2/C59).
   const rings = RINGS.map(({ r, from }) => {
     const mesh = new THREE.Mesh(
       new THREE.TorusGeometry(px(r), px(r * 0.22), 8, 32),
@@ -121,7 +124,7 @@ export function makePerceptron(THREE, { solid, line }) {
   const pulses = RINGS.slice(6).map((_, j) => {
     const mesh = new THREE.Mesh(
       new THREE.SphereGeometry(px(8), 12, 8),
-      new THREE.MeshBasicMaterial({ color: PALETTE.amber }),
+      new THREE.MeshBasicMaterial({ color: PALETTE.paper }),
     );
     mesh.userData.to = new THREE.Vector3(px(slot(6 + j)[0]), px(slot(6 + j)[1]), px(46));
     slab.add(mesh);
@@ -140,7 +143,7 @@ export function makePerceptron(THREE, { solid, line }) {
     const s = since - FIRST - trial * TRIAL; // frames into it
     const swung = CORRECTIONS.map(({ swing }) => between(since, swing, swing + SWING));
     const contact = 1 - between(since, 0, 6); // the rings light where the head strikes
-    const travel = trial >= 0 ? between(s, 2, 8) : 0;
+    const travel = trial >= 0 ? between(s, 1, 5) : 0;
     bar.rotation.z = LINE[0] + (LINE[1] - LINE[0]) * swung[0] + (LINE[2] - LINE[1]) * swung[1];
     rings.forEach((mesh, k) => {
       const { from, to, fix } = RINGS[k];
@@ -152,7 +155,7 @@ export function makePerceptron(THREE, { solid, line }) {
           : between(since, CORRECTIONS[fix].lit, CORRECTIONS[fix].lit + 2) * (1 - gathered);
       // Once it sorts, every pulse is answered with a wave of white, small rings first.
       const crest = s - 6 - (k % 6) * 0.5;
-      const wave = trial >= 3 ? between(crest, 0, 1) * (1 - between(crest, 3, 5)) : 0;
+      const wave = trial >= 4 ? between(crest, 0, 1) * (1 - between(crest, 3, 5)) : 0;
       mesh.position.set(
         px(from[0] + (to[0] - from[0]) * within(gathered)),
         px(from[1] + (to[1] - from[1]) * within(gathered)),

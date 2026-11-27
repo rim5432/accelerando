@@ -1,16 +1,17 @@
-// Deep Blue's device: a chessboard with tokens on it, and what it does with them (stage 2 · T12, the second device). It is
-// authored in the station's frame (systems/camera.js): x across the picture, y up it, z toward the
-// camera, the origin at the head's park — a point of clear sky above the board's far rim, a little
-// right of its centre, where the beam docks — and a length is in pixels of the film at the station's
-// depth.
+// Deep Blue's device: a chessboard with pieces on it, and what it does with them (stage 2 · T12, the second
+// device). It is authored in the station's frame (systems/camera.js): x across the picture, y up it, z
+// toward the camera, the origin at the head's park — a point of clear sky above the board's far rim, a
+// little right of its centre, where the beam docks — and a length is in pixels of the film at the
+// station's depth.
 //
-// Its verb is *move*, and the claim is *beats the reigning world champion, 3.5 to 2.5*. A white ring
-// opens on a square; the machine's token is lifted, carried there and set down, and the ring closes on
-// it; the champion's token answers from the other side under a grey ring; the machine moves once more.
-// The moves are staging: no square, no game and no move is named on screen, and the sources name none.
-// The tokens are tokens, not bodies — discs stacked a pawn's height or an officer's, white or dark with
-// a light rim, as the look asks (frame.md · Materials) — seen from just above the board, as a referee
-// at the table sees it. Every state is a function of the frames since the head arrived.
+// Its verb is *move*, and the claim is *beats the reigning world champion, 3.5 to 2.5*. Three moves, one
+// to a pulse, the shortest win a board can show: the machine's pawn goes two squares out under a white
+// ring; the champion's pawn answers beside it under a grey one; the machine's pawn takes it, and the
+// champion's pawn is carried off the board. The moves are staging: no square, no game and no move is
+// named on screen, and the sources name none. A piece is a lit solid turned to its own silhouette in
+// twelve faces — flat, one tone to a plane, no gloss (frame.md · Materials) — and the board is paper and
+// smoke, so the champion's dark pieces stand out on either square. Every state is a function of the
+// frames since the head arrived.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
 
@@ -18,27 +19,57 @@ const FILES = 8;
 const SQUARE = 100; // a square's side
 const RIM = 12; // the board's rim, beyond the squares
 const CLEAR = 120; // the head's park above the far rim, in clear sky
-const PAWN = [[0.15, 0.24]]; // a token's discs, of a square: radius and height, along the board's normal
-const OFFICER = [
-  [0.17, 0.16],
-  [0.12, 0.16],
-  [0.14, 0.1],
-];
-const LIFT = 18; // px a token is lifted off the board as it is carried
-const FIRST = 16; // frames after the arrival pulse that the first ring opens: the push has settled
-const EVERY = 16; // frames: a move to a pulse
-const CARRY = 8; // frames a token is carried for
-const RING = 4; // frames the ring takes to open before a move, and to close on the token after it
+const SIDES = 12; // faces to a turned part
+// A piece's profile, from the board up, in squares of it: a disc's radius and height; a tapering body's
+// two radii and height; a ball's radius; a knight's two boxes, each leaned toward the foe by its angle.
+const PROFILES = {
+  pawn: [[0.26, 0.06], [0.19, 0.06], { taper: [0.115, 0.1, 0.2] }, { ball: 0.135 }],
+  rook: [[0.27, 0.07], { taper: [0.18, 0.2, 0.4] }, [0.235, 0.1]],
+  knight: [[0.27, 0.07], { lean: [0.24, 0.2, 0.44, 0.3] }, { lean: [0.26, 0.36, 0.17, 0.55] }],
+  bishop: [
+    [0.27, 0.07],
+    { taper: [0.115, 0.19, 0.38] },
+    [0.15, 0.05],
+    { ball: 0.12 },
+    { ball: 0.05 },
+  ],
+  queen: [[0.27, 0.07], { taper: [0.13, 0.2, 0.48] }, [0.165, 0.06], [0.14, 0.07], { ball: 0.065 }],
+  king: [[0.27, 0.07], { taper: [0.135, 0.2, 0.54] }, [0.17, 0.06], [0.15, 0.08], { cross: 0.16 }],
+};
 const BACK = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"];
-const MOVES = [
-  { from: [4, 1], to: [4, 3], side: "white" }, // the machine's: a pawn two squares
-  { from: [3, 6], to: [3, 4], side: "black" }, // the champion's answer
-  { from: [6, 0], to: [5, 2], side: "white" }, // the machine's again: a knight
+// The moves: a piece's way, square by square, and the pulse each of its legs leaves on — one a few frames
+// early, as the piece that is taken leaves its square before the taker comes down on it.
+const MOVES = {
+  "4,1": {
+    path: [
+      [4, 3],
+      [3, 4],
+    ],
+    on: [0, 2],
+  }, // the machine's king's pawn: out two squares, then it takes
+  "3,6": {
+    path: [
+      [3, 4],
+      [5.9, 7.3],
+    ],
+    on: [1, 2],
+    early: [0, 3],
+  }, // the champion's queen's pawn answers, and goes
+};
+// The rings, one to a leg that lands on the board: white for the machine's, grey for the champion's.
+const MARKS = [
+  { at: [4, 3], on: 0, white: true },
+  { at: [3, 4], on: 1, white: false },
+  { at: [3, 4], on: 2, white: true },
 ];
+const LIFT = 70; // px a piece is lifted off the board as it is carried
+const FIRST = 18; // frames after the arrival pulse that the first ring is whole: the camera's push has landed
+const EVERY = 16; // frames: a move to a pulse
+const CARRY = 10; // frames a piece is carried for
+const RING = 4; // frames the ring takes to open before a move, and to close on the piece after it
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
 const between = (s, from, to) => clamp((s - from) / (to - from));
-const same = (a, b) => a[0] === b[0] && a[1] === b[1];
 
 export function makeDeepBlue(THREE, { solid, line }) {
   const px = (n) => n * PIXEL;
@@ -48,7 +79,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   board.rotation.set(-1.2, 0.3, 0);
   object.add(board);
 
-  // The board: a dark base whose rim is its own, and a light square on every other — a1 is dark.
+  // The board: a dark base whose rim is its own, and sixty-four squares on it, paper and smoke — a1 smoke.
   const base = new THREE.Mesh(
     new THREE.BoxGeometry(px(across + 2 * RIM), px(across + 2 * RIM), px(10)),
     solid("panel"),
@@ -59,68 +90,110 @@ export function makeDeepBlue(THREE, { solid, line }) {
   const square = new THREE.BoxGeometry(px(SQUARE), px(SQUARE), px(2));
   for (let rank = 0; rank < FILES; rank++)
     for (let file = 0; file < FILES; file++) {
-      if (!((file + rank) % 2)) continue;
-      const light = new THREE.Mesh(square, solid("smoke"));
-      light.position.set(px((file - 3.5) * SQUARE), px((rank - 3.5) * SQUARE), px(1));
-      board.add(light);
+      const tile = new THREE.Mesh(square, solid((file + rank) % 2 ? "paper" : "smoke"));
+      tile.position.set(px((file - 3.5) * SQUARE), px((rank - 3.5) * SQUARE), px(1));
+      board.add(tile);
     }
 
-  // A token's place on the board: the square's centre.
+  // A square's centre on the board.
   const squareOf = ([file, rank]) =>
     new THREE.Vector3(px((file - 3.5) * SQUARE), px((rank - 3.5) * SQUARE), 0);
-  const tokens = [];
-  const put = (at, kind, white) => {
+  // A curved part is turned to flat faces: each triangle its own vertices, so each face is one tone.
+  const flat = (geometry) => {
+    const faces = geometry.index ? geometry.toNonIndexed() : geometry;
+    faces.computeVertexNormals();
+    return faces;
+  };
+  // A piece: its parts stacked up the board's normal, each a lit solid with a tone to a face. A dark piece
+  // shows its tops in smoke: the champion's back rank stands against the void, where panel is lost.
+  const piece = (kind, white) => {
     const token = new THREE.Group();
-    let top = 1; // px above the squares' faces
-    for (const [radius, height] of kind === "pawn" ? PAWN : OFFICER) {
-      const disc = new THREE.Mesh(
-        new THREE.CylinderGeometry(
-          px(radius * SQUARE),
-          px(radius * SQUARE),
-          px(height * SQUARE),
-          28,
-        ),
-        solid(white ? "paper" : "panel"),
-      );
-      disc.rotation.x = Math.PI / 2;
-      disc.position.z = px(top + (height * SQUARE) / 2);
-      token.add(disc);
-      top += height * SQUARE;
-      if (white) continue;
-      // A dark token on a dark square is its rim.
-      const edge = new THREE.Mesh(
-        new THREE.TorusGeometry(px(radius * SQUARE), px(1.6), 6, 32),
-        new THREE.MeshBasicMaterial({ color: PALETTE.wire, transparent: true, opacity: 0.8 }),
-      );
-      edge.position.z = px(top);
-      token.add(edge);
+    const side = solid(white ? "paper" : "panel");
+    const face = solid(white ? "paper" : "smoke"); // a turned part's top, a ball, a box's upper end
+    const turned = [side, face, side]; // a cylinder's groups: its side, its top, its foot
+    const boxed = [side, side, side, side, face, side]; // a box's groups: +x, -x, +y, -y, +z, -z
+    const toward = white ? -1 : 1; // a knight leans toward its foe
+    let top = px(1); // a hair above the squares' faces
+    let neck = null;
+    for (const part of PROFILES[kind]) {
+      if (part.ball !== undefined) {
+        const r = px(part.ball * SQUARE);
+        const ball = new THREE.Mesh(flat(new THREE.IcosahedronGeometry(r, 1)), face);
+        ball.position.z = top + r * 0.8; // a ball beds into the part under it
+        token.add(ball);
+        top += r * 1.6;
+      } else if (part.cross !== undefined) {
+        const h = px(part.cross * SQUARE);
+        const upright = new THREE.Mesh(new THREE.BoxGeometry(px(5), px(5), h), side);
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(px(14), px(5), px(5)), side);
+        upright.position.z = arm.position.z = top + h * 0.6;
+        token.add(upright, arm);
+        top += h;
+      } else if (part.lean !== undefined) {
+        const [w, d, h] = part.lean.slice(0, 3).map((v) => px(v * SQUARE));
+        const box = new THREE.Mesh(new THREE.BoxGeometry(w, d, h).translate(0, 0, h / 2), boxed);
+        box.rotation.x = toward * (part.lean[3] - (neck?.userData.lean ?? 0));
+        box.position.z = neck ? neck.userData.height : top;
+        (neck ?? token).add(box);
+        box.userData = { lean: part.lean[3], height: h };
+        neck = box;
+        top += h;
+      } else {
+        const [r, h] = part.taper ?? [part[0], part[1]];
+        const [r0, r1, rise] = (part.taper ?? [r, r, h]).map((v) => px(v * SQUARE));
+        const disc = new THREE.Mesh(flat(new THREE.CylinderGeometry(r0, r1, rise, SIDES)), turned);
+        disc.rotation.x = Math.PI / 2;
+        disc.position.z = top + rise / 2;
+        token.add(disc);
+        top += rise;
+      }
     }
+    return token;
+  };
+  const pieces = [];
+  const put = (at, kind, white) => {
+    const token = piece(kind, white);
     token.position.copy(squareOf(at));
     board.add(token);
-    tokens.push({ token, at, rest: token.position.clone() });
+    const move = MOVES[at.join()];
+    pieces.push({
+      token,
+      way: move ? [at, ...move.path] : [at],
+      on: move?.on ?? [],
+      early: move?.early,
+    });
   };
   for (let file = 0; file < FILES; file++) {
-    put([file, 1], "pawn", true); // white near, on the two low ranks
+    put([file, 1], "pawn", true); // the machine's side, near, on the two low ranks
     put([file, 0], BACK[file], true);
-    put([file, 6], "pawn", false); // black far, by the head
+    put([file, 6], "pawn", false); // the champion's, far, by the head
     put([file, 7], BACK[file], false);
   }
 
-  // The ring that marks a square, with a halo of its own light: white for the machine's move, grey
-  // for the champion's.
-  const halo = new THREE.Mesh(
-    new THREE.TorusGeometry(px(0.6 * SQUARE), px(26), 8, 56),
-    new THREE.MeshBasicMaterial({ color: PALETTE.paper, transparent: true, opacity: 0.3 }),
-  );
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(px(0.6 * SQUARE), px(10), 8, 56),
-    new THREE.MeshBasicMaterial({ color: PALETTE.paper, transparent: true }),
-  );
-  const answer = new THREE.Mesh(
-    new THREE.TorusGeometry(px(0.6 * SQUARE), px(5), 8, 56),
-    new THREE.MeshBasicMaterial({ color: PALETTE.smoke, transparent: true, opacity: 0.9 }),
-  );
-  board.add(halo, ring, answer);
+  // A ring marks the square a move lands on: a dark outline, so it reads on either tone of the board, and
+  // inside it the move's own colour — paper, in a soft halo of its light, for the machine; wire, thinner,
+  // for the champion. The rings write no depth: drawn far to near, a halo's front would otherwise hide
+  // the outline and the core lying under it.
+  const torus = (tube, color, opacity, z) => {
+    const mesh = new THREE.Mesh(
+      new THREE.TorusGeometry(px(0.62 * SQUARE), px(tube), 8, 56),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }),
+    );
+    mesh.position.z = px(z);
+    board.add(mesh);
+    return mesh;
+  };
+  const rings = {
+    true: [
+      [torus(38, PALETTE.paper, 0.3, 4), 0.3],
+      [torus(26, PALETTE.void, 0.75, 5), 0.75],
+      [torus(12, PALETTE.paper, 1, 6), 1],
+    ],
+    false: [
+      [torus(13, PALETTE.void, 0.65, 5), 0.65],
+      [torus(5.5, PALETTE.wire, 1, 6), 1],
+    ],
+  };
 
   // The park stands in clear sky above the board's far rim: a point of the scene the board is set
   // under, a square's width right of its centre.
@@ -130,38 +203,39 @@ export function makeDeepBlue(THREE, { solid, line }) {
     .negate()
     .add(new THREE.Vector3(0, px(-CLEAR), 0));
 
-  // What every part shows at a frame of the hold. A move takes a pulse: its ring opens over RING
-  // frames, the token is carried for CARRY, and the ring closes on it over RING.
+  // What every part shows at a frame of the hold. A leg takes a pulse: its ring opens over RING frames
+  // and is whole on the pulse, the piece is carried for CARRY from it, and the ring closes over RING.
   function play(since) {
-    tokens.forEach(({ token, at, rest }) => {
-      const i = MOVES.findIndex(({ from }) => same(from, at));
-      const carried = i < 0 ? 0 : between(since, FIRST + EVERY * i, FIRST + EVERY * i + CARRY);
-      token.position.copy(rest);
-      if (!carried) return;
-      const [file, rank] = MOVES[i].to.map((to, k) => at[k] + (to - at[k]) * within(carried));
-      token.position
-        .copy(squareOf([file, rank]))
-        .setZ(px(rest.z / PIXEL + LIFT * Math.sin(carried * Math.PI)));
-    });
-    const i = MOVES.findLastIndex(
-      (_, k) => since >= FIRST + EVERY * k - RING && since < FIRST + EVERY * k + CARRY + RING,
-    );
-    for (const [mesh, side, strength] of [
-      [halo, "white", 0.3],
-      [ring, "white", 1],
-      [answer, "black", 0.9],
-    ]) {
-      if (i < 0 || MOVES[i].side !== side) {
-        mesh.scale.setScalar(0.001);
-        mesh.material.opacity = 0;
-        continue;
-      }
-      const opens = between(since, FIRST + EVERY * i - RING, FIRST + EVERY * i);
-      const closes = between(since, FIRST + EVERY * i + CARRY, FIRST + EVERY * i + CARRY + RING);
-      mesh.position.copy(squareOf(MOVES[i].to)).setZ(px(mesh === halo ? 4 : 3));
-      mesh.scale.setScalar(1.6 - 0.6 * opens - 0.35 * closes);
-      mesh.material.opacity = strength * opens * (1 - closes);
+    const pulse = (k) => FIRST + EVERY * k;
+    for (const { token, way, on, early } of pieces) {
+      // The legs done, then the one under way: a piece stands at the end of every leg before it.
+      const starts = on.map((k, i) => pulse(k) - (early?.[i] ?? 0));
+      const done = starts.filter((start) => since >= start + CARRY).length;
+      const carried = done < starts.length ? between(since, starts[done], starts[done] + CARRY) : 0;
+      const [from, to] = [way[done], way[done + 1] ?? way[done]];
+      const u = within(carried);
+      token.position.copy(
+        squareOf([from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u]),
+      );
+      token.position.z = px(LIFT * Math.sin(carried * Math.PI));
     }
+    const mark = MARKS.find(
+      ({ on }) => since >= pulse(on) - RING && since < pulse(on) + CARRY + RING,
+    );
+    for (const white of [true, false])
+      for (const [mesh, strength] of rings[white]) {
+        const mine = mark?.white === white;
+        const opens = mine ? between(since, pulse(mark.on) - RING, pulse(mark.on)) : 0;
+        const closes = mine
+          ? between(since, pulse(mark.on) + CARRY, pulse(mark.on) + CARRY + RING)
+          : 1;
+        if (mine) {
+          mesh.position.x = squareOf(mark.at).x;
+          mesh.position.y = squareOf(mark.at).y;
+        }
+        mesh.scale.setScalar(mine ? 1.5 - 0.5 * opens - 0.3 * closes : 0.001);
+        mesh.material.opacity = strength * opens * (1 - closes);
+      }
   }
 
   return { object, park, play };

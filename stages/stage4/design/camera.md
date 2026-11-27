@@ -52,7 +52,7 @@ C11 (7), C12 (8), C13 (9), C14 / C15 (10).
   and the rise past stay inside the inside-node bound; no push is named this slot.
 - **Roll.** The reference's phase rolls are recorded in the ledger row; this slot carries no
   named roll (rule 5).
-- **Focus.** No depth-of-field rack is named; the table's `focusEnd` is f517. The hold is
+- **Focus.** No depth-of-field rack is named; the table's `focusEnd` is f520. The hold is
   crisp on the dome's weave; the void behind softens first if a banded pull is ever named.
 - **Motion blur.** The rise and the rise past take the faster shutter tiers; the near-hold is
   crisp. Tier per move is owed to the camera/post task at the open. The stars and the head's

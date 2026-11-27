@@ -56,8 +56,9 @@ ACTS = [
 GATES = [("g01", "white", 16, 9), ("g02", "black", 17, 12)]
 GATE_COLOUR = {"g01": "paper", "g02": "dip"}
 # The change's steps, in frames from a node's first frame: the old copy clears as the odometer
-# starts, the new title decodes on the offbeat, the device arrives on the next pulse and pulls in.
-CHANGE = {"clear": 0, "clearFor": 4, "decode": 8, "arrive": 16, "focusFor": 5}
+# starts, the new title decodes on the offbeat, the device is arrived at on the next pulse, and the
+# camera pushes onto it over the last of these.
+CHANGE = {"clear": 0, "clearFor": 4, "decode": 8, "arrive": 16, "focusFor": 8}
 CHANGED = list(range(2, 16))  # the frame's slots, the two gates and the last node say their own
 ENDS = {0: "end", 1: "origin"}  # the two frame slots that stand where no dated row does
 

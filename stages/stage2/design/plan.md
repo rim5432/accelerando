@@ -13,6 +13,12 @@
 > the stage then open, and the expression — the stretch at speed — is theirs when they choose. The
 > slice is `renders/stage2-slice.mp4`; the whole film as it stands is `renders/stage2-whole.mp4`.
 > Stage 3 is the next container, opened when its work starts.
+>
+> **After the gate (2026-11-27).** The world's units, the dash's legs and the two devices were
+> revised in one pass and recorded after it (`C68`): the code now stands at the rig's frame of eight
+> units a year, the dash is a boom and a dive, and the devices are rebuilt in those units. The
+> slice and the whole film were rendered again on that build (L24); the gate's clip is superseded.
+> `C42` stands — the expression is the person's, and none of this has been seen by them.
 
 > **The one question.** Does the grammar hold?
 
@@ -200,7 +206,7 @@ sheets lie in its folder. Sheets are taken with
   burst, the dash, the crash, the draw-back and the close-up; the seek test at each.
 
 **Status.** Done — L12 (T5.1, T5.2), L13 (T5.3); L15 (T5.1, `C33`); L16 (T5.4, T5.5 — `C34`, `C35`);
-L18 (T5.5 revised — `C43`, `C44`).
+L18 (T5.5 revised — `C43`, `C44`); L24 (the world's units and the two legs — `C68`).
 
 ### T6 · The devices' place
 
@@ -294,7 +300,8 @@ warmed before the first seek).
   temp track (`renders/stage2-slice.mp4`).
 
 **Status.** Done — L19 (T12.1–T12.3 — `C49`), L22 (T12.3 read frame by frame under the delegation:
-one shot, and the acceleration after `C54`). Nobody has watched the stretch at speed; that
+one shot, and the acceleration after `C54`), L24 (the two devices rebuilt in the world's units — `C68`).
+Nobody has watched the stretch at speed; that
 reading is the person's (`C42`).
 
 ### T13 · Hand-off

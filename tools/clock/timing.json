@@ -21,7 +21,7 @@
     "clearFor": 4,
     "decode": 8,
     "arrive": 16,
-    "focusFor": 5
+    "focusFor": 8
   },
   "nodes": [
     {
@@ -88,7 +88,7 @@
         "clearEnd": 116,
         "decode": 120,
         "arrive": 128,
-        "focusEnd": 133
+        "focusEnd": 136
       }
     },
     {
@@ -116,7 +116,7 @@
         "clearEnd": 228,
         "decode": 232,
         "arrive": 240,
-        "focusEnd": 245
+        "focusEnd": 248
       }
     },
     {
@@ -141,7 +141,7 @@
         "clearEnd": 308,
         "decode": 312,
         "arrive": 320,
-        "focusEnd": 325
+        "focusEnd": 328
       }
     },
     {
@@ -166,7 +166,7 @@
         "clearEnd": 404,
         "decode": 408,
         "arrive": 416,
-        "focusEnd": 421
+        "focusEnd": 424
       }
     },
     {
@@ -191,7 +191,7 @@
         "clearEnd": 500,
         "decode": 504,
         "arrive": 512,
-        "focusEnd": 517
+        "focusEnd": 520
       }
     },
     {
@@ -216,7 +216,7 @@
         "clearEnd": 612,
         "decode": 616,
         "arrive": 624,
-        "focusEnd": 629
+        "focusEnd": 632
       }
     },
     {
@@ -243,7 +243,7 @@
         "clearEnd": 724,
         "decode": 728,
         "arrive": 736,
-        "focusEnd": 741
+        "focusEnd": 744
       }
     },
     {
@@ -268,7 +268,7 @@
         "clearEnd": 852,
         "decode": 856,
         "arrive": 864,
-        "focusEnd": 869
+        "focusEnd": 872
       }
     },
     {
@@ -293,7 +293,7 @@
         "clearEnd": 980,
         "decode": 984,
         "arrive": 992,
-        "focusEnd": 997
+        "focusEnd": 1000
       }
     },
     {
@@ -318,7 +318,7 @@
         "clearEnd": 1124,
         "decode": 1128,
         "arrive": 1136,
-        "focusEnd": 1141
+        "focusEnd": 1144
       }
     },
     {
@@ -345,7 +345,7 @@
         "clearEnd": 1268,
         "decode": 1272,
         "arrive": 1280,
-        "focusEnd": 1285
+        "focusEnd": 1288
       }
     },
     {
@@ -370,7 +370,7 @@
         "clearEnd": 1412,
         "decode": 1416,
         "arrive": 1424,
-        "focusEnd": 1429
+        "focusEnd": 1432
       }
     },
     {
@@ -395,7 +395,7 @@
         "clearEnd": 1572,
         "decode": 1576,
         "arrive": 1584,
-        "focusEnd": 1589
+        "focusEnd": 1592
       }
     },
     {
@@ -420,7 +420,7 @@
         "clearEnd": 1732,
         "decode": 1736,
         "arrive": 1744,
-        "focusEnd": 1749
+        "focusEnd": 1752
       }
     },
     {

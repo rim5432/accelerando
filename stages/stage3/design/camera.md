@@ -26,7 +26,7 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
   within the grammar's band (`constraints.md` · K5, K11).
 - **Path and states.**
   - **Arrival** (reference f309, 10.300 s): the photo comes in out of focus and pulls in over
-    the arrival pulse; our change lands the device at arrive 320, focusEnd 325
+    the arrival pulse; our change lands the device at arrive 320, focusEnd 328
     (`film/timing.js`, slot 4 `change`).
   - **Lift** (reference f312–354, 10.400–11.800 s): the camera rises with the assembly, the
     cube layers stacking above the photo through the hold.
