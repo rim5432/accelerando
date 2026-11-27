@@ -6,11 +6,13 @@
 // family's own 2 px core sits inside it (frame.md · Materials 4). The tube is emissive along its
 // length and brighter where the curve is steep — a ring's brightness follows its local curvature.
 //
-// The verb is *fold*. On the window's first frame the chain stands wide as an unfolded zigzag;
-// through the hold it contracts by itself through the mid-fold into a folded bundle; the two free
-// ends trail the bundle's lower left. The bundle turns slowly while it folds. At the leave the
-// bundle releases and drops out lower-left as a stretched smear, then dark — no fade, no wipe, no
-// per-window visibility toggle, no focus-out. Every state is a function of the frame's time alone.
+// The verb is *fold*. On the window's first frame the chain stands wide as one unfolded serpentine
+// in the mid band; through the hold it contracts by itself in one continuous motion into the folded
+// bundle; the two free ends trail the bundle's lower left. There is no intermediate anchor that
+// re-parameterises the fold: every frame's geometry is the same A→C blend of the window's instant.
+// The bundle turns slowly only after it has formed. At the leave the bundle releases and drops out
+// lower-left as a stretched smear, then dark — no fade, no wipe, no per-window visibility toggle,
+// no focus-out. Every state is a function of the frame's time alone.
 import { PIXEL } from "/film/systems/camera.js";
 import { FILM } from "/film/timing.js";
 import { PALETTE } from "/film/systems/tokens.js";
@@ -23,7 +25,6 @@ const CORE = 1.5; // px: the 2 px core inside the tube
 // Fold anchors in local frames k = f − 976 (the window's own clock). The zigzag stands on k0; the
 // arrival pulse is k16; the mid-fold reads at k44; the bundle holds from k72; the leave opens k108.
 const K_ARRIVE = 16;
-const K_MID = 44;
 const K_BUNDLE = 72;
 const K_HOLD_END = 108;
 const K_LEAVE = 108;
@@ -40,24 +41,52 @@ const between = (s, from, to) => clamp((s - from) / (to - from));
 let seed = 2024;
 const lcg = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-// The unfolded zigzag: a wide serpentine across the mid band, its free end at the lower left.
+// The unfolded strand: one continuous serpentine top to lower-left, a single line the eye follows
+// end to end, crossing the mid band wide. Runs alternate sides on a smooth S; the rounded corners
+// connect the runs so no strip reads detached.
 const A_CTRL = [
-  [400, 360, 20],
-  [-400, 190, -20],
-  [400, 20, 20],
-  [-400, -150, -20],
-  [360, -320, 20],
-  [-280, -420, -20],
+  [400, 620, 10],
+  [-400, 400, -10],
+  [400, 180, 10],
+  [-400, -40, -10],
+  [360, -300, 10],
+  [-340, -760, -10],
 ];
 
+// Catmull-Rom through the controls, resampled to n rings by arc length: rounded corners, one line.
 function resample(ctrl, n) {
+  const ext = [ctrl[0], ...ctrl, ctrl[ctrl.length - 1]];
+  const sampled = [];
+  const SUB = 12;
+  for (let i = 0; i < ctrl.length - 1; i++) {
+    const p0 = ext[i];
+    const p1 = ext[i + 1];
+    const p2 = ext[i + 2];
+    const p3 = ext[i + 3];
+    for (let s = 0; s < SUB; s++) {
+      const t = s / SUB;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const q = [0, 1, 2].map(
+        (c) =>
+          0.5 *
+          (2 * p1[c] +
+            (-p0[c] + p2[c]) * t +
+            (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 +
+            (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3),
+      );
+      sampled.push(q);
+    }
+  }
+  sampled.push(ctrl[ctrl.length - 1]);
   const segs = [];
   let total = 0;
-  for (let i = 0; i < ctrl.length - 1; i++) {
-    const dx = ctrl[i + 1][0] - ctrl[i][0];
-    const dy = ctrl[i + 1][1] - ctrl[i][1];
-    const dz = ctrl[i + 1][2] - ctrl[i][2];
-    const l = Math.hypot(dx, dy, dz);
+  for (let i = 0; i < sampled.length - 1; i++) {
+    const l = Math.hypot(
+      sampled[i + 1][0] - sampled[i][0],
+      sampled[i + 1][1] - sampled[i][1],
+      sampled[i + 1][2] - sampled[i][2],
+    );
     segs.push(l);
     total += l;
   }
@@ -72,53 +101,68 @@ function resample(ctrl, n) {
     }
     const u = segs[i] === 0 ? 0 : (d - acc) / segs[i];
     out.push([
-      ctrl[i][0] + (ctrl[i + 1][0] - ctrl[i][0]) * u,
-      ctrl[i][1] + (ctrl[i + 1][1] - ctrl[i][1]) * u,
-      ctrl[i][2] + (ctrl[i + 1][2] - ctrl[i][2]) * u,
+      sampled[i][0] + (sampled[i + 1][0] - sampled[i][0]) * u,
+      sampled[i][1] + (sampled[i + 1][1] - sampled[i][1]) * u,
+      sampled[i][2] + (sampled[i + 1][2] - sampled[i][2]) * u,
     ]);
   }
   return out;
 }
 
-// The folded bundle: a tight barrel of helical weave around the origin, its two free ends trailed to
-// the lower left. The mid-fold sits between the two, pulled halfway in.
+// The folded bundle: one strand wound as a barrel of overlapping helices around the origin, its two
+// free ends trailed off the bundle's lower left. The fold is a single A→C blend; no B anchor.
 function buildAnchors() {
   const zig = resample(A_CTRL, N);
   const A = zig.map((p) => [
-    p[0] + (lcg() - 0.5) * 32,
-    p[1] + (lcg() - 0.5) * 32,
-    p[2] + (lcg() - 0.5) * 60,
+    p[0] + (lcg() - 0.5) * 24,
+    p[1] + (lcg() - 0.5) * 24,
+    p[2] + (lcg() - 0.5) * 40,
   ]);
 
   const C = [];
-  const TURNS = 7;
+  const TURNS = 12;
+  const R = 360; // local px: coil radius
+  const SPREAD = 1640; // local px: full vertical spread of the barrel
+  const YOFF = -116; // drop the barrel into the mid-to-lower band
+  const TX = 0.18; // tilt the coil off the vertical, so its loops do not project as level rings
+  const TZ = -0.12;
+  const cX = Math.cos(TX);
+  const sX = Math.sin(TX);
+  const cZ = Math.cos(TZ);
+  const sZ = Math.sin(TZ);
   for (let i = 0; i < N; i++) {
     const t = i / (N - 1);
     const theta = t * TURNS * Math.PI * 2;
-    const r = 120 * (0.85 + 0.15 * Math.sin(i * 0.7));
-    let x = r * Math.cos(theta) + (lcg() - 0.5) * 32;
-    let y = (t - 0.5) * 520 + 18 * Math.sin(i * 0.9);
-    let z = r * Math.sin(theta) * 0.8 + (lcg() - 0.5) * 32;
+    const r = R * (0.68 + 0.32 * Math.sin(i * 0.55 + 1.2));
+    let x = r * Math.cos(theta) + 18 * Math.sin(i * 1.7);
+    let y = (t - 0.5) * SPREAD + YOFF + 30 * Math.sin(i * 0.8);
+    let z = r * Math.sin(theta) * 0.9 + 16 * Math.sin(i * 1.1);
+    // Tilt the coil about the station origin; loops slant and overlap instead of stacking level.
+    const y1 = y * cX - z * sX;
+    const z1 = y * sX + z * cX;
+    const x2 = x * cZ - y1 * sZ;
+    const y2 = x * sZ + y1 * cZ;
+    x = x2;
+    y = y2;
+    z = z1;
     // The free ends trail off the bundle's lower left, not into its centre.
     const endF = Math.max(within((9 - i) / 9), within((9 - (N - 1 - i)) / 9));
-    x += (-210 - x) * endF;
-    y += (-300 - y) * endF;
+    x += (-300 - x) * endF;
+    y += (-620 - y) * endF;
     z += (-10 - z) * endF;
     C.push([x, y, z]);
   }
+  // Match the zigzag's ring order top→bottom: the coil was built bottom→top, so reverse it, or
+  // each fold chord would swap ends through the centre and the bbox would knot then re-spread.
+  C.reverse();
 
-  const B = A.map((a, i) => [
-    a[0] * 0.6 + C[i][0] * 0.4,
-    a[1] * 0.6 + C[i][1] * 0.4,
-    a[2] * 0.6 + C[i][2] * 0.4,
-  ]);
-  return { A, B, C };
+  return { A, C };
 }
 
 export function makeChain(THREE) {
   const px = (n) => n * PIXEL;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const { A, B, C } = buildAnchors();
+  const { A, C } = buildAnchors();
   const object = new THREE.Group();
   // The body carries the fold's turn and the leave's drop; the outer object keeps the station
   // placement, so the leave offset never wipes it.
@@ -199,22 +243,16 @@ export function makeChain(THREE) {
   const refX = V(1, 0, 0);
   const col = new THREE.Color();
 
-  // The chain's centres at frame k, in local station px. Exposed for the module-side measurement.
+  // The chain's centres at frame k, in local station px. One continuous contraction A→C; the
+  // mid-fold (k44) is a point along the same blend, not a second anchor. Exposed for measurement.
   function pointsAt(k) {
-    const f1 = between(k, K_ARRIVE, K_MID);
-    const f2 = between(k, K_MID, K_BUNDLE);
+    const g = within(between(k, K_ARRIVE, K_BUNDLE));
     for (let i = 0; i < N; i++) {
-      let a;
-      let b;
-      if (k < K_MID) {
-        a = A[i];
-        b = B[i];
-      } else {
-        a = B[i];
-        b = C[i];
-      }
-      const g = k < K_MID ? within(f1) : within(f2);
-      P[i].set(a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g, a[2] + (b[2] - a[2]) * g);
+      P[i].set(
+        A[i][0] + (C[i][0] - A[i][0]) * g,
+        A[i][1] + (C[i][1] - A[i][1]) * g,
+        A[i][2] + (C[i][2] - A[i][2]) * g,
+      );
     }
     return P;
   }
@@ -280,13 +318,13 @@ export function makeChain(THREE) {
     fillTube(outer, curvature);
     fillTube(inner, curvature);
 
-    // The bundle turns slowly while it folds; the station frame itself holds still.
-    const turn = between(k, K_MID, K_HOLD_END) * 0.18;
+    // The bundle turns slowly only after it has formed; the station frame itself holds still.
+    const turn = between(k, K_BUNDLE, K_HOLD_END) * 0.12;
     body.rotation.y = turn;
 
     // The leave: the bundle releases and drops out lower-left, stretching into a smear, then dark.
     const leave = within(between(k, K_LEAVE, K_LEAVE + K_LEAVE_FOR));
-    body.position.set(px(-320 * leave), px(-620 * leave), 0);
+    body.position.set(px(-430 * leave), px(-620 * leave), 0);
     body.scale.set(1, 1 + 1.8 * leave, 1);
     const opacity = 1 - leave;
     outer.mat.uniforms.opacity.value = opacity;

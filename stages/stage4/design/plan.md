@@ -142,10 +142,11 @@ stands' own constants (spacing, count, line weight) are the probe's and the slot
   reads the weave; the leave is a smear and then dark (`K8`); no fade, no per-window visibility
   toggle (`K13`).
 
-**Status.** Under way — `L2` stands for the first run: the segment and the stills are made, and the
-frame counts and speeds are measured. The late phase is wrong — the dome sinks to f557 and stands
-large and centred again at f580 — and the hold's extent and the title plane are short of the slot's
-page; both are under repair at the slot itself.
+**Status.** Done (`runtime/log.md` · L2, L9). The dome stands right of centre in the middle band at
+the hold (71.8 %W × 40.3 %H from the module), the shell reads one woven structure with continuous
+lines, the title lies on a plane in perspective; the near-hold settles at 0.00 px/s and the rise
+past is one smoothstep inside the 225–450 px/s band, after which the dome only sinks. The arrival
+dolly and the shutter tiers are debts with named payers (`choices.md` · C19, C20).
 
 ### T3 · Slot 7 · GPT-3
 
@@ -204,9 +205,11 @@ sound are debts with named payers (`choices.md` · C19, C20).
   to:** 1080 × 1920, 30 fps, every frame of f848–976; the hold still, blurred, reads *wire*; the
   exit is the tunnel flung off as a streaked mass, then dark (`K8`).
 
-**Status.** Under way — `L5` stands for the rebuilt run: the wall reads as an interior, the extent,
-the core's drift and the treadmill's speed are measured, the seek answers. The treadmill stays the
-inferred reading the ledger names, and the delivery price is `T1.3`'s to settle.
+**Status.** Done (`runtime/log.md` · L5). The ring stands on the first frame at 98 %W with the core
+unresolved at centre and a 0.0 px drift across the hold; the racks stream outward as the inferred
+treadmill at 269.8 station px/s while the camera stays locked at the block's pose. The treadmill
+stays the inferred reading the ledger names, its delivery price is `T1.3`'s table, and the near-rank
+density and the audio are debts with payers.
 
 ### T6 · Slot 10 · AlphaFold
 
@@ -222,11 +225,11 @@ inferred reading the ledger names, and the delivery price is `T1.3`'s to settle.
   to:** 1080 × 1920, 30 fps, every frame of f976–1120; the fold stills at three states; the tangle
   drops lower-left and the frame goes dark (`K8`).
 
-**Status.** Under way — `L7` stands for the first run: the segment, the seven stills, the three
-states and the drop are measured, the pose frozen at the block. Three faults are under repair at the
-slot: the bundle stands at 31.2 %W against the page's 75 %W band; the fold collapses to a knot and
-stands larger again, so it is not monotone; the zigzag reads as three strips high in the frame
-instead of one chain in the middle band.
+**Status.** Done (`runtime/log.md` · L7, L10). The chain stands on the first frame as one serpentine
+in the middle band, folds once without a knot or a late expansion, holds as a bundle at 75.1 %W ×
+70.6 %H with its free ends lower-left, and leaves as its own drop — the camera frozen at the block,
+0 px/s. The bundle's density and the mid-fold's width dip are polish-pass debts (`work/stage4/s10`
+· D2, D6).
 
 ## The act's nodes
 

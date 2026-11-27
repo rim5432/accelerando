@@ -15,7 +15,7 @@ import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
 
 // Layout, px of the station frame.
-const R = 340; // dome radius
+const R = 340; // dome radius: the shell reads at the station's extent, space.md · Slot 6
 const C = { y: -40, z: 0 }; // dome centre: the rim circle sits here
 const CROWN = (20 * Math.PI) / 180; // polar angle the meridians end at: the open crown
 const STRUT_H = 180; // the struts' drop below the rim
@@ -130,7 +130,7 @@ export function makeTransformer(THREE, { line }) {
   // texture is baked once in the film's own face; the plane lives in the 3D scene, so the camera's
   // rise leaves the ink on the object.
   const TITLE = "Attention Is All You Need";
-  const planeW = 560;
+  const planeW = 520;
   const planeH = 130;
   const canvas = document.createElement("canvas");
   canvas.width = 1024;
@@ -147,8 +147,9 @@ export function makeTransformer(THREE, { line }) {
       depthWrite: false,
     }),
   );
-  titlePlane.position.set(px(-60), px(C.y - 210), px(-12));
-  titlePlane.rotation.x = -0.32;
+  titlePlane.position.set(px(-60), px(C.y - 210), px(-30));
+  titlePlane.rotation.x = -0.9; // the sheet recedes in perspective under the shell, not upright paste
+  titlePlane.rotation.y = 0.12;
   titlePlane.frustumCulled = false;
   object.add(titlePlane);
 
@@ -167,7 +168,7 @@ export function makeTransformer(THREE, { line }) {
 
   // The park: a point of the dome's right surface, clear of the strut base. The assembly's station
   // offset in picture px: right-of-centre, lifted into the middle band (space.md · Slot 6).
-  const OFFSET = new THREE.Vector3(px(330), px(170), 0);
+  const OFFSET = new THREE.Vector3(px(380), px(190), 0);
   const park = new THREE.Vector3(...domePoint(-0.6, 0.95).map((v) => px(v)));
 
   function play(since) {

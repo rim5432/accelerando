@@ -18,10 +18,11 @@ const T_ARRIVAL = [140.14, 52.83, 0];
 const P_HOLD = [135.5, 54.76, 14.72];
 const T_HOLD = [139.69, 53.0, 0];
 
-// Designed end pose: above the crown, aiming down at the shell. The hold's distance is kept (no
-// dolly is named this slot); the throw is vertical, the track the rise (space.md · Slot 6).
-const P_END = [P_HOLD[0], P_HOLD[1] + 2.6, P_HOLD[2] - 0.9];
-const T_END = [T_HOLD[0], T_HOLD[1] - 2.3, T_HOLD[2]];
+// Designed end pose: above the crown at ~19° look-down. The aim rides up a little with the camera so
+// the station drifts gently down the frame; the shell never climbs back to centre or reads larger.
+// The throw is vertical, the track the rise (space.md · Slot 6); no dolly is named this slot.
+const P_END = [P_HOLD[0], P_HOLD[1] + 4.11, P_HOLD[2] + 0.6];
+const T_END = [T_HOLD[0], T_HOLD[1] + 0.3, T_HOLD[2]];
 
 // Phase breaks, local seconds of the window (0 → data-duration). The ease-out settle finishes just
 // before this window opens (block 16.1–16.5; our window starts 16.5333), so the probe opens on the
