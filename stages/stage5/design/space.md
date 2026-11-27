@@ -8,7 +8,7 @@
 >
 > Reached from [`plan.md`](plan.md) · *Design pages*; read by T1.1 and the per-slot set tasks
 > 11–18. Admitted in [`choices.md`](choices.md) · C7; bound by [`constraints.md`](constraints.md) ·
-> K13, K14; why: [`rationale.md`](rationale.md) · C7, K13, K14.
+> K13, K20; why: [`rationale.md`](rationale.md) · C7, K13, K20.
 
 ## The act's sets in order
 
@@ -47,7 +47,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 ## The eight rows
 
 ### Slot 11 · DeepSeek-R1 · reference f1011–1206 · ours f1120–1264
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 11; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C10, K13, K14.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 11; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C10, K13, K20.
 
 - **Family.** Volume: a tree of links with depth in its branches, read by the order its
   layers cross the frame ([`stage1/design/space.md`](../../stage1/design/space.md) · *Seven set
@@ -71,7 +71,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   board surface to cross.
 
 ### Slot 12 · IMO 2025 · reference f1206–1401 · ours f1264–1408
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 12; [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C11, K13, K14.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 12; [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C11, K13, K20.
 
 - **Family.** **Paper**: a drawn figure on a plane — lines and labels, nothing lit
   ([`stage1/design/space.md`](../../stage1/design/space.md) · *Seven set families*, Paper; the
@@ -88,14 +88,14 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   glow, no shadow, no outline on the type ([`frame.md`](../../../frame.md) · *Light*, *Type*).
 - **Entrance · exit.** Arrives out of slot 11's streaks; leaves as the figure enlarges and
   flies off up-left (gap 46.8–47.5, `camera.md` § 3).
-- **What it affords.** One move only: a long hold with a very slow push. The defence is the
-  affordance, not the pacing: a labelled diagram is read at one distance — any glide or roll
-  would ask the viewer to re-read the labels, and the hold *is* the claim
+- **What it affords.** One move only: a long hold with a very slow push. A labelled diagram is
+  read at one distance; any glide or roll would ask the viewer to re-read the labels
   ([`stage1/design/camera.md`](../../stage1/design/camera.md) · *The grammar: set → move → why*,
-  Paper). The reference's flare at point E is not carried here.
+  Paper). The reference's flare at point E is not carried here. The defence — that the
+  affordance, not the pacing, carries the read — is [`aesthetic.md`](aesthetic.md) · Slot 12.
 
 ### Slot 13 · GR00T N1.7 · reference f1401–1626 · ours f1408–1568
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C12, K13, K14.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C12, K13, K20.
 
 - **Family.** Volume: a body with depth, its parts landing along a frame
   ([`stage1/design/space.md`](../../stage1/design/space.md) · Volume).
@@ -117,7 +117,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   body is one station, not a board.
 
 ### Slot 14 · Mythos 5 · reference f1626–1725 · ours f1568–1728
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C13, K13, K14.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C13, K13, K20.
 
 - **Family.** Volume / instanced field: a cloud of candidates in depth, condensing onto one
   site. The reference member is the world-seed's mesh sphere
@@ -140,7 +140,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   plane under the cloud.
 
 ### Slot 15 · One Prompt · reference f1725–1899 · ours f1728–1888
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C14; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C14, K13, K14.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C14; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C14, K13, K20.
 
 - **Family.** **World**: terrain with a ground plane, a horizon of sorts, the camera at player
   height ([`stage1/design/space.md`](../../stage1/design/space.md) · World; members: the island
@@ -155,9 +155,9 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   99.8 % width, 74.6 % height; `obj_n` 305,760; luma 182.8, the act's brightest station. The
   top-down disc state (f1875) likewise fills the frame, 99.8 % × 74.6 %.
 - **Light / material.** Instanced field: one normal-angle term, no cast shadow; daylight on
-  the field. The reference's washed-out HUD on white sky is a defect, not a look to keep
-  (`effects.md` § 5, *Readability note*); our HUD reads on the brightest sky
-  ([`constraints.md`](constraints.md) · K5).
+  the field. Our HUD reads on the brightest sky ([`constraints.md`](constraints.md) · K5); the
+  reference's washed-out HUD on white sky is not carried over — the judgement that it is a
+  defect is [`aesthetic.md`](aesthetic.md) · Slot 15.
 - **Entrance · exit.** Arrives on slot 14's descent; leaves into the white gate as the disc
   blows out.
 - **What it affords.** Fly-through at ground level; crane up; pull-back to a disc. The ground
@@ -183,7 +183,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   move a void does not entail is named here.
 
 ### Slot 17 · The fall to black · reference f1908–1944 · ours f2048–2208
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 17; [`choices.md`](choices.md) · C16; [`constraints.md`](constraints.md) · K13, K14; [`rationale.md`](rationale.md) · C16, K13, K14.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 17; [`choices.md`](choices.md) · C16; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C16, K13, K20.
 
 - **Family.** **Void**: no set at all. The reference's disc turns from top-down to side view
   and smears past; after the dive the frame is black with a thin beam.
@@ -203,7 +203,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   · Void). The fall is a dive, not a fade ([`constraints.md`](constraints.md) · K7).
 
 ### Slot 18 · Navier–Stokes · reference f1944–2370 · ours f2208–2432
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 18; [`choices.md`](choices.md) · C17; [`constraints.md`](constraints.md) · K13, K14, K16; [`rationale.md`](rationale.md) · C17, K13, K14, K16.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 18; [`choices.md`](choices.md) · C17; [`constraints.md`](constraints.md) · K13, K20, K16; [`rationale.md`](rationale.md) · C17, K13, K20, K16.
 
 - **Family.** Four sets in one node, handed off without a cut:
   1. **Flat station** — the typed equation, flat ink on `void`.
@@ -246,11 +246,11 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 ## Set rhymes held in this act
 
 - **Line against line.** Slot 11's search tree and slot 12's paper figure are both flat line on
-  `void`: one the machine searching, the machine proving. The rhyme is the pair of directions
-  (`stage1/design/space.md` · *Set rhymes*, *Plane against plane*).
+  `void` (`stage1/design/space.md` · *Set rhymes*, *Plane against plane*); what the pair reads
+  as is [`aesthetic.md`](aesthetic.md) · Slot 11 and Slot 12.
 - **The world's two births.** Slot 14's cloud condensing onto a site and slot 15's prompt
-  building a world keep the reference's pairing — matter, then a sentence — though our slot 14
-  settles on a target rather than seeding a world.
+  building a world keep the reference's pairing; our slot 14 settles on a target rather than
+  seeding a world. The pairing's reading is [`aesthetic.md`](aesthetic.md) · Slot 14 and Slot 15.
 - **The beam through the proof.** Slot 18's four states keep one line and one head; the line is
   the film's pen from the first drawn link to the last terrain rise.
 

@@ -650,6 +650,17 @@ window shows the typing, the scatter, the burst, the terrain rise and the pull-b
 all three states and no verdict; the arrival is the loudest event on the grid; the still is set
 beside *The imagery* and *The camera language* at the gate (K12).
 
+## The rhymes
+
+- **Line against line.** Slots 11 and 12 are both flat line on `void`: one the machine
+  searching, the machine proving. The tree branches toward an answer that comes last; the
+  figure closes one that stands already. The geometry is [`space.md`](space.md) · Slot 11,
+  Slot 12.
+- **The world's two births.** Slots 14 and 15 keep the reference's pairing — matter, then a
+  sentence: the cloud condenses (matter), the prompt builds the world (the sentence). Our
+  slot 14 settles on a target rather than seeding a world. The sets are [`space.md`](space.md)
+  · Slot 14, Slot 15.
+
 ## The limit
 
 Every node above is `status: outline` in [`STORYBOARD.md`](../../../STORYBOARD.md); no final frame

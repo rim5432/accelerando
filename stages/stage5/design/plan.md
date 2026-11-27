@@ -49,6 +49,8 @@ and the voxel world: `K9` to `K11` of [`constraints.md`](constraints.md).
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - Each explanatory page is reached from *Design pages* and names back its tasks, `C`/`K` and
   rationale rows (K19, K20).
+- The look page [`aesthetic.md`](aesthetic.md) is read at each slot's gate: imagery, material,
+  stance and expression named against the slot, carrying no dimension, magnitude or clock frame.
 - The person has watched the act.
 
 ## Design pages
@@ -58,7 +60,7 @@ table; no line below restates a value the page owns ([`constraints.md`](constrai
 
 | Page | What it explains | Tasks that read it | Records that admit and bind it |
 |---|---|---|---|
-| [`space.md`](space.md) | The eight stations and two erasures: family, depth band, support · ground · void, hold extent, what the geometry affords; no move and no expression | T1.1; the per-slot set tasks 11–18 | C7; K13, K14 |
+| [`space.md`](space.md) | The eight stations and two erasures: family, depth band, support · ground · void, hold extent, what the geometry affords; no move and no expression | T1.1; the per-slot set tasks 11–18 | C7; K13, K20 |
 | [`camera.md`](camera.md) | The eight shot lists: shot, path and states, speed, zoom, roll, focus, anchors, transition out, and the affordance that entails the move; each slot's *The path curve* block carries the rig's world-space trajectory; no set dimension | T1.2; the per-slot camera tasks 11–18 | C8, C19; K14, K15, K17, K18, K21 |
 | [`evidence.md`](evidence.md) | The eight ledger rows: reference frames and times, still, set observed, measured camera row, RE source, our side, difference, status; the 16–18 re-segmentation | the per-slot tasks, before each camera task | C9; K18 |
 | [`aesthetic.md`](aesthetic.md) | The expression per slot — imagery, material, stance, expression — read as look only; no dimension, magnitude or clock frame number | the per-slot tasks at the gate | C6; K12 |
