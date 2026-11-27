@@ -166,5 +166,10 @@ next agent can find why it looks that way.
   it is under.
 - **The code** — `npm run check`, clean.
 - **The records** — `python tools/stage_check.py`, clean.
+- **The pages against their owners** — `python tools/measure_scan.py <stage>` lists every line of
+  the stage's `design/plan.md` and `design/aesthetic.md` that carries a number with a unit. Read
+  each line: a set dimension moves to `space.md`, a camera magnitude to `camera.md`; a number that
+  is neither — a material's width, a measured ladder — stays, and the sentence says what it
+  measures. The tool lists; the reading is yours.
 - **For the person** — the Studio preview, if the change is one to watch. How to open it and stop
   it is in [`AGENTS.md`](../../AGENTS.md).
