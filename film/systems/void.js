@@ -5,7 +5,7 @@
 // ride or a pull. Their places are laid out once by a seeded generator; nothing here reads a clock.
 import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
 import { LENS, PIXEL, skyBox } from "./camera.js";
-import { PALETTE, rgba } from "./tokens.js";
+import { OPEN, PALETTE, rgba } from "./tokens.js";
 
 // A band: its range of depth behind the plane, how many stars a unit of its plane carries, and the
 // dot's width and brightness on the canvas. The far band is near enough to infinity that a ride
@@ -46,10 +46,9 @@ const CLEARING = {
 };
 const CLEAR_IN = 8; // frames the clearing opens over, from the arrival
 const CLEAR_OUT = 4; // frames it closes over, into the dash that leaves
-// The exposure, in seconds: the look's middle tier, 0.43 of a frame (frame.md · Motion look). The
-// camera's pose is continuous from frame to frame — every move leaves where the last came to rest —
-// so an exposure may cross a frame's edge.
-const SHUTTER = 0.43 / FILM.fps;
+// The exposure, in seconds. The camera's pose is continuous from frame to frame — every move leaves
+// where the last came to rest — so an exposure may cross a frame's edge.
+const SHUTTER = OPEN / FILM.fps;
 // The frame's rectangle, turned by any roll and tilted by the camera's lean, fits in a square of this
 // many of its half-heights.
 const FRAME_MARGIN = 1.5 * Math.tan((LENS.fov * Math.PI) / 360);

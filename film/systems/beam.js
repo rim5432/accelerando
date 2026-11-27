@@ -13,7 +13,7 @@ const BAND = 0.88;
 const LEAN = (14 * Math.PI) / 180; // of the ellipse's long axis from the picture's upright: a shockwave, not a coil
 const LIFE = 3; // frames the band is drawn for: long enough to cross the frame at a stand on the head
 const SPEED = [0.78, 0.4, 1.35]; // world units: the front's radius is the first, plus the second times the age in frames to the third
-const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse two-thirds wide
+const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse three-quarters wide
 const TRAIL = 0.2; // s of the head's path the trail covers
 const SAMPLES = 10;
 const WAKE = 55; // frames the trail takes to cool once the head has stopped: the line stands behind the head while the device is read, as the reference keeps it
@@ -98,5 +98,5 @@ export function makeBeam(rig) {
     };
   }
 
-  return { burst, lightAt, burstAt, impactAt, trailAt };
+  return { lightAt, burstAt, impactAt, trailAt };
 }

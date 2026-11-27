@@ -2,11 +2,12 @@
 // the head's glow are segments on their own layers, drawn between the ends of the exposure; the world
 // is drawn at every instant of the exposure and averaged. A tier per move, by how far the world slides
 // in a frame: nothing in a hold, four samples through a dash, a draw-back or a push, eight in a whip.
-// The exposure is 0.43 of a frame, the look's middle tier. The HUD is never smeared (K6).
+// The exposure is the look's (`tokens.js` · `OPEN`). The HUD is never smeared (K6).
 import { FILM, frameOf, nodeAtFrame } from "/film/timing.js";
 import { paramOf } from "./curve.js";
+import { OPEN } from "./tokens.js";
 
-export const OPEN = 0.43; // of a frame
+export { OPEN }; // the probes that draw through the shutter import it from here
 const MOST = 8;
 const TIERS = [8, 120]; // px a frame of the world's slide at the station's depth: under the first, one instant; under the second, four; above, eight
 // The exit's smear is the shutter's top tier over its last frames (K8: two to three frames, then

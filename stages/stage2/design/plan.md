@@ -40,6 +40,9 @@
 
 > **The plan stays open.** The policy line seals T1–T14, opens C42, and freezes the later acts.
 > No stage close; a new build task is a period row, not a task.
+>
+> **S2b (2026-11-28).** The slice's code was read under stage1/K20 and its findings paid or held —
+> a period row, not a task (C95, L40); the policy line seals it again.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
