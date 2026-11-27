@@ -8,12 +8,20 @@ this stage's [`evidence.md`](evidence.md), and the move each station affords is 
 [`camera.md`](camera.md). A station built to the reference's arrangement is marked
 *placed*; a part we changed is marked *designed*.
 
+**Reached from** [`plan.md`](plan.md) · T6.1, T12.1, T12.2. **Decided by**
+[`choices.md`](choices.md) · C59, C48, C49, C62, C63. **Bound by**
+[`constraints.md`](constraints.md) · K18, K4, K22. **Answers to**
+[`rationale.md`](rationale.md) · C59, C49, C62, C63, K18, K4, K22. This page is an
+explanatory design page: the plan reads it, and it decides nothing by itself.
+
 Both stations float on the act's black void; neither has a floor, a room, a scale
 reference or colour carried as evidence (stage 1 · The ground). The two stations are one
 batch: the slab leaves on the head's dash and the board arrives on the same dash
 ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 2–3, joins).
 
 ## Slot 2 · Perceptron, 1958 · set placed, camera designed
+
+**Plan task.** [`plan.md`](plan.md) · T12.1.
 
 - **Station.** The slot's own set, in the family *flat station* (stage 1 · Space): a
   grid slab waiting at its station, two clusters of ring-nodes wired across it — six small
@@ -72,6 +80,8 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
   in [`camera.md`](camera.md) · Slot 2.
 
 ## Slot 3 · Deep Blue, 1997 · set placed (grey answer ring designed), camera placed on the push-slide, arrival and stand designed
+
+**Plan task.** [`plan.md`](plan.md) · T12.2.
 
 - **Station.** The slot's own set, in the family *board with rim* (stage 1 · Space): a
   chessboard of squares, tokens on the near and far ranks, a white move ring opening on a

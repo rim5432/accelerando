@@ -10,6 +10,11 @@ decision it names is a row in `choices.md`; C38 admits the page. The set geometr
 `space.md`, the camera magnitudes in `camera.md`, and the measured reference side in
 `evidence.md`; this page carries neither a set dimension nor a camera number.
 
+**Reached from** [`plan.md`](plan.md) · T4.1, T4.2, T12.1, T12.2. **Decided by**
+[`choices.md`](choices.md) · C38, C55, C24. **Bound by** [`constraints.md`](constraints.md) ·
+K17, K16, K8. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8. This page
+is an explanatory design page: the plan reads it, and it decides nothing by itself.
+
 The reference is evidence, not a model. Its reading is
 [`reference/11_aesthetics/imagery/readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
 § 2–3; its nodes are [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv)
@@ -106,7 +111,9 @@ a bass-led open fifth, no third, a click on our grid, an accent at each arrival.
 The risk: the open fifth can read as a drone if the click is too quiet; the click can read as a
 metronome if the bed is too plain; the 90 Hz accent can read as a thump if it is too loud.
 
-## Slot 2 · Perceptron · 1958 · 3.733–7.467
+## Slot 2 · Perceptron · 1958
+
+**Plan task.** [`plan.md`](plan.md) · T12.1.
 
 **The content.** 1958 · "Perceptron" · "Failed guesses correct its weights until it sorts." The
 source is the Cornell news of the 1958 demonstration and Rosenblatt's paper
@@ -148,7 +155,9 @@ constant. The low fundamental the file does not sound is the sub under the small
 resonance is depth, not volume. The event times are the clock's, in [`evidence.md`](evidence.md) and
 [`film/timing.js`](../../../film/timing.js).
 
-## Slot 3 · Deep Blue · 1997 · 7.467–10.133
+## Slot 3 · Deep Blue · 1997
+
+**Plan task.** [`plan.md`](plan.md) · T12.2.
 
 **The content.** 1997 · "Deep Blue" · "Beats the reigning world champion, 3.5 to 2.5." The source
 is IBM's history and THINK ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 3). The claim is a result,

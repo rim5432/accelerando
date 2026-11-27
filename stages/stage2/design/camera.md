@@ -8,7 +8,15 @@ are this stage's [`evidence.md`](evidence.md), and the set each move serves is
 slots' ledger rows are complete, and the `camera` field of each slot in
 [`film/timing.js`](../../../film/timing.js) carries our numbers.
 
+**Reached from** [`plan.md`](plan.md) · T5.2, T5.5, T6.2, T12.1, T12.2. **Decided by**
+[`choices.md`](choices.md) · C60, C25, C27, C35, C43, C48, C50, C54, C62, C63, C67. **Bound by**
+[`constraints.md`](constraints.md) · K3, K19, K20, K21, K22, K26. **Answers to**
+[`rationale.md`](rationale.md) · C60, C27, C35, C43, C50, C54, C62, C63, C67, K19, K20, K21, K22, K26.
+This page is an explanatory design page: the plan reads it, and it decides nothing by itself.
+
 ## Slot 2 · Perceptron, 1958 · camera designed
+
+**Plan task.** [`plan.md`](plan.md) · T5.5, T12.1.
 
 - **Shot size.** A medium on the slab at the station stand; the hold closes to a close-up
   on the dividing line and the two clusters (`space.md` · Slot 2;
@@ -37,8 +45,13 @@ slots' ledger rows are complete, and the `camera` field of each slot in
 - **Speed.** The ride runs with the head; reference head velocity in the gap is evidence
   only, not a number we carry (`head_runs.csv` stretch 1, f188–194;
   [`evidence.md`](evidence.md)). The hold's own travel is a slow creep, not a glide.
-- **Zoom.** Close-up at ×2 for the hold; the creep is −1 %/s through the hold
-  (`timing.js` s02 `camera.creep: -1`; `choices.md` · C27). No second push inside the
+- **Zoom.** The hold closes to a close-up; the creep is −1 %/s through the hold
+  (`timing.js` s02 `camera.creep: -1`; `choices.md` · C27). The close-up stands at ×2
+  (`timing.js` s02 `camera.close: 2`): it is above the ×1.4 working bound and above the
+  reference's own ceiling. The reference's cumulative zoom over its Perceptron window
+  f105–189 pulls back to 0.810, and its largest inside-scene push anywhere is Deep Blue's
+  ×1.42 (`stage1/C67`). It is not claimed inside the bound; the excess is debt `C66`, paid
+  at the next open of `film/systems/camera.js`'s `cam.close`. No second push inside the
   node: one approach is the grammar's rule for a station this size
   (stage 1 · The moves, rule 8).
 - **Roll.** No named roll this slot. The reference settle carries +3 °/s inside the glide
@@ -68,7 +81,62 @@ slots' ledger rows are complete, and the `camera` field of each slot in
   creep that attends while the machine works. The move follows the plane's affordance; it
   does not decorate it.
 
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (the rig,
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*). This is the camera's trajectory P(t), not the clock curve
+  (`reference/07_timeline/axis.md`) and not the narrative arc.
+- **Station.** P(s = 0.1042) = (16.678, 0.004, 0) [`computed`]; the tangent is near flat,
+  the roll −19.98° at this anchor (`stage1` rig).
+- **Poses** [`computed` from the rig; the frame marks are computed at the module as it stands]:
+  - start (f112, dash): position (−0.627, 0.744, 2.943), target (0.051, 0.140, 0),
+    up (0.342, 0.940, 0), zoom 5.0, d 3.08 u.
+  - arrival (f128): position (15.762, 1.767, 6.689), target (17.304, 0.395, 0),
+    up (0.342, 0.940, 0), zoom 2.2, d 7.00 u.
+  - hold: zoom 2.0, d = 15.4008/2.0 = 7.70 u; mid pose (15.193, 2.147, 7.417),
+    target (16.904, 0.625, 0).
+  - end (f223): zoom 1.947, d 7.91 u; position (15.166, 2.187, 7.557),
+    target (16.908, 0.637, 0).
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset is
+  held in screen pixels; the track follows the head along the curve through the dash law; the
+  zoom is the hold's creep — smoothstep the push and the aim's lead, cubic-out the draw-back,
+  linear creep in the hold (rig easing).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 3.08 u at the start stand, 7.00 u at the crash,
+  7.70 u at the hold, 7.91 u at the end [`computed`]. v and a split into the track (the curve's
+  tangent times ṡ) and the dolly; no speed in the hold. Crash v 51.50 u/s, a 13,410.7 u/s²
+  [`computed at the module as it stands`].
+- **Curvature.** κ_c(s = 0.1042) ≈ 0 u⁻¹ (radius ≈ 34,512 u) [`computed`]; the camera's own
+  path adds the dolly term −V·zoom′/zoom² to the track curvature; κ = 0 in the hold, where the
+  path is a point or a straight dolly. Crash κ 0.744 [`computed at the module as it stands`].
+- **Length.** Track arc 16.7 u plus dolly 4.6 u = 21.3 u over the slot [`computed`]; the
+  per-second split and the phase peaks are module-as-stands, not design values.
+- **Screen.** 360 px/unit at the hold (179.9·2.0); the crash reads 398 px/unit; a point 6 u
+  behind the station is at ≈0.56 of the station's scale at the hold [`computed`]. The %/s and
+  °/s quoted above are the screen column ([`evidence.md`](evidence.md) · Slot 2); this block is
+  geometry, not a second speed column.
+- **Smooth / broken.** Smooth through the ride and the hold; the derivative breaks at the
+  gap's start, the arrival pulse, the draw-back's end and the push's end — position continuous,
+  speed not; break frames f114, f128, f134, f139, f144 [`computed at the module as it stands`].
+- **Measured, computed, designed.** The reference side is screen only
+  (`reference/03_motion/camera.csv` f135–149, ok 10/15: dx +76.2, dy +166.2 px/s, zoom −56.9
+  %/s, roll +2.9 °/s; f150–188, ok 38/39; [`evidence.md`](evidence.md) · Slot 2): a 3-D
+  reference path is not recoverable and is never claimed. Ours is computed from the rig; the
+  head-led crash and the close-up stand are the designed move (`C35`, `C43`, `C54`); the ×2
+  close-up is the debt `C66`.
+- **What the set pays for.** The *flat station* family affords a hold on the normal and a dolly
+  along it, no lateral travel: a tilted plane has no depth to slide or dive through
+  ([`space.md`](space.md) · Slot 2; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 2. Proof:
+  [`evidence.md`](evidence.md) · Slot 2. Rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig*. Decided by `C60`,
+  `C62`, `C67`; bound by `K19`, `K20`, `K26`; reasons: [`rationale.md`](rationale.md) · C60,
+  C62, C67, K19, K20, K26.
+
 ## Slot 3 · Deep Blue, 1997 · camera placed on the push-slide, arrival and stand designed
+
+**Plan task.** [`plan.md`](plan.md) · T6.2, T12.2.
 
 - **Shot size.** An oblique medium on the whole board at the station stand; the push
   brings the near rank and the chosen square closer, the near edge cropping the lower
@@ -78,8 +146,8 @@ slots' ledger rows are complete, and the `camera` field of each slot in
   stands above the board once the crash is over.
 - **Height.** Above the far rim through the hold; the head's park is in clear sky beyond
   the rim, not over a square.
-- **Lens · distance.** The station stand; the push to ×1.42 is the film's largest approach
-  inside a history node, the scale's first step up from slot 2 (`choices.md` · C29;
+- **Lens · distance.** The station stand; the push reaches the reference's own ceiling
+  (`C65`), the scale's first step up from slot 2 (`choices.md` · C29;
   stage 1 · Shot sizes).
 - **Path and states.** States stand on `timing.js` s03 `change`; reference boundaries are
   evidence in [`evidence.md`](evidence.md):
@@ -95,10 +163,12 @@ slots' ledger rows are complete, and the `camera` field of each slot in
   - **Leave** (f304, 10.133 s): the head dashes on; the board is left behind on the
     line.
 - **Speed.** The ride runs with the head; reference push-slide mean travel +72, −41 px/s
-  is evidence only (`camera.md` § 2 row 2; [`evidence.md`](evidence.md)). The slide's
+  is evidence only (`reference/08_notes/camera.md` § 2 row 2; [`evidence.md`](evidence.md)). The slide's
   carried head moves right and up with the board's content, not ahead of it.
 - **Zoom.** Push to ×1.42 (`timing.js` s03 `camera.push: 1.42`); the reference compound
-  zoom lands at the same factor (`evidence.md` · cumulative ×1.41). No pull-back inside
+  zoom lands at the same factor (`evidence.md` · cumulative ×1.41). This is the reference's
+  own measured ceiling, not inside the ×1.4 working bound: it is the recorded bend `C65`
+  under `stage1/C67`, reachable only because the bend is on a row. No pull-back inside
   the node after the push.
 - **Roll.** No named roll this slot. The reference push-slide carries −2 °/s inside the
   glide band; ours names none, and the dive/skim pair belongs to slot 5
@@ -126,3 +196,55 @@ slots' ledger rows are complete, and the `camera` field of each slot in
   the camera stays above the table and lets the slide do the travelling. The reference's
   push-in and slide match this affordance and are kept; the crash, the draw-back and the
   20° stand are ours, staged around that kept path.
+
+### The path curve
+
+- **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station
+  frame at the head's point, its up `along` rotated by the roll (the rig,
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
+  path*). This is the camera's trajectory P(t), not the clock curve
+  (`reference/07_timeline/axis.md`) and not the narrative arc.
+- **Station.** P(s = 0.6124) = (97.98, 2.29, 0) [`computed`]; the roll is −17.55° at this
+  station. Across the rig the roll runs −19.98° at the first change to +1.72° at s = 1.
+- **Poses** [`computed` from the rig; the frame marks are computed at the module as it stands]:
+  - start (f224, dash): position (15.165, 2.188, 7.560), target (16.908, 0.637, 0),
+    up (0.342, 0.940, 0), zoom 1.947, d 7.91 u.
+  - arrival (f240): position (96.990, 4.012, 6.689), target (98.589, 2.707, 0),
+    up (0.302, 0.954, 0), zoom 2.2, d 7.00 u.
+  - hold: zoom 1.42, d = 15.4008/1.42 = 10.85 u; mid pose (95.542, 4.789, 10.364),
+    target (98.019, 2.767, 0).
+  - end (f303): zoom 1.42, d 10.85 u; position (94.958, 4.667, 10.364),
+    target (97.436, 2.645, 0).
+- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset is
+  held in screen pixels; the track follows the head along the curve through the dash law; the
+  push is smoothstep, the slide linear, the aim's lead smoothstep (rig easing).
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 7.91 u at the start, 7.00 u at the crash, 10.85 u
+  at the hold and the end [`computed`]. v and a split into the track (the curve's tangent times
+  ṡ) and the dolly; no speed in the hold. Crash v 127.14 u/s, a 21,217.3 u/s²
+  [`computed at the module as it stands`].
+- **Curvature.** κ_c(s = 0.6124) = 0.0123 u⁻¹ (an 81-unit radius) [`computed`]; the dolly
+  term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold. Crash κ 0.312
+  [`computed at the module as it stands`].
+- **Length.** Track arc 81.4 u plus dolly 3.1 u = 84.5 u over the slot [`computed`]. The
+  push is where the dolly term, not the track, does the work: the board's normal brings the
+  near rank closer, the slide only reads along the plane.
+- **Screen.** 255 px/unit at the hold (179.9·1.42); the crash reads 398 px/unit; a point 6 u
+  behind the station is at ≈0.64 of the station's scale at the hold [`computed`]. The %/s and
+  °/s quoted above are the screen column ([`evidence.md`](evidence.md) · Slot 3); this block
+  is geometry, not a second speed column.
+- **Smooth / broken.** Smooth through the ride and the hold; the derivative breaks at the
+  gap's start, the arrival pulse, the draw-back's end and the push's end — position continuous,
+  speed not; break frames f226, f240, f246, f251, f256 [`computed at the module as it stands`].
+- **Measured, computed, designed.** The reference side is screen only
+  (`reference/03_motion/camera.csv` f189–194, ok 4/6; f228–290, ok 63/63: dx +72.2,
+  dy −40.8 px/s, zoom +16.4 %/s, roll −2.07 °/s; [`evidence.md`](evidence.md) · Slot 3): a
+  3-D reference path is not recoverable and is never claimed. Ours is computed from the rig;
+  the oblique stand, crash and draw-back are the designed move, the push-slide is placed
+  (`C35`, `C50`); the ×1.42 reach is the recorded bend `C65`, not an inside-bound claim.
+- **What the set pays for.** The *board with a rim* affords a push along the normal to the rim
+  then a slide in the plane ([`space.md`](space.md) · Slot 3; stage 1 · camera families).
+- **Where the rest is.** Set: [`space.md`](space.md) · Slot 3. Proof:
+  [`evidence.md`](evidence.md) · Slot 3. Rig:
+  [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig*. Decided by `C60`,
+  `C63`, `C67`; bound by `K19`, `K20`, `K26`; reasons: [`rationale.md`](rationale.md) · C60,
+  C63, C67, K19, K20, K26.
