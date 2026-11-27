@@ -119,7 +119,7 @@ sound events — wait for the batch that mounts each slot, and are rows of
 - **T1.4** The seek test. **Comes to:** a frame sought alone equals the same frame sought after
   its neighbours; the channel difference is stated, not assumed (`stage0/K2`).
 
-**Status.** Finished — see `runtime/log.md` · L1.
+**Status.** Under way — the probe is being run; its row is not yet written (`K1`).
 
 ### T2 · Slot 6 · Transformer
 
@@ -138,7 +138,7 @@ sound events — wait for the batch that mounts each slot, and are rows of
   reads the weave; the leave is a smear and then dark (`K8`); no fade, no per-window visibility
   toggle (`K13`).
 
-**Status.** Finished — see `runtime/log.md` · L2.
+**Status.** Under way — the probe, the segment and the stills are being built; no row yet.
 
 ### T3 · Slot 7 · GPT-3
 
@@ -155,7 +155,7 @@ sound events — wait for the batch that mounts each slot, and are rows of
   to:** 1080 × 1920, 30 fps, every frame of f608–720; the hold still, blurred, reads *scale*; the
   exit is a smear and then dark (`K8`).
 
-**Status.** Finished — see `runtime/log.md` · L3.
+**Status.** Under way — the probe, the 112-frame segment and the stills are run; its row is not yet written.
 
 ### T4 · Slot 8 · ChatGPT
 
@@ -172,7 +172,7 @@ sound events — wait for the batch that mounts each slot, and are rows of
   to:** 1080 × 1920, 30 fps, every frame of f720–848; the hold still, blurred, reads *type*; the
   panel drops out the bottom and the frame goes dark (`K8`).
 
-**Status.** Finished — see `runtime/log.md` · L4.
+**Status.** Under way — the probe, the segment and the stills are being built; no row yet.
 
 ### T5 · Slot 9 · Aurora
 
@@ -189,7 +189,7 @@ sound events — wait for the batch that mounts each slot, and are rows of
   to:** 1080 × 1920, 30 fps, every frame of f848–976; the hold still, blurred, reads *wire*; the
   exit is the tunnel flung off as a streaked mass, then dark (`K8`).
 
-**Status.** Finished — see `runtime/log.md` · L5.
+**Status.** Under way — the probe, the segment and the stills are being built; no row yet.
 
 ### T6 · Slot 10 · AlphaFold
 
@@ -205,7 +205,7 @@ sound events — wait for the batch that mounts each slot, and are rows of
   to:** 1080 × 1920, 30 fps, every frame of f976–1120; the fold stills at three states; the tangle
   drops lower-left and the frame goes dark (`K8`).
 
-**Status.** Finished — see `runtime/log.md` · L6.
+**Status.** Under way — the probe is being built; no row yet.
 
 ## The act's nodes
 
