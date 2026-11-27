@@ -216,7 +216,7 @@ and head are continuous across the gap to slot 2 (`stage2/K5`); the rewind's las
 stand — the burst close on the head at the origin — is owed to this stage and the
 hold stands in for it now (`stage2/C37`).
 
-## Slot 19 · The credit · 2026.09.27
+## Slot 19 · The credit
 
 **The content.** Two lines, typed
 ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 19, claim). The lines are the
@@ -473,7 +473,7 @@ What this act has not settled, and the row that owns each debt:
 | Debt | What is not yet true | Payer / owner row |
 |---|---|---|
 | The sky at the reveal | the sky's box is sized for the first two acts' farthest stand; the reveal pulls back farther, and what the sky is there is undecided | `stage2/C31`; this stage, T4.2 |
-| The head | the stand-in head is a sphere, not the capsule; the devices here inherit it until the beam's head is built | `stage2/C26`; `stage2/T7` |
+| The head | the stand-in head is a sphere, not the capsule; the devices here inherit it until the beam's head is built (the head clause itself is paid by `stage2/C44`) | `stage2/C26`; `stage2/T7` |
 | The rewind's last stand | the burst opens close on the head at the origin; the rewind must end there, and the hold stands in for it now | `stage2/C37`; this stage, T2.3 |
 | The curve object | the 3D curve is declared at `stages/stage6/features/curve/`, T4.1; no file builds it yet | `K11`; this stage, T4.1 |
 | The reveal's numbers | the reveal's pull-backs are first numbers, looked at in frames and not yet at speed | `stage1/C42`; `stage2/C31`; the wearing stage |

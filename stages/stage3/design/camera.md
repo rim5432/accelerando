@@ -93,7 +93,7 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
 - **Length.** Track arc 39.6 u plus the dolly 4.6 u = 44.2 u over the 96-frame window,
   ≈ 13.8 u/s (computed).
 - **Screen.** 180 px/unit at the station's depth at the hold (zoom 1); the arrival crash reads at
-  398.3 px/unit (zoom 2.2). Parallax: a point 6 u behind the station reads at 0.72 of the
+  395.8 px/unit (zoom 2.2, the rig's base). Parallax: a point 6 u behind the station reads at 0.72 of the
   station's scale at zoom 1 (computed 130.3 px/unit). The zoom %/s and roll °/s are the screen
   column's, quoted in [`evidence.md`](evidence.md) · Slot 4; this block carries world geometry
   only.
@@ -200,7 +200,7 @@ paths owed to C14; each slot's move paired by C9, C12 (Slot 4), C10 (Slot 5); bo
 - **Length.** Track arc 22.4 u plus the dolly 0 u = 22.4 u over the 96-frame window,
   ≈ 7.0 u/s (computed).
 - **Screen.** 180 px/unit at the station's depth at the hold (zoom 1); the arrival crash reads at
-  398.3 px/unit (zoom 2.2). Parallax: a point 6 u behind the station reads at 0.72 of the
+  395.8 px/unit (zoom 2.2, the rig's base). Parallax: a point 6 u behind the station reads at 0.72 of the
   station's scale at zoom 1 (computed 130.3 px/unit). The zoom %/s and roll °/s are the screen
   column's, quoted in [`evidence.md`](evidence.md) · Slot 5; this block carries world geometry
   only.

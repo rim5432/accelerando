@@ -103,7 +103,7 @@ Set: Paper, the labelled diagram ([`space.md`](space.md) · Slot 12). Reference 
 - **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot; view direction fixed 16° left, 9° above the normal (`stage1` · rig); position = target + view/zoom. Hold: zoom 1.13, d = 15.4008/1.13 = 13.629 u.
 - **Rule.** position = target + view/zoom: the dolly along the normal is the slow push; the aim's offset is held in screen pixels; the track keeps the figure on one reading distance; the push is smoothstep, the creep linear (rig easing).
 - **d(t), v(t), a(t).** d = 15.4008/zoom: 13.629 u at the hold [`computed`]. v and a split into the track and the dolly; the push is where the dolly term, not the track, does the work; no speed in the hold.
-- **Curvature.** κ_c(s) = 0.0003 u⁻¹ (radius ≈ 3,333 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
+- **Curvature.** κ_c(s) runs 0.000387 → 0.000331 u⁻¹ across s 0.9783 → 0.9848 (radius 2,586 → 3,020 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
 - **Length.** Track arc 15.1 u plus dolly 1.8 u = 16.9 u over the slot, ≈ 3.52 u/s over our 4.800 s window [`computed`].
 - **Screen.** 203 px/unit at the hold (179.9·1.13 = 203.3) [`computed`]; the crash px/unit is computed when the arrival pose is posed and not claimed here; a point 6 u behind reads ≈0.694 of the station's scale [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 12); this block is geometry, not a second speed column.
 - **Smooth / broken.** Smooth through the punch and the hold; breaks at the gap's start, the arrival pulse, the push's end; position continuous, speed not; break frames f1264, f1268, f1272, f1280, f1288 [`our window marks, `film/timing.js` s12].
@@ -137,7 +137,7 @@ Set: Volume, the assembling body ([`space.md`](space.md) · Slot 13). Reference 
 - **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot; view direction fixed 16° left, 9° above the normal (`stage1` · rig); position = target + view/zoom. Hold: zoom 1, d = 15.401 u.
 - **Rule.** position = target + view/zoom; the aim's offset held in screen pixels; the track follows the head; the glide linear, the dolly on the rebuilt top solid smoothstep (rig easing).
 - **d(t), v(t), a(t).** d = 15.4008/zoom: 15.401 u at the hold [`computed`]. v and a split into the track and the dolly; no speed in the stepwise hold. Per-frame peaks are module-as-stands.
-- **Curvature.** κ_c(s) = 0.0003 u⁻¹ (radius ≈ 3,333 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
+- **Curvature.** κ_c(s) runs 0.000331 → 0.000262 u⁻¹ across s 0.9848 → 0.9946 (radius 3,020 → 3,815 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
 - **Length.** Track arc 24.9 u plus dolly 1.8 u = 26.7 u over the slot, ≈ 5.01 u/s over our 5.333 s window [`computed`].
 - **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; the crash px/unit is computed when the arrival pose is posed and not claimed here; a point 6 u behind reads ≈0.720 of the station's scale [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 13); this block is geometry, not a second speed column.
 - **Smooth / broken.** Smooth through the fling, the stepwise hold and the out-and-back glide; breaks at the gap's start, each step's settle, the glide's turn; position continuous, speed not; break frames f1408, f1412, f1416, f1424, f1432 [`our window marks, `film/timing.js` s13].
@@ -171,7 +171,7 @@ row: `reference/08_notes/camera.md` § 2, row 12b.
 - **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the site ring; view direction fixed 16° left, 9° above the normal (`stage1` · rig); position = target + view/zoom. Hold: zoom 1, d = 15.401 u.
 - **Rule.** position = target + view/zoom; the aim's offset held in screen pixels; the track drifts left over the field; the dive closes along the normal onto the site (rig easing).
 - **d(t), v(t), a(t).** d = 15.4008/zoom: 15.401 u at the hold [`computed`]. v and a split into the track and the dive dolly; no speed in the field's broad hold.
-- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (a 4,340-unit radius) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
+- **Curvature.** κ_c(s) runs 0.000262 → 0.000249 u⁻¹ across s 0.9946 → 0.9967 (radius 3,815 → 4,011 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
 - **Length.** Track arc 5.9 u plus dolly 0 u = 5.9 u over the slot, ≈ 1.11 u/s over our 5.333 s window [`computed`].
 - **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; the dive px/unit is computed when the dive pose is posed and not claimed here; a point 6 u behind reads ≈0.720 of the station's scale [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 14); this block is geometry, not a second speed column.
 - **Smooth / broken.** Smooth through the fill, the roll glide and the dive; breaks at the gap's start, the glide's roll entry, the dive's commit; position continuous, speed not; break frames f1568, f1572, f1576, f1584, f1592 [`our window marks, `film/timing.js` s14].
@@ -206,7 +206,7 @@ Set: World, the voxel world ([`space.md`](space.md) · Slot 15). Reference row: 
 - **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: one station pose; target the station foot, d = 15.401 u at zoom 1; view direction fixed 16° left, 9° above the normal (`stage1` · rig).
 - **Rule.** position = target + view/zoom; the aim's offset held in screen pixels; no track, no dolly this slot.
 - **d(t), v(t), a(t).** d = 15.401 u, constant; track 0, dolly 0, so v = a = 0 on the rig as the rig stands. The shot list's fly-through, crane up and pull-back leave two readings open: the world moves past a fixed camera, or the camera leaves the track; the block asserts neither. That stands in record as `C20`, with the payer this stage's camera task at its open.
-- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (a 4,340-unit radius) at the station [`computed`]; the path is a point, so κ = 0 on the slot's own path.
+- **Curvature.** κ_c(s) = 0.000249 u⁻¹ at s 0.9967 (a 4,011-unit radius) [`computed`]; the path is a point, so κ = 0 on the slot's own path.
 - **Length.** 0 u: track 0, dolly 0 [`computed`].
 - **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; a point 6 u behind reads ≈0.720 of the station's scale [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 15); this block is geometry, not a second speed column.
 - **Smooth / broken.** No travel break inside the slot; the phase meets are the world's own content steps at f1728, f1732, f1736, f1744, f1752 [`our window marks, `film/timing.js` s15].
@@ -236,7 +236,7 @@ Set: Void, no set ([`space.md`](space.md) · Slot 16). Reference row: `reference
 - **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: one held pose; d = 15.401 u at zoom 1.
 - **Rule.** position = target + view/zoom; no track, no dolly; the blow-out is the gate layer's change, not the camera's.
 - **d(t), v(t), a(t).** d = 15.401 u, constant; track 0, dolly 0, so v = a = 0 on the rig.
-- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (a 4,340-unit radius) at the station [`computed`]; the path is a point, so κ = 0 on the slot's own path.
+- **Curvature.** κ_c(s) = 0.000249 u⁻¹ at s 0.9967 (a 4,011-unit radius) [`computed`]; the path is a point, so κ = 0 on the slot's own path.
 - **Length.** 0 u: track 0, dolly 0 [`computed`].
 - **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; a point 6 u behind the station reads at ≈0.720 of the station's scale on the rig base at zoom 1 [`computed`]. The reference row carries no tracked fit ([`evidence.md`](evidence.md) · Slot 16); this block is geometry, not a second speed column.
 - **Smooth / broken.** No travel break; the gate's own hold is the last nine frames of g01, f2039–2047 [`our window marks, `film/timing.js` s16].
@@ -269,7 +269,7 @@ Set: Void, the origin at centre ([`space.md`](space.md) · Slot 17). Reference r
 - **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: one held pose on black; target the origin, d = 15.401 u at zoom 1.
 - **Rule.** position = target + view/zoom; no track, no dolly along the rig; the three swings read in screen space against the streaks.
 - **d(t), v(t), a(t).** d = 15.401 u, constant; track 0, dolly 0, so v = a = 0 on the rig. The +87 °/s whip roll is the named exception in the screen column, not the station's rig roll.
-- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (a 4,340-unit radius) at the station [`computed`]; the path is a point, so κ = 0 on the slot's own path.
+- **Curvature.** κ_c(s) = 0.000249 u⁻¹ at s 0.9967 (a 4,011-unit radius) [`computed`]; the path is a point, so κ = 0 on the slot's own path.
 - **Length.** 0 u: track 0, dolly 0 [`computed`].
 - **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; a point 6 u behind the station reads at ≈0.720 of the station's scale on the rig base at zoom 1 [`computed`]. The whip's px/s and °/s are the screen column ([`evidence.md`](evidence.md) · Slot 17); this block is geometry, not a second speed column.
 - **Smooth / broken.** No rig-travel break; the hold's own boundary is the last twelve frames of g02, f2196–2207 [`our window marks, `film/timing.js` s17].
@@ -305,7 +305,7 @@ Set: four handed-off states — flat station, volume, orb, terrain field
 - **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot for the equation, the cloud's centre for the track, the orb's centre for the locked pose, the beam's far point for the pull-back; view direction fixed 16° left, 9° above the normal (`stage1` · rig). Equation hold: zoom 1, d = 15.401 u; pull-back endpoint ×0.42, d = 36.67 u.
 - **Rule.** position = target + view/zoom; the aim's offset held in screen pixels; the track reads the two lobes, the locked centre holds the orb and burst, the dolly pulls back down the beam; the state hand-offs hold one continuity (rig easing).
 - **d(t), v(t), a(t).** d = 15.4008/zoom: 15.401 u at the equation hold, 36.67 u at the pull-back endpoint [`computed`]. v and a split into the track and the dolly; no speed in the locked centre. Per-frame peaks are module-as-stands, not design values.
-- **Curvature.** κ_c(s) = 0.0002 u⁻¹ (a 4,340-unit radius) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the locked centre.
+- **Curvature.** κ_c(s) runs 0.000249 → 0.000230 u⁻¹ across s 0.9967 → 1.0000 (radius 4,011 → 4,340 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the locked centre.
 - **Length.** Track arc 9.2 u plus dolly 0 u = 9.2 u over the slot, ≈ 1.23 u/s over our 7.467 s window [`computed`]. The pull-back endpoint dolly to d 36.67 u (×0.42) is designed and owed; the 0 dolly books the stand-in.
 - **Screen.** 180 px/unit at the hold (179.9·1) [`computed`]; the pull-back reads at the endpoint scale 179.9·0.42; a point 6 u behind the station reads ≈0.720 of the station's scale at the hold [`computed`]. The %/s and °/s above are the screen column ([`evidence.md`](evidence.md) · Slot 18); this block is geometry, not a second speed column.
 - **Smooth / broken.** Smooth through the hold, the track, the locked centre and the pull-back; the derivative breaks at the state hand-offs (equation → cloud → orb → terrain), each a ledger boundary; position continuous, speed not. The slot has no `change` mark in `film/timing.js`; module phase frame counts are not design values.

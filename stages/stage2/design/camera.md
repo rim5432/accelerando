@@ -112,7 +112,7 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
   path is a point or a straight dolly. Crash κ 0.744 [`computed at the module as it stands`].
 - **Length.** Track arc 16.7 u plus dolly 4.6 u = 21.3 u over the slot [`computed`]; the
   per-second split and the phase peaks are module-as-stands, not design values.
-- **Screen.** 360 px/unit at the hold (179.9·2.0); the crash reads 398 px/unit; a point 6 u
+- **Screen.** 360 px/unit at the hold (179.9·2.0); the crash reads 395.8 px/unit (179.9 · 2.2); a point 6 u
   behind the station is at ≈0.56 of the station's scale at the hold [`computed`]. The %/s and
   °/s quoted above are the screen column ([`evidence.md`](evidence.md) · Slot 2); this block is
   geometry, not a second speed column.
@@ -227,7 +227,7 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
 - **Length.** Track arc 81.4 u plus dolly 3.1 u = 84.5 u over the slot [`computed`]. The
   push is where the dolly term, not the track, does the work: the board's normal brings the
   near rank closer, the slide only reads along the plane.
-- **Screen.** 255 px/unit at the hold (179.9·1.42); the crash reads 398 px/unit; a point 6 u
+- **Screen.** 255 px/unit at the hold (179.9·1.42); the crash reads 395.8 px/unit (179.9 · 2.2); a point 6 u
   behind the station is at ≈0.64 of the station's scale at the hold [`computed`]. The %/s and
   °/s quoted above are the screen column ([`evidence.md`](evidence.md) · Slot 3); this block
   is geometry, not a second speed column.

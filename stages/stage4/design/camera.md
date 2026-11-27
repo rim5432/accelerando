@@ -441,7 +441,7 @@ C11 (7), C12 (8), C13 (9), C14 / C15 (10).
   frame at the head's point, its up `along` rotated by the roll (rig:
   [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
   path*).
-- **Station.** P(s = 0.9750) = (156.004, 177.854, 0); tangent 85.7°; roll +1.44°
+- **Station.** P(s = 0.9750) = (156.000, 177.796, 0); tangent 85.7°; roll +1.44°
   (*computed*).
 - **Poses** (*computed at the module as it stands*; the posed hold and drop are *designed*, owed
   to the node camera line at open):

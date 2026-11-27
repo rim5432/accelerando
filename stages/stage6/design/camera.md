@@ -112,7 +112,7 @@ there; a second pull-back inside the hold would compete with the year.
 - **Rule.** The track follows the head backwards along the whole curve through the dash law; the dolly runs along the station's ray; the aim's offset is held in screen pixels; zoom 5 at the hold; ease per the rig's draw-back.
 - **d(t), v(t), a(t).** d = 15.4008/zoom = 3.0802 u at zoom 5; arrival v 194.744 u/s (the track term: tangent × ṡ), a 23,369.26 u/s² arrival pulse; hold v 0, a 0.
 - **Curvature.** κ_c(s = 0) ≈ 0; the fixed-zoom hold adds no dolly term; κ = 0 in the hold, curvature only at the arrival pulse.
-- **Length.** Track arc 357.0 u plus dolly 12.3 u = 369.3 u over our window f64–112 (2.133–3.733 s, 1.600 s): a block mean ≈ 222 u/s over that window, whole track plus dolly — not the arrival derivative v 194.744 u/s. The film's longest path, the whole curve backwards (*computed* geometry; the peaks depend on the module's easing counts).
+- **Length.** Track arc 357.0 u plus dolly 12.3 u = 369.3 u over our window f64–112 (2.133–3.733 s, 1.600 s): a block mean of 230.8 u/s over the whole path, 223.1 u/s on the track alone — not the arrival derivative v 194.744 u/s. The film's longest path, the whole curve backwards (*computed* geometry; the peaks depend on the module's easing counts).
 - **Screen.** 899 px/unit at the hold zoom 5 (179.9·5); the screen %/s and °/s read in the shot list; parallax is the depth separation behind the station.
 - **Smooth / broken.** Phase breaks at f66, 80, 86, 91, 96 (*computed at the module as it stands*): position continuous, speed not at the phase joins.
 - **Measured, computed, designed.** Reference screen only ([`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv) f57–66 ok 3/10; f66–105 ok 14/40); a 3-D reference path is not recoverable. Ours posed from the rig; the head and odometer carry the hold while the camera holds.
@@ -127,7 +127,7 @@ carries diagonal dashes at 15°–20° with the star dots at 0.9 px/frame
 close burst on the head at the origin is owed to this stage and stands in for it now
 (`stage2/C37`).
 
-## Slot 19 · The credit · 2026.09.27 · 81.067–84.267
+## Slot 19 · The credit · 81.067–84.267
 
 **Reads.** Plan T3.5; choice C12; constraints K14, K15, K16, K18; rationale C12, K14–K16, K18.
 
