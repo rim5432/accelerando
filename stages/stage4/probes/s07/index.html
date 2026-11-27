@@ -42,12 +42,9 @@
       }
 
       #readout {
-        position: absolute;
-        left: 24px;
-        top: 24px;
-        color: #acb1bb;
-        font: 22px monospace;
-        white-space: pre;
+        /* Console-only measurement strip: kept in the DOM for the probe but never painted into a
+           frame. The probe carries no HUD. */
+        display: none;
       }
     </style>
   </head>
@@ -152,6 +149,8 @@
           `probe-s07 · local=${local.toFixed(3)} k=${Math.round(local * 30)} · since=${since.toFixed(1)}\n` +
           `zoom ×${pose.zoom.toFixed(3)} · roll ${roll.toFixed(3)}°\n` +
           `pos (${pose.position.x.toFixed(2)}, ${pose.position.y.toFixed(2)}, ${pose.position.z.toFixed(2)})`;
+        // Console only: the strip must not appear in the frame.
+        console.log(readout.textContent);
       }
 
       // One draw path: hf-seek. The timeline only declares the duration.

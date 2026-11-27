@@ -162,10 +162,11 @@ page; both are under repair at the slot itself.
   to:** 1080 × 1920, 30 fps, every frame of f608–720; the hold still, blurred, reads *scale*; the
   exit is a smear and then dark (`K8`).
 
-**Status.** Under way — `L3` stands for the first run: 112 frames rendered, the pose and extent
-measured, the seek answered. Two faults are under repair: the crown's rise is not monotone (it
-climbs to the top by f656, drops back at f668, climbs again), and the stills carry the probe's
-readout.
+**Status.** Done (`runtime/log.md` · L3, L8). The station frame holds at the block's (pose travel
+0.000 u, zoom ×1.000, roll 0.000°) while the column rises past it in one monotone motion — the ring's
+rim leaves the top at k99 and all of it by k108 — and the corner carries no readout. Debts with
+payers: the wireframe/rain masks and the shutter tier (`choices.md` · C19's lane), the mount, the
+head and the sound (`C20`).
 
 ### T4 · Slot 8 · ChatGPT
 

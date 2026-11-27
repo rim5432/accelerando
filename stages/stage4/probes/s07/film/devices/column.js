@@ -10,12 +10,13 @@
 // No fade, no per-window visibility toggle: the exit is the shaft's own rise and stretch, not a
 // switch. The rain is the wall's motion: fine streaks stream vertically through the shaft, leaning
 // with the rise. Every state is a function of the frame's time alone.
+import { FILM } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
 
 const R = 265; // px: the column's radius at the station's depth (diameter ≈ 49 %W at the hold)
 const VERTICALS = 28; // lines around the wall of the cylinder
-const SHAFT_BOTTOM = -2600; // px below the crown: a long run, so the rising shaft never runs out
+const SHAFT_BOTTOM = -4000; // px below the crown: a long run, so the rising shaft never runs out
 const RING_TUBE = 2.6; // px: the crown ring's wire
 const RAIN = 76; // streaks through the shaft
 const RAIN_SPAN = 2200; // px the rain cycles over
@@ -24,22 +25,15 @@ const RAIN_LEN = 30; // px: a streak's length
 const RAIN_SLANT = 7; // px: the top leans off the bottom, the fall's own lean
 const STREAK = 0.28; // rain line opacity
 
-// The rise, in station-frame px up the shaft, anchored on the window's frames (k = 0 at f608).
-// The ring rides the shaft's top; anchors follow the reference's lower-band hold, then the climb off
-// the top at the leave.
-const RISE = [
-  [0, -450],
-  [16, -410], // the arrival pulse
-  [24, -330], // the focus end
-  [56, -60],
-  [80, 270],
-  [96, 620],
-  [106, 1040],
-  [111, 1300],
-];
+// The rise, in station-frame px up the shaft, one eased function of the window's instant: the crown
+// climbs once, continuously, from the lower band to the top. No segment anchors to reset against, no
+// modulo, no frame quantization — a power ease-in: slow across the hold, accelerating into the leave.
+const RISE_START = -450; // px: crown's park on the first frame, lower band
+const RISE_END = 1300; // px: crown's exit height, past the top by the leave
+const RISE_POWER = 2.2; // ease-in exponent: the column grows upward, fastest off the top
+const RISE_FRAMES = 111; // k of the window's last frame (f719 − f608)
 
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
-const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
 const between = (s, from, to) => clamp((s - from) / (to - from));
 
 // A seeded stream, so the rain's place and jitter are a closed form of the seed, not a clock read.
@@ -48,15 +42,10 @@ function seeded() {
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-// The shaft's rise at frame k: anchors eased segment to segment, steady through the hold, opening
-// into the leave's climb.
+// The shaft's rise at instant k (continuous frames into the window): a single monotone ease-in.
 function riseAt(k) {
-  for (let i = 0; i < RISE.length - 1; i++) {
-    const [a, va] = RISE[i];
-    const [b, vb] = RISE[i + 1];
-    if (k <= b) return va + (vb - va) * within((k - a) / (b - a));
-  }
-  return RISE[RISE.length - 1][1];
+  const p = clamp(k / RISE_FRAMES);
+  return RISE_START + (RISE_END - RISE_START) * p ** RISE_POWER;
 }
 
 export function makeColumn(THREE, { line }) {
@@ -122,9 +111,10 @@ export function makeColumn(THREE, { line }) {
   const park = new THREE.Vector3(px(140), px(-120), 0);
 
   // What every part shows at a frame. `since` is frames after the arrival pulse; `tLocal` is the
-  // probe's local time in seconds, the rain's clock.
+  // probe's local time in seconds, the rain's clock. The rise reads the continuous instant, not a
+  // frame count.
   function play(since, tLocal) {
-    const k = Math.round(tLocal * 30);
+    const k = tLocal * FILM.fps;
     const oy = riseAt(k);
     shaft.position.y = px(oy);
 
