@@ -1,8 +1,15 @@
 # Stage 4 · The second act — The field, complete across every layer
 
-> Not open. Its design-time files are written: its object, its gate, its order, what it builds
-> under, what its design rests on, and why. Its nodes are the design's. Its tasks are cut when it
-> opens.
+> Open — on the person's instruction of 2026-11-27, "不计数量并发大量专家推stage4，专注，只渲染和
+> 调优stage4设计的片段", given in the conversation ([`choices.md`](choices.md) · C18). Stage 3 is
+> mid-act and stays so; two stages are open at once, and the split runs where
+> [`../stage3/design/choices.md`](../stage3/design/choices.md) · C18 writes it: this stage writes
+> `stages/stage4/` and new device modules under `film/devices/`, renders its five slots from its
+> own probes, and writes no file stage 3 holds. Its tasks are now cut to lines (below): the head
+> probe (`T1`) before the batch (`K1`), then slots 6–10, each a probe with its own rig copy
+> (`stage0/C28`). The copy, the beam, the effects, the sound events, the seams between windows
+> and the mounts into `film/` are not in this pass; each thing left undone is a row of
+> [`choices.md`](choices.md) naming the stage that pays it.
 
 > **The one question.** Does each node stand?
 
@@ -88,21 +95,117 @@ the numbers. No speed or size is typed here; each value lives in the page the ro
 
 ## Tasks, in order
 
-Cut when the stage opens ([`choices.md`](choices.md) · C5): a task is one node's piece of one
-layer, and what belongs to no one node is a task by itself. What stands now:
+Cut at the open ([`choices.md`](choices.md) · C5, C18): a task is one node's piece of one
+layer, and what belongs to no one node is a task by itself. Each line names the file it
+produces and what it comes to; a line's values are its pages' (`K19`). The stack's order is
+`K2`'s; the lines this pass does not carry — the beam, the copy and dates, the effects, the
+sound events — wait for the batch that mounts each slot, and are rows of
+[`choices.md`](choices.md).
 
 ### T1 · The head probe — a camera inside a device, and ink laid while the camera moves
 
-- **T1.1** On stand-in content, at delivery quality: a ring of instances streaming past as a
-  treadmill while the opening at its centre stands still
-  ([`choices.md`](choices.md) · C4). Reads [`aesthetic.md`](aesthetic.md) · *Slot 9*,
-  *The camera language* and *The imagery*.
-- **T1.2** On stand-in content, at delivery quality: a line drawn onto an object while the picture
-  is still moving, and the ink staying on the object ([`choices.md`](choices.md) · C3). Reads
-  [`aesthetic.md`](aesthetic.md) · *Slot 6*, *The animation language* and *The imagery*.
-- **T1.3** Cost of each. *Comes to:* seconds per frame, at `--quality draft` and at
-  `--quality delivery`.
-- **T1.4** The seek test.
+- **T1.1** The treadmill. `stages/stage4/probes/head`: a ring of instances streaming past a still
+  opening, on a copy of the film's rig, at delivery quality
+  ([`choices.md`](choices.md) · C4); the look is [`aesthetic.md`](aesthetic.md) · *Slot 9*, *The
+  imagery*. **Comes to:** a strip across the hold reads the opening's centre fixed while the
+  instances stream past it, and the station's pose does not change across the strip.
+- **T1.2** The ink. `stages/stage4/probes/head`: a line laid onto an object while the picture
+  moves, the ink staying on the object ([`choices.md`](choices.md) · C3); the look is
+  [`aesthetic.md`](aesthetic.md) · *Slot 6*, *The animation language*, *The imagery*. **Comes to:**
+  the drawn line's end keeps its place on the object across a camera move, on a strip.
+- **T1.3** The price. `stages/stage4/probes/head/costs.json`, written by the stage's own measure
+  script over both stands. **Comes to:** seconds a frame at `--quality draft` and at
+  `--quality delivery`, one worker, and the frames each figure came from.
+- **T1.4** The seek test. **Comes to:** a frame sought alone equals the same frame sought after
+  its neighbours; the channel difference is stated, not assumed (`stage0/K2`).
+
+**Status.** Finished — see `runtime/log.md` · L1.
+
+### T2 · Slot 6 · Transformer
+
+- **T2.1** Set. `stages/stage4/probes/s06`: the lattice dome and the paper's title on a plane in
+  perspective, woven by the probe's own tracer — outline first, then the shell line by line;
+  geometry, extent and depth band per [`space.md`](space.md) · Slot 6. **Comes to:** the outline
+  stands on the window's first frame (`K12`), the shell weaves in through the hold, the title plane
+  reads in perspective below the crown, and the dome reads one structure at its extent.
+- **T2.2** Camera. `stages/stage4/probes/s06`: the ease-out near-hold, then the rise past the dome
+  and the look down, per [`camera.md`](camera.md) · Slot 6 and its *The path curve* block; no
+  named roll. **Comes to:** every frame posed from its time alone (`stage0/K2`); the rise is the
+  window's one travel and the act's one bend to the hold rule (`K13`); zoom inside
+  `stage3/K11`'s bound; the speed band as the block names it.
+- **T2.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
+  to:** 1080 × 1920, 30 fps, every frame of f496–608; the hold still, blurred and with no copy,
+  reads the weave; the leave is a smear and then dark (`K8`); no fade, no per-window visibility
+  toggle (`K13`).
+
+**Status.** Finished — see `runtime/log.md` · L2.
+
+### T3 · Slot 7 · GPT-3
+
+- **T3.1** Set. `stages/stage4/probes/s07`: the tall hollow column of fine verticals with its open
+  ring crown, the rain overlay through the shaft; geometry, extent and depth band per
+  [`space.md`](space.md) · Slot 7. **Comes to:** the column stands on the window's first frame
+  (`K12`) and rises past the station's frame, its ring leaving the top; the column reads at its
+  extent.
+- **T3.2** Camera. `stages/stage4/probes/s07`: the held station frame, no travel inside the window,
+  per [`camera.md`](camera.md) · Slot 7 and its *The path curve* block. **Comes to:** a strip
+  across the hold reads the station fixed and the column rising (`K13`); zoom and roll at the
+  frame's own values, roll only where the block names it.
+- **T3.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
+  to:** 1080 × 1920, 30 fps, every frame of f608–720; the hold still, blurred, reads *scale*; the
+  exit is a smear and then dark (`K8`).
+
+**Status.** Finished — see `runtime/log.md` · L3.
+
+### T4 · Slot 8 · ChatGPT
+
+- **T4.1** Set. `stages/stage4/probes/s08`: the panel in the station band, the typed strings in the
+  screen band, the question typed across the hold ([`aesthetic.md`](aesthetic.md) · *Slot 8*);
+  geometry and extent per [`space.md`](space.md) · Slot 8. **Comes to:** the panel stands on the
+  window's first frame (`K12`), reads one flat interface, and each typed beat is crisp — no smeared
+  glyph (`K8`).
+- **T4.2** Camera. `stages/stage4/probes/s08`: the frontal hold with the settled push, no roll, per
+  [`camera.md`](camera.md) · Slot 8 and its *The path curve* block. **Comes to:** every frame posed
+  from its time alone; the push stays inside `stage3/K11`'s bound and inside the throw the table
+  settles; the head parks on the caret.
+- **T4.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
+  to:** 1080 × 1920, 30 fps, every frame of f720–848; the hold still, blurred, reads *type*; the
+  panel drops out the bottom and the frame goes dark (`K8`).
+
+**Status.** Finished — see `runtime/log.md` · L4.
+
+### T5 · Slot 9 · Aurora
+
+- **T5.1** Set. `stages/stage4/probes/s09`: the ring of racks around an unresolved dust core, seen
+  from inside, the wall the only moving surface; geometry, extent and depth band per
+  [`space.md`](space.md) · Slot 9. **Comes to:** the ring stands on the window's first frame
+  (`K12`); no far side reads; the core stays unresolved; the instance count is priced, not guessed
+  (`T1.3`).
+- **T5.2** Camera. `stages/stage4/probes/s09`: locked inside, the racks streaming outward as the
+  inferred treadmill, no travel and no roll, per [`camera.md`](camera.md) · Slot 9 and its *The
+  path curve* block. **Comes to:** a strip across the hold reads the opening fixed at centre and
+  the racks radial (`K13`).
+- **T5.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
+  to:** 1080 × 1920, 30 fps, every frame of f848–976; the hold still, blurred, reads *wire*; the
+  exit is the tunnel flung off as a streaked mass, then dark (`K8`).
+
+**Status.** Finished — see `runtime/log.md` · L5.
+
+### T6 · Slot 10 · AlphaFold
+
+- **T6.1** Set. `stages/stage4/probes/s10`: the chain along a function of time, unfolded zigzag to
+  folded bundle, one material and one line weight; geometry, extent and depth band per
+  [`space.md`](space.md) · Slot 10. **Comes to:** the zigzag stands on the window's first frame
+  (`K12`), the fold reads at three states, and the free ends read lower-left.
+- **T6.2** Camera. `stages/stage4/probes/s10`: the near-hold through the fold, no travel, no roll,
+  the bundle's drop the device's own leave, per [`camera.md`](camera.md) · Slot 10 and its *The
+  path curve* block. **Comes to:** a strip across the hold reads the station fixed and the chain
+  folding (`K13`); the drop reads as the device leaving, not the camera moving.
+- **T6.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
+  to:** 1080 × 1920, 30 fps, every frame of f976–1120; the fold stills at three states; the tangle
+  drops lower-left and the frame goes dark (`K8`).
+
+**Status.** Finished — see `runtime/log.md` · L6.
 
 ## The act's nodes
 
