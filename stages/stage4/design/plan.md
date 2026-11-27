@@ -180,10 +180,11 @@ readout.
   to:** 1080 × 1920, 30 fps, every frame of f720–848; the hold still, blurred, reads *type*; the
   panel drops out the bottom and the frame goes dark (`K8`).
 
-**Status.** Under way — `L4` stands for the first run: the segment, the stills and the typed
-question's timing are measured, the poses at the block's. The panel's hold extent (57.5 %W ×
-64.7 %H, clear of the frame's bottom, against the ledger's 81.2 %W band) is `T4.1`'s own line and is
-being re-scaled.
+**Status.** Done (`runtime/log.md` · L4, L6). The panel stands on the window's first standing frame
+at 81.3 %W × 71.7 %H with its bottom cut at 100.1 %H — the ledger's band (81.2 %W, 28.4–100 %H); the
+poses are the block's and the push is not widened; the question types in 30 crisp glyphs and
+completes at f798 (t 2.600 s). The panel's drop, the film-side mount, the HUD copy, the beam and the
+sound are debts with named payers (`choices.md` · C19, C20).
 
 ### T5 · Slot 9 · Aurora
 
