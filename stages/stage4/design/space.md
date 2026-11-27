@@ -13,7 +13,8 @@ interior: slot 9's ring is the second place the camera is inside a set, after th
 (stage 1 · Space, The one rule). The act's other four stations are volumes and one flat
 station, read from the front.
 
-**Owner.** Entered through [`plan.md`](plan.md) · *Design pages* and *Staging and camera*.
+**Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.2; entered through · *Design pages* and
+*Staging and camera*.
 Admitted by [`choices.md`](choices.md) · C7; bound by [`constraints.md`](constraints.md) ·
 K12, K16; answered in [`rationale.md`](rationale.md) · C7, K12. Per slot: C10 (6), C11 (7),
 C12 (8), C13 (9), C14 (10).
