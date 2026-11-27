@@ -704,7 +704,7 @@ export function makeTransformer(THREE) {
       const { color, opacity, reveal } = plane.material.uniforms;
       color.value.copy(rest).lerp(inks.paper.value, Math.min(1, lit));
       opacity.value = fade;
-      reveal.value = ramp(s, [born, born + 3]);
+      reveal.value = mix(-0.05, 1.05, ramp(s, [born, born + 3])); // past the plane either way: the wipe's soft edge never eats a glyph
       plane.scale.set(scale, scale, 1);
     });
     titlePlane.material.uniforms.opacity.value = fade;

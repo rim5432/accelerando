@@ -148,6 +148,13 @@ lines, the title lies on a plane in perspective; the near-hold settles at 0.00 p
 past is one smoothstep inside the 225–450 px/s band, after which the dome only sinks. The arrival
 dolly and the shutter tiers are debts with named payers (`choices.md` · C19, C20).
 
+**Second design, open beside it** ([`choices.md`](choices.md) · C23). On the person's word of 2026-11-27 the
+dome is not the device to show. A second design is built in `stages/stage4/probes/s06-attend`: a sentence
+of words and the attention a real Transformer gives it, verb *attend* — the query asks every word, the
+weights land as the arcs' thickness, values run in on the pulse, every word asks in one frame. Its lines
+are T2.1–T2.3 run again there (`runtime/log.md` · L12); the object pages still carry C22's shell until the
+person chooses between the two (`choices.md` · C24). Its entrance is the condensation and the swoop: the dust gathers onto the nodes from the window's first frame as the camera swoops onto the hold, and the head strikes the query's node on the pulse, where the ember arc ends (`choices.md` · C25).
+
 ### T3 · Slot 7 · GPT-3
 
 - **T3.1** Set. `stages/stage4/probes/s07`: the tall hollow column of fine verticals with its open
