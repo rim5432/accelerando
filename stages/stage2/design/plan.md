@@ -17,7 +17,9 @@
 > **The one question.** Does the grammar hold?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). Content register: [`content.md`](content.md). Results:
+Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
+Stations: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Measured ledger:
+[`evidence.md`](evidence.md). Content register: [`content.md`](content.md). Results:
 [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
@@ -36,6 +38,10 @@ to `stage1/K10`), and the stack as stage 0 proved it (`stage0/K1` to `stage0/K5`
 are one batch. **Hands on** the six systems, the node change, the HUD's places, the bar, and the
 hardest move proven: `K9` to `K13` of [`constraints.md`](constraints.md).
 
+The stations' geometry and what each affords are [`space.md`](space.md); the move each station
+serves is [`camera.md`](camera.md); the measured correspondence to the reference, with each
+element's placed/designed status, is [`evidence.md`](evidence.md).
+
 **Where the code is.** The root composition, `index.html`, mounts five compositions from the film's
 tree, in the stack's order —
 [`film/layers/void.html`](../../../film/layers/void.html) (the sky),
@@ -51,9 +57,25 @@ under `film/devices/` — two stand-ins from T4.1 (`C26`); the devices that perf
 move stand under [`probes/`](../probes/) and are not mounted. This stage's folder holds the record
 and the scripts that take a run; nothing in it ships.
 
+## Staging and camera
+
+One row per slot: the set task, the camera task, the test that shows it, and the page the row
+points to. The set stands from the slot's first frame; the camera holds while the device works;
+one named move per slot, no cut; the measured side is the ledger.
+
+| Slot | Set task | Camera task | The test | Pointer |
+|---|---|---|---|---|
+| Slot 2 · Perceptron, 1958 | The slab, the two ring clusters, the wires and the dividing bar stand at the station in their depth bands from the first frame (T12.1) | Head-led ride, crash, draw-back, then the hold attended through the operation; one named move, no roll (T5.5) | A strip across the hold shows the device firing, not simply present; the ledger row holds arrival, hold and departure frames before the camera choice | [`space.md`](space.md) · Slot 2; [`camera.md`](camera.md) · Slot 2; [`evidence.md`](evidence.md) · Slot 2 row |
+| Slot 3 · Deep Blue, 1997 | The board, the tokens and the two rings stand at the station; the near band softens first under the depth blur (T12.2) | Head-led ride, crash, draw-back, then the push and the slide, the head carried right and up; one named move, no roll (T6.2) | A strip across the hold shows the three moves; the ledger row holds arrival, hold and departure frames before the camera choice | [`space.md`](space.md) · Slot 3; [`camera.md`](camera.md) · Slot 3; [`evidence.md`](evidence.md) · Slot 3 row |
+
 ## Done means
 
 - Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
+- Each slot's set and camera are written in [`space.md`](space.md) and [`camera.md`](camera.md),
+  entailed by the station's affordance; the [`evidence.md`](evidence.md) ledger row for each holds
+  arrival, hold and departure frames before any camera choice.
+- [`aesthetic.md`](aesthetic.md) carries no set dimension and no camera magnitude; those live in
+  the object pages, and the ledger carries the measured numbers.
 - The film's order and rhythm are checked by measurement before a device is built (`K14`), and the
   person has seen the two stills and agreed to the look (`K15`) before one is built to it.
 - The two nodes and the change between them play at speed across all six layers, against the temp

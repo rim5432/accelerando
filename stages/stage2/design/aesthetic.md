@@ -1,70 +1,75 @@
 # Stage 2 · Aesthetic brief — the look of the two nodes
 
-This is the fifth design page of stage 2, beside [`plan.md`](plan.md) (what is built),
-[`choices.md`](choices.md) (what was decided), [`rationale.md`](rationale.md) (why), and
-[`constraints.md`](constraints.md) (how it is checked). It is the content-facing brief for the two
-nodes this stage builds: slot 2, Perceptron, 1958, and slot 3, Deep Blue, 1997. It decides nothing
-by itself: a decision it names is a row in `choices.md`; C38 admits the page. The page reads the
-image, the motion, the camera and the sound; the bed is film-wide, and this page states what the
-two nodes sound like and what the bed does there.
+This is the look page of stage 2, beside [`plan.md`](plan.md) (what is built),
+[`choices.md`](choices.md) (what was decided), [`rationale.md`](rationale.md) (why),
+[`constraints.md`](constraints.md) (how it is checked), [`space.md`](space.md) (what
+stands), [`camera.md`](camera.md) (what the camera does) and [`evidence.md`](evidence.md)
+(what was measured). It is the content-facing brief for the two nodes this stage builds:
+slot 2, Perceptron, 1958, and slot 3, Deep Blue, 1997. It decides nothing by itself: a
+decision it names is a row in `choices.md`; C38 admits the page. The set geometry is in
+`space.md`, the camera magnitudes in `camera.md`, and the measured reference side in
+`evidence.md`; this page carries neither a set dimension nor a camera number.
 
 The reference is evidence, not a model. Its reading is
 [`reference/11_aesthetics/imagery/readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
 § 2–3; its nodes are [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv)
-nodes 2–3 (`idx` 2–3). Our copy, camera and device are [`STORYBOARD.md`](../../../STORYBOARD.md) Frames 2–3,
-[`stage1/design/choices.md`](../../stage1/design/choices.md) C9–C10, and [`plan.md`](plan.md) T12.
-The film-wide look is [`frame.md`](../../../frame.md); the four carriers are
-[`constraints.md`](constraints.md) K16; the curve is
+nodes 2–3 (`idx` 2–3). Our copy, camera and device are [`STORYBOARD.md`](../../../STORYBOARD.md)
+Frames 2–3, [`stage1/design/choices.md`](../../stage1/design/choices.md) C9–C10, and
+[`plan.md`](plan.md) T12. The film-wide look is [`frame.md`](../../../frame.md); the four
+carriers are [`constraints.md`](constraints.md) K16; the curve is
 [`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md) and
 [`tools/clock/generate.py`](../../../tools/clock/generate.py).
 
 The reference speaks Chinese; ours speaks English ([`BRIEF.md`](../../../BRIEF.md) ·
-*Customizations*; [`frame.md`](../../../frame.md) · *Type*; [`choices.md`](choices.md) C24). The
-reference's HUD is not translated into ours: the copy is a different sentence. The script strings in
-the tables are the script's English, not its Chinese HUD; the comparison is between the two
-arguments, not the two languages.
+*Customizations*; [`frame.md`](../../../frame.md) · *Type*; [`choices.md`](choices.md) C24).
+The reference's HUD is not translated into ours: the copy is a different sentence. The
+script strings in the tables are the script's English, not its Chinese HUD; the comparison
+is between the two arguments, not the two languages.
 
-The stills that agreed the look were stand-in geometry ([`choices.md`](choices.md) · C26; T4.1; the
-person's agreement, [`log.md`](../runtime/log.md) · L11). The two devices were built to the verbs
-below (T12; [`choices.md`](choices.md) · C49), and the camera is C43's and C54's, on the person's
-direction of 2026-11-27. The page is read to the build as its gate was assembled
-([`choices.md`](choices.md) · C55): what a frame of the slice shows is named here; whether it reads
-at speed is the person's reading, owed under [`choices.md`](choices.md) · C42.
+The stills that agreed the look were stand-in geometry ([`choices.md`](choices.md) · C26;
+T4.1; the person's agreement, [`log.md`](../runtime/log.md) · L11). The two devices were
+built to the verbs below (T12; [`choices.md`](choices.md) · C49), and the camera is C43's
+and C54's, on the person's direction of 2026-11-27. The page is read to the build as its
+gate was assembled ([`choices.md`](choices.md) · C55): what a frame of the slice shows is
+named here; whether it reads at speed is the person's reading, owed under
+[`choices.md`](choices.md) · C42.
 
 ## The stage
 
-The act *Our games* opens with two machines: one that learns, one that wins. The stage's job is the
-grammar: a burst, a dash and a crash; a hold that attends; a leave that follows the head on; a
-draw-back and a push that follows it; a ring that marks a move. The two nodes are one batch: the
-dash that leaves slot 2 is the arrival of slot 3 ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
-Frames 2–3, *joins*; [`constraints.md`](constraints.md) K10; T11).
+The act *Our games* opens with two machines: one that learns, one that wins. The stage's job
+is the grammar: a burst, a dash and a crash; a hold that attends; a leave that follows the
+head on; a draw-back and a push that follows it; a ring that marks a move. The two nodes are
+one batch: the dash that leaves slot 2 is the arrival of slot 3
+([`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 2–3, *joins*; [`constraints.md`](constraints.md)
+K10; T11).
 
-The stage's look is the film's first built look: no world tokens, no landscape; lit solids in the
-void; `paper`, `wire`, `ember`, with `panel` and `void` as grounds; two colours are the devices' own
-— `amber`, a failed guess, and `smoke`, the board's light squares and the champion's answer; one
-face ([`frame.md`](../../../frame.md) · *Palette*, *Materials*, *Type*). The stage's expression is
-the first test of K16: the curve is seen (the dates bunch), the window is the date's density (112
-then 80 frames, not a faster cut), the device is one verb (*fire*, *move*), and the scale rises (the
-slab is small, the board larger).
+The stage's look is the film's first built look: no world tokens, no landscape; lit solids in
+the void; `paper`, `wire`, `ember`, with `panel` and `void` as grounds; two colours are the
+devices' own — `amber`, a failed guess, and `smoke`, the board's light squares and the
+champion's answer; one face ([`frame.md`](../../../frame.md) · *Palette*, *Materials*, *Type*).
+The stage's expression is the first test of K16: the curve is seen (the dates bunch), the
+window is the date's density, the device is one verb (*fire*, *move*), and the scale rises.
+The window lengths and the curve's heights are the clock's, in [`plan.md`](plan.md) and
+[`evidence.md`](evidence.md); this page does not restate them.
 
 The stage's sound is the grid made audible: an A open fifth under both nodes, a click on every
-16-frame pulse, a 90 Hz accent at each arrival. The bed is film-wide; the next section states it.
+pulse, a 90 Hz accent at each arrival. The bed is film-wide; the next section states it.
 
 ## The bed
 
-The bed is film-wide; the stage's two nodes are the first history nodes in its room. The temp track
-is generated by [`stages/stage2/audio/make_track.py`](../audio/make_track.py): one file, mounted once
-at 0, the placeholder [`stage1/C41`](../../stage1/design/choices.md) names and stage 9 replaces
-([`choices.md`](choices.md) C14). Its chord is an A open fifth — A2 110 Hz, E3 165 Hz, A3 220 Hz,
-weighted 0.5 / 0.3 / 0.2 — three sines, a quiet organ. There is no third: the chord is neither
-major nor minor. That is the brief's "no music that tells you how to feel"
-([`BRIEF.md`](../../../BRIEF.md) · *Intent*) made structural. The three sines are the 2nd, 3rd and
-4th harmonics of 55 Hz; the 55 Hz fundamental is not in the file, and the ear can supply it — the
-missing fundamental is the bed's deepest resonance, under the A2 the file does have. The resonance
-is literal (the just fifth, the missing 55 Hz) and structural (the absent third); the film's
-refusal to judge is the chord's refusal to take a third. The open fifth is the film's harmonic
-signature: the same chord can sit under a diagram and a board, a failed guess and a win, and say
-nothing about which is which; the judgment is in the copy.
+The bed is film-wide; the stage's two nodes are the first history nodes in its room. The temp
+track is generated by [`stages/stage2/audio/make_track.py`](../audio/make_track.py): one file,
+mounted once at 0, the placeholder [`stage1/C41`](../../stage1/design/choices.md) names and
+stage 9 replaces ([`choices.md`](choices.md) C14). Its chord is an A open fifth — A2 110 Hz,
+E3 165 Hz, A3 220 Hz, weighted 0.5 / 0.3 / 0.2 — three sines, a quiet organ. There is no
+third: the chord is neither major nor minor. That is the brief's "no music that tells you how
+to feel" ([`BRIEF.md`](../../../BRIEF.md) · *Intent*) made structural. The three sines are the
+2nd, 3rd and 4th harmonics of 55 Hz; the 55 Hz fundamental is not in the file, and the ear can
+supply it — the missing fundamental is the bed's deepest resonance, under the A2 the file does
+have. The resonance is literal (the just fifth, the missing 55 Hz) and structural (the absent
+third); the film's refusal to judge is the chord's refusal to take a third. The open fifth is
+the film's harmonic signature: the same chord can sit under a diagram and a board, a failed
+guess and a win, and say nothing about which is which; the judgment is in the copy.
 
 On top of the bed, two events: a 1,200 Hz click on every 16-frame pulse, dry and short
 (`CLICK_S 0.03`, `CLICK_TAU 0.008`), and a 90 Hz accent plus a doubled click at each arrival
@@ -73,8 +78,8 @@ the arrival lands as weight, not as a fanfare. The click is the grid made audibl
 room. The bed fades over the last 15 frames; the clicks stay to the last pulse.
 
 The grid is ours, not the reference's: 112.5 bpm, a 16-frame pulse, a 64-frame bar
-([`BRIEF.md`](../../../BRIEF.md) · *Customizations*). The reference's measured pulse is 109.994 bpm,
-16.36 frames ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) §1). We
+([`BRIEF.md`](../../../BRIEF.md) · *Customizations*). The reference's measured pulse is 109.994
+bpm, 16.36 frames ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) §1). We
 borrow the rule — a continuous bass-led bed, a hit at each change, the title on the offbeat — and
 add our own constraint, no whoosh and no riser ([`BRIEF.md`](../../../BRIEF.md) ·
 *Customizations*); we change the tempo to our clock. The stage's arrivals are seven pulses apart,
@@ -104,202 +109,95 @@ metronome if the bed is too plain; the 90 Hz accent can read as a thump if it is
 ## Slot 2 · Perceptron · 1958 · 3.733–7.467
 
 **The content.** 1958 · "Perceptron" · "Failed guesses correct its weights until it sorts." The
-window is 112–224, 112 frames. The source is the Cornell news of the 1958 demonstration and
-Rosenblatt's paper ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 2). The claim is the operation,
-not the class: a guess, a failure, a correction.
+source is the Cornell news of the 1958 demonstration and Rosenblatt's paper
+([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 2). The claim is the operation, not the class:
+a guess, a failure, a correction.
 
-**The imagery.** The slab is the first built thing after the world: a lectern, a blackboard, a
-weight matrix, a sheet of graph paper. Across it stands a bright bar of `paper` — the machine's
-weights, a line that divides — and what it divides are the rings: twelve, small ones to the line's
-left and large ones to its right, each a ring with an interior, an eye or a coin, and wired across
-the slab, the wires `wire`. The red is the beam's head, not a tint on the nodes —
-[`frame.md`](../../../frame.md) gives `ember` to the beam alone, one accent per node. One colour is
-the machine's own: `amber`, on a ring that lies on the wrong side of the line — a failed guess — lit
-and held until the line has swung past and carried it over. The void is the lecture hall. The ring
-is the film's recurring mark: in slot 3 it becomes a white move ring on a board; in slot 5 it marks
-move 37. Here it is an eye that can be wrong, not yet a marker. The slab rhymes with the board that
-follows: both are flat, lit, seen from just above; the slab is thin, the board square.
-
-**The animation language.** The verb is *fire*. The scene is an arrival that fails, corrects and
-sorts ([`choices.md`](choices.md) · C35, C43, C49):
-
-- the head flickers, bursts in a coil of rings and dashes; the camera follows it, swinging past it
-  onto the slab, and it crashes at speed — the slab is knocked, and a band of the head's own light
-  leaves it where it strikes;
-- the date rolls through the dash; the title decodes; the subtitle fades;
-- the camera draws back to the station and pushes onto the slab; the head parks on the slab's lower
-  edge;
-- on every pulse a signal runs along the wires; the rings on the wrong side of the line are lit
-  `amber`; twice the line swings and carries them over; from the fourth pulse on every pulse is
-  answered with a wave of white — it sorts;
-- at the window's end the head dashes on and the camera follows; the slab is left behind on the
-  line.
-
-The grammar is crash → hold → trial → correction → sort → leave. The amber ring is the failed guess;
-the swing is the correction; the wave is the lesson; the dash is the next node. The slab is heavy;
-the rings are light; the head is the only `ember`. The type is part of the animation: the date
-rolls, the title decodes, the subtitle fades; the HUD holds while the world moves.
-
-**The camera language.** The camera is the head's follower, never its lock
-([`choices.md`](choices.md) · C43, C54): through the dash the head runs ahead of the frame's centre
-and rides low, and the camera swings past it onto the slab, gathering speed to the crash — a framing
-of ×1.9. Over six frames it draws back to the station the stills were agreed in — 9° above it, the
-station at 57 % of the frame's height ([`choices.md`](choices.md) · C25) — and over five it pushes
-onto the slab: a close-up at ×2 that creeps at −1 %/s. The viewer follows the head in, then stands
-over the machine as it works. The push is attention to the operation, on the person's direction of
-2026-11-27 ([`choices.md`](choices.md) · C35); the crash is the head's, not the camera's.
-
-**The sound.** The bed is already there when the window opens at 3.733 s (pulse 7): the A2 110 Hz
-under the slab, the E3 165 at its edge, the A3 220 around the rings. The click is on every pulse;
-the title decodes at 4.000 s (frame 120), the offbeat half a pulse before the arrival, between
-clicks; the device arrives at 4.267 s (frame 128) on the 90 Hz accent and the doubled click. The
-slab's crash, swings and wave have no sound of their own; the chord does not change at a failed
-guess. The sound withholds the score: the error is visual, the room is constant. The 55 Hz the
-file does not sound is the sub under the small slab; the resonance is depth, not volume.
+**The look.** A grid slab waiting in the dark, two clusters of ring-nodes wired across it, a bright
+bar dividing them; the machine's weights as a line, the rings as what it sorts. The set's geometry
+and its depth bands are [`space.md`](space.md) · Slot 2; the camera that meets it is
+[`camera.md`](camera.md) · Slot 2.
 
 **The expression.** The imagery gives the machine a face (rings as eyes) and a rule (a line that
-divides), the animation gives it an operation (guess, fail, correct, sort), the camera gives it a
-stance (followed in at the crash, then watched close), the sound gives it a room (the A5 under the
-slab, the click on the pulse, the accent at the arrival). Together they carry the copy: failed
-guesses correct the weights until it sorts. The error is the amber ring, not the red: `ember` is the
-spine; the correction is the swing; the chord does not score the error, it holds. What is withheld:
-the weights' values, the third cluster, the direction of the error; the chord withholds its third,
-and with it the judgment. The viewer must bring the idea of a classifier; the copy names the rule,
-the image shows the correction, the sound withholds the verdict.
+divides); the animation gives it an operation — a guess, a failure, a correction, a sort; the camera
+gives it a stance, followed in at the crash and watched close while it works; the sound gives it a
+room. Together they carry the copy: failed guesses correct the weights until it sorts. The error is
+the amber ring, not the red: `ember` is the spine; the correction is the swing; the chord does not
+score the error, it holds. The ring here is an eye that can be wrong, not yet a marker.
 
-**What we borrow, what we change.**
+**What is withheld.** The weights' values, the third cluster, the direction of the error; the chord
+withholds its third, and with it the judgment. The reference's own in-world labels are arrangement
+evidence, not our copy ([`correspondence.md`](../../../reference/11_aesthetics/correspondence.md)
+row 2).
 
-| Element | Reference (node 2) | Ours (slot 2) | Where |
-|---|---|---|---|
-| Copy | "A neural network that learns from its own mistakes" | "Failed guesses correct its weights until it sorts." | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 2; [`stage1/design/choices.md`](../../stage1/design/choices.md) C9 |
-| Device | grid slab, two clusters of ring nodes | grid slab with a bright line across it, twelve rings it sorts, wired across the slab | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 2; T12.1; [`choices.md`](choices.md) · C49 |
-| Camera | hold; the slab swings in | the head bursts and dashes, the camera swinging past it onto the slab; a crash at ×1.9; a draw-back; a close-up at ×2, creeping −1 %/s | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 2; [`choices.md`](choices.md) · C25, C35, C43, C54; T5.5 |
-| Material | dark grid | lit solid, flat faces, no texture | [`frame.md`](../../../frame.md) · *Materials* 1; T12.1 |
-| Red | a red tint on the small cluster | `ember` on the beam's head alone; `amber` on a ring on the wrong side of the line, a failed guess, until the line carries it over | [`frame.md`](../../../frame.md) · *Palette*; [`choices.md`](choices.md) · C49 |
-| Face | the reference's own | IBM Plex Sans, tabular digits | [`choices.md`](choices.md) C24; [`frame.md`](../../../frame.md) · *Type* |
-| Window | 2.8 s (RE) | 3.733 s, 112 f | [`STORYBOARD.md`](../../../STORYBOARD.md); [`tools/clock/generate.py`](../../../tools/clock/generate.py); K1 |
-| Sound | a continuous bass-led bed, 109.994 bpm; a hit at the change; the title on the offbeat; its harmony not measured | an A open fifth, 110/165/220 Hz; a 1,200 Hz click every 16-frame pulse; a 90 Hz accent + double click at 4.267; the bed continuous; fades 15 f at the loop; no whoosh/riser | [`../audio/make_track.py`](../audio/make_track.py); [`../../../BRIEF.md`](../../../BRIEF.md) · *Customizations*; [`../../../reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) §1–3; [`choices.md`](choices.md) C14 |
+**What the viewer brings.** The idea of a classifier. The copy names the rule, the image shows the
+correction, the sound withholds the verdict; a viewer who does not know what a sorted set looks like
+reads only rings moving.
 
-We borrow the slab, the two clusters, the wiring and the head at the slab's edge. We change the copy
-from a class to an operation, the camera from a hold to a burst, a dash and a crash, the material
-from a dark grid to a lit solid, and the failed guess from a tint on a cluster to a ring lit amber
-until it is corrected. The cost: the amber can read as an alarm if it stays lit too long; the
-close-up can read as a product shot if the slab has nothing to do in it; the rings at 1080p can read
-as decoration if they never change state.
+**Where it fails.** The amber can read as an alarm if it stays lit too long; the close-up can read
+as a product shot if the slab has nothing to do in it; the rings can read as decoration if they
+never change state. A crash that lands as a landing, or a flat grid with dots against copy that says
+*failed guesses*, both fail the same check: the device must be seen to do its verb
+([`plan.md`](plan.md) · T12.1).
 
-**The curve.** The window is 112 frames, 3.733 s; the next is 80 frames, 2.667 s. The difference is
-the date density, not a faster cut ([`BRIEF.md`](../../../BRIEF.md) · *Intent*; K16 · the window).
-1958 sits near the beginning of the bend; the window is long; the camera's push is −1 %/s, a slow
-attention that matches it. The curve's height is checked in K16: at s = 0.25 / 0.50 / 0.75 the tube
-is 0.0001 / 0.0025 / 0.0498 of the rise, not the chord's 0.25 / 0.50 / 0.75. The stage's still must
-show the tube leaving the chord; the camera is posed by the curve (T5.2;
-[`film/systems/camera.js`](../../../film/systems/camera.js)).
-
-**The failure / the check.** The failure is a flat grid, dots, and a copy that says *failed guesses*
-while the image says nothing; a crash that lands as a landing; the close-up read as a product shot.
-The check: a still from the node's hold, blurred with 24 px, shows the line as a pale bar and a
-failed guess's amber or the wave's white (T12.1; [`log.md`](../runtime/log.md) · L19); on a strip
-across the hold the rings are never simply present (L19); the burst, the dash, the crash, the
-draw-back and the push are on a strip across f104–f141 (T5.5; [`log.md`](../runtime/log.md) · L18,
-L22); the copy is the node's own ([`constraints.md`](constraints.md) · stage1/K13); the click and
-the accent are on the grid (K8); the curve's height is off the chord (K16); the still was seen and
-agreed before T5 (K15).
+**The sound.** The bed is already there when the window opens: the A open fifth under the slab, the
+click on every pulse, the title on the offbeat before the arrival, the arrival on the 90 Hz accent
+and the doubled click. The slab's crash, swings and wave have no sound of their own; the chord does
+not change at a failed guess. The sound withholds the score: the error is visual, the room is
+constant. The low fundamental the file does not sound is the sub under the small slab; the
+resonance is depth, not volume. The event times are the clock's, in [`evidence.md`](evidence.md) and
+[`film/timing.js`](../../../film/timing.js).
 
 ## Slot 3 · Deep Blue · 1997 · 7.467–10.133
 
-**The content.** 1997 · "Deep Blue" · "Beats the reigning world champion, 3.5 to 2.5." The window
-is 224–304, 80 frames. The source is IBM's history and THINK
-([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 3). The claim is a result, not a first: the score
-is the human half; the move is the machine's half.
+**The content.** 1997 · "Deep Blue" · "Beats the reigning world champion, 3.5 to 2.5." The source
+is IBM's history and THINK ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 3). The claim is a result,
+not a first: the score is the human half; the move is the machine's half.
 
-**The imagery.** The board is a map, a terrain, a stage: a lit solid in the void, not a collector's
-table. The pieces are tokens, not bodies: discs stacked a pawn's height or an officer's, `paper` or
-`panel` with a rim of `wire`, one tone to a face, no gloss. The ring is the move, not a ripple: a
-white ring of `paper` with a halo of its own light opens on the machine's square, and a grey ring of
-`smoke` answers it for the champion — the second and third rings of the film, now markers. The board
-waits at its station and is crashed into; the slab from slot 2 is left behind on the line as the
-head dashes on, so the two nodes hand off their objects. The warm wood of the reference is gone; the
-board is `paper`, `smoke`, `panel`, `void`; the only red is the beam's head. The machine's win is
-cold.
+**The look.** A lit board in the void, tokens on the ranks, a white ring opening on a square and a
+grey ring answering for the champion; a map, a terrain, a stage — not a collector's table. The set's
+geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
+[`camera.md`](camera.md) · Slot 3.
 
-**The animation language.** The verb is *move*. The scene is a board that is crashed into and then
-played on ([`choices.md`](choices.md) · C35, C43, C49, C50):
+**The expression.** The imagery makes the board a map; the animation makes the win a move — the
+machine's move marked in white, the champion's answer in grey, the machine's again; the camera makes
+the viewer a referee; the sound keeps the same room. Together they carry the copy: the machine beats
+the champion 3.5 to 2.5. The score is in the copy; the move is in the rings; the win is quiet, not a
+blow; the chord does not take a third, so the win is not a triumph. The ring is a mark of the move,
+and a second ring answers it.
 
-- the slab is left behind on the line as the head dashes on; the camera follows the head, swinging
-  past it onto the board, and it crashes at speed — the board is knocked, and a band of the head's
-  own light leaves it;
-- the date rolls through the dash; the title decodes; the subtitle fades;
-- the camera draws back, then pushes to ×1.42 and slides; the head is carried right and up and parks
-  in clear sky above the board's far rim;
-- three moves, one to a pulse: a white ring opens on a square and the machine's pawn is lifted,
-  carried and set down in it; a grey ring answers, and the champion's pawn is carried; the white
-  ring opens again for the machine's knight;
-- at the window's end the head dashes on and the camera follows; the board is left behind on the
-  line.
+**What is withheld.** The pieces' names, the game's tension; the viewer must bring chess. The
+reference's ring is a ripple of surprise; ours is a mark of the move. The sound's withheld third is
+the withheld judgment. The reference's move narrative is arrangement evidence, not our copy
+([`correspondence.md`](../../../reference/11_aesthetics/correspondence.md) row 3).
 
-The grammar is crash → push → move → answer → move → leave. The moves are staging: no square, no
-game and no move is named. The camera moves, the tokens move, the rings mark; the HUD holds.
+**What the viewer brings.** The rules and the stakes of chess. The board and the tokens read as a
+diagram without it; the rings say *a move* only to someone who knows what a move costs.
 
-**The camera language.** The camera is the head's follower ([`choices.md`](choices.md) · C43, C54)
-and stands above the board as a referee at the table, not a pawn inside the game: the board is seen
-from about 20° above its plane, its near pieces large and its near edge out of the frame in the
-hold. It crashes in at ×1.9, draws back to the station ([`choices.md`](choices.md) · C25), then
-pushes to ×1.42 and slides 160 px right and 90 up, carrying the head ([`choices.md`](choices.md) ·
-C27, C50). The reference puts the viewer just above its board; ours does too, once the crash is
-over. The push is the film's attention, not the machine's aggression; the slide is the move.
+**Where it fails.** Without the wood, the board can read as a diagram, not a game — the tokens'
+height and the camera's stand are what keep it a game; the ring can be missed if it is too thin; the
+push can read as a product shot if the slide is too fast. A checkerboard diagram, tokens and a ring
+decoration, with the win only in the copy, fails the same check: the moves must be seen
+([`plan.md`](plan.md) · T12.2).
 
-**The sound.** The same A5 is under the board; the hand-off from slot 2 does not change the chord.
-The window opens at 7.467 s (pulse 14); the old copy clears and the head dashes from 7.567 s; the
-title decodes at 7.733 s (frame 232), the offbeat half a pulse before the arrival; the device
-arrives at 8.000 s (frame 240) on the 90 Hz accent and the doubled click. The crash, the push, the
-slide and the moves have no sound of their own; the score is in the copy, not in the harmony. The
-same chord across the machine's win is the withheld judgment: the open fifth has no third, so it
-cannot say triumph or tragedy. The resonance is the continuity: the same low room, the same click,
-the accent at the new arrival. The board is larger than the slab; the chord does not grow with it —
-the win is quiet.
+**The sound.** The same open fifth is under the board; the hand-off from slot 2 does not change the
+chord. The title decodes on the offbeat before the arrival; the arrival lands on the 90 Hz accent
+and the doubled click. The crash, the push, the slide and the moves have no sound of their own; the
+score is in the copy, not in the harmony. The same chord across the machine's win is the withheld
+judgment: the open fifth has no third, so it cannot say triumph or tragedy. The resonance is the
+continuity: the same low room, the same click, the accent at the new arrival. The board is larger than
+the slab; the chord does not grow with it — the win is quiet. The event times are the clock's, in
+[`evidence.md`](evidence.md) and [`film/timing.js`](../../../film/timing.js).
 
-**The expression.** The imagery makes the board a map, the animation makes the win a move — the
-machine's move marked in white, the champion's answer in grey, the machine's again — the camera
-makes the viewer a referee, the sound keeps the same room. Together they carry the copy: the machine
-beats the champion 3.5 to 2.5. The score is in the copy; the move is in the rings; the win is quiet,
-not a blow; the chord does not take a third, so the win is not a triumph. What is withheld: the
-pieces' names, the game's tension; the viewer must bring chess. The reference's ring is a ripple of
-surprise; ours is a mark of the move, and a second ring answers it. The sound's withheld third is
-the withheld judgment.
+## The curve
 
-**What we borrow, what we change.**
-
-| Element | Reference (node 3) | Ours (slot 3) | Where |
-|---|---|---|---|
-| Copy | "A computer beats the world chess champion for the first time" | "Beats the reigning world champion, 3.5 to 2.5." | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 3; [`stage1/design/choices.md`](../../stage1/design/choices.md) C10 |
-| Device | chessboard, pieces, a white ring | chessboard of 100 px squares, tokens of stacked discs, a white move ring with a halo and a grey answer ring | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 3; T12.2; [`choices.md`](choices.md) · C49 |
-| Camera | pawn height; push ×1.4 | the head dashes, the camera swinging past it onto the board; a crash at ×1.9; a draw-back; a push to ×1.42 and a slide | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 3; [`choices.md`](choices.md) · C25, C35, C43, C50, C54; T5.2 |
-| Material | warm wood, glossy pieces | lit solid, flat faces, no specular | [`frame.md`](../../../frame.md) · *Materials* 1; T12.2 |
-| Palette | wood, cream | `paper`, `smoke`, `panel`, `void`; a `paper` ring with its halo, a `smoke` answer ring | [`frame.md`](../../../frame.md) · *Palette*; T12.2 |
-| Window | 3.4 s (RE) | 2.667 s, 80 f | [`STORYBOARD.md`](../../../STORYBOARD.md); [`tools/clock/generate.py`](../../../tools/clock/generate.py); K1 |
-| Sound | the same bed; the arrival at 7.2; the hit at the change; the board/ring not sounded | the same A5; the title at 7.733; the arrival at 8.000; the board/ring silent | [`../audio/make_track.py`](../audio/make_track.py); [`../../../tools/clock/timing.json`](../../../tools/clock/timing.json); [`../../../reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) §3; [`choices.md`](choices.md) C14 |
-
-We borrow the board, the pieces, the white ring and the verb *move*. We change the copy from a first
-to a score, the camera from pawn height to above the board, the material from warm wood to a lit
-solid, and the palette from wood/cream to `paper`/`smoke`/`panel`/`void`; and we add the champion's
-answer in grey. The cost: without the wood, the board can read as a diagram, not a game — the
-tokens' height and the low camera are what keep it a game; the ring can be missed at 1080p if it is
-too thin; the push can read as a product shot if the slide is too fast.
-
-**The curve.** The window is 80 frames, 2.667 s; the previous is 112, the next shorter. The difference
-is the date density. 1997 is 39 years after 1958; the window is 32 frames shorter; the camera's push
-×1.42 is the scale's first step, not a faster cut. The curve's height is checked in K16; the stage's
-still must show the tube leaving the chord; the camera is posed by the curve (T5.2).
-
-**The failure / the check.** The failure is a checkerboard diagram, tokens, and a ring decoration:
-the win is only in the copy; the push is a product shot; the crash is a landing. The check: a still
-from the hold, blurred with 24 px, shows the ring's white band on the board's grey with the lifted
-token as a bright spot inside it (T12.2; [`log.md`](../runtime/log.md) · L19); on a strip across the
-hold three moves are seen (L19); the dash, the crash, the draw-back and the push are on a strip
-across f222–f302 (T6.2; [`log.md`](../runtime/log.md) · L16, L22); the copy is the node's own
-([`constraints.md`](constraints.md) · stage1/K13); the click and the accent are on the grid (K8);
-the curve's height is off the chord (K16); the HUD's three bands are in place (K11); the still was
-seen and agreed before T5 (K15).
+The two windows are the film's first date-density pair: the earlier machine takes the longer window,
+the later one the shorter, and the difference is the dates bunching, not a faster cut
+([`BRIEF.md`](../../../BRIEF.md) · *Intent*; K16 · the window). The scale rises from the slab to the
+board; that rise is the camera's first step, not a cut. The curve's heights and tangents are checked
+in K16; the stage's still must show the tube leaving the chord; the camera is posed by the curve
+(T5.2; [`film/systems/camera.js`](../../../film/systems/camera.js)). The numbers are the clock's,
+not this page's.
 
 ## The limit
 
@@ -310,18 +208,21 @@ delegation of 2026-11-27 and have not been seen by them ([`choices.md`](choices.
 the crash lands, whether the line's swings read as corrections and whether the three moves read as a
 game is their reading, the questions the gate leaves ([`gate-index.md`](../runtime/gate-index.md)).
 The bed is stage 9's ([`../../stage1/design/choices.md`](../../stage1/design/choices.md) · C41); the
-temp track is the proof of the means, not the sound, and the three ways it can fail are named in
-*The bed*. Whether the two nodes, seen in order, still read as one batch of lit solids is not a
-claim this page can make: it is what the gate is for.
+temp track is the proof of the means, not the sound, and the three ways it can fail are named in *The
+bed*. Whether the two nodes, seen in order, still read as one batch of lit solids is not a claim this
+page can make: it is what the gate is for.
 
 ## Sources
 
 | What | Where |
 |---|---|
-| Our copy, camera, device, verb, joins | [`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 2–3 |
+| Our copy, device, verb, joins | [`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 2–3 |
 | The design's node table | [`stage1/design/choices.md`](../../stage1/design/choices.md) · C9–C10 |
+| The stations' geometry and affordance | [`space.md`](space.md) · Slot 2, Slot 3 |
+| The camera's moves and anchors | [`camera.md`](camera.md) · Slot 2, Slot 3 |
+| The measured reference side, placed/designed status | [`evidence.md`](evidence.md) |
 | The build of the two nodes | [`plan.md`](plan.md) · T5.5, T6, T7, T12.1–T12.2; [`choices.md`](choices.md) · C24–C26, C43–C54 |
-| The checks | [`constraints.md`](constraints.md) · K8, K10, K11, K13, K15, K16 |
+| The checks | [`constraints.md`](constraints.md) · K8, K10, K11, K13, K15, K16, K18–K23 |
 | The film-wide look | [`frame.md`](../../../frame.md) · *Palette*, *Light*, *Materials*, *Type*, *Motion look* |
 | The film's argument | [`BRIEF.md`](../../../BRIEF.md) · *Intent*, *Customizations* |
 | The reference's reading | [`reference/11_aesthetics/imagery/readings.md`](../../../reference/11_aesthetics/imagery/readings.md) · § 2–3 |
