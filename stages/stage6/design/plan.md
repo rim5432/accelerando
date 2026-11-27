@@ -20,6 +20,11 @@ scenes — the opening, the rewind, the credit, the reveal, the loop, slots 0, 1
 one batch: frames 0–112 and 2432–2739, 13.966 s
 ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C7, C8, C26–C28).
 
+What stands in each slot is read in [`space.md`](space.md); where the camera stands and how it
+moves, in [`camera.md`](camera.md); the measured check against the original, in
+[`evidence.md`](evidence.md). The three pages decide no value: the decisions are this file's and
+[`choices.md`](choices.md)'s.
+
 **Takes from** every act, for each node's place on the curve; the voxel world (`stage5/K10`); and
 the handoff the slice proved on stand-in content (`stage2/K13`). **Hands on** the loop measured and
 the curve as an object: `K10`, `K11` of [`constraints.md`](constraints.md).
@@ -32,6 +37,22 @@ the curve as an object: `K10`, `K11` of [`constraints.md`](constraints.md).
 - The last twelve seconds run into the first two, and the person has watched them do it.
 - `npm run check` is clean, and the seek test holds across the seam.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
+- The node's set stands from its first frame; its camera is the one [`camera.md`](camera.md)
+  names; its ledger row in [`evidence.md`](evidence.md) is complete.
+
+## Staging and camera
+
+One row per node: what the set is, what the camera does, the test that says it stands, and the
+page row it reads. No value is set here; the numbers live in [`space.md`](space.md),
+[`camera.md`](camera.md) and [`evidence.md`](evidence.md).
+
+| Slot | Set task | Camera task | The test | Pointer |
+|---|---|---|---|---|
+| 0 | Stand the island in the world slot; the same set slot 21 lands in | The ground-level fly-through and the drop back to the disc | The hold still shows the block hills, block trees, cliffs, the strata cone and the line under the disc; the world is reused, not rebuilt | [`space.md`](space.md) · Slot 0; [`camera.md`](camera.md) · Slot 0; [`evidence.md`](evidence.md) · row 0 |
+| 1 | Hold the void with the odometer, the head and the one reversed slab; no set in frame | The pull-back tail, then the hold on black | The strip shows the leave, the black, the roll, the single reversed slab and the swelling head; the beam's line carries through | [`space.md`](space.md) · Slot 1; [`camera.md`](camera.md) · Slot 1; [`evidence.md`](evidence.md) · row 1 |
+| 19 | Stand the beam, the head and its own label; no terrain set | The climb up the line, the hold, the pull-back | The two lines are ours; the head parks on its label; the beam's place, angle and glow carry continuously into the reveal | [`space.md`](space.md) · Slot 19; [`camera.md`](camera.md) · Slot 19; [`evidence.md`](evidence.md) · row 19 |
+| 20 | Build the curve as one 3D object; the void around it is the set's surround | The pull-back to the whole, the turn face-on, the dead hold | Every parked place sits on the curve at its node's place; consecutive hold frames match the reference's own still hold; no head and no HUD remain | [`space.md`](space.md) · Slot 20; [`camera.md`](camera.md) · Slot 20; [`evidence.md`](evidence.md) · row 20 |
+| 21 | Re-enter the same island through the canopy; no second world | The dive, the level-out into the opening glide; one path across the seam | One path is read on both sides; the last four frames against the first four differ within the opening's own neighbouring-pair band; the HUD is zero on both sides; the seam frames are kept under `runtime/` | [`space.md`](space.md) · Slot 21; [`camera.md`](camera.md) · Slot 21; [`evidence.md`](evidence.md) · row 21, seam |
 
 ## Tasks, in order
 
@@ -43,13 +64,18 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 - **T1.1** Ground level in the generated world: a glide forward with a slight right turn. Slot 0,
   frames 0–64. Reads [`aesthetic.md`](aesthetic.md) · *Slot 0 · World*, *The imagery*,
   *The camera language*.
-- **T1.2** The drop back until the island is a whole disc, hanging on the line: ×0.67 by the slot's
-  end. Reads [`aesthetic.md`](aesthetic.md) · *Slot 0*, *The animation language*.
+- **T1.2** The drop back until the island is a whole disc, hanging on the line — the drop back
+  to the disc, as [`camera.md`](camera.md) · Slot 0 names it. Reads
+  [`aesthetic.md`](aesthetic.md) · *Slot 0*, *The animation language*.
 - **T1.3** What hangs under the island, as the design answers it (`K9`;
   [`choices.md`](choices.md) · C4). Reads [`aesthetic.md`](aesthetic.md) · *Slot 0*,
   *The imagery*.
 - **T1.4** The HUD comes in as the design has it: the year at 1.4 s (frame 42), low and large, and
   no title. Reads [`aesthetic.md`](aesthetic.md) · *Slot 0*, *The content*, *The sound*.
+- **T1.5** The set: the island stands from the slot's first frame, the row in
+  [`space.md`](space.md) · Slot 0.
+- **T1.6** The camera: the glide and the drop back are the one move
+  [`camera.md`](camera.md) · Slot 0 names.
 
 ### T2 · The rewind
 
@@ -60,10 +86,15 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   *The camera language*.
 - **T2.3** The launch into the first node: a ring of red circles round the head, once in the film.
   Reads [`aesthetic.md`](aesthetic.md) · *Slot 1*, *The content*, *The expression*.
+- **T2.4** The set: the void holds the odometer, the head and the one reversed slab;
+  [`space.md`](space.md) · Slot 1.
+- **T2.5** The camera: the pull-back tail and the black hold are
+  [`camera.md`](camera.md) · Slot 1; the move starts before the node's window.
 
 ### T3 · The credit
 
-- **T3.1** The climb up the beam, ×3.3, content falling. Slot 19, frames 2432–2528. Reads
+- **T3.1** The climb up the beam, content falling — the climb, as [`camera.md`](camera.md) ·
+  Slot 19 names it. Slot 19, frames 2432–2528. Reads
   [`aesthetic.md`](aesthetic.md) · *Slot 19 · The credit*, *The imagery*, *The camera language*.
 - **T3.2** Our credit line, and our name for what made the film (`K8`): "Built with HyperFrames and
   AI coding assistance." / "Every claim checked against its source." (C33). Reads
@@ -71,14 +102,19 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 - **T3.3** The HUD goes in the first 21 frames of the reveal's slot — f2528–f2548 — the title and
   the subtitle first, the year last. Reads [`aesthetic.md`](aesthetic.md) · *Slot 19*,
   *The animation language*, *The sound*.
+- **T3.4** The set: the beam, the head and the label stand in the void;
+  [`space.md`](space.md) · Slot 19.
+- **T3.5** The camera: the climb, the hold and the pull-back are
+  [`camera.md`](camera.md) · Slot 19.
 
 ### T4 · The reveal
 
 - **T4.1** The curve as an object of the 3D scene, built at `stages/stage6/features/curve/` from
   the design's clock and the table of the nodes' places (`K6`, `K11`). One curve, no flat backdrop.
   Reads [`aesthetic.md`](aesthetic.md) · *Slot 20 · The reveal*, *The imagery*.
-- **T4.2** The pull-back to the whole curve — ×0.34, then the warp to ×0.052 across slot 20,
-  frames 2528–2688 — accelerating, then easing out. Reads [`aesthetic.md`](aesthetic.md) · *Slot 20*,
+- **T4.2** The pull-back to the whole curve, then the warp across slot 20, frames 2528–2688 —
+  accelerating, then easing out, as [`camera.md`](camera.md) · Slot 20 names it. Reads
+  [`aesthetic.md`](aesthetic.md) · *Slot 20*,
   *The camera language*.
 - **T4.3** The line opens from edge-on to face-on (0.54 s in the reference): the handoff of
   [`stage2`](../../stage2/design/plan.md) · T10.1, on the real curve. *Comes to:* `K5` holds. Reads
@@ -88,17 +124,26 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   *The content*, *The curve*.
 - **T4.5** The hold, two seconds dead, with nothing moving (`K7`). Reads
   [`aesthetic.md`](aesthetic.md) · *Slot 20*, *The failure / the check*.
+- **T4.6** The set: the curve stands as the slot's one object;
+  [`space.md`](space.md) · Slot 20.
+- **T4.7** The camera: the pull-back, the warp and the dead hold are
+  [`camera.md`](camera.md) · Slot 20.
 
 ### T5 · The dive and the loop
 
-- **T5.1** The dive into the last node — ×57 over slot 21's 51 frames, its zoom rate doubling every
-  0.2 s — with the shutter at its fullest. Reads [`aesthetic.md`](aesthetic.md) · *Slot 21 · The loop*,
+- **T5.1** The dive into the last node, with the shutter at its fullest — the dive and its
+  level-out zoom, as [`camera.md`](camera.md) · Slot 21 names it. Reads
+  [`aesthetic.md`](aesthetic.md) · *Slot 21 · The loop*,
   *The camera language*, *The animation language*.
 - **T5.2** The landing: the opening's glide, entered at the opening's own speed. *Comes to:* `K2`
   and `K3` hold. Reads [`aesthetic.md`](aesthetic.md) · *Slot 21*, *The imagery*, *The expression*.
 - **T5.3** The seam measured: the last four frames against the first four, in position and in
   speed. *Comes to:* `K4` holds; the frames under `runtime/` (`K10`). Reads
   [`aesthetic.md`](aesthetic.md) · *Slot 21*, *The failure / the check*.
+- **T5.4** The set: the island again, entered through the canopy;
+  [`space.md`](space.md) · Slot 21.
+- **T5.5** The camera: the dive and the level-out are one path to the seam;
+  [`camera.md`](camera.md) · Slot 21.
 
 ### T6 · Hand-off
 

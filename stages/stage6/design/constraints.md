@@ -40,6 +40,12 @@ The rows the stages before handed on are cited as `stage0/K1`; the rest are this
 | K7 | The curve is held still for about two seconds, with nothing moving | Consecutive frames in the hold differ by less than the reference's own still hold in mean luma |
 | K8 | The credit is ours: our line, and a name for what made the film that is true of us | The credit's strings appear in no file under `reference/` |
 | K9 | What hangs under the island is the design's answer, written in the opening's block of `STORYBOARD.md` | The block names it |
+| K13 | Each slot's set stands from its first frame: the world, the void with its odometer and head, the label, the curve, the island again are present at arrival, not faded in after | A still at the slot's arrival frame set beside [`space.md`](space.md)'s row |
+| K14 | The camera holds while the device works: in each hold the device, the head or the type moves and the frame centre holds still; the real travel is the node's named move only | Consecutive hold frames differ under the grammar's hold band |
+| K15 | One named move per slot, inside the grammar's band; roll appears only where the reference row names it | Each [`camera.md`](camera.md) slot row names one move; the transform's roll term is zero outside the named rows |
+| K16 | No cut between the five slots: each leave is the grammar's transition kind, within the `change.clear → change.arrive` interval; the loop lands on one path, not a cut back to frame 0 | A strip across each slot boundary |
+| K17 | The anchors hold: the HUD fields never receive a transform; the head parks on a point of the set and re-aims in 0.2–0.5 s, leaving and returning by an edge; off after 85.7 s where the reference loses it | The HUD probe; the head run beside the park table |
+| K18 | Exact-frame evidence first: no camera row is admitted until its ledger row cites arrival, hold and departure frames; an unreadable frame is `unresolved` and the slot's camera stays open | The [`evidence.md`](evidence.md) ledger row is complete before the slot's choices row is confirmed |
 
 ## Hands on
 
@@ -49,4 +55,4 @@ _Drafted with the design; confirmed, corrected or added to as the stage closes._
 |---|---|---|
 | K10 | The film runs from its first frame to its last and back: the seam is measured on frames kept under `runtime/` | The log names the frames and the measure |
 | K11 | The curve is an object of the 3D scene, at the path its task names — `stages/stage6/features/curve/`, T4.1 — and no later pass moves a point of it | A commit of a later stage that touches the path is a change to this row |
-| K12 | The look of this act's five slots is read from [`aesthetic.md`](aesthetic.md), section by slot: a build that sets an object, a material, a camera number or a copy that the page does not name is a row of [`choices.md`](choices.md) | The still of each slot's hold, set beside the page's *The imagery* and *The camera language* at the gate |
+| K12 | The look of this act's five slots is read from [`aesthetic.md`](aesthetic.md), section by slot: a build that sets an object, a material, a camera number or a copy that the page does not name is a row of [`choices.md`](choices.md) | The still of each slot's hold, set beside the page's *The look* at the gate |
