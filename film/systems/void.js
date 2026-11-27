@@ -24,6 +24,16 @@ const LARGE = 1 / 7; // of a band's stars are large, at twice the width
 // The nearest stars are out of focus: soft discs, wide and faint, the first to streak when the camera
 // moves and the only stars a tight stand has many of.
 const BOKEH = { depth: [1.5, 4], density: 0.046, radius: [5, 12], alpha: [0.28, 0.6] };
+// The twinkle: stars close enough to read as points and few enough to be drawn one at a time, each
+// breathing on its own phase and rate, so a hold's sky moves without a clock and without a flicker
+// across the frame. Their brightness' low half is the point: a sky that only dims is a lens, not air.
+const TWINKLE = {
+  depth: [6, 42],
+  count: 150,
+  radius: [2.5, 7],
+  rate: [0.55, 1.7],
+  alpha: [0.1, 0.4],
+};
 // The exposure, in seconds: the look's middle tier, 0.43 of a frame (frame.md · Motion look). The
 // camera's pose is continuous from frame to frame — every move leaves where the last came to rest —
 // so an exposure may cross a frame's edge.
@@ -88,7 +98,18 @@ export function makeSky(rig) {
     alpha: between(BOKEH.alpha),
     keep: chance(),
   }));
-  return { rig, bands, soft, sprite: disc() };
+  const near = skyBox(TWINKLE.depth[0]);
+  const sparks = Array.from({ length: TWINKLE.count }, () => ({
+    x: near.x0 + chance() * near.width,
+    y: near.y0 + chance() * near.height,
+    z: -between(TWINKLE.depth),
+    r: between(TWINKLE.radius),
+    alpha: between(TWINKLE.alpha),
+    rate: between(TWINKLE.rate),
+    phase: chance(),
+    keep: chance(),
+  }));
+  return { rig, bands, soft, sparks, sprite: disc() };
 }
 
 export function drawSky(ctx, sky, t) {
@@ -150,6 +171,24 @@ export function drawSky(ctx, sky, t) {
   }
   // A soft disc is drawn along its trail as the same disc stretched.
   ctx.globalCompositeOperation = "lighter";
+  // The twinkle, one star at a time: each breathes on its own phase and rate, low enough that the
+  // frame never whitens. These are points, and their trail is left to the bands — a stretched point
+  // reads as a scratch on the glass.
+  const near = seen(TWINKLE.depth[1]);
+  for (const spark of sky.sparks) {
+    if (
+      spark.keep >= share ||
+      spark.x < near.x0 ||
+      spark.x > near.x1 ||
+      spark.y < near.y0 ||
+      spark.y > near.y1
+    )
+      continue;
+    if (!now(spark.x, spark.y, spark.z, b).front) continue;
+    const breath = 0.5 + 0.5 * Math.sin(2 * Math.PI * (spark.rate * t + spark.phase));
+    ctx.globalAlpha = spark.alpha * (0.25 + 0.75 * breath);
+    ctx.drawImage(sky.sprite, b.x - spark.r, b.y - spark.r, 2 * spark.r, 2 * spark.r);
+  }
   const room = seen(BOKEH.depth[1]);
   for (const star of sky.soft) {
     if (

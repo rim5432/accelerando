@@ -14,8 +14,8 @@ they regenerate on render ([`log.md`](log.md) · L19, L22, L23).
 
 | Clip | Duration · frames · size | What it shows |
 |---|---|---|
-| `renders/stage2-slice.mp4` | 6.933 s · 208 frames · 35.0 MB | The slice — the burst and the crash at the Perceptron, its hold, the change, the crash at Deep Blue and its hold — against the temp track, from a start on the audio's grid (L19, L22; rendered again on the revised build, L24) |
-| `renders/stage2-whole.mp4` | 91.3 s · 2739 frames · 55.3 MB | The whole film as the root mounts it, at delivery quality, one worker: the slice where it sits, the flat animatic elsewhere (L23; rendered again on the revised build, L24) |
+| `renders/stage2-slice.mp4` | 6.933 s · 208 frames · 38.1 MB | The slice — the burst and the crash at the Perceptron, its hold, the change, the crash at Deep Blue and its hold — against the temp track, from a start on the audio's grid (L19, L22; rendered again on the revised build, L24, L25) |
+| `renders/stage2-whole.mp4` | 91.3 s · 2739 frames · 55.3 MB | The whole film as the root mounts it, at delivery quality, one worker: the slice where it sits, the flat animatic elsewhere (L23, L24; not re-rendered on L25's revision, while stage 3's session holds the tree) |
 
 ## Sheets
 
@@ -30,9 +30,10 @@ under.
 | [`T12.1.jpg`](snapshots/T12.1.jpg) | The Perceptron's hold: pulses along the wires, the amber of failed guesses, two swings, the wave (L19) |
 | [`T12.2.jpg`](snapshots/T12.2.jpg) | Deep Blue's hold: three moves under their rings (L19) |
 | [`T12-blurred.jpg`](snapshots/T12-blurred.jpg) | Each hold blurred with 24 px: the line and the amber, the ring and the lifted token (L19) |
+| [`perceptron-boom.png`](snapshots/perceptron-boom.png) | The crash's band at f130: the head white-hot, the rings crossing the slab and the spokes on the front (L25) |
 | [`handoff.jpg`](handoff.jpg), [`flythrough.jpg`](flythrough.jpg) | The two probes (L20) |
 | [`perceptron-agreed.png`](bar/perceptron-agreed.png), [`deepblue-agreed.png`](bar/deepblue-agreed.png) | The two stills the person agreed to (L11) |
-| [`perceptron-slice.png`](bar/perceptron-slice.png), [`deepblue-slice.png`](bar/deepblue-slice.png) | The same two nodes as the slice builds them, f202 and f302 (L21) |
+| [`perceptron-slice.png`](bar/perceptron-slice.png), [`deepblue-slice.png`](bar/deepblue-slice.png) | The same two nodes as the slice builds them, f202 and f302 (L21, L25) |
 
 ## Costs
 
@@ -100,7 +101,7 @@ person is given*):
    with its check.
 2. [`../design/choices.md`](../design/choices.md) · `C43`–`C58` — the night's decisions and
    the debts; [`../design/rationale.md`](../design/rationale.md) to each.
-3. [`log.md`](log.md) · L17–L23 — the rows the clips and sheets cite.
+3. [`log.md`](log.md) · L17–L25 — the rows the clips and sheets cite.
 4. [`../design/aesthetic.md`](../design/aesthetic.md) · the two slots, read to the build.
 5. The two clips, then the sheets, in the order above.
 

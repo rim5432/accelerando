@@ -19,6 +19,12 @@
 > units a year, the dash is a boom and a dive, and the devices are rebuilt in those units. The
 > slice and the whole film were rendered again on that build (L24); the gate's clip is superseded.
 > `C42` stands — the expression is the person's, and none of this has been seen by them.
+>
+> **The expression's second pass (2026-11-27).** The person read the two holds and asked for four
+> things, built and recorded after them (`C71`–`C74`): the crash's band made a shockwave that crosses
+> the frame, the Perceptron given a magazine of inputs and its own light, the sky a twinkle, the
+> Deep Blue's marks a bloom, and slot 3's hold split into two beats — the push lands, then the camera
+> glides. The slice was rendered again (L25); the whole film is L24's build, not this one.
 
 > **The one question.** Does the grammar hold?
 

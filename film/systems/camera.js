@@ -57,7 +57,11 @@ const LOW = 300; // px: how far below the frame's centre the head rides through 
 const STATION_AIM = AIM_ABOVE / PIXEL; // px: the head's place below the frame's centre at a station
 const CLOSE_AT = 1040; // px of the frame's height a device's centre is pushed to
 const FOCUS = { s02: [0, 78] }; // a device's centre from its head, px of the station's frame
-const SLIDE = { right: 160, up: 90 }; // px the head is carried, right and up, by the window's end
+const SLIDE = { right: 160, up: 90 }; // px the head is carried, right and up, by the window's end — a slot with no second change
+// The hold's second change: a set that is given one glides along it after the push has landed — the
+// camera translates, so the near rank and the far rank slide by different amounts, where a drift of
+// the aim would only pan. A slot's numbers are this module's, as its path is (stage2/C68).
+const GLIDE = { s03: { right: 320, up: 46, after: 20, frames: 26 } };
 const ease = (p) => p * p * (3 - 2 * p);
 const within = (p) => ease(Math.min(Math.max(p, 0), 1));
 const out = (p) => 1 - (1 - p) ** 3; // a draw-back: quick out of the crash, settling
@@ -159,21 +163,32 @@ export function makeCameraSystem(THREE) {
     const stand = framing(node);
     const drawn = out(Math.min(Math.max(since / REVEAL, 0), 1));
     // What the camera does from the breath's end: a close-up is pushed onto over the row's frames and
-    // held; a push is the hold's own travel, and the slide rides it to the window's end.
+    // held; a push is the hold's own travel, and a slot with no second change lets the slide ride it.
+    // A slot the grammar gives a second change takes it after the push has landed: the push is the
+    // first beat, the glide the second, and the window ends on the glide's settle (stage2/C68).
     const held = cam.close ? change.pushFor : node.f1 - 1 - node.change.arrive - REVEAL - BREATH;
-    const pushed = within((since - REVEAL - BREATH) / held);
-    const slide = cam.slide ? pushed : 0;
+    const beat = GLIDE[node.id];
+    const pushFor = beat ? Math.min(beat.after, held) : held;
+    const pushed = within((since - REVEAL - BREATH) / pushFor);
+    const carried = cam.slide && !beat ? pushed : 0;
+    const glided = beat ? within((since - REVEAL - BREATH - pushFor) / beat.frames) : 0;
     return {
       kind: "hold",
       zoom:
         (Z_CRASH + (1 - Z_CRASH) * drawn) *
         (1 + (stand.zoom - 1) * pushed) *
         (1 + ((cam.creep ?? 0) / 100) * (Math.max(since - REVEAL - BREATH - held, 0) / FILM.fps)),
-      x: SWEEP * (1 - drawn) + (stand.x - SLIDE.right * slide) * pushed,
+      x:
+        SWEEP * (1 - drawn) +
+        stand.x * pushed -
+        SLIDE.right * carried -
+        (beat?.right ?? 0) * glided,
       y:
         STATION_AIM +
         (CRASH_AIM - STATION_AIM) * (1 - drawn) +
-        (stand.y - STATION_AIM - SLIDE.up * slide) * pushed,
+        (stand.y - STATION_AIM) * pushed -
+        SLIDE.up * carried -
+        (beat?.up ?? 0) * glided,
     };
   }
 

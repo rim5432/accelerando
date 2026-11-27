@@ -166,14 +166,19 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
     crash and settles on the station framing (`choices.md` · C35, C68).
   - **Breath** (f252–255, 8.333–8.467 s, `BREATH` 4): it stands there, the board seen whole
     (`choices.md` · C68).
-  - **Push and slide** (f256–303, 8.467–10.100 s): the push commits to the board, then
-    the slide carries the view along the rank; the head is carried right and up with the
-    content (`choices.md` · C50, C68).
+  - **Push and slide** (f256–303, 8.467–10.100 s): one named move in two beats. The push
+    commits to the board over its first twenty frames and lands at f276 (×1.42); from
+    f276 the slide carries the picture along the near rank — the camera translated 320 px
+    across the frame and 46 px up over the last twenty-six frames, so the near rank travels
+    further on screen than the far one and the board reads as a plane, not a card — and the
+    head is carried right and up with the content (`choices.md` · C50, C68, C71).
   - **Leave** (f304, 10.133 s): the head dashes on; the board is left behind on the
     line.
 - **Speed.** The ride runs with the head; the reference push-slide mean travel +72, −41 px/s
   is evidence only ([`evidence.md`](evidence.md) · Slot 3). The slide's
-  carried head moves right and up with the board's content, not ahead of it.
+  carried head moves right and up with the board's content, not ahead of it: the push and
+  the slide are the same named move, and the second beat starts where the first has
+  settled (`choices.md` · C71).
 - **Zoom.** The dash ends at ×2.2 (`Z_CRASH`), the bend `C69` as at slot 2
   (`choices.md` · C68). The push goes to ×1.42 (`timing.js` s03 `camera.push: 1.42`). This
   is the reference's own measured ceiling, not inside the ×1.4 working bound: it is the

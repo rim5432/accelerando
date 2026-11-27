@@ -107,11 +107,13 @@
           }
         }
 
-        // The shockwave's rings are of the world: each is projected as it stands at this instant.
+        // The shockwave's rings are of the world: each is projected as it stands at this instant. The
+        // burst reads as three things at once — the flash at the head, the rings the front drags, and
+        // the spokes along the front's rim — so a boom is not a ring alone (stage2/C68).
         function drawBurst(t) {
           const burst = beam.burstAt(t);
           if (!burst) return;
-          const { origin, up, depth, radius, rings } = burst;
+          const { origin, up, depth, radius, rings, flash, spokes } = burst;
           const project = rig.projectorAt(t);
           const at = (r, angle) =>
             project(
@@ -121,6 +123,7 @@
             );
           const centre = project(origin.x, origin.y, origin.z);
           if (Math.hypot(at(radius, 0).x - centre.x, at(radius, 0).y - centre.y) > REACH) return;
+          if (flash > 0) drawGlow(centre.x, centre.y, 240 + 260 * flash, 0.9 * flash);
           ctx.lineWidth = 4;
           for (const { scale, alpha } of rings) {
             ctx.strokeStyle = rgba(PALETTE.ember, alpha);
@@ -130,6 +133,16 @@
               if (k === 0) ctx.moveTo(point.x, point.y);
               else ctx.lineTo(point.x, point.y);
             }
+            ctx.stroke();
+          }
+          ctx.lineWidth = 2;
+          for (const { angle, length, alpha } of spokes) {
+            const from = at(radius * 0.97, angle);
+            const to = at(radius * (1 + length), angle);
+            ctx.strokeStyle = rgba(PALETTE.paper, alpha);
+            ctx.beginPath();
+            ctx.moveTo(from.x, from.y);
+            ctx.lineTo(to.x, to.y);
             ctx.stroke();
           }
         }

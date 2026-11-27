@@ -117,7 +117,10 @@ source is the Cornell news of the 1958 demonstration and Rosenblatt's paper
 a guess, a failure, a correction.
 
 **The look.** A grid slab waiting in the dark, two clusters of ring-nodes wired across it, a bright
-bar dividing them; the machine's weights as a line, the rings as what it sorts. The set's geometry
+bar dividing them; the machine's weights as a line, the rings as what it sorts. A magazine of
+inputs stands in a tray along the slab's own lower edge — eight chips, one drawn in at each trial
+— the rings carry their own light, and the working edge is lit where the beam docks
+([`choices.md`](choices.md) · C72). The set's geometry
 and its depth bands are [`space.md`](space.md) · Slot 2; the camera that meets it is
 [`camera.md`](camera.md) · Slot 2.
 
@@ -160,7 +163,9 @@ is IBM's history and THINK ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 3). 
 not a first: the score is the human half; the move is the machine's half.
 
 **The look.** A lit board in the void, tokens on the ranks, a white ring opening on a square and a
-grey ring answering for the champion; a map, a terrain, a stage — not a collector's table. The set's
+grey ring answering for the champion; a map, a terrain, a stage — not a collector's table. Each
+ring sits on a bloom of paper light that opens with it and goes with it, so a move leaves the
+square it lands on lit ([`choices.md`](choices.md) · C74). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
 [`camera.md`](camera.md) · Slot 3.
 

@@ -13,7 +13,7 @@
 // smoke, so the champion's dark pieces stand out on either square. Every state is a function of the
 // frames since the head arrived.
 import { PIXEL } from "/film/systems/camera.js";
-import { PALETTE } from "/film/systems/tokens.js";
+import { PALETTE, rgba } from "/film/systems/tokens.js";
 
 const FILES = 8;
 const SQUARE = 100; // a square's side
@@ -194,6 +194,30 @@ export function makeDeepBlue(THREE, { solid, line }) {
       [torus(5.5, PALETTE.wire, 1, 6), 1],
     ],
   };
+  // The light a move leaves on the square it lands on: a soft disc under the ring, opening with it and
+  // going with it — the board is lit where the machine has been, not only marked (stage2/C68). It is
+  // a gradient and not a circle, so it has no edge to read as one.
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 128;
+  const ctx = sprite.getContext("2d");
+  const glow = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  glow.addColorStop(0, rgba(PALETTE.paper, 0.9));
+  glow.addColorStop(0.45, rgba(PALETTE.paper, 0.36));
+  glow.addColorStop(1, rgba(PALETTE.paper, 0));
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 128, 128);
+  const pool = new THREE.Mesh(
+    new THREE.PlaneGeometry(px(1.9 * SQUARE), px(1.9 * SQUARE)),
+    new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(sprite),
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  pool.position.z = px(3);
+  board.add(pool);
 
   // The park stands in clear sky above the board's far rim: a point of the scene the board is set
   // under, a square's width right of its centre.
@@ -236,6 +260,15 @@ export function makeDeepBlue(THREE, { solid, line }) {
         mesh.scale.setScalar(mine ? 1.5 - 0.5 * opens - 0.3 * closes : 0.001);
         mesh.material.opacity = strength * opens * (1 - closes);
       }
+    pool.visible = Boolean(mark);
+    if (mark) {
+      const opens = between(since, pulse(mark.on) - RING, pulse(mark.on));
+      const closes = between(since, pulse(mark.on) + CARRY, pulse(mark.on) + CARRY + RING);
+      pool.position.x = squareOf(mark.at).x;
+      pool.position.y = squareOf(mark.at).y;
+      pool.scale.setScalar(0.7 + 0.55 * opens);
+      pool.material.opacity = 0.22 * opens * (1 - closes);
+    }
   }
 
   return { object, park, play };
