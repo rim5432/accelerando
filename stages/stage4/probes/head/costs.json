@@ -16,10 +16,10 @@
       "frames": 90,
       "run": "a",
       "workers": 1,
-      "cli_wall_s": 64.5,
-      "spf": 0.7167,
-      "wall_s": 106.09,
-      "wall_spf": 1.1788
+      "cli_wall_s": 73.2,
+      "spf": 0.8133,
+      "wall_s": 216.29,
+      "wall_spf": 2.4032
     },
     {
       "id": "head-ink",
@@ -33,10 +33,10 @@
       "frames": 90,
       "run": "a",
       "workers": 1,
-      "cli_wall_s": 57.4,
-      "spf": 0.6378,
-      "wall_s": 259.84,
-      "wall_spf": 2.8871
+      "cli_wall_s": 75,
+      "spf": 0.8333,
+      "wall_s": 117.53,
+      "wall_spf": 1.3059
     },
     {
       "id": "head-treadmill",
@@ -50,10 +50,10 @@
       "frames": 90,
       "run": "a",
       "workers": 1,
-      "cli_wall_s": 67.7,
-      "spf": 0.7522,
-      "wall_s": 134.32,
-      "wall_spf": 1.4925
+      "cli_wall_s": 81,
+      "spf": 0.9,
+      "wall_s": 90.54,
+      "wall_spf": 1.006
     },
     {
       "id": "head-ink",
@@ -67,10 +67,10 @@
       "frames": 90,
       "run": "a",
       "workers": 1,
-      "cli_wall_s": 84.8,
-      "spf": 0.9422,
-      "wall_s": 252.86,
-      "wall_spf": 2.8096
+      "cli_wall_s": 67.3,
+      "spf": 0.7478,
+      "wall_s": 122.11,
+      "wall_spf": 1.3568
     }
   ]
 }

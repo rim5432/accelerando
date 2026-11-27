@@ -119,9 +119,11 @@ sound events — wait for the batch that mounts each slot, and are rows of
 - **T1.4** The seek test. **Comes to:** a frame sought alone equals the same frame sought after
   its neighbours; the channel difference is stated, not assumed (`stage0/K2`).
 
-**Status.** Under way — `L1` stands: both mechanisms run, and are priced (`T1.3`) and the seek test
-answers (`T1.4`). The report that turns those numbers into the head's decisions is not yet written;
-the faults the stands show are the probe's, by design.
+**Status.** Done (`runtime/log.md` · L1). Both mechanisms run: the opening holds its centre to 1.40 px
+across the strip while the instances stream past it, and the ink's end rides the box at 0.00 px
+residual through the probe's push. Priced at one worker — treadmill 0.8133 s a frame at draft, 0.9000
+at delivery; ink 0.8333 and 0.7478. The seek test is answered on both stands at 0 difference. The
+stands' own constants (spacing, count, line weight) are the probe's and the slots' to settle.
 
 ### T2 · Slot 6 · Transformer
 
@@ -219,7 +221,11 @@ inferred reading the ledger names, and the delivery price is `T1.3`'s to settle.
   to:** 1080 × 1920, 30 fps, every frame of f976–1120; the fold stills at three states; the tangle
   drops lower-left and the frame goes dark (`K8`).
 
-**Status.** Under way — the probe's index stands and no segment is rendered; no row yet.
+**Status.** Under way — `L7` stands for the first run: the segment, the seven stills, the three
+states and the drop are measured, the pose frozen at the block. Three faults are under repair at the
+slot: the bundle stands at 31.2 %W against the page's 75 %W band; the fold collapses to a knot and
+stands larger again, so it is not monotone; the zigzag reads as three strips high in the frame
+instead of one chain in the middle band.
 
 ## The act's nodes
 
