@@ -77,10 +77,13 @@ the paper's title, "Attention Is All You Need", quoted as the paper's own
 common foundation of today's models." ([`script.md`](../../../reference/06_script/script.md)
 § 5).
 
-**The imagery.** A lattice dome: many thin lines woven into a half-sphere over a base of vertical
-struts ([`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node
-6; [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6).
-The beam draws the outline first, then the shell weaves in
+**The imagery.** The film's only shell, and its lines are the attention's own
+trace ([`choices.md`](choices.md) · C22): the nodes on it are tokens, each line the
+residue of a query→key meeting — a ray out, the crossing, the value returning — the
+gesture replayed on every pair at once, so the shell is repeated residues rather
+than a net of meridians. Weight reads as brightness and width, each node's light
+summing to one; six coats read as six layers, eight phase-shifted cycles as eight
+heads. The beam draws the outline first, then the shell weaves in
 ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6;
 [`effects.md`](../../../reference/08_notes/effects.md) E5, E13). The station's
 geometry, band and extent are [`space.md`](space.md) · Slot 6.
@@ -124,7 +127,7 @@ shown before it is explained.
 | Element | The reference (node 6) | Ours (slot 6) | Where |
 |---|---|---|---|
 | Copy | "The attention architecture — the common foundation of today's models." | "No recurrence; words related by attention alone." | [`script.md`](../../../reference/06_script/script.md) § 5; [`timing.js`](../../../film/timing.js) · s06; `stage1/C13` |
-| Device | White lattice dome; dashed arc outline; shell weaves in; title below the dome | Dome woven by the beam; outline drawn first, shell woven in; paper title on a perspective plane | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`effects.md`](../../../reference/08_notes/effects.md) E5, E13; Frame 6; [`space.md`](space.md) · Slot 6 |
+| Device | White lattice dome; dashed arc outline; shell weaves in; title below the dome | The shell of the trace: tokens as nodes, lines as query→key residues, weight as light, six coats and eight phases; outline drawn first, shell woven in; paper title on a perspective plane (C22) | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`effects.md`](../../../reference/08_notes/effects.md) E5, E13; Frame 6; [`space.md`](space.md) · Slot 6 |
 | Camera | Rise eases out to a near-hold, then rises past the dome to above it | The same two-part shape; states and owed numbers in the camera page | [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
 | Material · colour | White lattice on dark | `wire` lines; `beam-pink` beam; `ember` head only; no second red | [`frame.md`](../../../frame.md) · Palette |
 | Type | Paper title in an italic serif, small | One Latin-subset grotesque, three sizes; flat ink on the plane | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6; [`frame.md`](../../../frame.md) · Type; `stage2/C24` |

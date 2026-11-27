@@ -26,15 +26,23 @@ C12 (8), C13 (9), C14 (10).
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6 (T1.2, the ink probe);
   [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K12, K16;
   [`rationale.md`](rationale.md) · C10.
-- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a lattice dome,
-  many thin lines woven into a half-sphere over a base of vertical struts, with the paper's
-  title on a perspective plane beneath it. The dome and the title plane are one assembly built
-  from the device's verb, *weave* ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6). It is
+- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): the film's only
+  shell, its nodes tokens and its lines the residue of query→key meetings, over a base of
+  vertical struts, with the paper's title on a perspective plane beneath it. The shell and the
+  title plane are one assembly built from the device's verb, *weave*
+  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6; [`choices.md`](choices.md) · C22). It is
   the film's only shell: no other station closes over an empty crown.
-- **Geometry.** An open half-sphere of `wire` lines over a ring of struts; the crown stays
-  open. The title plane lies under the shell, its ink flat on the plane. The outline arc is
-  drawn first; the shell weaves in line by line over it
-  ([`effects.md`](../../../reference/08_notes/effects.md) E5, E13).
+- **Geometry.** The shell is the attention's own trace ([`choices.md`](choices.md) · C22): the
+  nodes on it are tokens, and every line is the residue of one query→key meeting — the gesture
+  drawn once, a ray out, the crossing, the value returning, and then replayed on every pair at
+  once, so what stands is a shell of repeated residues and no net of meridians or parallels.
+  Brightness and width carry the weight; each node's total light reads one, as a softmax row
+  sums to one. Six coats of the residue read as six layers, eight phase-shifted cycles as eight
+  heads, the offset letting the surface shimmer through the hold. No faces and no fill: `wire`,
+  the beam's `beam-pink`, the head's `core`, the void's black. The outline arc is drawn first and
+  the shell weaves in behind it ([`effects.md`](../../../reference/08_notes/effects.md) E5, E13).
+  The title plane lies under the shell, its ink flat on the plane; the extent, band and
+  affordance below are unchanged by the change.
 - **Extent on screen.** From `frames.csv` `obj_*` at the reference still:
   - f522, 17.400 s, hold: bbox (0, 283)–(479, 851) capture px — the union of dome, tracer
     arc and beam runs the full frame width; the dome proper, read on the still, sits
