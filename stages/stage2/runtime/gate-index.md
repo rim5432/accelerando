@@ -37,6 +37,8 @@ under.
 | [`perceptron-agreed.png`](bar/perceptron-agreed.png), [`deepblue-agreed.png`](bar/deepblue-agreed.png) | The two stills the person agreed to (L11) |
 | [`perceptron-slice.png`](bar/perceptron-slice.png), [`deepblue-slice.png`](bar/deepblue-slice.png) | The same two nodes as the slice builds them, f202 and f302 (L21, L25, L27) |
 | [`deepblue-take.png`](snapshots/deepblue-take.png) | Deep Blue at 9.433: the pawn landing on f5 as the bishop is lifted clear of it, the machine's light gone from the square (L27) |
+| [`perceptron-learn.png`](snapshots/perceptron-learn.png) | The Perceptron at 6.9, the frame it sorts: the rule and its light green, the cell lines flushed, every wire green under its load, the wave out over the face, and "Got it." under the film's subtitle (L28) |
+| [`perceptron-close.png`](snapshots/perceptron-close.png) | The same device at 5.6, at the material's own scale: the capsule swinging with the line, a pool and a spill on every ring, the tubes' 20×48, the face's three tiers, the board filling the frame at 1.12 (L28) |
 
 ## Costs
 
@@ -102,9 +104,9 @@ person is given*):
 
 1. [`../design/constraints.md`](../design/constraints.md) · the rows in force and the hands on, each
    with its check.
-2. [`../design/choices.md`](../design/choices.md) · `C43`–`C78` — the night's decisions and
+2. [`../design/choices.md`](../design/choices.md) · `C43`–`C80` — the night's decisions and
    the debts; [`../design/rationale.md`](../design/rationale.md) to each.
-3. [`log.md`](log.md) · L17–L27 — the rows the clips and sheets cite.
+3. [`log.md`](log.md) · L17–L28 — the rows the clips and sheets cite.
 4. [`../design/aesthetic.md`](../design/aesthetic.md) · the two slots, read to the build.
 5. The two clips, then the sheets, in the order above.
 

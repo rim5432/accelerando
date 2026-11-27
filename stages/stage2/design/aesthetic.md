@@ -127,7 +127,13 @@ a guess, a failure, a correction.
 bar dividing them; the machine's weights as a line, the rings as what it sorts. A magazine of
 inputs stands in a tray along the slab's own lower edge — eight chips, one drawn in at each trial
 — the rings carry their own light, and the working edge is lit where the beam docks
-([`choices.md`](choices.md) · C72). The set's geometry
+([`choices.md`](choices.md) · C72). That light has no edge anywhere: one gradient, tinted, is every
+halo — the bar's a capsule that swings with the rule, a ring's a pool at 3.8 of its radius with a
+second spill under it, a pulse's a bead — and the face is three tiers (cell lines, a half-cell
+lattice, the crossings as dust), with the slab at 1.12 so the board fills the frame as the
+reference's does ([`choices.md`](choices.md) · C80). At the frame it sorts, the rule and the face
+take `leaf` for twelve frames, and the machine says so in its own line under the film's: **"Got it."**
+([`choices.md`](choices.md) · C79). The set's geometry
 and its depth bands are [`space.md`](space.md) · Slot 2; the camera that meets it is
 [`camera.md`](camera.md) · Slot 2.
 
@@ -136,7 +142,11 @@ divides); the animation gives it an operation — a guess, a failure, a correcti
 gives it a stance, followed in at the crash and watched close while it works; the sound gives it a
 room. Together they carry the copy: failed guesses correct the weights until it sorts. The error is
 the amber ring, not the red: `ember` is the spine; the correction is the swing; the chord does not
-score the error, it holds. The ring here is an eye that can be wrong, not yet a marker.
+score the error, it holds. The ring here is an eye that can be wrong, not yet a marker. And the
+hold has one frame that is the claim itself: at the settled line the rule and the board's own grid
+take `leaf` for twelve frames, a green wave runs out over the face, and under the film's subtitle
+the machine says **"Got it."** — the only line in the film spoken by a thing on the screen rather
+than by the film ([`choices.md`](choices.md) · C79).
 
 **What is withheld.** The weights' values, the third cluster, the direction of the error; the chord
 withholds its third, and with it the judgment. The reference's own in-world labels are arrangement

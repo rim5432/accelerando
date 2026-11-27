@@ -6,6 +6,7 @@
 // goes over the change's first frames. Every value is a function of the instant (stage2/C38).
 import { FILM, HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/film/timing.js";
 import { STEPS, changeAt } from "/film/systems/change.js";
+import { NOTES } from "/film/notes.js";
 
 const ROWS = "01234567890"; // a reel's strip: the ten digits, and nought again for the carry
 const smooth = (p) => p * p * (3 - 2 * p);
@@ -71,6 +72,15 @@ export function hudAt(t) {
       ...held("new", node.sub, clamp((step.decoded - 1) / STEPS.subFor)),
     ],
     lines: (node.lines ?? []).map((text, i) => ({ key: String(i), text, opacity: 1 })),
+    // A note is a device's own line, in and out by opacity across its frames (stage2/C79).
+    note: (() => {
+      const note = NOTES[node.id];
+      if (!note) return [];
+      const inAt = clamp((at - note.from + 1) / 4);
+      const outAt = clamp((note.to - at) / 4);
+      const opacity = inAt * outAt;
+      return opacity > 0 ? [{ key: "note", text: note.text, opacity }] : [];
+    })(),
     opacity: at === frame ? 1 : 1 - (frame - HUD_EXIT.f0 + 1) / (HUD_EXIT.f1 - HUD_EXIT.f0),
     gate: gateAtFrame(frame)?.kind ?? null,
   };
@@ -138,6 +148,7 @@ export function makeHud(fields) {
       sub: hud.sub,
       "line-1": hud.lines.slice(0, 1),
       "line-2": hud.lines.slice(1),
+      note: hud.note,
     };
     for (const [name, lines] of Object.entries(of)) {
       const wanted = new Map(lines.map((line) => [`${line.key}:${line.text}:${kind(line)}`, line]));

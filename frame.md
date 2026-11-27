@@ -20,7 +20,7 @@ so, and says which task fixes it.
 | `amber` | `#E9B44C` | the one warm: a medal, a lit window, a fold's heat |
 | `strand` | `#EDEAE2` | a protein's chain, a body's frame |
 | `dust` | `#D8D2C4` | the instanced field, the vapour a node condenses from |
-| `leaf` | `#7CBF5A` | world only: the island's block vegetation |
+| `leaf` | `#7CBF5A` | world only: the island's block vegetation; and the Perceptron's verdict, once, at the frame it sorts |
 | `loam` | `#B98A63` | world only: soil, sand, the strata cone |
 | `water` | `#4E7FA8` | world only: the island's ponds |
 | `sky` | `#B7C5D3` | world only: dawn over the island |
@@ -28,7 +28,9 @@ so, and says which task fixes it.
 `ember` is the film's only red. No surface, glow, streak or type may come within 12° of its hue;
 where a scene needs warmth it takes `amber`. `core` and `beam-pink` are light, not paint: they
 may bleed onto a surface, never fill one. The four world tokens appear in slots 0, 1, 15, 21 and
-nowhere else — the history nodes are built things in space, not landscape.
+nowhere else — the history nodes are built things in space, not landscape. One exception, and it
+is a verdict rather than a paint: `leaf` is the Perceptron's green at the frame it sorts, the rule
+and the face's own answer taking it for twelve frames (`stage2/C79`).
 
 ## Light
 

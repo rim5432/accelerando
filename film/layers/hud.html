@@ -76,7 +76,8 @@
 
         #layer-hud-sub,
         #layer-hud-line-1,
-        #layer-hud-line-2 {
+        #layer-hud-line-2,
+        #layer-hud-note {
           top: 628px;
           height: 52px;
           font-size: 38px;
@@ -86,6 +87,13 @@
 
         #layer-hud-line-2 {
           top: 680px;
+        }
+
+        /* A note is a device's own line: the subtitle's row one below, in paper rather than smoke, so it
+           reads as spoken by the thing in the frame and not by the narrator (stage2/C79). */
+        #layer-hud-note {
+          top: 680px;
+          color: var(--paper);
         }
       </style>
       <div
@@ -102,6 +110,7 @@
         <div id="layer-hud-sub" class="hud-field" data-layout-allow-safe-zone></div>
         <div id="layer-hud-line-1" class="hud-field" data-layout-allow-safe-zone></div>
         <div id="layer-hud-line-2" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-note" class="hud-field" data-layout-allow-safe-zone></div>
       </div>
       <script type="module">
         // The HUD: fields that never move, each drawn from the instant (systems/hud.js) — the year
@@ -112,7 +121,7 @@
 
         const root = document.getElementById("layer-hud");
         const fields = Object.fromEntries(
-          ["date", "title", "sub", "line-1", "line-2"].map((name) => [
+          ["date", "title", "sub", "line-1", "line-2", "note"].map((name) => [
             name,
             document.getElementById(`layer-hud-${name}`),
           ]),
