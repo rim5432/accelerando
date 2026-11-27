@@ -9,13 +9,21 @@ assets/lib/
 **/probes/**/gsap.min.js
 
 # A probe's byte copies of the film's own modules (the same check)
-stages/stage2/probes/handoff/film/
-stages/stage3/probes/*/film/
+stages/**/probes/**/film/
 
-# What runs produced
-.hyperframes/
+# Probe run outputs: measurements and stills, not source
+stages/**/probes/**/stills/
+stages/**/probes/**/*.json
+
+# Local scratch: nothing here is evidence (README · Where things are)
+work/
+
+# What runs produced, at any depth: a probe's Studio preview is under its own .hyperframes/
+**/.hyperframes/
+**/.lane/
 renders/
 stages/**/runtime/
+.waveform-cache/
 .zwork-*
 
 # Generated: the film's clock writes it (tools/clock/generate.py)

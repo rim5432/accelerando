@@ -21,9 +21,13 @@ export default [
   {
     ignores: [
       ".hyperframes/**",
+      "**/.hyperframes/**",
       "renders/**",
       "reference/**",
       "stages/**/runtime/**",
+      // Local scratch: nothing here is evidence, and a probe's Studio preview is run output.
+      "work/**",
+      ".waveform-cache/**",
       // Transient CLI studio/share bundle, regenerated on demand (same class as .hyperframes/).
       ".zwork-*",
       // Vendored third-party bundles: their bytes are their identity, and the copy a probe
@@ -33,6 +37,9 @@ export default [
       "**/probes/**/three.module.js",
       "**/probes/**/three.core.js",
       "**/probes/**/gsap.min.js",
+      // A probe's byte copies of the film's modules: their bytes are held by the copy check,
+      // not by the linter, and a stale copy is that check's finding, not a lint error.
+      "stages/**/probes/**/film/**",
     ],
   },
   js.configs.recommended,
