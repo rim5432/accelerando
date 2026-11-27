@@ -1,0 +1,149 @@
+<!doctype html>
+<!--
+  Stage 5 probe · slot 14 (Mythos 5 · The world seed) · the candidate field condensing onto
+  one site, over void.
+
+  One composition, 1080 × 1920, 30 fps, 254 frames / 8.467 s (film f1774–2027). The field
+  is square `dust` sprites settling onto the landing ring and its ground disc, additive and
+  clamped to the dust token so a thick overlap saturates to dust and never to white. No
+  island, no world token; the ring and the stand-in head glow are the only marks on the void.
+  Every particle's place is a closed form of the absolute time `t`: the seed LCG lays out
+  the base, targets and phases once at build, nothing is carried from the frame before, and no
+  unseeded chance is read at play time (K2, K8).
+
+  The camera is the slot's own closed-form path (`path.js`): A fill near-hold, B glide left
+  with the glide roll, C dive onto the settled site. The rig pose, beam head, HUD and terrain
+  are other lines' work. The head glow beside the ring is the probe's own stand-in; the
+  beam's real head waits for the mount (C24). No fade, wipe or dissolve: the exit holds the
+  site's ground for slot 15's plane to begin from.
+
+  Every frame is drawn from its time alone through the hf-seek path; the timeline only
+  declares the duration. The film modules under `film/` are byte copies of the committed
+  blob. A probe is served with its own folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 5 probe · slot 14 site dust</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s14"
+      data-start="0"
+      data-duration="8.4667"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { FILM } from "/film/timing.js";
+      import { makeSiteDust, SITE_DUST_COUNT } from "/film/devices/site-dust.js";
+      import { makePath } from "./path.js";
+
+      const SLOT_START = 1774;
+      const FRAMES = 254;
+      const DURATION = FRAMES / FILM.fps;
+      const LENS = { fov: 38, near: 0.05, far: 500 };
+
+      const readout = document.getElementById("readout");
+      // Tuning only. The delivered frame carries no copy: the readout block stays hidden and
+      // the numbers go to the console. Flip to true to tune on screen.
+      const DEBUG_READOUT = false;
+      readout.style.display = DEBUG_READOUT ? "block" : "none";
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: false,
+        alpha: false,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        LENS.fov,
+        FILM.width / FILM.height,
+        LENS.near,
+        LENS.far,
+      );
+
+      // The field, set in the station's frame as the world layer places a device. The module
+      // owns its own accumulate-and-clamp resolve pass.
+      const site = makeSiteDust(THREE, {
+        count: SITE_DUST_COUNT,
+        width: FILM.width,
+        height: FILM.height,
+      });
+      scene.add(site.object);
+
+      // The slot's own closed-form camera line (A fill · B glide left with roll · C dive).
+      const path = makePath({ film: FILM });
+
+      function renderAt(t) {
+        const pose = path.poseAt(t);
+        camera.position.copy(pose.position);
+        camera.up.copy(pose.up);
+        camera.lookAt(pose.target);
+        camera.updateMatrixWorld();
+
+        const settled = site.render(renderer, camera, t);
+        const filmFrame = SLOT_START + Math.round(FILM.fps * t);
+        const calls = renderer.info.render.calls;
+        const line =
+          `probe-s14 · ${pose.beat} · t=${t.toFixed(3)} · film f${filmFrame} · ` +
+          `particles=${site.count} · settled=${settled} · zoom ×${pose.zoom.toFixed(2)} · ` +
+          `roll ${pose.rollDeg.toFixed(2)}° · draw calls=${calls}`;
+        if (DEBUG_READOUT) readout.textContent = line + "\n" + JSON.stringify(site.facts);
+        else console.log(line, JSON.stringify(site.facts));
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s14"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

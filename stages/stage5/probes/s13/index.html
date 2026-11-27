@@ -1,0 +1,188 @@
+<!doctype html>
+<!--
+  Stage 5 probe · slot 13, GR00T N1.7 (T4.1 set, T4.2 camera, T4.3 picture): the assembling body.
+
+  One composition, 1080 × 1920, 30 fps, 165 frames (film f1743–1907, 5.500 s). Composition time
+  t maps to film frame 1743 + round(30t). The strand frame stands from the first frame (K13); the
+  body's parts land and join it in steps over the hold, lit-solid faces over void, one solid, one
+  frame, no second solid beside the body. The leave is the parts becoming spheres — a shape change,
+  not a fade — the hand-off to slot 14's cloud.
+
+  Camera seam: `path.js` · `makePath(THREE)` is the single writer of the camera transform: the
+  fling in, the hold while the steps land, the glide right and back (camera.md · Slot 13). Roll is
+  named only in the glide: −3.4° out, +1.6° back; the fling and the hold stay level.
+
+  Stand-in content only. Every frame is drawn from its time alone through the hf-seek path; the
+  timeline only declares the duration. The beam head's glow here is the probe's own stand-in; the
+  beam's real head waits for the mount. The film modules under `film/` are byte copies of the
+  committed blob. A probe is served with its own folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 5 probe · slot 13 assembling body</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #edeae2;
+        font: 22px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s13"
+      data-start="0"
+      data-duration="5.5"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import "/film/systems/tokens.js";
+      import { PALETTE } from "/film/systems/tokens.js";
+      import { FILM } from "/film/timing.js";
+      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+      import { makeShutter } from "/film/systems/post.js";
+      import { createDepthGather } from "/film/systems/depth.js";
+      import { makeGrootBody } from "/film/devices/groot-body.js";
+      import { makePath } from "./path.js";
+
+      // Slot 13 window: film f1743–1907 inclusive, 165 frames.
+      const SLOT_START = 1743;
+      const FRAMES = 165;
+      const DURATION = FRAMES / FILM.fps;
+
+      const readout = document.getElementById("readout");
+      // Tuning only. The delivered frame carries no copy: the readout block stays hidden and
+      // the numbers go to the console. Flip to true to tune on screen.
+      const DEBUG_READOUT = false;
+      readout.style.display = DEBUG_READOUT ? "block" : "none";
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: false,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(PALETTE.void, 1);
+
+      const scene = new THREE.Scene();
+      const camera = makeCamera(THREE);
+      const rig = makeCameraSystem(THREE);
+
+      // The assembling body: one instanced voxel field, the strand frame, the exit spheres. The
+      // facts block is the world-scale hand-off to the camera line (T4.2).
+      const body = makeGrootBody(THREE);
+      scene.add(body.object);
+      window.__bodyFacts = body.facts;
+
+      // The closed-form path, posed in the body's own facts (T4.2).
+      rig.facts = body.facts;
+      const path = makePath(THREE);
+
+      // Shutter + depth gather (film systems, byte copies): four instants on the travel beats,
+      // one instant on the stepwise hold. The hold stays crisp per step; the fling and glide
+      // carry the gentle 12 px near-band gather.
+      const shutter = makeShutter(THREE, renderer);
+      const gather = createDepthGather(THREE, { renderer, scene, camera });
+      const OPEN = 0.43; // of a frame, the look's middle tier (post.js · OPEN)
+
+      function instantsAt(t, samples) {
+        if (samples === 1) return [t];
+        return Array.from(
+          { length: samples },
+          (_, k) => t - ((OPEN / FILM.fps) * (k + 0.5)) / samples,
+        );
+      }
+
+      function dofAt(p) {
+        if (p.beat === "B") return { focus: 0, radius: 0, softDepth: 1 };
+        const focus = camera.position.distanceTo(p.target);
+        return { focus, radius: 12, softDepth: focus };
+      }
+
+      // Warm the shutter's targets and the averaging pass once, before the first seek (post.js).
+      shutter.warm((target) => {
+        const p = path.poseAt(0);
+        rig.applyPose(camera, p);
+        body.play(0);
+        const { focus, radius, softDepth } = dofAt(p);
+        if (radius > 0) gather.renderInto(target, focus, radius, false, softDepth);
+        else renderer.render(scene, camera);
+      });
+
+      function renderAt(t) {
+        // The single writer of the camera transform: the closed-form path (./path.js).
+        const pose = path.poseAt(t);
+        const samples = pose.beat === "B" ? 1 : 4;
+        shutter.draw(instantsAt(t, samples), (at, target) => {
+          const p = path.poseAt(at);
+          rig.applyPose(camera, p);
+          body.play(at);
+          const { focus, radius, softDepth } = dofAt(p);
+          if (radius > 0) gather.renderInto(target, focus, radius, target === null, softDepth);
+          else renderer.render(scene, camera);
+        });
+
+        const filmFrame = SLOT_START + Math.round(FILM.fps * t);
+        const calls = renderer.info.render.calls;
+        const f = body.facts;
+        const line =
+          `probe-s13 · ${pose.beat} · t=${t.toFixed(3)} · film f${filmFrame} · voxels=${f.count} ` +
+          `(parts ${f.parts}, bones ${f.bones}, spheres ${f.spheres}) · zoom ×${pose.zoom.toFixed(2)} ` +
+          `· roll ${pose.rollDeg.toFixed(2)}° · samples ${samples} · draw calls=${calls}`;
+        const factsText = [
+          `bbox=${f.bbox.map((n) => n.toFixed(3)).join(", ")} centroid=${f.centroid.map((n) => n.toFixed(3)).join(", ")}`,
+          `extent=${f.extent.width.toFixed(3)} × ${f.extent.height.toFixed(3)} × ${f.extent.depth.toFixed(3)} u`,
+          `band share hold: width ${(f.bandShare.width * 100).toFixed(1)}% × height ${(f.bandShare.height * 100).toFixed(1)}%`,
+          `park=${f.park.map((n) => n.toFixed(3)).join(", ")} tokens=dust body, strand frame, core head stand-in`,
+        ].join("\n");
+        if (DEBUG_READOUT) readout.textContent = line + "\n" + factsText;
+        else console.log(line, JSON.stringify(body.facts));
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s13"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

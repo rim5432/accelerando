@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+  Stage 5 probe · the head, second composition (T1.3 / T9.1) · the finale particle cloud.
+
+  One composition, 1080 × 1920, 30 fps, 6.000 s. The cloud is two lobes of square
+  `dust` sprites drifting over `void`, additive and clamped to the dust token so a thick
+  overlap saturates to dust and never to white. Every particle's position is a closed
+  form of the absolute time `t`: the seed LCG lays out the base and phases once at
+  build, nothing is carried from the frame before, and no unseeded chance is read at
+  play time (K2, K8).
+
+  Count 71,584: space.md · Slot 18, cloud hold f2150 reads `obj_n` 71,584 over a bbox
+  of 97.5 % width × 67.0 % height. Slot 18 is the act's longest scene — f2208–2432,
+  224 frames / 7.467 s, the only window over 160 frames (plan.md · The act's nodes) —
+  so this is the count the longest scene's field needs.
+
+  Stand-alone probe: a fixed frontal camera at the station's distance and lens; the
+  rig pose, beam head, HUD and terrain are other lines' work. No fade, wipe or dissolve.
+  Every frame is drawn from its time alone through the hf-seek path; the timeline only
+  declares the duration. The film modules under `film/` are byte copies of the
+  committed blob. A probe is served with its own folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 5 probe · finale cloud</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-cloud"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { FILM } from "/film/timing.js";
+      import { makeFinaleCloud, FINALE_CLOUD_COUNT } from "/film/devices/finale-cloud.js";
+
+      const DURATION = 6;
+      const LENS = { fov: 38, near: 0.05, far: 500 };
+      const DISTANCE = 15.5;
+
+      const readout = document.getElementById("readout");
+      // Tuning only. The delivered frame carries no copy: the readout block stays
+      // hidden and the numbers go to the console. Flip to true to tune on screen.
+      const DEBUG_READOUT = false;
+      readout.style.display = DEBUG_READOUT ? "block" : "none";
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: false,
+        alpha: false,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        LENS.fov,
+        FILM.width / FILM.height,
+        LENS.near,
+        LENS.far,
+      );
+      camera.position.set(0, 0, DISTANCE);
+      camera.lookAt(0, 0, 0);
+
+      // The two-lobe cloud, set in the station's frame as the world layer places a
+      // device. The module owns its own accumulate-and-clamp resolve pass.
+      const cloud = makeFinaleCloud(THREE, {
+        count: FINALE_CLOUD_COUNT,
+        width: FILM.width,
+        height: FILM.height,
+      });
+      scene.add(cloud.object);
+
+      function renderAt(t) {
+        cloud.render(renderer, camera, t);
+        const line = `probe-cloud · t=${t.toFixed(3)} · particles=${cloud.count} · two lobes, additive clamped to dust`;
+        if (DEBUG_READOUT) readout.textContent = line;
+        else console.log(line);
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-cloud"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

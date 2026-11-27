@@ -143,7 +143,19 @@ island is this task's, before any node's.
 - **T1.5** The seek test on the island, the fly-through and the cloud. **Comes to:** a frame sought
   alone equals the same frame after its neighbours; the channel difference is stated.
 
-**Status.** Open — not run.
+**Status.** Built, L1–L8. The island stands whole from its first frame at 100.0 % × 72.0 % of the
+hold's frame, 52,555 instanced cubes in one draw call (voxel 0.5 u, three strata bands, a 203-voxel
+pond, a carved fly-through corridor x ∈ [−3, 3], z ∈ [−4, 12] with ground ≤ 2.5 u); the
+fly-through runs on `C25`'s reading — one closed-form path, 79.30 u, delivery 160 frames in
+55.48 s — and its strip reads the low pass, the climb, the bare sky and the disc; the cloud is
+71,584 particles at 0.719 capture / 0.850 wall; `costs.json` carries twelve records, and the
+305,760-object world projects to 4.41 s/f draft and 3.41 s/f delivery (an extrapolation above the
+top measured rung, stated with its assumptions). Seek is 0 on the island, on the fly-through's
+31-frame sample and out of order, and on the cloud. **The low pass is the weak state:** the two
+hills and the tree line sit outside this frame at player height, so its forward parallax comes
+from water and shore — owed to slot 15's camera line at the mount. Also owed: the film's pose
+function and the arrival derivatives (`C23`), the island's world scale, seed and lighting
+(`C24` · T6.1).
 
 ### T2 · Slot 11 · DeepSeek-R1
 
@@ -159,7 +171,13 @@ island is this task's, before any node's.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the exit is the lines' streak and
   warp, not a fade; no copy, no beam, no sound in this pass.
 
-**Status.** Open — not run.
+**Status.** Built, L9–L11. The tree stands from the first frame — 988 nodes, 987 links (979 wire, 8
+lit) and 988 dots, the one lit path root → crown and the head parked at its front over `void` — and
+its outer branches draw out across the pull-back. The hold reads 93.1 % × 76.6 % against the
+90.2 % × 72.8 % band; the strip reads pull-back, punch, glide right, hold and the streak-and-warp
+leave; the window is rendered at draft (140 f, 4.22 MB); the 24 px blur keeps the fan, the head's
+pool and the lit path's wash; seek is 0. Owed: the head glow, the branch counts and seed, the world
+scale and the exit's streak magnitude to the mount (`C24` · T6.1) and slot 11's camera line.
 
 ### T3 · Slot 12 · IMO 2025
 
@@ -176,7 +194,14 @@ island is this task's, before any node's.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the exit is the figure's enlargement
   and flight up-left, not a fade.
 
-**Status.** Open — not run.
+**Status.** Built, L4–L6. The figure stands on `Paper` from frame 0 (three circles, a vertical
+diameter, two chords, a secant, 16 staged stations A–P, 240 stars behind); the hold reads 77.5 % ×
+68.5 % against the 74.4 % × 70.3 % band, its width over on the letter sprites; the punch, the
+draw-on and the very slow push read in the strip with no roll and no glide, the head at the first
+point throughout; the exit enlarges and flies up-left, no fade; the 24 px blur keeps the figure,
+the stations and the head; seek is 0. Owed: the head glow to the mount (`C24` · T6.1), and the
+letter sprites, label offsets, world scale and the exit's flight magnitude to slot 12's camera
+line.
 
 ### T4 · Slot 13 · GR00T N1.7
 
@@ -192,7 +217,7 @@ island is this task's, before any node's.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the leave is the parts becoming
   spheres, not a fade.
 
-**Status.** Open — not run.
+**Status.** Built, L12–L14. One body, one strand frame: seven parts join in steps and the block closes into lit-solid faces (v1 read as chips and wireframe and is recorded as the reason for v2), 556 body voxels in one InstancedMesh, five draw calls; the hold f1828 reads 42.5 % × 50.0 % of the frame against the Slot 13 band 41.2 % × 51.6 %, and at 24 px the assembled silhouette and the head's frame still read. The exit is seven spheres, a shape change and not a fade. Seek 0/0; `check` 0 errors (two known X3595 gather warnings). Proportion, voxel side and exit morph are stand-ins owed to the mount (`C24` · T6.1).
 
 ### T5 · Slot 14 · Mythos 5
 
@@ -208,7 +233,7 @@ island is this task's, before any node's.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the exit hands the site's ground to
   slot 15, not a fade.
 
-**Status.** Open — not run.
+**Status.** Built, L18–L20. The dust field stands from the first frame and converges on one landing ring; the hold f1939 reads 100.0 % × 66.0 % of the frame on any lit pixel (dense band 76.7 % × 37.4 %) against the Slot 14 band 64.6 % × 74.6 % — width met, the band's height still short, recorded as the void stand-in's exposure and not a system fault. The exit holds ring and ground with no fade; the head's ember is a five-pixel core. Seek 0/0; lint 0/0. Geometry, radii and seed are stand-ins owed to the mount and slot 14's camera line.
 
 ### T6 · Slot 15 · One Prompt
 
@@ -226,7 +251,7 @@ island is this task's, before any node's.
   HUD's contrast pass read on the brightest sky (`K5`). **Comes to:** 1080 × 1920, 30 fps, every
   frame of the slot; the hold still reads world, prompt and bands; the contrast pass clean.
 
-**Status.** Open — not run.
+**Status.** Built, L15–L17. World, typed prompt and HUD in one window: island 52,555 cubes in one draw call, the prompt types at the head, the HUD re-homed to the slot clock with a daylight ink override (probe copy only — the committed layer is untouched). Hold f1845 median luma 160.7, lit 99.24 %; contrast against the brightest sky 9.02 : 1 primary and 6.05 : 1 subtitle, 39 of 40 pairs passing (one 2.73 : 1 panel-on-leaf warning at the C reveal, recorded). Seek 0/0; `check` 0 errors. The prompt string and the beam head are stand-ins owed to the mount (`C24`), and one fixed anchor cannot cover both the low A pass and the high hold.
 
 ### T7 · Slot 16 · The white gate
 
@@ -240,7 +265,7 @@ island is this task's, before any node's.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the white's share only inside the
   gate's window; the full-frame proof waits for the mount (`C24`).
 
-**Status.** Open — not run.
+**Status.** Built, L21–L23. The camera stops on slot 15's reveal endpoint — d 22.986 u, ×0.67, roll +1.00°, track and dolly 0, v = a = 0 — and the gate's nine frames read 100.0 % paper with zero non-paper pixels while the frame before the window carries no white at all. Seek 0/0; lint 0/0. The HUD was not mounted (the gate is fully opaque over it) and the gate layer's mount waits for `C24`; the disc's world scale is inherited from slot 15.
 
 ### T8 · Slot 17 · The fall to black
 
@@ -256,7 +281,7 @@ island is this task's, before any node's.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the black only inside the gate's
   window; the full-frame proof waits for the mount (`C24`).
 
-**Status.** Open — not run.
+**Status.** Built, L27–L29. The four states in one uncut shot: the equation types and stands whole from the first frame (three stacked lines, 87.6 % width; the band's 65.5 % height carries the reference's HUD group, which waits for stage 1's strings), scatters into T1.3's copied cloud (71,584 particles), contracts to an orb that grows to a half-frame white-out (50.8 % × 28.9 % core, 89.8 % × 68.5 % with its halo), bursts, and the terrain rises (94.6 % × 25.1 %, width met and the lower-band height recorded as framing debt). One beam line and one head through all four (`K16`). Six-state seek 0/0; `check` 0 errors; draft window 225 frames, 1080 × 1920, 30 fps. Beat timings, orb radius, terrain profile and world scale are stand-ins owed to the mount and slot 18's camera line.
 
 ### T9 · Slot 18 · Navier–Stokes
 
@@ -273,7 +298,7 @@ island is this task's, before any node's.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the copy's three states and no
   verdict wait for stage 1's strings at the mount (`C24`).
 
-**Status.** Open — not run.
+**Status.** Built, L24–L26. The void holds only its streaks (240, three token classes, three draw calls) and the head at the origin; the camera holds slot 17's zero-travel pose while three swings roll ±124.62° (the booked +87 °/s exception) and the zoom runs 1.000 → 1.215, eight instants on the swings and one on the hold. The gate's twelve frames read 99.94 % dip with the one exception the design asks for: a 38 × 38 px ember core and its halo at the frame centre — 0.056 % of the picture — so the head's glow under the gate answers `stage2/C17`; the frame before the window reads mean 8.97 and is not black, so the black arrives as one hard step and not a fade (`K7`). Seek 0/0 on both the pre-gate and the gate frame; lint 0/0; `check` clean but for one known edge finding. Streak counts, widths and the head's halo are stand-ins owed to the mount.
 
 ## Staging and camera
 

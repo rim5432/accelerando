@@ -1,0 +1,249 @@
+<!doctype html>
+<!--
+  Stage 5 probe · slot 15 (One Prompt) · T6.1, T6.2, T6.3.
+
+  One composition, 1080 × 1920, 30 fps, 160 frames (film f1728–1887, 5.333 s). Composition time t
+  maps to film frame 1728 + round(30t). The voxel island stands whole from the first frame: no empty
+  lead-in, no fade-up (K13). The hold at f1845 (t = 3.900 s) is the Slot 15 band: ≈99.8 % width,
+  ≈74.6 % height, the act's brightest station.
+
+  Set seam: the island is T1.1's, copied from `probes/head/modules/island.js`, not rebuilt (K3,
+  K10). Camera seam: the fly-through `probes/head/path.js` · `makePath(THREE, rig).poseAt(t)` is the
+  single writer of the camera transform (T1.2, C25 pays C20) — one closed-form path, four states:
+  low pass, crane up, pull-back to bare sky, top-down disc reveal, end ×0.67. The shutter and the
+  depth gather are the film systems' byte copies, wired as the head probe has them.
+
+  The prompt device (`film/devices/prompt-typing.js`, one mechanism per file, K9) types the stand-in
+  world line at the head in the world band. The typed string is a stand-in until stage 1's strings
+  land at the mount (C24); the head glow is the probe's own stand-in, the beam's real head waits for
+  the mount too. Both are owed, not final.
+
+  The HUD is a copy of `film/layers/hud.html`, mounted inside this probe only — never in `film/`
+  (K22). Its contrast pass is read on the window's brightest sky frame (K5).
+
+  No gate, no beam line, no effects, no sound, no seam: the white is slot 16's and the mount's.
+  Stand-in content only. Every frame is drawn from its time alone through the hf-seek path; the
+  timeline only declares the duration. The film modules under `film/` are byte copies of the
+  committed blob. A probe is served with its own folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 5 probe · slot 15 one prompt</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Film Latin";
+        src: url("/assets/fonts/film-latin.woff2") format("woff2");
+        font-display: block;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #b7c5d3;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      #layer-hud {
+        z-index: 4;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #2c3540;
+        font: 22px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s15"
+      data-start="0"
+      data-duration="5.3333"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="sky" width="1080" height="1920"></canvas>
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div
+        id="layer-hud"
+        class="clip"
+        data-composition-id="layer-hud"
+        data-composition-src="film/layers/hud.html"
+        data-start="0"
+        data-duration="5.3333"
+        data-track-index="4"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import "/film/systems/tokens.js";
+      import { PALETTE } from "/film/systems/tokens.js";
+      import { FILM } from "/film/timing.js";
+      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+      import { makeShutter, OPEN } from "/film/systems/post.js";
+      import { createDepthGather, DOF_RADIUS_MAX } from "/film/systems/depth.js";
+      import { buildIsland } from "./modules/island.js";
+      import { makePath } from "./path.js";
+      import { makePromptTyping } from "/film/devices/prompt-typing.js";
+
+      // Slot 15 window: film f1728–1887 inclusive, 160 frames.
+      const SLOT_START = 1728;
+      const FRAMES = 160;
+      const DURATION = FRAMES / FILM.fps;
+
+      const skyCtx = document.getElementById("sky").getContext("2d");
+      const readout = document.getElementById("readout");
+      // Tuning only. The delivered frame carries no copy: the readout block stays hidden and the
+      // numbers go to the console. Flip to true to tune on screen.
+      const DEBUG_READOUT = false;
+      readout.style.display = DEBUG_READOUT ? "block" : "none";
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = makeCamera(THREE);
+      const rig = makeCameraSystem(THREE);
+
+      // The whole island, T1.1's own field, copied not rebuilt (K3, K10). The facts block is the
+      // world-scale hand-off to the camera line; it reads the same numbers buildIsland exports.
+      const island = buildIsland(THREE);
+      scene.add(island.object);
+      window.__islandFacts = island.facts;
+
+      // The closed-form path, posed in the island's own facts (T1.2, choice C25).
+      rig.facts = island.facts;
+      const path = makePath(THREE, rig);
+
+      // The typed prompt, one device module. Its anchor is the facts block's own; the head glow is
+      // the probe's stand-in (C24).
+      const prompt = makePromptTyping(THREE);
+      prompt.object.position.fromArray(prompt.facts.anchor);
+      scene.add(prompt.object);
+      window.__promptFacts = prompt.facts;
+
+      // Shutter + depth gather (film systems, byte copies): four instants on the travel beats, one
+      // instant on the reveal. The near band softens on A and B; the top-down hold stays crisp.
+      const shutter = makeShutter(THREE, renderer);
+      const gather = createDepthGather(THREE, { renderer, scene, camera });
+
+      function instantsAt(t, samples) {
+        if (samples === 1) return [t];
+        return Array.from(
+          { length: samples },
+          (_, k) => t - ((OPEN / FILM.fps) * (k + 0.5)) / samples,
+        );
+      }
+
+      // Depth tier, as the head probe stands it: the travel beats carry the near-band gather; the
+      // reveal holds the whole disc sharp. The low pass keeps the near band gentle (12 px); the
+      // crane beat takes the full 26 px gather.
+      function dofAt(p) {
+        if (p.beat === "C") return { focus: 0, radius: 0, softDepth: 1 };
+        const focus = camera.position.distanceTo(p.target);
+        const radius = p.beat === "A" ? 12 : DOF_RADIUS_MAX;
+        return { focus, radius, softDepth: focus };
+      }
+
+      // Warm the shutter's targets and the averaging pass once, before the first seek (post.js).
+      shutter.warm((target) => {
+        const p = path.poseAt(0);
+        rig.applyPose(camera, p);
+        prompt.play(0);
+        const { focus, radius, softDepth } = dofAt(p);
+        if (radius > 0) gather.renderInto(target, focus, radius, false, softDepth);
+        else renderer.render(scene, camera);
+      });
+
+      function drawSky() {
+        skyCtx.fillStyle = PALETTE.sky;
+        skyCtx.fillRect(0, 0, FILM.width, FILM.height);
+      }
+
+      function renderAt(t) {
+        // The single writer of the camera transform: the closed-form path (./path.js).
+        const pose = path.poseAt(t);
+        const samples = pose.beat === "C" ? 1 : 4;
+        shutter.draw(instantsAt(t, samples), (at, target) => {
+          const p = path.poseAt(at);
+          rig.applyPose(camera, p);
+          // Each instant carries its own glyph state, played before that instant renders; the
+          // closed-form count of at keeps the seek pure (K2, K8).
+          prompt.play(at);
+          const { focus, radius, softDepth } = dofAt(p);
+          if (radius > 0) gather.renderInto(target, focus, radius, target === null, softDepth);
+          else renderer.render(scene, camera);
+        });
+
+        // Restore the target instant's own state for the readout; the texture redraw here follows
+        // the captured frame and does not repaint it.
+        prompt.play(t);
+        drawSky();
+
+        const filmFrame = SLOT_START + Math.round(FILM.fps * t);
+        const calls = renderer.info.render.calls;
+        const line =
+          `probe-s15 · ${pose.beat} · t=${t.toFixed(3)} · film f${filmFrame} · ` +
+          `instances=${island.count} (leaf ${island.byToken.leaf}, loam ${island.byToken.loam}, ` +
+          `water ${island.byToken.water}) · prompt ${prompt.object.glyphs}/${prompt.facts.glyphs} ` +
+          `· zoom ×${pose.zoom.toFixed(2)} · roll ${pose.rollDeg.toFixed(2)}° · samples ${samples} ` +
+          `· draw calls=${calls}`;
+        const f = island.facts;
+        const factsText = [
+          `bbox min=${f.bbox.min} max=${f.bbox.max} extent=${f.bbox.extent} groundY=${f.groundY}`,
+          `disc center=${f.disc.center} rx=${f.disc.rx} rz=${f.disc.rz} edge=${f.disc.edgeRadius}`,
+          `pond center=${f.pond.center} rx=${f.pond.rx} rz=${f.pond.rz}`,
+          `prompt anchor=${prompt.facts.anchor} text="${prompt.facts.text}"`,
+        ].join("\n");
+        if (DEBUG_READOUT) readout.textContent = line + "\n" + factsText;
+        else console.log(line, JSON.stringify(island.facts));
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s15"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

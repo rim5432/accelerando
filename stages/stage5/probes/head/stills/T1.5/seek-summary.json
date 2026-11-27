@@ -1,0 +1,399 @@
+{
+ "probe": "probe-head",
+ "frames_full_window": 160,
+ "ordered_pass": "all 160 frames sought in one session, in order",
+ "alone_pass": "fresh session per sampled frame only; not the full window",
+ "sample_frames": [
+  0,
+  8,
+  16,
+  24,
+  32,
+  36,
+  40,
+  48,
+  56,
+  61,
+  64,
+  71,
+  72,
+  73,
+  80,
+  88,
+  96,
+  104,
+  108,
+  112,
+  120,
+  128,
+  129,
+  130,
+  131,
+  136,
+  144,
+  152,
+  157,
+  158,
+  159
+ ],
+ "sample_count": 31,
+ "sample_selection": {
+  "beat_head_mid_tail": [
+   0,
+   36,
+   71,
+   72,
+   108,
+   129,
+   130,
+   144,
+   157
+  ],
+  "breakpoint_neighbours": [
+   71,
+   72,
+   73,
+   129,
+   130,
+   131,
+   158,
+   159
+  ],
+  "every_8th": [
+   0,
+   8,
+   16,
+   24,
+   32,
+   40,
+   48,
+   56,
+   64,
+   72,
+   80,
+   88,
+   96,
+   104,
+   112,
+   120,
+   128,
+   136,
+   144,
+   152
+  ],
+  "out_of_order_target": 61
+ },
+ "ordered_vs_alone": {
+  "frames_compared": 31,
+  "worst_frame": {
+   "f": 0,
+   "max": 0,
+   "pixels": 0
+  },
+  "frames_with_any_diff": 0,
+  "frames_with_diff_over_2": 0,
+  "total_pixels_differing": 0,
+  "total_pixels_over_2": 0,
+  "per_frame": {
+   "0": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "8": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "16": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "24": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "32": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "36": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "40": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "48": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "56": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "61": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "64": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "71": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "72": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "73": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "80": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "88": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "96": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "104": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "108": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "112": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "120": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "128": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "129": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "130": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "131": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "136": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "144": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "152": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "157": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "158": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "159": {
+    "max_channel_difference": 0,
+    "pixels_differing": 0,
+    "pixels_over_2": 0,
+    "size": [
+     1080,
+     1920
+    ]
+   }
+  }
+ },
+ "out_of_order": {
+  "f61_ooo_vs_ordered": {
+   "max_channel_difference": 0,
+   "pixels_differing": 0,
+   "pixels_over_2": 0,
+   "size": [
+    1080,
+    1920
+   ]
+  },
+  "f61_ooo_vs_alone": {
+   "max_channel_difference": 0,
+   "pixels_differing": 0,
+   "pixels_over_2": 0,
+   "size": [
+    1080,
+    1920
+   ]
+  }
+ }
+}

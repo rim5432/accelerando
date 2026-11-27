@@ -1,0 +1,180 @@
+<!doctype html>
+<!--
+  Stage 5 probe · slot 12 (IMO 2025) · the beam-drawn plane figure (T3.1 / T3.2 / T3.3).
+
+  One composition, 1080 × 1920, 30 fps, 99 frames (film f1644–1742, 3.300 s). Composition
+  time t maps to film frame 1644 + round(30t). The Paper figure — circles, a diameter,
+  chords, secants, points A–P as staging — stands on the void plane; the ink is `wire`,
+  one face for the point labels. The hold at f1714 (t = 2.333 s) is sized to the Slot 12
+  band: 74.4 % width × 70.3 % height, centroid 45.3 % ×, 62.6 % y (space.md · Slot 12).
+
+  Camera seam: `path.js` · `makePath(THREE)` is the single writer of the camera transform.
+  Beat A punches through the shatter and the head returns to point A; beat B holds
+  frontally at one reading distance with the very slow push to ×1.13; beat C leaves as the
+  figure enlarges and flies off up-left — not a fade. No roll, no glide (camera.md ·
+  Slot 12 and its *The path curve* block).
+
+  The head glow is this probe's own stand-in: the beam's real head waits for the mount
+  (C24, T6.1). Every frame is drawn from its time alone through the hf-seek path; the
+  timeline only declares the duration. The film modules under `film/` are byte copies of
+  the committed blob. A probe is served with its own folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 5 probe · slot 12 plane figure</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s12"
+      data-start="0"
+      data-duration="3.3"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { PALETTE } from "/film/systems/tokens.js";
+      import { FILM } from "/film/timing.js";
+      import { makeShutter } from "/film/systems/post.js";
+      import { makePaperFigure } from "/film/devices/paper-figure.js";
+      import { makePath } from "./path.js";
+
+      // Slot 12 window: film f1644–1742 inclusive, 99 frames.
+      const SLOT_START = 1644;
+      const FRAMES = 99;
+      const DURATION = FRAMES / FILM.fps;
+
+      const LENS = { fov: 38, near: 0.05, far: 500 };
+
+      const readout = document.getElementById("readout");
+      // Tuning only. The delivered frame carries no copy: the readout block stays hidden
+      // and the numbers go to the console. Flip to true to tune on screen.
+      const DEBUG_READOUT = false;
+      readout.style.display = DEBUG_READOUT ? "block" : "none";
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: false,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(PALETTE.void, 1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        LENS.fov,
+        FILM.width / FILM.height,
+        LENS.near,
+        LENS.far,
+      );
+
+      // The Paper figure, set in the station's frame. The facts block reads the same
+      // numbers the device exports: station bbox, target band, the reference's obj_n.
+      const figure = makePaperFigure(THREE, {
+        width: FILM.width,
+        height: FILM.height,
+      });
+      scene.add(figure.object);
+
+      // The closed-form path: punch → hold with slow push → exit flight.
+      const path = makePath(THREE);
+
+      // Shutter: four instants on the punch's heavy exposure, one in the hold and exit
+      // (post.js · OPEN). The hold reads crisp; the punch carries the smear.
+      const shutter = makeShutter(THREE, renderer);
+      const OPEN = 0.43; // of a frame, the look's middle tier (post.js · OPEN)
+
+      function instantsAt(t, samples) {
+        if (samples === 1) return [t];
+        return Array.from(
+          { length: samples },
+          (_, k) => t - ((OPEN / FILM.fps) * (k + 0.5)) / samples,
+        );
+      }
+
+      // Warm the shutter's targets once, before the first seek (post.js).
+      shutter.warm(() => {
+        const p = path.poseAt(0);
+        figure.play(0, p.beat);
+        camera.position.copy(p.position);
+        camera.up.copy(p.up);
+        camera.lookAt(p.target);
+        camera.updateMatrixWorld();
+        renderer.render(scene, camera);
+      });
+
+      function renderAt(t) {
+        const pose = path.poseAt(t);
+        shutter.draw(instantsAt(t, pose.samples), (at) => {
+          const p = path.poseAt(at);
+          figure.play(at, p.beat);
+          camera.position.copy(p.position);
+          camera.up.copy(p.up);
+          camera.lookAt(p.target);
+          camera.updateMatrixWorld();
+          renderer.render(scene, camera);
+        });
+
+        const filmFrame = SLOT_START + Math.round(FILM.fps * t);
+        const calls = renderer.info.render.calls;
+        const line =
+          `probe-s12 · ${pose.beat} · t=${t.toFixed(3)} · film f${filmFrame} · ` +
+          `ink=${figure.count.ink} stations=${figure.count.stations} labels=${figure.count.labels} ` +
+          `stars=${figure.count.stars} · zoom ×${pose.zoom.toFixed(2)} · roll ${pose.rollDeg.toFixed(2)}° ` +
+          `· samples ${pose.samples} · draw calls=${calls}`;
+        if (DEBUG_READOUT) readout.textContent = line;
+        else console.log(line, JSON.stringify(figure.facts));
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s12"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

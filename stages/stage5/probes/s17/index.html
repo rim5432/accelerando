@@ -1,0 +1,258 @@
+<!doctype html>
+<!--
+  Stage 5 probe · slot 17 (The fall to black) · T8.1 set, T8.2 camera, T8.3 picture.
+
+  One composition, 1080 × 1920, 30 fps, 160 frames (film f2048–2208, 5.3333 s). Composition time
+  t maps to film frame 2048 + round(30t). Set: Void, the origin at centre — no scenery, the
+  streaks are the only surface. A · whip with roll: three swings L–R–L through the void, eight
+  shutter instants, a blurred terrain pass in the lower band. B · locked hold, head at the origin;
+  nothing moves but the date, and the date rolling is the HUD line's own — this probe carries no
+  HUD (K17, hud.html stays in film/).
+
+  Camera seam: `path.js` · `makePath({ film })` is the single writer of the camera transform
+  (T8.2, C16): track 0, dolly 0, d = 15.401 u constant, v = a = 0 on the rig; the swing, zoom and
+  roll are the screen column's own. The black gate g02 (f2196–2208, local f148–159) is repainted
+  here from `timing.js` · GATES, the `film/layers/gate.html` semantics copied without importing
+  that read-only layer; its mount waits for T6.1/C24.
+
+  The head here is the probe's own stand-in: an ember core and its tight halo at the origin, drawn
+  on a layer above the gate fill. v2 decision (settling the `stage2/C17` question): the head rides
+  above the black, so the ember stays lit inside the gate's held frames; the halo is the sole
+  exception to the dip. The beam's real head waits for the mount (`film/systems/beam.js`,
+  C24 · T6.1).
+
+  Every frame is drawn from its time alone through the hf-seek path; the timeline only declares
+  the duration. The film modules under `film/` are byte copies of the committed blob. A probe is
+  served with its own folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 5 probe · slot 17 fall to black</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #layer-gate-fill {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        opacity: 0;
+      }
+
+      /* The head rides above the gate fill: in the black gate's frames the ember core and its
+         tight halo are the only thing left above the dip (stage2/C17 answer, v2 decision). */
+      #head-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s17"
+      data-start="0"
+      data-duration="5.3333"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="layer-gate-fill" data-layout-allow-occlusion></div>
+      <canvas id="head-layer" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { PALETTE, rgba } from "/film/systems/tokens.js";
+      import { FILM, gateAtFrame } from "/film/timing.js";
+      import { makeShutter, OPEN } from "/film/systems/post.js";
+      import { makeStreaks } from "./modules/streaks.js";
+      import { makePath } from "./path.js";
+
+      // Slot 17 window: film f2048–2208 inclusive, 160 frames.
+      const SLOT_START = 2048;
+      const FRAMES = 160;
+      const DURATION = FRAMES / FILM.fps;
+
+      // Tuning only: force the shutter to one instant for the eight-instant comparison still;
+      // null keeps the path's own tier. The delivered probe leaves this null.
+      const SAMPLES_OVERRIDE = null;
+
+      const readout = document.getElementById("readout");
+      // Tuning only. The delivered frame carries no copy: the readout block stays hidden and the
+      // numbers go to the console. Flip to true to tune on screen.
+      const DEBUG_READOUT = false;
+      readout.style.display = DEBUG_READOUT ? "block" : "none";
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: false,
+        alpha: false,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(PALETTE.void, 1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, FILM.width / FILM.height, 0.05, 500);
+
+      // The streak field, the void's only surface (T8.1). Facts carry the count, token split and
+      // extent; the camera line reads the same numbers the module exports.
+      const streaks = makeStreaks(THREE);
+      scene.add(streaks.object);
+
+      // The slot's own closed-form path: whip with roll, then the locked hold (T8.2).
+      const path = makePath({ film: FILM });
+
+      // The head stand-in, on its own layer above the gate fill: an ember core and a tight halo at
+      // the origin. The beam's real head waits for the mount (`film/systems/beam.js`, C24 · T6.1).
+      // v2 decision: the head rides above the gate, so the ember stays visible inside the black
+      // gate — the stage2/C17 answer. The halo is the only exception to the dip in gate frames.
+      const headLayer = document.getElementById("head-layer");
+      const headCtx = headLayer.getContext("2d");
+      const HEAD_HALO_R = 20; // px — halo diameter 40 px, the gate's sole lit exception.
+      const HEAD_CORE_R = 6;
+
+      function drawHead(x, y) {
+        headCtx.clearRect(0, 0, FILM.width, FILM.height);
+        const halo = headCtx.createRadialGradient(x, y, 0, x, y, HEAD_HALO_R);
+        halo.addColorStop(0, rgba(PALETTE.ember, 0.55));
+        halo.addColorStop(1, rgba(PALETTE.ember, 0));
+        headCtx.fillStyle = halo;
+        headCtx.beginPath();
+        headCtx.arc(x, y, HEAD_HALO_R, 0, Math.PI * 2);
+        headCtx.fill();
+        headCtx.fillStyle = rgba(PALETTE.core, 0.95);
+        headCtx.beginPath();
+        headCtx.arc(x, y, HEAD_CORE_R, 0, Math.PI * 2);
+        headCtx.fill();
+      }
+
+      // Gate fill, self-painted from the GATES table (gate.html semantics; the layer itself is
+      // not imported and not mounted). g02 is black, local f148–159; outside it the fill is none.
+      const gateFill = document.getElementById("layer-gate-fill");
+
+      // Shutter (film system, byte copy): eight instants on the whip, one on the hold.
+      const shutter = makeShutter(THREE, renderer);
+
+      function instantsAt(t, samples) {
+        if (samples === 1) return [t];
+        return Array.from(
+          { length: samples },
+          (_, k) => t - ((OPEN / FILM.fps) * (k + 0.5)) / samples,
+        );
+      }
+
+      function applyPose(pose) {
+        camera.position.copy(pose.position);
+        camera.up.copy(pose.up);
+        camera.lookAt(pose.target);
+        camera.zoom = pose.zoom;
+        camera.updateProjectionMatrix();
+        if (pose.rollDeg) camera.rotateZ((pose.rollDeg * Math.PI) / 180);
+        camera.updateMatrixWorld();
+      }
+
+      // Warm the shutter's targets once, before the first seek (post.js): a frame sought alone
+      // must equal the same frame played in order.
+      shutter.warm((target) => {
+        const p = path.poseAt(0);
+        applyPose(p);
+        renderer.setRenderTarget(target);
+        renderer.render(scene, camera);
+      });
+
+      const origin = new THREE.Vector3(0, 0, 0);
+      const projected = new THREE.Vector3();
+
+      function renderAt(t) {
+        const pose = path.poseAt(t);
+        const samples = SAMPLES_OVERRIDE ?? pose.samples;
+        shutter.draw(instantsAt(t, samples), (at, target) => {
+          const p = path.poseAt(at);
+          applyPose(p);
+          renderer.setRenderTarget(target);
+          renderer.render(scene, camera);
+        });
+
+        // The gate repaint, frame from the clock: black only inside g02's twelve frames (K14).
+        const filmFrame = SLOT_START + Math.round(FILM.fps * t);
+        const gate = gateAtFrame(filmFrame);
+        if (gate) {
+          gateFill.style.background = `var(--${gate.kind === "white" ? "paper" : "dip"})`;
+          gateFill.style.opacity = "1";
+        } else {
+          gateFill.style.background = "none";
+          gateFill.style.opacity = "0";
+        }
+
+        // The head's screen place: the origin projects to the frame centre at the hold.
+        projected
+          .copy(origin)
+          .applyMatrix4(camera.matrixWorldInverse)
+          .applyMatrix4(camera.projectionMatrix);
+        const headX = Math.round(((projected.x + 1) / 2) * FILM.width);
+        const headY = Math.round(((1 - projected.y) / 2) * FILM.height);
+        drawHead(headX, headY);
+
+        const calls = renderer.info.render.calls;
+        const line =
+          `probe-s17 · ${pose.beat} · t=${t.toFixed(3)} · film f${filmFrame} · ` +
+          `streaks=${streaks.facts.count} (wire ${streaks.facts.byToken.wire}, ` +
+          `strand ${streaks.facts.byToken.strand}, smoke ${streaks.facts.byToken.smoke}) · ` +
+          `head=(${headX},${headY}) · zoom ×${pose.zoom.toFixed(3)} · ` +
+          `roll ${pose.rollDeg.toFixed(2)}° (rate ${pose.rollRateDegS.toFixed(1)}°/s) · ` +
+          `aim ${pose.aimXPx.toFixed(0)},${pose.aimYPx.toFixed(0)} px · d ${pose.d.toFixed(3)} · ` +
+          `track ${pose.track} dolly ${pose.dolly} v ${pose.rigV} a ${pose.rigA} · ` +
+          `samples ${samples} · gate ${gate ? gate.id : "none"} · calls=${calls}`;
+        if (DEBUG_READOUT) readout.textContent = line;
+        else console.log(line, JSON.stringify(streaks.facts));
+      }
+
+      window.__diag = { renderer, camera, path, streaks, headCtx, THREE };
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s17"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

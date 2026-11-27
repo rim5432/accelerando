@@ -1,0 +1,241 @@
+<!doctype html>
+<!--
+  Stage 5 probe · slot 11 (DeepSeek-R1) · the search tree (T2.1 set, T2.2 camera, T2.3 picture).
+
+  One composition, 1080 × 1920, 30 fps, 140 frames (film f1504–1643, 4.667 s). Composition
+  time t maps to film frame 1504 + round(30t). The tree — wire links over void, one lit path
+  root to end, the head at the path's front — stands from the first frame: no empty lead-in,
+  no fade-up (K13). The outer branches draw out across the pull-back beat; the hold at f1576
+  (t = 2.400 s) is sized to the Slot 11 band: 90.2 % width × 72.8 % height (space.md · Slot 11).
+
+  Camera seam: `path.js` · `makePath(THREE, facts)` is the single writer of the camera
+  transform (T2.2, choice C25 pays C20): a closed-form pull-back → punch → glide right → hold,
+  with the streak-and-warp leave on the last beat. The head parks on the lit path's front in
+  every phase.
+
+  The head glow here is the probe's own stand-in: an ember core and its pool at the path's
+  front. The beam's real head waits for the mount (`film/systems/beam.js`, C24 · T6.1).
+
+  Stand-in content only. Every frame is drawn from its time alone through the hf-seek path; the
+  timeline only declares the duration. The film modules under `film/` are byte copies of the
+  committed blob. A probe is served with its own folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 5 probe · slot 11 search tree</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s11"
+      data-start="0"
+      data-duration="4.6667"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { PALETTE, rgba } from "/film/systems/tokens.js";
+      import { FILM } from "/film/timing.js";
+      import { makeShutter, OPEN } from "/film/systems/post.js";
+      import { makeSearchTree } from "/film/devices/search-tree.js";
+      import { makePath } from "./path.js";
+
+      // Slot 11 window: film f1504–1643 inclusive, 140 frames.
+      const SLOT_START = 1504;
+      const FRAMES = 140;
+      const DURATION = FRAMES / FILM.fps;
+
+      const readout = document.getElementById("readout");
+      // Tuning only. The delivered frame carries no copy: the readout block stays hidden and
+      // the numbers go to the console. Flip to true to tune on screen.
+      const DEBUG_READOUT = false;
+      readout.style.display = DEBUG_READOUT ? "block" : "none";
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: false,
+        alpha: false,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(PALETTE.void, 1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, FILM.width / FILM.height, 0.05, 500);
+
+      // The search tree, one device module. The facts block is the world-scale hand-off to the
+      // camera line (T2.2); the path reads the same numbers the device exports.
+      const tree = makeSearchTree(THREE, { duration: DURATION });
+      scene.add(tree.object);
+      window.__treeFacts = tree.facts;
+
+      // The closed-form four-phase path, posed on the tree's own facts (T2.2, choice C25).
+      const path = makePath(THREE, tree.facts);
+
+      // The void's star dots behind the links (space.md · Slot 11, void band). Probe stand-in
+      // dressing, seeded once at build; the film's sky system waits for the mount.
+      const STAR_COUNT = 180;
+      const starPos = new Float32Array(STAR_COUNT * 3);
+      let starSeed = 1511;
+      const starChance = () => (starSeed = (starSeed * 16807) % 2147483647) / 2147483647;
+      for (let k = 0; k < STAR_COUNT; k++) {
+        starPos[3 * k] = (starChance() - 0.5) * 16;
+        starPos[3 * k + 1] = (starChance() - 0.5) * 14;
+        starPos[3 * k + 2] = -6 - starChance() * 4;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+      const stars = new THREE.Points(
+        starGeo,
+        new THREE.PointsMaterial({
+          color: PALETTE.smoke,
+          size: 2,
+          sizeAttenuation: false,
+          transparent: true,
+          opacity: 0.35,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      scene.add(stars);
+
+      // The head stand-in: an ember core and its glow pool at the lit path's front. The beam's
+      // real head waits for the mount (`film/systems/beam.js`); this group is the probe's own.
+      function glowSprite(inner, outer, size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 128;
+        const ctx = canvas.getContext("2d");
+        const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        g.addColorStop(0, rgba(inner, 0.85));
+        g.addColorStop(0.4, rgba(outer, 0.25));
+        g.addColorStop(1, rgba(outer, 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+        const sprite = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: new THREE.CanvasTexture(canvas),
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            transparent: true,
+          }),
+        );
+        sprite.scale.setScalar(size);
+        return sprite;
+      }
+      const head = new THREE.Group();
+      head.add(glowSprite(PALETTE.core, PALETTE.ember, 1.1));
+      head.add(glowSprite(PALETTE.ember, PALETTE.ember, 0.28));
+      scene.add(head);
+
+      // Shutter (film system, byte copy): one instant on the hold and pull-back, four on the
+      // punch, the glide and the leave. The HUD is not in this probe.
+      const shutter = makeShutter(THREE, renderer);
+
+      function instantsAt(t, samples) {
+        if (samples === 1) return [t];
+        return Array.from(
+          { length: samples },
+          (_, k) => t - ((OPEN / FILM.fps) * (k + 0.5)) / samples,
+        );
+      }
+
+      function samplesAt(beat) {
+        if (beat === "B" || beat === "C" || beat === "E") return 4;
+        return 1;
+      }
+
+      function applyPose(pose) {
+        camera.position.copy(pose.position);
+        camera.up.copy(pose.up);
+        camera.lookAt(pose.target);
+        if (pose.rollDeg) camera.rotateZ((pose.rollDeg * Math.PI) / 180);
+        camera.updateMatrixWorld();
+      }
+
+      // Warm the shutter's targets once, before the first seek (post.js): a frame sought alone
+      // must equal the same frame played in order.
+      shutter.warm((target) => {
+        const p = path.poseAt(0);
+        applyPose(p);
+        renderer.setRenderTarget(target);
+        renderer.render(scene, camera);
+      });
+
+      const front = new THREE.Vector3();
+
+      function renderAt(t) {
+        tree.play(t);
+        const pose = path.poseAt(t);
+        const samples = samplesAt(pose.beat);
+        shutter.draw(instantsAt(t, samples), (at, target) => {
+          // The head parks on the lit path's front at this instant's own growth.
+          tree.frontAt(at, front);
+          head.position.copy(front);
+          const p = path.poseAt(at);
+          applyPose(p);
+          renderer.setRenderTarget(target);
+          renderer.render(scene, camera);
+        });
+
+        const filmFrame = SLOT_START + Math.round(FILM.fps * t);
+        const calls = renderer.info.render.calls;
+        const line =
+          `probe-s11 · ${pose.beat} · t=${t.toFixed(3)} · film f${filmFrame} · ` +
+          `links=${tree.count} (wire ${tree.byKind.wire}, lit ${tree.byKind.lit}) · ` +
+          `dots=${tree.byKind.dots} · zoom ×${pose.zoom.toFixed(2)} · ` +
+          `roll ${pose.rollDeg.toFixed(2)}° · samples ${samples} · calls=${calls}`;
+        if (DEBUG_READOUT) readout.textContent = line;
+        else console.log(line, JSON.stringify(tree.facts));
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s11"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

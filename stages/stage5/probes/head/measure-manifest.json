@@ -1,0 +1,68 @@
+[
+  {
+    "id": "head-island-c",
+    "line": "T1.4",
+    "label": "the 52,555-cube island field, beat C top-down reveal, one instant, no depth gather",
+    "project": "stages/stage5/probes/head",
+    "composition": "index.html",
+    "span": [4.333, 5.333],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "head-island-c",
+    "line": "T1.4",
+    "label": "the 52,555-cube island field, beat C top-down reveal, one instant, no depth gather",
+    "project": "stages/stage5/probes/head",
+    "composition": "index.html",
+    "span": [4.333, 5.333],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "head-fly-a",
+    "line": "T1.4",
+    "label": "the fly-through beat A low pass, 4-instant shutter, 12 px depth gather",
+    "project": "stages/stage5/probes/head",
+    "composition": "index.html",
+    "span": [0.2, 2.2],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "head-fly-a",
+    "line": "T1.4",
+    "label": "the fly-through beat A low pass, 4-instant shutter, 12 px depth gather",
+    "project": "stages/stage5/probes/head",
+    "composition": "index.html",
+    "span": [0.2, 2.2],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  },
+  {
+    "id": "head-cloud",
+    "line": "T1.4",
+    "label": "the 71,584-particle slot-18 cloud, additive clamped to dust",
+    "project": "stages/stage5/probes/cloud",
+    "composition": "index.html",
+    "span": [0, 2],
+    "fps": 30,
+    "quality": "draft",
+    "repeat": 1
+  },
+  {
+    "id": "head-cloud",
+    "line": "T1.4",
+    "label": "the 71,584-particle slot-18 cloud, additive clamped to dust",
+    "project": "stages/stage5/probes/cloud",
+    "composition": "index.html",
+    "span": [0, 2],
+    "fps": 30,
+    "quality": "delivery",
+    "repeat": 1
+  }
+]
