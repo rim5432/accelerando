@@ -76,8 +76,8 @@ export function hudAt(t) {
     note: (() => {
       const note = NOTES[node.id];
       if (!note) return [];
-      const inAt = clamp((at - note.from + 1) / 4);
-      const outAt = clamp((note.to - at) / 4);
+      const inAt = clamp((at - note.from + 1) / (note.in ?? 4));
+      const outAt = clamp((note.to - at) / (note.out ?? 4));
       const opacity = inAt * outAt;
       return opacity > 0 ? [{ key: "note", text: note.text, opacity }] : [];
     })(),

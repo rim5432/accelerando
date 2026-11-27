@@ -16,7 +16,7 @@ const SPEED = [0.78, 0.4, 1.35]; // world units: the front's radius is the first
 const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse two-thirds wide
 const TRAIL = 0.2; // s of the head's path the trail covers
 const SAMPLES = 10;
-const WAKE = 6; // frames the trail takes to fade once the head has stopped
+const WAKE = 55; // frames the trail takes to cool once the head has stopped: the line stands behind the head while the device is read, as the reference keeps it
 
 export function makeBeam(rig) {
   const burst = NODES.find((node) => node.camera?.burst);
@@ -66,15 +66,18 @@ export function makeBeam(rig) {
   }
 
   // The stretch of the curve the head has covered in the last TRAIL seconds, oldest first, and how
-  // much of it is still lit. The stretch is of the world — the camera follows the head, so the
-  // head's own places on the film would fold into one — and the caller projects them as it stands.
+  // much of it is still lit. Through a dash that stretch is live: the camera follows the head, so the
+  // head's own places on the film would fold into one, and the stretch is of the world, projected as
+  // it stands. Once the head has struck, the same stretch is frozen where it lay and cools there —
+  // a light's wake still standing behind the head while the board is read.
   function trailAt(t) {
     const node = nodeAtFrame(frameOf(t));
     const since = changeAt(node, t).since; // frames since the arrival, negative through the dash
     const fade = since < 0 ? 1 : Math.max(0, 1 - since / WAKE);
     if (!fade) return null;
+    const head = since < 0 ? t : t - since / FILM.fps; // the arrival, where the tail stops moving
     const points = Array.from({ length: SAMPLES + 1 }, (_, k) => {
-      const at = t - TRAIL * (1 - k / SAMPLES);
+      const at = head - TRAIL * (1 - k / SAMPLES);
       return rig.curve.pointAt(journeyAt(at).s);
     });
     return { points, fade };

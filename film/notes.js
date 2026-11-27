@@ -7,8 +7,8 @@
 export const NOTES = {
   // The Perceptron at its second swing: the line settles, goes green, and the machine says it.
   s02: { text: "Got it.", from: 204, to: 220 },
-  // The board at the win (stage2/C87): the machine's ring opens on e7, the rook takes the queen, and
-  // the game's own result stands under the copy — the notation a scoresheet writes when White wins,
-  // not a sentence: the subtitle already says the match, and this is the game.
-  s03: { text: "1–0", from: 292, to: 304 },
+  // The board at the win (stage2/C88): the rook lands on e7 and the queen is gone, and the frame says
+  // it as a finish line — two words snapped in at the take, two frames, and still standing when the
+  // board leaves. It runs past the node on purpose: the cut ends it, not a fade.
+  s03: { text: "AI wins.", from: 293, to: 320, in: 2 },
 };

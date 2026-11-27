@@ -26,6 +26,16 @@
 > Deep Blue's marks a bloom, and slot 3's hold split into two beats — the push lands, then the camera
 > glides. The slice was rendered again (L25); the whole film is L24's build, not this one.
 
+> **Closed (2026-11-27, on the person's word).** The production *is* `film/`: the six systems, the
+> two devices and the five layers this stage built are the film's own code, and nothing of the stage
+> is left standing in a bench. The last pass put the camera inside the play (`C84`), the win on the
+> frame it happens (`C88`), the head's line left cooling behind the dot (`C89`), and stage 9's
+> stage-2 cue table re-pinned to the build's own frames (`C90`) — so the pilot's sound and the
+> picture it was written against now agree. The slice is `renders/stage2-node3.mp4` at the camera's
+> last numbers (L35). `C42` stands: none of it has been signed by the person, and what they overturn
+> is a row of the stage they name. The stage's question — does the grammar hold? — is answered by
+> use: the later stages are building on it. Stage 3 is the container now.
+
 > **The one question.** Does the grammar hold?
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
@@ -70,6 +80,13 @@ under `film/devices/` — two stand-ins from T4.1 (`C26`); the devices that perf
 ([`tools/clock/generate.py`](../../../tools/clock/generate.py) does). The probes of the hardest
 move stand under [`probes/`](../probes/) and are not mounted. This stage's folder holds the record
 and the scripts that take a run; nothing in it ships.
+
+The sound these two holds are meant to carry — what the devices say, and what the head's dash says —
+is stage 9's work, piloted at [`../../stage9/work/sound-lab/README.md`](../../stage9/work/sound-lab/README.md):
+a cue sheet, a score generated on the film's Csound orchestra, and one rendered sketch. The orchestra
+itself is the film's code asset, [`../../../film/audio/soundtrack.csd`](../../../film/audio/soundtrack.csd)
+and its `orchestra/` modules; the cue sheet and the sketch are stage 9's bench. It is a work bench,
+not a record: nothing there changes this stage's *The sound* until stage 9 opens.
 
 ## Staging and camera
 

@@ -55,6 +55,12 @@ about whatever a frame is showing: the stars nearest a device carry a share only
 cosine bell with no rim, so the subject reads against fewer of them and the field keeps its density
 at the frame's edges ([`choices.md`](choices.md) · C75, C76).
 
+The head's line is the third. Through a dash the trail is the stretch of the curve the light has
+just covered; once it has struck, that stretch is frozen where it landed and cools there, so the red
+line stands under the dot through the push and most of the glide and thins to a hair before the win
+— the light is still coming from somewhere while the board is read, which is the reference's own
+figure ([`choices.md`](choices.md) · C89).
+
 The stage's look is the film's first built look: no world tokens, no landscape; lit solids in
 the void; `paper`, `wire`, `ember`, with `panel` and `void` as grounds; two colours are the
 devices' own — `amber`, a failed guess, and `smoke`, the board's light squares and the
@@ -192,8 +198,11 @@ near rank leaving the bottom and the far rim rising clear of the HUD's sky — s
 camera taken into the play, the only thing growing being the rings and the pieces between them
 ([`choices.md`](choices.md) · C84). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
-[`camera.md`](camera.md) · Slot 3. At the frame the queen falls, the game's own result stands under
-the copy — **1–0**, in the machine's colour, in and out in twelve frames ([`choices.md`](choices.md) · C87).
+[`camera.md`](camera.md) · Slot 3. At the frame the machine's rook lands, the win is a word in the
+film's own row — **AI wins.**, under the copy, whole within two frames and held until the cut takes
+it, so the node ends on the statement instead of fading it ([`choices.md`](choices.md) · C88); the
+three pulses sit thirteen frames apart, which leaves the winning landing eleven frames clear of the
+boundary (C77, C78 revised in the numbers).
 
 **The expression.** The imagery makes the board a map; the animation makes the win a move — the
 machine's move marked in white, the champion's answer in grey on the very square the first move
