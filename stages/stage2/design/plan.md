@@ -6,11 +6,13 @@
 > no file; C9 to C11 settle the three, and every line below names what it produces and the command
 > that shows it.
 
-> **Where it stands (2026-11-27, at the end of its lines).** Every task below has its row, L1 to L21,
-> and the hands-on rows are read as the build left them. The closing step of
-> [`roadmap.md`](../../roadmap.md) — the hands-on rows, every debt's payer, and opening stage 3 — waits
-> on the person's look: on the night of 2026-11-27 they delegated the review ([`choices.md`](choices.md) ·
-> C42), and the gate's last level, the expression, is theirs. The slice is `renders/stage2-slice.mp4`.
+> **Where it stands (2026-11-27, its gate read).** Every task below has its row, L1 to L23, and the
+> hands-on rows are confirmed as the build left them. The gate is a record ([`choices.md`](choices.md) ·
+> C57): the package stands at [`gate-index.md`](../runtime/gate-index.md) (T14), and nothing is
+> signed. The reading was the delegation's, not the person's (`C42`): what they overturn is a row of
+> the stage then open, and the expression — the stretch at speed — is theirs when they choose. The
+> slice is `renders/stage2-slice.mp4`; the whole film as it stands is `renders/stage2-whole.mp4`.
+> Stage 3 is the next container, opened when its work starts.
 
 > **The one question.** Does the grammar hold?
 
@@ -207,7 +209,8 @@ arriving out of focus — are `C35`'s.
   knocked and the camera draws back. A depth blur, where a scene inside the slice asks for one, is
   decided here then.
 
-**Status.** Done — L18 (T9.1, T9.2 — `C47`).
+**Status.** Done — L18 (T9.1, T9.2 — `C47`); L22 (T9.1 again — `C56`: the averaging pass is
+warmed before the first seek).
 
 ### T10 · The hardest move of the film, on stand-in content
 
@@ -243,9 +246,12 @@ arriving out of focus — are `C35`'s.
 - **T12.2** The second, by layer (`film/devices/deepblue.js`): its device seen doing its verb in its
   close-up — the move the ring marks, and what is seen to move. Slot 3, 1997 Deep Blue
   (`stage1/C10`). *Comes to:* the same two tests, for *move*.
-- **T12.3** Both, with the change between them, rendered as a span and watched at speed   temp track (`renders/stage2-slice.mp4`).
+- **T12.3** Both, with the change between them, rendered as a span and watched at speed against the
+  temp track (`renders/stage2-slice.mp4`).
 
-**Status.** Done — L19 (T12.1–T12.3 — `C49`).
+**Status.** Done — L19 (T12.1–T12.3 — `C49`), L22 (T12.3 read frame by frame under the delegation:
+one shot, and the acceleration after `C54`). Nobody has watched the stretch at speed; that
+reading is the person's (`C42`).
 
 ### T13 · Hand-off
 
@@ -254,4 +260,16 @@ arriving out of focus — are `C35`'s.
 - **T13.2** The bar: the frames the person agreed to, kept under `runtime/` and named in the log
   (`K12`).
 
-**Status.** Done — L21.
+**Status.** Done — L21; the hands-on rows confirmed as the build left them, L23.
+
+### T14 · The gate
+
+- **T14.1** The package gathered: the stretch rendered, a sheet of its stills, the debts still open
+  with the stage that pays each, and one to three questions about expression
+  ([`roadmap.md`](../../roadmap.md) · *What the person is given*); the whole film rendered at
+  delivery quality, with its seconds a frame in the log.
+- **T14.2** Each line of *Done means* set against the row that shows it.
+
+**Status.** Done — L23 (`C57`): the package is [`gate-index.md`](../runtime/gate-index.md), the
+gate is a record read under the person's delegation, and the expression is theirs when they
+choose (`C42`). Stage 3 is the next container, opened when its work starts.

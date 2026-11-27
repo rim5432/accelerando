@@ -122,6 +122,13 @@
           rig.toView(camera, head.getWorldPosition(headWorld), materials.head.value);
         }
 
+        // The shutter's targets take the scene once, and its averaging pass runs once, before the first
+        // seek: their first picture is not their later one (systems/post.js).
+        shutter.warm(() => {
+          stand(0);
+          renderer.render(scene, camera);
+        });
+
         mountLayer("layer-world", (t) => {
           // The world is drawn at every instant of the exposure and averaged (systems/post.js).
           shutter.draw(shutterAt(rig, t).instants, (at) => {

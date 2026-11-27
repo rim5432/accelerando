@@ -157,6 +157,10 @@
       const projectAt = (t, point) => projectorAt(t)(point.x, point.y, point.z);
       const sky = makeSky({ projectorAt });
       const shutter = makeShutter(THREE, renderer);
+      shutter.warm(() => {
+        applyPose(lens, poseAt(0));
+        renderer.render(scene, lens);
+      });
 
       const glow = beamCtx.createRadialGradient(0, 0, 0, 0, 0, GLOW);
       glow.addColorStop(0, PALETTE.core);

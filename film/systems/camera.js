@@ -110,11 +110,14 @@ export function makeCameraSystem(THREE) {
     if (since < 0) {
       // A dash leaves exactly where the window before came to rest. The aim goes to LEAD left of the
       // head and stays there while the camera is up to speed; from SWEEP_FROM it crosses to SWEEP
-      // right of it, onto the device. Through the lead the head rides LOW, and rises to its station as
-      // the camera swings.
+      // right of it, onto the device, gathering speed to the crash — it is the head that stops there,
+      // on the device, so it arrives at its fastest and is not eased onto it; a quarter of the crossing
+      // is even, so the head does not hang at the turn. Through the lead the head rides LOW, and rises
+      // to its station as the camera swings.
       const from = moveAt(node.f0 / FILM.fps - 1e-6, { node: nodeAtFrame(node.f0 - 1) });
       const p = journey.progress;
-      const past = within((p - SWEEP_FROM) / (1 - SWEEP_FROM));
+      const turn = Math.min(Math.max((p - SWEEP_FROM) / (1 - SWEEP_FROM), 0), 1);
+      const past = turn * (0.25 + 0.75 * turn);
       return {
         kind: "dash",
         zoom: from.zoom + (Z_CRASH - from.zoom) * ease(p), // the dolly waits for the dash to be under way, so the stars' streaks lie along the travel

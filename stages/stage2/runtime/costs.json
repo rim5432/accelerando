@@ -61,10 +61,10 @@
       ],
       "frames": 60,
       "run": "warm",
-      "capture_spf": 0.3294,
-      "wall_spf": 0.6203,
-      "wall_s": 37.22,
-      "plan_ms": 1989
+      "capture_spf": 0.3334,
+      "wall_spf": 0.8786,
+      "wall_s": 52.72,
+      "plan_ms": 4637
     },
     {
       "id": "handoff-ride",
@@ -77,10 +77,10 @@
       ],
       "frames": 60,
       "run": "a",
-      "capture_spf": 0.3303,
-      "wall_spf": 0.6237,
-      "wall_s": 37.42,
-      "plan_ms": 2084
+      "capture_spf": 0.3288,
+      "wall_spf": 0.8703,
+      "wall_s": 52.22,
+      "plan_ms": 4454
     },
     {
       "id": "handoff-pull",
@@ -93,10 +93,10 @@
       ],
       "frames": 60,
       "run": "a",
-      "capture_spf": 1.8232,
-      "wall_spf": 2.1325,
-      "wall_s": 127.95,
-      "plan_ms": 1952
+      "capture_spf": 1.7644,
+      "wall_spf": 2.3102,
+      "wall_s": 138.61,
+      "plan_ms": 4578
     }
   ]
 }

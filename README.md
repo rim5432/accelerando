@@ -80,11 +80,14 @@ every join. Acceptance looks at the same cuts, seams included.
   roadmap, and the plans of stages 2–6; the gate package is prepared
   ([`stages/stage1/runtime/gate-index.md`](stages/stage1/runtime/gate-index.md)), and the one-line
   thesis is adopted (C38); the gate is a record, not a sign-off.
-- Stage 2: open since 2026-11-26. Every line has its row (L1–L21): the slice is built end to end —
-  the odometer and the decoder, the head leading and the camera swinging past it at the crash, the
-  shutter, two devices that perform, the change read from one row — and `renders/stage2-slice.mp4` is
-  the clip; two probes price the film's hardest moves. Its records say what was reviewed in the
-  person's place on the night of 2026-11-27, and that their look is owed (C42): the closing step,
-  which opens stage 3, waits on it.
+- Stage 2: open since 2026-11-26. Every line has its row (L1–L23): the slice is built end to end —
+  the odometer and the decoder, the head leading and gathering speed into the crash, the shutter,
+  two devices that perform, the change read from one row — and `renders/stage2-slice.mp4` is the
+  clip, `renders/stage2-whole.mp4` the whole film as it stands; two probes price the film's hardest
+  moves. The gate package is assembled
+  ([`stages/stage2/runtime/gate-index.md`](stages/stage2/runtime/gate-index.md)) and was read on
+  2026-11-27 under the person's delegation (C57): the gate is a record, not a sign-off, and the
+  expression is theirs when they choose (C42). Stage 3 is the next container, opened when its work
+  starts.
   [`stages/stage2/runtime/log.md`](stages/stage2/runtime/log.md) says what is done and
   [`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) what is in progress.

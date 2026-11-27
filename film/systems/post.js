@@ -30,7 +30,18 @@ export function shutterAt(rig, t) {
 // surface stays behind it in every instant, as an additive draft would not keep it (stage0/L16) — and
 // takes the exact sRGB transfer there (stage0/K13). One instant is drawn straight to the canvas.
 export function makeShutter(THREE, renderer) {
-  const targets = [];
+  // The targets are made here, before the first seek, and never inside one; warm() renders into each
+  // and runs the averaging pass once, before the first seek: the pass's first picture is two pixels a
+  // code off every later one with the same instants, and a frame sought alone must equal the same
+  // frame played in order (stage2/L22).
+  const targets = Array.from(
+    { length: MOST },
+    () =>
+      new THREE.WebGLRenderTarget(FILM.width, FILM.height, {
+        type: THREE.HalfFloatType,
+        samples: 4,
+      }),
+  );
   const pass = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   // GLSL ES indexes a sampler only by a constant, so the sum is written out a line to an instant.
@@ -64,7 +75,23 @@ export function makeShutter(THREE, renderer) {
     depthWrite: false,
   });
   pass.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material));
+  const average = (views, count) => {
+    material.uniforms.views.value = views;
+    material.uniforms.count.value = count;
+    renderer.setRenderTarget(null);
+    renderer.render(pass, camera);
+  };
   return {
+    warm(render) {
+      targets.forEach((target) => {
+        renderer.setRenderTarget(target);
+        render();
+      });
+      average(
+        targets.map((target) => target.texture),
+        targets.length,
+      );
+    },
     draw(instants, render) {
       if (instants.length === 1) {
         renderer.setRenderTarget(null);
@@ -72,21 +99,14 @@ export function makeShutter(THREE, renderer) {
         return;
       }
       instants.forEach((at, k) => {
-        targets[k] ??= new THREE.WebGLRenderTarget(FILM.width, FILM.height, {
-          type: THREE.HalfFloatType,
-          samples: 4,
-        });
         renderer.setRenderTarget(targets[k]);
         render(at);
       });
       const last = instants.length - 1;
-      material.uniforms.views.value = Array.from(
-        { length: MOST },
-        (_, k) => targets[Math.min(k, last)].texture,
+      average(
+        Array.from({ length: MOST }, (_, k) => targets[Math.min(k, last)].texture),
+        instants.length,
       );
-      material.uniforms.count.value = instants.length;
-      renderer.setRenderTarget(null);
-      renderer.render(pass, camera);
     },
   };
 }
