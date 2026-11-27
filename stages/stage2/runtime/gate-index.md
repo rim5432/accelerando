@@ -14,7 +14,7 @@ they regenerate on render ([`log.md`](log.md) · L19, L22, L23).
 
 | Clip | Duration · frames · size | What it shows |
 |---|---|---|
-| `renders/stage2-slice.mp4` | 6.933 s · 208 frames · 37.2 MB | The slice — the burst and the crash at the Perceptron, its hold, the change, the crash at Deep Blue and its hold — against the temp track, from a start on the audio's grid (L19, L22, L24, L25, L26) |
+| `renders/stage2-slice.mp4` | 6.933 s · 208 frames · 36.8 MB | The slice — the burst and the crash at the Perceptron, its hold, the change, the crash at Deep Blue and its hold — against the temp track, from a start on the audio's grid (L19, L22, L24, L25, L26, L27) |
 | `renders/stage2-whole.mp4` | 91.3 s · 2739 frames · 55.3 MB | The whole film as the root mounts it, at delivery quality, one worker: the slice where it sits, the flat animatic elsewhere (L23, L24; not re-rendered on L25's revision, while stage 3's session holds the tree) |
 
 ## Sheets
@@ -28,14 +28,15 @@ under.
 | [`T8.jpg`](snapshots/T8.jpg) | The odometer and the decoder (L17) |
 | [`T9.1.jpg`](snapshots/T9.1.jpg) | The shutter's tiers through a dash and a draw-back (L18) |
 | [`T12.1.jpg`](snapshots/T12.1.jpg) | The Perceptron's hold: pulses along the wires, the amber of failed guesses, two swings, the wave (L19) |
-| [`T12.2.jpg`](snapshots/T12.2.jpg) | Deep Blue's hold: three moves under their rings (L19) |
+| [`T12.2.jpg`](snapshots/T12.2.jpg) | Deep Blue's hold at the game's own position: the machine's ring whole on f5, the bishop landed under it, the champion's ring open on that square with the pawn charging, the pawn in the ring, the rook's run up the e-file, the rook on e7 with the queen gone (L19, L27) |
 | [`T12-blurred.jpg`](snapshots/T12-blurred.jpg) | Each hold blurred with 24 px: the line and the amber, the ring and the lifted token (L19) |
 | [`perceptron-boom.png`](snapshots/perceptron-boom.png) | The crash's band at f130: the head white-hot, the rings crossing the slab and the spokes on the front (L25) |
 | [`perceptron-boom-band.png`](snapshots/perceptron-boom-band.png) | The crash's band as the annulus: one red band as wide as the frame at 3.8, the flash at the head, the spokes outside it (L26) |
 | [`sky-thinned.png`](snapshots/sky-thinned.png) | The Perceptron at 5.65: the sky thinner about the slab, the stars behind its face gone, no rim (L26) |
 | [`handoff.jpg`](handoff.jpg), [`flythrough.jpg`](flythrough.jpg) | The two probes (L20) |
 | [`perceptron-agreed.png`](bar/perceptron-agreed.png), [`deepblue-agreed.png`](bar/deepblue-agreed.png) | The two stills the person agreed to (L11) |
-| [`perceptron-slice.png`](bar/perceptron-slice.png), [`deepblue-slice.png`](bar/deepblue-slice.png) | The same two nodes as the slice builds them, f202 and f302 (L21, L25) |
+| [`perceptron-slice.png`](bar/perceptron-slice.png), [`deepblue-slice.png`](bar/deepblue-slice.png) | The same two nodes as the slice builds them, f202 and f302 (L21, L25, L27) |
+| [`deepblue-take.png`](snapshots/deepblue-take.png) | Deep Blue at 9.433: the pawn landing on f5 as the bishop is lifted clear of it, the machine's light gone from the square (L27) |
 
 ## Costs
 
@@ -101,9 +102,9 @@ person is given*):
 
 1. [`../design/constraints.md`](../design/constraints.md) · the rows in force and the hands on, each
    with its check.
-2. [`../design/choices.md`](../design/choices.md) · `C43`–`C76` — the night's decisions and
+2. [`../design/choices.md`](../design/choices.md) · `C43`–`C78` — the night's decisions and
    the debts; [`../design/rationale.md`](../design/rationale.md) to each.
-3. [`log.md`](log.md) · L17–L26 — the rows the clips and sheets cite.
+3. [`log.md`](log.md) · L17–L27 — the rows the clips and sheets cite.
 4. [`../design/aesthetic.md`](../design/aesthetic.md) · the two slots, read to the build.
 5. The two clips, then the sheets, in the order above.
 

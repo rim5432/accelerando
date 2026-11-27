@@ -1,17 +1,23 @@
-// Deep Blue's device: a chessboard with pieces on it, and what it does with them (stage 2 · T12, the second
-// device). It is authored in the station's frame (systems/camera.js): x across the picture, y up it, z
-// toward the camera, the origin at the head's park — a point of clear sky above the board's far rim, a
-// little right of its centre, where the beam docks — and a length is in pixels of the film at the
+// Deep Blue's device: a chessboard with the game on it, and what it does with it (stage 2 · T12, the
+// second device). It is authored in the station's frame (systems/camera.js): x across the picture, y up
+// it, z toward the camera, the origin at the head's park — a point of clear sky above the board's far
+// rim, a little right of its centre, where the beam docks — and a length is in pixels of the film at the
 // station's depth.
 //
-// Its verb is *move*, and the claim is *beats the reigning world champion, 3.5 to 2.5*. Three moves, one
-// to a pulse, the shortest win a board can show: the machine's pawn goes two squares out under a white
-// ring; the champion's pawn answers beside it under a grey one; the machine's pawn takes it, and the
-// champion's pawn is carried off the board. The moves are staging: no square, no game and no move is
-// named on screen, and the sources name none. A piece is a lit solid turned to its own silhouette in
-// twelve faces — flat, one tone to a plane, no gloss (frame.md · Materials) — and the board is paper and
-// smoke, so the champion's dark pieces stand out on either square. Every state is a function of the
-// frames since the head arrived.
+// Its verb is *move*, and the claim is *beats the reigning world champion, 3.5 to 2.5*. The board stands
+// at the position of the sixth and last game of the 1997 rematch, after Kasparov's sixteenth move — the
+// Caro-Kann he chose against the machine, a knight given on e6 eight moves earlier — and the hold plays
+// the three plies before the resignation: the machine's bishop out to f5, the champion's pawn taking it,
+// the machine's rook taking the queen on e7; 18…Bxe7 and 19.c4 followed, and Black resigned. The
+// machine's half of the score is those three moves, and they are the game's own: the position under them
+// is the game's too, twenty-six pieces on the squares the score leaves them. One ring to a move, paper
+// for the machine's and wire for the champion's, and the square a move lands on left lit. A piece a move
+// takes leaves as a chip leaves the Perceptron's tray: it lifts and shrinks out at the taker's pulse,
+// gone before the taker comes down on the square it stood on. Nothing is named on screen — no square, no
+// move, no score but the copy's. A piece is a lit solid turned to its own silhouette in twelve faces —
+// flat, one tone to a plane, no gloss (frame.md · Materials) — and the board is paper and smoke, so the
+// champion's dark pieces stand out on either square. Every state is a function of the frames since the
+// head arrived.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
@@ -36,37 +42,65 @@ const PROFILES = {
   queen: [[0.27, 0.07], { taper: [0.13, 0.2, 0.48] }, [0.165, 0.06], [0.14, 0.07], { ball: 0.065 }],
   king: [[0.27, 0.07], { taper: [0.135, 0.2, 0.54] }, [0.17, 0.06], [0.15, 0.08], { cross: 0.16 }],
 };
-const BACK = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"];
-// The moves: a piece's way, square by square, and the pulse each of its legs leaves on — one a few frames
-// early, as the piece that is taken leaves its square before the taker comes down on it.
+// The position: Kasparov–Deep Blue, New York, 11 May 1997, game 6 (Caro-Kann, B17), after 16…Bc6 —
+// that is after 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Ng5 Ngf6 6.Bd3 e6 7.N1f3 h6 8.Nxe6 Qe7 9.O-O
+// fxe6 10.Bg6+ Kd8 11.Bf4 b5 12.a4 Bb7 13.Re1 Nd5 14.Bg3 Kc8 15.axb5 cxb5 16.Qd3 Bc6. White's is the
+// side near, on ranks 0 and 1; every square the score has emptied is left empty.
+const POSITION = [
+  [0, 0, "rook", true], // a1, e1 and g1: the machine has castled, and its queen is out at d3
+  [4, 0, "rook", true],
+  [6, 0, "king", true],
+  [1, 1, "pawn", true],
+  [2, 1, "pawn", true],
+  [5, 1, "pawn", true],
+  [6, 1, "pawn", true],
+  [7, 1, "pawn", true],
+  [3, 2, "queen", true],
+  [5, 2, "knight", true],
+  [6, 2, "bishop", true],
+  [3, 3, "pawn", true],
+  [1, 4, "pawn", false],
+  [3, 4, "knight", false],
+  [2, 5, "bishop", false],
+  [4, 5, "pawn", false],
+  [6, 5, "bishop", true], // the bishop on g6 that the hold sends to f5
+  [7, 5, "pawn", false],
+  [0, 6, "pawn", false],
+  [3, 6, "knight", false],
+  [4, 6, "queen", false], // the queen on e7 that the rook takes
+  [6, 6, "pawn", false],
+  [0, 7, "rook", false],
+  [2, 7, "king", false],
+  [5, 7, "bishop", false],
+  [7, 7, "rook", false],
+];
+// The three plies the hold plays, keyed by the square a piece starts on: one square of travel each, a
+// pulse to the move. The bishop goes out to f5 and is taken there; the rook runs the empty e-file and
+// takes the queen on e7.
 const MOVES = {
-  "4,1": {
-    path: [
-      [4, 3],
-      [3, 4],
-    ],
-    on: [0, 2],
-  }, // the machine's king's pawn: out two squares, then it takes
-  "3,6": {
-    path: [
-      [3, 4],
-      [5.9, 7.3],
-    ],
-    on: [1, 2],
-    early: [0, 3],
-  }, // the champion's queen's pawn answers, and goes
+  "6,5": { path: [[5, 4]], on: [0] }, // 17.Bf5
+  "4,5": { path: [[5, 4]], on: [1] }, // 17…exf5
+  "4,0": { path: [[4, 6]], on: [2] }, // 18.Rxe7
 };
-// The rings, one to a leg that lands on the board: white for the machine's, grey for the champion's.
+// What each ply takes, keyed as MOVES is, and the pulse the taken piece leaves on: the bishop on f5, and
+// the queen on e7.
+const TAKEN = { "6,5": 1, "4,6": 2 };
+// The rings, one to a move that lands on the board: paper for the machine's, wire for the champion's. The
+// square f5 takes two in a row — the bishop's landing and the pawn that takes it — the second opening a
+// frame after the first has closed.
 const MARKS = [
-  { at: [4, 3], on: 0, white: true },
-  { at: [3, 4], on: 1, white: false },
-  { at: [3, 4], on: 2, white: true },
+  { at: [5, 4], on: 0, white: true },
+  { at: [5, 4], on: 1, white: false },
+  { at: [4, 6], on: 2, white: true },
 ];
 const LIFT = 70; // px a piece is lifted off the board as it is carried
+const TAKE = 120; // px a taken piece rises as it leaves: clear of the taker's own height
+const GONE = 5; // frames a taken piece takes to leave
 const FIRST = 18; // frames after the arrival pulse that the first ring is whole: the camera's push has landed
 const EVERY = 16; // frames: a move to a pulse
-const CARRY = 10; // frames a piece is carried for
-const RING = 4; // frames the ring takes to open before a move, and to close on the piece after it
+const CARRY = 9; // frames a piece is carried for
+const RING = 3; // frames the ring takes to open before a move, and to close on the piece after it
+const LEAVE = 3; // frames into the taker's carry that a taken piece starts to go: it leaves as the taker charges
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
 const between = (s, from, to) => clamp((s - from) / (to - from));
@@ -160,15 +194,10 @@ export function makeDeepBlue(THREE, { solid, line }) {
       token,
       way: move ? [at, ...move.path] : [at],
       on: move?.on ?? [],
-      early: move?.early,
+      taken: TAKEN[at.join()],
     });
   };
-  for (let file = 0; file < FILES; file++) {
-    put([file, 1], "pawn", true); // the machine's side, near, on the two low ranks
-    put([file, 0], BACK[file], true);
-    put([file, 6], "pawn", false); // the champion's, far, by the head
-    put([file, 7], BACK[file], false);
-  }
+  for (const [file, rank, kind, white] of POSITION) put([file, rank], kind, white);
 
   // A ring marks the square a move lands on: a dark outline, so it reads on either tone of the board, and
   // inside it the move's own colour — paper, in a soft halo of its light, for the machine; wire, thinner,
@@ -195,8 +224,9 @@ export function makeDeepBlue(THREE, { solid, line }) {
     ],
   };
   // The light a move leaves on the square it lands on: a soft disc under the ring, opening with it and
-  // going with it — the board is lit where the machine has been, not only marked (stage2/C68). It is
-  // a gradient and not a circle, so it has no edge to read as one.
+  // going with it — the board is lit where the machine has been, not only marked (stage2/C68), and the
+  // champion's moves leave no light of the machine's. It is a gradient and not a circle, so it has no
+  // edge to read as one.
   const sprite = document.createElement("canvas");
   sprite.width = sprite.height = 128;
   const ctx = sprite.getContext("2d");
@@ -227,13 +257,14 @@ export function makeDeepBlue(THREE, { solid, line }) {
     .negate()
     .add(new THREE.Vector3(0, px(-CLEAR), 0));
 
-  // What every part shows at a frame of the hold. A leg takes a pulse: its ring opens over RING frames
-  // and is whole on the pulse, the piece is carried for CARRY from it, and the ring closes over RING.
+  // What every part shows at a frame of the hold. A move takes a pulse: its ring opens over RING frames
+  // and is whole on the pulse, the piece is carried for CARRY from it, and the ring closes over RING. A
+  // piece a move takes leaves at the pulse — it lifts and shrinks, and is gone before the taker lands.
   function play(since) {
     const pulse = (k) => FIRST + EVERY * k;
-    for (const { token, way, on, early } of pieces) {
+    for (const { token, way, on, taken } of pieces) {
       // The legs done, then the one under way: a piece stands at the end of every leg before it.
-      const starts = on.map((k, i) => pulse(k) - (early?.[i] ?? 0));
+      const starts = on.map((k) => pulse(k));
       const done = starts.filter((start) => since >= start + CARRY).length;
       const carried = done < starts.length ? between(since, starts[done], starts[done] + CARRY) : 0;
       const [from, to] = [way[done], way[done + 1] ?? way[done]];
@@ -242,6 +273,13 @@ export function makeDeepBlue(THREE, { solid, line }) {
         squareOf([from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u]),
       );
       token.position.z = px(LIFT * Math.sin(carried * Math.PI));
+      const leaving =
+        taken === undefined ? 0 : between(since, pulse(taken) + LEAVE, pulse(taken) + LEAVE + GONE);
+      token.visible = leaving < 1;
+      if (leaving > 0) {
+        token.position.z = px(TAKE * leaving);
+        token.scale.setScalar(1 - 0.5 * leaving);
+      }
     }
     const mark = MARKS.find(
       ({ on }) => since >= pulse(on) - RING && since < pulse(on) + CARRY + RING,
@@ -260,8 +298,8 @@ export function makeDeepBlue(THREE, { solid, line }) {
         mesh.scale.setScalar(mine ? 1.5 - 0.5 * opens - 0.3 * closes : 0.001);
         mesh.material.opacity = strength * opens * (1 - closes);
       }
-    pool.visible = Boolean(mark);
-    if (mark) {
+    pool.visible = Boolean(mark?.white);
+    if (mark?.white) {
       const opens = between(since, pulse(mark.on) - RING, pulse(mark.on));
       const closes = between(since, pulse(mark.on) + CARRY, pulse(mark.on) + CARRY + RING);
       pool.position.x = squareOf(mark.at).x;

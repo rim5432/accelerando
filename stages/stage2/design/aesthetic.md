@@ -167,23 +167,27 @@ clock's, in [`evidence.md`](evidence.md) and
 
 **The content.** 1997 · "Deep Blue" · "Beats the reigning world champion, 3.5 to 2.5." The source
 is IBM's history and THINK ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 3). The claim is a result,
-not a first: the score is the human half; the move is the machine's half.
+not a first: the score is the human half; the move is the machine's half. The board is the game the
+score's last half point came from — the sixth of the 1997 rematch, standing at the position after
+Kasparov's 16…Bc6 — and the hold plays the three plies before the resignation: the bishop offered on
+f5, the pawn that takes it, the rook that takes the queen ([`choices.md`](choices.md) · C77).
 
-**The look.** A lit board in the void, tokens on the ranks, a white ring opening on a square and a
-grey ring answering for the champion; a map, a terrain, a stage — not a collector's table. Each
-ring sits on a bloom of paper light that opens with it and goes with it, so a move leaves the
-square it lands on lit ([`choices.md`](choices.md) · C74). The set's
+**The look.** A lit board in the void, the game's own position standing on the ranks, a white ring
+opening on a square and a grey ring answering for the champion; a map, a terrain, a stage — not a
+collector's table. Each ring sits on a bloom of paper light that opens with it and goes with it, so
+a move leaves the square it lands on lit ([`choices.md`](choices.md) · C74). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
 [`camera.md`](camera.md) · Slot 3.
 
 **The expression.** The imagery makes the board a map; the animation makes the win a move — the
-machine's move marked in white, the champion's answer in grey, the machine's again; the camera makes
-the viewer a referee; the sound keeps the same room. Together they carry the copy: the machine beats
-the champion 3.5 to 2.5. The score is in the copy; the move is in the rings; the win is quiet, not a
-blow; the chord does not take a third, so the win is not a triumph. The ring is a mark of the move,
-and a second ring answers it.
+machine's move marked in white, the champion's answer in grey on the very square the first move
+offered, the machine's again; the camera makes the viewer a referee; the sound keeps the same room.
+Together they carry the copy: the machine beats the champion 3.5 to 2.5. The score is in the copy;
+the move is in the rings; the win is quiet, not a blow; the chord does not take a third, so the win
+is not a triumph. The ring is a mark of the move, and a second ring answers it on the same square.
 
-**What is withheld.** The pieces' names, the game's tension; the viewer must bring chess. The
+**What is withheld.** The squares' names and the moves' notation: the game is shown, not read out,
+and the viewer must bring chess to see what the bishop on f5 cost. The
 reference's ring is a ripple of surprise; ours is a mark of the move. The sound's withheld third is
 the withheld judgment. The reference's move narrative is arrangement evidence, not our copy
 ([`correspondence.md`](../../../reference/11_aesthetics/correspondence.md) row 3).

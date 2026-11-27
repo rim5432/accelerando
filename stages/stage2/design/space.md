@@ -85,10 +85,11 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
 **Plan task.** [`plan.md`](plan.md) · T12.2.
 
 - **Station.** The slot's own set, in the family *board with rim* (stage 1 · Space): a
-  chessboard of squares, tokens on the near and far ranks, a white move ring opening on a
-  square and a grey ring answering for the champion. The board, the tokens and the rings
-  are one station; no second board sits behind it ([`STORYBOARD.md`](../../../STORYBOARD.md)
-  · Frame 3; `film/devices/deepblue.js`).
+  chessboard of squares with the sixth game of the 1997 rematch standing on it — twenty-six
+  pieces after Kasparov's 16…Bc6, the machine's side near — a white move ring opening on a
+  square and a grey ring answering for the champion on the square it takes. The board, the tokens
+  and the rings are one station; no second board sits behind it ([`STORYBOARD.md`](../../../STORYBOARD.md)
+  · Frame 3; `film/devices/deepblue.js`; [`choices.md`](choices.md) · C77).
 - **Geometry.** The board plane carries eight ranks; the tokens stand on their squares,
   stacked discs a pawn's height or an officer's; the ring lies on the board's plane and
   spreads from the chosen square. At the hold the board is seen obliquely, near edge and
