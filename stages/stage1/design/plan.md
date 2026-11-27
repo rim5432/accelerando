@@ -4,7 +4,7 @@
 > gate was still closing ([`choices.md`](choices.md) · C5): under `stage0/C59` it writes its own
 > `design/`, the root `BRIEF.md`, `STORYBOARD.md` and `frame.md`, the table in
 > [`roadmap.md`](../../roadmap.md), and the plans of stages 2 to 6 — and no code, no stage 0 row.
-> Its claims, clock and look are frozen; the files that carry them are written now (T9, T10).
+> Its claims, clock and look are frozen; the files that carry them are written (T9, T10).
 
 > **The one question.** What is our film, and why?
 
@@ -187,7 +187,7 @@ table; no line below restates a value the page owns ([`constraints.md`](constrai
 | Page | What it explains | Tasks that read it | Records that admit and bind it |
 |---|---|---|---|
 | [`space.md`](space.md) | The seven set families, the three depth bands and the overlay, support · ground · void, entrance and exit, the set rhymes, what the space refuses | T3, T10 | C60; K15 |
-| [`camera.md`](camera.md) | The set → move → why table, the eight moves as our bands, the in-node scale band and its one ceiling (C67), the eight rules applied or bent, the anchors, the four transition kinds, the arc of shot sizes | T3, T10 | C61, C67; K17 |
+| [`camera.md`](camera.md) | The set → move → why table, the eight moves as our bands, the in-node scale band and its one ceiling (C67), the eight rules applied or bent, the anchors, the four transition kinds, the arc of shot sizes, and the rig with a path block per node | T3, T10 | C61, C67, C69; K17, K19 |
 | [`aesthetic.md`](aesthetic.md) | The constitution of the look: the act sections and the 22-slot index, read as expression only | T4, T10 | C50; K14 |
 
 No evidence page here: the ledger is per reproduction stage, because a node is the only unit with
@@ -195,8 +195,6 @@ frames, a still, a measured row and a difference (C62). Stage 0 is ground and ca
 three pages; stages 7 to 10 are passes and carry no page of their own (C57).
 
 ## Tasks, in order
-
-
 
 Cut at the open. Their order is the order of *What it decided*
 ([`choices.md`](choices.md) · C3): the claims first, the clock, camera, look and sound for them,
@@ -264,4 +262,4 @@ ours.
 
 **Status.** Done — the gate package is assembled at [`gate-index.md`](../runtime/gate-index.md);
 the record is the reading, and the film is green-lit. No separate sign-off is required (C38,
-C47); stage 2 is the next container, opened when its work starts.
+C47); stage 2 opened on 2026-11-26 ([`../../stage2/design/choices.md`](../../stage2/design/choices.md) · C8).
