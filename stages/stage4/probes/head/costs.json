@@ -1,0 +1,76 @@
+{
+  "method": "plan.md \u00b7 T1.3; choices.md \u00b7 C2, C3, C4",
+  "hyperframes": "0.9.94",
+  "workers": 1,
+  "note": "spf = CLI 'rendered in' elapsed / frames (capture + per-chunk browser start, no render-lock queue wait). wall_spf = Measure-Command wall clock / frames; this pass shared the account's one-at-a-time render lock with a concurrent session, so wall figures include queue wait and are reported as read. Each span is 3.000 s at 30 fps = 90 frames.",
+  "runs": [
+    {
+      "id": "head-treadmill",
+      "line": "T1.1",
+      "label": "ring of 108 stand-in slabs streaming radially past the fixed opening",
+      "quality": "draft",
+      "span": [
+        0,
+        3
+      ],
+      "frames": 90,
+      "run": "a",
+      "workers": 1,
+      "cli_wall_s": 64.5,
+      "spf": 0.7167,
+      "wall_s": 106.09,
+      "wall_spf": 1.1788
+    },
+    {
+      "id": "head-ink",
+      "line": "T1.2",
+      "label": "ink line revealing by arc length on a rotating, drifting box, crude camera push and drift",
+      "quality": "draft",
+      "span": [
+        3,
+        6
+      ],
+      "frames": 90,
+      "run": "a",
+      "workers": 1,
+      "cli_wall_s": 57.4,
+      "spf": 0.6378,
+      "wall_s": 259.84,
+      "wall_spf": 2.8871
+    },
+    {
+      "id": "head-treadmill",
+      "line": "T1.1",
+      "label": "ring of 108 stand-in slabs streaming radially past the fixed opening",
+      "quality": "delivery",
+      "span": [
+        0,
+        3
+      ],
+      "frames": 90,
+      "run": "a",
+      "workers": 1,
+      "cli_wall_s": 67.7,
+      "spf": 0.7522,
+      "wall_s": 134.32,
+      "wall_spf": 1.4925
+    },
+    {
+      "id": "head-ink",
+      "line": "T1.2",
+      "label": "ink line revealing by arc length on a rotating, drifting box, crude camera push and drift",
+      "quality": "delivery",
+      "span": [
+        3,
+        6
+      ],
+      "frames": 90,
+      "run": "a",
+      "workers": 1,
+      "cli_wall_s": 84.8,
+      "spf": 0.9422,
+      "wall_s": 252.86,
+      "wall_spf": 2.8096
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  Stage 4 probe · slot 6, Transformer's dome (T2.1–T2.3).
+
+  One composition, 1080 × 1920, 30 fps, 3.7333 s — the node's own window, f496–608, mapped to local
+  time 0.000–3.7333 s. One object: the film's own Transformer assembly (`film/devices/transformer.js`),
+  placed in the station's frame as the world layer places it, against the film's own sky. What the
+  device does across the window is its `play(since)`: the outline stands on the first frame, the shell
+  weaves in line by line, the title lies under the dome, and at the leave the assembly breaks into
+  vertical streaks and sinks. The slot's camera is its own pose (`film/systems/s06-pose.js`): an
+  ease-out near-hold while the shell weaves, then the rise past the dome and the look down. The device
+  carries no state between frames.
+
+  A probe is served with its own folder as the project root, which is why the copies sit under
+  `film/` and `assets/` here: the film's modules import one another from the server's root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 4 probe · slot 6 Transformer</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Film Latin";
+        src: url("/assets/fonts/film-latin.woff2") format("woff2");
+        font-display: block;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05060e;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s06"
+      data-start="0"
+      data-duration="3.7333"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="sky" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      <canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    </div>
+
+    <script type="module">
+      import * as THREE from "/assets/lib/three.module.js";
+
+      import { FILM, NODES } from "/film/timing.js";
+      import { changeAt } from "/film/systems/change.js";
+      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+      import { drawSky, makeSky } from "/film/systems/void.js";
+      import { makeMaterials } from "/film/systems/materials.js";
+      import { makeProbePose } from "/film/systems/s06-pose.js";
+      import { makeTransformer } from "/film/devices/transformer.js";
+
+      const node = NODES.find((n) => n.id === "s06");
+      const tNode0 = node.f0 / FILM.fps;
+      const DURATION = (node.f1 - node.f0) / FILM.fps;
+
+      const rig = makeCameraSystem(THREE);
+      // The slot's own pose replaces the rig's stand-in; the sky wraps the same probe pose so the
+      // stars move with the real camera (stage4/T2.2).
+      const probe = makeProbePose(THREE, node, DURATION);
+      const sky = makeSky({
+        ...rig,
+        poseAt: probe.poseAt,
+        projectorAt: probe.projectorAt,
+        moveAt: probe.moveAt,
+      });
+
+      const skyCtx = document.getElementById("sky").getContext("2d");
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: false,
+        alpha: true,
+      });
+      renderer.setPixelRatio(1);
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setClearColor(0x05060e, 0);
+
+      const camera = makeCamera(THREE);
+      const world = new THREE.Scene();
+
+      const materials = makeMaterials(THREE);
+      const device = makeTransformer(THREE, materials);
+      // The station frame is the rig's stand-in at arrival; the device parks on a point of its
+      // dome's right surface, facing as that frame does.
+      const frame = rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
+      device.object.quaternion.setFromRotationMatrix(frame.basis);
+      device.object.position
+        .copy(frame.origin)
+        .sub(device.park.clone().applyQuaternion(device.object.quaternion))
+        .add(device.offset.clone().applyQuaternion(device.object.quaternion));
+      world.add(device.object);
+
+      // The film's face is loaded once before the title texture is baked, so the ink is set in it.
+      await document.fonts.ready;
+      device.drawTitle();
+
+      function renderAt(t) {
+        const tFilm = tNode0 + t;
+        const since = changeAt(node, tFilm).since;
+
+        probe.applyPose(camera, probe.poseAt(tFilm));
+        // The probe carries no beam head: keep its spill off the solids.
+        materials.head.value.set(0, 0, -1000);
+        device.play(since);
+
+        renderer.render(world, camera);
+        drawSky(skyCtx, sky, tFilm);
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s06"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

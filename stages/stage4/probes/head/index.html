@@ -1,0 +1,207 @@
+<!doctype html>
+<!--
+  Stage 4 probe · the head (T1): the act's two hardest mechanisms tried on crude
+  stand-in content before the five slots.
+
+  One composition, 1080 × 1920, 30 fps, 6.000 s. Two beats, each a closed form of
+  absolute time:
+
+    treadmill  0.000–3.000 s  T1.1: a ring of crude slabs streams radially outward
+                               past a fixed opening at the centre. The station pose is
+                               held at the s09 hold; the opening stays at the frame's
+                               centre while the instances travel.
+    ink        3.000–6.000 s  T1.2: a line laid onto a rotating, drifting box while
+                               the camera makes a crude push and drift. The ink is a
+                               3D line in the box's local frame, revealed by arc
+                               length, so it stays on the object through the move.
+
+  Stand-in content only: box slabs and one panel box, on the film's void sky and a
+  copy of the film's rig. No HUD, no beam head (the probe draws its own ink), no
+  fade, wipe or dissolve. Every frame is drawn from its time alone through the
+  hf-seek path; the timeline only declares the duration. The film modules under
+  `film/` are byte copies of the committed blob. A probe is served with its own
+  folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 4 probe · the head</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        color: #acb1bb;
+        font: 22px monospace;
+        white-space: pre;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-head"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="sky" width="1080" height="1920"></canvas>
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import "/film/systems/tokens.js";
+      import { FILM, NODES } from "/film/timing.js";
+      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+      import { makeMaterials } from "/film/systems/materials.js";
+      import { drawSky, makeSky } from "/film/systems/void.js";
+      import { makeStandRing } from "/film/devices/stand-ring.js";
+      import { makeStandWeave } from "/film/devices/stand-weave.js";
+
+      const DURATION = 6;
+      const BEAT_B = 3; // s: where the ink beat opens
+      const node9 = NODES.find((n) => n.id === "s09");
+      const node6 = NODES.find((n) => n.id === "s06");
+      // The held framings the rig poses from: s09 hold frame 880, s06 hold frame 522.
+      const T9 = 880 / FILM.fps;
+      const T6 = 522 / FILM.fps;
+      const ease = (p) => {
+        const u = Math.min(Math.max(p, 0), 1);
+        return u * u * (3 - 2 * u);
+      };
+
+      const skyCtx = document.getElementById("sky").getContext("2d");
+      const readout = document.getElementById("readout");
+      // Tuning only. The delivered frame carries no copy: the readout block stays
+      // hidden and the numbers go to the console. Flip to true to tune on screen.
+      const DEBUG_READOUT = false;
+      readout.style.display = DEBUG_READOUT ? "block" : "none";
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = makeCamera(THREE);
+      const rig = makeCameraSystem(THREE);
+      const sky = makeSky(rig);
+
+      const materials = makeMaterials(THREE);
+      // The probe carries no beam head: keep its spill off the solids.
+      materials.head.value.set(0, 0, -1000);
+
+      // The two stands, set in the station's frame as the world layer places a device.
+      const ring = makeStandRing(THREE, materials);
+      const frame9 = rig.stationFrameAt(T9);
+      const pose9 = rig.poseAt(T9);
+      ring.object.quaternion.setFromRotationMatrix(frame9.basis);
+      // The ring is symmetric: its opening sits on the camera's aim, the frame's centre.
+      ring.object.position.copy(pose9.target);
+      scene.add(ring.object);
+
+      const weave = makeStandWeave(THREE, materials);
+      const frame6 = rig.stationFrameAt(T6);
+      weave.object.quaternion.setFromRotationMatrix(frame6.basis);
+      weave.object.position
+        .copy(frame6.origin)
+        .sub(weave.park.clone().applyQuaternion(weave.object.quaternion));
+      scene.add(weave.object);
+
+      // A world point to the canvas through the camera's actual matrices.
+      const _v = new THREE.Vector3();
+      function project(world) {
+        _v.copy(world).applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix);
+        return {
+          x: ((_v.x + 1) / 2) * FILM.width,
+          y: ((1 - _v.y) / 2) * FILM.height,
+          front: _v.z < -camera.near,
+        };
+      }
+
+      function renderAt(t) {
+        const beatA = t < BEAT_B;
+        ring.object.visible = beatA;
+        weave.object.visible = !beatA;
+
+        if (beatA) {
+          // T1.1: locked hold on the s09 framing; the slabs stream, the opening stays.
+          rig.applyPose(camera, rig.poseAt(T9));
+          ring.play(t * FILM.fps);
+          renderer.render(scene, camera);
+          drawSky(skyCtx, sky, T9);
+
+          const opening = project(pose9.target);
+          const lineA = `probe-head · treadmill · t=${t.toFixed(3)} · opening centre (${opening.x.toFixed(1)}, ${opening.y.toFixed(1)}) px`;
+          if (DEBUG_READOUT) readout.textContent = lineA; else console.log(lineA);
+        } else {
+          // T1.2: base s06 hold pose, then the probe's own crude push and drift. One
+          // writer of the camera's transform: the pose is built here and handed to
+          // rig.applyPose.
+          const sec = t - BEAT_B;
+          const u = ease(sec / (DURATION - BEAT_B));
+          const base = rig.poseAt(T6);
+          const target = base.target.clone().add(new THREE.Vector3(0.4 * u, 0.25 * u, 0));
+          const view = base.position.clone().sub(base.target);
+          const zoom = 1 + 0.12 * u;
+          rig.applyPose(camera, {
+            position: target.clone().addScaledVector(view, 1 / zoom),
+            target,
+            up: base.up,
+          });
+          weave.play(sec * FILM.fps);
+          renderer.render(scene, camera);
+          drawSky(skyCtx, sky, T6);
+
+          const endWorld = weave.box.localToWorld(weave.inkEndLocal.clone());
+          const anchorWorld = new THREE.Vector3();
+          weave.anchor.getWorldPosition(anchorWorld);
+          const end = project(endWorld);
+          const anchor = project(anchorWorld);
+          const residual = Math.hypot(end.x - anchor.x, end.y - anchor.y);
+          const lineB = `probe-head · ink · t=${t.toFixed(3)} · ink end (${end.x.toFixed(1)}, ${end.y.toFixed(1)}) · anchor (${anchor.x.toFixed(1)}, ${anchor.y.toFixed(1)}) · residual ${residual.toFixed(2)} px`;
+          if (DEBUG_READOUT) readout.textContent = lineB; else console.log(lineB);
+        }
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-head"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

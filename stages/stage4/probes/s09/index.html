@@ -1,0 +1,129 @@
+<!doctype html>
+<!--
+  Stage 4 probe · slot 9, Aurora's ring of racks (T5.1–T5.3).
+
+  One composition, 1080 × 1920, 30 fps, 4.2667 s — the node's own window, f848–976, mapped to
+  local time 0.000–4.2667 s. One object: the ring of rack slabs around an unresolved dust core
+  (`film/devices/racks.js`), placed in the station's frame as the world layer places it, against the
+  film's own sky. What the device does across the window is its `play(since)`: the racks ride the
+  inferred treadmill outward past the fixed opening at the centre while the ring holds still; at
+  the leave the tunnel is flung off as a streaked mass and the window goes dark. The pose is the
+  slot's own locked station pose (`film/systems/s09-pose.js`) — no travel, no roll change, zoom 1.0;
+  the device carries no state between frames. The probe draws no HUD and no beam head.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 4 probe · slot 9 Aurora racks</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s09"
+      data-start="0"
+      data-duration="4.2667"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+      data-layout-allow-overflow
+    >
+      <canvas id="sky" width="1080" height="1920"></canvas>
+      <canvas id="world" width="1080" height="1920"></canvas>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import "/film/systems/tokens.js";
+      import { FILM, NODES } from "/film/timing.js";
+      import { changeAt } from "/film/systems/change.js";
+      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+      import { makeMaterials } from "/film/systems/materials.js";
+      import { drawSky, makeSky } from "/film/systems/void.js";
+      import { makeRacks } from "/film/devices/racks.js";
+      import { makeProbePose } from "/film/systems/s09-pose.js";
+
+      const node = NODES.find((n) => n.id === "s09");
+      const tNode0 = node.f0 / FILM.fps;
+      const DURATION = (node.f1 - node.f0) / FILM.fps;
+
+      const rig = makeCameraSystem(THREE);
+      // The slot's own locked pose replaces the rig's stand-in; the sky wraps the same probe pose
+      // so the stars read through the held framing (stage4/T5.2).
+      const probe = makeProbePose(THREE, node, DURATION);
+      const sky = makeSky({
+        ...rig,
+        poseAt: probe.poseAt,
+        projectorAt: probe.projectorAt,
+        moveAt: probe.moveAt,
+        stationFrameAt: probe.stationFrameAt,
+      });
+
+      const skyCtx = document.getElementById("sky").getContext("2d");
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = makeCamera(THREE);
+
+      // The device, set so its opening stands on the camera's aim (the frame's centre), facing as
+      // the station's frame does — the world layer's own placement (film/layers/world.html).
+      const materials = makeMaterials(THREE);
+      const { object, park, play } = makeRacks(THREE, materials);
+      const frame = probe.stationFrameAt();
+      object.quaternion.setFromRotationMatrix(frame.basis);
+      object.position.copy(frame.origin).sub(park.clone().applyQuaternion(object.quaternion));
+      scene.add(object);
+
+      function renderAt(t) {
+        const tFilm = tNode0 + t;
+        const since = changeAt(node, tFilm).since;
+        probe.applyPose(camera, probe.poseAt());
+        // The probe carries no beam head: keep its spill off the solids.
+        materials.head.value.set(0, 0, -1000);
+        play(since);
+        renderer.render(scene, camera);
+        drawSky(skyCtx, sky, tFilm);
+        // Probe diagnostics go to the console; the film frame carries no debug text.
+        console.log(`probe-s09 t=${t.toFixed(3)} since=${since.toFixed(1)}`);
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s09"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

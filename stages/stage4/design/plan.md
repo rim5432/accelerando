@@ -119,7 +119,9 @@ sound events — wait for the batch that mounts each slot, and are rows of
 - **T1.4** The seek test. **Comes to:** a frame sought alone equals the same frame sought after
   its neighbours; the channel difference is stated, not assumed (`stage0/K2`).
 
-**Status.** Under way — the probe is being run; its row is not yet written (`K1`).
+**Status.** Under way — `L1` stands: both mechanisms run, and are priced (`T1.3`) and the seek test
+answers (`T1.4`). The report that turns those numbers into the head's decisions is not yet written;
+the faults the stands show are the probe's, by design.
 
 ### T2 · Slot 6 · Transformer
 
@@ -138,7 +140,10 @@ sound events — wait for the batch that mounts each slot, and are rows of
   reads the weave; the leave is a smear and then dark (`K8`); no fade, no per-window visibility
   toggle (`K13`).
 
-**Status.** Under way — the probe, the segment and the stills are being built; no row yet.
+**Status.** Under way — `L2` stands for the first run: the segment and the stills are made, and the
+frame counts and speeds are measured. The late phase is wrong — the dome sinks to f557 and stands
+large and centred again at f580 — and the hold's extent and the title plane are short of the slot's
+page; both are under repair at the slot itself.
 
 ### T3 · Slot 7 · GPT-3
 
@@ -155,7 +160,10 @@ sound events — wait for the batch that mounts each slot, and are rows of
   to:** 1080 × 1920, 30 fps, every frame of f608–720; the hold still, blurred, reads *scale*; the
   exit is a smear and then dark (`K8`).
 
-**Status.** Under way — the probe, the 112-frame segment and the stills are run; its row is not yet written.
+**Status.** Under way — `L3` stands for the first run: 112 frames rendered, the pose and extent
+measured, the seek answered. Two faults are under repair: the crown's rise is not monotone (it
+climbs to the top by f656, drops back at f668, climbs again), and the stills carry the probe's
+readout.
 
 ### T4 · Slot 8 · ChatGPT
 
@@ -172,7 +180,10 @@ sound events — wait for the batch that mounts each slot, and are rows of
   to:** 1080 × 1920, 30 fps, every frame of f720–848; the hold still, blurred, reads *type*; the
   panel drops out the bottom and the frame goes dark (`K8`).
 
-**Status.** Under way — the probe, the segment and the stills are being built; no row yet.
+**Status.** Under way — `L4` stands for the first run: the segment, the stills and the typed
+question's timing are measured, the poses at the block's. The panel's hold extent (57.5 %W ×
+64.7 %H, clear of the frame's bottom, against the ledger's 81.2 %W band) is `T4.1`'s own line and is
+being re-scaled.
 
 ### T5 · Slot 9 · Aurora
 
@@ -189,7 +200,9 @@ sound events — wait for the batch that mounts each slot, and are rows of
   to:** 1080 × 1920, 30 fps, every frame of f848–976; the hold still, blurred, reads *wire*; the
   exit is the tunnel flung off as a streaked mass, then dark (`K8`).
 
-**Status.** Under way — the probe, the segment and the stills are being built; no row yet.
+**Status.** Under way — `L5` stands for the rebuilt run: the wall reads as an interior, the extent,
+the core's drift and the treadmill's speed are measured, the seek answers. The treadmill stays the
+inferred reading the ledger names, and the delivery price is `T1.3`'s to settle.
 
 ### T6 · Slot 10 · AlphaFold
 
@@ -205,7 +218,7 @@ sound events — wait for the batch that mounts each slot, and are rows of
   to:** 1080 × 1920, 30 fps, every frame of f976–1120; the fold stills at three states; the tangle
   drops lower-left and the frame goes dark (`K8`).
 
-**Status.** Under way — the probe is being built; no row yet.
+**Status.** Under way — the probe's index stands and no segment is rendered; no row yet.
 
 ## The act's nodes
 

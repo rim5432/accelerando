@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+  Stage 4 probe · Slot 8 · ChatGPT, 2022.11 — the typed panel (T4.1–T4.3).
+
+  One composition, 1080 × 1920, 30 fps, 128 frames (window f720–848; local t = (f − 720)/30,
+  4.2667 s). The film's own rig, copied byte for byte from the committed blob: the sky, the camera
+  pose, the materials and the clock. The set is one dark rounded panel in the station band — the
+  film's first flat interface — with its input bar, the send place and the question typed into a
+  bubble above the bar, glyph by glyph across the hold. The frontal hold carries the settled push
+  (the row's throw, ×1.07), no roll; at the leave the panel drops out the bottom and the window goes
+  dark. No HUD, no beam head: the park is the point on the device the film will take, recorded not
+  drawn. A probe is served with its own folder as the project root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 4 probe · s08 · ChatGPT panel</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Film Latin";
+        src: url("./assets/fonts/film-latin.woff2") format("woff2");
+        font-display: block;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #06070b;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      #readout {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s08"
+      data-start="0"
+      data-duration="4.2667"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <canvas id="sky" width="1080" height="1920"></canvas>
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="readout"></div>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { FILM, NODES, frameOf } from "/film/timing.js";
+      import { changeAt } from "/film/systems/change.js";
+      import { makeCameraSystem, makeCamera } from "/film/systems/camera.js";
+      import { makeSky, drawSky } from "/film/systems/void.js";
+      import { makePanel } from "/film/devices/panel.js";
+
+      const node = NODES.find((n) => n.id === "s08");
+      const DURATION = (node.f1 - node.f0) / FILM.fps;
+
+      const skyCanvas = document.getElementById("sky");
+      const skyCtx = skyCanvas.getContext("2d");
+      const gl = document.getElementById("gl");
+      const readout = document.getElementById("readout"); // hidden: debug state goes to the console
+
+      const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: false, alpha: true });
+      renderer.setSize(FILM.width, FILM.height, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const rig = makeCameraSystem(THREE);
+      const camera = makeCamera(THREE);
+      const sky = makeSky(rig);
+
+      const panel = makePanel(THREE);
+      scene.add(panel.object);
+
+      // The face is an asset the panel sets type with: load it before the first draw, so no frame
+      // reaches for a system face.
+      await document.fonts.load(`${38}px "Film Latin"`, panel.question);
+
+      function renderAt(t) {
+        // The probe's local clock is the slot's own window: film time begins at the node's first
+        // frame. Every pose is made at the call, so a seek carries no earlier frame's state.
+        const tFilm = node.f0 / FILM.fps + t;
+        const frame = frameOf(tFilm);
+        const since = changeAt(node, tFilm).since;
+
+        const pose = rig.poseAt(tFilm);
+        const move = rig.moveAt(tFilm);
+        rig.applyPose(camera, pose);
+
+        // The sky reads through the same pose.
+        drawSky(skyCtx, sky, tFilm);
+
+        // The station frame places the device once: its origin where the head is, its basis the
+        // picture's own right/up/toward-camera at this instant.
+        const frameStation = rig.stationFrameAt(tFilm);
+        panel.object.quaternion.setFromRotationMatrix(frameStation.basis);
+        panel.object.position
+          .copy(frameStation.origin)
+          .sub(panel.park.clone().applyQuaternion(panel.object.quaternion));
+        panel.play(since);
+
+        renderer.setRenderTarget(null);
+        renderer.setClearColor(0x000000, 0);
+        renderer.clear(true, true, true);
+        renderer.render(scene, camera);
+
+        readout.textContent = "";
+        console.log(
+          `probe-s08 · ${move.kind} · t=${t.toFixed(3)} · film f${frame} · ` +
+            `zoom ×${move.zoom.toFixed(2)} · since ${since.toFixed(1)} · ` +
+            `glyphs ${panel.object.glyphs} · visible ${panel.object.visible}`,
+        );
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s08"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>
