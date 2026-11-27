@@ -38,6 +38,7 @@
 
 > **The one question.** Does the grammar hold?
 
+Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
 Stations: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Measured ledger:

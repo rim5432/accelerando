@@ -8,6 +8,7 @@
 
 > **The one question.** What is our film, and why?
 
+Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Aesthetic arc: [`aesthetic.md`](aesthetic.md). Content register: [`content.md`](content.md).
 Set: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Results:
