@@ -7,4 +7,8 @@
 export const NOTES = {
   // The Perceptron at its second swing: the line settles, goes green, and the machine says it.
   s02: { text: "Got it.", from: 204, to: 220 },
+  // The board at the win (stage2/C87): the machine's ring opens on e7, the rook takes the queen, and
+  // the game's own result stands under the copy — the notation a scoresheet writes when White wins,
+  // not a sentence: the subtitle already says the match, and this is the game.
+  s03: { text: "1–0", from: 292, to: 304 },
 };

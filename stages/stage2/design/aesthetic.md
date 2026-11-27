@@ -192,7 +192,8 @@ near rank leaving the bottom and the far rim rising clear of the HUD's sky — s
 camera taken into the play, the only thing growing being the rings and the pieces between them
 ([`choices.md`](choices.md) · C84). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
-[`camera.md`](camera.md) · Slot 3.
+[`camera.md`](camera.md) · Slot 3. At the frame the queen falls, the game's own result stands under
+the copy — **1–0**, in the machine's colour, in and out in twelve frames ([`choices.md`](choices.md) · C87).
 
 **The expression.** The imagery makes the board a map; the animation makes the win a move — the
 machine's move marked in white, the champion's answer in grey on the very square the first move
