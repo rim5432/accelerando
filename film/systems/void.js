@@ -225,8 +225,12 @@ export function drawSky(ctx, sky, t) {
           const z = xyz[i + 2];
           if (xyz[i + 3] >= share || x < x0 || x > x1 || y < y0 || y > y1) continue;
           if (!now(x, y, z, b).front) continue;
-          if (was && was(x, y, z, a).front && Math.hypot(b.x - a.x, b.y - a.y) >= width)
-            rain.push(a.x, a.y, b.x, b.y);
+          const trail = was && was(x, y, z, a).front ? Math.hypot(b.x - a.x, b.y - a.y) : 0;
+          // A trail is its dot's light along its length, so a frame of trails carries that many
+          // times a hold's: as trails lengthen the share of them falls with the square root of the
+          // stretch, and a dash is a few bright streaks on the void, not a white one (stage2/C81).
+          if (xyz[i + 3] * Math.sqrt(Math.max(1, trail / width)) >= share) continue;
+          if (trail >= width) rain.push(a.x, a.y, b.x, b.y);
           else {
             ctx.moveTo(b.x + width / 2, b.y);
             ctx.arc(b.x, b.y, width / 2, 0, 2 * Math.PI);
@@ -272,6 +276,7 @@ export function drawSky(ctx, sky, t) {
     if (!now(star.x, star.y, star.z, b).front) continue;
     ctx.globalAlpha = star.alpha;
     const moved = was && was(star.x, star.y, star.z, a).front && Math.hypot(b.x - a.x, b.y - a.y);
+    if (star.keep * Math.sqrt(Math.max(1, moved / star.r)) >= share) continue;
     if (!moved) {
       ctx.drawImage(sky.sprite, b.x - star.r, b.y - star.r, 2 * star.r, 2 * star.r);
       continue;
