@@ -178,8 +178,11 @@ test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway
   across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 4. **Comes to:** the cat is
   seen sliced to the bars, and the device performs *classify* on the strip.
 
-**Status.** Under way — the set (T2.1) and the camera (T2.2) are built (`runtime/log.md` · L2, L4);
-the beam, the copy check and the effects run next.
+**Status.** Done — the set (T2.1), the camera (T2.2), the effects (T2.5) and the strip that reads
+them (T2.2, L8) are built and measured (`runtime/log.md` · L2, L4, L6, L8); the verify (T2.6) is
+signed off in L6/L8. The beam (T2.3) and the copy (T2.4) are named against their rows in that same
+read — the glow's park and emission come from the device's station and the head's lit centre, and
+the HUD's strings carry the table's line verbatim — with the film's own render to confirm them.
 
 ### T3 · Slot 5 · AlphaGo
 
