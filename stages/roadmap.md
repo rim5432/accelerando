@@ -382,14 +382,14 @@ C61): one film has one writer, so the overlap is a row of kind *system* in an op
 `choices.md`, naming the boundary between the stages' files, and a row taken from a stage that is
 still open is its draft until that stage confirms it at its close.
 
-1. **Open.** What it takes from the stages before stands, as above. Take up the stage's `design/` as it stood
-   while the stage was not open: correct the object and the *Done means* of its `plan.md` where the
-   stages before showed them wrong, and cut its tasks to lines from what those stages handed on;
-   confirm, change or drop each row of its `choices.md`; confirm its rows in force — those handed
-   on, cited as `stage0/K3`, and its own — and add any row it needs before it builds, each with its
-   row in `rationale.md`. Take up every debt whose payer this stage is: the plan carries a line for
-   each, naming the row that opened it. Its snapshot script is the stage before's, copied unchanged into its
-   `snapshots/`: it finds its stage from its own place.
+1. **Open.** What it takes from the stages before stands, as above. Take up the stage's `design/`
+   as it stood while the stage was not open: correct the object and the *Done means* of its
+   `plan.md` where the stages before showed them wrong, and cut its tasks to lines from what
+   those stages handed on; confirm, change or drop each row of its `choices.md`; confirm its rows
+   in force — those handed on, cited as `stage0/K3`, and its own — and add any row it needs before
+   it builds, each with its row in `rationale.md`. Take up every debt whose payer this stage is:
+   the plan carries a line for each, naming the row that opened it. Its snapshot script is the
+   stage before's, copied unchanged into its `snapshots/`: it finds its stage from its own place.
 2. **Work.** One line at a time. A line is finished when its frames have been looked at, `npm run
    check` is clean if code changed, and its result is a row in `log.md`. A measurement is not shown
    to the person as a question: the tools carry the numbers, and a review shows a composed
