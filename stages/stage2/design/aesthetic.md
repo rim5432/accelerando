@@ -186,10 +186,11 @@ f5, the pawn that takes it, the rook that takes the queen ([`choices.md`](choice
 opening on a square and a grey ring answering for the champion; a map, a terrain, a stage — not a
 collector's table. Each ring sits on a bloom of paper light that opens with it and goes with it, so
 a move leaves the square it lands on lit ([`choices.md`](choices.md) · C74). The camera is the
-second half of that stage: it lands on the board and then travels it — 38 % of the frame's width
-across the near rank over thirty frames while the magnification keeps growing, the board's rim
-arriving at the end — so the hold is a camera taken along a board and not a board looked at
-([`choices.md`](choices.md) · C81). The set's
+second half of that stage: it lands on the board and then goes in — the magnification grows by
+half again over thirty frames while the aim settles on the two squares the moves land on, the
+near rank leaving the bottom and the far rim rising clear of the HUD's sky — so the hold is a
+camera taken into the play, the only thing growing being the rings and the pieces between them
+([`choices.md`](choices.md) · C84). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
 [`camera.md`](camera.md) · Slot 3.
 
@@ -211,13 +212,13 @@ diagram without it; the rings say *a move* only to someone who knows what a move
 
 **Where it fails.** Without the wood, the board can read as a diagram, not a game — the tokens'
 height and the camera's stand are what keep it a game; the ring can be missed if it is too thin; the
-push can read as a product shot if the slide is too fast. A checkerboard diagram, tokens and a ring
+push can read as a product shot if the dolly outruns the moves. A checkerboard diagram, tokens and a ring
 decoration, with the win only in the copy, fails the same check: the moves must be seen
 ([`plan.md`](plan.md) · T12.2).
 
 **The sound.** The same open fifth is under the board; the hand-off from slot 2 does not change the
 chord. The title decodes ahead of the arrival; the arrival lands on the accent
-and the doubled click. The crash, the push, the slide and the moves have no sound of their own; the
+and the doubled click. The crash, the push and the moves have no sound of their own; the
 score is in the copy, not in the harmony. The same chord across the machine's win is the withheld
 judgment: the open fifth has no third, so it cannot say triumph or tragedy. The resonance is the
 continuity: the same low room, the same click, the accent at the new arrival. The board is larger than
@@ -244,7 +245,11 @@ the crash lands, whether the line's swings read as corrections and whether the t
 game is their reading, the questions the gate leaves ([`gate-index.md`](../runtime/gate-index.md)).
 The bed is stage 9's ([`../../stage1/design/choices.md`](../../stage1/design/choices.md) · C41); the
 temp track is the proof of the means, not the sound, and the three ways it can fail are named in *The
-bed*. Whether the two nodes, seen in order, still read as one batch of lit solids is not a claim this
+bed*. A pilot for the two holds' own sounds — the devices' beats and the head's dash — stands at
+[`../../stage9/work/sound-lab/README.md`](../../stage9/work/sound-lab/README.md), as stage 9's work
+bench; this page's *The sound* is unchanged until that stage opens and the change is a row.
+
+Whether the two nodes, seen in order, still read as one batch of lit solids is not a claim this
 page can make: it is what the gate is for.
 
 ## Sources
