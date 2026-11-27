@@ -44,6 +44,12 @@ The rows the stages before handed on are cited as `stage0/K1`; the rest are this
 | K6 | White is spent only at the gates | The share of pixels above white in the act's frames rises past a half only inside the gates' windows |
 | K7 | The fall into black is a dive and not a fade | A strip across the fall: motion to the last lit frame, then black |
 | K8 | Every moving thing in the act is a closed form of time: no particle and no block carries state from the frame before | The seek test on the cloud and on the fly-through |
+| K13 | Each slot's set stands from the first frame of its window: no empty lead-in, no fade-up of the station | A still at each node's arrival change frame shows the set present; the set's own row in [`space.md`](space.md) names what is there |
+| K14 | The camera holds while the device works; a move is named only where the set's affordance entails it | Each slot's row in [`camera.md`](camera.md) names the affordance under *Why this move*; no move appears whose set affords none |
+| K15 | One named move per node, inside the grammar's band; roll appears only where the camera row names it; in-node zoom stays within the act's grammar | The camera line per node read against [`camera.md`](camera.md); the zoom term against the node's state |
+| K16 | No cut inside a node; slot 18's four states hand off along one continuity, one beam line and one head through them | A strip across slot 18 shows equation, cloud, orb and terrain without a cut between states |
+| K17 | The two anchors hold: the HUD fixed; the head parks on the device and re-aims by an edge | A strip per node; the head_runs park table; the HUD's fields carry no transform |
+| K18 | Evidence precedes camera: a slot's camera row follows a complete ledger row; an unresolved slot admits no camera choice | Each row of [`evidence.md`](evidence.md) is `designed · complete` before its camera task in [`plan.md`](plan.md) is taken |
 
 ## Hands on
 
@@ -51,7 +57,7 @@ _Drafted with the design; confirmed, corrected or added to as the stage closes._
 
 | ID | Constraint | Check |
 |---|---|---|
-| K9 | The mechanisms first built in this act are systems, each owned by one task and named with its path in the log: wireframe solids whose topology changes; particles that build; a sphere that becomes a ring and an island; the voxel world with its lattice, its sky and its dawn, built first by the head probe, its T1.1; the fly-through camera; an exposure on one object; a whip with a roll; a dive into black; a white-out of the whole frame; a day reel; terrain that rises | A later node that rebuilds one of them is a change to this row |
+| K9 | The mechanisms first built in this act are systems, each owned by one task and named with its path in the log: a wireframe body whose parts assemble along a frame (slot 13); a particle cloud of candidates condensing onto one site, with the landing ring (slot 14); the voxel world with its lattice, its sky and its dawn, built first by the head probe, its T1.1 (slot 15); the closed-form fly-through camera (slot 15); a white-out of the whole frame (slot 16); a whip with a roll into black (slot 17); the typed equation → particle cloud → orb → terrain hand-off, one beam line and one head through four states (slot 18); terrain that rises (slot 18) | A later node that rebuilds one of them is a change to this row |
 | K10 | The voxel world is one system. The frame's opening, its island and its landing use it, and build none | No task of [`stage6`](../../stage6/design/plan.md) builds terrain |
 | K11 | The act's nodes play from the act's entry to its exit, each joined to the one before it | The act watched at speed, against the temp track |
 | K12 | The look of this act's nodes is read from [`aesthetic.md`](aesthetic.md), one section per slot: a build that sets an object, a material, a camera number, a light or a copy the page does not name is a row of `choices.md` | The still of each node's hold is set beside the page's *The imagery* and *The camera language* at the gate; no object, material, camera or copy in a frame lacks its slot's section |
