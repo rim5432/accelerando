@@ -35,14 +35,33 @@ do its own files at the root: `STORYBOARD.md`, `frame.md`, `BRIEF.md`. Then:
 
 The rebuild track advances in stages, in the order of
 [`stages/`](../stages/roadmap.md). The stages that are open have their `plan.md` say what is in
-progress. What an
-earlier stage handed on is in that stage's `constraints.md`; a later stage that changes it writes
-the change in its own `choices.md` and its reason in its `rationale.md`. A stage's `aesthetic.md`
-reads the look and expression and decides nothing; its `content.md` registers the state of the
-content and decides nothing; neither carries a decision, a binding or a reason. A stage says what is
-built, when and under which constraints; a guide says how to do one kind of task. A task in a
-content stage's plan names the guide it follows. The stage records are answerable for the quality
-of the build; the design files at the root, for the film's design.
+progress. Each stage writes two kinds of page, and the difference between them is what keeps a
+moving build readable.
+
+**Its records** — `plan.md`, `constraints.md`, `choices.md`, `rationale.md` and `runtime/log.md`.
+They carry what the stage intends, what binds it, what it decided and why, and what a run produced.
+A decision, a binding or a reason lives in them and nowhere else. A `K` row is a constraint on the
+build and on the record, stated as a command, a path and its check; it may say where a value lives,
+and it does not decide the look or explain the expression. What an earlier stage handed on
+is in that stage's `constraints.md`; a later stage that changes it writes the change in its own
+`choices.md` and its reason in its `rationale.md`.
+
+**Its design pages** — `space.md`, `camera.md`, `evidence.md`, `aesthetic.md` and `content.md`,
+where the stage carries them. They read the set, the camera, the proof against the original, the
+expression, and the state of the content. They are not records and decide nothing: a decision a
+page names is a row of `choices.md`, a thing it needs true is a row of `constraints.md`, and a
+reason is a row of `rationale.md`. The explanatory pages are admitted by the plan's *Design pages*
+table — each page, the tasks that read it and the `C`/`K` rows that admit and bind it, and the page
+names the same back ([`stage1`](../stages/stage1/design/constraints.md) · K17, K18); a page no plan
+line reaches is an orphan. The content register is a page of state, not of explanation: it is
+reached from the plan's header, by the row that admits it (`stage1` · C52). `choices.md` records the
+decision that put a page there, and `rationale.md` cites it for the reading behind a choice, by
+link; no other record restates what the page says. A page is a reading, not a result: a stage that
+is not open carries its pages written, not yet read by a build.
+
+A stage says what is built, when and under which constraints; a guide says how to do one kind of
+task. A task in a content stage's plan names the guide it follows. The stage records are answerable
+for the quality of the build; the design files at the root, for the film's design.
 
 ## Guides — by task
 
@@ -92,6 +111,11 @@ files.
 - **The beam** — the thin line with a red head that points at each device, draws it, and travels
   between devices in place of a cut.
 - **The baseline** — what the original does in the place a task is about.
+- **A record** — `plan.md`, `constraints.md`, `choices.md`, `rationale.md` or `runtime/log.md`: what
+  the stage intends, binds, decides or measured. A decision, a binding and a reason live here.
+- **A design page** — `space.md`, `camera.md`, `evidence.md`, `aesthetic.md` or `content.md`: a
+  reading carried beside the records, admitted by the plan's *Design pages* table, cited for depth
+  from `rationale.md` by link, and deciding nothing (`stage1` · K17).
 - **Our files** — `BRIEF.md`, `STORYBOARD.md` and `frame.md` at the root, with `compositions/` and
   `assets/`: our film. The three documents are HyperFrames' design files at execution depth: they
   answer to its design requirements, may name the stage and the task that build each part, and
