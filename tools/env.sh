@@ -7,6 +7,16 @@
 # ffmpeg/ffprobe are not on PATH; they live in ffbin.
 export PATH="/c/Users/35247/AppData/Local/ffbin:$PATH"
 
+# C: is small. Every render copies the whole project into %TEMP%, and a failed one leaves
+# its hf-render-span-* folder behind. Keep transient work on D:. Node on Windows reads
+# TEMP/TMP, not TMPDIR, so set the Windows form as well.
+if [ -d '/d/' ]; then
+  mkdir -p '/d/myhyperframes/tmp'
+  export TEMP='D:\myhyperframes\tmp'
+  export TMP="$TEMP"
+  export TMPDIR='/d/myhyperframes/tmp'
+fi
+
 # No Chrome / chrome-headless-shell exists on this machine. Without this var the
 # CLI tries to download Chrome and hangs when the download host is unreachable.
 # Point it at the installed Edge instead (supported: "a Chrome or Edge").

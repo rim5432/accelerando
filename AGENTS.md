@@ -55,7 +55,7 @@ file names. The reference's own on-screen strings are quoted data.
 | [`reference/`](reference/README.md) | The reference film: capture, measurements, shot script, timeline facts, notes. Evidence. Nothing captured from it ships. |
 | [`agents/guides/`](agents/guides/README.md) | A reading guide per kind of task. Open one when the task matches. |
 | [`agents/seats/`](agents/seats/) | A handbook per area of work. Optional: open one only when about to work in its area. |
-| [`film/`](film/) | The film itself: what the root mounts and what ships — `layers/` (the five compositions), `systems/` (the modules a layer draws from), `devices/` (one module to a node), `timing.js` (the one table), `audio/` once the bed is real. A path the film ships through never carries a stage number. |
+| [`film/`](film/) | The film itself: what the root mounts and what ships — `layers/` (the five compositions), `systems/` (the modules a layer draws from), `devices/` (one module to a node), `timing.js` (the one table), `audio/` — the soundtrack's Csound orchestra now, the bed once it is real. A path the film ships through never carries a stage number. |
 | [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run. Its `design/` may also carry the object pages — `space.md` (the set), `camera.md` (the camera over it) and `evidence.md` (the ledger against the original, one row per node) — and `aesthetic.md` (the expression reading) and `content.md` (the content register): design pages that decide nothing — the records still hold the decisions, the bindings and the reasons, and no page carries another's. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
 | `index.html`, `meta.json`, `assets/` | The root composition, which mounts `film/` in the stack's order; the project's metadata; the media the film and its probes use. `compositions/` is the registry's block path and stays empty unless a block is installed. |
 | `tools/` | What builds and guards, not what a stage owns: the environment helpers, `stage_check.py`, and `clock/` — the table's generator and its two checks. |
@@ -277,6 +277,14 @@ dot-sourcing the helper for your shell — the first lines of [Commands](#comman
 - Python: the one on `PATH` is a sandbox build without OpenCV, which the snapshot sheet needs. The
   helper exports `$env:PY` as the 3.12 install that has it; run `stages/stage0/snapshots/snapshot.py`
   with `& $env:PY`.
+- Disk: `C:` is small — about 7 GB free here — and `%TEMP%` starts on it. A render copies the whole
+  project into a temp folder (2.3 GB for the root), and a failed render leaves its
+  `hf-render-span-*` folder behind. Both helpers put `TEMP`/`TMP` at `D:\myhyperframes\tmp`; keep
+  any other transient file on `D:`, and delete the `hf-render-span-*` folders you leave.
+- The render slot and its cache: `~\.cache\hyperframes` (about 1.1 GB, most of it the Studio
+  history) sits on `C:` and holds `locks/render.lock`, the one slot all renders take. Leave its
+  path alone, or move it for every agent in one step — a cache per session splits the slot, and
+  two renders then starve each other. When `C:` runs low, prune `%TEMP%` first, then the history.
 - The paths themselves live in the two helpers. Change both together.
 
 ## Linting — ALWAYS RUN AFTER CHANGES

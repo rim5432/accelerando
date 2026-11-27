@@ -132,14 +132,14 @@ the default waits, polling a second, and `--no-wait` fails at once (`render_lock
 `HYPERFRAMES_RENDER_LOCK_DIR` shares one slot across accounts. A live pid holds the slot however
 long it lives, hung or not: read the record before calling a render slow, and kill only your own.
 
-**The cost is the whole project, not the span.** The plan copies the project into
-`%TEMP%\hf-render-span-*` — everything but `node_modules`, `.git`, `.cache`, `output`,
-`failures`, `dist`, `.next` and `.turbo` — then compiles the whole film before the span's first
-frame. Measured here on 2026-11-27: the 2.37 GB root, two draft seconds, 331 s, 60 s of it
-capture; `stages/stage2/probes/handoff` (2.2 MB), two seconds, 77 s; three stills, 13.8 s. So a
-sample runs in the stage's probe, where the film is the node's own, with its copies synced from
-`film/` first; the root is rendered for a gate, not for iteration, and a span stays at two or
-three seconds.
+**The cost is the whole project, not the span.** The plan copies the project into the session's
+temp folder — on `D:` here, under `hf-render-span-*` — everything but `node_modules`, `.git`,
+`.cache`, `output`, `failures`, `dist`, `.next` and `.turbo`, then compiles the whole film before
+the span's first frame. Measured here on 2026-11-27: the 2.37 GB root, two draft seconds, 331 s,
+60 s of it capture; `stages/stage2/probes/handoff` (2.2 MB), two seconds, 77 s; three stills,
+13.8 s. So a sample runs in the stage's probe, where the film is the node's own, with its copies
+synced from `film/` first; the root is rendered for a gate, not for iteration, and a span stays
+at two or three seconds.
 
 A sample is not a record. `renders/` is ignored; the log row carries the command, the span and
 the tree it was taken on — `git status` before the render, so a frame that looks wrong can be

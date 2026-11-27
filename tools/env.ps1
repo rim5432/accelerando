@@ -7,6 +7,16 @@
 $ffbin = 'C:\Users\35247\AppData\Local\ffbin'
 if (Test-Path $ffbin) { $env:Path = "$ffbin;$env:Path" }
 
+# C: is small. Every render copies the whole project into %TEMP%, and a failed one leaves
+# its hf-render-span-* folder behind. Keep transient work on D:, and delete what you leave
+# (Get-ChildItem $env:TEMP -Directory -Filter 'hf-render-span-*' | Remove-Item -Recurse).
+$tmp = 'D:\myhyperframes\tmp'
+if (Test-Path 'D:\') {
+  New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+  $env:TEMP = $tmp
+  $env:TMP = $tmp
+}
+
 # No Chrome / chrome-headless-shell exists on this machine. Without this var the
 # CLI tries to download Chrome and hangs when the download host is unreachable.
 # Point it at the installed Edge instead (supported: "a Chrome or Edge").
