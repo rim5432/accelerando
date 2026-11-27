@@ -10,7 +10,7 @@ and [`constraints.md`](constraints.md) (how it is checked). The set each station
 the two rest on are [`evidence.md`](evidence.md). This page decides nothing by itself: a
 decision it names is a row of `choices.md`; C5 admits the page.
 
-Read by [`plan.md`](plan.md) · T1.1, T2.4, T3.4. Admitted by [`choices.md`](choices.md) · C5;
+Read by [`plan.md`](plan.md) · T1.1, T2.6, T3.6. Admitted by [`choices.md`](choices.md) · C5;
 bound by [`constraints.md`](constraints.md) · K12, K20; the reason is
 [`rationale.md`](rationale.md) · C5, K12, K20.
 
@@ -50,7 +50,7 @@ proven first on stand-in content at the head probe, before the batch
 [`plan.md`](plan.md) · T1). The reference's constructed readers are not our audience; this page
 writes no reading for them.
 
-## Slot 4 · AlexNet · 2012 · 10.133–13.333 — T2.4 · C9, C12
+## Slot 4 · AlexNet · 2012 · 10.133–13.333 — T2.6 · C9, C12
 
 **The content.** The slot sits at date 2012.0; its date, window, frame count, span and `u` are
 the clock's row for this slot ([`film/timing.js`](../../../film/timing.js), slot 4). The HUD
@@ -137,7 +137,7 @@ row 4).
 | Warm/cold opposition | Soft warm halftone cat against a cold cube grid (`readings.md` § 4) | Cat and cubes mapped to our palette and material families | [`frame.md`](../../../frame.md) · Palette, Materials; `stage0/K5` |
 | In-world labels | 虎斑猫 / 埃及猫 / 猞猁 beside the bars (`script.md` § 3) | English HUD copy only; no in-world labels in our frame | [`frame.md`](../../../frame.md) · Type; `stage1/C11` |
 | Copy | Subtitle `Neural networks learn to see — the deep learning era begins.` (`nodes.csv` idx 4; `script.md` § 3) | Our subtitle `15.3% top-5 error against 26.2% for classical.` | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 4; `stage1/C11`; `stage1/K13` |
-| Camera | Lift then reverse; star dots fall with the content (`camera.md` § 2 row 3; measured row in [`evidence.md`](evidence.md)) | Lift then the leave counter-state; the path, speeds and zoom settled at the open, inside K11's band | [`camera.md`](camera.md) · Slot 4; [`evidence.md`](evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T2.4 |
+| Camera | Lift then reverse; star dots fall with the content (`camera.md` § 2 row 3; measured row in [`evidence.md`](evidence.md)) | Lift then the leave counter-state; the path, speeds and zoom settled at the open, inside K11's band | [`camera.md`](camera.md) · Slot 4; [`evidence.md`](evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T2.6 |
 | Leave | Photo breaks into upward streaks; cubes rise above (`effects.md` § 4 scene row 3) | Leave streams vertically; cubes and bars ride the leave | [`frame.md`](../../../frame.md) · Motion look, Rain; `constraints.md` · K8 |
 
 Borrowed: the device chain, the warm/cold opposition, the lift-and-leave, the vertical leave.
@@ -166,7 +166,7 @@ lean; this slot takes no named roll
 - Copy on screen differs from the node table's strings, or a figure the source does not state
   appears. Checked against `stage1/K13` and `timing.js`.
 
-## Slot 5 · AlphaGo · 2016 · 13.333–16.533 — T3.4 · C10
+## Slot 5 · AlphaGo · 2016 · 13.333–16.533 — T3.6 · C10
 
 **The content.** The slot sits at date 2016.0; its date, window, frame count, span and `u` are
 the clock's row for this slot (`film/timing.js`, slot 5). The HUD carries `AlphaGo` and the
@@ -245,7 +245,7 @@ claim on screen (STORYBOARD.md · Frame 5 note).
 | Material and altitude | Warm tan board, glossy black and white stones, thick slab edge, wood grain, camera at stone level (`readings.md` § 5; `scenes.md` row 5) | Board and stones matte lit solids, in our palette; no specular; grain per our material family; the altitude is [`camera.md`](camera.md) · Slot 5 | [`frame.md`](../../../frame.md) · Materials 1, Palette; `stage0/K5` |
 | Copy | Subtitle `Beats Lee Sedol 4:1; move 37 stuns the Go world.` (`nodes.csv` idx 5; `script.md` § 4) | Our subtitle `Beats Lee Sedol four to one in Seoul.`; the move is unnamed | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 5; `stage1/C12`; `stage1/K13` |
 | Ring | Ring circles a group, white on the board plane (`effects.md` E15b; `scenes.md` row 5) | Ring blooms from the landed stone and spreads on the constraint's timing | `constraints.md` · K7; `effects.md` E15b; the reference spread is the ledger's reference-side timing |
-| Camera | Drop; hold then slow push; dive with roll; skim; rise (`camera.md` § 2 row 4; measured row and state boundaries in [`evidence.md`](evidence.md)) | The five beats; the path, speeds, zoom and roll settled at the open, inside K11's band | [`camera.md`](camera.md) · Slot 5; [`evidence.md`](evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T3.4 |
+| Camera | Drop; hold then slow push; dive with roll; skim; rise (`camera.md` § 2 row 4; measured row and state boundaries in [`evidence.md`](evidence.md)) | The five beats; the path, speeds, zoom and roll settled at the open, inside K11's band | [`camera.md`](camera.md) · Slot 5; [`evidence.md`](evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T3.6 |
 | Leave | Rain after the rise, tilted along the motion (`camera.md` § 3; `effects.md` E2) | Leave upward through a rise, rain leaning with the motion | [`frame.md`](../../../frame.md) · Motion look, Rain; STORYBOARD.md · Frame 5 joins |
 
 Borrowed: the five-beat camera, the board's warmth and the low altitude, the ring on the board

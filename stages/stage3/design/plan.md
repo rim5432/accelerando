@@ -1,8 +1,12 @@
 # Stage 3 · The first act — Our games, complete across every layer
 
-> Not open. Its design-time files are written: its object, its gate, its order, what it builds
-> under, what its design rests on, and why. Its nodes are the design's. Its tasks are cut when it
-> opens.
+> Open — on the person's instruction of 2026-11-27, "开始推 stage3", given in the conversation
+> ([`choices.md`](choices.md) · C15). Its design-time files are written: its object, its gate, its
+> order, what it builds under, what its design rests on, and why. Its tasks are now cut to lines
+> (below): each line names the file it produces and what it comes to, and each task carries its
+> `Status`. `C1`–`C14` are confirmed as they stand; the design pages of this stage and of stages 4–5
+> were brought onto the committed clock while the stage was opening (`C15`). The head probe (`T1`)
+> stands before the batch (`K1`).
 
 > **The one question.** Does each node stand?
 
@@ -42,7 +46,7 @@ table; no line below restates a value the page owns
 | [`space.md`](space.md) | The two stations: set family, geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the geometry affords | T2.1, T3.1 | C6, C9, C12, C10; K13, K20 |
 | [`camera.md`](camera.md) | Each slot's shot list and path states, the speed, zoom and roll bands, focus, motion blur, anchors, transition out, why the set entails the move, and the camera's own world path (the path-curve block) | T1.1, T2.2, T3.2 | C7, C13, C14, C9, C10; K5, K14, K15, K17, K20, K21 |
 | [`evidence.md`](evidence.md) | The two ledger rows and slot 5's state boundaries: arrival, hold, departure, still, set observed, measured row, our side, difference, status | T2.2, T3.2 | C8; K16, K18, K20 |
-| [`aesthetic.md`](aesthetic.md) | The expression each slot reads as: imagery, materials, animation language, camera motive, sound, curve, the check | T1.1, T2.4, T3.4 | C5; K12, K20 |
+| [`aesthetic.md`](aesthetic.md) | The expression each slot reads as: imagery, materials, animation language, camera motive, sound, curve, the check | T1.1, T2.6, T3.6 | C5; K12, K20 |
 
 ## Staging and camera
 
@@ -78,15 +82,20 @@ owns the numbers. No speed or size is typed here; each value lives in the page t
 
 ## Debts this stage pays
 
+Named here at the open, as [`roadmap.md`](../../roadmap.md) · *Working a stage* asks, each with the
+line that pays it.
+
 - `stage0/C34` — the field's count: the 240,000-box rung is an upper bound priced at stage 0; this
-  stage decides the count its device layer needs against that ladder.
+  stage decides the count its device layer needs against that ladder (T2.1, T3.1).
 - `stage0/C37` — the camera's near/far: stage 0's probe used `0.05 / 5000`; this stage sets the
-  device layer's real ranges and tightens them if the depth gather bands.
-- `stage0/C38` — the half-resolution gather: only if the 26 px number misses the per-frame budget.
+  device layer's real ranges and tightens them if the depth gather bands (T1.1).
+- `stage0/C38` — the half-resolution gather: only if the 26 px number misses the per-frame budget
+  (T1.2).
 - `stage0/C53` — the 3D focus pull, and the shutter and the depth blur on one frame: stage 0 proved
-  each effect alone; this stage composes them for the arrival.
+  each effect alone; this stage composes them for the arrival (T1.1, T2.5).
 - `C14` — slot 4's lift and slot 5's five-beat board path, with their poses and arrival
-  derivatives, are designed and not yet placed; this stage's camera task at the open poses them.
+  derivatives, are designed and not yet placed; this stage's camera task at the open poses them
+  (T2.2, T3.2).
 
 ## The order
 
@@ -94,46 +103,112 @@ owns the numbers. No speed or size is typed here; each value lives in the page t
 1. **By batch, in time order. In a batch, by node. In a node, by layer** (`K2`). A node is joined
    to the one before it as it arrives.
 
+## Where the code is
+
+The root composition, `index.html`, mounts five compositions from the film's tree, in the stack's
+order — [`film/layers/void.html`](../../../film/layers/void.html) (the sky),
+[`film/layers/world.html`](../../../film/layers/world.html) (one three.js scene and one camera: the
+curve, the red head, the devices at their stations), [`film/layers/beam.html`](../../../film/layers/beam.html) (the head's glow,
+its burst and its trail), [`film/layers/gate.html`](../../../film/layers/gate.html) and
+[`film/layers/hud.html`](../../../film/layers/hud.html) — and carries the temp track. A layer is a
+mount and a draw loop; its system is a module under [`film/systems/`](../../../film/systems/), a
+device a module under `film/devices/` (one to a node). Every layer reads one table,
+[`film/timing.js`](../../../film/timing.js), which no hand writes
+([`tools/clock/generate.py`](../../../tools/clock/generate.py) does, from the storyboard's camera
+line and the clock's constants). The probes stand under [`probes/`](../probes/) and are not
+mounted; a composition under this folder is a probe.
+
 ## Tasks, in order
 
-Cut when the stage opens ([`choices.md`](choices.md) · C3): a task is one node's piece of one
-layer, and what belongs to no one node is a task by itself. What stands now:
+Cut at the open ([`choices.md`](choices.md) · C3, C15): a task is one node's piece of one layer, and
+what belongs to no one node is a task by itself; inside a node the lines stand in the stack's order
+— set, camera, beam, copy and dates, effects, check (`K2`) — and the sound events are the map's
+lines, placed in stage 9. Sheets are taken with [`snapshots/snapshot.py`](../snapshots/snapshot.py)
+and kept under `runtime/snapshots/`.
 
 ### T1 · The head probe — a dive into a board, and a blur by depth inside one scene
 
-- **T1.1** On stand-in content, at delivery quality: a camera dives to a surface with a roll, then
-  travels low across it, and what is near is soft while what is far is sharp, the camera still.
-  The move is the slot 5 camera: its shot list and states are [`camera.md`](camera.md) · Slot 5,
-  its expression in [`aesthetic.md`](aesthetic.md) · *Slot 5 · AlphaGo*, *The camera language*.
-- **T1.2** Cost. *Comes to:* seconds per frame, at `--quality draft` and at `--quality delivery`.
-- **T1.3** The seek test.
+- **T1.1** `probes/head/index.html`, `film/systems/depth.js`, `film/systems/camera.js` — the probe,
+  with the two capabilities the act asks for and the stack does not ship: the depth blur (the
+  one-sided gather of stage 0's probe, under the seek contract) and the camera's dive, roll, skim
+  and macro hold (`tools/clock/generate.py` reading the tokens from the storyboard's line). On
+  stand-in content, at delivery quality: a camera dives to a surface with a roll, then travels low
+  across it, and what is near is soft while what is far is sharp, the camera still. The move is the
+  slot 5 camera: its shot list and states are [`camera.md`](camera.md) · Slot 5, its expression in
+  [`aesthetic.md`](aesthetic.md) · *Slot 5 · AlphaGo*, *The camera language*. **Comes to:** a strip
+  across the probe reads the dive committing without a cut, the skim low over the surface, and a
+  still at the skim with the near band soft and the far band sharp; `K1`'s check is that the log's
+  first row is this run's.
+- **T1.2** Cost: `stages/stage0/snapshots/measure.py` over the probe on the lane, at `--quality
+  draft` and `--quality delivery`; two numbers a row in the log, `runtime/costs.json`.
+- **T1.3** The seek test on the probe: a frame sought alone equals the same frame after its
+  neighbours (`stage0/K2`).
+
+**Status.** Open.
 
 ### T2 · Slot 4 · AlexNet
 
-- **T2.1** Set. The halftone cat, the two cube stacks and the three class bars on the lit-solid
-  stack, placed and lit to [`space.md`](space.md) · Slot 4; the two mechanisms first built here —
-  the image drawn through layers, the bars that grow to a head.
-- **T2.2** Camera. The arrival on the arrival pulse, the lift through the stay, the leave
-  counter-state at the node's end, the head on its park and the HUD fixed; the path and its
-  magnitudes are [`camera.md`](camera.md) · Slot 4, its world poses, curvature and length in
+- **T2.1** Set. `film/devices/alexnet.js`, mounted in `film/layers/world.html`: the halftone cat
+  drawn through layers, the two cube stacks and the three class bars on the lit-solid stack, placed
+  and lit to [`space.md`](space.md) · Slot 4; the two mechanisms first built here — the image drawn
+  through layers, the bars that grow to a head (`K9`). **Comes to:** the assembly stands in the
+  world from the window's first frame, sized in pixels of the film at the station's depth
+  (`K13`), and its park point is the one the head takes.
+- **T2.2** Camera. `film/systems/camera.js`, the generator and `STORYBOARD.md`'s slot 4 camera line:
+  the arrival on the arrival pulse, the lift through the stay, the leave counter-state at the node's
+  end, the head on its park and the HUD fixed; the path and its magnitudes are
+  [`camera.md`](camera.md) · Slot 4, its world poses, curvature and length in
   [`camera.md`](camera.md) · Slot 4 · The path curve, checked against the
-  [`evidence.md`](evidence.md) ledger row.
-- **T2.3** Copy. The HUD strings the node table gives it; no figure outside the subtitle's pair.
-- **T2.4** Check. A still off sound and a strip across the window, set beside
-  [`aesthetic.md`](aesthetic.md) · Slot 4.
+  [`evidence.md`](evidence.md) ledger row. **Comes to:** a strip across f304–400 reads the arrival,
+  the lift past the stack and the leave; no move outside the grammar's band, no roll (`K5`, `K14`,
+  `K15`).
+- **T2.3** Beam. `film/systems/beam.js`: the head parks on a point of the assembly's lower right, is
+  knocked with it, re-aims across the boundary, and the stretch it covered is lit through the dash.
+  **Comes to:** the park matches `head_runs.csv` stretch 6, the glow takes the knock, and the beam
+  does not leave the frame (`stage2/K5`, `K17`).
+- **T2.4** Copy and dates. `film/layers/hud.html` reads the table's rows for the window: 2012,
+  `AlexNet`, the subtitle; no figure outside the subtitle's pair; no in-world label and no CJK.
+  **Comes to:** the strings on screen are the node table's (`stage1/K13`).
+- **T2.5** Effects. `film/systems/post.js`, `film/systems/depth.js`: the arrival knock, the depth
+  blur banded through the lift, the exit smear of two to three frames and then dark, the shutter tier
+  each move takes. **Comes to:** a strip across the leave reads a smear and dark, never a fade
+  (`K8`); the near band softens first (`frame.md` · Motion look, Depth blur).
+- **T2.6** Check. A still from the hold with the sound off and the picture blurred, and a strip
+  across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 4. **Comes to:** the cat is
+  seen sliced to the bars, and the device performs *classify* on the strip.
+
+**Status.** Open.
 
 ### T3 · Slot 5 · AlphaGo
 
-- **T3.1** Set. The board slab, the stones played one after another, the ring on the board plane;
-  the stones' scale at the skim is [`space.md`](space.md) · Slot 5.
-- **T3.2** Camera. The drop, the hold, the slow push, the dive with the one named roll, the skim,
-  the macro hold on the ring, the rise; the path, state boundaries and magnitudes are
-  [`camera.md`](camera.md) · Slot 5, its world poses, curvature and length in
-  [`camera.md`](camera.md) · Slot 5 · The path curve, checked against the
-  [`evidence.md`](evidence.md) ledger row and its state-boundary table.
-- **T3.3** Copy. The HUD strings the node table gives it; the move is unnamed.
-- **T3.4** Check. A still off sound and a strip across the window, set beside
-  [`aesthetic.md`](aesthetic.md) · Slot 5.
+- **T3.1** Set. `film/devices/alphago.js`, mounted in `film/layers/world.html`: the board slab with
+  its grid, the two corner stone groups, the stones played one after another, the ring blooming on
+  the board's plane; the stones' scale at the skim is [`space.md`](space.md) · Slot 5. **Comes to:**
+  the board stands from the window's first frame, its median brightness reads apart from the void
+  (`K6`), and the ring spreads from the landed stone in about half a second (`K7`).
+- **T3.2** Camera. `film/systems/camera.js`, the generator and `STORYBOARD.md`'s slot 5 camera line:
+  the drop, the hold, the slow push, the dive with the one named roll, the skim, the macro hold on
+  the ring, the rise; the path, state boundaries and magnitudes are [`camera.md`](camera.md) ·
+  Slot 5, its world poses, curvature and length in [`camera.md`](camera.md) · Slot 5 · The path
+  curve, checked against the [`evidence.md`](evidence.md) ledger row and its state-boundary table.
+  **Comes to:** a strip across f400–496 reads the five beats and the banded depth blur; the roll
+  appears on the dive only (`K5`, `K14`, `K15`).
+- **T3.3** Beam. `film/systems/beam.js`: the head parks clear above the far rim at the board hold,
+  rides to the right edge for the macro hold, and leaves with the rise. **Comes to:** the park
+  points match `head_runs.csv` stretch 7, and the beam does not leave the frame (`stage2/K5`,
+  `K17`).
+- **T3.4** Copy and dates. `film/layers/hud.html` reads the table's rows: 2016, `AlphaGo`, the
+  subtitle; the move is unnamed; no CJK. **Comes to:** the strings are the node table's
+  (`stage1/K13`).
+- **T3.5** Effects. `film/systems/post.js`, `film/systems/depth.js`: the stones' landing, the ring's
+  spread on the board's plane, the skim's near band soft and far band sharp, the exit streak and
+  dark, the shutter tier each beat takes. **Comes to:** the ring leaves the board plane nowhere
+  (`K7`); the exit is a smear, not a fade (`K8`).
+- **T3.6** Check. A still from the macro hold with the sound off and the picture blurred, and a
+  strip across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 5. **Comes to:** stones
+  placed and the ring about one group are seen, and the device performs *play* on the strip.
+
+**Status.** Open.
 
 ## The act's nodes
 
@@ -155,8 +230,8 @@ geometry and extent are [`space.md`](space.md) · Slots 4–5, the camera path a
 [`camera.md`](camera.md) · Slots 4–5, and the reference frames both were checked against
 [`evidence.md`](evidence.md).
 
-The head probe is T1, cut at the open: the dive-and-roll into a board with a depth blur inside one
-scene, slot 5, on stand-in content at delivery quality.
+The head probe is T1: the dive-and-roll into a board with a depth blur inside one scene, slot 5,
+on stand-in content at delivery quality, before the batch.
 
 First built here, each with the node that needs it (`K3`, `K9`): an image drawn through layers;
 bars that grow to a head; a dive with a roll and a skim; a blur by depth inside one scene; rain
