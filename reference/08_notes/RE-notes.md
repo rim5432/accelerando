@@ -92,7 +92,7 @@ of [`nodes.csv`](../07_timeline/nodes.csv); this table says how each scene reads
    mathematics. Text inside the world is an artefact: the paper's title, the prompt, the chat, the
    equation.
 7. **Time inside a scene.** The verbs take time on screen: stones are played (12.5–13.3), a chain
-   folds (30.7–31.2), a question is typed (21.1–23.1), an equation is written (65.0–66.5), a tree
+   folds (30.7–31.2), a question is typed (21.3–23.7), an equation is written (65.0–66.5), a tree
    grows (34.3–40.1). Nothing arrives finished, except what the copy calls a result.
 8. **Doubt in three places.** "Can machines think?" is answered with "It depends on how we define
    'think'". The proof is "pending peer review". And the last scene's date runs out day by day

@@ -59,7 +59,6 @@ are measured. What remains is below.
 - The third Self-Building label.
 - Two labels stacked on the beam near 79.0–80.0 s, and a small label right of the beam from about
   75.0 s.
-- The first word of the monospace line under "Proof complete": "Lean" or "Lemma".
 
 **Settle it** with a 1080p capture. They are the original's strings and ours will be our own, so
 this matters to the reading only.

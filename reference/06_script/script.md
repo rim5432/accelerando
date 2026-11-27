@@ -39,7 +39,7 @@ its device's exit. The same windows are a table in `shots.csv` (here) and `nodes
 
 ### 1 · Perceptron · 3.5–6.3 · `1958` lands 4.1, then holds
 - **Strings.** Title "Perceptron" (感知机). Subtitle: "A neural network that learns from its own mistakes."
-- **Device: to fire.** A dark grid slab carrying two clusters of white ring nodes, a large one and a small one. **Claim:** the first neuron, drawn as structure that lights up.
+- **Device: to fire.** A dark grid slab carrying two clusters of white ring nodes, a large one and a small one; from 5.1 thin lines join the two, and no third cluster appears — read as an input layer and an output layer, with no hidden layer between (*still*, native crops at 5.13, 5.33, 5.60 and 6.00 s; the reading is *inferred*). **Claim:** the first neuron, drawn as structure that lights up.
 - **Phases.** 3.5 a ring of red circles bursts from the head: the launch. 3.5–3.9 star-streak travel, the head jumping right then returning left. 4.0 a fan of small rings bursts from the head. 4.1–4.4 the slab swings in from the upper left and the rings land on it. 4.4–5.0 a red tint passes from the small cluster to the large one. 5.1–5.4 the slab tips on edge. 5.4–6.3 two clouds of ring nodes stand beside a thin line. 6.4–6.6 it streaks away.
 
 ### 2 · Deep Blue · 6.3–9.7 · `1997` lands 7.2, then holds
@@ -70,7 +70,7 @@ its device's exit. The same windows are a table in `shots.csv` (here) and `nodes
 ### 7 · ChatGPT · 20.5–24.9 · `2022.11` lands 20.9, then holds
 - **Strings.** Title "ChatGPT". Subtitle: "Anyone can talk to AI; 100M users in two months." In the world: "Can machines think?" (机器能思考吗？) and the reply "That depends on how we define 'thinking'." (这取决于我们如何定义“思考”。)
 - **Device: to answer.** A dark chat panel with an input bar and a send button. **Claim:** anyone can talk to it.
-- **Phases.** 20.5–21.0 travel. 20.7–21.1 the panel tilts in from the left. 21.1–21.7 the question is typed in the input bar. 21.8–22.0 it lifts into a bubble at the top right. 22.1–23.1 the reply is typed beside a round avatar dot. 23.1–24.3 hold. 24.4–24.9 the panel blurs and sinks away.
+- **Phases.** 20.5–21.0 travel. 20.7–21.1 the panel tilts in from the left. 21.3–21.7 the question is typed in the input bar. 22.4–22.6 it lifts into a bubble at the top right. 22.7–23.7 the reply is typed beside a round avatar dot. 23.7–24.3 hold, the caret staying (frame by frame, 2026-11-27). 24.4–24.9 the panel blurs and sinks away.
 
 ### 8 · Compute Race · 24.9–29.8 · `2022.12` ticks at 24.9, then a month a step to `2024.09` at 29.8
 - **Strings.** Title "Compute Race" (算力竞赛). Subtitle: "Tens of thousands of GPUs wired into one supercomputer."
@@ -117,7 +117,7 @@ its device's exit. The same windows are a table in `shots.csv` (here) and `nodes
 - **Phases.** 63.6–64.0 the wash recedes; the disc sits top-down with a glowing rim. 64.0–64.4 the disc recedes to the lower left. 64.3–64.4 title and subtitle clear. 64.5–64.8 dive: terrain smears past. 64.8 black, with a thin beam.
 
 ### 14 · Navier–Stokes · 64.8–79.0 · `2026.09` lands 64.8, holds to 72.9; the day reel starts at the orb's burst, 73.4, legible from `.11` at 74.1
-- **Strings.** Title "Navier–Stokes" (纳维-斯托克斯方程, literally "Navier–Stokes equation(s)"). Subtitle: "One of the Millennium Problems: AI delivers a proof, pending peer review." In the world: the equation "∂u/∂t + (u·∇)u = −∇p + νΔu + f"; "GPT-6 Astra" and "Gemini 3.8 Flash" beside the beam; "Proof complete" (证明完毕) with a block caret, and beneath it "No goals".
+- **Strings.** Title "Navier–Stokes" (纳维-斯托克斯方程, literally "Navier–Stokes equation(s)"). Subtitle: "One of the Millennium Problems: AI delivers a proof, pending peer review." In the world: the equation "∂u/∂t + (u·∇)u = −∇p + νΔu + f"; "GPT-6 Astra" and "Gemini 3.8 Flash" beside the beam; "Proof complete" (证明完毕) with a block caret, and beneath it "Lean · No goals" (read at ×4, 74.67–74.87 s).
 - **Device: to prove.** An equation that becomes a fluid, then a world. **Claim:** peer review, counted in days.
 - **Phases.** 64.9–65.1 the HUD decodes on black. 65.0–66.5 the equation is typed above the head. 66.6–67.0 it brightens. 67.1–67.3 the glyphs scatter into particles. 67.3–67.7 they swirl into a tilted cloud. 67.7–72.9 the turbulent cloud drifts, two lobes. 72.9–73.3 it contracts into a glowing orb. 73.3 the orb whites out.
 - **Phases, later.** 73.4–73.7 it bursts into radial streaks and the day counter starts. 73.7–74.1 "Proof complete" is typed beside the beam. 74.1–75.1 a burst of particles thins out. 75.1–75.6 voxel terrain with snowy peaks rises from below. 75.6–78.5 hold. 78.5–78.8 title and subtitle fade. 78.9–79.8 the terrain falls away.
@@ -222,14 +222,13 @@ process (m from the legible runs of `hud.csv`, confirmed on HUD crops):
 | Self-Building | "Claude Opus 4.6 · GPT-5.3-Codex", "Gemini 3.1 Pro", a third label | small sans | 47.6–56.0 |
 | 12b | "Make me a Minecraft" | sans, typed with a red caret | 55.9–57.4 |
 | Navier–Stokes | ∂u/∂t + (u·∇)u = −∇p + νΔu + f | italic serif of one face, typed | 65.0–67.0 |
-| Navier–Stokes | "GPT-6 Astra", "Gemini 3.8 Flash"; "Proof complete" and a block caret; "No goals" beneath | small sans; bold CJK; monospace | 64.9–79.8 |
+| Navier–Stokes | "GPT-6 Astra", "Gemini 3.8 Flash"; "Proof complete" and a block caret; "Lean · No goals" beneath | small sans; bold CJK; monospace | 64.9–79.8 |
 | Credit | "Claude Opus 5.5" | bold sans beside the head | 79.7–83.2 |
 | Axis reveal | 1950 1970 1990 2010 in white, 2026 in red; a column of tiny labels | monospace | 85.5–88.8 |
 
 ## What the capture cannot decide
 
 - Small labels: the third Self-Building label, two labels stacked on the beam near 79.0–80.0, and a small label right of the beam from about 75.0.
-- The first word of the monospace line under "Proof complete": it reads as "Lean" or "Lemma".
 - The stroke-by-stroke order of the IMO figure after its second circle, and the two white squares at 44.4 and 44.8 (a drawing cursor, inf).
 - Whether the 1950 stop is a node or only a pause: it has a year and no title or device.
 - Whether the island falls or the camera drops away at 2.0–2.2 (only the relative motion is on screen), and the identity of the slab that passes at 2.6 and of the small blue-white glow at the foot of the beam at 56.0–57.0.
