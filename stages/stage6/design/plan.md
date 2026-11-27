@@ -1,7 +1,15 @@
 # Stage 6 · The frame — the opening, the credit, the reveal, the loop
 
-> Not open. Its design-time files are written: its tasks, what it builds under, what its design
-> already rests on, and why. Its lines take the design's ending.
+> Open — on the person's instruction of 2026-11-27, "不计数量并发大量专家推stage6，专注，只渲染和
+> 调优stage6设计的片段", given in the conversation. Stage 6 opens here, and it is the only stage
+> this pass opens; stages 0–5 stay open, and stage 2's C79/C80 are in flight in the worktree. The split runs where
+> [`choices.md`](choices.md) · C21 writes it: this stage writes `stages/stage6/`, new device modules
+> under `film/devices/`, and its probes; it edits no existing `film/systems`, `film/layers` or
+> `film/timing.js` file, mounts nothing in `film/`, and builds no terrain (`stage5/K10`). Its tasks
+> are now cut to lines: the five slots, each a probe with its own rig copy (`stage0/C28`), slot 0
+> first because it is the landing (`C2`). The copy, the beam, the gates, the effects, the sound
+> events, the seams between windows and the mounts into `film/` are not in this pass; each thing
+> left undone is a row of [`choices.md`](choices.md) naming the stage that pays it.
 
 > **The one question.** Are the beginning and the end one object?
 
@@ -66,7 +74,7 @@ page row it reads. No value is set here; the numbers live in [`space.md`](space.
 | 0 | Stand the island in the world slot; the same set slot 21 lands in | The ground-level fly-through and the drop back to the disc | The hold still shows the block hills, block trees, cliffs, the strata cone and the line under the disc; the world is reused, not rebuilt | [`space.md`](space.md) · Slot 0; [`camera.md`](camera.md) · Slot 0; [`evidence.md`](evidence.md) · row 0 |
 | 1 | Hold the void with the odometer, the head and the one reversed slab; no set in frame | The pull-back tail, then the hold on black | The strip shows the leave, the black, the roll, the single reversed slab and the swelling head; the beam's line carries through | [`space.md`](space.md) · Slot 1; [`camera.md`](camera.md) · Slot 1; [`evidence.md`](evidence.md) · row 1 |
 | 19 | Stand the beam, the head and its own label; no terrain set | The climb up the line, the hold, the pull-back | The two lines are ours; the head parks on its label; the beam's place, angle and glow carry continuously into the reveal | [`space.md`](space.md) · Slot 19; [`camera.md`](camera.md) · Slot 19; [`evidence.md`](evidence.md) · row 19 |
-| 20 | Build the curve as one 3D object; the void around it is the set's surround | The pull-back to the whole, the turn face-on, the dead hold | Every parked place sits on the curve at its node's place; consecutive hold frames match the reference's own still hold; no head and no HUD remain | [`space.md`](space.md) · Slot 20; [`camera.md`](camera.md) · Slot 20; [`evidence.md`](evidence.md) · row 20 |
+| 20 | Read the film's curve as the probe's byte copy — one 3D object, built in `film/systems/curve.js` (`choices.md` · C23); the void around it is the set's surround | The pull-back to the whole, the turn face-on, the dead hold | Every parked place sits on the curve at its node's place; consecutive hold frames match the reference's own still hold; no head and no HUD remain | [`space.md`](space.md) · Slot 20; [`camera.md`](camera.md) · Slot 20; [`evidence.md`](evidence.md) · row 20 |
 | 21 | Re-enter the same island through the canopy; no second world | The dive, the level-out into the opening glide; one path across the seam | One path is read on both sides; the last four frames against the first four differ within the opening's own neighbouring-pair band; the HUD is zero on both sides; the seam frames are kept under `runtime/` | [`space.md`](space.md) · Slot 21; [`camera.md`](camera.md) · Slot 21; [`evidence.md`](evidence.md) · row 21, seam |
 
 ## Tasks, in order
@@ -93,6 +101,8 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 0 names; its world pose reads
   [`camera.md`](camera.md) · Slot 0 · *The path curve*.
 
+**Status.** Open — L1–L8: the probe's skeleton, the strip and the copy guard; T1.6's posed path stands in the probe, its own row pending.
+
 ### T2 · The rewind
 
 - **T2.1** The island falls away, and the picture is black. Reads
@@ -107,6 +117,8 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
 - **T2.5** The camera: the pull-back tail and the black hold are
   [`camera.md`](camera.md) · Slot 1; the move starts before the node's window; the path
   reads [`camera.md`](camera.md) · Slot 1 · *The path curve*.
+
+**Status.** Open.
 
 ### T3 · The credit
 
@@ -125,10 +137,13 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 19; the path reads
   [`camera.md`](camera.md) · Slot 19 · *The path curve*.
 
+**Status.** Open.
+
 ### T4 · The reveal
 
-- **T4.1** The curve as an object of the 3D scene, built at `stages/stage6/features/curve/` from
-  the design's clock and the table of the nodes' places (`K6`, `K11`). One curve, no flat backdrop.
+- **T4.1** The curve as an object of the 3D scene, at `film/systems/curve.js` — the film's own
+  curve, read as the probe's copy (`K6`, `K11`, [`choices.md`](choices.md) · C23) — from the design's
+  clock and the table of the nodes' places. One curve, no flat backdrop.
   Reads [`aesthetic.md`](aesthetic.md) · *Slot 20 · The reveal*, *The imagery*.
 - **T4.2** The pull-back to the whole curve, then the warp across slot 20, frames 2528–2688 —
   accelerating, then easing out, as [`camera.md`](camera.md) · Slot 20 names it. Reads
@@ -148,6 +163,8 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 20; the path reads
   [`camera.md`](camera.md) · Slot 20 · *The path curve*.
 
+**Status.** Open.
+
 ### T5 · The dive and the loop
 
 - **T5.1** The dive into the last node, with the shutter at its fullest — the dive and its
@@ -165,7 +182,11 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](camera.md) · Slot 21; the path reads
   [`camera.md`](camera.md) · Slot 21 · *The path curve*.
 
+**Status.** Open.
+
 ### T6 · Hand-off
 
 - **T6.1** The *hands on* rows of [`constraints.md`](constraints.md), each with its row in
   [`rationale.md`](rationale.md).
+
+**Status.** Open.

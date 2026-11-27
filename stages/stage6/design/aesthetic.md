@@ -304,9 +304,10 @@ emissive along its length, brighter where the curve is steep: 2026 the brightest
 thing in the frame, 1950 the dimmest; no shadow, no reflection
 ([`frame.md`](../../../frame.md) · *Light*, the curve's tube). The places the
 head parked sit on the curve, each at its node's place (`K6`). No head, device or
-HUD remains after the exit. The curve's own object is the feature declared at
-`stages/stage6/features/curve/`, T4.1 (`K11`): a declared path, not a built
-file. The set and its extent are in [`space.md`](space.md) · Slot 20.
+HUD remains after the exit. The curve is the film's own object,
+`film/systems/curve.js`, built and mounted by the world layer; T4.1 reads it as
+the probe's byte copy (`K11`, corrected by [`choices.md`](choices.md) · C23).
+The set and its extent are in [`space.md`](space.md) · Slot 20.
 
 **The animation language.** The verb is none. The pull-back to the whole curve,
 accelerating; the warp, then easing out; the line opens from edge-on to face-on,
@@ -349,7 +350,7 @@ the curve, but the axis says nothing beyond the five dates.
 | Device | the beam revealed as the exponential curve; the island its last node | one 3D curve, no flat backdrop; the places the head parked sit on the curve, at the nodes' places | [`space.md`](space.md) · Slot 20; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C27; `K6` |
 | Camera | pull-back accelerating; warp to the farthest stand; ease out; dead hold | the same three phases; the hold still | [`camera.md`](camera.md) · Slot 20; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 16 |
 | Labels | 1950 1970 1990 2010 white, 2026 red with halo; markers pulse in turn | 1950 · 1970 · 1990 · 2010 · 2026; no per-node pulse, no label beyond the five | [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 16; [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) · E17; T4.4; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C27 |
-| Material | a thin white line on black, small blue/white dots | emissive tube, brighter with the steepness; one tube radius; a 2 px core | [`frame.md`](../../../frame.md) · *Materials* 4; *Light*, the curve's tube |
+| Material | a thin white line on black, small blue/white dots | emissive tube, brighter with the steepness; one tube radius, its core thin against the tube (the extent is [`space.md`](space.md) · Slot 20's) | [`frame.md`](../../../frame.md) · *Materials* 4; *Light*, the curve's tube |
 
 Borrow: the edge-on turn, the pull-back to the whole, the dead hold, the five
 dates. Change: the reference's 2026 red halo and its small markers are not our
@@ -373,8 +374,9 @@ the hold, a head left on screen. The check: the handoff's place, angle and glow
 are continuous across the frame before and after (`K5`); every parked place is
 found on the curve beside the table of the nodes' places (`K6`); consecutive
 frames in the hold differ by less than the reference's own still hold in mean
-luma (`K7`); the curve sits at the declared path and no later pass moves a point
-of it (`K11`); the still is read against this page's *The imagery* and *The
+luma (`K7`); the curve sits at the film's path, `film/systems/curve.js`, and no
+later pass moves a point of it (`K11`, [`choices.md`](choices.md) · C23); the
+still is read against this page's *The imagery* and *The
 camera language* (`K12`).
 
 Two debts land here and are named as owed, not settled. The sky's box was sized
@@ -462,10 +464,11 @@ against this page's *The imagery* and *The camera language* (`K12`).
 ## The limit
 
 The nodes are `status: outline` in [`STORYBOARD.md`](../../../STORYBOARD.md); no
-final frame of any of the five is rendered. The curve feature
-`stages/stage6/features/curve/` (T4.1, `K11`) is a declared path, not a built
-object; what this page reads of it is the design's clock and the table of the
-nodes' places, not a file on disk. Whether the look lands is the person's
+final frame of any of the five is rendered. The probes' stills are probe
+evidence, not the film's frames. The curve is `film/systems/curve.js` (T4.1,
+`K11`, [`choices.md`](choices.md) · C23): built and mounted in the film, and read
+by the reveal's probe as a byte copy; what this page reads of it is the design's
+clock and the table of the nodes' places. Whether the look lands is the person's
 question at the gate, not a design claim.
 
 What this act has not settled, and the row that owns each debt:
@@ -473,9 +476,9 @@ What this act has not settled, and the row that owns each debt:
 | Debt | What is not yet true | Payer / owner row |
 |---|---|---|
 | The sky at the reveal | the sky's box is sized for the first two acts' farthest stand; the reveal pulls back farther, and what the sky is there is undecided | `stage2/C31`; this stage, T4.2 |
-| The head | the stand-in head is a sphere, not the capsule; the devices here inherit it until the beam's head is built (the head clause itself is paid by `stage2/C44`) | `stage2/C26`; `stage2/T7` |
+| The stars at the disc stand | under the pull-back's wide frame the stars keep their hold size and read as a snowstorm; the disc itself still reads | [`choices.md`](choices.md) · C29; the mount |
 | The rewind's last stand | the burst opens close on the head at the origin; the rewind must end there, and the hold stands in for it now | `stage2/C37`; this stage, T2.3 |
-| The curve object | the 3D curve is declared at `stages/stage6/features/curve/`, T4.1; no file builds it yet | `K11`; this stage, T4.1 |
+| The curve object | the tube is `film/systems/curve.js` and mounted; the reveal's proof that one object carries the whole argument is still the probe's, and the mounted still waits | `K11`, [`choices.md`](choices.md) · C23; this stage, T4.1, the mount (`C27`) |
 | The reveal's numbers | the reveal's pull-backs are first numbers, looked at in frames and not yet at speed | `stage1/C42`; `stage2/C31`; the wearing stage |
 | The shutter tier | one tier of shutter per move is still owed; the dive's fullest samples are decided at the wearing layer | `stage2/C31`; `stage2/T9.1` |
 | The bed | the temp track is the placeholder; the real bed is stage 9's | `stage1/C41`; `stage9/T1.1`, T3.1 |
