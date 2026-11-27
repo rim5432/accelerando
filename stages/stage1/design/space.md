@@ -16,7 +16,7 @@ ground level (0.0–1.5, 56.9–62.6, 90.3–91.3 *still*), and the tunnel, wher
 ring (25.5–29.4 *inferred* from a treadmill of racks rather than a camera move). Every other set is
 furniture: flat, lit, floating, and read from the front.
 
-## Six set families
+## Seven set families
 
 Each family is a shape of geometry, and each geometry decides which moves are not invented.
 

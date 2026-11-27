@@ -206,13 +206,20 @@ Five design pages are carried beside these, and are not records.
 | `content.md` (in `design/`) | The register of content state: content IDs, owner file, status, source dossier, asset, licence, hash, and the change flow. The strings stay in `STORYBOARD.md`, the checks in `constraints.md`; it tracks and decides nothing, duplicates no value, and points to its owner | as content enters the stage; updated when a row's source, asset or status changes | one row per content ID |
 
 These pages decide nothing: a decision any of them names is a row of `choices.md`, a thing it needs
-true is a row of `constraints.md`, and a reason belongs to `rationale.md`. Stage 1 carries the
+true is a row of `constraints.md`, and a reason belongs to `rationale.md`. They are read from the
+plan, not from each other: each stage's `plan.md` carries a *Design pages* table naming the page,
+what it explains, the task IDs that read it and the `C`/`K` rows that admit and bind it, and each
+page names back the plan's task IDs, its `C` and `K` rows and the rationale row of each
+([`stage1`](stage1/design/constraints.md) · K17, K18). A page reachable from no plan line is an
+orphan, and no pointer runs one way. Stage 1 carries the
 grammar — every set family and every move, [`space`](stage1/design/space.md) and
-[`camera`](stage1/design/camera.md) — and each reproduction stage carries its own nodes' three pages
+[`camera`](stage1/design/camera.md) — and no evidence page, because its nodes are the reproduction
+stages' (stage1 · C62); each reproduction stage carries its own nodes' three pages
 beside its aesthetic page: [`stage2`](stage2/design/space.md), [`stage3`](stage3/design/space.md),
 [`stage4`](stage4/design/space.md), [`stage5`](stage5/design/space.md),
 [`stage6`](stage6/design/space.md). Stage 0 is ground, not a reproduction stage, and carries none of
-the three: the probe it sets is the ground the grammar stands on. Each stage's pages are admitted by
+the three: the probe it sets is the ground the grammar stands on. Stages 7 to 10 are passes and
+carry no page of their own (stage1 · C57). Each stage's pages are admitted by
 its own `system` row and bound by its own `K` rows; those stages have not opened, so their pages are
 written but not yet read by a build.
 
@@ -232,14 +239,14 @@ and the register are separate records.
 | `BRIEF.md` | Why the film exists: the spine's intent, the customisations (language, grid, no narration) | The look, a node's copy, the order of work |
 | `STORYBOARD.md` | Each node as an object: date, title, claim, the device's verb, window, joins, the HUD's strings, the source | How it is built, what the look means, any check |
 | `frame.md` | The constitution of the look: palette, light as meaning, materials, type, the gates, the motion look and its limits | Any node's content, any task, any number the clock generates |
-| `design/plan.md` | The stage's object, *done means*, its tasks and lines in dependency order, and the design file each line executes | Decisions, binding values, reasons |
+| `design/plan.md` | The stage's object, *done means*, its tasks and lines in dependency order, the design file each line executes, and its *Design pages* table — the entry to its explanatory pages | Decisions, binding values, reasons |
 | `design/constraints.md` | What holds, as a command and a path with its check | The reasoning, the meaning of the look |
 | `design/choices.md` | Decisions, changes, debts, system rows: what was on the table, what was taken | Binding statements (those are `K`), reasons (`rationale.md`), the reading of expression |
 | `design/rationale.md` | Why each `K` holds and each `C` was taken, from the viewpoint it answers to | New decisions, results |
 | `design/space.md` | The set: what stands in a node, its geometry, its extent, its depth band, its support, ground and void, its light, its occlusion, and what the geometry affords | Any camera number, any transition, any reading of meaning |
 | `design/camera.md` | The camera: shot size, angle, height, lens, path and states, speed, zoom, roll, focus, blur, anchors, the transition out, and why the set entails the move | Any set dimension, any expression reading |
 | `design/evidence.md` | The proof of correspondence: per node, the original's frames and times, the still, the set observed, the measured camera row, the RE source, our side, the difference, the status | A decision, a defence, a value of ours that the film has not set |
-| `design/aesthetic.md` | The expression reading: what space, camera and animation make visible, what they withhold, what the viewer must bring, where they fail, slot by slot and act by act, and the borrow/change/refuse line to the reference | Any set dimension, any camera magnitude, any decision | Any decision, any binding number, any task, any result, any feeling attributed to an audience, or an audience of the reference's taken as ours |
+| `design/aesthetic.md` | The expression reading: what space, camera and animation make visible, what they withhold, what the viewer must bring, where they fail, slot by slot and act by act, and the borrow/change/refuse line to the reference | Any set dimension, any camera magnitude, any decision, any binding number, any task, any result, any feeling attributed to an audience, or an audience of the reference's taken as ours |
 | `content.md` (in `design/`) | The register of content state (IDs, owner file, status, source dossier, asset, licence, hash) and the change flow | The strings (the storyboard owns them), the checks (constraints own them), the reasons |
 | `runtime/log.md` | Results: what a run measured or produced | Reasons, the narrative |
 | `reference/` | Evidence about the reference film, its aesthetic reverse-engineering included | Anything about our film, and our audience |
@@ -252,6 +259,10 @@ The weights, in order:
 - **Choices decide.** A `C` row records what was on the table and what was taken.
 - **Rationale answers.** It says why each `K` holds and each `C` was taken, from the viewpoint it
   answers to.
+- **The plan is the entry.** `design/plan.md` is where a build starts: it carries a *Design pages*
+  table naming each explanatory page, what it explains, the task IDs that read it and the `C`/`K`
+  rows that admit and bind it. Every plan line that executes a page names it, and no plan line
+  restates a page's value.
 - **Space describes.** A `space.md` says what stands and what it affords; it decides no move and
   reads no meaning. Stage 1's grammar holds the set families; a stage's page holds its own nodes.
 - **Camera composes.** A `camera.md` chooses the position and the move a set entails, at the speeds
@@ -264,6 +275,9 @@ The weights, in order:
   is already designed, and it carries no dimension or magnitude: it cites the page that does.
 - **The register tracks and decides nothing.** It holds where the content's state lives, not the
   content itself.
+- **Each page answers to its rows.** Every section of an explanatory page names the `C` row that
+  decided it and the `K` row it answers to; a value with no row behind it is a debt, written as one
+  with its payer. No page is an orphan and no pointer runs one way.
 
 A page that starts to carry another's authority is a change to this section: recorded as a row of
 kind `system`, in the stage that was open when it moved.

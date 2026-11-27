@@ -26,7 +26,9 @@ Two things that everything after it stands on:
    slice; the hardest move of each stage after this one.
 
 Both are decided here, row by row. The root files that carry them are written now (T9), and the
-roadmap's table and the later stages' plans with them (T10), under `stage0/C59`.
+roadmap's table and the later stages' plans with them (T10), under `stage0/C59`. The three
+explanatory pages this stage owns — [`space.md`](space.md), [`camera.md`](camera.md),
+[`aesthetic.md`](aesthetic.md) — are written by the same tasks and read through *Design pages* below.
 
 ## What it has in hand
 
@@ -146,6 +148,11 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
   `evidence.md` cite [`space.md`](space.md) and [`camera.md`](camera.md) for a move's band, and no
   set dimension or camera magnitude appears in that stage's `aesthetic.md` or `plan.md`
   ([`constraints.md`](constraints.md) · K15, K16).
+- Every explanatory page is read from its stage's plan: each reproduction stage's plan carries a
+  *Design pages* table naming the page, what it explains, the task IDs that read it and the `C`/`K`
+  rows that admit and bind it; each page names back the tasks, the `C` and `K` rows and the
+  rationale row it answers to; and `python tools/docs_links.py` resolves every page from its plan
+  ([`constraints.md`](constraints.md) · K17, K18).
 - The design stands as the film's own; the record is the green light, and no separate sign-off is
   required (C47).
 
@@ -154,11 +161,11 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 The arc has no per-node ledger of its own: its nodes are the reproduction stages'. What it owns is
 the grammar every stage's pages are written to, and the arc-level claims those pages are held to.
 
-- **The set grammar** — [`space.md`](space.md): six families (flat station, board with a rim,
+- **The set grammar** — [`space.md`](space.md): seven families (flat station, board with a rim,
   volume, interior, world, paper, void), what each is made of, the three depth bands and the overlay,
   support · ground · void, entrance and exit, the set rhymes, and what the space refuses.
 - **The camera grammar** — [`camera.md`](camera.md): the set → move → why table, the eight moves as
-  our bands, the ×1.4 limit inside a node, the eight rules applied or bent, the anchors (HUD fixed,
+  our bands, the ×1.4 limit inside a node, with ×1.42 the reference's own ceiling and reachable only by a recorded bend (C67), the eight rules applied or bent, the anchors (HUD fixed,
   head parked), the transition kinds, and the arc as the camera tells it.
 - **Per stage, not here** — each reproduction stage writes its own nodes into `space.md`,
   `camera.md` and `evidence.md`, in that order, and its `aesthetic.md` reads what the three make
@@ -166,6 +173,21 @@ the grammar every stage's pages are written to, and the arc-level claims those p
   0, 1, 19–21 — the twenty-two nodes no page of this stage may speak for.
 - **Stage 0 is ground** and carries none of the three: its probe sets the near/far, the focus and the
   gather the grammar stands on.
+
+## Design pages
+
+The stage's explanatory pages, and what each task reads them for. The plan enters through this
+table; no line below restates a value the page owns ([`constraints.md`](constraints.md) · K17).
+
+| Page | What it explains | Tasks that read it | Records that admit and bind it |
+|---|---|---|---|
+| [`space.md`](space.md) | The seven set families, the three depth bands and the overlay, support · ground · void, entrance and exit, the set rhymes, what the space refuses | T3, T10 | C60; K15 |
+| [`camera.md`](camera.md) | The set → move → why table, the eight moves as our bands, the ×1.4 bound and its one ceiling (C67), the eight rules applied or bent, the anchors, the four transition kinds, the arc | T3, T10 | C61, C67; K17 |
+| [`aesthetic.md`](aesthetic.md) | The constitution of the look: the act sections and the 22-slot index, read as expression only | T4, T10 | C50; K14 |
+
+No evidence page here: the ledger is per reproduction stage, because a node is the only unit with
+frames, a still, a measured row and a difference (C62). Stage 0 is ground and carries none of the
+three pages; stages 7 to 10 are passes and carry no page of their own (C57).
 
 ## Tasks, in order
 

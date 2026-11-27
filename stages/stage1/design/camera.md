@@ -61,7 +61,9 @@ A station fills one half to four fifths of the frame's width at its hold and may
 ×1.42 and no closer (*measured*: the largest inside-scene push is Deep Blue's ×1.42; then ×1.13
 at IMO Gold, ×1.07 at ChatGPT). The large changes belong to the turns: ×1/75 over 4.0 s at the
 reveal (82.3–86.3), ×57 over 2.9 s at the loop (88.4–91.3), with two seconds of dead hold between
-them (*measured*). Ours keeps ×1.4 inside a node and puts everything larger at the act's turns.
+them (*measured*). Ours keeps ×1.4 inside a node and puts everything larger at the act's turns —
+and ×1.42, the reference's own ceiling, is reachable only by a node that records the bend as a row
+of its own `choices.md` (C67). No node exceeds ×1.42: a frame that does is a debt, not a reading.
 
 ## The eight rules — applied, or bent where
 
@@ -74,7 +76,7 @@ them (*measured*). Ours keeps ×1.4 inside a node and puts everything larger at 
 | 5 Spend roll rarely | glides 2–10 °/s | −24 °/s in AlphaGo's dive, +87 °/s in the fall after the flash: two bends, both named, both at a turn |
 | 6 Pull back to reveal, dive in to commit, ease both | the reveal and the loop | — applied as stated, ×1/75 and ×57 |
 | 7 Make the loop a landing, not a cut | slot 21 | the seam is continuous in position, not quite in speed: 6.6 px/frame across it, 5 on the opening's first pair (*measured*) |
-| 8 Keep large scale changes for the turns | inside a node, ×1.4 at most | — applied as stated |
+| 8 Keep large scale changes for the turns | inside a node, ×1.4 at most; ×1.42 only where the node records the bend, and never past it (C67) | — applied as stated |
 
 ## Anchors
 
