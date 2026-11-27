@@ -375,7 +375,14 @@ The history is the build's narrative, and each stage reads its own part of it by
 
 ## Working a stage
 
-1. **Open.** The stage before has written its *hands on*. Take up the stage's `design/` as it stood
+A stage opens when what it takes from the stages before stands — their *hands on* rows, drafted with
+their design and confirmed as they close, and the rows it builds on — not when those stages have
+closed. Two stages may be open at once ([`stage0/design/choices.md`](stage0/design/choices.md) · C59,
+C61): one film has one writer, so the overlap is a row of kind *system* in an open stage's
+`choices.md`, naming the boundary between the stages' files, and a row taken from a stage that is
+still open is its draft until that stage confirms it at its close.
+
+1. **Open.** What it takes from the stages before stands, as above. Take up the stage's `design/` as it stood
    while the stage was not open: correct the object and the *Done means* of its `plan.md` where the
    stages before showed them wrong, and cut its tasks to lines from what those stages handed on;
    confirm, change or drop each row of its `choices.md`; confirm its rows in force — those handed
@@ -395,8 +402,9 @@ The history is the build's narrative, and each stage reads its own part of it by
    built, when and under which constraints; the guide says how. Every rebuild task is read first
    through [`rebuild-stage.md`](../agents/guides/rebuild-stage.md): how one task sits in a stage.
 3. **Close.** When *done* means holds — the gate, as *How a stage is evaluated* says — write the
-   *hands on* rows with their rationale, see that every debt names the stage that pays it, and
-   open the next stage. The package is the record; no separate sign-off is required.
+   *hands on* rows with their rationale, see that every debt names the stage that pays it. Closing
+   gates nothing: the stage after this one opens when its own work starts, under the paragraph
+   above. The package is the record; no separate sign-off is required.
 
 Nothing is built outside the stages that are open. A stage writes `film/` while it is open; when
 two are open, a task belongs to the stage that names it, and its records go there.
