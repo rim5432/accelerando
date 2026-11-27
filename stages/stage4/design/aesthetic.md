@@ -68,97 +68,75 @@ event placed here is a line of the event map in the front matter of
 
 ## Slot 6 · Transformer · 2017
 
-**The content.** The architecture under it all. The node row (`stage1/C13`): 2017 · "Transformer"
-· "No recurrence; words related by attention alone." Verb *weave*. The date
-holds 2017; the title and subtitle decode in the HUD's places
-([`timing.js`](../../../film/timing.js) · s06). In the world, a plane carries
-the paper's title, "Attention Is All You Need", quoted as the paper's own
-(`stage1/C13`). The reference's copy was "The attention architecture — the
-common foundation of today's models." ([`script.md`](../../../reference/06_script/script.md)
-§ 5).
+**The content.** The mechanism under it all. The node row (`stage1/C13`): 2017 · "Transformer" ·
+"No recurrence; words related by attention alone." Verb *attend*. The date holds 2017; the title and
+subtitle decode in the HUD's places ([`timing.js`](../../../film/timing.js) · s06). In the world
+there is no signage: the words themselves are the subject — Jay Alammar's sentence from *The
+Illustrated Transformer* (2018), "The animal didn't cross the street because it was too tired." The
+reference's copy was "The attention architecture — the common foundation of today's models."
+([`script.md`](../../../reference/06_script/script.md) § 5).
 
-**The imagery.** The film's only shell, and its lines are the attention's own
-trace ([`choices.md`](choices.md) · C22): the nodes on it are tokens, each line the
-residue of a query→key meeting — a ray out, the crossing, the value returning — the
-gesture replayed on every pair at once, so the shell is repeated residues rather
-than a net of meridians. Weight reads as brightness and width, each node's light
-summing to one; six coats read as six layers, eight phase-shifted cycles as eight
-heads. The beam draws the outline first, then the shell weaves in
-([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6;
-[`effects.md`](../../../reference/08_notes/effects.md) E5, E13). The station's
-geometry, band and extent are [`space.md`](space.md) · Slot 6.
+**The imagery.** A column of eleven word-nodes, and between them the arcs a real Transformer draws:
+the last encoder layer of Helsinki-NLP/`opus-mt-en-de` at revision `6183067f` — six layers, eight
+heads, `d_model` 512, the paper's base shape trained on OPUS rather than on the paper's unreleased
+WMT weights — on that sentence, its tokens merged to words, the heads summed into one weight
+([`choices.md`](choices.md) · C23). An arc is drawn only where the model gave weight and is as thick
+as the weight; below a quarter of the query's total nothing is drawn, because the softmax has
+already made it nothing. The query's one long-range link — "it" to "animal" — is the node's single
+`ember` accent, held at five px. A word's attention to itself is no arc but its own brightness. The
+station's geometry, band and extent are [`space.md`](space.md) · Slot 6.
 
-The dome is the line idea family: drawn lines in `wire`, the beam that draws
-them in `beam-pink`, the head `core` against the `void`
-([`frame.md`](../../../frame.md) · Palette, Light). No lit solid faces close the
-dome; it encloses empty space. The paper's title rides a plane in perspective,
-set in the type family as flat ink (Frame 6). Withheld: the struts' count, the
-dome's radius, any interior furniture, and the authors and year on the plane.
+The words and their arcs are the line idea family: strokes and type in `wire`, the ember in `core`,
+the beam that draws them in `beam-pink`, the head `core` against the `void`
+([`frame.md`](../../../frame.md) · Palette, Light). No faces, no fill, no matrix: the sentence is
+type in space and the attention is line. Withheld: the per-head diagrams the paper prints (the eight
+are summed and not shown), the token and position vectors, the softmax numbers as text, and any
+second colour.
 
-**The animation language.** The verb is *weave*. The beam traces the outline; the shell then weaves in line
-by line, and what the beam draws stays on the object in the 3D scene
-([`constraints.md`](constraints.md) · K7; [`plan.md`](plan.md) · T1.2 is the
-probe that will prove ink laid while the camera moves). The change steps, read from the table's row
-([`timing.js`](../../../film/timing.js) · s06 CHANGE): the clear, the clear end, the
-decode, the arrival, the focus end. The dome stands when the arrival
-pulse knocks it; its weave is the hold's motion, not a repeating loop. The slot
-arrives as Frame 5's board drops below, and leaves as the dome sinks out of
-frame (Frame 6).
+**The animation language.** The verb is *attend*, in four beats on the grid's sixteen. The query's
+arcs go out to every word — the question, k1–8; most fall away and the few with weight stand as
+thick as the weight — the softmax, k8–16; values leave their keys on a pulse and land on the next —
+the weighted sum, from k16, a value's flight sixteen frames; then every word asks in one frame —
+no recurrence, k48–64. The arcs and their weights are the model's, not the probe's, and what the
+beam draws stays on the object in the 3D scene ([`constraints.md`](constraints.md) · K7). The
+entrance is the sentence condensing: dust gathers onto the eleven places from the window's first
+frame, each word wiped out of its node behind the gather, and the head rides up the column and
+strikes the query's node on the arrival pulse ([`choices.md`](choices.md) · C25). The slot leaves as
+the sentence sinks out of frame.
 
-**The camera language.** The states, the anchors and the measured reference row
-for this slot are [`camera.md`](camera.md) · Slot 6; our window and settled
-throw are the ledger's row in [`evidence.md`](evidence.md). What the move makes
-visible here: the pose reads the dome's mid first, then its open crown from
-above. The ease-out and the overpass are owed to the node's camera line when
-the stage opens (`stage1/C28`; `stage3/K11`).
+**The camera language.** The states, the anchors and the measured probe row for this slot are
+[`camera.md`](camera.md) · Slot 6; our window and settled push are the ledger's row in
+[`evidence.md`](evidence.md). What the move makes visible here: a swoop onto the hold, so the
+sentence arrives and settles in one gesture; a held frame with the settled push, because arc
+thickness is only read when nothing moves; then a lift, the sentence sinking under the camera. The
+arrival is the slot's own, not the film's ×2.2 crash — a debt with a payer
+([`choices.md`](choices.md) · C28).
 
-**The sound.** Arrival on the arrival pulse: a bed accent plus a transient (event map ·
-arrival). Departure on the leave: a transient (event map · departure). The decode event is
-not mapped to this slot; the title's decode on the offbeat before the arrival carries no
-figure-resolves event. The weave itself adds no event: the bed holds through it.
+**The sound.** Arrival on the arrival pulse: a bed accent plus a transient (event map · arrival).
+Departure on the leave: a transient (event map · departure). The decode event is not mapped to this
+slot; the title's decode on the offbeat before the arrival carries no figure-resolves event. The
+attending itself adds no event: the bed holds through it.
 
-**The expression.** What the slot carries: an architecture you stand under, and the claim that
-relatedness, not recurrence, is the mechanism. What it withholds: the words the
-model moves, any attention-head diagram, any token matrix. The structure is
-shown before it is explained.
+**The expression.** What the slot carries: a sentence you can read and a mechanism you can follow —
+who looks at whom, how much it weighs, and that every word does it at once. What it withholds: the
+words the model moves, the per-head pictures, the matrices, and the numbers behind the thickness,
+which are felt and not read.
 
 **What we borrow, what we change.**
 
 | Element | The reference (node 6) | Ours (slot 6) | Where |
 |---|---|---|---|
 | Copy | "The attention architecture — the common foundation of today's models." | "No recurrence; words related by attention alone." | [`script.md`](../../../reference/06_script/script.md) § 5; [`timing.js`](../../../film/timing.js) · s06; `stage1/C13` |
-| Device | White lattice dome; dashed arc outline; shell weaves in; title below the dome | The shell of the trace: tokens as nodes, lines as query→key residues, weight as light, six coats and eight phases; outline drawn first, shell woven in; paper title on a perspective plane (C22) | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`effects.md`](../../../reference/08_notes/effects.md) E5, E13; Frame 6; [`space.md`](space.md) · Slot 6 |
-| Camera | Rise eases out to a near-hold, then rises past the dome to above it | The same two-part shape; states and owed numbers in the camera page | [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
-| Material · colour | White lattice on dark | `wire` lines; `beam-pink` beam; `ember` head only; no second red | [`frame.md`](../../../frame.md) · Palette |
-| Type | Paper title in an italic serif, small | One Latin-subset grotesque, three sizes; flat ink on the plane | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6; [`frame.md`](../../../frame.md) · Type; `stage2/C24` |
+| Device | White lattice dome; dashed arc outline; shell weaves in; title below the dome | A sentence of eleven words and the attention `opus-mt-en-de` actually gives it, drawn as arcs as thick as the weight (C23); dust condenses into the nodes and the head strikes the query's (C25) | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`space.md`](space.md) · Slot 6; `STORYBOARD.md` Frame 6 |
+| Camera | Rise eases out to a near-hold, then rises past the dome to above it | The swoop onto the hold through the dash, the settled push ×1.07, then the lift; no ×2.2 crash (C28) | [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
+| Material · colour | White lattice on dark | `wire` strokes and type; `beam-pink` beam; `ember` head and the query's long-range link; no second red | [`frame.md`](../../../frame.md) · Palette |
+| Type | Paper title in an italic serif, small | One Latin-subset grotesque, three sizes; the words at 64 px in `wire` | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6; [`frame.md`](../../../frame.md) · Type; `stage2/C24` |
 
-Borrowed: the dome, its two-stage drawing (outline then shell), and the title
-placed under the structure. Changed: the copy from a foundation claim to an
-operation claim; the title's type from serif italic to the film's one face.
-Refused: any furnished interior, and the reference's reliance on a beautiful
-abstraction that carries its meaning in a small title — our reading rides the
-copy's operation line, not the dome's prettiness
-([`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6,
-limit). The cost: a line lattice to instance and a plane to lay the title on,
-both first mechanisms in this act (`K3`, `K9`); the dome must read as
-architecture without a face or a diagram, and the gate has yet to see it.
+Read against the film's rules:
 
-**The curve.** The slot's place on the arc and its window are
-[`timing.js`](../../../film/timing.js) · s06. The act opens on the steep rise the curve
-entered after slot 5: the dome sits where the tube has already left the low chord. The bend
-is anchored by the slice's measured heights and tangents (`stage2/K16`), not by a slot 6
-measurement of our own.
-
-**The failure / the check.**
-
-- The lines read as one structure, not a knot; with the copy off and the
-  picture blurred, the claim still stands ([`plan.md`](plan.md) · *Done means*;
-  `K4` — an architecture is more general than the board before it).
-- The ink stays in the 3D scene; no 2D overlay carries the weave (`K7`).
-- One writer of the camera's transform (`stage2/K3`); the seek test on the rise
-  and the near-hold (`K1`).
-- One line weight across the dome (`K5`); the head parks on a point of the
-  dome's surface (`stage2/K5`).
+- One writer of the camera's transform (`stage2/K3`); the seek test at 0.4 s and 2.4 s (`K1`).
+- One line weight for the arcs, thickness carrying only the weight (`K5`); the head parks on the
+  query's node, the point the ember arc ends on (`stage2/K5`).
 
 ## Slot 7 · GPT-3 · 2020
 

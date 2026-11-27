@@ -155,18 +155,21 @@ because a board seen from above is a map, not a game.
 ## Frame 6 — Transformer
 
 - status: outline
-- scene: A lattice dome woven by the beam, the paper's title on a plane
+- scene: A sentence of eleven words, and the attention a real Transformer gives it, drawn as arcs
 - window: 496–608 (112 f, 3.733 s) · 16.533–20.267 s
 - mark: changed
 - claim: 2017 · "Transformer" · "No recurrence; words related by attention alone."
-- device: lattice dome, its outline drawn first, then the shell woven in
-- verb: weave
-- camera: the rise eases out into a near-hold; then a rise past the dome, seen from above
-- joins: arrives as Frame 5's board drops below, leaves as the dome sinks out of frame
-- source: Vaswani et al., arXiv:1706.03762, 12 Jun 2017 · https://arxiv.org/abs/1706.03762
+- device: eleven word-nodes in a column, the query's arcs drawn as thick as the model's own weight, values running along them
+- verb: attend
+- camera: the swoop onto the hold through the dash (×0.60 → ×1.00, aim 420 px higher); the held push ×1.07; then the lift, the sentence sinking 267 px as the camera rises
+- joins: arrives as Frame 5's board drops below, the dust gathering onto the nodes; leaves as the sentence sinks out of frame
+- source: Vaswani et al., arXiv:1706.03762, 12 Jun 2017 · https://arxiv.org/abs/1706.03762 · weights: Helsinki-NLP/opus-mt-en-de rev 6183067f
 
-The one sentence is the paper's own: attention replaces recurrence. In the world the paper's
-title hangs as signage — the paper's words, quoted as the paper's.
+The one sentence is the paper's own: attention replaces recurrence. In the world the words are
+Jay Alammar's sentence (*The Illustrated Transformer*, 2018), and what is drawn is what a public
+Transformer actually gives it — the last encoder layer of `opus-mt-en-de`, six layers, eight heads,
+the heads summed into one arc, nothing drawn below a quarter of a query's weight
+([`stages/stage4/design/choices.md`](stages/stage4/design/choices.md) · C23, C25).
 
 ## Frame 7 — GPT-3
 

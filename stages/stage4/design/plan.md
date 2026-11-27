@@ -148,7 +148,7 @@ lines, the title lies on a plane in perspective; the near-hold settles at 0.00 p
 past is one smoothstep inside the 225–450 px/s band, after which the dome only sinks. The arrival
 dolly and the shutter tiers are debts with named payers (`choices.md` · C19, C20).
 
-**Second design, open beside it** ([`choices.md`](choices.md) · C23). On the person's word of 2026-11-27 the
+**The design taken** ([`choices.md`](choices.md) · C23). On the person's word of 2026-11-27 the
 dome is not the device to show. A second design is built in `stages/stage4/probes/s06-attend`: a sentence
 of words and the attention a real Transformer gives it, verb *attend* — the query asks every word, the
 weights land as the arcs' thickness, values run in on the pulse, every word asks in one frame. Its lines

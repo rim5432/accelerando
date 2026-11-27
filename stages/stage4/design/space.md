@@ -23,56 +23,60 @@ C12 (8), C13 (9), C14 (10).
 
 ### Slot 6 · Transformer, 2017 · designed
 
-- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6 (T1.2, the ink probe);
-  [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · C10.
-- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): the film's only
-  shell, its nodes tokens and its lines the residue of query→key meetings, over a base of
-  vertical struts, with the paper's title on a perspective plane beneath it. The shell and the
-  title plane are one assembly built from the device's verb, *weave*
-  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6; [`choices.md`](choices.md) · C22). It is
-  the film's only shell: no other station closes over an empty crown.
-- **Geometry.** The shell is the attention's own trace ([`choices.md`](choices.md) · C22): the
-  nodes on it are tokens, and every line is the residue of one query→key meeting — the gesture
-  drawn once, a ray out, the crossing, the value returning, and then replayed on every pair at
-  once, so what stands is a shell of repeated residues and no net of meridians or parallels.
-  Brightness and width carry the weight; each node's total light reads one, as a softmax row
-  sums to one. Six coats of the residue read as six layers, eight phase-shifted cycles as eight
-  heads, the offset letting the surface shimmer through the hold. No faces and no fill: `wire`,
-  the beam's `beam-pink`, the head's `core`, the void's black. The outline arc is drawn first and
-  the shell weaves in behind it ([`effects.md`](../../../reference/08_notes/effects.md) E5, E13).
-  The title plane lies under the shell, its ink flat on the plane; the extent, band and
-  affordance below are unchanged by the change.
-- **Extent on screen.** From `frames.csv` `obj_*` at the reference still:
-  - f522, 17.400 s, hold: bbox (0, 283)–(479, 851) capture px — the union of dome, tracer
-    arc and beam runs the full frame width; the dome proper, read on the still, sits
-    right-of-centre in the middle band (`work/evidence/s4-6.jpg`, tile f522).
-  - f496, 16.533 s, arrival: bbox (0, 247)–(470, 851), 470/480 ≈ 98 %W; only the dashed
-    outline arc and the head are present, the shell not yet woven.
-  - f546, 18.200 s, second hold: the dome widens and is seen slightly from above; f557,
-    18.567 s, departure: the shell has sunk into the lower band, bbox (0, 232)–(479, 851);
-    f558, 18.600 s, the next slot's first frame: band y 415–851.
-- **Depth band.** Dome mid band; title plane beneath and behind it; the HUD's year, title and
-  subtitle hold the screen band above; void behind (stage 1 · The depth bands). No furniture
-  sits inside the crown.
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6; [`choices.md`](choices.md) · C10,
+  C23, C25; [`constraints.md`](constraints.md) · K12, K16; [`rationale.md`](rationale.md) · C10,
+  C23. The set is C23's; its pages were written to it by the record line at the person's order
+  ([`choices.md`](choices.md) · C26).
+- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a sentence of eleven
+  words as a column of word-nodes, the attention a real Transformer gives it drawn between them as
+  arcs, and the paper's title on a perspective plane beside the column. The assembly is built from
+  the device's verb, *attend* ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6;
+  [`choices.md`](choices.md) · C23). The words are Jay Alammar's sentence from *The Illustrated
+  Transformer* (2018): "The animal didn't cross the street because it was too tired."
+- **Geometry.** Eleven node places, one word to a place, 80 px of the station frame apart up the
+  column, each word 64 px and set 28 px right of its node. An arc runs from a query word's node to
+  a key word's node, bowing left and toward the camera by 0.78 and 0.80 of its span. The arcs are
+  the model's, not a stand-in: the last encoder layer of Helsinki-NLP/`opus-mt-en-de` at revision
+  `6183067f` — the paper's base shape, six layers, eight heads, `d_model` 512 — on that sentence,
+  its tokens merged to words, the eight heads summed into one weight, and a row that does not sum
+  to one stops the run. A link below a quarter of the query's total is not drawn, because the
+  softmax has already made it nothing; an arc is as thick as the weight. A word's attention to
+  itself is no arc but its own brightness. The query's one long-range link — "it" to "animal",
+  three or more steps away — is the node's single `ember` accent, held at five px whatever its
+  weight. No faces and no fill: words in `wire`, the ember in `core`, the beam's `beam-pink`, the
+  void's black.
+- **Extent on screen.** The reference's still, for the record, read from `frames.csv` `obj_*`:
+  f522 bbox (0, 283)–(479, 851) capture px, the union of its dome, tracer arc and beam at the full
+  frame width. Ours is not a dome: at the hold the column's first word-node reads at 741 px on
+  screen, the eleven places 80 px apart in the station frame, and the widest drawn arc fixes the
+  left edge of the picture's subject; the measured numbers per frame are the ledger's
+  ([`../runtime/log.md`](../runtime/log.md) · L14).
+- **Depth band.** The column in the middle band, its arcs bowing toward the camera as far as their
+  span; the title plane behind and beside it; the HUD's year, title and subtitle hold the screen
+  band above; void behind (stage 1 · The depth bands). Nothing sits between the words.
 - **Support · ground · void.** The assembly floats on void `#06070B` with star particles; no
-  ground, no pedestal, no cast shadow on a floor.
-- **Light.** The line-and-idea family: drawn lines in `wire`, the beam that draws them in
-  `beam-pink`, the head `core` against the void
-  ([`frame.md`](../../../frame.md) · Palette, Light). No lit-solid faces close the dome; the
-  shell encloses empty space.
-- **Occlusion.** The head parks on a point of the dome's right surface, clear of the strut
-  base (`head_runs.csv` stretch 8: P f495 at 76,796; M f496–583 from 84,764 to 267,258). The
-  title plane reads below the crown, clear of the HUD band.
-- **Entrance · exit.** Arrives as slot 5's board drops below the frame; leaves as the dome
-  sinks out of the frame's bottom, the rise handing off to slot 7
-  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6, joins).
-- **Rhymes.** Dome against tunnel: slot 9's ring is the same structure seen from inside
-  (stage 1 · Set rhymes). Volume with slots 7 and 10 in this act.
-- **What it affords.** A rise past it and a look down: a shell is a surface until the camera
-  is above it, and the rise turns the dome into a volume; a near-hold lets the weave read
-  while the shell stands. The geometry does not decide the move — that is
-  [`camera.md`](camera.md).
+  ground, no pedestal, no cast shadow on a floor. The dust that condenses into the nodes is the
+  same void's own material, gathered out of the air in front of the column
+  ([`choices.md`](choices.md) · C25).
+- **Light.** The line-and-idea family: words and arcs in `wire`, the beam that draws them in
+  `beam-pink`, the query's long-range link in `core`, the head `core` against the void
+  ([`frame.md`](../../../frame.md) · Palette, Light). No lit faces: the arcs are strokes and the
+  words are type.
+- **Occlusion.** The head rides up the column through the dash and strikes the query's node — "it"
+  — where the ember arc ends, and rests there; the film's reference parks it at (76, 796) capture px
+  at f495 and carries it from (84, 764) to (267, 258) over f496–583
+  (`head_runs.csv` stretch 8), and ours is the same place on the sentence's own column.
+- **Entrance · exit.** Arrives out of the dash: the dust gathers onto the eleven places from the
+  window's first frame, each word wiped out of its node behind the gather, the camera swooping
+  from ×0.60 onto the hold and the head riding up the column onto the query's node on the arrival
+  pulse ([`choices.md`](choices.md) · C25); leaves as the sentence sinks out of the frame's bottom
+  while the camera lifts, handing off to slot 7 ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
+  Frame 6, joins).
+- **Rhymes.** The arcs against slot 9's radial rack streaks: both are the same record seen as
+  strokes leaving a centre (stage 1 · Set rhymes). Volume with slots 7 and 10 in this act.
+- **What it affords.** A held frame with a settled push, then a lift: the arcs need a still
+  picture to be read as weights, and the lift turns a column into something the camera passes
+  over. The geometry does not decide the move — that is [`camera.md`](camera.md).
 
 ### Slot 7 · GPT-3, 2020 · designed
 
