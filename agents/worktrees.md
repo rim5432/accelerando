@@ -25,16 +25,16 @@ copy to merge and a question about which copy is true. The records are the build
 they live where the build is integrated, and are written once, at land.
 
 The worktree still carries a read-only snapshot of them so a relative link resolves;
-[`../tools/wt.ps1`](../tools/wt.ps1) `sync` refreshes it. A file on disk is not a file in the
+[`../tools/wt.py`](../tools/wt.py) `sync` refreshes it. A file on disk is not a file in the
 branch: the branch's diff carries no record.
 
 ## The day
 
-```text
-wt.ps1 new 3                  # D:\myhyperframes\wt\stage3, branch stage/3
-wt.ps1 sync 3                 # reset the sandbox to trunk before a new line
-wt.ps1 land 3 -Subject "stage3/T3.3: ..." -Body "stages/stage3/runtime/log.md · L23"
-wt.ps1 rm 3
+```powershell
+python tools/wt.py new 3                  # D:\myhyperframes\wt\stage3, branch stage/3
+python tools/wt.py sync 3                 # reset the sandbox to trunk before a new line
+python tools/wt.py land 3 -Subject "stage3/T3.3: ..." -Body "stages/stage3/runtime/log.md · L23"
+python tools/wt.py rm 3
 ```
 
 1. Read the stage's records from the worktree's snapshot, or from the main tree; they are the same
@@ -43,7 +43,7 @@ wt.ps1 rm 3
    `stage/3` as `stage3/<task>: ...`; the commit carries code and evidence only.
 3. Before land, write the line's record in the main tree: the `runtime/log.md` row, the task's
    `Status`, any `C`/`K` change. This is the one canonical copy.
-4. `wt.ps1 land 3` takes the trunk lock, squashes `stage/3`, regenerates `film/timing.js` from
+4. `python tools/wt.py land 3` takes the trunk lock, squashes `stage/3`, regenerates `film/timing.js` from
    `STORYBOARD.md`, runs `stage_check` (printed, not fatal), refuses a sandbox a live render holds, commits code and record in one
    `stage3/<task>: ...` commit, and resets `stage/3` to the new trunk. `-Check` also runs
    `npm run check` before the commit.
