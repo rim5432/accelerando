@@ -5,6 +5,7 @@
 // The arrival is the row's own (systems/change.js).
 import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
 import { changeAt } from "/film/systems/change.js";
+import { NOTES } from "/film/notes.js";
 import { journeyAt } from "./journey.js";
 
 const FLICKER = [0.3, 1.5, 5.4, 3.8, 2.4, 1.4, 1]; // of the head's light, a frame each, from the burst's window: a blink, a flare, its afterlight
@@ -39,8 +40,26 @@ export function makeBeam(rig) {
     size: between(SPARK.size),
   }));
 
-  // The head's light as a multiple of its own.
+  // The head's light as a multiple of its own — and, on a note's beat, a little beyond it
+  // (stage2/C94): the words take the head's ring, and the head takes the words', so the line and
+  // the dot ring together rather than one borrowing the other's light.
+  const RING = 9; // frames the answer lasts, the same span hud.js gives the note's glow
+  function noteLight(t) {
+    const frame = frameOf(t);
+    const node = nodeAtFrame(frame);
+    const note = NOTES[node.id];
+    if (!note) return 0;
+    // The words' landing alone: the arrival already draws the head white through its own burst, and
+    // answering it again puts a second flare on the crash (C110).
+    const beat = note.from + (note.in ?? 4);
+    const age = frame - beat;
+    return age >= 0 && age < RING ? 0.45 * (1 - age / RING) : 0;
+  }
   function lightAt(t) {
+    const own = ownLight(t);
+    return own * (1 + noteLight(t));
+  }
+  function ownLight(t) {
     if (!burst) return 1;
     const x = t * FILM.fps - burst.f0;
     if (x < 0 || x >= FLICKER.length - 1) return 1;
@@ -140,5 +159,5 @@ export function makeBeam(rig) {
     };
   }
 
-  return { lightAt, burstAt, impactAt, trailAt, sparksAt };
+  return { lightAt, noteLight, ownLight, burstAt, impactAt, trailAt, sparksAt };
 }

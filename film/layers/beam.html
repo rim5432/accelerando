@@ -50,6 +50,7 @@
         const rig = makeCameraSystem(THREE);
         const beam = makeBeam(rig);
         const GLOW = 56; // the glow's radius on the film's canvas at a station, in pixels
+        const FLARE = 0.6; // the share of that radius a note's lift adds as a second pass: a glow's alpha is held at one, so a light past it is drawn again rather than brighter (stage2/C94)
         const REACH = 1500; // px: past this the shockwave's band has left the frame
 
         // The shock of an arrival is a band of the head's own light, drawn round it where it strikes.
@@ -203,6 +204,10 @@
           // The head is a thing of the world: nearer than a station, its halo grows with the square
           // root of the magnification, and with its own light.
           const radius = GLOW * Math.sqrt(rig.moveAt(t).zoom) * (1 + 0.12 * (light - 1));
+          // The words' beat alone: the head at its own light, lifted by the note (stage2/C94). The
+          // arrival's own flare is not doubled — the burst already draws the head white.
+          const own = beam.ownLight(t);
+          const lift = own <= 1 ? beam.noteLight(t) : 0;
           const { samples, instants } = shutterAt(rig, t);
           ctx.globalCompositeOperation = "lighter";
           drawTrail(t);
@@ -210,8 +215,13 @@
           drawImpact(t);
           // The glow is drawn at every instant of the exposure: a smear where the head moves, a halo
           // where it does not.
-          for (const at of instants.map((time) => rig.projectAt(time, rig.headAt(time))))
-            if (at.front) drawGlow(at.x, at.y, radius, Math.min(light, 1) / samples);
+          for (const at of instants.map((time) => rig.projectAt(time, rig.headAt(time)))) {
+            if (!at.front) continue;
+            drawGlow(at.x, at.y, radius, Math.min(light, 1) / samples);
+            // The words' beat drawn again inside the halo: the dot brightens with them, not only
+            // widens.
+            if (lift > 0) drawGlow(at.x, at.y, radius * FLARE, lift / samples);
+          }
           ctx.globalCompositeOperation = "source-over";
         });
       </script>

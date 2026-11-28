@@ -14,7 +14,7 @@ const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const digitsOf = (text) => Number(text.replace(/\D/g, ""));
 const shapeOf = (text) => text.replace(/\d/g, "#");
 
-// How long a note answers a shock (stage2/C92): the head's ring lives three frames (beam.js ·
+// How long a note answers a shock (stage2/C94): the head's ring lives three frames (beam.js ·
 // IMPACT), and the words hold its light a few past that, so the glow is gone before the line is.
 const RING = 9;
 
@@ -90,7 +90,7 @@ export function hudAt(t) {
     ],
     lines: (node.lines ?? []).map((text, i) => ({ key: String(i), text, opacity: 1 })),
     // A note is a device's own line, in and out by opacity across its frames (stage2/C79) — and it
-    // answers the head's shock (stage2/C92): the words carry the dot's own red rather than paper,
+    // answers the head's shock (stage2/C94): the words carry the dot's own red rather than paper,
     // and the light that leaves the head on the strike runs through them as a flare that settles
     // over the shock's own few frames. The note's beat is when it is in, since in this stage's two
     // notes no strike falls inside the words' window.
@@ -150,7 +150,7 @@ function build(line) {
 }
 
 // What a line shows at the instant, set whole: its glyphs' opacities, its reels' places, its own
-// — and, for a note, the light the head's shock puts in it (stage2/C92).
+// — and, for a note, the light the head's shock puts in it (stage2/C94).
 // A title is not yet a line to read while it decodes, and the layout's checks are told so.
 function update(el, { text, from, roll = 1, shown, opacity, glow }) {
   if (shown !== undefined) {
@@ -165,7 +165,7 @@ function update(el, { text, from, roll = 1, shown, opacity, glow }) {
   }
   if (glow !== undefined) {
     // The field wears the light, not the line: the note's colour and its shadow are the field's
-    // declarations, so the value has to sit where those resolve (stage2/C92).
+    // declarations, so the value has to sit where those resolve (stage2/C94).
     el.parentElement?.style.setProperty("--glow", glow.toFixed(3));
     el.style.setProperty("--glow", glow.toFixed(3));
   }

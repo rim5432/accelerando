@@ -51,6 +51,11 @@
 > task (C102); its batches are the Perceptron's (C103, L43), the board's (C104, C105, L44), the depth
 > blur in the two holds (C106, L45) and the dash as a comet (C107, C108, L47); sealed on them, three
 > ideas named and not taken (C109, L48).
+>
+> **S2e (2026-11-29).** `C94`'s code half, on the person's `ok` — a period row, not a task (C110):
+> `beam.js`'s note is the head's light on the words' landing, the glow is drawn a second time inside
+> its halo on that beat, the six comments that still said C92 now say C94, and the slice is rendered
+> again (L49). `C94`'s writing half was already `HEAD`'s; only its code was owed.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
