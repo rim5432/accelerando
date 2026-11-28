@@ -1,0 +1,17 @@
+#!/bin/sh
+# wt: a stage branch carries code and evidence; stage records and generated tables stay on trunk.
+# Installed by tools/wt.ps1 (init, or the first new).
+branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+case "$branch" in
+  stage/*)
+    bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^(stages/(roadmap|glossary)\.md|stages/stage[0-9]+/design/.*\.md|stages/stage[0-9]+/runtime/.*\.md|film/timing\.js|tools/clock/timing\.json)$' || true)
+    if [ -n "$bad" ]; then
+      echo "wt: stage branches carry code only." >&2
+      echo "These records or generated files belong on trunk:" >&2
+      echo "$bad" | sed 's/^/  /' >&2
+      echo "Write them in the main tree and land with tools/wt.ps1 land <stage>." >&2
+      exit 1
+    fi
+    ;;
+esac
+exit 0

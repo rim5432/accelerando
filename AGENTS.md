@@ -149,6 +149,28 @@ expression. Keep the two apart.
 - **If the person cannot see it, it is not ready to show.** Build the missing element — the device,
   the camera move, the imagery — and show it then.
 
+## Worktrees
+
+A stage's **code** may be worked in its own worktree; its **records** stay on trunk. One worktree
+per open stage, branch `stage/<N>`, at `D:\myhyperframes\wt\stage<N>`. The branch carries
+`film/**`, the film's root design files (`STORYBOARD.md`, `frame.md`, `BRIEF.md`), and the stage's
+`probes/**` and runtime JSON. It never carries `stages/**/design/**`,
+`stages/**/runtime/*.md`, `stages/roadmap.md`, `stages/glossary.md`, `film/timing.js` or
+`tools/clock/timing.json`; those are written and committed on trunk, once, at land.
+
+```text
+powershell -File tools/wt.ps1 new 3
+powershell -File tools/wt.ps1 land 3 -Subject "stage3/T3.3: ..." -Body "..."
+powershell -File tools/wt.ps1 rm 3
+```
+
+`tools/wt.ps1` also has `init`, `list`, `sync` and `doctor`; the pre-commit hook it installs
+refuses a record on a `stage/*` branch. `land` squashes the code, regenerates the clock table and
+commits the record the stage wrote on trunk, refusing a sandbox a live render holds. Read
+[`agents/worktrees.md`](agents/worktrees.md) before the first one: it is the day, the path table
+and the rules. The split between stages is `stage3/C18`; this changes where code is edited, not
+who owns which file.
+
 ## Commands
 
 Set the environment first, once per shell session. Without it the CLI tries to download Chrome and
