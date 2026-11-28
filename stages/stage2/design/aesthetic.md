@@ -11,9 +11,9 @@ decision it names is a row in `choices.md`; C38 admits the page. The set geometr
 `evidence.md`; this page carries neither a set dimension nor a camera number.
 
 **Reached from** [`plan.md`](plan.md) · T4.1, T4.2, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C38, C55, C24, C94. **Bound by** [`constraints.md`](constraints.md) ·
-K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94. This page
-is an explanatory design page: the plan reads it, and it decides nothing by itself.
+[`choices.md`](choices.md) · C38, C55, C24, C94, C103. **Bound by** [`constraints.md`](constraints.md) ·
+K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94, C103. This
+page is an explanatory design page: the plan reads it, and it decides nothing by itself.
 
 The reference is evidence, not a model. Its reading is
 [`reference/11_aesthetics/imagery/readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
@@ -149,7 +149,12 @@ lattice, the crossings as dust), with the slab at 1.12 so the board fills the fr
 reference's does ([`choices.md`](choices.md) · C80). At the frame it sorts, the rule and the face
 take `leaf` for twelve frames, and the machine says so in its own line under the film's: **"Got it."**
 — in `ember`, the dot's own red, and lit by the dot's answering flare a beat after it lands
-([`choices.md`](choices.md) · C79, C94). The set's geometry
+([`choices.md`](choices.md) · C79, C94). About the hero rings stand sixty smaller ones, the
+samples — `smoke` at rest, two crowds about the two clusters — so the slab reads a population and not
+twelve marks; the rule's light stands off the slab as a low ridge, and after each swing its last place
+stays as a faint ghost, the path it learned by. The strike wakes the slab: a ring of paper light runs
+out over the grid from the head's park, and the struck edge kicks up dust that falls back on the face
+([`choices.md`](choices.md) · C103). The set's geometry
 and its depth bands are [`space.md`](space.md) · Slot 2; the camera that meets it is
 [`camera.md`](camera.md) · Slot 2.
 
@@ -164,7 +169,9 @@ take `leaf` for twelve frames, a green wave runs out over the face, and under th
 the machine says **"Got it."** — the only line in the film spoken by a thing on the screen rather
 than by the film ([`choices.md`](choices.md) · C79), and the only line in the stage that wears the
 dot's red: when it is whole, both it and the dot take one flare and settle
-([`choices.md`](choices.md) · C94).
+([`choices.md`](choices.md) · C94). And the correction is an event with a cause: a failed guess sends
+an `amber` bead back from the ring it lit to the rule, and the rule, taking it, swings — the samples on
+the wrong side crossing with their heroes ([`choices.md`](choices.md) · C103).
 
 **What is withheld.** The weights' values, the third cluster, the direction of the error; the chord
 withholds its third, and with it the judgment. The reference's own in-world labels are arrangement
@@ -177,7 +184,7 @@ reads only rings moving.
 
 **Where it fails.** The amber can read as an alarm if it stays lit too long; the close-up can read
 as a product shot if the slab has nothing to do in it; the rings can read as decoration if they
-never change state. A crash that lands as a landing, or a flat grid with dots against copy that says
+never change state, and the crowds as noise where the heroes' `amber` does not lead them. A crash that lands as a landing, or a flat grid with dots against copy that says
 *failed guesses*, both fail the same check: the device must be seen to do its verb
 ([`plan.md`](plan.md) · T12.1).
 

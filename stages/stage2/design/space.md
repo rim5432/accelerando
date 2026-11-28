@@ -9,9 +9,9 @@ this stage's [`evidence.md`](evidence.md), and the move each station affords is 
 *placed*; a part we changed is marked *designed*.
 
 **Reached from** [`plan.md`](plan.md) · T6.1, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C59, C48, C49, C62, C63. **Bound by**
+[`choices.md`](choices.md) · C59, C48, C49, C62, C63, C103. **Bound by**
 [`constraints.md`](constraints.md) · K18, K4, K22. **Answers to**
-[`rationale.md`](rationale.md) · C59, C49, C62, C63, K18, K4, K22. This page is an
+[`rationale.md`](rationale.md) · C59, C49, C62, C63, C103, K18, K4, K22. This page is an
 explanatory design page: the plan reads it, and it decides nothing by itself.
 
 Both stations float on the act's black void; neither has a floor, a room, a scale
@@ -28,7 +28,9 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
   to the dividing line's left, six large to its right — and a bright bar across the slab
   that is the machine's weights. The slab, the rings and the wires are one assembly built
   from the device's verb, *fire* ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 2;
-  `film/devices/perceptron.js`).
+  `film/devices/perceptron.js`). About the ring-nodes stand sixty smaller rings, the samples —
+  thirty a cluster, `smoke` at rest, the population the heroes sort with ([`choices.md`](choices.md) ·
+  C103).
 - **Geometry.** One tilted plane: the slab carries the lattice, the rings and the wires
   on its face; the dividing bar stands a little off the face, between the two clusters.
   The head docks at the middle of the slab's lower edge; its beam runs to the bar's
@@ -57,7 +59,9 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
   (`frame.md` · Light, The lit solid). The slab and rings are matte lit solids; `ember`
   is the beam's head alone, one accent on the station; `amber` lights one ring on the
   slab's face — a ring of the wrong class, on the wrong side of the bar; it holds there
-  until the line swings it to its own side and it turns white again. What the ring reads
+  until the line swings it to its own side and it turns white again; the rule's light stands
+  22 px off the slab as a ridge, and a failed guess's `amber` is in the ring it lit, in the samples
+  about it and in the bead that returns to the rule (`choices.md` · C103). What the ring reads
   as is [`aesthetic.md`](aesthetic.md) · Slot 2 (`choices.md` · C49).
 - **Occlusion.** The two clusters read one on each side of the bar; the parked head sits
   below the slab's lower edge, clear of the rings (`head_runs.csv` stretch 1: parks

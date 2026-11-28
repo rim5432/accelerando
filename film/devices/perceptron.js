@@ -15,8 +15,15 @@
 // lit — a failed guess held — until, after the next trial, the line swings past it and carries it
 // over to its own side, white again: two swings, each clearing what the pulses before it lit, and
 // nothing lit while anything is held. After the second, every pulse finds nothing wrong and the
-// rings answer with a wave of white: it sorts. Every state is a function of the frames since the
-// head arrived.
+// rings answer with a wave of white: it sorts.
+//
+// The strike wakes it, and the rule is seen to be learned (stage2/C103): a front of light runs out over
+// the grid from the park, and the impact kicks up dust that falls back on the face. The rule's light
+// stands as a ridge off the slab, and after each swing its last place stays as a ghost. A failed guess
+// returns to it: an amber bead runs from each ring the guess lit to the line, and the line, taking it,
+// swings. About the hero rings stand the samples, small rings in two crowds — the wrong side of them
+// crosses at its correction with the heroes', and the wave takes them last. Every state is a function
+// of the frames since the head arrived.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
@@ -50,6 +57,30 @@ const CHIPS = 8;
 const TRAY = { x: -WIDTH / 2 + 34, y: -HEIGHT / 2 + 26, gap: 22 };
 const FEED = 4; // frames a chip takes from the stack to the wires' root
 const ROOT = [-120, 0, 44]; // where the wires begin, in the slab's units
+// The strike (stage2/C103): a front of light runs out over the grid from the park — a soft ring on
+// the face, and the grid lines lit as it crosses them — and the impact kicks up dust that falls back
+// on the face. Both are spent before the hold attends.
+const WAKE_FOR = 11; // frames the front takes to the slab's far corner
+const WAKE_BAND = 28; // px: half the width of the ring of light on the face
+const WAKE_REST = 10; // frames the lit grid takes to settle once the front is gone
+const GRAINS = 320;
+const AIR = 30; // frames a grain is in the air
+const FALL = 0.45; // px a frame a frame: the dust's pull back to the face
+// The rule's light (stage2/C103): the ridge it stands as, the ghosts it leaves, and the beads a failed
+// guess returns to it as.
+const WALL = 22; // px the ridge stands off the slab, bright at the face and gone at its top
+const GHOST = [0.28, 0.42]; // the light of the line's two earlier places, after the second swing
+const RETURN = 14; // frames an error takes from its ring to the rule: the swing waits for it
+// The samples: small rings about the two clusters, the population the hero rings sort with. Their
+// places are laid out once from a seed — in each crowd a scatter with none on another or on a hero
+// ring's slot, clear of the rule's band; over the slab a scatter for the crash, each on its own side
+// or, for one the rule must carry over, the other's (stage2/C103).
+const SAMPLES = 30; // a crowd
+const PITCH = 13; // px at the least between two samples
+const CROWD = [
+  { at: [-122, 0], rx: 94, ry: 60, wrong: [2, 4] }, // per correction: how many start on the wrong side
+  { at: [120, 0], rx: 100, ry: 68, wrong: [2, 4] },
+];
 // A ring: its radius, where it lies scattered at the crash, the slot it is sorted into, and its
 // correction (none for a ring already on its own side). Small rings end on the left, large on the right.
 const RINGS = [
@@ -76,6 +107,8 @@ export function makePerceptron(THREE, { solid, line }) {
   const amber = new THREE.Color(PALETTE.amber);
   const white = new THREE.Color(PALETTE.paper);
   const quiet = new THREE.Color(PALETTE.leaf); // the verdict's green (stage2/C79)
+  const soft = new THREE.Color(PALETTE.smoke); // a sample at rest: dimmer than the hero rings it sorts with
+  const scattered = [];
   const object = new THREE.Group();
   const slab = new THREE.Group();
   slab.scale.setScalar(1.12); // the close-up is measured against the reference's board: it fills more of the frame
@@ -202,6 +235,139 @@ export function makePerceptron(THREE, { solid, line }) {
     0,
     PALETTE.leaf,
   );
+  // The strike's front (stage2/C103): a ring of light on the face, running out from the park, and the
+  // lattice once more behind it, each vertex carrying its reach from the park, lit where the front is
+  // passing and dimly behind it. The front's place and the grid's rest are the instant's, so a frame
+  // sought alone is the frame played to.
+  const wake = { front: { value: px(-WAKE_BAND) }, rest: { value: 0 } };
+  const inkOf = { value: new THREE.Color(PALETTE.paper) };
+  const wave = new THREE.Mesh(
+    new THREE.PlaneGeometry(px(WIDTH), px(HEIGHT)),
+    new THREE.ShaderMaterial({
+      uniforms: { ...wake, band: { value: px(WAKE_BAND) }, ink: inkOf },
+      vertexShader: `
+        varying vec2 vAt;
+        void main() {
+          vAt = position.xy;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform float front;
+        uniform float band;
+        uniform float rest;
+        uniform vec3 ink;
+        varying vec2 vAt;
+        void main() {
+          float reach = length(vAt - vec2(0.0, ${px(-HEIGHT / 2)}));
+          float lit = exp(-pow((reach - front) / band, 2.0));
+          gl_FragColor = vec4(ink, lit * rest * 0.42);
+          #include <colorspace_fragment>
+        }`,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  wave.position.z = px(9.2);
+  wave.scale.setScalar(0.001);
+  slab.add(wave);
+  const wakeGeo = new THREE.BufferGeometry();
+  const reach = [];
+  for (let i = 0; i < lattice.length; i += 3)
+    reach.push(px(Math.hypot(lattice[i], lattice[i + 1] + HEIGHT / 2)));
+  wakeGeo.setAttribute("position", new THREE.Float32BufferAttribute(lattice.map(px), 3));
+  wakeGeo.setAttribute("reach", new THREE.Float32BufferAttribute(reach, 1));
+  const grid = new THREE.LineSegments(
+    wakeGeo,
+    new THREE.ShaderMaterial({
+      uniforms: { ...wake, band: { value: px(WAKE_BAND * 1.3) }, ink: inkOf },
+      vertexShader: `
+        attribute float reach;
+        varying float vReach;
+        void main() {
+          vReach = reach;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform float front;
+        uniform float band;
+        uniform float rest;
+        uniform vec3 ink;
+        varying float vReach;
+        void main() {
+          float lit = exp(-pow((vReach - front) / band, 2.0));
+          float behind = smoothstep(front, front - 5.0 * band, vReach) * 0.32;
+          gl_FragColor = vec4(ink, (lit + behind) * rest);
+          #include <colorspace_fragment>
+        }`,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  wakeGeo.setDrawRange(0, 0);
+  slab.add(grid);
+  // The impact's dust: square `dust` sprites in pixels of the film (frame.md · Materials), each a
+  // closed form of the frames since the strike — thrown up off the struck edge, falling back on the
+  // face and lying there until it fades. Their throws are laid out once from a seed.
+  let seed = 1958;
+  const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const grains = Array.from({ length: GRAINS }, () => {
+    const angle = (0.15 + chance() * 0.7) * Math.PI; // up the slab, off its struck edge
+    const run = 1.5 + chance() * 5.5;
+    return {
+      vx: Math.cos(angle) * run,
+      vy: Math.sin(angle) * run,
+      vz: 4 + chance() * 8,
+      x: (chance() - 0.5) * 220,
+      size: 2.5 + chance() * 4,
+      bright: 0.35 + chance() * 0.5,
+    };
+  });
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(GRAINS * 3), 3));
+  dustGeo.setAttribute(
+    "aSize",
+    new THREE.Float32BufferAttribute(
+      grains.map((g) => g.size),
+      1,
+    ),
+  );
+  dustGeo.setAttribute(
+    "aBright",
+    new THREE.Float32BufferAttribute(
+      grains.map((g) => g.bright),
+      1,
+    ),
+  );
+  const dust = new THREE.Points(
+    dustGeo,
+    new THREE.ShaderMaterial({
+      uniforms: { ink: { value: new THREE.Color(PALETTE.dust) }, fade: { value: 0 } },
+      vertexShader: `
+        attribute float aSize;
+        attribute float aBright;
+        varying float vBright;
+        void main() {
+          vBright = aBright;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = aSize;
+        }`,
+      fragmentShader: `
+        uniform vec3 ink;
+        uniform float fade;
+        varying float vBright;
+        void main() {
+          gl_FragColor = vec4(ink, vBright * fade);
+          #include <colorspace_fragment>
+        }`,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  dustGeo.setDrawRange(0, 0);
+  slab.add(dust);
 
   // A halo is light with no edge: one white gradient, tinted per use, so a ring's light can follow its
   // ring from ink to amber to white without a texture per state. A shape that carries its own edge
@@ -285,6 +451,38 @@ export function makePerceptron(THREE, { solid, line }) {
     slab.add(mesh);
     return mesh;
   });
+  const samples = [];
+  CROWD.forEach(({ at, rx, ry, wrong }, side) => {
+    const seats = [];
+    for (let tries = 0; seats.length < SAMPLES && tries < 8000; tries++) {
+      const angle = chance() * 2 * Math.PI;
+      const rho = Math.sqrt(chance());
+      const x = at[0] + Math.cos(angle) * rho * rx;
+      const y = at[1] + Math.sin(angle) * rho * ry;
+      const clear = (other, gap) => Math.hypot(x - other[0], y - other[1]) >= gap;
+      if (Math.abs(x) < 34) continue;
+      if (!RINGS.slice(6 * side, 6 * side + 6).every((ring) => clear(ring.to, ring.r + 8)))
+        continue;
+      if (!seats.every((seat) => clear(seat, PITCH))) continue;
+      seats.push([x, y]);
+    }
+    seats.forEach(([x, y], j) => {
+      const fix = j < wrong[0] ? 0 : j < wrong[0] + wrong[1] ? 1 : undefined;
+      const sign = (side === 0 ? -1 : 1) * (fix === undefined ? 1 : -1);
+      let from;
+      do from = [sign * (22 + chance() * 183), (chance() - 0.5) * 208];
+      while (scattered.some((other) => Math.hypot(from[0] - other[0], from[1] - other[1]) < 11));
+      scattered.push(from);
+      const mesh = new THREE.Mesh(
+        new THREE.TorusGeometry(px(5), px(1.5), 6, 14),
+        new THREE.MeshBasicMaterial({ color: PALETTE.smoke }),
+      );
+      mesh.position.set(px(from[0]), px(from[1]), px(40));
+      mesh.userData = { from, to: [x, y], fix };
+      slab.add(mesh);
+      samples.push(mesh);
+    });
+  });
   const slot = (k) => RINGS[k].to;
   const links = [];
   for (let k = 0; k < 6; k++)
@@ -324,6 +522,70 @@ export function makePerceptron(THREE, { solid, line }) {
   );
   barGlow.position.z = px(-1);
   rule.add(barGlow);
+  // The rule's ridge (stage2/C103): the line's light stands off the slab as a low sheet — bright at
+  // the face, gone at its top and at its ends — and swings with the bar. After a swing the line's last
+  // place stays as a ghost: the path it learned by.
+  const sheet = (() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 32;
+    canvas.height = 64;
+    const ctx = canvas.getContext("2d");
+    const data = ctx.createImageData(32, 64);
+    for (let y = 0; y < 64; y++)
+      for (let x = 0; x < 32; x++) {
+        const up = 1 - (y + 0.5) / 64; // the canvas's bottom row is the sheet's foot
+        const across = Math.min((x + 0.5) / 32, 1 - (x + 0.5) / 32) / 0.08;
+        const i = 4 * (y * 32 + x);
+        data.data[i] = data.data[i + 1] = data.data[i + 2] = 255;
+        data.data[i + 3] = Math.round(255 * Math.exp(-up * 7) * Math.min(1, across));
+      }
+    ctx.putImageData(data, 0, 0);
+    return new THREE.CanvasTexture(canvas);
+  })();
+  const wall = new THREE.Mesh(
+    new THREE.PlaneGeometry(px(292), px(WALL)),
+    new THREE.MeshBasicMaterial({
+      map: sheet,
+      color: PALETTE.paper,
+      transparent: true,
+      opacity: 0.5,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    }),
+  );
+  wall.rotation.x = Math.PI / 2;
+  wall.position.z = px(WALL / 2);
+  rule.add(wall);
+  const ghosts = LINE.slice(0, 2).map((angle) => {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(px(2), px(292), px(1)),
+      new THREE.MeshBasicMaterial({ color: PALETTE.wire, transparent: true, opacity: 0 }),
+    );
+    mesh.rotation.z = angle;
+    mesh.position.z = px(45);
+    slab.add(mesh);
+    return mesh;
+  });
+  // A failed guess returns to the rule (stage2/C103): from each hero ring the guess lit, an amber bead
+  // runs to the nearest point of the line and is gone into it as the line swings for that ring — the
+  // error is what moves the weight. It gathers speed as it goes, and the line takes its colour while
+  // it swings.
+  const beads = RINGS.flatMap(({ from, fix }) => {
+    if (fix === undefined) return [];
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(px(6), 10, 8),
+      new THREE.MeshBasicMaterial({ color: PALETTE.amber }),
+    );
+    const lit = halo(46, 46);
+    lit.material.color.set(PALETTE.amber);
+    mesh.add(lit);
+    mesh.scale.setScalar(0.001);
+    slab.add(mesh);
+    const along = { x: -Math.sin(LINE[fix]), y: Math.cos(LINE[fix]) };
+    const reach = Math.max(-146, Math.min(146, from[0] * along.x + from[1] * along.y));
+    return [{ mesh, from, fix, to: [along.x * reach, along.y * reach] }];
+  });
   // The machine's own answer at the learn: a ring of green runs out over the face from the rule.
   const ripple = new THREE.Mesh(
     new THREE.TorusGeometry(px(118), px(2.6), 6, 72),
@@ -368,22 +630,26 @@ export function makePerceptron(THREE, { solid, line }) {
     const green =
       between(since, LEARN - 1, LEARN + 1) * (1 - between(since, LEARN + 2, LEARN + GREEN));
     rule.rotation.z = LINE[0] + (LINE[1] - LINE[0]) * swung[0] + (LINE[2] - LINE[1]) * swung[1];
-    rings.forEach((mesh, k) => {
-      const { from, to, fix } = RINGS[k];
+    // What a sorted thing shows — a hero ring or a sample: its place between scatter and slot, how
+    // far it is lit for a failed guess, and where the wave's crest is at it.
+    const sorted = ({ from, to, fix }, order) => {
       const gathered = fix === undefined ? between(since, GATHER[0], GATHER[1]) : swung[fix];
-      // A ring on the wrong side is lit from its failed guess until the line has carried it over.
-      const wrong =
-        fix === undefined
-          ? 0
-          : between(since, CORRECTIONS[fix].lit, CORRECTIONS[fix].lit + 2) * (1 - gathered);
-      // Once it sorts, every pulse is answered with a wave of white, small rings first.
-      const crest = s - 9 - (k % 6) * 0.5;
-      const wave = trial >= 4 ? between(crest, 0, 1) * (1 - between(crest, 3, 5)) : 0;
-      mesh.position.set(
-        px(from[0] + (to[0] - from[0]) * within(gathered)),
-        px(from[1] + (to[1] - from[1]) * within(gathered)),
-        px(42),
-      );
+      const crest = s - 9 - order * 0.5;
+      return {
+        x: px(from[0] + (to[0] - from[0]) * within(gathered)),
+        y: px(from[1] + (to[1] - from[1]) * within(gathered)),
+        // A ring on the wrong side is lit from its failed guess until the line has carried it over.
+        wrong:
+          fix === undefined
+            ? 0
+            : between(since, CORRECTIONS[fix].lit, CORRECTIONS[fix].lit + 2) * (1 - gathered),
+        // Once it sorts, every pulse is answered with a wave of white, small rings first.
+        wave: trial >= 4 ? between(crest, 0, 1) * (1 - between(crest, 3, 5)) : 0,
+      };
+    };
+    rings.forEach((mesh, k) => {
+      const { x, y, wrong, wave } = sorted(RINGS[k], k % 6);
+      mesh.position.set(x, y, px(42));
       mesh.material.color
         .copy(ink)
         .lerp(amber, wrong)
@@ -396,6 +662,37 @@ export function makePerceptron(THREE, { solid, line }) {
       spill.material.color.copy(mesh.material.color);
       spill.material.opacity = 0.4 * lit.material.opacity;
     });
+    samples.forEach((mesh, k) => {
+      const { x, y, wrong, wave } = sorted(mesh.userData, k % 9);
+      mesh.position.set(x, y, px(40));
+      mesh.material.color
+        .copy(soft)
+        .lerp(amber, wrong)
+        .lerp(white, Math.max(wave, contact * 0.6));
+      mesh.scale.setScalar(1 + 0.4 * Math.max(wrong, wave, contact * 0.4));
+    });
+    // The strike (stage2/C103): the front runs out over the grid and the grid settles behind it;
+    // the dust it kicked up falls back on the face and lies there as it fades.
+    const waking = since >= 0 && since < WAKE_FOR + WAKE_REST;
+    wakeGeo.setDrawRange(0, waking ? Infinity : 0);
+    wave.scale.setScalar(waking ? 1 : 0.001);
+    if (waking) {
+      wake.front.value = px(Math.hypot(WIDTH / 2, HEIGHT) * within(since / WAKE_FOR));
+      wake.rest.value = 1 - between(since, WAKE_FOR, WAKE_FOR + WAKE_REST);
+    }
+    const inAir = since >= 0 && since < AIR;
+    dustGeo.setDrawRange(0, inAir ? Infinity : 0);
+    if (inAir) {
+      grains.forEach((grain, k) => {
+        const lift = Math.max(0, grain.vz * since - (FALL / 2) * since * since);
+        dustGeo.attributes.position.array.set(
+          [px(grain.x + grain.vx * since), px(-HEIGHT / 2 + grain.vy * since), px(9 + lift)],
+          3 * k,
+        );
+      });
+      dustGeo.attributes.position.needsUpdate = true;
+      dust.material.uniforms.fade.value = (1 - since / AIR) ** 2;
+    }
     pulses.forEach((mesh) => {
       mesh.scale.setScalar(travel > 0 && travel < 1 ? Math.sin(travel * Math.PI) : 0.001);
       // The input goes in at the root and out along the wire it has weight on: half the run to the
@@ -431,7 +728,26 @@ export function makePerceptron(THREE, { solid, line }) {
         .lerp(quiet, green * 0.7);
     });
     bar.material.color.copy(white).lerp(quiet, green);
-    barGlow.material.color.copy(white).lerp(quiet, green);
+    // The rule's light (stage2/C103): amber while it takes an error and swings for it, green at the
+    // verdict; the wall wears what the bar's light wears, and the line's last places come back as
+    // ghosts as it leaves them.
+    const warm = 0.6 * Math.max(Math.sin(Math.PI * swung[0]), Math.sin(Math.PI * swung[1]));
+    barGlow.material.color.copy(white).lerp(amber, warm).lerp(quiet, green);
+    wall.material.color.copy(barGlow.material.color);
+    wall.material.opacity = 0.5 + 0.16 * Math.sin(travel * Math.PI) + 0.3 * green;
+    ghosts[0].material.opacity = GHOST[0] * swung[0];
+    ghosts[1].material.opacity = GHOST[1] * swung[1];
+    beads.forEach(({ mesh, from, to, fix }) => {
+      const u = between(since, CORRECTIONS[fix].swing - RETURN, CORRECTIONS[fix].swing);
+      const run = u * u; // it gathers speed into the line
+      mesh.scale.setScalar(u > 0 && u < 1 ? 1 : 0.001);
+      mesh.position.set(
+        px(from[0] + (to[0] - from[0]) * run),
+        px(from[1] + (to[1] - from[1]) * run),
+        px(48),
+      );
+      mesh.children[0].material.opacity = 0.7 * Math.sin(run * Math.PI);
+    });
     flush.material.opacity = 0.3 * green;
     barGlow.material.opacity = 0.26 + 0.12 * Math.sin(travel * Math.PI) + 0.36 * green;
     // The answer runs out from the rule in green, over the face, and is gone before the wave answers.
