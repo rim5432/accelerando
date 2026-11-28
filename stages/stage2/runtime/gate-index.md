@@ -68,6 +68,7 @@ Delivery quality unless said; capture and wall seconds a frame where both were t
 | The hardest move has its cost at delivery quality in the log, and its frames under `runtime/` | L20; [`handoff.jpg`](handoff.jpg), [`flythrough.jpg`](flythrough.jpg) |
 | `npm run check` is clean | 0 errors, 12 warnings, all outside the slice (L22); 0 errors, 9 warnings on L26's build |
 | Every debt a row of `choices.md` naming its payer; every debt this stage pays has its line's row | `C17`, `C26`, `C31`, `C37`, `C42`, `C53`, `C58`; L4, L10, L17, L18, L19, L21 |
+| Every `E` row of [`../design/scaffold.md`](../design/scaffold.md) is retired, none, or standing with its payer | `scaffold.md` · E1–E19: nine retired, nine none, one standing (E2, stage 9); rule `X` passes (L57) |
 
 ## Open debts and their payers
 

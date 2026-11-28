@@ -8,6 +8,7 @@
 > **The one question.** Does the grammar hold?
 
 Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C117`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
 Stations: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Measured ledger:
@@ -103,6 +104,8 @@ pages and restates none of their values.
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it; and every debt this stage
   pays (below) has its line's row in the log.
+- Every `E` row of [`scaffold.md`](scaffold.md) is `retired`, `none`, or `standing` with the stage
+  that pays it; no scaffolding stands unnamed (`C117`).
 
 ## Debts this stage pays
 

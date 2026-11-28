@@ -92,8 +92,9 @@ none is deleted.
 - The slice is the bar; a new scope is a period row, and none is open today — the read (C42) is what
   waits.
 - The record system is not on this line: it changes by a `system` row in whatever stage is open, and
-this stage wrote its first row (`C115`); the plan's convention is `stage1/C83`'s. Its own keeping is
-a duty, not a scope: the five documents and this sheet stay true by `tools/stage_check.py` and
+this stage wrote its first row (`C115`) and its second (`C117`, the exit ledger); the plan's
+convention is `stage1/C83`'s. Its own keeping is a duty, not a scope: the five documents, the
+exit ledger and this sheet stay true by `tools/stage_check.py` and
 `tools/docs_links.py`, and a change is logged the day it lands.
 
 ## Verdicts

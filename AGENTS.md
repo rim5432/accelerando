@@ -43,9 +43,10 @@ from them is a decision, and is written down as one.
 **State of the build.** Read the stage's policy sheet first, not this page:
 [`stages/roadmap.md`](stages/roadmap.md) gives the order. A plan stays open; its policy sheet says
 which scope is in, sealed, frozen or out, and the stage with an open scope is the one in progress.
-Its `plan.md` says what it builds, its `runtime/log.md` what is done. Where a stage carries no policy
-sheet, its plan's *Open* / *Not open* line is the only state it has. The root composition is at the
-target format; what it mounts is what exists.
+Its `plan.md` says what it builds, its `runtime/log.md` what is done; where it carries one,
+`design/scaffold.md` says what each task's process must leave, and the step that removes it. Where
+a stage carries no policy sheet, its plan's *Open* / *Not open* line is the only state it has. The
+root composition is at the target format; what it mounts is what exists.
 
 **Language.** Everything authored in this repository is written in English: documents, comments,
 file names. The reference's own on-screen strings are quoted data.
@@ -58,7 +59,7 @@ file names. The reference's own on-screen strings are quoted data.
 | [`agents/guides/`](agents/guides/README.md) | A reading guide per kind of task. Open one when the task matches. |
 | [`agents/seats/`](agents/seats/) | A handbook per area of work. Optional: open one only when about to work in its area. |
 | [`film/`](film/) | The film itself: what the root mounts and what ships — `layers/` (the five compositions), `systems/` (the modules a layer draws from), `devices/` (one module to a node), `timing.js` (the one table), `audio/` — the soundtrack's Csound orchestra now, the bed once it is real. A path the film ships through never carries a stage number. |
-| [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run — and, where it carries one, `design/policy.md`, the period's line. Its `design/` may also carry the object pages — `space.md` (the set), `camera.md` (the camera over it) and `evidence.md` (the ledger against the original, one row per node) — and `aesthetic.md` (the expression reading) and `content.md` (the content register): design pages that decide nothing — the records still hold the decisions, the bindings and the reasons, and no page carries another's. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
+| [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run — and, where it carries them, `design/policy.md`, the period's line, and `design/scaffold.md`, the exits — one `E` row to a task. Its `design/` may also carry the object pages — `space.md` (the set), `camera.md` (the camera over it) and `evidence.md` (the ledger against the original, one row per node) — and `aesthetic.md` (the expression reading) and `content.md` (the content register): design pages that decide nothing — the records still hold the decisions, the bindings and the reasons, and no page carries another's. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
 | `index.html`, `meta.json`, `assets/` | The root composition, which mounts `film/` in the stack's order; the project's metadata; the media the film and its probes use. `compositions/` is the registry's block path and stays empty unless a block is installed. |
 | `tools/` | The project's tools, and Stage 0's to keep — not a film stage's: the environment helpers, the records check, the link check and the clock's generator and its checks, each mapped in `tools/README.md` with its command and its readers. Stage 0 is the project's environment, and its policy keeps this folder open ([`stages/stage0/design/policy.md`](stages/stage0/design/policy.md) · P2). A script that builds one node's content lives in that node's stage, not here. |
 | `eslint.config.js`, `stylelint.config.js`, `.prettierrc.json` | How the code is checked and laid out. `npm run lint` runs them. |
@@ -108,7 +109,8 @@ whose policy admits it. Stages are growable, but growth is a period row, not a p
 an open scope may gain a task, and a sealed scope needs a new period row and its rationale. A
 build finishing is not a plan close — *done means* holds, the constraints pass, and no separate
 sign-off is required. Its `plan.md` says what is in progress, and its `design/constraints.md` what
-it is under. Its object pages say the rest: `design/space.md` what its nodes stand in,
+it is under; where it carries one, `design/scaffold.md` says what each task's process must leave.
+Its object pages say the rest: `design/space.md` what its nodes stand in,
 `design/camera.md` how the camera moves over them and why the set affords it, and
 `design/evidence.md` whether each node matches the original, frame by frame. For one
 task, [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) is the must-read: where

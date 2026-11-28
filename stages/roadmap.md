@@ -163,7 +163,7 @@ its record; what it builds is written into `film/` while it is open.
 
 | In the stage folder | What it holds |
 |---|---|
-| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why; and, where a stage carries them, the four explanatory pages `space.md` (the set), `camera.md` (the camera and its path block), `evidence.md` (the correspondence ledger) and `aesthetic.md` (the expression reading), plus `content.md` (the content register) — none of which decide anything; and, where a period is worth labelling, `policy.md` — the macro line, not a page and not a constraint |
+| `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why; and, where a stage carries them, the four explanatory pages `space.md` (the set), `camera.md` (the camera and its path block), `evidence.md` (the correspondence ledger) and `aesthetic.md` (the expression reading), plus `content.md` (the content register) — none of which decide anything; and, where a stage carries one, `scaffold.md` — the exits, one `E` row to a task; and, where a period is worth labelling, `policy.md` — the macro line, not a page and not a constraint |
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
 | `tools/` | The stage's own scripts that take a run — the temp track, the face, the snapshot, a measurement — and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
@@ -214,6 +214,15 @@ what is convenient at the moment.
 | `design/choices.md` | What was decided: a *choice*; a *change* to a constraint, naming its ID; a *debt* — what the stage leaves undone, and the stage that pays it; a *system* row — a change to this page, to the film's tree, or to the design a stage carries before it opens, made while another stage was open | as it is decided; the decisions a design rests on are written with it, before the stage opens, and each is confirmed, changed or dropped when the stage opens | `C<n>` |
 | `design/rationale.md` | Why each constraint holds and each choice was made, seen from the viewpoint it answers to: a property of the spine, a dependency between the layers, the content's structure, or a lens of one of the [seats](../agents/README.md) | with its constraint or its choice | `K<n>`, `C<n>` |
 | `runtime/log.md` | What each run produced: measurements, paths to frames and renders, verdicts | after the run, never before | finished line or task `L<n>` |
+
+**The pilot.** Stage 2 carries a sixth basic document at the plan's level, `design/scaffold.md`,
+the exit ledger (`C117`). It carries, one `E<n>` to one `T<n>`, what of that task's process is
+scaffolding, the step in the plan that removes it, the `C` row that judges it, the `R` row that
+explains it, and its state — `retired`, `none`, or `standing` with the stage that pays its exit.
+It decides nothing and binds nothing; it is read from the plan header and with the plan at the
+gate, and `tools/stage_check.py` reads its completeness where a stage carries one. It is not one of
+the five, and a stage that does not carry one owes only what the older rule said: it clears its own
+`work/stage<N>/`.
 
 Five design pages are carried beside these, and are not records.
 
@@ -269,6 +278,7 @@ and the register are separate records.
 | `STORYBOARD.md` | Each node as an object: date, title, claim, the device's verb, window, joins, the HUD's strings, the source | How it is built, what the look means, any check |
 | `frame.md` | The constitution of the look: palette, light as meaning, materials, type, the gates, the motion look and its limits | Any node's content, any task, any number the clock generates |
 | `design/plan.md` | The stage's object, *done means*, its tasks and lines in dependency order, the design file each line executes, and its *Design pages* table — the entry to its explanatory pages | Decisions, binding values, reasons |
+| `design/scaffold.md` | The exits: one `E` row to a task — what that task's process built that must not survive it, the step in the plan that removes it, and its state; each row's `C` and `R` named | A decision, a reason, the film's code, a probe's evidence, a record's files |
 | `design/constraints.md` | What holds, as a command and a path with its check | The reasoning, the meaning of the look |
 | `design/choices.md` | Decisions, changes, debts, system rows: what was on the table, what was taken | Binding statements (those are `K`), reasons (`rationale.md`), the reading of expression |
 | `design/rationale.md` | Why each `K` holds and each `C` was taken, from the viewpoint it answers to | New decisions, results |
@@ -292,6 +302,9 @@ The weights, in order:
   table naming each explanatory page, what it explains, the task IDs that read it and the `C`/`K`
   rows that admit and bind it. Every plan line that executes a page names it, and no plan line
   restates a page's value.
+- **The exits are named.** `design/scaffold.md` is the plan's counterpart: every task says what of
+  its process must leave, the step that removes it, and the row that judges it; a task that built
+  no scaffolding says so. It carries no decision and no reason.
 - **The code is written by its stage, read here.** Stage 1 owns the standard and the gate reading of
   `film/`'s module design and comment hygiene; the stage that owns the file pays every edit
   (`stage1/C80`, `stage1/K20`), and `stage1/K6` keeps this stage from writing it.
