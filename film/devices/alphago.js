@@ -1,10 +1,10 @@
 // The AlphaGo node's device: a Go board lying level on the world's plane, stones coming down onto it one after
 // another through the hold, as the original's do, and then the one move the node makes — a black stone that
-// falls from high above the board through the dive, seats at the macro, and the ring of light that spreads from
-// it across the board (stage3/T3.1, C22; the slot's path and its records). It is written in the device's frame
-// (systems/camera.js · deviceFrame): x across the film, y the world's up, z toward the viewer at the hold, the
-// board's centre at the path's own `x` and `z`. A length is in px of the board, an intersection in (file, rank),
-// file 1 the left and rank 1 the far side.
+// hangs over the board through the push, falls through the dive, seats at the macro, and the ring of light that
+// opens from it and runs out across the board (stage3/T3.1, C22; the slot's path and its records). It is written
+// in the device's frame (systems/camera.js · deviceFrame): x across the film, y the world's up, z toward the
+// viewer at the hold, the board's centre at the path's own `x` and `z`. A length is in px of the board, an
+// intersection in (file, rank), file 1 the left and rank 1 the far side.
 //
 // Its verb is *play*, its claim *beats Lee Sedol four to one in Seoul*. The board's arrival, the camera's
 // push, dive and rise are the path's, not the device's: the plate never moves by itself, and once the rise has
@@ -12,6 +12,7 @@
 //
 // Every state is a pure function of the film's frame: no clock, no chance, nothing kept between frames.
 import { PIXEL } from "/film/systems/camera.js";
+import { DOF_RADIUS_MAX } from "/film/systems/depth.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import { NODES } from "/film/timing.js";
 
@@ -22,17 +23,24 @@ const FACE = 950;
 const THICK = 64; // the slab's, below the top face: 1.3 cells, as the original's side shows at the macro
 const STONE_R = 22; // a stone's radius: 0.94 of a cell
 const STONE_H = 9; // half its thickness: a lens 18 px tall, its rim 9 px above the face
-const RING_R = 104; // the ring's radius at full spread: 2.2 cells
-const RING_SIGMA = 4.2; // its glow's: a cream core that thins out over 12 px
+const RING_R = 106; // the ring's radius once it has opened: 2.25 cells
+const RING_OUT = 250; // and once it has run out over the board, thin and gone
+const LINE = 3; // a lattice line's width
+const POINT = 3.4; // a star point's radius
+const INK = 0.6; // how much of `panel` the lattice lays over the wood
 const WARMTH = 0.6; // of `amber` in the board's top, the rest `dust` (aesthetic.md · Slot 5 · The imagery)
 
 // The frames are the node's own, f400–f496, each read off the original's through the uniform mapping of its
 // 136 frames onto our 96 (ours 400 + (theirs − 357) × 96/136).
 const ARRIVE = 416; // the clock's arrival pulse: the hold's first frame; `play` is called with the frames since it
-const ENTRY = 410.6; // the board's first frame (the original's f372): there all at once, nearly twice the hold's size, all blur
+const ENTRY = 410.3; // the board's first drawn instant: between f410 and f411, where the shutter is shut, so f411 opens
+// on the board already there, seven tenths larger than the hold and all blur (the original's f372), and the camera's
+// jump to it is never drawn
 const EXIT = 477.9; // the frame after its last (the original's f466): out of the picture by the rise, it is not drawn again
 const DROP = 2.2; // a stone's fall, in frames, from DROP_H
 const DROP_H = 90;
+const RING_OPEN = 452.2; // the ring's first frame, the stone's seating (the original's f431)
+const RING_END = 463; // the frame after its last (the original's f446)
 
 // The stones standing at the end of the hold, read off the original's f396 intersection by intersection
 // (the reference's board, 2026-11-28): (file, rank, black, the frame it comes down at — 0 for those already
@@ -75,26 +83,31 @@ const POSITION = [
   [16, 9, 0, 426.3],
 ];
 // The move's stone: black, on the fifth line from the right and the middle row (the original's macro, read
-// against its lattice). It shows from the hold's last frames as a point that grows to a stone, hangs about
-// 600 px over the board through the push (three of the original's push frames put its ray within 2–24 px of
-// the vertical over the seat), drops to 260 px as the dive begins, sinks slowly while the camera keeps it a
-// little above the middle of the picture, and seats with the last 70 px in under a frame. The heights are the
-// original's, read back along the ray through the stone (path2, keyfall).
+// against its lattice). It shows from the hold's last frames as a point that grows to a stone, hangs 385 px over
+// the board through the push, drops as the dive begins, sinks while the camera keeps it a little above the middle
+// of the picture, and seats with the last 70 px in under a frame. The heights are the original's, read back along
+// the ray through the stone to the vertical over its seat, at the poses mid.py gives its frames.
 const KEY = [15, 10];
 const KEY_FALL = [
   // film frame, px above the board
-  [424, 620],
-  [437, 600],
-  [440.6, 290],
-  [444.6, 225],
-  [448, 142],
-  [450.6, 68],
-  [451.5, 0],
+  [424, 385],
+  [436.6, 385],
+  [438.7, 350],
+  [440.9, 257],
+  [443, 251],
+  [445.1, 212],
+  [447.2, 164],
+  [448.6, 125],
+  [450, 69],
+  [451.4, 13],
+  [452.2, 0],
 ];
 const KEY_GROW = [
   // film frame, the stone's size against its own
   [424, 0.15],
-  [430, 1],
+  [428.5, 0.5],
+  [431.5, 0.8],
+  [434, 1],
 ];
 
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
@@ -146,6 +159,14 @@ function lensGeometry(THREE, px) {
   );
 }
 
+// What a plane lying on the board knows of itself: each fragment's place in px of the board.
+const BOARD_VERTEX = `
+  varying vec2 vBoard;
+  void main() {
+    vBoard = position.xy / ${PIXEL.toFixed(6)};
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }`;
+
 export function makeAlphaGo(THREE, materials) {
   const px = (n) => n * PIXEL;
   const object = new THREE.Group();
@@ -156,44 +177,70 @@ export function makeAlphaGo(THREE, materials) {
   const plate = new THREE.Group();
   board.add(plate);
 
-  // The slab is one lit solid: its top in dust warmed toward amber, its sides the same wood, a tone
-  // each by the look's key and fill. Square edges; no rim, no bevel, no shadow on a floor.
+  // The slab is one lit solid: its top in dust warmed toward amber, its sides the same wood, a tone each by the
+  // look's key and fill — the sides a seventh darker, so the fill does not blow them white. Square edges; no
+  // rim, no bevel, no shadow on a floor. The top is the box's own face: a face laid a hair over the box would
+  // fight it in depth where the macro looks along it.
   const wood = new THREE.Color(PALETTE.dust).lerp(new THREE.Color(PALETTE.amber), WARMTH);
-  // The sides are the fill's own tone: the same wood a seventh darker, so the fill does not blow it white.
-  const slab = new THREE.Mesh(
-    new THREE.BoxGeometry(px(FACE), px(THICK), px(FACE)),
-    materials.solid(wood.clone().multiplyScalar(0.86)),
-  );
+  const side = materials.solid(wood.clone().multiplyScalar(0.86));
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(px(FACE), px(THICK), px(FACE)), [
+    side,
+    side,
+    materials.solid(wood),
+    side,
+    side,
+    side,
+  ]);
   slab.position.y = px(-THICK / 2);
   plate.add(slab);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(px(FACE), px(FACE)), materials.solid(wood));
-  face.rotation.x = -Math.PI / 2;
-  face.position.y = px(0.05);
-  plate.add(face);
 
-  // The lattice and its nine points are drawn lines in `panel`, laid a third of a pixel over the face.
-  const ink = new THREE.MeshBasicMaterial({
-    color: PALETTE.panel,
-    transparent: true,
-    opacity: 0.75,
-    depthWrite: false,
-  });
-  const LINE = 1.4;
-  const flat = (geometry, x, z) => {
-    geometry.rotateX(-Math.PI / 2);
-    const mesh = new THREE.Mesh(geometry, ink);
-    mesh.position.set(px(x), px(0.3), px(z));
-    plate.add(mesh);
-  };
-  const grid = (i) => (i - (LINES - 1) / 2) * PITCH; // a lattice's line, counted from 0
-  const at = (n) => grid(n - 1); // a file or a rank, counted from 1, as the stones are
-  for (let i = 0; i < LINES; i++) {
-    flat(new THREE.PlaneGeometry(px(GRID + LINE), px(LINE)), 0, grid(i));
-    flat(new THREE.PlaneGeometry(px(LINE), px(GRID + LINE)), grid(i), 0);
-  }
-  for (const i of [3, 9, 15])
-    for (const j of [3, 9, 15]) flat(new THREE.CircleGeometry(px(3.4), 16), grid(i), grid(j));
+  // The lattice and its nine points are drawn in one plane over the face, a set width in px of the board and
+  // anti-aliased by the pixel's own footprint: at the macro's grazing view a line is a third of a px deep, and
+  // a mesh that thin, a hair over the face, breaks into dots. The offset keeps it in front of the face in depth.
+  const lattice = new THREE.Mesh(
+    new THREE.PlaneGeometry(px(FACE), px(FACE)),
+    new THREE.ShaderMaterial({
+      uniforms: {
+        tone: { value: new THREE.Color(PALETTE.panel) },
+        pitch: { value: PITCH },
+        span: { value: GRID / 2 },
+        line: { value: LINE / 2 },
+        point: { value: POINT },
+      },
+      vertexShader: BOARD_VERTEX,
+      fragmentShader: `
+        uniform vec3 tone;
+        uniform float pitch;
+        uniform float span;
+        uniform float line;
+        uniform float point;
+        varying vec2 vBoard;
+        // A band of half-width w about d from its centre: whole inside, none outside, shared by the px it falls across.
+        float band(float d, float w) {
+          return clamp((w - d) / fwidth(d) + 0.5, 0.0, 1.0);
+        }
+        void main() {
+          vec2 cell = (vBoard + span) / pitch;
+          if (min(cell.x, cell.y) < 0.0 || max(cell.x, cell.y) > ${LINES - 1}.0) discard;
+          vec2 toLine = abs(fract(cell + 0.5) - 0.5) * pitch;
+          float a = max(band(toLine.x, line), band(toLine.y, line));
+          float toPoint = length((fract((cell - 3.0) / 6.0 + 0.5) - 0.5) * 6.0 * pitch);
+          gl_FragColor = vec4(tone, max(a, band(toPoint, point)) * ${INK});
+          #include <colorspace_fragment>
+        }`,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -4,
+    }),
+  );
+  lattice.rotation.x = -Math.PI / 2;
+  lattice.position.y = px(0.3);
+  lattice.renderOrder = 1;
+  plate.add(lattice);
 
+  const at = (n) => (n - 1 - (LINES - 1) / 2) * PITCH; // a file or a rank, counted from 1, as the stones are
   const square = ([file, rank]) => new THREE.Vector3(px(at(file)), 0, px(at(rank)));
 
   // Stones are matte lit solids: black in `panel`, white in `paper`, each shaded by the look alone.
@@ -220,56 +267,63 @@ export function makeAlphaGo(THREE, materials) {
   const keyHeight = line(KEY_FALL);
   const keySize = curve(KEY_GROW);
 
-  // The ring: light laid on the board's plane and added to what is under it — a cream core that thins out
-  // over twelve px, its far arc dimmer than its near, since the board is seen from low. Its width is in px of
-  // the board whatever its radius.
-  const extent = RING_R + 4 * RING_SIGMA;
+  // The ring: a band of light on the board's plane, laid over what is under it — white, covering the lines it
+  // crosses, as the original's does. It opens from the stone in a frame and a half to a little over two cells,
+  // runs out across the board from the macro on, and widens, thins and fades as it goes.
+  const extent = RING_OUT + 24;
   const ring = new THREE.Mesh(
     new THREE.PlaneGeometry(px(2 * extent), px(2 * extent)),
     new THREE.ShaderMaterial({
       uniforms: {
         radius: { value: 0 },
-        sigma: { value: RING_SIGMA },
-        extent: { value: extent },
+        width: { value: 0 },
+        edge: { value: 3 },
         tone: { value: new THREE.Color(PALETTE.paper) },
         gain: { value: 0 },
       },
-      vertexShader: `
-        varying vec2 vBoard;
-        void main() {
-          vBoard = (position.xy) / ${PIXEL.toFixed(6)};
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }`,
+      vertexShader: BOARD_VERTEX,
       fragmentShader: `
         uniform float radius;
-        uniform float sigma;
+        uniform float width;
+        uniform float edge;
         uniform vec3 tone;
         uniform float gain;
         varying vec2 vBoard;
         void main() {
-          float d = length(vBoard) - radius;
-          float near = 1.0 - 0.45 * smoothstep(-radius, radius, vBoard.y);
-          float a = exp(-0.5 * d * d / (sigma * sigma)) * gain * near;
-          gl_FragColor = vec4(tone * a, a);
+          float a = gain * (1.0 - smoothstep(width - edge, width + edge, abs(length(vBoard) - radius)));
+          gl_FragColor = vec4(tone, a);
           #include <colorspace_fragment>
         }`,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -8,
     }),
   );
   ring.rotation.x = -Math.PI / 2;
   ring.position.copy(square(KEY)).setY(px(0.6));
+  ring.renderOrder = 2;
   plate.add(ring);
+  // film frame, px of the board: the ring's radius, its band's half-width, and its gain
   const ringRadius = curve([
-    [452.2, STONE_R],
+    [RING_OPEN, STONE_R],
+    [453.6, 70],
     [455.8, RING_R],
+    [460, 172],
+    [RING_END, RING_OUT],
+  ]);
+  const ringWidth = curve([
+    [RING_OPEN, 5],
+    [460, 9],
+    [RING_END, 11],
   ]);
   const ringGain = curve([
-    [452.2, 0],
-    [453.6, 0.55],
-    [461.4, 0.55],
-    [465.6, 0],
+    [RING_OPEN, 0],
+    [453.6, 0.75],
+    [457.9, 0.6],
+    [460, 0.3],
+    [RING_END, 0],
   ]);
 
   function play(since) {
@@ -287,16 +341,20 @@ export function makeAlphaGo(THREE, materials) {
       keyStone.position.y = px(STONE_H * keySize(f) + keyHeight(f));
       keyStone.scale.setScalar(keySize(f));
     }
-    ring.visible = f >= 452.2 && f < 465.6;
+    ring.visible = f >= RING_OPEN && f < RING_END;
     if (ring.visible) {
       ring.material.uniforms.radius.value = ringRadius(f);
+      ring.material.uniforms.width.value = ringWidth(f);
       ring.material.uniforms.gain.value = ringGain(f);
     }
   }
 
-  // Where the hold is soft: the near band opens through the push and the dive, is widest at the macro — the
-  // move's stone sharp, the stones a cell nearer and the far side already soft — and closes through the rise.
+  // Where the hold is soft: the plate is cut in the look's widest blur at its first frame and is sharp by the
+  // hold's, as the original's arrival is; the near band opens again through the dive, is widest from the macro
+  // into the rise, and closes as the board leaves.
   const soft = curve([
+    [ENTRY, DOF_RADIUS_MAX],
+    [ARRIVE, 0],
     [428, 0],
     [437, 6],
     [446, 10],
@@ -305,14 +363,18 @@ export function makeAlphaGo(THREE, materials) {
     [474, 0],
   ]);
 
-  // Where the hold is sharp: the move's seat, in the object's frame.
+  // Where the hold is sharp: the move's seat, in the object's frame — and the same point carried up with the
+  // stone while it hangs, so the stone is sharp and the board softens only nearer than it.
   const sharp = square(KEY).add(board.position);
+  const follow = (f) =>
+    sharp.clone().setY(px(f < KEY_FALL[0][0] ? 0 : STONE_H * keySize(f) + keyHeight(f)));
 
   return {
     object,
     park: new THREE.Vector3(),
     play,
     sharp,
+    follow,
     focus: sharp.clone(),
     flat: true,
     soft,

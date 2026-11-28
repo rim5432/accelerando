@@ -105,3 +105,38 @@ the original's (the lens, `C22` · 6); the head's glow is a disc of its own wher
 point on a line (the beam layer); the sky's dust is far denser than the original's (the void layer);
 the copy types a beat behind (the HUD layer); and slot 4's outlined decks stand in the hold's
 upper left (slot 4's device, `T2`). None is this node's file.
+
+## Slot 5 · The camera against the original, second read — T3.2 · C25, K18
+
+The path read a second time and the board rebuilt (`C25`). The same instrument as the row above, on
+stills of the film in a clean worktree at `9e940ab` with this change's files alone: the far edge's
+height at x = 40 and x = 440 of the original's 480 × 852, and the stones' own widths. Each original
+frame is named by k = 96/136 from ours.
+
+| Ours | Original | Far edge, ours | Far edge, original | Difference | Read |
+|---|---|---|---|---|---|
+| f411 | f372.6 | — | — | — | the arrival: at the right place (the geometry's 328/326 against the original's about 330/333) but all smear — no edge to read under the cut |
+| f413 | f375.4 | 316.8, 314.0 | 318.0, 317.8 | 1.2, 3.8 | the first sharp frame after the cut |
+| f415 | f378.3 | 312.8, 309.3 | 310.6, 308.6 | 2.2, 0.7 | the hold settling |
+| f420 | f385.3 | 308.1, 309.8 | 309.9, 308.8 | 1.8, 1.0 | the hold |
+| f424 | f391.0 | 316.3, 309.6 | 309.6, 309.0 | 6.7, 0.6 | the push's first frame |
+| f435 | f406.6 | 238.8, 252.5 | 228.0, 252.7 | 10.8, 0.2 | the dive; the left edge 10.8 px high |
+| f445 | f421.0 | 475.2, 538.7 | 474.4, 539.3 | 0.8, 0.6 | the dive's end |
+| f451 | f429.2 | 349.6, 386.3 | 345.5, 383.0 | 4.1, 3.3 | the last glide frame |
+| f452 | f431.0 | 308.5, 347.0 | 304.9, 341.7 | 3.6, 5.3 | the macro's first frame, still |
+| f459 | f441.0 | 304.6, 343.4 | 309.0, 344.9 | 4.4, 1.5 | the macro, the ring out across the board |
+| f463 | f446.0 | 327.2, 363.2 | 324.1, 360.2 | 3.1, 3.0 | the rise; the ring gone |
+| f468 | f453.0 | 416.6, 455.7 | 408.1, 445.4 | 8.5, 10.3 | the rise's last frames |
+
+The board at the hold (f424 against the original's f391), measured the same way on both: the
+stones' median width 20 px against 19; the lattice's dark runs 2 px against 2; the wood's median
+BGR 130, 179, 210 against 135, 175, 199 — the appearance the first read called 20 % heavy is
+inside 5 % in every axis. The ring, on the same pair: an opaque band, 106 px at its open (2.25 cells)
+running out to 250 px by f463, half-width 5 → 11; at f453 its width across the seat's row 108 px,
+at f459 45 against the original's 47 at f441, gone by f463 where the original's last readable is 23 px.
+
+Not closed and not called closed: the ring's inner edge is softer than the original's, a bloom where
+the original's is a line; the move's stone against the sky is black on black, so its 385 px hang reads
+only once it crosses the board's lit face, where the original's grey smudge reads throughout; the
+arrival's frame itself cannot be read; the dive's left edge and the rise's end keep 8–10 px; and
+the slab's side still stands lower at the macro's left, the lens's own limit (`C22` · 6).

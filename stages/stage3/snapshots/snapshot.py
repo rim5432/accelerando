@@ -53,6 +53,18 @@ cmd = [npx, "--yes", f"hyperframes@{pin}", "snapshot", a.project,
 if a.composition:
     cmd += ["--composition", a.composition]
 run = subprocess.run(cmd, cwd=PROJECT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+# A second clone of the project under the workspace root (it declares workspaces "*") breaks npm's
+# resolver with EDUPLICATEWORKSPACE before the CLI is reached. The CLI is installed once at the
+# root; run its entry with node, which is the same version the pin names. (2026-11-28, a parallel
+# session's worktree.)
+if "EDUPLICATEWORKSPACE" in (run.stdout + run.stderr):
+    root = PROJECT.parent
+    entry = root / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs"
+    cmd = [executable("node"), str(entry), "snapshot", a.project,
+           "--at", a.at, "--no-end", "--json"]
+    if a.composition:
+        cmd += ["--composition", a.composition]
+    run = subprocess.run(cmd, cwd=PROJECT, capture_output=True, text=True, encoding="utf-8", errors="replace")
 out = run.stdout + run.stderr
 gpu = re.search(r"browserGpuMode probe → (\S+) \((.*)\)", out)
 if gpu:

@@ -148,11 +148,12 @@ def parse_camera(line: str) -> dict:
 
     # A slot's own path (stage3/C22): where the device's centre stands from the station's point, and the
     # camera's key poses in the device's frame, in px of the board — its place, the point it looks at on
-    # the board's plane, and a roll in degrees. The beats beside it then only name the slot's phases.
+    # the board's plane, and a roll in degrees. The beats beside it then only name the slot's phases. A key
+    # may fall between two frames: a move can begin where the shutter is shut (slot 5's arrival).
     if m := re.search(r"\bpath\s+x\s*([−+-]?\d+(?:\.\d+)?)\s+z\s*([−+-]?\d+(?:\.\d+)?)", line):
         camera["path"] = {"x": number(m[1]), "z": number(m[2]), "poses": []}
     poses = re.findall(
-        r"\bpose\s+f(\d+)\s+p\s*([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?)"
+        r"\bpose\s+f(\d+(?:\.\d+)?)\s+p\s*([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?)"
         r"\s+t\s*([−+-]?\d+(?:\.\d+)?)(?:,([−+-]?\d+(?:\.\d+)?))?,([−+-]?\d+(?:\.\d+)?)\s+r\s*([−+-]?\d+(?:\.\d+)?)",
         line,
     )
@@ -162,7 +163,7 @@ def parse_camera(line: str) -> dict:
         # A pose looks at a point on the board's plane, written `t x,z`, or at one in the air, `t x,y,z`.
         target = [number(tx), number(ty), number(tz)] if ty else [number(tx), number(tz)]
         camera["path"]["poses"].append(
-            {"f": int(f), "p": [number(px), number(py), number(pz)], "t": target, "r": number(roll)}
+            {"f": float(f) if "." in f else int(f), "p": [number(px), number(py), number(pz)], "t": target, "r": number(roll)}
         )
     if poses:
         camera["path"]["poses"].sort(key=lambda p: p["f"])

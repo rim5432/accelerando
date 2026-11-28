@@ -504,3 +504,50 @@ path (`C10`, `C14`).
   read here.
 - **Where the rest is.** Proof: [`evidence.md`](evidence.md) · Slot 5 · The camera against the
   original. Reasons: [`rationale.md`](rationale.md) · C22.
+
+### The path as tracked, second read — T3.2 · C25, K5, K14, K15, K21
+
+Decided by `C25`; this block replaces the keys above, which stand as the first read. Measured the
+same way: the far edge's height in the original's 480 × 852 at x = 40 and x = 440, read on stills of
+the film at this change alone and paired with the original's frames.
+
+- **The keys.** Forty, ours f409–494: the rig's law at f409; the board's first frame at f410 — the
+  whip is a cut, so the arrival's pose stands from f410 and f411's blur is the cut's, not a flight's;
+  the tracked poses to f451, each read at the exposure's centre (0.2 of the original's frame early); f452
+  the macro's own, so the beat's first frame is still; f456 and f460 the macro again; the rise carried
+  by the macro's move (`CARRY`); f490 and f494 the law's stand.
+- **What changed against the first read.** The arrival's pose is the original's arrival, not the whip's
+  tail (the first read's f411 sat 60–78 px low); f419–424 are keyed from a solve the first read had no
+  keys for; the macro is keyed at f452, not f456 (the first read's first macro frame stood 35 px low
+  between two keys); the dive's keys hold the fall's acceleration instead of easing out of it; the rise's
+  keys carry the macro's move.
+- **The measured pairs.**
+
+| Ours | Original | Far edge, ours | Far edge, original | Difference |
+|---|---|---|---|---|
+| f411 | f372.6 | — | — | the arrival: all smear, no edge to read |
+| f413 | f375.4 | 316.8, 314.0 | 318.0, 317.8 | 1.2, 3.8 |
+| f415 | f378.3 | 312.8, 309.3 | 310.6, 308.6 | 2.2, 0.7 |
+| f420 | f385.3 | 308.1, 309.8 | 309.9, 308.8 | 1.8, 1.0 |
+| f424 | f391.0 | 316.3, 309.6 | 309.6, 309.0 | 6.7, 0.6 |
+| f435 | f406.6 | 238.8, 252.5 | 228.0, 252.7 | 10.8, 0.2 |
+| f445 | f421.0 | 475.2, 538.7 | 474.4, 539.3 | 0.8, 0.6 |
+| f451 | f429.2 | 349.6, 386.3 | 345.5, 383.0 | 4.1, 3.3 |
+| f452 | f431.0 | 308.5, 347.0 | 304.9, 341.7 | 3.6, 5.3 |
+| f459 | f441.0 | 304.6, 343.4 | 309.0, 344.9 | 4.4, 1.5 |
+| f463 | f446.0 | 327.2, 363.2 | 324.1, 360.2 | 3.1, 3.0 |
+| f468 | f453.0 | 416.6, 455.7 | 408.1, 445.4 | 8.5, 10.3 |
+
+- **The board's own numbers**, at the hold (f424 against the original's f391): the stones 20 px wide
+  against 19; the lattice 2 px against 2; the wood's median BGR 130, 179, 210 against 135, 175, 199.
+- **The ring** is an opaque band of `paper`: 106 px at its open — 2.25 cells — running out to 250 px by
+  f463, half-width 5 → 11; at f453 the band across the seat's row is 108 px, at f459 45 against the
+  original's 47 at its f441; gone by f463, where the original's last readable is 23 px at its f446.
+- **The move's stone** hangs 385 px from f424 to f436.6, then down the seat's vertical to the board at
+  f452.2; it is 20 px wide at the hold, like the rest.
+- **What is not matched.** The ring's inner edge is softer than the original's; the stone against the sky
+  is black on black where the original's is a lit grey smudge, so the hang reads only once it is over
+  the board's face; the arrival's own frame is a smear no edge can be read from; the dive's and the
+  rise's ends keep 8–10 px; the slab's side still stands lower at the macro's left (the lens, `C22` · 6).
+- **Where the rest is.** Proof: [`evidence.md`](evidence.md) · Slot 5 · The camera against the original
+  (second read). Reasons: [`rationale.md`](rationale.md) · C25.

@@ -229,8 +229,9 @@ reading of the original; its run is [`runtime/log.md`](../runtime/log.md) · L15
   it if the height is out. **Comes to:** stones
   placed and the ring about one group are seen, and the device performs *play* on the strip.
 
-**Status.** Under way — the set (T3.1) and the camera (T3.2) are built (`runtime/log.md` · L3, L5);
-the beam, the copy check and the effects run next.
+**Status.** Under way — the set (T3.1) and the camera (T3.2) are built and read against the original
+twice, the second read landing this pass (`C22`–`C25`; `runtime/log.md` · L21, L22 — 0.2 to 10.8 px
+anywhere the far edge can be read); the beam, the copy check and the effects run next.
 
 ## The act's nodes
 
