@@ -62,6 +62,14 @@
         import { makePanel } from "/film/devices/panel.js";
         import { makeRacks } from "/film/devices/racks.js";
         import { makeChain } from "/film/devices/chain.js";
+        import { makeSearchTree } from "/film/devices/search-tree.js";
+        import { makePaperFigure } from "/film/devices/paper-figure.js";
+        import { makeGrootBody } from "/film/devices/groot-body.js";
+        import { makeSiteDust } from "/film/devices/site-dust.js";
+        import { makeEquationFlow } from "/film/devices/equation-flow.js";
+        import { makeBlackWhip } from "/film/devices/black-whip.js";
+        import { buildIsland } from "/film/devices/voxel-world.js";
+        import { makePromptTyping } from "/film/devices/prompt-typing.js";
 
         const canvas = document.getElementById("layer-world-canvas");
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -95,6 +103,14 @@
           ["s08", makePanel],
           ["s09", makeRacks],
           ["s10", makeChain],
+          ["s11", makeSearchTree],
+          ["s12", makePaperFigure],
+          ["s13", makeGrootBody],
+          ["s14", makeSiteDust],
+          ["s15", buildIsland],
+          ["s15", makePromptTyping],
+          ["s17", makeBlackWhip],
+          ["s18", makeEquationFlow],
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
           const { object, park, play, sharp, flat, soft, speed, knock } = make(THREE, materials);
@@ -102,9 +118,14 @@
           // world's own frame, whatever lean the station's stand carries: its board is level and square
           // to the film, and its camera path is written in that frame (stage3/C22,
           // systems/camera.js · deviceFrame). Every other device keeps the station's frame.
+          // A window that takes no standard change (s16, s17) has no arrival pulse for the dock to
+          // read: its head stands at the station from the window's first frame, so that frame is the
+          // dock. `deviceFrame` still reads `change.arrive`, and no flat device mounts on a change-less
+          // slot, so only this branch needs the fallback (stage5/C row · mount s17).
+          const dock = node.change ? node.change.arrive : node.f0;
           const frame = flat
             ? rig.deviceFrame(node)
-            : rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
+            : rig.stationFrameAt((dock + 1) / FILM.fps);
           // The device parks its own parts in its local frame — the board hangs `park` below and behind
           // the head's dock — so the mount takes the dock: the device's origin goes where the head
           // stands, and `park` is subtracted once to put the BOARD's centre there. (The device keeps
@@ -152,7 +173,11 @@
         // macro hold the near band at the full radius; the slot 4 lift damps to DOF_RADIUS_LIFT so
         // the cat still reads. Every other frame of the act holds sharp. The focus distance is the
         // live camera's to the device's own sharp point — a pure function of the pose.
-        const DOF_NODES = new Set(["s02", "s03", "s04", "s05"]);
+        // The rows the mount batch added stand only inside their node's window: one slot's world may
+        // not leak into the next (see the gate in `stand`). A device that needs to outlive its window
+        // — the carried s07 — is not in this set and keeps its own entrance and exit in `play`.
+        const SLOT_GATED = new Set(["s11", "s12", "s13", "s14", "s15", "s17", "s18"]);
+        const DOF_NODES = new Set(["s02", "s03", "s04", "s05", "s13", "s14", "s15"]);
         // The slice's holds wear the look's depth blur (stage2/C106): the near band soft, the far never
         // — the tray and the struck edge at the slab, the near rank at the board — opened over the
         // draw-back from the arrival, since nothing arrives out of focus (stage2/K7).
@@ -225,6 +250,12 @@
           // it: those devices tip about the point they name, and the dock swings instead (stage3, slot 5).
           const ride = rig.headRideAt(t);
           for (const { node, object, play, rest, facing, up, flat, focus, knock } of devices) {
+            // A slot's device stands only inside its own window. The act's earlier devices (s02–s10)
+            // carry their own entrances and exits inside `play`; the mount batch's rows are gated here
+            // instead, so a slot cannot inherit its neighbour's world — before this gate, the s15 island
+            // and the s14 cloud stood in s16's paper, s17's black and s18's field (stage5 · mount).
+            if (SLOT_GATED.has(node.id)) object.visible = frame >= node.f0 && frame < node.f1;
+            if (!object.visible) continue;
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
