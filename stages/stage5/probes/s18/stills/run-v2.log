@@ -1,0 +1,11 @@
+pwsh: C:\Users\35247\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\pwsh\pwsh.exe
+cmd: & 'C:\Users\35247\AppData\Local\Programs\Python\Python312\python.exe' stages\stage5\snapshots\snapshot.py --line s18-v2of --at 0.6,1.8,2.7,4.2,4.567,6.4 --project stages\stage5\probes\s18
+lane: acquired by s18 — six instants 0.6/1.8/2.7/4.2/4.567/6.4
+browser GPU: hardware (WebGL renderer vendor="Google Inc. (AMD)" renderer="ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)")
+sheet:   stages/stage5/runtime/snapshots/s18-v2of.jpg  1080 x 960, 6 tiles
+stills:  D:\myhyperframes\accelerando\stages\stage5\probes\s18\.hyperframes\artifacts\snapshots\152ea232-668a-4bc6-8fee-2ca0e4d9604b
+
+The run is not traced until this row is in stages/stage5/runtime/log.md. Its Result is yours to write:
+| L38 | 2026-11-28 | s18-v2of | `npx hyperframes snapshot --at 0.6,1.8,2.7,4.2,4.567,6.4 --no-end` in `D:\myhyperframes\accelerando\stages\stage5\probes\s18` | RESULT | [`snapshots/s18-v2of.jpg`](snapshots/s18-v2of.jpg) |
+lane: released by s18
+lane exit: 0

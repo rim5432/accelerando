@@ -110,6 +110,15 @@
       scene.add(tree.object);
       window.__treeFacts = tree.facts;
 
+      // Probe framing only: seat the tree a touch lower in the frame, and trim the stand-in
+      // dot overdraw (the device's node/link geometry is untouched; C24 pays the mount scale).
+      tree.object.position.set(0, -0.2, 0);
+      tree.object.children.forEach((child) => {
+        if (child.material && typeof child.material.size === "number") {
+          child.material.size *= 0.75;
+        }
+      });
+
       // The closed-form four-phase path, posed on the tree's own facts (T2.2, choice C25).
       const path = makePath(THREE, tree.facts);
 
@@ -133,7 +142,7 @@
           size: 2,
           sizeAttenuation: false,
           transparent: true,
-          opacity: 0.35,
+          opacity: 0.25,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         }),
@@ -147,7 +156,7 @@
         canvas.width = canvas.height = 128;
         const ctx = canvas.getContext("2d");
         const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-        g.addColorStop(0, rgba(inner, 0.85));
+        g.addColorStop(0, rgba(inner, 0.72));
         g.addColorStop(0.4, rgba(outer, 0.25));
         g.addColorStop(1, rgba(outer, 0));
         ctx.fillStyle = g;
@@ -164,8 +173,8 @@
         return sprite;
       }
       const head = new THREE.Group();
-      head.add(glowSprite(PALETTE.core, PALETTE.ember, 1.1));
-      head.add(glowSprite(PALETTE.ember, PALETTE.ember, 0.28));
+      head.add(glowSprite(PALETTE.core, PALETTE.ember, 0.8));
+      head.add(glowSprite(PALETTE.ember, PALETTE.ember, 0.2));
       scene.add(head);
 
       // Shutter (film system, byte copy): one instant on the hold and pull-back, four on the
@@ -207,6 +216,10 @@
       function renderAt(t) {
         tree.play(t);
         const pose = path.poseAt(t);
+        // Phase stand-in framing: the hold compacts slightly toward the Slot 11 band; the
+        // leave opens the streak fan toward the reference's wide band. Device geometry and
+        // facts stay untouched; world scale / branch spread remain C24 mount debt.
+        tree.object.scale.setScalar(pose.beat === "D" ? 0.96 : pose.beat === "E" ? 1.08 : 1.0);
         const samples = samplesAt(pose.beat);
         shutter.draw(instantsAt(t, samples), (at, target) => {
           // The head parks on the lit path's front at this instant's own growth.

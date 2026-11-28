@@ -1,0 +1,14 @@
+size after edit: 2070
+// terrain. `scaleY` stretches the column heights; `seatDown` drops the seated shell so the near
+seatDown: 2.8,
+terrain.position.y = DEVICE_FLOOR * (1 - SEAT.scaleY) - SEAT.seatDown;
+cmd: & 'C:\Users\35247\AppData\Local\Programs\Python\Python312\python.exe' stages\stage5\snapshots\snapshot.py --line s18-v3of --at 6.4 --project stages\stage5\probes\s18
+lane: acquired by s18 — v3 candidate seatDown 2.8, t6.4
+browser GPU: hardware (WebGL renderer vendor="Google Inc. (AMD)" renderer="ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)")
+sheet:   stages/stage5/runtime/snapshots/s18-v3of.jpg  270 x 480, 1 tiles
+stills:  D:\myhyperframes\accelerando\stages\stage5\probes\s18\.hyperframes\artifacts\snapshots\0569f00d-c9ba-41dc-ade9-fda3d0c0dd29
+
+The run is not traced until this row is in stages/stage5/runtime/log.md. Its Result is yours to write:
+| L38 | 2026-11-28 | s18-v3of | `npx hyperframes snapshot --at 6.4 --no-end` in `D:\myhyperframes\accelerando\stages\stage5\probes\s18` | RESULT | [`snapshots/s18-v3of.jpg`](snapshots/s18-v3of.jpg) |
+lane: released by s18
+lane exit: 0
