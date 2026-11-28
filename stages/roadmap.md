@@ -177,7 +177,7 @@ fresh checkout would lack.
 The root composition, `index.html`, mounts `film/layers/…` by path and reads `film/timing.js`; no
 path it mounts carries a stage number. A stage owns the work in its window, not the files: while
 its build scope is open it writes `film/`, and when that build has finished no file of `film/`
-belongs to it; a sealed scope is not reopened without a new period row. The task names the file it
+belongs to it; a scope moves only by a new period row. The task names the file it
 produces, under `film/`.
 
 **Before a stage opens**, its `design/` holds what is settled, and only that
@@ -235,8 +235,8 @@ its own `system` row and bound by its own `K` rows; those stages have not opened
 written but not yet read by a build.
 
 A stage may also carry a policy sheet, `design/policy.md`, where a period is worth labelling. It is
-not a page and not a constraint: it compresses an open plan, gives each scope a status — sealed,
-open, frozen or out — and ties it to a `Plan` task range. The plan is the expansion and the sheet
+not a page and not a constraint: it compresses an open plan, gives each scope the period it stands
+in, and ties it to a `Plan` task range. The plan is the expansion and the sheet
 the compression: every task belongs to a period, which claims its set in `Compresses`, and a
 period's work that no task carries is a task to write, not a dash. It is entered from the plan
 header, admitted by a `system` row; no `K` row binds it. Only stages 0–3 carry one today.
