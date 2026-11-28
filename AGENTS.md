@@ -159,11 +159,13 @@ expression. Keep the two apart.
 ## Worktrees
 
 A stage's **code** may be worked in its own worktree; its **records** stay on trunk. One worktree
-per open stage, branch `stage/<N>`, at `D:\myhyperframes\wt\stage<N>`. The branch carries
-`film/**`, the film's root design files (`STORYBOARD.md`, `frame.md`, `BRIEF.md`), and the stage's
-`probes/**` and runtime JSON. It never carries `stages/**/design/**`,
-`stages/**/runtime/*.md`, `stages/roadmap.md`, `stages/glossary.md`, `film/timing.js` or
-`tools/clock/timing.json`; those are written and committed on trunk, once, at land.
+per open stage, branch `stage/<N>`, at `stages/stage<N>/film/wt1`. The worktree lives under the
+stage that owns the code, nowhere else: not beside the repository, not in `_scratch`, not in a
+hand-named folder. The branch carries `film/**`, the film's root design files (`STORYBOARD.md`,
+`frame.md`, `BRIEF.md`), and the stage's `probes/**` and runtime JSON. It never carries
+`stages/**/design/**`, `stages/**/runtime/*.md`, `stages/roadmap.md`, `stages/glossary.md`,
+`film/timing.js` or `tools/clock/timing.json`; those are written and committed on trunk, once, at
+land.
 
 ```text
 python tools/wt.py new 3
@@ -172,12 +174,14 @@ python tools/wt.py rm 3
 ```
 
 `tools/wt.py` also has `init`, `list`, `sync` and `doctor`; the pre-commit hook it installs
-refuses a record on a `stage/*` branch. `land` squashes the code, regenerates the clock table and
-commits the record the stage wrote on trunk, refusing a sandbox a live render holds. `wt.ps1` is a
-four-line forwarder for PowerShell muscle memory; it holds no logic. Read
-[`agents/worktrees.md`](agents/worktrees.md) before the first one: it is the day, the path table
-and the rules. The split between stages is `stage3/C18`; the worktree rule and its runner are
-`stage0/C75`, `C76`. This changes where code is edited, not who owns which file.
+refuses a record on a `stage/*` branch. **Only code crosses into the main tree.** `land` squashes
+the branch into trunk, regenerates the clock table, commits the record the stage wrote on trunk,
+and then removes the sandbox and its branch; a worktree left behind after a land is a leak, not a
+spare. `rm` is for an abandoned line. `wt.ps1` is a four-line forwarder for PowerShell muscle
+memory; it holds no logic. Read [`agents/worktrees.md`](agents/worktrees.md) before the first one:
+it is the day, the path table and the rules. The split between stages is `stage3/C18`; the
+worktree rule and its runner are `stage0/C75`, `C76`; the stage-native path and the
+empty-after-land rule are `stage0/C86`. This changes where code is edited, not who owns which file.
 
 ## Commands
 

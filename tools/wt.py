@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """wt — code worktrees for the stage build.
 
-A stage's code is worked in ``<repo parent>/wt/stage<N>`` on branch ``stage/<N>``. Its records
+A stage's code is worked in ``stages/stage<N>/film/wt1`` on branch ``stage/<N>``. Its records
 stay in the main tree and are committed there. A stage branch carries code and evidence only;
-the pre-commit hook refuses a stage record or a generated table on it.
+the pre-commit hook refuses a stage record or a generated table on it. ``land`` removes the
+sandbox after the code and the record are committed, so a landed stage leaves no worktree
+behind.
 
 Commands:
-    python tools/wt.py init                 install the hook, set wt.trunk, make the worktree root
+    python tools/wt.py init                 install the hook, set wt.trunk
     python tools/wt.py new <N>              worktree + branch stage/<N> from trunk
     python tools/wt.py list                 worktrees, branches, unlanded commits, dirty count
     python tools/wt.py sync <N>             reset a clean sandbox to trunk (refuses unlanded work)
-    python tools/wt.py land <N> -Subject …  squash the code, regenerate the table, commit code + record on trunk
-    python tools/wt.py rm <N>               remove the worktree and its branch (refuses unlanded work)
+    python tools/wt.py land <N> -Subject …  squash code, regenerate the table, commit code + record, remove sandbox
+    python tools/wt.py rm <N>               remove an abandoned worktree and its branch
     python tools/wt.py doctor               worktrees, render lock, disk, hook
 """
 
@@ -116,7 +118,12 @@ def read_trunk():
 
 
 TRUNK = read_trunk()
-WT_ROOT = MAIN.parent / "wt"
+STAGES = MAIN / "stages"
+WORKTREE_NAME = re.compile(r"wt\d+")
+
+
+def stage_root(number):
+    return STAGES / f"stage{number}"
 
 
 def common_git_dir():
@@ -139,7 +146,10 @@ def stage_info(number):
     if not number or not re.fullmatch(r"\d+", number):
         raise WtError("a stage number is required (new 3, land 4, ...)")
     n = int(number)
-    return Stage(n, f"stage{n}", WT_ROOT / f"stage{n}", f"stage/{n}")
+    root = stage_root(n)
+    if not root.is_dir():
+        raise WtError(f"no stage folder at {root}")
+    return Stage(n, f"stage{n}", root / "film" / "wt1", f"stage/{n}")
 
 
 def dirty_lines(repo):
@@ -180,7 +190,7 @@ def project_python():
 
 
 def ensure_tree():
-    WT_ROOT.mkdir(parents=True, exist_ok=True)
+    STAGES.mkdir(parents=True, exist_ok=True)
 
     configured = run([GIT, "-C", str(MAIN), "config", "--get", "wt.trunk"], check=False)
     if configured.returncode != 0 or not configured.stdout.strip():
@@ -237,7 +247,7 @@ def trunk_changes():
 def cmd_init(_args):
     ensure_tree()
     print(f"wt: trunk={TRUNK}")
-    print(f"wt: root={WT_ROOT}")
+    print(f"wt: stage worktree=stages/stage<N>/film/wt1")
     return 0
 
 
@@ -249,6 +259,7 @@ def cmd_new(args):
         raise WtError(f"branch {info.branch} already exists; remove it first")
 
     ensure_tree()
+    info.path.parent.mkdir(parents=True, exist_ok=True)
     git(MAIN, "worktree", "add", str(info.path), "-b", info.branch, TRUNK)
     print()
     print(f"worktree  {info.path}")
@@ -258,30 +269,57 @@ def cmd_new(args):
     return 0
 
 
+def worktree_entries():
+    """Every worktree Git knows, with the ones that follow the stage path split out."""
+    entries = []
+    for block in git_out(MAIN, "worktree", "list", "--porcelain").split("\n\n"):
+        path = None
+        for line in block.splitlines():
+            if line.startswith("worktree "):
+                path = Path(line[len("worktree ") :].strip()).resolve()
+                break
+        if path is None:
+            continue
+        managed = None
+        try:
+            relative = path.relative_to(MAIN.resolve()).as_posix()
+        except ValueError:
+            relative = None
+        if relative:
+            match = re.fullmatch(r"stages/stage(\d+)/film/(wt\d+)", relative)
+            if match:
+                managed = (path, int(match.group(1)))
+        entries.append((path, managed))
+    return entries
+
+
 def cmd_list(_args):
     proc = git(MAIN, "worktree", "list")
     print(proc.stdout.rstrip())
-    if not WT_ROOT.exists():
-        return 0
+    entries = worktree_entries()
+    managed = [(path, meta[1]) for path, meta in entries if meta is not None]
+    if managed:
+        print()
+        for path, number in sorted(managed, key=lambda item: item[1]):
+            branch = f"stage/{number}"
+            ahead = run(
+                [GIT, "-C", str(path), "rev-list", "--count", f"{TRUNK}..{branch}"],
+                check=False,
+            )
+            dirty = run([GIT, "-C", str(path), "status", "--porcelain"], check=False)
+            ahead_text = ahead.stdout.strip() if ahead.returncode == 0 else "?"
+            dirty_count = len(dirty.stdout.splitlines()) if dirty.returncode == 0 else -1
+            print(
+                f"{path.parent.parent.name}/{path.name:<5} {branch:<9} "
+                f"ahead {ahead_text:<3} dirty {dirty_count}"
+            )
 
-    dirs = sorted(
-        (d for d in WT_ROOT.iterdir() if d.is_dir() and re.fullmatch(r"stage\d+", d.name)),
-        key=lambda d: int(d.name[5:]),
-    )
-    if not dirs:
-        return 0
-
-    print()
-    for directory in dirs:
-        number = directory.name[5:]
-        ahead = run(
-            [GIT, "-C", str(directory), "rev-list", "--count", f"{TRUNK}..stage/{number}"],
-            check=False,
-        )
-        dirty = run([GIT, "-C", str(directory), "status", "--porcelain"], check=False)
-        ahead_text = ahead.stdout.strip() if ahead.returncode == 0 else "?"
-        dirty_count = len(dirty.stdout.splitlines()) if dirty.returncode == 0 else -1
-        print(f"{directory.name:<10} {'stage/' + number:<9} ahead {ahead_text:<3} dirty {dirty_count}")
+    outside = [path for path, meta in entries if meta is None and path != MAIN.resolve()]
+    if outside:
+        print()
+        print("outside stages/stage<N>/film/wt<N> (not this project's worktree):")
+        for path in outside:
+            print(f"  {path}")
     return 0
 
 
@@ -406,7 +444,11 @@ def cmd_land(args):
         head = git_out(MAIN, "rev-parse", "HEAD")
         git(info.path, "reset", "--hard", head)
         print(f"landed {info.branch} as {head}")
-        print("sandbox reset to trunk")
+        try:
+            remove_worktree(info, force=True)
+            print("sandbox removed")
+        except WtError as exc:
+            print(f"wt: landed, but the sandbox was not removed: {exc}", file=sys.stderr)
     finally:
         if fd is not None:
             os.close(fd)
@@ -434,21 +476,20 @@ def run_npm(arguments):
     return run([npm, *arguments], cwd=MAIN, check=False)
 
 
-def cmd_rm(args):
-    info = stage_info(args.stage)
+def remove_worktree(info, force=False):
     if not info.path.exists():
         raise WtError(f"no worktree at {info.path}")
     assert_no_render(info.path)
 
     dirty = dirty_lines(info.path)
-    if dirty and not args.force:
+    if dirty and not force:
         raise WtError("the worktree is dirty; commit, or pass -Force:\n" + "\n".join(dirty))
     ahead = ahead_count(info.path, info.branch)
-    if ahead > 0 and not args.force:
+    if ahead > 0 and not force:
         raise WtError(f"{info.branch} has {ahead} unlanded commit(s); land first, or pass -Force")
 
     remove_args = [GIT, "-C", str(MAIN), "worktree", "remove", str(info.path)]
-    if args.force:
+    if force:
         remove_args.append("--force")
     removed = run(remove_args, check=False)
     if removed.returncode != 0:
@@ -466,14 +507,25 @@ def cmd_rm(args):
         print(removed.stdout.strip())
 
     deleted = run(
-        [GIT, "-C", str(MAIN), "branch", "-D" if args.force else "-d", info.branch],
+        [GIT, "-C", str(MAIN), "branch", "-D" if force else "-d", info.branch],
         check=False,
     )
     if deleted.returncode != 0:
         raise WtError((deleted.stderr or deleted.stdout).strip())
     if deleted.stdout.strip():
         print(deleted.stdout.strip())
+
+    # The stage folder stays; the film mount it lent the worktree does not.
+    try:
+        info.path.parent.rmdir()
+    except OSError:
+        pass
     print(f"removed {info.name}")
+
+
+def cmd_rm(args):
+    info = stage_info(args.stage)
+    remove_worktree(info, force=args.force)
     return 0
 
 

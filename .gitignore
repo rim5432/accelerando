@@ -28,3 +28,7 @@ Thumbs.db
 stages/**/probes/**/export/
 stages/**/probes/**/export-*/
 stages/**/probes/**/node_modules/
+
+# Stage code worktrees (stage0/C86): a copy, never tracked
+stages/*/film/wt*/
+stages/*/film/wt*

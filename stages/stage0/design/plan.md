@@ -372,7 +372,7 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
 
 ### T15 · The map — one row a tool, and the citations moved with it
 
-**Status.** Standing — open since P2. Rows so far: L60 (the map's first pass).
+**Status.** Standing — open since P2. Rows so far: L60 (the map's first pass), L69 (the worktree path's row and the runner's one cleanup).
 
 - **T15.1** A tool lands: a row in [`tools/README.md`](../../../tools/README.md) — what it does, the
   command that runs it, what reads it — and the place that cites it, in the same change.
@@ -395,7 +395,7 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
 
 ### T17 · The runs — a tool changed is a tool run
 
-**Status.** Standing — open since P2. Rows so far: L53 (the table fitted on the design's rows).
+**Status.** Standing — open since P2. Rows so far: L53 (the table fitted on the design's rows), L69 (the worktree runner run after its path changed).
 
 - **T17.1** A tool that is changed is run once after the change, and its row says what it answered;
   a tool whose run is not cheap is run on the smallest input that shows the change.

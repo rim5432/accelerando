@@ -403,9 +403,10 @@ The history is the build's narrative, and each stage reads its own part of it by
 - **Cite, do not restate.** The body names the records the commit produced or changed —
   `stages/stage3/runtime/log.md · L14`, `stages/stage3/design/choices.md · C3` — and any
   constraint it keeps or changes.
-- **Worktrees:** a stage's code may be worked on `stage/<N>` at `D:\myhyperframes\wt\stage<N>`; its
-  records stay on trunk and land with the code. The rule and its runner are `stage0/C75`, `C76`;
-  [`../agents/worktrees.md`](../agents/worktrees.md) is the day.
+- **Worktrees:** a stage's code may be worked on `stage/<N>` at
+  `stages/stage<N>/film/wt1`; its records stay on trunk and land with the code. The rule and its
+  runner are `stage0/C75`, `C76`; the stage-native path and the empty-after-land rule are
+  `stage0/C86`; [`../agents/worktrees.md`](../agents/worktrees.md) is the day.
 - **A stage's story:** `git log --grep '^stage0/' --reverse`.
 
 ## Working a stage
