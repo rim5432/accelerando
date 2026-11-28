@@ -8,7 +8,7 @@
 >
 > **Reached from** [`plan.md`](plan.md) · *Design pages*, by T3 and T10. **Decided by**
 > [`choices.md`](choices.md) · C60. **Bound by** [`constraints.md`](constraints.md) · K15.
-> **Answers to** [`rationale.md`](rationale.md) · C60, K15. It is an explanatory page: the
+> **Answers to** [`rationale.md`](rationale.md) · R74, R77. It is an explanatory page: the
 > plan reads it and it decides nothing by itself.
 
 ## The one rule the film keeps

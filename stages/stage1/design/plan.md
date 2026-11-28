@@ -8,8 +8,8 @@
 
 > **The one question.** What is our film, and why?
 
-> **The plan stays open.** The policy line seals T1–T11; the code reading is its only open scope.
-> A new design task is a period row, not a task.
+> **The plan stays open.** Its tasks stand in two periods: P1's design, T1–T11, and P2's standing
+> reading, T12. A new design task is a period row, not a task.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
@@ -293,4 +293,11 @@ ours.
 **Status.** Done — the gate package is assembled at [`gate-index.md`](../runtime/gate-index.md);
 the record is the reading, and the film is green-lit. No separate sign-off is required (C38,
 C47); stage 2 opened on 2026-11-26 ([`../../stage2/design/choices.md`](../../stage2/design/choices.md) · C8).
+
+### T12 · The standing reading — the code at every gate
+
+**Status.** Standing — L3, L4. The duty is written (L3); the first full pass read stage 2's five
+layers, its systems, `notes.js` and its two devices, and found eight things — four paid there, three
+held as debts (`stage2` · C96–C98, L40), one withdrawn when `tools/clock/check_table.mjs` was found
+to read it (L4). It recurs at each stage's gate and never closes.
 

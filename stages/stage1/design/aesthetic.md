@@ -8,7 +8,7 @@ itself: a decision it names is a row in `choices.md`.
 
 > **Reached from** [`plan.md`](plan.md) · *Design pages*, by T4 and T10. **Decided by**
 > [`choices.md`](choices.md) · C50. **Bound by** [`constraints.md`](constraints.md) · K14.
-> **Answers to** [`rationale.md`](rationale.md) · C50, K14. It reads what the three pages
+> **Answers to** [`rationale.md`](rationale.md) · R63, R64. It reads what the three pages
 > make visible and carries none of their numbers.
 
 **The arc in one sentence.** The film looks at a table, stands inside a structure, makes a world,

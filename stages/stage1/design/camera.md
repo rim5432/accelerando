@@ -9,7 +9,7 @@
 >
 > **Reached from** [`plan.md`](plan.md) · *Design pages*, by T3 and T10. **Decided by**
 > [`choices.md`](choices.md) · C61, C67, C69. **Bound by** [`constraints.md`](constraints.md) ·
-> K17, K19. **Answers to** [`rationale.md`](rationale.md) · C61, C67, C69, K17, K19. It is an
+> K17, K19. **Answers to** [`rationale.md`](rationale.md) · R75, R83, R87, R85, R88. It is an
 > explanatory page: the plan reads it and it decides nothing by itself.
 
 ## The camera in one paragraph
