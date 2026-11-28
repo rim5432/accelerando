@@ -7,8 +7,9 @@
 // its date's place on the clock, 0 at the base year and 1 a span later; `change` holds the five
 // steps of the node change in frames, for the nodes that take the standard one. A node's `camera` is
 // what its block's camera line says of the moves the film has built — `burst`, `close` at a
-// magnification, `creep` in percent a second, `push` to a magnification, `slide` — and null where it
-// says none of them.
+// magnification, `creep` in percent a second, `push` to a magnification, `slide`, `arrive` (a crossing
+// onto the stand) and `beats` (its own path, the head's travel in it) — and null where it says none
+// of them.
 //
 // A node's `date` is what the year shows at its window's first frame — held from the last dated claim
 // where the claim brings none — and `dateTo`, with it, what it rolls or is typed to; `dateAt` is the
@@ -49,11 +50,11 @@ export const NODES = [
   { slot: 6, id: "s06", kind: "free", f0: 496, f1: 608, u: 0.765717, at: 2017.0,
     name: "Transformer", date: "2017", dateTo: null, dateAt: null,
     title: "Transformer", sub: "No recurrence; words related by attention alone.", lines: null, change: { clear: 496, clearEnd: 500, decode: 504, arrive: 512, focusEnd: 520 },
-    camera: { aim: {"x": -88, "y": 235}, arrive: {"f0": 496, "f1": 512, "from": 0.6, "to": 1, "rise": 420} } },
+    camera: { aim: {"x": -80, "y": 0}, arrive: {"f0": 496, "f1": 512, "ease": "out"}, beats: [{"name": "rise", "f0": 586, "f1": 608, "up": 2.4, "elev": 28, "kick": true}] } },
   { slot: 7, id: "s07", kind: "free", f0: 608, f1: 720, u: 0.832638, at: 2020.0,
     name: "GPT-3", date: "2020", dateTo: null, dateAt: null,
     title: "GPT-3", sub: "175B parameters; few-shot skill arrives with scale.", lines: null, change: { clear: 608, clearEnd: 612, decode: 616, arrive: 624, focusEnd: 632 },
-    camera: { aim: {"x": -88, "y": 235}, arrive: {"f0": 608, "f1": 624, "from": 1, "to": 1, "rise": 0}, beats: [{"name": "push", "f0": 640, "f1": 712, "zoom": 1.1}] } },
+    camera: { aim: {"x": -80, "y": 235}, arrive: {"f0": 608, "f1": 624, "ease": "in and out"}, beats: [{"name": "climb", "f0": 636, "f1": 652, "kick": true, "headY": 1067, "headX": 70}, {"name": "fall", "f0": 700, "f1": 716, "headY": 0, "headX": 0}] } },
   { slot: 8, id: "s08", kind: "free", f0: 720, f1: 848, u: 0.90198, at: 2022.916667,
     name: "ChatGPT", date: "2022.11", dateTo: null, dateAt: null,
     title: "ChatGPT", sub: "A chat window puts the model in anyone's hands.", lines: null, change: { clear: 720, clearEnd: 724, decode: 728, arrive: 736, focusEnd: 744 },

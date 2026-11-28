@@ -87,8 +87,8 @@ the numbers. No speed or size is typed here; each value lives in the page the ro
 
 | Slot | Set task | Camera task | The test | Pointer |
 |---|---|---|---|---|
-| 6 · Transformer | Stand the sentence and its arcs, and the model's six layers as a wafer stack at the column's foot: a seam lights as each layer is run with the read; the words go back down the line into the stack, and the stack rises to the head | The slot's own arrival — a swoop from ×0.60 onto the hold — and then a frame that does not move to the window's end; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The hold still, blurred and with no copy, reads the arcs' weights; the stack's seams light in order while the query is answered; the stack stands still on the head over the window's last frames | [`space.md`](space.md) · Slot 6; [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
-| 7 · GPT-3 | Take slot 6's six as they stand on the head, the `ember` on the top wafer alone, and copy the wafer upward beneath them, each sooner than the last, at 32 px; rain between the layers | The node's own arrival: the camera travels with the head and the stack holds its place on the film; then the held frame with its push to ×1.10; reads the slot's *The path curve* block in [`camera.md`](camera.md) | f607 and f608 hold the same stack in the same rows; a strip across the hold shows the head at one place while the column fills the frame and takes off out of its top | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
+| 6 · Transformer | Stand the sentence as a row of word-nodes on an oval lying on the world, the attention a real Transformer gives it as arcs bowing up into a woven cap over the row — the query asks, then every word asks in its turn — the six layers' passes runs of light round the row | The crossing onto the stand with the aim following the head; the still hold; the rise past the dome, the hold's one travel, on the kick; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The still, blurred and with no copy, reads the weave as one shell; a strip across the rise shows the dome sinking and opening; the head is on the film in every frame of the crossing and the fling | [`space.md`](space.md) · Slot 6; [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
+| 7 · GPT-3 | Stand the hollow column of fine lines with its open ring, its rings gathering down it; it rides in with its head, lands, shoots, widens, tips over the camera and drops | The fling onto the stand with the aim following the head; then the still hold — the column shoots and the head climbs by its own travel, and falls back to its park; no push, no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station frame fixed while the ring rises and the head climbs; the head is in the ring on the pulse and back in it by the window's end; the head is on the film in every frame of the fling | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | 8 · ChatGPT | Stand the panel in the station band; the typed strings live in the screen band | Frontal hold with the settled push; the panel drops out the bottom at the leave; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The panel reads one flat UI; the glyphs are crisp at each typed beat; the head parks on the caret; the push stays inside the zoom bound | [`space.md`](space.md) · Slot 8; [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
 | 9 · Aurora | Stand the ring of racks around the dust core; the wall is the only moving surface | Lock inside; the racks stream outward as the inferred treadmill; no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the opening fixed at centre and the racks radial; the core stays unresolved; the instance count is priced in T1.1 | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
 | 10 · AlphaFold | Stand the chain along the function of time: unfolded zigzag to folded bundle | Near-hold while it folds; the bundle releases and drops out lower-left on the drop handoff; no glide, no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Still at the three fold states — zigzag, mid-fold, bundle; one material and one line weight; the tangle drops lower-left at the leave | [`space.md`](space.md) · Slot 10; [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10 |
@@ -127,19 +127,20 @@ stands' own constants (spacing, count, line weight) are the probe's and the slot
 
 ### T2 · Slot 6 · Transformer
 
-- **T2.1** Set. `stages/stage4/probes/s06`: the lattice dome and the paper's title on a plane in
-  perspective, woven by the probe's own tracer — outline first, then the shell line by line;
-  geometry, extent and depth band per [`space.md`](space.md) · Slot 6. **Comes to:** the outline
-  stands on the window's first frame (`K12`), the shell weaves in through the hold, the title plane
-  reads in perspective below the crown, and the dome reads one structure at its extent.
-- **T2.2** Camera. `stages/stage4/probes/s06`: the ease-out near-hold, then the rise past the dome
-  and the look down, per [`camera.md`](camera.md) · Slot 6 and its *The path curve* block; no
-  named roll. **Comes to:** every frame posed from its time alone (`stage0/K2`); the rise is the
-  window's one travel and the act's one bend to the hold rule (`K13`); zoom inside
-  `stage3/K11`'s bound; the speed band as the block names it.
+- **T2.1** Set. `film/devices/transformer.js`: a row of word-nodes on an oval lying on the world
+  and the attention a real Transformer gives them as arcs bowing up into a woven cap; geometry,
+  extent and depth band per [`space.md`](space.md) · Slot 6 ([`choices.md`](choices.md) · C40).
+  **Comes to:** the row stands from the window's first frames (`K12`); the query asks and is
+  answered, every word asks in its turn and the shell weaves across the row, whole by k50; the cap
+  reads one structure at its extent.
+- **T2.2** Camera. `film/systems/camera.js`: the crossing with its aim on the head, the still
+  hold, the rise past the dome, per [`camera.md`](camera.md) · Slot 6 and its *The path curve*
+  block; no named roll. **Comes to:** every frame posed from its time alone (`stage0/K2`); the
+  rise is the hold's one travel (`K13`); zoom inside `stage3/K11`'s bound; the speed as the block
+  names it.
 - **T2.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
   to:** 1080 × 1920, 30 fps, every frame of f496–608; the hold still, blurred and with no copy,
-  reads the weave; the leave is a smear and then dark (`K8`); no fade, no per-window visibility
+  reads the weave; the fling is a smear and then dark (`K8`); no fade, no per-window visibility
   toggle (`K13`).
 
 **Status.** Done (`runtime/log.md` · L2, L9). The dome stands right of centre in the middle band at
@@ -162,19 +163,29 @@ rests there over the window's last frames; the push and the lift are gone from t
 **Done** ([`runtime/log.md`](../runtime/log.md) · L21): the head at (622.7, 1317.4) px from
 f598 to f610, the stack's rows identical from f602 to f609.
 
+**The original's camera, the woven cap** ([`choices.md`](choices.md) · C39–C42). On the person's
+word of 2026-11-28 the passage is rebuilt on the original's grammar, read frame by frame — still,
+rise past the dome, fling — with the head never off the film; the wafer stack is out of the film,
+and the sentence is a row of nodes on an oval lying on the world under a cap of every pair's arc.
+**Built, read on a draft** ([`runtime/log.md`](../runtime/log.md) · L22): the head rises
+(540, 1632) → (616, 1090) px over the crossing with no dip; the shell is whole by k50; the rise
+sinks the head 337 px and shows the dome from 25.8° above; the fling carries the dome out in six
+frames with the head riding between y 1235 and 1427. The person has not judged it.
+
+
 ### T3 · Slot 7 · GPT-3
 
-- **T3.1** Set. `stages/stage4/probes/s07`: our own wafer stack copied upward — six plates of the
-  260 px wafer, seams 44 / 39 / 36 / 34 / 34 px apart and compressing to 32, the seams white
-  `paper` with the `ember` on the head wafer alone, the rain between the layers; geometry, extent
-  and depth band per [`space.md`](space.md) · Slot 7 (`choices.md` · C32, C34; `runtime/log.md` ·
-  L18). **Comes to:** the stack stands on the window's first frame (`K12`) and rises past the
-  station's frame, the top slice leaving first near k106; the pillar reads at its extent.
-- **T3.2** Camera. `stages/stage4/probes/s07`, and in `film/`: the node's own arrival — the
-  camera travels with the head and the stack holds its place — then the held frame with its
-  push, per [`camera.md`](camera.md) · Slot 7 and its *The path curve* block. **Comes to:**
-  f607 and f608 hold the same stack in the same rows; a strip across the hold reads the head at
-  one place while the stack rises (`K13`); no roll.
+- **T3.1** Set. `film/devices/column.js`: the reference's pipe — a hollow shaft of 84 fine lines
+  with its open ring, 460 px across where it lands and ×1.30 once it has risen, twenty-three rings
+  gathering down it — riding in with its head; geometry, extent and depth band per
+  [`space.md`](space.md) · Slot 7 ([`choices.md`](choices.md) · C42). **Comes to:** the ring lands
+  about the head on the pulse (`K12`), gives under it, shoots 600 px and widens, tips over the
+  camera and drops out of the bottom; the shaft reads at its extent.
+- **T3.2** Camera. `film/systems/camera.js`: the fling onto the stand with the aim on the head,
+  then the still hold, in which the head climbs by its own travel and falls back to its park, per
+  [`camera.md`](camera.md) · Slot 7 and its *The path curve* block. **Comes to:** the head is on
+  the film in every frame of the fling and in its ring on the pulse (`K21`); a strip across the
+  hold reads the station frame fixed while the ring rises and the head climbs (`K13`); no roll.
 - **T3.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
   to:** 1080 × 1920, 30 fps, every frame of f608–720; the hold still, blurred, reads *scale*; the
   exit is a smear and then dark (`K8`).
@@ -186,6 +197,15 @@ cadence closes on a square root to forty-eight new slices; the column takes off 
 frame's top at k105–106 and dissolves under the HUD's band, its foot still in the frame. Owed
 with a payer: the seam before slot 6, once slot 5 keeps its board to its last frames
 ([`choices.md`](choices.md) · C38); the sound (`C20`).
+
+**The pipe, and the head rides it** ([`choices.md`](choices.md) · C39, C42). On the same word
+the column is the reference's — a hollow shaft of fine lines that rises in leaning with its head,
+shoots 600 px while the head climbs to the top of the picture, tips over the camera and drops —
+under a camera that is still through the hold. **Built, read on a draft**
+([`runtime/log.md`](../runtime/log.md) · L22): the ring's centre at y 779 and the head at
+(687, 249) from k28, where the reference's at f586 are 577 and 244; the ring opens from k56; the
+head is back at its park by f716. Owed with a payer: the sound (`C20`); C38's second half.
+
 
 ### T4 · Slot 8 · ChatGPT
 

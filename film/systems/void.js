@@ -39,14 +39,33 @@ const TWINKLE = {
 // of the picture's pixels about the device's centre, the air thinned to `least` at its middle and full
 // again at its rim: no light added, none taken from the subject (stage2/C76). The shape is keyed by
 // slot as the devices are authored: the Perceptron's slab is 78 px above the head's park, Deep Blue's
-// board 149 px above it and a little to its right.
+// Deep Blue's board 149 px above it and a little to its right. A device that fills the frame takes a
+// clearing nearly as large and a plateau over most of it: the reference keeps these two scenes dark
+// (its Transformer at 13 of 100, its GPT-3 at 9), and the stars would stand over all they show.
 const CLEARING = {
   s02: { up: 78, right: 0, rx: 500, ry: 380, least: 0.12 },
   s03: { up: 149, right: -18, rx: 620, ry: 470, least: 0.12 },
-  s06: { up: 160, right: -190, rx: 440, ry: 460, least: 0.12 },
+  s06: { up: 130, right: -80, rx: 900, ry: 1500, least: 0.04, plateau: 0.72 }, // the dome, wider than the frame; tall enough that the rise keeps the frame dark
+  s07: { up: 360, right: -60, rx: 900, ry: 1500, least: 0.04, plateau: 0.72 }, // the column from its landing to under the HUD
 };
 const CLEAR_IN = 8; // frames the clearing opens over, from the arrival
 const CLEAR_OUT = 4; // frames it closes over, into the dash that leaves
+// The rain (stage4/C41): where the reference draws a layer of streaks while a device arrives or leaves
+// under a still camera, keyed by slot as the clearing is, in frames about the arrival pulse. A streak
+// is a thing of the seeded sky — its place, speed and length are drawn once — and its fall is the
+// instant's, so a frame sought alone draws the rain the film does.
+const RAIN = {
+  s06: [
+    [-16, -10],
+    [68, 112],
+  ],
+  s07: [[-4, 66]],
+};
+const RAIN_COUNT = 44;
+const RAIN_SPEED = [1500, 2600]; // px/s, down the film
+const RAIN_SLANT = 0.24; // of its fall, to the left: the camera climbs to the right, the rain falls from where it goes
+const RAIN_LENGTH = [40, 120];
+const RAIN_FADE = [6, 16]; // frames it comes in over, and goes
 // The exposure, in seconds. The camera's pose is continuous from frame to frame — every move leaves
 // where the last came to rest — so an exposure may cross a frame's edge.
 const SHUTTER = OPEN / FILM.fps;
@@ -78,19 +97,28 @@ function clearingOf(sky, t, project) {
   const node = nodeAtFrame(frame);
   const since = node.change ? frame - node.change.arrive : 0;
   const leaving = since < 0;
-  const shape = leaving
-    ? NODES[node.slot - 1] && CLEARING[NODES[node.slot - 1].id]
-    : CLEARING[node.id];
+  const own = CLEARING[node.id];
+  // A node that crosses to its stand (table `camera.arrive`) holds its own clearing open from its
+  // window's first frame — through the dash about its head, so the fling is dark as the reference's is,
+  // and on into the hold, which it comes to with its air already thin (stage4/C41).
+  const crossing = own && node.camera?.arrive;
+  const shape = crossing
+    ? own
+    : leaving
+      ? NODES[node.slot - 1] && CLEARING[NODES[node.slot - 1].id]
+      : own;
   if (!shape) return null;
-  const open = leaving
-    ? Math.max(0, 1 - (frame - node.f0) / CLEAR_OUT)
-    : Math.min(1, since / CLEAR_IN);
+  const open = crossing
+    ? 1
+    : leaving
+      ? Math.max(0, 1 - (frame - node.f0) / CLEAR_OUT)
+      : Math.min(1, since / CLEAR_IN);
   if (open <= 0) return null;
-  const station = sky.rig.stationFrameAt(t);
-  const e = station.basis.elements;
-  const x = station.origin.x + e[0] * shape.right * PIXEL + e[4] * shape.up * PIXEL;
-  const y = station.origin.y + e[1] * shape.right * PIXEL + e[5] * shape.up * PIXEL;
-  const z = station.origin.z + e[2] * shape.right * PIXEL + e[6] * shape.up * PIXEL;
+  const origin = crossing && leaving ? sky.rig.headAt(t) : sky.rig.stationFrameAt(t).origin;
+  const e = sky.rig.stationFrameAt(t).basis.elements;
+  const x = origin.x + e[0] * shape.right * PIXEL + e[4] * shape.up * PIXEL;
+  const y = origin.y + e[1] * shape.right * PIXEL + e[5] * shape.up * PIXEL;
+  const z = origin.z + e[2] * shape.right * PIXEL + e[6] * shape.up * PIXEL;
   const centre = project(x, y, z, {});
   if (!centre.front) return null;
   const zoom = sky.rig.moveAt(t).zoom;
@@ -100,6 +128,7 @@ function clearingOf(sky, t, project) {
     rx: shape.rx * zoom,
     ry: shape.ry * zoom,
     least: shape.least,
+    plateau: shape.plateau ?? 0,
     open,
   };
 }
@@ -108,20 +137,26 @@ function clearingOf(sky, t, project) {
 // no line shows where the air stops being thin. Baked at 64 px and drawn scaled, cached by its
 // strength: the clearing opens over eight frames and a hold makes one or two of them.
 const VEILS = new Map();
-function veilOf(dim) {
-  const key = Math.max(0, Math.min(32, Math.round(dim * 32)));
+// A veil is baked at 128 px and cached by its strength and its plateau — the share of its radius over
+// which the ink is taken evenly before the cosine brings it back. A plateau of none is the bell
+// stage 2 set; a device that fills the frame takes one, or the stars stand over most of it.
+function veilOf(dim, plateau) {
+  const strength = Math.max(0, Math.min(32, Math.round(dim * 32))) / 32;
+  const key = Math.round(strength * 32) * 16 + Math.round(plateau * 10);
   let veil = VEILS.get(key);
   if (veil) return veil;
   veil = document.createElement("canvas");
-  veil.width = veil.height = 64;
+  veil.width = veil.height = 128;
   const ctx = veil.getContext("2d");
-  const bell = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  for (let i = 0; i <= 10; i++) {
-    const r = i / 10;
-    bell.addColorStop(r, `rgba(0, 0, 0, ${(key / 32) * (0.5 + 0.5 * Math.cos(Math.PI * r))})`);
+  const bell = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  const off = (r) =>
+    r < plateau ? 1 : 0.5 + 0.5 * Math.cos((Math.PI * (r - plateau)) / (1 - plateau));
+  for (let i = 0; i <= 32; i++) {
+    const r = i / 32;
+    bell.addColorStop(r, `rgba(0, 0, 0, ${strength * off(r)})`);
   }
   ctx.fillStyle = bell;
-  ctx.fillRect(0, 0, 64, 64);
+  ctx.fillRect(0, 0, 128, 128);
   VEILS.set(key, veil);
   return veil;
 }
@@ -179,7 +214,26 @@ export function makeSky(rig) {
     phase: chance(),
     keep: chance(),
   }));
-  return { rig, bands, soft, sparks, sprite: disc() };
+  const wet = Array.from({ length: RAIN_COUNT }, () => ({
+    x: chance() * (FILM.width + RAIN_SLANT * FILM.height),
+    phase: chance(),
+    speed: between(RAIN_SPEED),
+    length: between(RAIN_LENGTH),
+    alpha: 0.09 + 0.17 * chance(),
+  }));
+  return { rig, bands, soft, sparks, wet, sprite: disc() };
+}
+
+// How hard it rains at an instant: the openest of the node's windows.
+function rainAt(node, frame) {
+  if (!node?.change || !RAIN[node.id]) return 0;
+  const since = frame - node.change.arrive;
+  return Math.max(
+    0,
+    ...RAIN[node.id].map(([from, to]) =>
+      Math.min((since - from) / RAIN_FADE[0], (to - since) / RAIN_FADE[1]),
+    ),
+  );
 }
 
 export function drawSky(ctx, sky, t) {
@@ -287,18 +341,35 @@ export function drawSky(ctx, sky, t) {
     ctx.drawImage(sky.sprite, -star.r, -star.r, moved + 2 * star.r, 2 * star.r);
     ctx.restore();
   }
+  // The rain: streaks of the film's own pixels, falling down it through the windows a node names.
+  const wet = rainAt(nodeAtFrame(frameOf(t)), frameOf(t));
+  if (wet > 0) {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.lineCap = "round";
+    ctx.lineWidth = 1.4;
+    for (const drop of sky.wet) {
+      const span = FILM.height + drop.length;
+      const head = ((drop.phase * span + drop.speed * t) % span) - drop.length;
+      const x = drop.x - RAIN_SLANT * head;
+      ctx.globalAlpha = drop.alpha * wet;
+      ctx.beginPath();
+      ctx.moveTo(x, head);
+      ctx.lineTo(x + RAIN_SLANT * drop.length, head - drop.length);
+      ctx.stroke();
+    }
+  }
   // The air thins where the frame is showing something: the sky's ink is taken away over the device
   // and its neighbourhood, so the field reads sparser about the subject and the subject reads. It is
   // a cosine bell, not a plate with a rim — the ink goes at the middle and comes back at the edge with
   // no line where it stops, and the frame's corners keep their stars.
   const clearing = clearingOf(sky, t, now);
   if (clearing) {
-    const { x, y, rx, ry, least, open } = clearing;
+    const { x, y, rx, ry, least, plateau, open } = clearing;
     const dim = (1 - least) * open;
     // The bell is baked at its own size and drawn scaled: a radial gradient used through a scale is
     // painted in the space it was made in and comes out empty, so the veil is a sprite, cached by its
     // strength — one 64 px disc, its alpha a cosine from the middle to the rim.
-    const veil = veilOf(dim);
+    const veil = veilOf(dim, plateau);
     ctx.globalCompositeOperation = "destination-out";
     ctx.globalAlpha = 1;
     ctx.drawImage(veil, x - rx, y - ry, 2 * rx, 2 * ry);

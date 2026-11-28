@@ -267,16 +267,24 @@
       "name": "Transformer",
       "camera": {
         "aim": {
-          "x": -88,
-          "y": 235
+          "x": -80,
+          "y": 0
         },
         "arrive": {
           "f0": 496,
           "f1": 512,
-          "from": 0.6,
-          "to": 1,
-          "rise": 420
-        }
+          "ease": "out"
+        },
+        "beats": [
+          {
+            "name": "rise",
+            "f0": 586,
+            "f1": 608,
+            "up": 2.4,
+            "elev": 28,
+            "kick": true
+          }
+        ]
       },
       "date": "2017",
       "dateTo": null,
@@ -304,22 +312,29 @@
       "name": "GPT-3",
       "camera": {
         "aim": {
-          "x": -88,
+          "x": -80,
           "y": 235
         },
         "arrive": {
           "f0": 608,
           "f1": 624,
-          "from": 1,
-          "to": 1,
-          "rise": 0
+          "ease": "in and out"
         },
         "beats": [
           {
-            "name": "push",
-            "f0": 640,
-            "f1": 712,
-            "zoom": 1.1
+            "name": "climb",
+            "f0": 636,
+            "f1": 652,
+            "kick": true,
+            "headY": 1067,
+            "headX": 70
+          },
+          {
+            "name": "fall",
+            "f0": 700,
+            "f1": 716,
+            "headY": 0,
+            "headX": 0
           }
         ]
       },

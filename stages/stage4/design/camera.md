@@ -6,8 +6,9 @@ GPT-3 (2020), slot 8, ChatGPT (2022.11), slot 9, Aurora (2023), slot 10, AlphaFo
 cited not restated ([`stage1/design/camera.md`](../../stage1/design/camera.md)); the sets that
 afford them are [`space.md`](space.md); the frame-by-frame evidence is this stage's
 [`evidence.md`](evidence.md). A slot whose ledger row is incomplete admits no row here
-(stage 1 · K16). All five slots are *designed*: nothing has been built; the measured rows
-below are the reference's, the ours column is the design's settled throw or an owed number.
+(stage 1 · K16). Slots 8, 9 and 10 are *designed*: nothing has been built. Slots 6 and 7 are
+*built* and read on a draft ([`../runtime/log.md`](../runtime/log.md) · L22); the measured rows
+below are the reference's, and for those two the ours column is computed from the rig.
 Per-frame means, ok counts and converted speeds live in the ledger; this page names the phase
 shape and the design's throw, not a second copy of the numbers.
 
@@ -19,184 +20,199 @@ gap grammar; no cut.
 **Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.2; entered through · *Design pages* and
 *Staging and camera*. Admitted by [`choices.md`](choices.md) · C8, C16, C17; bound by
 [`constraints.md`](constraints.md) · K13, K14, K16, K17, K18; answered in
-[`rationale.md`](rationale.md) · C8, C16, C17, K13, K14, K16, K17, K18. Per slot: C10 (6),
-C11 (7), C12 (8), C13 (9), C14 / C15 (10).
+[`rationale.md`](rationale.md) · C8, C16, C17, K13, K14, K16, K17, K18, K21. Per slot: C10, C39, C40 (6),
+C11, C39, C42 (7), C12 (8), C13 (9), C14 / C15 (10).
 
-## Slot 6 · Transformer, 2017 · designed
+## Slot 6 · Transformer, 2017 · built
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6 (T2); [`choices.md`](choices.md) ·
-  C10, C23, C25, C36; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
-  [`rationale.md`](rationale.md) · C10, C23, C36. The move is C23's, C25's and C36's; this section was written
-  to them by the record line at the person's order ([`choices.md`](choices.md) · C26).
-- **Shot size.** Medium-wide on the column of eleven words; the set's extent on screen is
-  [`space.md`](space.md) · Slot 6.
-- **Angle.** Level on the column's middle at the hold, the camera's elevation 6.56°, to the end.
-- **Height.** At the column's middle at the hold, the stack at the column's foot inside the
-  frame's last 250 px.
-- **Lens · distance.** One fixed lens, the station stand: magnification ×0.60 at the start
-  (d 25.68 u), ×1.00 from the arrival pulse to the window's end (d 15.41 u) — no push and no
-  lift ([`choices.md`](choices.md) · C36).
+  C10, C23, C25, C39, C40; [`constraints.md`](constraints.md) · K13, K14, K16, K17, K18, K21;
+  [`rationale.md`](rationale.md) · C10, C23, C39, C40, K13. The move is C39's, on the original's
+  frame-by-frame reading; the set is C40's.
+- **Shot size.** Wide on the dome: a cap five times as wide as it is tall, wider than the frame,
+  its row across the frame's lower third; the set's extent on screen is [`space.md`](space.md) · Slot 6.
+- **Angle.** Level at the hold, the camera 6.5° above its aim; the rise past lifts it to 25.8°, so
+  the dome is seen from above at the end, as the reference's is by 18.6.
+- **Height.** The head on the row's near side at the hold, (616, 1090) px; the rise sinks it to
+  (612, 1427) px.
+- **Lens · distance.** One fixed lens, the station stand: ×1.00 from the arrival pulse to the
+  window's end, d 15.40 u. The crossing eases the magnification from the window before's (×1.12 at
+  f496 on the table of this build) through ×0.97 at f504 to ×1.00.
 - **Path and states.**
-  - *Arrive (the swoop, k0–16).* The camera comes onto the hold through the dash from ×0.60 with
-    its aim 420 px higher, a cubic-out: fastest on the first frame and still on the arrival pulse.
-    The sentence's dust gathers onto its eleven places under the swoop and the head rides up the
-    column onto the query's node, where the ember arc ends
-    ([`choices.md`](choices.md) · C25).
-  - *Hold.* Still: while the query asks, the weights land, the values leave their keys and land,
-    every word asks in one frame and the six layers at the column's foot are run, the frame does
-    not move and the magnification holds at ×1.00.
-  - *Leave (the device's, k82–106).* The frame holds. The words wipe back into their nodes, the
-    line carries the sentence down into the stack, and the stack rises from the foot to the
-    head, 500 px of station height, and rests on it ([`choices.md`](choices.md) · C36); [`space.md`](space.md) · Slot 6.
-- **Speed.** Ours, as posed in the probe: through the dash the first word rises 336.42 px and
-  travels at 1,235.84 px/s on the film at k3, the park at 486.37 px/s at k5, the magnification
-  moving 12 % of its ×0.40 in the dash's first frame; from f598 to the window's end the head
-  stands at (622.7, 1317.4) px and the camera carries no speed ([`../runtime/log.md`](../runtime/log.md) · L21).
-- **Zoom.** ×0.60 → ×1.00, inside the bound, then held.
-- **Roll.** None; this slot carries no named roll.
-- **Focus.** No depth-of-field rack is named; the table's `focusEnd` is f520. The words and their
-  arcs stay crisp; the void behind is the only thing that softens, with its stars.
-- **Motion blur.** The swoop's first frames take the faster shutter tiers; the hold is crisp. The tier per move is owed to the camera/post task. The stars and the head take the smear;
-  the HUD never (`frame.md` · Motion look, Shutter).
-- **Anchors.** The HUD holds its three fixed slots through the move. The head rides the column
-  through the dash and rests on the query's node — "it" — from k19, at (704, 1286) px on the film at
-  the hold: the point the ember arc ends on.
-- **Occlusions.** An arc passes behind or in front of a word as its bow toward the camera decides;
-  the title plane reads behind the column, clear of the HUD band.
-- **Transition out.** The stack's hand-off to slot 7: it rises to the head, rests there six frames,
-  and the next window takes it as it stands — the same rows at f607 and f608
-  ([`choices.md`](choices.md) · C35) ([`../runtime/log.md`](../runtime/log.md) · L21); no gap, no travel.
-- **Why this move.** A column of words can only be read in a still frame, so the hold is held; and
-  the stack has to end on the head for slot 7 to take it, so the leave is the device's and the
-  camera's part in it is to stay. The arrival is not the film's standard ×2.2 crash: at ×2.2 a
-  560 px sentence would crush the HUD, so this slot swoops instead — the node's own arrival
-  entry ([`choices.md`](choices.md) · C28).
+  - *Arrive (the crossing, f496–512).* The camera travels from the pose the window before came to
+    rest in to this stand on a cubic-out, its aim following the head: the head rises (540, 1632) →
+    (616, 1090) px with no dip, while the dome's station comes down from above to meet it
+    ([`choices.md`](choices.md) · C39).
+  - *Hold (f512–586).* Still. The query asks and is answered (k1–16); every other word asks in its
+    turn, the first word first (k14–36), and the shell weaves across the row word by word, whole by
+    k50 ([`choices.md`](choices.md) · C40).
+  - *Rise past the dome (f586–608).* The hold's one travel: `up 2.4 u, elev 28°, kick`. The head
+    sinks 1090 → 1427 px — 35 px a frame at its most, in its fifth frame — and the camera rises
+    from 6.5° to 25.8° over its aim.
+  - *Leave (slot 7's fling, f608–624).* The next window's crossing throws the dome out: its station
+    falls 1427 → 1532 px at f612 → 1968 at f615 and is gone by f616, while the head rides
+    (612, 1427) → (602, 1235) → (616, 1319) ([`choices.md`](choices.md) · C39).
+- **Speed.** Reference, measured: still f488–f533; the rise past the dome +8.7 → +14.4 → +0.6
+  capture px a frame over f534–f555; the fling +4 … +106 over f557–f563 (ledger row · Slot 6).
+  Ours, computed from the rig: the station's slide 0.0 px a frame from f512 to f586; the rise —
+  the head +2, +12, +24, +33, +35 px a frame to its fifth frame, then +32 … +2 to f608; the fling —
+  the dome's station +31, +114, +143, +149, +144, +138 px a frame from f611.
+- **Zoom.** ×1.00, held; inside `stage3/K11`'s bound.
+- **Roll.** None; this slot carries no named roll. The picture's roll turns from the window
+  before's tangent to this station's through the crossing; −1.06° at the hold.
+- **Focus.** The dome's crown is the device's sharp point; no depth-of-field rack is named for
+  this slot. The void about it is cleared to the frame's corners ([`choices.md`](choices.md) · C41).
+- **Motion blur.** The crossing's fast frames and the rise's last three take the shutter's tiers;
+  the hold is one instant. The dome takes the shutter's smear as the world does; the head's glow
+  takes it; the HUD never (`frame.md` · Motion look, Shutter).
+- **Anchors.** The HUD holds its three fixed slots through the move. The head parks on the query's
+  node — "it" — at (616, 1090) px, where the ember arc ends, and is on the film in every frame of
+  the window.
+- **Occlusion.** A word's tick sits under its node, in the picture; the arcs rise above the row, so
+  none crosses a word. The beam's line trails from the head down and left.
+- **Transition out.** The fling into slot 7 ([`choices.md`](choices.md) · C39): no gap, no cut,
+  the head on the film in every frame.
+- **Why this move.** The reference's hold is still long enough for a dome to be read, and what
+  follows it — a rise that decays and a fling — is the impact the person asked for on 2026-11-28
+  ([`choices.md`](choices.md) · C39). The arrival is not the film's ×2.2 crash: a dome wider than
+  the frame has no use for it, and the reference's is a still with the head rising into it
+  ([`choices.md`](choices.md) · C28, C39).
 
 ### The path curve
 
 - **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station frame at
-  the head's point, its up `along` rotated by the roll (rig:
+  the head's park, its up `along` rotated by the roll (rig:
   [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
   path*).
-- **Station.** P(s = 0.8730) = (139.674, 52.258, 0); tangent 75.7°; roll −1.06° (*computed*).
-- **Poses** (as posed in the probe, `film/systems/s06-pose.js`; *designed* on C23 and C25, measured
-  in the probe):
-  - **Start (k0).** position (131.72, 59.44, 24.53), target (138.70, 56.51, 0), magnification
-    ×0.60, d 25.68 u, elevation 6.56°; the aim 420 px above the hold's.
-  - **Arrival (k16).** position (134.51, 55.94, 14.72), target (138.70, 54.18, 0), ×1.00,
-    d 15.41 u — the park at (704.19, 1289.00) px, the first word at (707.95, 741.41) px.
-  - **Hold (the arrival to the window's end).** The arrival's pose, held: ×1.00, d 15.41 u. On the
-    film the table's park — aim x −88, y 235 — puts the head at (622.7, 1317.4) px (measured,
-    L21).
-  - **Leave (k82–111).** The pose holds; the stack rises to the head inside the frame.
-- **Rule.** position = target + view/magnification: a dolly along the station's ray; the aim's
-  offset is held in screen pixels; the swoop is one cubic-out through the dash.
-- **d(t), v(t), a(t).** d = 15.4088/magnification: 25.68 u at the start, 15.41 u from the arrival
-  pulse on; the park 486.37 px/s at k5; no travel after the pulse.
-- **Curvature.** κ_c(s) = 0.0044 u⁻¹ (a 225-unit radius); the dolly term is zero after the dash, so
-  κ(t) follows κ_c on the track and reads 0 in the hold, where the path is a point.
-- **Length.** Track 7.8 u, all of it the swoop's approach; no dolly after it.
-- **Screen.** 179.9 px/unit at the hold (×1.00), 107.9 at the start (×0.60).
-- **Smooth / broken.** Smooth through the dash; the derivative breaks at the arrival pulse
-  (position continuous, speed not). Frame receipts in [`evidence.md`](evidence.md) · Slot 6.
-- **Measured / computed / designed.** The reference side is screen-only and its dome is not our
-  set; the poses are computed from the rig and posed in the probe, the swoop is *designed* on C25
-  and measured in L14; the held end is measured on the film in L21.
-- **What the set pays for.** A column affords a held frame; the arcs need the still, and the stack
-  at its foot needs the frame to stay while it rises to the head.
+- **Station.** P(s = 0.8730) = (139.674, 52.258, 0); tangent 75.7°; roll −1.06° at the hold
+  (*computed*).
+- **Poses** (*computed* from the rig on the table of this build; the window before's rest pose is
+  the table's, and moves with it):
+  - **Start (f496).** The window before's rest: position (133.744, 54.369, 12.069), target
+    (137.428, 48.792, 0), d 13.80 u, ×1.12; the head at (540, 1632) px.
+  - **Arrival (f512).** position (135.055, 54.768, 14.716), target (139.243, 53.013, 0), ×1.00,
+    d 15.40 u; the head at (616, 1090) px, the dome's crown at (163, 782).
+  - **Hold (f512–586).** The arrival's pose, held: ×1.00, d 15.40 u.
+  - **End (f608).** position (135.637, 62.011, 13.156), target (139.288, 55.413, 0), d 15.16 u;
+    the head at (612, 1427) px.
+- **Rule.** position = target + view/zoom. The crossing: position = lerp(from, to, q) and
+  target = lerp(from, to, q) + head(t) − lerp(head before, head at the park, q), q = 1 − (1 − p)³.
+  The rise: the stand carried `up` along the picture's up and turned on its arc to `elev`, on the
+  kick — its speed up over the first fifth of the beat, then falling off linearly.
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 13.80 u at f496, 16.00 at f504 (the aim's follow
+  lengthens the sight), 15.40 from f512 to f586, 15.16 at f608. The camera: 2.98 u over the
+  crossing's sixteen frames, three quarters of them in its first six; 0.00 u a frame from f512 to
+  f586; 7.44 u over the rise's twenty-two, 0.67 u a frame at its most, in its fifth frame.
+- **Curvature.** κ_c(s) = 0.0044 u⁻¹ (a 225-unit radius); the camera's own path is a straight
+  lerp in the crossing and an arc about the aim in the rise, so κ(t) is the lerp's 0 and the arc's,
+  not the curve's.
+- **Length.** Track 2.98 u (the crossing) and 7.44 u (the rise); no dolly inside the hold.
+- **Screen.** 179.9 px/unit at ×1.00 (rig base 179.9·zoom).
+- **Smooth / broken.** Smooth through the crossing and the rise; the derivative breaks at the
+  arrival pulse (the head's dash stops; the camera is all but still), at the rise's start and at
+  the fling's start. Frame receipts in [`evidence.md`](evidence.md) · Slot 6.
+- **Measured / computed / designed.** The reference side is screen-only: its still, its rise past
+  and its fling are *measured* on `camera.csv` and its frames; a 3-D reference path is not
+  claimed. Ours: every pose, speed and screen place above is *computed* from the rig; the
+  crossing's follow and the kick are *designed* in [`choices.md`](choices.md) · C39.
+- **What the set pays for.** A cap wider than the frame affords a still that reads it whole and a
+  rise that passes it; the row along its foot is what the head can park on
+  ([`space.md`](space.md) · Slot 6).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 6. Proof: [`evidence.md`](evidence.md)
   · Slot 6. Rig: stage1/design/camera.md · *The rig*.
 
-## Slot 7 · GPT-3, 2020 · designed
+## Slot 7 · GPT-3, 2020 · built
 
-- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
-  [`choices.md`](choices.md) · C11, C32, C35, C37; [`constraints.md`](constraints.md) · K13, K14,
-  K16, K17; [`rationale.md`](rationale.md) · C11, C32, C35, C37.
-- **Shot size.** Medium on the six, then a column that outruns the frame; the station's extent
-  on screen is [`space.md`](space.md) · Slot 7.
-- **Angle.** Level; no high or low angle.
-- **Height.** The head on the fifth wafer from the window's first frame to its last, at
-  (622.7, 1317.4) px.
-- **Lens · distance.** One fixed lens, the station stand: ×1.00 from the window's first frame
-  to f640, then the hold's push to ×1.10 over f640–712, inside `stage3/K11`'s bound.
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7 (T3); [`choices.md`](choices.md) ·
+  C11, C39, C42; [`constraints.md`](constraints.md) · K13, K14, K16, K17, K18, K21;
+  [`rationale.md`](rationale.md) · C11, C39, C42, K13, K15.
+- **Shot size.** Medium on a shaft that outruns the frame: the ring under the HUD, the foot past
+  the bottom; the set's extent on screen is [`space.md`](space.md) · Slot 7.
+- **Angle.** Level; the camera 6.2° above its aim. The rim opens because the column tips over the
+  camera, not because the camera rises.
+- **Height.** The head in the ring at (616, 1319) px from the pulse to k12; at the top of the
+  picture, (687, 249) px, from k28 to k76; back at (616, 1319) from k92.
+- **Lens · distance.** One fixed lens, the station stand: ×1.00 from the pulse to the window's
+  end, d 15.40 u; no push and no crash.
 - **Path and states.**
-  - *Arrive (the carry, f608–623).* The node's own arrival ([`choices.md`](choices.md) · C35): the camera travels
-    with the head from slot 6's station to its own, thirty-one units up the curve, and neither
-    the magnification nor the aim changes — the stack holds its place on the film while the
-    world streams past it.
-  - *Hold.* The frame holds; wafers fall in beneath the six, each sooner than the last, and the
-    column rises. The hold is the device doing the moving, not the camera, save the push.
-  - *Leave (the take-off).* The column rises out of the frame's top by f714, dissolving as it
-    goes under the HUD's band; the foot is still in the frame at the end.
-- **Speed.** Reference, measured: a still, under 22 px/s by the star dots; the fit fails over
-  the whole phase, and the capture cannot separate a camera ride from the pillar's own rise
-  (`camera.md` § 2 row 6; ledger row · Slot 7). Ours, designed: a hold under the Volume
-  near-hold band (under 22 px/s; stage 1 · Volume, near-hold while it grows or folds); no
-  travel. The stillness check is the star dots' drift across the hold. Any travel a later
-  probe finds is written in this row before the node is built (`stage3/K11`). Ours: the
-    approach is the head's dash — the star field takes the shutter's top tier and streams — with
-    the carried stack at 0 px on the film ([`../runtime/log.md`](../runtime/log.md) · L21); the hold is a still, the head at one place to
-    0.1 px; and the column's own rise runs 15 px a frame at k64 to 25.6 at k111, never a pitch
-    in a frame.
-- **Zoom.** The reference fit produces no zoom; ours carries none in the approach, then the
-  hold's push to ×1.10.
-- **Roll.** The reference fit produces no roll; ours carries none.
-- **Focus.** The hold is crisp on the stack; no focus rack is named. The top slices read
-  against the dark void.
-- **Motion blur.** The hold is crisp; the rain overlay drifts under the void's bound. Tier
-  per move is owed to the camera/post task at the open. The stars and the head's glow take
-  the smear; the HUD never (`frame.md` · Motion look, Shutter).
-- **Anchors.** The HUD holds its fixed slots. The head stands on the fifth wafer of the carried
-  six through the window — slot 6's own park — while the column rises past it; in the reference
-  the head rides the top of the column and leaves off the top (`head_runs.csv` stretch 8 M to
-  f583; stretch 9 P f585–587 at 288,100; M f588 at 290,79, offscreen top).
-- **Occlusions.** The born wafers land in beneath the carried six; rain is
-  the overlay above the world, below the HUD. No far plane reads behind the pillar.
-- **Transition out.** The column takes off out of the top, and slot 8's dash starts from the
-  push's end — ×1.10, the head at its park — with no offset to drop. In the reference the head
-  free-falls from the top into slot 8 (`camera.md` § 3, 20.0–20.7; stretch 13 P f622 at 260,23).
-- **Why this move.** A still volume: the object performs upward, and a camera move would
-  compete with the verb. What the camera gives is the carry — the one travel that says the stack
-  is one object — and a push that tightens as the column accelerates ([`choices.md`](choices.md) · C37).
+  - *Arrive (the fling, f608–624).* The crossing: the camera travels the thirty-one units from
+    slot 6's stand to this on a smoothstep, its aim following the head, which rides
+    (612, 1427) → (602, 1235) → (616, 1319) px. The dome is thrown out of the bottom by f616; the
+    column rises in under the head from f617, leaning, and lands on the pulse with the head in its
+    ring ([`choices.md`](choices.md) · C39, C42).
+  - *Hold (k0–96).* The camera stands. The column gives 60 px under the landing (k0–8), shoots at
+    k10–24 — the ring 600 px, 86 px a frame at its peak, widening ×1.30 — and the head climbs with
+    it (k12–28), the head's own travel, `head 1067 px, head x 70 px, kick`
+    ([`choices.md`](choices.md) · C39). The rings gather down the shaft to k52; from k56 it tips
+    34° over the camera and drops out at k70–82; the head falls back to its park at k76–92.
+- **Speed.** Reference, measured: a still f568–f624 by the star dots and the fit; the ring's
+  centre 1316 → ≈ 540 px over f574–f582 and the head 1350 → 20 over f574–f590 (ledger row ·
+  Slot 7). Ours, computed from the rig and the device: the camera 25.9 u over the crossing's
+  sixteen frames, 2.42 u a frame at its most at f616, then 0.00; the head's climb 120 px a frame
+  at its peak, at k15–16, 0 from k28 to k76, and about 95 at its most on the fall; the column's
+  ring 86.
+- **Zoom.** ×1.00, held; inside `stage3/K11`'s bound.
+- **Roll.** None. The picture's roll turns from slot 6's tangent to this station's through the
+  crossing; +0.25° at the hold.
+- **Focus.** The ring is the device's sharp point; no depth-of-field rack is named for this slot.
+- **Motion blur.** The crossing's frames take the shutter's top tier; the shoot takes eight
+  samples by the column's own slide and the head's; the hold is one instant. The HUD never
+  (`frame.md` · Motion look, Shutter).
+- **Anchors.** The HUD holds its three fixed slots; the head crosses its band as it climbs and as
+  it falls, behind the type. The head parks in the ring, climbs off it, and is back in it by the
+  window's end.
+- **Occlusion.** The head is in the ring from the pulse to k12, seen through the shaft's near
+  wall once the ring has left it; from k28 it is above the ring, the beam's line running the
+  shaft's length.
+- **Transition out.** The column drops out of the bottom, the head falls to its park, and slot
+  8's dash starts from the stand — ×1.00, the head at its park — with no offset to drop. In the
+  reference the head free-falls from the top into slot 8 (`camera.md` § 3, 20.0–20.7).
+- **Why this move.** Scale is a shaft that outruns its frame and a head that outruns the shaft; a
+  camera that travelled with them would say *dolly*, not *scale*. So the camera is still, as the
+  reference's star dots say its is, and the travelling is the column's and the head's
+  ([`choices.md`](choices.md) · C39, C42).
 
 ### The path curve
 
-- **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station
-  frame at the head's point, its up `along` rotated by the roll (rig:
+- **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station frame at
+  the head's park, its up `along` rotated by the roll (rig:
   [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
   path*).
-- **Station.** P(s = 0.9121) = (145.928, 83.534, 0); tangent 80.9°; roll +0.25°
-  (*computed*).
-- **Poses** (the table's row: `arrive f608–624 from ×1.00 to ×1.00`, `aim x −88, y 235`, a
-  push to ×1.10 over f640–712):
-  - **Start (f608).** Slot 6's last pose, to the pixel: the camera at slot 6's stand, the head
-    at (622.7, 1317.4) px, ×1.00.
-  - **Arrival (f624).** The same move on this station's stand — the same magnification, the
-    same aim — the picture's roll turned from slot 6's tangent to this station's ([`../runtime/log.md`](../runtime/log.md) · L21).
-  - **Hold (end = hold).** ×1.10 from f712, the aim unchanged.
-- **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset is
-  held in screen pixels; the track follows the head along the curve through the approach, and
-  the device rides the head's live frame, so it does not move on the film.
-- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.40 u from f608 to f640, 14.00 u at f712; no crash.
-- **Curvature.** κ_c(s) = 0.0018 u⁻¹ (a 543-unit radius); the dolly term is the push's, so κ(t)
-  follows κ_c on the track and reads 0 in the hold, where the path is a point.
-- **Length.** Track 31.9 u over the approach's sixteen frames — the head's dash, ≈ 60 u/s —
-  then the push's 1.40 u of dolly.
-- **Screen.** 180 px/unit at ×1.00, 198 px/unit at ×1.10 (rig base 179.9·zoom).
-- **Smooth / broken.** Smooth through the dash; the derivative breaks at the gap's start, the
-  arrival pulse and the push's end (position continuous, speed not). Frame receipts in
+- **Station.** P(s = 0.9121) = (145.928, 83.534, 0); tangent 80.9°; roll +0.25° (*computed*).
+- **Poses** (*computed* from the rig on the table of this build):
+  - **Start (f608).** Slot 6's last pose: position (135.637, 62.011, 13.156), target (139.288,
+    55.413, 0), d 15.16 u; the head at (612, 1427) px.
+  - *Mid (f616).* position (138.442, 74.628, 13.936), d 17.60 u, ×0.88 before the follow; the head
+    at (602, 1258) px.
+  - **Arrival (f624).** position (141.248, 87.245, 14.716), target (145.475, 85.586, 0), ×1.00,
+    d 15.40 u; the head at (616, 1319) px.
+  - **Hold (end = hold).** The arrival's pose to the window's end, d 15.40 u.
+- **Rule.** position = target + view/zoom; the crossing as slot 6's, on a smoothstep. In the hold
+  the head alone travels — `head` px along the picture's up and `head x` across, on the kick out
+  and a smoothstep back — and the station frame stays on the park.
+- **d(t), v(t), a(t).** d = 15.4008/zoom: 15.16 u at f608, 17.60 at f616, 15.40 from f624 on.
+  The camera: 2.42 u a frame at its most, then 0.00. The head: 120 px a frame at its peak on the
+  climb, 0 from k28 to k76, about 95 at its most on the fall.
+- **Curvature.** κ_c(s) = 0.0018 u⁻¹ (a 543-unit radius); the camera's path is a straight lerp in
+  the crossing and a point in the hold, so κ(t) reads 0 throughout.
+- **Length.** Track 25.9 u, all of it the crossing; none in the hold.
+- **Screen.** 179.9 px/unit at ×1.00 (rig base 179.9·zoom).
+- **Smooth / broken.** Smooth through the crossing and each of the head's travels; the derivative
+  breaks at the arrival pulse — the camera's position is continuous, the aim's slew stops with
+  the head's dash — and at the climb's and the fall's bounds. Frame receipts in
   [`evidence.md`](evidence.md) · Slot 7.
-- **Measured / computed / designed.** The reference side is screen-only (`camera.csv`
-  f561–615, ok 0/55: the fit fails outright; ledger row · Slot 7): a 3-D reference path is not
-  recoverable, and the capture cannot separate a camera ride from the pillar's own rise. Ours:
-  the approach and the hold are the table's row, posed in the rig and measured on the film ([`../runtime/log.md`](../runtime/log.md) · L21).
-- **What the set pays for.** The wafer pillar affords only a near-hold while it grows upward;
-  it has no depth to travel through, so no track is paid in the hold
+- **Measured / computed / designed.** The reference side is screen-only (`camera.csv` f561–615,
+  ok 0/55): a 3-D reference path is not recoverable. Ours: every pose and screen place above is
+  *computed* from the rig; the follow and the head's travel are *designed* in
+  [`choices.md`](choices.md) · C39.
+- **What the set pays for.** A hollow shaft has no depth to travel through and no need of one: it
+  performs its verb along the picture's up, which is where its head can travel
   ([`space.md`](space.md) · Slot 7).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 7. Proof:
   [`evidence.md`](evidence.md) · Slot 7. Rig: stage1/design/camera.md · *The rig*. Decided by
-  [`choices.md`](choices.md) · C11, C32; bound by [`constraints.md`](constraints.md) · K13, K14,
-  K16, K17; reasons: [`rationale.md`](rationale.md) · C11.
+  [`choices.md`](choices.md) · C11, C39, C42; bound by [`constraints.md`](constraints.md) · K13,
+  K14, K16, K17, K18, K21; reasons: [`rationale.md`](rationale.md) · C11, C39, C42.
+
 
 ## Slot 8 · ChatGPT, 2022.11 · designed
 

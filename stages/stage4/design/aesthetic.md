@@ -142,6 +142,14 @@ Read against the film's rules:
 - One line weight for the arcs, thickness carrying only the weight (`K5`); the head parks on the
   query's node, the point the ember arc ends on (`stage2/K5`).
 
+**Built, 2026-11-28** ([`choices.md`](choices.md) · C40): the wafer stack is not in the film and
+the sentence is not a column of type. The picture is the reference's own proportion — a bright
+row of nodes across the frame's lower third and a woven cap over it, five times as wide as tall —
+read from the camera's edge, on a void cleared to its corners ([`choices.md`](choices.md) · C41).
+The words are ticks of 24 px under their nodes; the weave is every pair's arc, as bright as the
+model's weight; the query's one long-range link is still the only red.
+
+
 ## Slot 7 · GPT-3 · 2020
 
 **The content.** Scale as capability. The node row (`stage1/C14`): 2020 · "GPT-3" · "175B
@@ -221,6 +229,13 @@ tangent is not measured here (`stage2/K16`).
 - The held camera: a strip across the hold shows the dots' drift under the bound
   the camera page sets; one camera writer (`stage2/K3`).
 - The date field holds and never rolls (`K6`).
+
+**Built, 2026-11-28** ([`choices.md`](choices.md) · C42): the wafer stack is not in the film.
+The picture is the reference's pipe — a hollow shaft of fine lines, its open ring bright, leaning
+a little to the right — and its head rides it: the shaft shoots up under the HUD while the head
+climbs to the top of the picture, the ring opens as the shaft tips over the camera, and it drops.
+The scale is in the shoot and in the rings gathering down the shaft; there is no plate to read.
+
 
 ## Slot 8 · ChatGPT · 2022
 

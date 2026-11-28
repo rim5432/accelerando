@@ -84,10 +84,6 @@
         // arrives, facing as the station's frame does: the camera's travel is what brings each into the
         // picture. Each plays its verb from the arrival pulse, and is knocked on it (stage2/C34).
         const KNOCK = { px: 22, turn: (5 * Math.PI) / 180, frames: 10 };
-        // A carried device is the one the window before left on the head: it is mounted on the head's
-        // live frame every instant, so through the approach it holds its place on the film while the
-        // world streams past, and at the arrival pulse the live frame is the station's own (stage4, slot 7).
-        const CARRIED = new Set(["s07"]);
         const materials = makeMaterials(THREE);
         const devices = [
           ["s02", makePerceptron],
@@ -102,7 +98,7 @@
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
           const frame = rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
-          const { object, park, play, sharp, flat } = make(THREE, materials);
+          const { object, park, play, sharp, flat, speed, knock } = make(THREE, materials);
           // A device that lies on the world's horizontal plane (a table, not a poster) declares it:
           // the station's own up leans with the curve's crossing, and the camera's elevation is
           // measured against the world's up, so a flat device mounted on the station's basis would
@@ -131,11 +127,15 @@
             play,
             park,
             flat: Boolean(flat),
+            // The knock a device takes on the pulse, its own where it names one.
+            knock,
             rest: object.position.clone(),
             // Where the hold is sharp: the point the device names — the move it is about — or its rest.
             focus: sharp ? object.localToWorld(sharp.clone()) : object.position.clone(),
             facing: object.quaternion.clone(),
             up: new THREE.Vector3().setFromMatrixColumn(frame.basis, 1),
+            // A device that travels under a still camera names its slide in station px a frame.
+            speed,
           };
         });
 
@@ -226,29 +226,13 @@
           // A flat device parks its parts far from its own origin (the board hangs a `park` behind the
           // dock), so tipping it about the dock would throw the plate across the frame instead of rocking
           // it: those devices tip about the point they name, and the dock swings instead (stage3, slot 5).
-          for (const {
-            node,
-            object,
-            play,
-            rest,
-            facing,
-            up,
-            flat,
-            focus,
-            knock,
-            park,
-          } of devices) {
+          const ride = rig.headRideAt(t);
+          for (const { node, object, play, rest, facing, up, flat, focus, knock } of devices) {
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
-            play(since);
-            if (CARRIED.has(node.id)) {
-              const live = rig.stationFrameAt(t);
-              object.quaternion.setFromRotationMatrix(live.basis);
-              object.position
-                .copy(live.origin)
-                .sub(park.clone().applyQuaternion(object.quaternion));
-            }
+            // A device that rides in with its head takes where the head is off its park (stage4/C39).
+            play(since, ride);
             // A device whose own entrance precedes the clock's arrival pulse carries its knock with it:
             // it declares the lead and the span, so the pulse rides its entrance and is spent by its
             // settle (stage3, slot 5: the plate cuts in at f411, the clock pulses at f416).
@@ -283,7 +267,12 @@
           // The world is drawn at every instant of the exposure and averaged (systems/post.js).
           // On a blurred window each instant is gathered by its own depth before it goes into the
           // shutter's bound target (order A, stage0/L16); a sharp window renders straight through.
-          shutter.draw(shutterAt(rig, t).instants, (at, target) => {
+          // A device's own slide is the shutter's with the world's (stage4/C39).
+          const device = devices.find((d) => d.node.id === nodeAtFrame(frameOf(t))?.id);
+          const travel = device?.speed
+            ? device.speed(changeAt(device.node, t).since) * rig.moveAt(t).zoom
+            : 0;
+          shutter.draw(shutterAt(rig, t, travel).instants, (at, target) => {
             stand(at);
             const entry = devices.find((d) => d.node.id === nodeAtFrame(frameOf(at))?.id);
             const { focus, radius, softDepth } = dofAt(at, entry?.focus);

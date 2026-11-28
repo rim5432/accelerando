@@ -155,33 +155,34 @@ because a board seen from above is a map, not a game.
 ## Frame 6 — Transformer
 
 - status: outline
-- scene: A sentence of eleven words, the attention a real Transformer gives it drawn as arcs, and the model's six layers as a wafer stack at the column's foot
+- scene: A woven dome over a row of words, the model's six layers under the head
 - window: 496–608 (112 f, 3.733 s) · 16.533–20.267 s
 - mark: changed
 - claim: 2017 · "Transformer" · "No recurrence; words related by attention alone."
-- device: eleven word-nodes in a column, the query's arcs drawn as thick as the model's own weight, values running along them; six wafers at the column's foot, a seam lighting as each layer is run
+- device: eleven word-nodes on an oval lying on the world, wider than the frame and seen from its edge; the attention a real Transformer gives them drawn as arcs bowing up over it into a dome five times as wide as it is tall, as thick as the model's own weight; six passes of the model's layers, each a run of light round the oval
 - verb: attend
-- camera: arrive f496–512 from ×0.60 to ×1.00, aim 420 px higher, ease-out; the frame stays to the end; aim x -88, y 235
-- joins: arrives as Frame 5's board drops below, the dust gathering onto the nodes; leaves as the sentence goes back down its line into the stack and the stack steps up to the head
+- camera: arrive f496–512, eased out; rise f586–608 up 2.4 u, elev 28°, kick; aim x -80, y 0
+- joins: arrives as the head rises out of Frame 5's rain and the row comes down from above to meet it; leaves as the camera rises past the dome and looks down on it, and the next window's fling carries it out of the bottom
 - source: Vaswani et al., arXiv:1706.03762, 12 Jun 2017 · https://arxiv.org/abs/1706.03762 · weights: Helsinki-NLP/opus-mt-en-de rev 6183067f
 
 The one sentence is the paper's own: attention replaces recurrence. In the world the words are
 Jay Alammar's sentence (*The Illustrated Transformer*, 2018), and what is drawn is what a public
 Transformer actually gives it — the last encoder layer of `opus-mt-en-de`, six layers, eight heads,
-the heads summed into one arc, nothing drawn below a quarter of a query's weight
+the heads summed into one arc: to the query's own question nothing is drawn below a quarter of its
+weight, and once every word asks every pair's arc is held, so the shell is whole
 ([`stages/stage4/design/choices.md`](stages/stage4/design/choices.md) · C23, C25).
 
 ## Frame 7 — GPT-3
 
 - status: outline
-- scene: The stack Frame 6 left on the head, carried in its place, then copied upward into a column, rain between the layers
+- scene: A hollow column of fine lines rising from below with the head in its ring, shooting up under the HUD, then leaning over and dropping
 - window: 608–720 (112 f, 3.733 s) · 20.267–24.000 s
 - mark: changed
 - claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
-- device: the six inherited wafers with the head on the fifth, seams 44 / 39 / 36 / 34 / 34 px apart, new wafers falling in beneath at 32 px, faster and faster, the white `paper` seams with the `ember` on the top wafer alone, the column no wider than the 260 px wafer
+- device: a hollow column of 84 fine lines, 460 px across where it lands and a third wider once it has risen, its open ring in white `paper`; 23 faint rings stack down it, each sooner than the last; the head climbs from the ring to the top of the picture; rain
 - verb: scale
-- camera: arrive f608–624 from ×1.00 to ×1.00, aim 0 px higher, the camera travelling with the head; push f640–712 ×1.10; aim x -88, y 235
-- joins: arrives carrying Frame 6's stack where it stood, leaves as the column takes off out of the top
+- camera: arrive f608–624, eased in and out; climb f636–652 head 1067 px, head x 70 px, kick; fall f700–716 head 0 px, head x 0 px; aim x -80, y 235
+- joins: arrives as Frame 6's dome is flung out of the bottom and the column rises in with the head; leaves as the column leans over the camera and drops, the head falls back to its park, and the frame holds rain until the panel's dash
 - source: Brown et al., arXiv:2005.14165, 28 May 2020 · https://arxiv.org/abs/2005.14165
 
 The reference walked 2018 to 2022 through one shaft. One model and one number say the same thing

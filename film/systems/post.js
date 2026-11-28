@@ -14,14 +14,20 @@ const TIERS = [8, 120]; // px a frame of the world's slide at the station's dept
 // dark, never a fade): the leave/rise beat's last frames take MOST regardless of the slide.
 const EXIT_TAIL = 3;
 
-// The instants of a frame, the last the frame itself, and how many there are.
-export function shutterAt(rig, t) {
+// The instants of a frame, the last the frame itself, and how many there are. `travel` is a device's
+// own slide in px a frame when it moves faster than the world does under a still camera (stage4/C39);
+// the head's own travel in a hold is read from the rig.
+export function shutterAt(rig, t, travel = 0) {
   const frame = frameOf(t);
   const node = nodeAtFrame(frame);
   const station = rig.curve.pointAt(paramOf(node));
   const was = rig.projectAt(t - 1 / FILM.fps, station);
   const now = rig.projectAt(t, station);
-  const slide = was.front && now.front ? Math.hypot(now.x - was.x, now.y - was.y) : Infinity;
+  const slide = Math.max(
+    was.front && now.front ? Math.hypot(now.x - was.x, now.y - was.y) : Infinity,
+    travel,
+    rig.headSlideAt(t),
+  );
   let samples = slide < TIERS[0] ? 1 : slide < TIERS[1] ? 4 : MOST;
   const beats = node?.camera?.beats;
   if (beats && beats.length) {

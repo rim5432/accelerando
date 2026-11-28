@@ -117,9 +117,11 @@ def parse_claim(claim: str, lines: list[str]) -> dict:
     return hud
 
 
-# The named beats of a slot's own path (stage3/C10, C12): each a state of the one rig, its
-# boundary frames and magnitudes read from the storyboard's camera line, never typed in a layer.
-BEAT_WORDS = ("arrive", "drop", "push", "dive", "skim", "macro", "rise", "lift", "leave", "hold")
+# The named beats of a slot's own path (stage3/C10, C12; stage4/C39 adds the head's own): each a state
+# of the one rig, its boundary frames and magnitudes read from the storyboard's camera line, never
+# typed in a layer.
+BEAT_WORDS = ("arrive", "drop", "push", "dive", "skim", "macro", "rise", "lift", "leave", "hold",
+              "glide", "climb", "fall")
 
 
 def parse_camera(line: str) -> dict:
@@ -144,24 +146,14 @@ def parse_camera(line: str) -> dict:
     if m := re.search(r"aim\s+x\s*([−+-]?\d+(?:\.\d+)?)\s*,?\s*y\s*([−+-]?\d+(?:\.\d+)?)", line):
         camera["aim"] = {"x": number(m[1]), "y": number(m[2])}
 
-    # A slot's own entrance onto its hold (stage4/C28): the rig's standard ×2.2 crash does not run
-    # for this node. Through the dash the magnification eases from `from` to `to`, its aim `rise`
-    # px higher at the window's first frame, eased out on the arrival pulse. The entry is the row's
-    # own; the generic dash law reads no constant from it. The clause is pulled out before the beat
-    # pass so its own frames and magnification are not misread as a beat.
+    # A slot's own crossing onto its stand (stage4/C39): the rig's draw-back and crash do not run for
+    # this node. Over f0–f1 the camera travels from the pose the window before came to rest in to this
+    # node's stand, on the named ease, its aim following the head; it stands there from f1 to the
+    # arrival pulse. The clause is pulled out before the beat pass so its own frames are not misread as
+    # a beat: a beat may be named `arrive` as well, and a beat names no ease.
     beat_line = line
-    if m := re.search(
-        r"arrive f(\d+)\s*[–-]\s*(\d+).*?×\s*(\d+(?:\.\d+)?)\s*(?:→|to)\s*×\s*(\d+(?:\.\d+)?)", line
-    ):
-        camera["arrive"] = {
-            "f0": int(m[1]),
-            "f1": int(m[2]),
-            "from": number(m[3]),
-            "to": number(m[4]),
-        }
-        if rise := re.search(r"aim\s+([−+\-]?\d+(?:\.\d+)?)\s*px higher", line):
-            camera["arrive"]["rise"] = number(rise[1])
-        # Drop the whole entrance clause, not just the match: its rise phrase sits outside it.
+    if m := re.search(r"arrive f(\d+)\s*[–-]\s*(\d+),\s*eased (out|in and out|in)(?!\d)", line):
+        camera["arrive"] = {"f0": int(m[1]), "f1": int(m[2]), "ease": m[3]}
         beat_line = ";".join(seg for seg in line.split(";") if "arrive f" not in seg)
 
     beats = []
@@ -197,6 +189,14 @@ def parse_camera(line: str) -> dict:
         # station's x-z tabletop, opening the descent from the overhead hold to the grazing macro.
         if m := re.search(r"elev\s+([−+\-]?\d+(?:\.\d+)?)\s*°", segment):
             beat["elev"] = number(m[1])
+        # A beat that kicks is up to its speed in a few frames and decays (the rise past a device).
+        if re.search(r"\bkick\b", segment):
+            beat["kick"] = True
+        # The head's own travel in the hold, px of the film: along the picture's up, and across it.
+        if m := re.search(r"\bhead\s+([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
+            beat["headY"] = number(m[1])
+        if m := re.search(r"\bhead\s+x\s+([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
+            beat["headX"] = number(m[1])
         beats.append(beat)
     if beats:
         beats.sort(key=lambda b: b["f0"])
@@ -295,15 +295,12 @@ def table() -> dict:
             if not f0 <= c["clear"] < c["clearEnd"] < c["decode"] < c["arrive"] < c["focusEnd"] < node["f1"]:
                 raise SystemExit(f"slot {node['slot']}: its change does not fit its window")
         arr = (node.get("camera") or {}).get("arrive")
-        if arr and not (node["f0"] <= arr["f0"] < arr["f1"] <= node["f1"]):
+        pulse = node["change"]["arrive"] if node["change"] else None
+        if arr and not (pulse and node["f0"] <= arr["f0"] < arr["f1"] <= pulse):
             raise SystemExit(
-                f"slot {node['slot']}: its arrival f{arr['f0']}–f{arr['f1']} "
-                f"is outside f{node['f0']}–f{node['f1']}"
+                f"slot {node['slot']}: its crossing f{arr['f0']}-f{arr['f1']} "
+                f"is not inside its window's dash, f{node['f0']}-{pulse}"
             )
-        # The magnification may hold (`from` = `to`): a node that carries the window before's device
-        # onto its station travels with the head and changes nothing (stage4, slot 7).
-        if arr and not (0 < arr["from"] <= arr["to"] and "rise" in arr):
-            raise SystemExit(f"slot {node['slot']}: its arrival entry is incomplete: {arr}")
         for beat in (node.get("camera") or {}).get("beats", []):
             if not node["f0"] <= beat["f0"] < beat["f1"] <= node["f1"]:
                 raise SystemExit(
@@ -312,6 +309,12 @@ def table() -> dict:
                 )
             if "roll" in beat and beat["name"] != "dive":
                 raise SystemExit(f"slot {node['slot']}: only the dive carries a roll (K15): {beat['name']}")
+        # A head that travels in its hold is back at its park by the window's end: the next dash
+        # leaves from it.
+        path = (node.get("camera") or {}).get("beats", [])
+        for key in ("headX", "headY"):
+            if [b[key] for b in path if key in b][-1:] not in ([], [0]):
+                raise SystemExit(f"slot {node['slot']}: its head's {key} does not return to its park")
         f0 = node["f1"]
 
     gates = [{"id": gid, "kind": kind, "f0": nodes[slot]["f1"] - count, "f1": nodes[slot]["f1"]} for gid, kind, slot, count in GATES]
@@ -343,8 +346,9 @@ def table_js(t: dict) -> str:
 // its date's place on the clock, 0 at the base year and 1 a span later; `change` holds the five
 // steps of the node change in frames, for the nodes that take the standard one. A node's `camera` is
 // what its block's camera line says of the moves the film has built — `burst`, `close` at a
-// magnification, `creep` in percent a second, `push` to a magnification, `slide` — and null where it
-// says none of them.
+// magnification, `creep` in percent a second, `push` to a magnification, `slide`, `arrive` (a crossing
+// onto the stand) and `beats` (its own path, the head's travel in it) — and null where it says none
+// of them.
 //
 // A node's `date` is what the year shows at its window's first frame — held from the last dated claim
 // where the claim brings none — and `dateTo`, with it, what it rolls or is typed to; `dateAt` is the
