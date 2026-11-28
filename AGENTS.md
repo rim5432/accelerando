@@ -70,10 +70,14 @@ film is, `stages/` is what the build did.
   stack's order and carries the temp track, and every layer, system and device it mounts is a path
   under `film/`. Whatever a stage builds or a later pass polishes, it writes in `film/` — a node's
   device, a frame's module, the one table, the bed — and records it in its own folder.
-- **A stage folder is a record.** `design/`, `runtime/`, `probes/`, `snapshots/`, and the scripts
-  that take a run (a snapshot script, a measurement harness). A composition under `stages/` is a
-  probe — of a capability, a hard move, a gate package — built to be looked at and kept as
-  evidence. It is not a version of the film, and nothing is promoted out of it.
+- **A stage folder is a record.** `design/`, `runtime/`, `probes/` and `tools/` — the scripts that
+  take a run. A composition under `stages/` is a probe: of a capability, a hard move, a gate
+  package — built to be looked at and **kept as evidence**. It is not a version of the film, and
+  nothing is promoted out of it.
+- **`work/` is a shelf, and a stage empties its own.** A stage's outputs — renders, probe output,
+  caches — live under `work/stage<N>/` while the stage needs them and are deleted when the work they
+  served is done and its record is written. `work/<topic>/` is one investigation the tree reads, and
+  nothing under `work/` is committed. No finished stage leaves a `work/stage<N>/` behind.
 - **Ownership is by window, not by path.** The stage with an open build scope writes `film/`; a
   change there is charged to its `choices.md` and `runtime/log.md` as any build change is. A stage
   whose build has finished owns no file in `film/`; its policy sheet seals that scope, and reopening
