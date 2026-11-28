@@ -38,10 +38,10 @@
         // built here once and nowhere else; the red head rides it.
         import * as THREE from "/assets/lib/three.module.js";
         import { FILM, HUD_EXIT, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
-        import { journeyAt } from "/film/systems/journey.js";
         import { mountLayer } from "/film/systems/layer.js";
         import { PIXEL, makeCamera, makeCameraSystem } from "/film/systems/camera.js";
         import { changeAt } from "/film/systems/change.js";
+        import { journeyAt } from "/film/systems/journey.js";
         import { makeBeam } from "/film/systems/beam.js";
         import { makeCurveTube } from "/film/systems/curve.js";
         import { makeMaterials } from "/film/systems/materials.js";
@@ -88,15 +88,38 @@
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
           const frame = rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
-          const { object, park, play } = make(THREE, materials);
-          object.quaternion.setFromRotationMatrix(frame.basis);
+          const { object, park, play, sharp, flat } = make(THREE, materials);
+          // A device that lies on the world's horizontal plane (a table, not a poster) declares it:
+          // the station's own up leans with the curve's crossing, and the camera's elevation is
+          // measured against the world's up, so a flat device mounted on the station's basis would
+          // be edge-on to a camera that stands high above it. Re-base the mount on the world's up,
+          // keeping the station's own ray as the device's near axis. Every other device keeps the
+          // station's frame (stage3, slot 5 — the board lies flat).
+          const basis = flat
+            ? (() => {
+                const x = new THREE.Vector3().setFromMatrixColumn(frame.basis, 0).normalize();
+                const y = new THREE.Vector3(0, 1, 0).addScaledVector(x, -x.y).normalize();
+                const z = new THREE.Vector3().crossVectors(x, y).normalize();
+                return new THREE.Matrix4().makeBasis(x, y, z);
+              })()
+            : frame.basis;
+          // The device parks its own parts in its local frame — the board hangs `park` below and behind
+          // the head's dock — so the mount takes the dock: the device's origin goes where the head
+          // stands, and `park` is subtracted once to put the BOARD's centre there. (The device keeps
+          // its parts where its own record put them; the mount is what resolves them, once.)
+          object.quaternion.setFromRotationMatrix(basis);
           object.position.copy(frame.origin).sub(park.clone().applyQuaternion(object.quaternion));
+          object.updateMatrixWorld(true);
           scene.add(object);
           return {
             node,
             object,
             play,
+            park,
+            flat: Boolean(flat),
             rest: object.position.clone(),
+            // Where the hold is sharp: the point the device names — the move it is about — or its rest.
+            focus: sharp ? object.localToWorld(sharp.clone()) : object.position.clone(),
             facing: object.quaternion.clone(),
             up: new THREE.Vector3().setFromMatrixColumn(frame.basis, 1),
           };
@@ -120,7 +143,7 @@
         // two arrivals pull focus from soft to sharp over arrive → focusEnd; the slot 5 skim and
         // macro hold the near band at the full radius; the slot 4 lift damps to DOF_RADIUS_LIFT so
         // the cat still reads. Every other frame of the act holds sharp. The focus distance is the
-        // live pose's station depth — a pure function of the pose.
+        // live camera's to the device's own sharp point — a pure function of the pose.
         const DOF_NODES = new Set(["s04", "s05"]);
         const BEAT_RADIUS = { lift: DOF_RADIUS_LIFT, skim: DOF_RADIUS_MAX, macro: DOF_RADIUS_MAX };
         const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
@@ -129,20 +152,29 @@
           return u * u * (3 - 2 * u);
         };
 
-        function dofAt(t, rest) {
+        function dofAt(t, sharp) {
           const frame = frameOf(t);
           const node = nodeAtFrame(frame);
-          if (!node || !DOF_NODES.has(node.id) || !rest)
+          if (!node || !DOF_NODES.has(node.id) || !sharp)
             return { focus: 0, radius: 0, softDepth: 1 };
-          // Focus on the station plane the device rests on: the camera's target carries the aim and
+          // Focus on the point the device is sharp on: the camera's target carries the aim and
           // beat offsets, so a focus measured to it would put the whole set behind the plane through
-          // the lift and skim. The rest position is the station's own depth; the live camera is
-          // posed by stand() before this runs.
-          const focus = camera.position.distanceTo(rest);
+          // the lift and skim. A device that names no point is sharp at its rest, the station's own
+          // depth; the live camera is posed by stand() before this runs.
+          const focus = camera.position.distanceTo(sharp);
           const softDepth = DOF_SOFT_PX * PIXEL;
           let radius = 0;
-          if (node.change && frame >= node.change.arrive && frame < node.change.focusEnd) {
-            const u = (frame - node.change.arrive) / (node.change.focusEnd - node.change.arrive);
+          // A node that names an `arrive` beat has declared its own entrance: the plate is cut in
+          // soft and pulls sharp by the hold's first frame, not by the clock's generic focusFor
+          // window (stage3, slot 5 — the reference's hold is sharp at f379 while its arrival is
+          // still blurred). Nodes without that beat keep the clock's arrive → focusEnd window.
+          const beats = node.camera?.beats ?? [];
+          const arriveBeat = beats.find((b) => b.name === "arrive");
+          const holdBeat = beats.find((b) => b.name === "hold");
+          const softFrom = arriveBeat ? arriveBeat.f0 : node.change?.arrive;
+          const softTo = arriveBeat && holdBeat ? holdBeat.f0 : node.change?.focusEnd;
+          if (node.change && frame >= softFrom && frame < softTo) {
+            const u = (frame - softFrom) / (softTo - softFrom);
             radius = DOF_RADIUS_MAX * (1 - smooth(u));
           } else {
             const beat = (node.camera?.beats ?? []).find((b) => frame >= b.f0 && frame <= b.f1);
@@ -169,16 +201,31 @@
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
           head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
           // The knock: on the arrival pulse the device lifts and tips, and settles — a damped swing.
-          for (const { node, object, play, rest, facing, up } of devices) {
+          // A flat device parks its parts far from its own origin (the board hangs a `park` behind the
+          // dock), so tipping it about the dock would throw the plate across the frame instead of rocking
+          // it: those devices tip about the point they name, and the dock swings instead (stage3, slot 5).
+          for (const { node, object, play, rest, facing, up, flat, focus, knock } of devices) {
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
             play(since);
-            const u = since / KNOCK.frames;
+            // A device whose own entrance precedes the clock's arrival pulse carries its knock with it:
+            // it declares the lead and the span, so the pulse rides its entrance and is spent by its
+            // settle (stage3, slot 5: the plate cuts in at f411, the clock pulses at f416).
+            const k = knock ?? KNOCK;
+            const u = (since + (k.lead ?? 0)) / k.frames;
             if (u < 0 || u >= 1) continue;
             const swing = Math.exp(-4 * u) * Math.sin(3 * Math.PI * u);
             object.position.addScaledVector(up, KNOCK.px * PIXEL * swing);
-            object.rotateX(KNOCK.turn * swing);
+            const tilt = KNOCK.turn * swing;
+            if (!flat) {
+              object.rotateX(tilt);
+              continue;
+            }
+            const axis = new THREE.Vector3(1, 0, 0).applyQuaternion(object.quaternion);
+            const rot = new THREE.Quaternion().setFromAxisAngle(axis, tilt);
+            object.position.sub(focus).applyQuaternion(rot).add(focus);
+            object.quaternion.premultiply(rot);
           }
           rig.toView(camera, head.getWorldPosition(headWorld), materials.head.value);
         }
@@ -199,7 +246,7 @@
           shutter.draw(shutterAt(rig, t).instants, (at, target) => {
             stand(at);
             const entry = devices.find((d) => d.node.id === nodeAtFrame(frameOf(at))?.id);
-            const { focus, radius, softDepth } = dofAt(at, entry?.rest);
+            const { focus, radius, softDepth } = dofAt(at, entry?.focus);
             if (radius > 0) gather.renderInto(target, focus, radius, target === null, softDepth);
             else renderer.render(scene, camera);
           });

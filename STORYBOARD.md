@@ -144,7 +144,7 @@ it is the news only against what came before.
 - claim: 2016 · "AlphaGo" · "Beats Lee Sedol four to one in Seoul."
 - device: Go board, the ring at move 37
 - verb: play
-- camera: drop f417–426; hold f427–434; slow push f435–448 to ×1.05 aim +20 px; dive f449–454 to ×1.25 with roll −24 °/s aim +237 px; skim f455–470 to ×1.30 aim +237 px; macro hold f471–477 aim +237 px; rise f478–495 to ×1.00 aim +237 px; park aim x 0, y 0 px
+- camera: arrive f411–415 to ×1.10 down 0.4 u aim +1060 px elev 76°; hold f416–423 ×1.10 down 0.4 u aim +1060 px elev 76°; slow push f424–431 to ×1.13 down 0.5 u aim +1060 px elev 76°; dive f432–435 at ×0.86 down 2.2 u with roll +3.9° aim +1500 px elev 50°; skim f436–448 at ×0.87 down 2.8 u aim +1350 px elev 30°; macro f449–459 to ×1.10 down 0 u aim +290 px elev 27°; rise f460–477 at ×1.10 up 4.6 u down 0 u aim +290 px elev 27°; stand push of ×1.01; park aim x 0, y −523 px
 - joins: arrives out of Frame 4's rain, leaves upward through a rise, rain leaning with the motion
 - source: Google, 2016-03-08 · https://blog.google/technology/ai/alphagos-ultimate-challenge/ · DeepMind, https://deepmind.google/technologies/alphago/
 
@@ -161,7 +161,7 @@ because a board seen from above is a map, not a game.
 - claim: 2017 · "Transformer" · "No recurrence; words related by attention alone."
 - device: eleven word-nodes in a column, the query's arcs drawn as thick as the model's own weight, values running along them
 - verb: attend
-- camera: the swoop onto the hold through the dash (×0.60 → ×1.00, aim 420 px higher); the held push ×1.07; then the lift, the sentence sinking 267 px as the camera rises
+- camera: arrive f496–512 from ×0.60 to ×1.00, aim 420 px higher, ease-out; push f512–560 ×1.02; rise f560–596 up 1.65 u boom 1.2 u; aim x -88, y 235; stand push to ×1.02
 - joins: arrives as Frame 5's board drops below, the dust gathering onto the nodes; leaves as the sentence sinks out of frame
 - source: Vaswani et al., arXiv:1706.03762, 12 Jun 2017 · https://arxiv.org/abs/1706.03762 · weights: Helsinki-NLP/opus-mt-en-de rev 6183067f
 
@@ -180,7 +180,7 @@ the heads summed into one arc, nothing drawn below a quarter of a query's weight
 - claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
 - device: hollow column, open ring
 - verb: scale
-- camera: still, under 22 px/s by the star dots; the column grows upward past a climbing head
+- camera: the station's own stand; the head climbs and the column follows, all inside the device's own motion
 - joins: arrives on Transformer's rise, leaves as the column exits the top
 - source: Brown et al., arXiv:2005.14165, 28 May 2020 · https://arxiv.org/abs/2005.14165
 

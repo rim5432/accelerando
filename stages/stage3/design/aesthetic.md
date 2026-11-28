@@ -170,6 +170,8 @@ lean; this slot takes no named roll
   copies above it; or the device sits still on screen and leaves as a present thing, not an
   event. Checked on a still off sound and on a strip across the window
   ([`roadmap.md`](../../roadmap.md) · *The claim reads*, *The device performs*).
+- The station's bounding box reads out of its band on either axis — width or height; the extent
+  passes only when both axes are in band ([`space.md`](space.md) · Slot 4).
 - Scale drops below slot 3's device; a colour, material or light the page does not name appears;
   a camera move outside K11's band or the roll limits; a sound event with no line in the map.
   Checked against K4, K5, K11, this page and `frame.md`.
@@ -279,6 +281,8 @@ Roll; [`camera.md`](camera.md) · Slot 5). The window is the clock's output, not
   about one group; or the board sits present and still, rising, placing stones, ringing and
   dropping away not as events. Checked on a still off sound and on a strip
   ([`roadmap.md`](../../roadmap.md) · *The claim reads*, *The device performs*).
+- The station's bounding box reads out of its band on either axis — width or height; the extent
+  passes only when both axes are in band ([`space.md`](space.md) · Slot 5).
 - The camera's motive does not hold: the drop, skim or rise reads as wandering rather than
   following the board; the board does not stand apart in brightness, the ring leaves the board
   plane, a zoom passes outside K11's band, or the dive's roll exceeds the one permitted dive.

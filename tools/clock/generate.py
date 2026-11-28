@@ -119,7 +119,7 @@ def parse_claim(claim: str, lines: list[str]) -> dict:
 
 # The named beats of a slot's own path (stage3/C10, C12): each a state of the one rig, its
 # boundary frames and magnitudes read from the storyboard's camera line, never typed in a layer.
-BEAT_WORDS = ("drop", "push", "dive", "skim", "macro", "rise", "lift", "leave", "hold")
+BEAT_WORDS = ("arrive", "drop", "push", "dive", "skim", "macro", "rise", "lift", "leave", "hold")
 
 
 def parse_camera(line: str) -> dict:
@@ -144,8 +144,28 @@ def parse_camera(line: str) -> dict:
     if m := re.search(r"aim\s+x\s*([−+-]?\d+(?:\.\d+)?)\s*,?\s*y\s*([−+-]?\d+(?:\.\d+)?)", line):
         camera["aim"] = {"x": number(m[1]), "y": number(m[2])}
 
+    # A slot's own entrance onto its hold (stage4/C28): the rig's standard ×2.2 crash does not run
+    # for this node. Through the dash the magnification eases from `from` to `to`, its aim `rise`
+    # px higher at the window's first frame, eased out on the arrival pulse. The entry is the row's
+    # own; the generic dash law reads no constant from it. The clause is pulled out before the beat
+    # pass so its own frames and magnification are not misread as a beat.
+    beat_line = line
+    if m := re.search(
+        r"arrive f(\d+)\s*[–-]\s*(\d+).*?×\s*(\d+(?:\.\d+)?)\s*(?:→|to)\s*×\s*(\d+(?:\.\d+)?)", line
+    ):
+        camera["arrive"] = {
+            "f0": int(m[1]),
+            "f1": int(m[2]),
+            "from": number(m[3]),
+            "to": number(m[4]),
+        }
+        if rise := re.search(r"aim\s+([−+\-]?\d+(?:\.\d+)?)\s*px higher", line):
+            camera["arrive"]["rise"] = number(rise[1])
+        # Drop the whole entrance clause, not just the match: its rise phrase sits outside it.
+        beat_line = ";".join(seg for seg in line.split(";") if "arrive f" not in seg)
+
     beats = []
-    for segment in line.split(";"):
+    for segment in beat_line.split(";"):
         word = next((w for w in BEAT_WORDS if re.search(rf"\b{w}\b", segment)), None)
         frames = re.search(r"f(\d+)\s*[–-]\s*(\d+)", segment)
         if not word or not frames:
@@ -161,6 +181,22 @@ def parse_camera(line: str) -> dict:
             beat["pct"] = number(m[1])
         if m := re.search(r"aim\s+([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
             beat["aimY"] = number(m[1])
+        # The beat's world-space descent below the station bench, in world units: the camera lowers
+        # to the board's stone level by proximity, not by magnification (stage3/K5, rule 8).
+        if m := re.search(r"down\s+([−+\-]?\d+(?:\.\d+)?)\s*u", segment):
+            beat["drop"] = number(m[1])
+        # The boom lowers the camera only, the aim staying put: a camera-only vertical offset, so
+        # the view axis leaves the plate's normal and the near side opens at the macro.
+        if m := re.search(r"boom\s+([−+\-]?\d+(?:\.\d+)?)\s*u", segment):
+            beat["boom"] = number(m[1])
+        # The picture-up boom: the stand rises along the picture's up (the slot 4 lift, the slot 5
+        # rise), in world units.
+        if m := re.search(r"\bup\s+([−+\-]?\d+(?:\.\d+)?)\s*u", segment):
+            beat["up"] = number(m[1])
+        # The camera's elevation above the board's plane, in degrees: the ray's angle off the
+        # station's x-z tabletop, opening the descent from the overhead hold to the grazing macro.
+        if m := re.search(r"elev\s+([−+\-]?\d+(?:\.\d+)?)\s*°", segment):
+            beat["elev"] = number(m[1])
         beats.append(beat)
     if beats:
         beats.sort(key=lambda b: b["f0"])
@@ -258,6 +294,14 @@ def table() -> dict:
             c = node["change"]
             if not f0 <= c["clear"] < c["clearEnd"] < c["decode"] < c["arrive"] < c["focusEnd"] < node["f1"]:
                 raise SystemExit(f"slot {node['slot']}: its change does not fit its window")
+        arr = (node.get("camera") or {}).get("arrive")
+        if arr and not (node["f0"] <= arr["f0"] < arr["f1"] <= node["f1"]):
+            raise SystemExit(
+                f"slot {node['slot']}: its arrival f{arr['f0']}–f{arr['f1']} "
+                f"is outside f{node['f0']}–f{node['f1']}"
+            )
+        if arr and not (0 < arr["from"] < arr["to"] and "rise" in arr):
+            raise SystemExit(f"slot {node['slot']}: its arrival entry is incomplete: {arr}")
         for beat in (node.get("camera") or {}).get("beats", []):
             if not node["f0"] <= beat["f0"] < beat["f1"] <= node["f1"]:
                 raise SystemExit(

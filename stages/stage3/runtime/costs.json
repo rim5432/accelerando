@@ -133,7 +133,7 @@
     {
       "id": "t2.5-arrive",
       "line": "T2.5",
-      "label": "slot 4 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive\u2192focusEnd",
+      "label": "slot 4 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive→focusEnd",
       "quality": "delivery",
       "span": [
         10.667,
@@ -149,7 +149,7 @@
     {
       "id": "t2.5-arrive",
       "line": "T2.5",
-      "label": "slot 4 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive\u2192focusEnd",
+      "label": "slot 4 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive→focusEnd",
       "quality": "delivery",
       "span": [
         10.667,
@@ -229,7 +229,7 @@
     {
       "id": "t3.5-arrive",
       "line": "T3.5",
-      "label": "slot 5 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive\u2192focusEnd",
+      "label": "slot 5 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive→focusEnd",
       "quality": "delivery",
       "span": [
         13.867,
@@ -245,7 +245,7 @@
     {
       "id": "t3.5-arrive",
       "line": "T3.5",
-      "label": "slot 5 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive\u2192focusEnd",
+      "label": "slot 5 arrival pull-in, radius ramping DOF_RADIUS_MAX to sharp over arrive→focusEnd",
       "quality": "delivery",
       "span": [
         13.867,
@@ -289,6 +289,22 @@
       "wall_spf": 5.461,
       "wall_s": 191.14,
       "plan_ms": 27776
+    },
+    {
+      "id": "n5-alphago",
+      "what": "node 5 (AlphaGo), 96 frames, delivery, one worker (completed, the row before the hold's last re-aim)",
+      "frames": 96,
+      "wall_s": 327.0,
+      "command": "node node_modules/hyperframes/bin/hyperframes.mjs render . --quality delivery --workers 1 --browser-gpu --format mp4 --start 13.333 --end 16.533 -o renders/n5-alphago-13.33-16.53.mp4",
+      "note": "4.87 MB, 3.200 s, 1080 x 1920, 30 fps"
+    },
+    {
+      "id": "n5-alphago-final",
+      "what": "node 5 on the final hold tokens: the re-render attempt",
+      "frames": 96,
+      "wall_s": 0.0,
+      "failed": true,
+      "note": "died at 04:32:24 with ENOENT stat .hyperframes/video-state.json.hf6f6811.tmp; another session was rewriting video-state.json (6.1 MB, 04:45:48) and D: reached 0 bytes free, so the render slot stayed theirs"
     }
   ]
 }

@@ -183,7 +183,10 @@ test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway
   each move takes. **Comes to:** a strip across the leave reads a smear and dark, never a fade
   (`K8`); the near band softens first (`frame.md` · Motion look, Depth blur).
 - **T2.6** Check. A still from the hold with the sound off and the picture blurred, and a strip
-  across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 4. **Comes to:** the cat is
+  across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 4. The device's bounding
+  box is read in width and in height, each against its band in [`space.md`](space.md) · Slot 4;
+  the row passes only when both axes are in band — a width inside its band does not pass it if the
+  height is out. **Comes to:** the cat is
   seen through its copies to the bars, and the device performs *classify* on the strip.
 
 **Status.** Done — the set (T2.1), the camera (T2.2), the effects (T2.5) and the strip that reads
@@ -220,7 +223,10 @@ reading of the original; its run is [`runtime/log.md`](../runtime/log.md) · L15
   dark, the shutter tier each beat takes. **Comes to:** the ring leaves the board plane nowhere
   (`K7`); the exit is a smear, not a fade (`K8`).
 - **T3.6** Check. A still from the macro hold with the sound off and the picture blurred, and a
-  strip across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 5. **Comes to:** stones
+  strip across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 5. The device's
+  bounding box is read in width and in height, each against its band in [`space.md`](space.md) ·
+  Slot 5; the row passes only when both axes are in band — a width inside its band does not pass
+  it if the height is out. **Comes to:** stones
   placed and the ring about one group are seen, and the device performs *play* on the strip.
 
 **Status.** Under way — the set (T3.1) and the camera (T3.2) are built (`runtime/log.md` · L3, L5);
