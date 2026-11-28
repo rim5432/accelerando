@@ -47,7 +47,11 @@ function buildSlab(THREE) {
   panelMat.userData.baseOpacity = 1;
   const panel = new THREE.Mesh(new THREE.BoxGeometry(SLAB.w, SLAB.h, SLAB.d), panelMat);
   group.add(panel);
-  const edgeMat = new THREE.LineBasicMaterial({ color: PALETTE.wire, transparent: true, opacity: 0.8 });
+  const edgeMat = new THREE.LineBasicMaterial({
+    color: PALETTE.wire,
+    transparent: true,
+    opacity: 0.8,
+  });
   edgeMat.userData.baseOpacity = 0.8;
   group.add(new THREE.LineSegments(new THREE.EdgesGeometry(panel.geometry), edgeMat));
 
@@ -61,11 +65,18 @@ function buildSlab(THREE) {
     const y = -SLAB.h / 2 + (j * SLAB.h) / 4;
     lattice.push(-SLAB.w / 2, y, SLAB.d / 2 + 0.001, SLAB.w / 2, y, SLAB.d / 2 + 0.001);
   }
-  const latticeMat = new THREE.LineBasicMaterial({ color: PALETTE.wire, transparent: true, opacity: 0.55 });
+  const latticeMat = new THREE.LineBasicMaterial({
+    color: PALETTE.wire,
+    transparent: true,
+    opacity: 0.55,
+  });
   latticeMat.userData.baseOpacity = 0.55;
   group.add(
     new THREE.LineSegments(
-      new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(lattice, 3)),
+      new THREE.BufferGeometry().setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(lattice, 3),
+      ),
       latticeMat,
     ),
   );

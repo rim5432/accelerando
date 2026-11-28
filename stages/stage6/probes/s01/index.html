@@ -189,7 +189,7 @@
         const out = [];
         let below = ((value % 10) + 10) % 10;
         for (let k = 0; k < count; k++) {
-          out.unshift(Math.floor(value / 10 ** k) % 10 + Math.max(0, below - 9));
+          out.unshift((Math.floor(value / 10 ** k) % 10) + Math.max(0, below - 9));
           below = out[0];
         }
         return out;
@@ -247,14 +247,8 @@
           const r1 = radius * (1 + 0.24 + 0.34 * (((i * 7) % 13) / 12));
           fxCtx.strokeStyle = rgba(PALETTE.paper, 0.3 * (1 - 0.55 * k));
           fxCtx.beginPath();
-          fxCtx.moveTo(
-            headScreen.x + Math.cos(angle) * r0,
-            headScreen.y + Math.sin(angle) * r0,
-          );
-          fxCtx.lineTo(
-            headScreen.x + Math.cos(angle) * r1,
-            headScreen.y + Math.sin(angle) * r1,
-          );
+          fxCtx.moveTo(headScreen.x + Math.cos(angle) * r0, headScreen.y + Math.sin(angle) * r0);
+          fxCtx.lineTo(headScreen.x + Math.cos(angle) * r1, headScreen.y + Math.sin(angle) * r1);
           fxCtx.stroke();
         }
         const flash = Math.max(0, 1 - age / 0.5);
@@ -361,8 +355,8 @@
         starCtx.lineCap = "butt";
         for (const s of STREAKS) {
           const off = (s.speed * t) % FILM.height;
-          const x = ((s.x + STREAK_DIR.x * off) % FILM.width + FILM.width) % FILM.width;
-          const y = ((s.y + STREAK_DIR.y * off) % FILM.height + FILM.height) % FILM.height;
+          const x = (((s.x + STREAK_DIR.x * off) % FILM.width) + FILM.width) % FILM.width;
+          const y = (((s.y + STREAK_DIR.y * off) % FILM.height) + FILM.height) % FILM.height;
           starCtx.globalAlpha = s.alpha;
           starCtx.lineWidth = 2;
           starCtx.beginPath();

@@ -70,7 +70,7 @@ const PULL = {
 };
 
 function standOf(end) {
-  const roll = end.rollDeg * Math.PI / 180;
+  const roll = (end.rollDeg * Math.PI) / 180;
   const across = new THREE.Vector3(Math.cos(roll), Math.sin(roll), 0);
   const along = new THREE.Vector3(-Math.sin(roll), Math.cos(roll), 0);
   const unit = PIXEL / end.zoom;
@@ -93,7 +93,11 @@ function standOf(end) {
 
 function mixStand(a, b, u) {
   const e = {
-    foot: [lerp(a.foot[0], b.foot[0], u), lerp(a.foot[1], b.foot[1], u), lerp(a.foot[2], b.foot[2], u)],
+    foot: [
+      lerp(a.foot[0], b.foot[0], u),
+      lerp(a.foot[1], b.foot[1], u),
+      lerp(a.foot[2], b.foot[2], u),
+    ],
     aim: [lerp(a.aim[0], b.aim[0], u), lerp(a.aim[1], b.aim[1], u)],
     zoom: lerp(a.zoom, b.zoom, u),
     rollDeg: lerp(a.rollDeg, b.rollDeg, u),

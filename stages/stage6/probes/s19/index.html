@@ -54,7 +54,10 @@
         text-align: center;
         white-space: nowrap;
         color: #f5f2ec;
-        font: 400 34px/1.2 "Helvetica Neue", Arial, sans-serif;
+        font:
+          400 34px/1.2 "Helvetica Neue",
+          Arial,
+          sans-serif;
         letter-spacing: 0.02em;
         opacity: 0;
       }
@@ -189,7 +192,12 @@
       function typeState(frame) {
         return LINES.map((text, i) => {
           const shown = Math.min(Math.max(frame - TYPE_START[i], 0), [...text].length);
-          return { text, shown, startFrame: TYPE_START[i], finishFrame: TYPE_START[i] + [...text].length };
+          return {
+            text,
+            shown,
+            startFrame: TYPE_START[i],
+            finishFrame: TYPE_START[i] + [...text].length,
+          };
         });
       }
 
@@ -233,8 +241,7 @@
           beamCtx.arc(atHead.x + 16, atHead.y + 12, 3.5, 0, 2 * Math.PI);
           beamCtx.fill();
         }
-        const beamAngle =
-          (Math.atan2(atBottom.y - atTop.y, atBottom.x - atTop.x) * 180) / Math.PI;
+        const beamAngle = (Math.atan2(atBottom.y - atTop.y, atBottom.x - atTop.x) * 180) / Math.PI;
 
         // The two credit lines: flat ink, typed glyph by glyph, no transform on the field (K6).
         const frame = START + Math.round(FILM.fps * t);

@@ -51,7 +51,10 @@
 
       .axis-label {
         position: absolute;
-        font: 500 34px/1 "Helvetica Neue", Arial, sans-serif;
+        font:
+          500 34px/1 "Helvetica Neue",
+          Arial,
+          sans-serif;
         letter-spacing: 0.02em;
         color: #f5f2ec;
         white-space: nowrap;
@@ -170,7 +173,10 @@
 
       // The curve's projected box at an instant, in canvas px, for the hold's measured extent.
       function curveBbox(project) {
-        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        let x0 = Infinity,
+          y0 = Infinity,
+          x1 = -Infinity,
+          y1 = -Infinity;
         for (let i = 0; i <= 160; i++) {
           const p = worldPoint(i / 160);
           const q = project(p.x, p.y, p.z, {});

@@ -57,7 +57,9 @@ function glide(t) {
   const t0 = new THREE.Vector3(...SEAM.target);
   const vt = new THREE.Vector3(...SEAM.targetVelocity);
   const u = ease(t / T_GLIDE);
-  const dp = new THREE.Vector3(...GLIDE_END.position).sub(p0).sub(v0.clone().multiplyScalar(T_GLIDE));
+  const dp = new THREE.Vector3(...GLIDE_END.position)
+    .sub(p0)
+    .sub(v0.clone().multiplyScalar(T_GLIDE));
   const dt = new THREE.Vector3(...GLIDE_END.target).sub(t0).sub(vt.clone().multiplyScalar(T_GLIDE));
   return {
     position: p0.clone().addScaledVector(v0, t).addScaledVector(dp, u),
