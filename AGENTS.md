@@ -208,6 +208,7 @@ npx hyperframes history --since mine --who <name>                               
 npx hyperframes history end                                                        # when the edit is done
 python tools/stage_check.py                  # the stage records of the pending change: every change carries its records
 python tools/docs_links.py                   # every relative link and backticked path citation in the tracked markdown resolves
+python tools/stage_house.py --strict          # a stage folder holds source and evidence, not a build output
 ```
 
 - **Studio handoff.** Use `npx hyperframes preview --background`. Do not wrap `npm run dev` in a

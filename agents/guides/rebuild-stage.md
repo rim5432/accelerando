@@ -94,6 +94,14 @@ its result.
 
 - The guide of the task's kind, and the skills it names.
 
+## Where a run's files go
+
+A stage folder holds records, probe sources and the results a run names. It does not hold a build
+output: a probe's `.hyperframes/`, `renders/`, `export/` or `export-*`, `node_modules/`, an mp4, or a copy
+of the tree is scratch. Put it under `work/stage<N>/`, which Git ignores; `python
+tools/stage_house.py --strict` names what is still there. A probe file or sheet a tracked record cites is
+tracked, or the record cannot be read in a fresh checkout (`stage0/K22`).
+
 ## Working a line
 
 One line at a time, in the plan's order or the ask's.

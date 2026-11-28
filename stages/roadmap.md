@@ -168,6 +168,12 @@ its record; what it builds is written into `film/` while it is open.
 | `snapshots/` | The stage's own snapshot scripts and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
 
+A stage folder is not a bin: it holds the records, the probe sources and the results a run names; a
+build output — `.hyperframes/`, `renders/`, `export/` or `export-*`, `node_modules/`, an mp4, a copy of the
+tree — lives under `work/` or nowhere ([`stage0/design/constraints.md`](stage0/design/constraints.md) · K22).
+A probe or sheet a tracked record cites is tracked; `python tools/stage_house.py --strict` reports what a
+fresh checkout would lack.
+
 The root composition, `index.html`, mounts `film/layers/…` by path and reads `film/timing.js`; no
 path it mounts carries a stage number. A stage owns the work in its window, not the files: while
 its build scope is open it writes `film/`, and when that build has finished no file of `film/`
