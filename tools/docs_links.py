@@ -18,7 +18,7 @@ A citation resolves against the citing file's folder, the stage folder that hold
 repository root, and the numbered folders a root page may name by their bare name
 (``07_timeline/nodes.csv`` means ``reference/07_timeline/nodes.csv``). A leading ``/`` is
 the repository root, as it is in the compositions. A citation that carries a fragment is
-also checked for a heading with that slug.
+also checked for a heading with that slug, or an anchor the page declares (`<a id="t1"></a>`).
 
 Anything that does not resolve is printed with its file, line, kind and raw target; the
 exit status is 1 when one does not.
@@ -66,9 +66,13 @@ def slug(heading):
     return text.replace(" ", "-")
 
 
+ANCHOR = re.compile(r'<a id="([^"]+)"></a>')
+
+
 def headings(path):
     with open(path, encoding="utf-8") as f:
-        return {slug(line) for line in f if line.startswith("#")}
+        text = f.read()
+    return {slug(line) for line in text.splitlines() if line.startswith("#")} | set(ANCHOR.findall(text))
 
 
 def anchors(doc):

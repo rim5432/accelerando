@@ -18,7 +18,7 @@ On the records themselves:
   S  a stage's five documents exist
   P  every K and every C is answered by a rationale row — by an `R<n>`'s Answers cell, or, in the
      earlier form, by a row keyed with the row it answers; no Answers ref is orphaned; every reason
-     a policy line cites exists; every status names a period the sheet defines; no ID repeats
+     a policy line cites exists; every status names a period the sheet defines; every task a Plan cell names exists; no ID repeats
   N  a row of kind `change` names a K that exists
   T  every file under runtime/ but log.md is named in log.md: a run that left something is traced
 On a change, the pending one or one commit:
@@ -151,6 +151,9 @@ def check_records(root):
         text = sheet.read_text(encoding="utf-8") if sheet.is_file() else ""
         periods = {int(n) for n in re.findall(r"\*\*P(\d+) ·", text)}
         if periods:
+            plan = stage / "design" / "plan.md"
+            plan_text = plan.read_text(encoding="utf-8") if plan.is_file() else ""
+            tasks = {int(x) for x in re.findall(r"^### T(\d+)", plan_text, re.M)}
             in_line = False
             for n, line in enumerate(text.splitlines(), 1):
                 if line.startswith("## "):
@@ -166,6 +169,11 @@ def check_records(root):
                     note(stage.name, "P", f"policy.md, line {n}: the status names no period")
                 elif int(m.group(1)) not in periods:
                     note(stage.name, "P", f"policy.md, line {n}: the status names P{m.group(1)}, which the sheet does not define")
+                for a, b in re.findall(r"T(\d+)(?:–T?(\d+))?", cells[2]):
+                    lo, hi = int(a), int(b or a)
+                    for task in range(lo, hi + 1):
+                        if tasks and task not in tasks:
+                            note(stage.name, "P", f"policy.md, line {n}: the Plan column names T{task}, which plan.md has no task for")
         for n, line in enumerate(text.splitlines(), 1):
             m = re.match(r"^\|.*\|\s*(R\d+)\s*\|\s*$", line)
             if m and m.group(1) not in own:

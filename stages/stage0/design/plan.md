@@ -72,6 +72,7 @@ only cost. The numbers are the tasks' IDs and do not run in order; the records c
 three are standing: they open with P2 and do not close, and their **Status** names the rows that have
 run, not an end.
 
+<a id="t1"></a>
 ### T1 · Toolchain — the CLI, the browser and ffmpeg; each command run once
 
 Follows `/hyperframes-cli`.
@@ -99,6 +100,7 @@ Follows `/hyperframes-cli`.
   running them before the HyperFrames check. ESLint carries the bans of K2 as rules. *Comes to:*
   `eslint.config.js`, `stylelint.config.js` and `.prettierrc.json` at the root, and a row in the log.
 
+<a id="t3"></a>
 ### T3 · The device — three loads, and the camera over them
 
 Probe: [`probes/device/index.html`](../probes/device/index.html). Follows
@@ -126,6 +128,7 @@ Probe: [`probes/device/index.html`](../probes/device/index.html). Follows
   `--quality delivery`: two numbers to a move in the log.
 - **T3.9** A frame sought on its own equals the same frame after its neighbours, for each move.
 
+<a id="t5"></a>
 ### T5 · The two effects the stack does not ship — and what a layer wears
 
 Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its panel part;
@@ -157,6 +160,7 @@ C53's debt.
 - **T5.3** Cost, per effect. *Comes to:* seconds per frame, draft and delivery.
 - **T5.4** A frame sought on its own equals the same frame after its neighbours.
 
+<a id="t11"></a>
 ### T11 · The axis — the curve as one 3D object, and one camera posed on it
 
 Probe: [`probes/curve/index.html`](../probes/curve/index.html). Follows
@@ -170,6 +174,7 @@ Probe: [`probes/curve/index.html`](../probes/curve/index.html). Follows
 - **T11.4** A frame sought on its own equals the same frame after its neighbours, at each of the four acts.
 - **T11.5** Cost. *Comes to:* seconds per frame for each act, at `--quality draft` and at `--quality delivery`: two numbers to an act in the log.
 
+<a id="t12"></a>
 ### T12 · The ride — the line crossed, the band held, the sky still
 
 Probe: [`probes/ride/index.html`](../probes/ride/index.html). Follows `/hyperframes-animation`
@@ -196,6 +201,7 @@ would see the line end-on, and the ride would read as a zoom.
   the first ride. *Comes to:* one hash, twice.
 - **T12.5** The clip: 8.000 s at 30 fps, draft, the file the log names.
 
+<a id="t13"></a>
 ### T13 · The camera's grammar — eleven moves on one object, each with its certificate
 
 Probe: [`probes/moves/index.html`](../probes/moves/index.html). Follows `/hyperframes-animation`
@@ -230,6 +236,7 @@ returning, so every act is read against the frame before it.
   of absolute time. *Comes to:* `snapshots/T13.4.jpg`, and the check's counts in L49.
 - **T13.5** The clip: 13.200 s at 30 fps, draft, 396 frames, the file L50 names.
 
+<a id="t14"></a>
 ### T14 · The follow — the camera bound to the moving object
 
 Probe: [`probes/follow/index.html`](../probes/follow/index.html). Follows `/hyperframes-animation`
@@ -259,6 +266,7 @@ the floor and moves nothing.
   the lead.
 - **T14.5** The clip: 8.8 s at 30 fps, draft, 264 frames.
 
+<a id="t2"></a>
 ### T2 · The void — a star field in depth, moving, drawn with the shutter smear
 
 Probe: [`probes/void/index.html`](../probes/void/index.html). Follows `/hyperframes-core` and
@@ -274,6 +282,7 @@ Probe: [`probes/void/index.html`](../probes/void/index.html). Follows `/hyperfra
 - **T2.3** A frame sought on its own equals the same frame after its neighbours
   (`npx hyperframes snapshot --at 3` against `--at 1,3,5`), pixel for pixel.
 
+<a id="t4"></a>
 ### T4 · The beam — a line, a glowing head, a travel with its smear, above the 3D and below the HUD
 
 Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its beam part. Follows
@@ -286,6 +295,7 @@ Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its beam
 - **T4.2** Cost. *Comes to:* seconds per frame, draft and delivery.
 - **T4.3** A frame sought on its own equals the same frame after its neighbours.
 
+<a id="t6"></a>
 ### T6 · The HUD — a font that ships with the project, sought mid-motion
 
 Probe: [`probes/beam-post/index.html`](../probes/beam-post/index.html), its HUD part. Follows
@@ -303,6 +313,7 @@ faces' time to load).
   sought into the middle of either shows the same thing every time.
 - **T6.3** Cost. *Comes to:* seconds per frame, draft and delivery.
 
+<a id="t7"></a>
 ### T7 · The skeleton — the root composition at the target format
 
 Follows `/hyperframes-core`. It replaces the scaffold's `index.html`.
@@ -339,6 +350,7 @@ L54 (one world: the curve, the stations and the head under one camera).
   station under it, and the date and the station turning together; the 2D layers are the sky,
   the HUD and the gate. The camera's path is a stand-in; stage 2's T1.2 mounts the systems.
 
+<a id="t8"></a>
 ### T8 · The pipelines — how a font, an audio file and a registry block get in
 
 Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
@@ -360,6 +372,7 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
   blocks the film itself needs are installed by the first task that needs one, after the design
   has said what the film is.
 
+<a id="t9"></a>
 ### T9 · Hand-off
 
 **Status.** Done — L42.
@@ -370,6 +383,7 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
 - **T9.2** What stage 0 found that stage 1 must decide, or may not promise, added to
   [its plan](../../stage1/design/plan.md) under *What it decides*.
 
+<a id="t15"></a>
 ### T15 · The map — one row a tool, and the citations moved with it
 
 **Status.** Standing — open since P2. Rows so far: L60 (the map's first pass).
@@ -381,6 +395,7 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
 - **T15.3** The map stays one page: one row a line; a tool that needs a paragraph is two tools or a
   guide.
 
+<a id="t16"></a>
 ### T16 · The checks — the rules the records rest on
 
 **Status.** Standing — open since P2. Rows so far: L63 (the `Reason` rule), L64 (the period rule).
@@ -393,6 +408,7 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
 - **T16.3** [`docs_links.py`](../../../tools/docs_links.py) resolves every relative link and
   backticked path; a change that adds references does not raise the unresolved count.
 
+<a id="t17"></a>
 ### T17 · The runs — a tool changed is a tool run
 
 **Status.** Standing — open since P2. Rows so far: L53 (the table fitted on the design's rows).
