@@ -4,8 +4,9 @@
 A stage folder carries records, probe sources and the results a run names. It does
 not carry a build output: a `.hyperframes` cache, a render, an exported copy of the
 repository, an install, an mp4. Those belong under `work/`, which Git ignores, or
-nowhere. A probe or evidence file that a tracked record cites is tracked: a fresh
-checkout must be able to read the record.
+nowhere. A file under `stages/` that a stage's pages cite is tracked: a fresh
+checkout must be able to read every cross-stage citation, and another stage's
+scratch — its `work/` or a lab it keeps — is named in text, not linked.
 
 This tool reports; it never deletes or stages. `--strict` exits 1 when it finds
 anything.
@@ -122,10 +123,13 @@ def cited_untracked(stage: Path, tracked: set[str]) -> list[tuple[Path, int, int
         if not doc.is_file():
             continue
         text = doc.read_text(encoding="utf-8", errors="replace")
-        for pattern in (CITE_BACKTICK, CITE_LINK):
+        # A backtick is a name, a link is a promise: a probe source named in a cell
+        # must be tracked; any file under stages/ that a page links must be too,
+        # because a clone cannot follow a link into a stage's scratch.
+        for pattern, probes_only in ((CITE_BACKTICK, True), (CITE_LINK, False)):
             for match in pattern.finditer(text):
                 raw = match.group(1)
-                if "probes/" not in raw:
+                if probes_only and "probes/" not in raw:
                     continue
                 target = resolve_citation(doc, stage, raw)
                 if target is None or target in seen:
@@ -134,6 +138,12 @@ def cited_untracked(stage: Path, tracked: set[str]) -> list[tuple[Path, int, int
                 if target.is_dir():
                     # A directory citation names a probe, not a file; its files are
                     # reported by the build-output walk or by the files it cites.
+                    continue
+                if rel.startswith("work/"):
+                    # Scratch is named in text, never cited as a document: a record
+                    # may point at work/ but the proof is the tracked page.
+                    continue
+                if not rel.startswith("stages/"):
                     continue
                 if rel in tracked:
                     continue

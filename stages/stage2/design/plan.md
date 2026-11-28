@@ -53,7 +53,7 @@ move stand under [`probes/`](../probes/) and are not mounted. This stage's folde
 and the scripts that take a run; nothing in it ships.
 
 The sound these two holds are meant to carry — what the devices say, and what the head's dash says —
-is stage 9's work, piloted at [`../../stage9/work/sound-lab/README.md`](../../stage9/work/sound-lab/README.md):
+is stage 9's work, piloted in its lab (`stages/stage9/work/sound-lab`, gitignored and not kept):
 a cue sheet, a score generated on the film's Csound orchestra, and one rendered sketch. The orchestra
 itself is the film's code asset, [`../../../film/audio/soundtrack.csd`](../../../film/audio/soundtrack.csd)
 and its `orchestra/` modules; the cue sheet and the sketch are stage 9's bench. It is a work bench,

@@ -178,7 +178,9 @@ Scratch has one shelf. `work/stage<N>/` holds what a stage's runs produced and G
 renders, probe outputs, caches; `work/<topic>/` holds one investigation the whole tree reads, named by
 its topic, and the contact sheets by slot sit in `work/evidence/`. Nothing under `work/` is committed,
 and a record cites a path there as provenance, not as proof; a scratch script no record needs lives
-outside the tree.
+outside the tree. Every link a stage page carries resolves in a fresh clone: a file under stages/
+that it links is tracked, and a path under work/ — this stage's or another stage's lab — is named
+in text, never linked; python tools/stage_house.py reports the rest.
 
 The root composition, `index.html`, mounts `film/layers/…` by path and reads `film/timing.js`; no
 path it mounts carries a stage number. A stage owns the work in its window, not the files: while

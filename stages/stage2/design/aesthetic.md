@@ -291,9 +291,9 @@ the crash lands, whether the line's swings read as corrections and whether the t
 game is their reading, the questions the gate leaves ([`gate-index.md`](../runtime/gate-index.md)).
 The bed is stage 9's ([`../../stage1/design/choices.md`](../../stage1/design/choices.md) · C41); the
 temp track is the proof of the means, not the sound, and the three ways it can fail are named in *The
-bed*. A pilot for the two holds' own sounds — the devices' beats and the head's dash — stands at
-[`../../stage9/work/sound-lab/README.md`](../../stage9/work/sound-lab/README.md), as stage 9's work
-bench; this page's *The sound* is unchanged until that stage opens and the change is a row.
+bed*. A pilot for the two holds' own sounds — the devices' beats and the head's dash — stands in stage 9's
+lab (`stages/stage9/work/sound-lab`, gitignored and not kept), as its work bench; this
+page's *The sound* is unchanged until that stage opens and the change is a row.
 
 Whether the two nodes, seen in order, still read as one batch of lit solids is not a claim this
 page can make: it is what the gate is for.
