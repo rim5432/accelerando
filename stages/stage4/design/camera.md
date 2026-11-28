@@ -112,42 +112,44 @@ C11 (7), C12 (8), C13 (9), C14 / C15 (10).
 ## Slot 7 · GPT-3, 2020 · designed
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
-  [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
-  [`rationale.md`](rationale.md) · C11.
+  [`choices.md`](choices.md) · C11, C32; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
+  [`rationale.md`](rationale.md) · C11, C32.
 - **Shot size.** Medium on a held volume; the station's extent on screen is
   [`space.md`](space.md) · Slot 7.
-- **Angle.** Level, the shaft in the lower-centre band; no high or low angle.
-- **Height.** At the shaft's lower-mid height at the hold; the head climbs toward the crown.
+- **Angle.** Level, the stack in the lower-centre band; no high or low angle.
+- **Height.** At the stack's lower-mid height at the hold; the head carries the six toward
+  the top slice.
 - **Lens · distance.** One fixed lens, the station stand; first numbers are the open's camera
   task to settle (`stage3/K11`).
 - **Path and states.**
-  - *Arrive.* On slot 6's rise; the shaft enters from below as the ring crown climbs it.
-  - *Hold.* The camera holds; the column grows upward past the climbing head. The hold is
+  - *Arrive.* On slot 6's rise; the head carries the six-wafer stack across the dash, the
+    same six s06 left at f607.
+  - *Hold.* The camera holds; identical wafers fall in beneath the carried six. The hold is
     the device doing the moving, not the camera.
-  - *Leave.* The column exits the top; the empty rain hands to slot 8.
+  - *Leave.* The stack exits the top; the empty rain hands to slot 8.
 - **Speed.** Reference, measured: a still, under 22 px/s by the star dots; the fit fails over
-  the whole phase, and the capture cannot separate a camera ride from the column's own rise
+  the whole phase, and the capture cannot separate a camera ride from the pillar's own rise
   (`camera.md` § 2 row 6; ledger row · Slot 7). Ours, designed: a hold under the Volume
   near-hold band (under 22 px/s; stage 1 · Volume, near-hold while it grows or folds); no
   travel. The stillness check is the star dots' drift across the hold. Any travel a later
   probe finds is written in this row before the node is built (`stage3/K11`).
 - **Zoom.** The reference fit produces no zoom; ours carries none — the hold has no push.
 - **Roll.** The reference fit produces no roll; ours carries none.
-- **Focus.** The hold is crisp on the shaft; no focus rack is named. The crown ring reads
-  against the dark interior.
+- **Focus.** The hold is crisp on the stack; no focus rack is named. The top slices read
+  against the dark void.
 - **Motion blur.** The hold is crisp; the rain overlay drifts under the void's bound. Tier
   per move is owed to the camera/post task at the open. The stars and the head's glow take
   the smear; the HUD never (`frame.md` · Motion look, Shutter).
-- **Anchors.** The HUD holds its fixed slots. The head climbs the shaft and parks near the
-  crown, then leaves off the top (`head_runs.csv` stretch 8 M to f583; stretch 9 P f585–587
+- **Anchors.** The HUD holds its fixed slots. The head carries the six-wafer stack near the
+  top slice, then leaves off the top (`head_runs.csv` stretch 8 M to f583; stretch 9 P f585–587
   at 288,100; M f588 at 290,79, offscreen top).
-- **Occlusions.** The crown ring occludes the head's line where it passes through; rain is
-  the overlay above the world, below the HUD. No far plane reads behind the shaft.
-- **Transition out.** The column leaves upward; the head free-falls from the top into slot 8
+- **Occlusions.** The born wafers land in beneath the carried six; rain is
+  the overlay above the world, below the HUD. No far plane reads behind the pillar.
+- **Transition out.** The stack leaves upward; the head free-falls from the top into slot 8
   (`camera.md` § 3, 20.0–20.7; stretch 13 P f622 at 260,23).
 - **Why this move.** A still volume: the object performs upward, and a camera move would
-  compete with the verb. The hollow shaft has no depth to travel through, so the hold reads
-  the rise as the column's own (stage 1 · Volume, near-hold while it grows).
+  compete with the verb. The carried stack has no depth to travel through, so the hold reads
+  the rise as the pillar's own (stage 1 · Volume, near-hold while it grows).
 
 ### The path curve
 
@@ -167,14 +169,14 @@ C11 (7), C12 (8), C13 (9), C14 / C15 (10).
     (−0.004, 1.000, 0), zoom 1.0, d 15.40 u; the end pose equals the hold.
 - **Rule.** position = target + view/zoom: a dolly along the station's ray; the aim's offset
   is held in screen pixels; the track follows the head along the curve through the dash; the
-  hold keeps the aim fixed on the shaft's lower-mid height (rig easing).
+  hold keeps the aim fixed on the stack's lower-mid height (rig easing).
 - **d(t), v(t), a(t).** d = 15.4008/zoom: 15.40 u at the hold, 7.00 u at the crash. The
   arrival mark reads v 58.77 u/s, a 13,267 u/s² (*computed at the module*); the hold carries
   no speed.
 - **Curvature.** κ_c(s) = 0.0018 u⁻¹ (a 543-unit radius); the dolly term is zero (dolly 0 u),
   so κ(t) follows κ_c on the track and reads 0 in the hold, where the path is a point.
 - **Length.** Track 31.9 u plus dolly 0 u = 31.9 u over the window, ≈ 8.6 u/s (*computed*).
-  The hold itself pays none of this travel: the column rises past a held station.
+  The hold itself pays none of this travel: the stack rises past a held station.
 - **Screen.** 180 px/unit at the hold (zoom 1; rig base 179.9·zoom); the crash reads
   395.8 px/unit (zoom 2.2; rig base 179.9·zoom); a point 6 u behind the station reads
   129.5 px at the hold, 213.1 px at the crash (*computed*).
@@ -183,15 +185,15 @@ C11 (7), C12 (8), C13 (9), C14 / C15 (10).
   [`evidence.md`](evidence.md) · Slot 7.
 - **Measured / computed / designed.** The reference side is screen-only (`camera.csv`
   f561–615, ok 0/55: the fit fails outright; ledger row · Slot 7): a 3-D reference path is not
-  recoverable, and the capture cannot separate a camera ride from the column's own rise. Our
+  recoverable, and the capture cannot separate a camera ride from the pillar's own rise. Our
   poses are computed from the rig; the held camera is *designed*, not yet posed
   (`choices.md` · C17).
-- **What the set pays for.** The hollow column affords only a near-hold while it grows upward;
+- **What the set pays for.** The wafer pillar affords only a near-hold while it grows upward;
   it has no depth to travel through, so no track is paid in the hold
   ([`space.md`](space.md) · Slot 7).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 7. Proof:
   [`evidence.md`](evidence.md) · Slot 7. Rig: stage1/design/camera.md · *The rig*. Decided by
-  [`choices.md`](choices.md) · C11; bound by [`constraints.md`](constraints.md) · K13, K14,
+  [`choices.md`](choices.md) · C11, C32; bound by [`constraints.md`](constraints.md) · K13, K14,
   K16, K17; reasons: [`rationale.md`](rationale.md) · C11.
 
 ## Slot 8 · ChatGPT, 2022.11 · designed
@@ -479,10 +481,10 @@ C11 (7), C12 (8), C13 (9), C14 / C15 (10).
 
 | Rule | Applied here | Bent here |
 |---|---|---|
-| 1 Hold while the device works | Slots 7, 8, 9, 10: the column rises, the panel types, the racks stream, the chain folds, each under a held camera | Slot 6: the camera rises past the dome while the shell weaves — the device works and the camera moves, the act's one bend, following the recorded bends at AlphaGo's dive and skim (stage 1 · The eight rules) |
+| 1 Hold while the device works | Slots 7, 8, 9, 10: the stack rises, the panel types, the racks stream, the chain folds, each under a held camera | Slot 6: the camera rises past the dome while the shell weaves — the device works and the camera moves, the act's one bend, following the recorded bends at AlphaGo's dive and skim (stage 1 · The eight rules) |
 | 2 Two anchors: HUD and parked head | All five slots: the HUD holds its three fixed slots; the head parks on a point of the device and re-aims between parks | None in this act |
 | 3 Ride the line between stations, keep the sky still | The four gaps follow the ride grammar: rise 6→7, rain warp 7→8, panel fall 8→9, flung tunnel 9→10; the star dots measure the sky, not the camera | None; the ride stays inferred where the reference's does |
-| 4 Save real travel for vertical moves | Slot 6's rise is the act's real travel, vertical | Slot 7's upward stream is the column's own rise; slot 10's leave is the bundle's own drop — neither is camera travel |
+| 4 Save real travel for vertical moves | Slot 6's rise is the act's real travel, vertical | Slot 7's upward stream is the stack's own rise; slot 10's leave is the bundle's own drop — neither is camera travel |
 | 5 Spend roll rarely | No roll carried in any of the five slots | The reference's overpass roll (slot 6) and release roll (slot 10) are recorded in the ledger row; ours carries neither unless the node line names it |
 | 6 Pull back to reveal, dive in to commit, ease both | Not used in this act | — |
 | 7 Make the loop a landing, not a cut | Not used in this act | — |

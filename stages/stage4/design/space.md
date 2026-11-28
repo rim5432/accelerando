@@ -34,7 +34,11 @@ C12 (8), C13 (9), C14 (10).
   [`choices.md`](choices.md) · C23). The words are Jay Alammar's sentence from *The Illustrated
   Transformer* (2018): "The animal didn't cross the street because it was too tired."
 - **Geometry.** Eleven node places, one word to a place, 80 px of the station frame apart up the
-  column, each word 64 px and set 28 px right of its node. An arc runs from a query word's node to
+  column, each word 64 px and set 28 px right of its node. In the last frames of the lift the arcs
+  close onto the column's centre and the eleven words' ticks press into one 260 px wafer, and that
+  wafer is copied into six — the model's six layers, the first time the film shows a layer as a
+  thing that can be repeated ([`choices.md`](choices.md) · C31;
+  [`../runtime/log.md`](../runtime/log.md) · L17). An arc runs from a query word's node to
   a key word's node, bowing left and toward the camera by 0.78 and 0.80 of its span. The arcs are
   the model's, not a stand-in: the last encoder layer of Helsinki-NLP/`opus-mt-en-de` at revision
   `6183067f` — the paper's base shape, six layers, eight heads, `d_model` 512 — on that sentence,
@@ -71,7 +75,10 @@ C12 (8), C13 (9), C14 (10).
   from ×0.60 onto the hold and the head riding up the column onto the query's node on the arrival
   pulse ([`choices.md`](choices.md) · C25); leaves as the sentence sinks out of the frame's bottom
   while the camera lifts, handing off to slot 7 ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
-  Frame 6, joins).
+  Frame 6, joins). The six stand at station-frame y 160 / 116 / 77 / 41 / 7 / −27, the whole stack
+  inside y −37…+170 and x ±130 ([`choices.md`](choices.md) · C34;
+  [`../runtime/log.md`](../runtime/log.md) · L18); s06's stack stays drawn to f620 and leaves by
+  the camera's swing; it is not hidden on purpose.
 - **Rhymes.** The arcs against slot 9's radial rack streaks: both are the same record seen as
   strokes leaving a centre (stage 1 · Set rhymes). Volume with slots 7 and 10 in this act.
 - **What it affords.** A held frame with a settled push, then a lift: the arcs need a still
@@ -81,39 +88,56 @@ C12 (8), C13 (9), C14 (10).
 ### Slot 7 · GPT-3, 2020 · designed
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
-  [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · C11.
-- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a tall hollow
-  column of fine vertical lines with an open ring at its crown; rain overlay through the
-  shaft. The column and its ring are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
-  Frame 7). It is the film's only still volume: the camera holds and the column rises past.
-- **Geometry.** An open shaft of parallel verticals; the ring crown rides the top; the
-  interior is dark and empty. The head climbs along the shaft toward the crown.
-- **Extent on screen.** From `frames.csv` `obj_*`:
+  [`choices.md`](choices.md) · C11, C32; [`constraints.md`](constraints.md) · K12, K16;
+  [`rationale.md`](rationale.md) · C11, C32.
+- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): our own wafer
+  stack copied upward into a pillar — six thin plates of the same 260 px wafer, the head
+  carrying the six where slot 6 left them, identical wafers falling in beneath. The pillar and
+  the carried stack are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7).
+  C11's borrowed tunnel shell is refused; only the mechanism is kept
+  ([`choices.md`](choices.md) · C32). It is the film's only still volume: the camera holds and
+  the stack rises past.
+- **Geometry.** Six wafers on one another, each 260 px wide and 20 px thick; the gaps stand
+  44 / 39 / 36 / 34 / 34 px apart and compress to 32 px lower in the stack, pitch 2–2.4× the
+  thickness ([`choices.md`](choices.md) · C34;
+  [`../runtime/log.md`](../runtime/log.md) · L18). The pillar's width is the wafer's width:
+  no plate is ever wider than the wafer. Once past legibility the middle becomes too many to
+  count; the foot is still growing while the top has left the frame.
+- **Extent on screen.** From `frames.csv` `obj_*`, the reference's still:
   - f573, 19.100 s, hold: bbox (55, 593)–(298, 851) — 243/480 ≈ 51 % of frame width, band
     69.6 %–100 % of frame height.
   - f561, 18.700 s, arrival: bbox (0, 481)–(479, 851), the union of rising verticals; the
-    shaft enters from below.
+    verticals enter from below.
   - f594, 19.800 s, second hold: bbox (42, 444)–(361, 751), ≈ 67 %W, looking into the open
-    shaft.
-  - f614, 20.467 s, and f615, 20.500 s, departure: `obj_n` 0; the column has left the top,
+    reference mass.
+  - f614, 20.467 s, and f615, 20.500 s, departure: `obj_n` 0; the mass has left the top,
     only rain and the head remain.
-- **Depth band.** Shaft mid-lower band; head inside the shaft near the crown; void behind;
-  HUD screen band above. No second plane behind the column.
+  - Ours: the pillar's foot runs −88 → −219 px over the window, and the top slice exits near
+    k106 (top y ≈ 339 px out of frame); the six stand at y 160 / 116 / 77 / 41 / 7 / −27 in
+    the station frame, the whole stack inside y −37…+170 and x ±130
+    ([`choices.md`](choices.md) · C34; [`../runtime/log.md`](../runtime/log.md) · L18).
+- **Depth band.** The stack in the mid-lower band; the head on the carried six near their top;
+  void behind; HUD screen band above. No second plane behind the pillar.
 - **Support · ground · void.** Floats on the void; no ground, no plinth, no shadow-catcher.
-  The rain is the overlay above the world, below the HUD (stage 1 · The depth bands).
-- **Light.** The line family in `wire`; head `core`; no lit faces on the verticals
+  The rain falls between the layers, never over a seam (stage 1 · The depth bands).
+- **Light.** The seams are white: `paper #F5F2EC` at full strength, additive over the picture;
+  the `ember` sits on the head wafer's seam alone, every other seam paper
+  ([`choices.md`](choices.md) · C34; [`../runtime/log.md`](../runtime/log.md) · L18). The plates
+  themselves are the line family in `wire`; no lit faces
   ([`frame.md`](../../../frame.md) · Palette).
-- **Occlusion.** The head sits inside the shaft near the crown; the crown ring occludes the
-  head's line where it passes through (`head_runs.csv` stretch 8 M runs to f583; stretch 9 P
-  f585–587 at 288,100; M f588 at 290,79, offscreen top).
-- **Entrance · exit.** Arrives on slot 6's rise; leaves as the column exits the top, the
-  empty rain handing to slot 8 ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7, joins).
-- **Rhymes.** Volume with the dome before it and the chain after it; the tower has no earlier
+- **Occlusion.** The head rides the carried stack near its top slice; the born wafers land in
+  beneath it one by one (`head_runs.csv` stretch 8 M runs to f583; stretch 9 P f585–587 at
+  288,100; M f588 at 290,79, offscreen top).
+- **Entrance · exit.** Arrives on slot 6's rise: s07's first frame holds the same six s06's
+  stack left at f607 — same count, same seam brightness, same place on the screen
+  ([`choices.md`](choices.md) · C32; [`../runtime/log.md`](../runtime/log.md) · L18); leaves
+  as the stack exits the top, the empty rain handing to slot 8
+  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7, joins).
+- **Rhymes.** Volume with the dome before it and the chain after it; the pillar has no earlier
   station to pair with — it is the film's first upward scale (readings § 7).
 - **What it affords.** A near-hold while it grows: the object performs upward, and a camera
-  move would compete with the verb. The hollow shaft has no depth to travel through, so the
-  hold reads the rise as the column's own. The geometry does not decide the move — that is
+  move would compete with the verb. The carried stack has no depth to travel through, so the
+  hold reads the rise as the pillar's own. The geometry does not decide the move — that is
   [`camera.md`](camera.md).
 
 ### Slot 8 · ChatGPT, 2022.11 · designed
@@ -234,7 +258,7 @@ C12 (8), C13 (9), C14 (10).
 - **Entrance · exit.** Arrives on the flung tunnel; leaves as the tangle drops out lower-left on
   the drop hand-off, the join finding slot 11's root
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10, joins).
-- **Rhymes.** Volume with the dome and column before it; the tube chain has no earlier pair.
+- **Rhymes.** Volume with the dome and pillar before it; the tube chain has no earlier pair.
   The self-fold is the act's closing verb.
 - **What it affords.** A near-hold while it folds: the object performs, a camera move would
   compete with the verb; after the fold the bundle releases and drops out lower-left along the

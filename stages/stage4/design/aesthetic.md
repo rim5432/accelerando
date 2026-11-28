@@ -142,41 +142,44 @@ Read against the film's rules:
 
 **The content.** Scale as capability. The node row (`stage1/C14`): 2020 · "GPT-3" · "175B
 parameters; few-shot skill arrives with scale." Verb *scale*. The date holds
-2020; the 175B number lives in the subtitle, not on the column. The reference's
+2020; the 175B number lives in the subtitle, not on the pillar. The reference's
 copy was "175 billion parameters: bigger models, stronger abilities.", and its
 odometer walked 2018 → 2022 in five ticks
 ([`script.md`](../../../reference/06_script/script.md) § 6;
 [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7).
 
-**The imagery.** A tall hollow column of fine vertical lines, an open ring climbing it, rain
-throughout ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7; scenes node 7).
-The verticals are the line family in `wire`; the head climbs along the shaft.
+**The imagery.** A pillar of six copied wafers, the head carrying the stack across
+the dash, rain between the layers throughout
+([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7; scenes node 7).
+The plates are the line family in `wire`; their seams are white `paper`, and the
+`ember` sits on the head wafer's seam alone.
 The rain is star dots streaming vertically, leaning with the motion
 ([`frame.md`](../../../frame.md) · Motion look;
-[`tracks.md`](../../../reference/07_timeline/tracks.md) row 134). The column
-is hollow: its capacity is mostly void, and its size is said by the copy, not
+[`tracks.md`](../../../reference/07_timeline/tracks.md) row 134). The pillar
+reads mostly void: its capacity is said by the copy, not
 read off the object. The station's geometry, band and extent are
 [`space.md`](space.md) · Slot 7. Withheld: any visible count of parameters, a
 body or face at the top, and the four-year walk.
 
-**The animation language.** The verb is *scale*. The column grows upward past a climbing head; the open ring
-climbs the shaft; the rain streams through (Frame 7). The change steps
+**The animation language.** The verb is *scale*. The pillar grows upward past the head
+carrying the six; identical wafers pitch in beneath; the rain streams through the
+gaps (Frame 7). The change steps
 ([`timing.js`](../../../film/timing.js) · s07): the clear, the clear end, the
 decode, the arrival, the focus end. The slot arrives on Transformer's rise
-and leaves as the column exits the top (Frame 7).
+and leaves as the stack exits the top (Frame 7).
 
-**The camera language.** The held camera and the column's own rise are chosen in
+**The camera language.** The held camera and the pillar's own rise are chosen in
 [`camera.md`](camera.md) · Slot 7; the reference's still reading and the capture's
 ambiguity are the ledger's row in [`evidence.md`](evidence.md). What the hold
-makes visible: a shaft you cannot see the top of, rising past a fixed frame.
+makes visible: a stack you cannot see the top of, rising past a fixed frame.
 Any camera travel a later probe finds is written in the camera page before the
 node is built (`stage3/K11`).
 
 **The sound.** Arrival on the arrival pulse: bed accent plus transient. Departure on the
 leave: transient. No decode event maps to this slot. The rain carries no separate event;
-the bed holds through the column's rise.
+the bed holds through the pillar's rise.
 
-**The expression.** What the slot carries: a shaft you cannot see the top of, and the observation
+**The expression.** What the slot carries: a stack you cannot see the top of, and the observation
 that skill arrives with scale. What rises is generality (`K4`), not screen
 size. Withheld: any demonstration of few-shot skill — no worked example, no
 output on screen.
@@ -187,16 +190,16 @@ output on screen.
 |---|---|---|---|
 | Copy | "175 billion parameters: bigger models, stronger abilities." | "175B parameters; few-shot skill arrives with scale." | [`script.md`](../../../reference/06_script/script.md) § 6; [`timing.js`](../../../film/timing.js) · s07; `stage1/C14` |
 | Date | Odometer walks 2018 → 2022, five ticks | Holds 2020; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; [`timing.js`](../../../film/timing.js) · s07 (`dateTo` null) |
-| Device | Hollow column of fine vertical lines, open ring crown, head inside, rain overlay | Same column and ring; held, not walked; rain throughout | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; Frame 7; `stage1/C14`; [`space.md`](space.md) · Slot 7 |
-| Camera | Still by the star dots; ride ambiguous from the capture | Held camera; the column rises past, the camera does not climb | [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
+| Device | Hollow column of fine vertical lines, open ring crown, head inside, rain overlay | Six copied wafers in one carried stack; white seams, the `ember` on the head wafer alone; rain between the layers | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; Frame 7; `stage1/C14`; [`space.md`](space.md) · Slot 7 |
+| Camera | Still by the star dots; ride ambiguous from the capture | Held camera; the stack rises past, the camera does not climb | [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | Type | Title and subtitle in grey, low contrast | HUD type holds the design's contrast (`paper`/`smoke` on `void`) | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 7; [`frame.md`](../../../frame.md) · Palette |
 
-Borrowed: the shaft, the ring, the climbing head and the rain. Changed: the
+Borrowed: the climbing head and the rain. Changed: the
 held date against the four-year walk; the promise from "stronger abilities" to
 the few-shot observation. Refused: the walking odometer, and the reference's
 grey low-contrast title, which the HUD's contrast rules do not allow
-([`frame.md`](../../../frame.md) · Palette; `stage1/K10`). The cost: a column of
-instanced verticals that can rise past a held camera; the hollow must read as
+([`frame.md`](../../../frame.md) · Palette; `stage1/K10`). The cost: a pillar of
+copied wafers that can rise past a held camera; the stack must read as
 scale without showing a count.
 
 **The curve.** The slot's place on the arc and its window are
@@ -205,9 +208,9 @@ tangent is not measured here (`stage2/K16`).
 
 **The failure / the check.**
 
-- The column reads hollow; with the copy off and the picture blurred, the claim
+- The stack reads as one carried object; with the copy off and the picture blurred, the claim
   still stands.
-- One line weight down the shaft (`K5`); the rain is tilted along the rise and
+- One line weight per wafer (`K5`); the rain is tilted along the rise and
   uses the stage 3 mechanism, not a rebuilt one (`stage3/K9`).
 - The held camera: a strip across the hold shows the dots' drift under the bound
   the camera page sets; one camera writer (`stage2/K3`).

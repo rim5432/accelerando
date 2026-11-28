@@ -174,17 +174,17 @@ the heads summed into one arc, nothing drawn below a quarter of a query's weight
 ## Frame 7 — GPT-3
 
 - status: outline
-- scene: A tall hollow column, an open ring climbing it, rain throughout
+- scene: The six-wafer stack the head carries across the dash, rain between the layers
 - window: 608–720 (112 f, 3.733 s) · 20.267–24.000 s
 - mark: changed
 - claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
-- device: hollow column, open ring
+- device: six copied wafers stacked on the head, seams 44 / 39 / 36 / 34 / 34 px apart and compressing to 32, white `paper` seams with the `ember` on the head wafer alone, the pillar no wider than the 260 px wafer
 - verb: scale
-- camera: the station's own stand; the head climbs and the column follows, all inside the device's own motion
-- joins: arrives on Transformer's rise, leaves as the column exits the top
+- camera: the station's own stand; the head carries the six and the wafers pitch in beneath, all inside the device's own motion
+- joins: arrives on Transformer's rise, leaves as the stack exits the top
 - source: Brown et al., arXiv:2005.14165, 28 May 2020 · https://arxiv.org/abs/2005.14165
 
-The reference walked 2018 to 2022 through one column. One model and one number say the same thing
+The reference walked 2018 to 2022 through one shaft. One model and one number say the same thing
 in less time, and the film does not have to pretend a walk is data.
 
 ## Frame 8 — ChatGPT
