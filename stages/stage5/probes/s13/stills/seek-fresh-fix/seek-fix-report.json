@@ -1,0 +1,110 @@
+{
+  "s12": {
+    "t=2.767": {
+      "alone_vs_neigh": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "alone_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "neigh_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      }
+    },
+    "t=4.567": {
+      "alone_vs_neigh": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "alone_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "neigh_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      }
+    }
+  },
+  "s13": {
+    "t=2.833": {
+      "alone_vs_neigh": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "alone_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "neigh_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      }
+    },
+    "t=5.036": {
+      "alone_vs_neigh": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "alone_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "neigh_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      }
+    }
+  },
+  "s14": {
+    "t=3.933": {
+      "alone_vs_neigh": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "alone_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "neigh_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      }
+    },
+    "t=5.333": {
+      "alone_vs_neigh": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "alone_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      },
+      "neigh_vs_ooo": {
+        "max_channel_difference": 0,
+        "pixels_differing": 0,
+        "pixels_over_2": 0
+      }
+    }
+  }
+}

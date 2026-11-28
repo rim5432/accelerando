@@ -98,7 +98,7 @@ Serial gates and parallel branches, for the batch after the split lifts. Each st
 
 ## 4. First-pit list — things that will blow the mount if not fixed now
 
-1. **Null `park` / null `change` throw before a frame renders.** `world.html` L117 does `park.clone()`; `groot-body`, `site-dust`, `equation-flow` return no `park`, and L100 reads `node.change.arrive` while s16/s17/s18 have `change: null`. The mount crashes in the device-binding loop, not at play time. Fix belongs to the contract row (20) and the change-null guard (22).
+1. **Null `park` / null `change` throw before a frame renders.** `world.html` L117 does `park.clone()`; `groot-body`, `site-dust`, `equation-flow` returned no `park`, and L100 reads `node.change.arrive` while s16/s17/s18 have `change: null`. *Half closed on 2026-11-28:* the `park` side is paid — all four devices answer the five-key contract and `probes/_device-contract/device-contract.mjs` passes all four assertions (C31, L45). The `change`-null guard on L100 and the change-null timing rows still throw; fix belongs to the change-null guard row (22).
 2. **Probe-local files have no film home.** `probes/s17/modules/streaks.js` was never promoted (no film device for it; L30 records the no-module decision); every slot's `./path.js` and s15's `./modules/island.js` are probe-relative imports. Island is promoted as `voxel-world.js`; streaks and paths must be promoted or re-homed, otherwise the mounted composition resolves a `/film/...` URL that points at a module the film does not own.
 3. **Stale probe clock offsets on s11–s14.** Probe `SLOT_START` is 1504 / 1644 / 1743 / 1774 against committed windows 1120 / 1264 / 1408 / 1568 (s15–s18 already match: 1728 / 1888 / 2048 / 2208). Porting the probe's local `SLOT_START + round(30t)` frame math would offset four slots by hundreds of frames; the mounted layer must read `frameOf(t)` off the committed clock only.
 4. **Stand-in heads and lines double up.** Every device module draws its own ember dot + glow (s15 a caret, s17 an origin ember, s18 an ember line); the real head is the beam layer's projection of the rig head. Mounting without replacing the probe anchor leaves two heads and two glow pools in the same frame.
@@ -106,7 +106,7 @@ Serial gates and parallel branches, for the batch after the split lifts. Each st
 
 ## 5. Records cross-check
 
-- **Plan vs log.** `plan.md` T1–T9 are all marked `Built`: T1 L1–L8, T2 L9–L11, T3 L4–L6, T4 L12–L14, T5 L18–L20, T6 L15–L17, T7 L21–L23, T8 L27–L29, T9 L24–L26. `runtime/log.md` carries L1–L30; L30 is the C26 voxel-world promotion. No T row is left unbuilt in the plan, and no log row referenced by a plan status is missing.
+- **Plan vs log.** `plan.md` T1–T9 are all marked `Built`: T1 L1–L8, T2 L9–L11, T3 L4–L6, T4 L12–L14, T5 L18–L20, T6 L15–L17, T7 L21–L23, T8 L27–L29, T9 L24–L26. `runtime/log.md` carries L1–L46; L30 is the C26 voxel-world promotion, L33–L36 and L38–L44 the 2026-11-28 render pass, L45 the device contract (C31), L46 the mirror-drift audit (C30). No T row is left unbuilt in the plan, and no log row referenced by a plan status is missing.
 - **Device exports vs probe calls.** Names and shapes match: `makeSearchTree(THREE,{seed,duration})` ← s11; `makePaperFigure(THREE,{width,height})` ← s12; `makeGrootBody(THREE, seed=13013)` ← s13; `makeSiteDust(THREE,{count,width,height})` ← s14; `makePromptTyping(THREE,{text,width})` ← s15; `buildIsland(THREE)` ← s15 island; `makeEquationFlow(THREE,{width,height})` ← s18; `makeFinaleCloud` is internal to `equation-flow.js`. The mismatch is not the export name — it is the return-contract keys and the second argument (row 20).
 - **未见.** No film device module for the s17 streaks (no `black-whip.js` / `streaks.js` film module); no s11–s18 entry in `camera.js` `GLIDE`/`FOCUS`; no s11–s18 key in `NOTES`; no our-side stage 9 event map for these windows.
 
@@ -115,8 +115,8 @@ Serial gates and parallel branches, for the batch after the split lifts. Each st
 ### 中文摘要
 
 - 本轮为只读审计：八个探针与七个半新设备模块已就位，但 `film/` 内没有任何挂载，全部改动列为 split 解除后的施工图。
-- 主表共 39 行：5 行 ready（gates 表位、gate 层、空备注、HUD 时钟无改动、voxel-world 已提升），34 行 blocked。
+- 主表共 39 行：5 行 ready（gates 表位、gate 层、空备注、HUD 时钟无改动、voxel-world 已提升），34 行 blocked。2026-11-28 render pass 后仍 **5 ready / 34 blocked**，无一格可转 ready：设备合同的 `park` 侧只闭合首坑 #1 的一半（C31/L45），`change` null 守卫、camera 姿态与导数、streaks 提升、stage 1 文案、stage 9 声音表全部照旧阻塞。
 - 阻塞分三类：stage3/4/6 仍持有 film 文件且 split 未解除；stage1 文案只到 designed 未 placed；stage9 声音事件表尚未开。
 - 挂载顺序：先解 split → 补设备前置与合同 → 改 timing.json 并重生成 → 写 camera 姿态与导数 → 接 world 设备 → 接 beam 锚点 → gate proof → HUD/文案 → post 快门与景深 → 接缝 → 声音最后。
-- 首坑五条：缺 `park`/`change` 会在绑定时抛错；streaks 未提升、path.js 不能照搬；s11–s14 探针时钟偏移过期；替身头会与真 beam 头重叠；文案占位与 15.4008/15.5 焦段差不能直拷。
+- 首坑五条：缺 `park`/`change` 会在绑定时抛错（`park` 侧已由 C31 补齐并 harness 四断言通过，`change` null 守卫仍待修）；streaks 未提升、path.js 不能照搬；s11–s14 探针时钟偏移过期；替身头会与真 beam 头重叠；文案占位与 15.4008/15.5 焦段差不能直拷。
 - s17 的 streak 场是唯一缺的 film 设备模块；s15 voxel 世界已由 L30 提升落地。

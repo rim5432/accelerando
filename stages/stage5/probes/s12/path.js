@@ -37,7 +37,7 @@ export function makePath(THREE) {
 
   // Aim right and above the figure's centre so the station reads low-left in the frame,
   // at the Slot 12 centroid (45.3 % x, 62.6 % y): the figure sits below and left of aim.
-  const target = new THREE.Vector3(0.12, 0.7, 0);
+  const target = new THREE.Vector3(0.12, 1.23, 0);
   const worldUp = new THREE.Vector3(0, 1, 0);
 
   function segmentAt(t) {
@@ -57,7 +57,11 @@ export function makePath(THREE) {
       const q = (t - T_A) / (T_B - T_A);
       return 1.0 + (1.13 - 1.0) * clamp01(q);
     }
-    return 1.13;
+    // C exit: the camera eases back off the station framing as the figure enlarges, so the
+    // leave band holds the hold's height instead of overscanning vertically; the track and
+    // roll stay 0. Pull-back magnitude is a probe stand-in paying C23.
+    const qc = clamp01((t - T_B) / (DURATION - T_B));
+    return 1.13 + (0.95 - 1.13) * qc;
   }
 
   function poseAt(t) {

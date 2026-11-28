@@ -36,15 +36,15 @@ const DOLLY_DIST = 15.401;
 // gives these distances; the facts block reports them so the mount can re-home the set.
 const LAYOUT = {
   ringRadius: 1.8,
-  groundRadius: 3.4,
-  shell: { x: 8, y: 15, z: 8 },
-  ringShare: 0.4, // settle on the ring band
-  groundShare: 0.3, // settle on the ground disc, centre-biased
+  groundRadius: 3.8,
+  shell: { x: 6.4, y: 13, z: 6.4 },
+  ringShare: 0.36, // settle on the ring band
+  groundShare: 0.34, // settle on the ground disc, centre-biased
   suspendedShare: 0.3, // trail overhead through the hold, the cloud's volume
   ringSegments: 128,
   ringPoints: 160,
-  settle: { delayMax: 0.5, spanMin: 1.2, spanMax: 4.0 },
-  suspended: { delayMin: 0.3, delayMax: 1.4, spanMin: 4.0, spanMax: 8.0, yMin: 3, yMax: 10 },
+  settle: { delayMax: 0.5, spanMin: 1.0, spanMax: 3.4 },
+  suspended: { delayMin: 0.5, delayMax: 1.7, spanMin: 4.6, spanMax: 8.6, yMin: 2.2, yMax: 7.5 },
 };
 
 // A seeded LCG (stage0/film convention): the layout is reproducible from the seed, never
@@ -82,9 +82,9 @@ function makeLayout(count) {
 
     if (c === 2) {
       // The overhead cohort stays in a narrower column over the site, not a wide shell.
-      origin[j] = rho * dirX * shell.x * 0.7;
+      origin[j] = rho * dirX * shell.x * 0.55;
       origin[j + 1] = suspended.yMin + Math.abs(dirY) * (suspended.yMax - suspended.yMin);
-      origin[j + 2] = rho * dirZ * shell.z * 0.7;
+      origin[j + 2] = rho * dirZ * shell.z * 0.55;
     } else {
       origin[j] = rho * dirX * shell.x;
       origin[j + 1] = 1.5 + Math.abs(rho * dirY) * shell.y;
@@ -104,7 +104,7 @@ function makeLayout(count) {
       target[j + 1] = (chance() - 0.5) * 0.6;
       target[j + 2] = Math.sin(ang) * r;
     } else {
-      const r = 1.0 * Math.pow(chance(), 0.8);
+      const r = 0.8 * Math.pow(chance(), 0.8);
       target[j] = Math.cos(ang) * r;
       target[j + 1] = 0.3;
       target[j + 2] = Math.sin(ang) * r;

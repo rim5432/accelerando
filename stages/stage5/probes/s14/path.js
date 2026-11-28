@@ -50,7 +50,7 @@ export function makePath(rig = {}) {
     { az: -16 * DEG, el: 9 * DEG, d: DOLLY_AT_1, roll: 0, target: [0, 0.25, 0], beat: "A" },
     { az: -16 * DEG, el: 9 * DEG, d: DOLLY_AT_1, roll: 0, target: [0, 0.25, 0], beat: "A" },
     { az: -36 * DEG, el: 11 * DEG, d: 14.2, roll: 12, target: [0, 0.25, 0], beat: "B" },
-    { az: -22 * DEG, el: 17 * DEG, d: 5.6, roll: 16, target: [0, 0.1, 0], beat: "C" },
+    { az: -22 * DEG, el: 17 * DEG, d: 5.6, roll: 14, target: [0, 0.1, 0], beat: "C" },
   ];
 
   const lerp = (a, b, p) => a + (b - a) * p;

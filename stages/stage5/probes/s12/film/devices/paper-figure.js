@@ -26,8 +26,16 @@ import { PALETTE, rgba } from "/film/systems/tokens.js";
 
 const CIRCLE_SEGMENTS = 96;
 const LINE_SEGMENTS = 24;
-const STAR_COUNT = 240;
+const STAR_COUNT = 180;
 const STAR_SEED = 20250712;
+
+// Beat boundaries, mirroring `path.js` on the re-anchored 144-frame / 4.800 s clock:
+// A punch 0 … 0.7758, B hold 0.7758 … 4.1697, C exit 4.1697 … 4.8000. The entrance
+// settle and the exit ramp ride these spans; old 99-frame times (0.5333 / 2.8667 / 3.300)
+// are superseded by the C27 re-anchor.
+const A_END = 0.7758;
+const C_START = 4.1697;
+const C_END = 4.8;
 
 // Circles: centre [x, y], radius. `t1` is the parent's completion beat, when its
 // stations land; the ink itself stands whole from the first frame (K13).
@@ -65,6 +73,11 @@ const STATIONS = [
   ["O", 1.72, 1.89, 0.2, 0.14, "secant"],
   ["P", -1.58, -2.4, -0.2, -0.16, "secant"],
 ];
+
+// Rest scale the figure holds through the B read; the station band books 70.3 % of frame
+// height at the hold (space.md · Slot 12), and the probe's own geometry reads slightly
+// short at zoom 1, so the rest sits a hair over 1.
+const REST_SCALE = 1.05;
 
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
 const smooth = (p) => {
@@ -131,7 +144,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
   const inkMat = new THREE.LineBasicMaterial({
     color: PALETTE.wire,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.85,
   });
   const dotMat = new THREE.MeshBasicMaterial({ color: PALETTE.dust });
 
@@ -174,7 +187,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
       color: PALETTE.smoke,
       size: 0.055,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.35,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     }),
@@ -183,7 +196,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
   object.add(stars);
 
   const stations = [];
-  const dotGeo = new THREE.CircleGeometry(0.075, 20);
+  const dotGeo = new THREE.CircleGeometry(0.06, 20);
   for (const [letter, x, y, dx, dy, parent] of STATIONS) {
     const dot = new THREE.Mesh(dotGeo, dotMat);
     dot.position.set(x, y, 0.04);
@@ -199,7 +212,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
       }),
     );
     label.position.set(x + dx, y + dy, 0.06);
-    label.scale.setScalar(0.55);
+    label.scale.setScalar(0.46);
     label.visible = false;
     figure.add(label);
 
@@ -217,12 +230,12 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     new THREE.SpriteMaterial({
       map: glowTexture(THREE, PALETTE.ember),
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.6,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     }),
   );
-  headGlow.scale.setScalar(0.85);
+  headGlow.scale.setScalar(0.7);
   head.add(headDot, headGlow);
   const first = STATIONS[0];
   head.position.set(first[1], first[2], 0.08);
@@ -261,22 +274,22 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
       st.dot.visible = dotP > 0;
       st.dot.scale.setScalar(0.5 + 0.5 * dotP);
       st.label.visible = labelP > 0;
-      st.label.material.opacity = labelP;
+      st.label.material.opacity = 0.85 * labelP;
     }
 
     // Entrance settle (beat A): the figure knocks in from a hair large, then rests at
     // the station framing. Exit (beat C): the figure enlarges and flies up-left; the
     // stars do not follow. No roll, no slide across the labels (camera.md · Slot 12).
     if (beat === "A") {
-      const q = smooth(t / 0.5333);
-      figure.scale.setScalar(1.05 - 0.05 * q);
+      const q = smooth(t / A_END);
+      figure.scale.setScalar(REST_SCALE + 0.05 * (1 - q));
       figure.position.set(0, 0, 0);
     } else if (beat === "C") {
-      const q = smooth((t - 2.8667) / (3.3 - 2.8667));
-      figure.scale.setScalar(1 + 0.45 * q);
-      figure.position.set(-1.9 * q, 1.8 * q, 0);
+      const q = smooth((t - C_START) / (C_END - C_START));
+      figure.scale.setScalar(REST_SCALE * (1 + 0.15 * q));
+      figure.position.set(-0.6 * q, 0, 0);
     } else {
-      figure.scale.setScalar(1);
+      figure.scale.setScalar(REST_SCALE);
       figure.position.set(0, 0, 0);
     }
   }

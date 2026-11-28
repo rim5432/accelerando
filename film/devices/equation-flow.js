@@ -253,6 +253,9 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
   headGlow.scale.set(0.9, 0.9, 1);
   head.add(headDot, headGlow);
   head.position.set(0.05, 1.5, 0.05);
+  // The mount contract (film/layers/world.html): `park` docks the head on the line's stand-in
+  // dot; the four-state field names no sharp point and stands upright, so `flat` is false.
+  const park = new THREE.Vector3(0.05, 1.5, 0.05);
   overlay.add(head);
 
   // ── The orb: condensed glowing core, then the white-out ─────────────────────────────────
@@ -505,5 +508,18 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
       "The proof-complete line, the Lean / No-goals readout, the model labels and the day reel wait for stage 1's strings at the mount (C24); none are faked in this probe.",
   };
 
-  return { object, overlay, cloud, orb, head, play, render, count, facts };
+  return {
+    object,
+    overlay,
+    cloud,
+    orb,
+    head,
+    park,
+    play,
+    render,
+    count,
+    facts,
+    sharp: null,
+    flat: false,
+  };
 }

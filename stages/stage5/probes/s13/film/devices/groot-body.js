@@ -17,8 +17,11 @@ import { PALETTE, rgba } from "/film/systems/tokens.js";
 const VOXEL = 0.24; // voxel pitch, station units (centre-to-centre spacing)
 const CUBE = VOXEL * 1.04; // cube side: 4 % over pitch so shared faces meet and close the shell
 const SETTLE = 0.26; // seconds a part takes to seat after its join step
-const T_EXIT = 4.9; // probe-local seconds the parts begin to become spheres
-const MORPH = 0.55; // seconds the body voxels contract and the spheres grow
+// C27 re-anchor: the exit schedule was authored for the old 165 f / 5.500 s window and is scaled
+// ×160/165 = 0.969697 onto the 160 f / 5.3333 s window so the leave still sits on the same
+// morph fraction as the old window's t 5.2 frame. Phase re-time only — no exposure lift.
+const T_EXIT = 4.7515; // probe-local seconds the parts begin to become spheres
+const MORPH = 0.5333; // seconds the body voxels contract and the spheres grow
 const FOG_NEAR = 26;
 const FOG_FAR = 110;
 

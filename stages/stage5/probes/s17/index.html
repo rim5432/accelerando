@@ -143,6 +143,10 @@
       // Turn the disc so the pond (facts: centre z = +7) faces the far side; the hold reads the
       // near cliff / canopy band, not the water. Stand-in bearing, paid at the mount (C23).
       island.object.rotation.y = Math.PI;
+      // Group-level transform only: the device profile, voxels and tokens are untouched. The
+      // footprint keeps sx/sz 0.92; sy 0.80 squashes the band vertically without cutting the
+      // canopy mat out of frame (probe framing stand-in, C23/C24).
+      island.object.scale.set(0.92, 0.8, 0.92);
       scene.add(island.object);
       window.__islandFacts = island.facts;
 

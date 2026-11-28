@@ -375,7 +375,14 @@ export function buildIsland(THREE) {
   mesh.instanceColor.needsUpdate = true;
   mesh.frustumCulled = false;
 
-  return { object: mesh, count, byToken, facts };
+  // The mount contract (film/layers/world.html): `park` is the disc centre the top-down reveal
+  // aims at (facts.disc.center); the world stands whole and carries no time verb, so `play` is a
+  // no-op. It is a tabletop terrain — ground in the local x-z plane, rise along +y — so `flat`
+  // follows the board precedent; it names no sharp point.
+  const park = new THREE.Vector3();
+  const play = () => {};
+
+  return { object: mesh, park, play, sharp: null, flat: true, count, byToken, facts };
 }
 
 function round2(n) {

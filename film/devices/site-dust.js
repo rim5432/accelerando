@@ -391,5 +391,19 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
       "Small ember core + narrow beamPink halo at the ring centre, distance-compensated; the beam's real head waits for the mount (C24).",
   };
 
-  return { object, points, glow: headGroup, play, render, count, facts };
+  // The mount contract (film/layers/world.html): `park` docks the head at the ring's centre;
+  // `glow` stays for the probe, which reads the stand-in head group directly. The field names no
+  // sharp point and is a suspended cloud over void, not a tabletop, so `flat` is false.
+  return {
+    object,
+    points,
+    glow: headGroup,
+    park: headAnchor,
+    play,
+    render,
+    count,
+    facts,
+    sharp: null,
+    flat: false,
+  };
 }

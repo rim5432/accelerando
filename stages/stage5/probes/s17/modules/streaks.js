@@ -16,8 +16,9 @@ import { PALETTE } from "/film/systems/tokens.js";
 const SEED = 2048;
 const COUNT = 240;
 // The lower band carries the blurred terrain pass (camera.md · Slot 17: "blurred pass through
-// terrain at 64.6"); the rest are the open void's passing streaks.
-const TERRAIN_BAND = { y0: -6.0, y1: -1.5, count: 80 };
+// terrain at 64.6"); the rest are the open void's passing streaks. Both slots sit in the upper void
+// above the terrain line; the band itself carries no additive lines (probe stand-in, C24).
+const TERRAIN_BAND = { y0: 1.0, y1: 3.0, count: 80 };
 
 const TOKENS = ["wire", "strand", "smoke"];
 
@@ -60,9 +61,11 @@ export function makeStreaks(THREE) {
     const angle = rng() * Math.PI * 2;
     const radius = 2.5 + rng() * 8.5;
     const cx = Math.cos(angle) * radius;
+    // All air lines stay in the upper void above the terrain line; the upper void reads dark and
+    // the streaks only faint (probe stand-in, C24).
     const cy = inBand
       ? TERRAIN_BAND.y0 + rng() * (TERRAIN_BAND.y1 - TERRAIN_BAND.y0)
-      : (rng() - 0.5) * 12;
+      : 3.0 + rng() * 3.5;
     const cz = -1.5 - rng() * 5.5;
     // Direction: mostly tangent to the centre, jittered; the terrain band reads more horizontal.
     const dirBase = inBand ? 0 : angle + Math.PI / 2;
@@ -101,7 +104,7 @@ export function makeStreaks(THREE) {
   const material = new THREE.LineBasicMaterial({
     vertexColors: true,
     transparent: true,
-    opacity: 0.5,
+    opacity: 0.28,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });

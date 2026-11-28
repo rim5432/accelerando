@@ -147,6 +147,11 @@
       });
 
       function renderAt(t) {
+        // Seek contract: the gather pass overrides the clear colour for its own seen target and
+        // does not restore it. Reset the bound target and the null-canvas clear before every
+        // frame, so a seek that lands after a gather beat never inherits that black/alpha-0 clear.
+        renderer.setRenderTarget(null);
+        renderer.setClearColor(PALETTE.void, 1);
         // The single writer of the camera transform: the closed-form path (./path.js).
         const pose = path.poseAt(t);
         const samples = pose.beat === "B" ? 1 : 4;

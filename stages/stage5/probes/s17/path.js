@@ -67,41 +67,46 @@ const rollSigns = [1, -1, 1];
 // smear); K4 sunk below the frame for the black hold (f1942 → f1944). The film rig's station
 // frame does not apply to this probe; these bearings are stand-ins paid at the mount (C23).
 const worldUp = new THREE.Vector3(0, 1, 0);
+// Group scale applied in the index (island.object.scale): a probe-side group transform, the device
+// profile and token counts untouched. K3 holds an elevated oblique so the canopy mat fills the band
+// rather than the loam cone underside; the vertical squash is split from the footprint scale in the
+// index. K4 sinks the world out through B. The hold aim stays near the origin so the head parks
+// screen-centre. Bearings/distance/height remain stand-ins paid at the mount (C23).
 const keys = [
   {
-    P: new THREE.Vector3(0, 26.0, 0),
+    P: new THREE.Vector3(0, 30.0, 0),
     T: new THREE.Vector3(0, 0, 0),
     U: new THREE.Vector3(0, 0, 1),
     zoom: 0.5,
     islandY: 0,
   },
   {
-    P: new THREE.Vector3(0, 17.0, 9.0),
+    P: new THREE.Vector3(0, 16.0, 12.0),
     T: new THREE.Vector3(0, 1.0, 0),
     U: worldUp.clone(),
-    zoom: 0.62,
+    zoom: 0.55,
     islandY: 0,
   },
   {
-    P: new THREE.Vector3(0, 13.0, 15.0),
+    P: new THREE.Vector3(0, 11.0, 18.0),
     T: new THREE.Vector3(0, 0.0, 0),
     U: worldUp.clone(),
-    zoom: 0.68,
+    zoom: 0.58,
     islandY: 0,
   },
   {
-    P: new THREE.Vector3(0, 16.0, 24.0),
-    T: new THREE.Vector3(0, -2.0, 0),
+    P: new THREE.Vector3(0, 14.0, 18.0),
+    T: new THREE.Vector3(0, 0.0, 0),
     U: worldUp.clone(),
-    zoom: 0.7,
-    islandY: 0,
+    zoom: 0.58,
+    islandY: -4.0,
   },
   {
-    P: new THREE.Vector3(0, 16.0, 24.0),
-    T: new THREE.Vector3(0, -2.0, 0),
+    P: new THREE.Vector3(0, 14.0, 18.0),
+    T: new THREE.Vector3(0, 0.0, 0),
     U: worldUp.clone(),
-    zoom: 0.7,
-    islandY: -10.0,
+    zoom: 0.58,
+    islandY: -20.0,
   },
 ];
 

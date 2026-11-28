@@ -236,8 +236,14 @@ function glowSprite(THREE) {
   return new THREE.Sprite(material);
 }
 
-export function makeGrootBody(THREE, seed = 13013) {
-  const plan = planBody(seed);
+// The mount contract (film/layers/world.html) reads `{ object, park, play, sharp, flat }`:
+// `park` docks the head, `play(since)` poses the hold. The body names no sharp point and stands
+// upright, so `sharp` is null (focus falls back to the rest) and `flat` is false.
+// Signature stays compatible with the probe's `makeGrootBody(THREE)`: a bare number in the second
+// slot is the legacy seed; an options object carries an optional seed third.
+export function makeGrootBody(THREE, options = {}, seed) {
+  const bodySeed = typeof options === "number" ? options : (seed ?? 13013);
+  const plan = planBody(bodySeed);
   const group = new THREE.Group();
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
@@ -362,5 +368,5 @@ export function makeGrootBody(THREE, seed = 13013) {
     park: [park.x, park.y, park.z],
   };
 
-  return { object: group, facts, play };
+  return { object: group, park, play, sharp: null, flat: false, facts };
 }

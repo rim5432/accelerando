@@ -249,6 +249,22 @@ Read the picture first, the numbers second. Each entry below is what the anchor 
 - Green / white / black shares are a directional proxy over the JPEG tiles (green `G > R+12` and `G > B+12` and `G > 40`; white all channels > 200; black luma < 40), not a design measurement. They are used only where the question is "is this material present at all", as in s16 and s17.
 - Reference-side platform watermark (top-left, on every reference still and tile) is carried as one row per half and excluded from every other axis.
 
+## Render pass · 2026-11-28
+
+The tables above are the opening readback (pre-re-anchor, pre-`C27`); they are kept as history and not rewritten. This pass re-shot every slot against its reference, and the per-phase numbers below are the current ours-side values. Where they disagree with a row above, **this date wins**; the full per-phase sets (arrive / hold / leave / tail plus the element counts, centroids and proxy shares) sit in [`after/s11.md`](after/s11.md) … [`after/s18.md`](after/s18.md), which are the records of this pass.
+
+| Slot | Current ours (hold unless named) | Reference | Label |
+|---|---|---|---|
+| 11 | 89.0 × 74.4 / mean 15.5 / lit 4.80 % | f1116 90.2 × 72.8 / lum 10.4 | hold within noise; leave 69.3 × 33.2 vs 98.8 × 72.7 stays `C24` canopy side fan / `C23` exit pose |
+| 12 | 79.2 × 70.3 / mean 10.5 / lit 1.26 % · leave 80.4 × 77.0 | f1347 74.4 × 70.3 / lum 6.2 · f1401 92.7 × 70.3 | hold extent closed; leave width −12.3 pp owed to `C24` world scale |
+| 13 | 42.5 × 50.1 / mean 29.7 / lit 15.70 % · leave 39.4 × 49.5 / mean 38.5 / lit 16.05 % | f1584 41.2 × 51.6 · f1626 77.5 × 65.4 | the −6.04 pp leave deficit was the `C27` phase offset and is closed (−0.17 pp residual); band width stays `C24` / `C23` |
+| 14 | 92.5 × 64.8 / mean 21.0 / lit 15.04 % · arrive 100.0 × 51.7 · tail 100.0 × 66.6 | f1686 64.6 × 74.6 / lum 21.7 · f1656 49.6 × 62.8 · f1710 99.8 × 74.6 / 83.4 | mean −0.7 (closed); width and tail lum are stand-ins — the reference tail is a dusk sky, ours void is `C13` by design |
+| 15 | mean 182.7 / median 180.3 / lit 99.26 % · arrive 152.7 / leave 81.0 · white > 245 = 326 px (0.016 %) | f1845 mean 182.8 · f1724 103.2 · f1896 166.5 | mean −0.1; `K6` refuses the washed-white hold; `K5` check 40/40 |
+| 16 | not re-shot this pass | f1899 green 75.9 · f1904 mean 206.3 / lit 81.29 % | prior readings stand (no source change) |
+| 17 | band 100.0 × 72.1 / green 35.1 / median 128.3 · g02 dip 99.94 % | f1940 100.0 × 54.5 / green 45.9 / median 69.0 | green recovered from the v8 regression to 35.1 (gate 35); band and brightness ride `C23` / `C24` |
+| 18 | equation 86.2 × 11.7 · cloud 91.8 × 49.1 · orb 50.8 × 28.9 · burst 100.0 × 77.0 · terrain 97.7 × 54.1 | f1955 89.4 × 65.5 · f2150 97.5 × 67.0 · f2195 70.0 × 52.1 · f2300 99.8 × 74.6 | four-state grammar by design (`C18`); cloud/orb widths ride `C24` |
+
+Two record points from this pass: the s18 frames SHA-match the earlier v2 set byte for byte (the probe is deterministic), and the s15 / s18 after sheets now in `runtime/snapshots/` carry the reference-ours pairing that the opening sheets had only as prose.
 ## 记录错误
 
 Recorded here, not silently fixed in the pages they point at — except the two this stage owns (`C26`/`C27` · L30/L31), and the plan `Status` swap in item 4.
