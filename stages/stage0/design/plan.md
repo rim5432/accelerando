@@ -1,9 +1,11 @@
 # Stage 0 · Tech init — the stack, proven
 
-> Open.
+> Open — the plan stays open; the stack's build is finished, and the tools are the one scope in
+> hand ([`policy.md`](policy.md) · P2).
 
 > **The one question.** Can this stack do it, and at what cost?
 
+Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). The ground's aesthetic: [`aesthetic.md`](aesthetic.md).
 Results: [`log.md`](../runtime/log.md). A line is finished
@@ -14,8 +16,15 @@ line is where its state is read. Each line is worked as
 
 ## Its object
 
-The object of this stage is not the film. It is what the film will be rendered through: the
-toolchain, a render path for each layer, and the engineering skeleton. No scene is built.
+The object of this stage is not the film. It is the project's environment: the machine's shell,
+the tools that build and guard the tree, and what the film will be rendered through — the toolchain,
+a render path for each layer, and the engineering skeleton. No scene is built.
+
+This is the one stage whose object outlives its build — the environment is initialised here and kept
+here. A shell that stops working, a check that stops being true, a tool no agent can find: that is
+this stage's again, and its policy keeps [`../../../tools`](../../../tools) open for it
+([`policy.md`](policy.md) · P2). A later stage that needs a tool for the whole tree asks here;
+a script that builds one node's content stays in that node's stage.
 
 ## Done means
 
@@ -59,7 +68,9 @@ the constraint each one moves.
 
 The sections stand in the order they are run
 ([`choices.md`](choices.md) · C24): the measurements the design waits on come before the layers that
-only cost. The numbers are the tasks' IDs and do not run in order; the records cite them.
+only cost. The numbers are the tasks' IDs and do not run in order; the records cite them. The last
+three are standing: they open with P2 and do not close, and their **Status** names the rows that have
+run, not an end.
 
 ### T1 · Toolchain — the CLI, the browser and ffmpeg; each command run once
 
@@ -358,3 +369,35 @@ Follows `/hyperframes-core`, `/media-use` and `/hyperframes-registry`.
   [`rationale.md`](rationale.md).
 - **T9.2** What stage 0 found that stage 1 must decide, or may not promise, added to
   [its plan](../../stage1/design/plan.md) under *What it decides*.
+
+### T15 · The map — one row a tool, and the citations moved with it
+
+**Status.** Standing — open since P2. Rows so far: L60 (the map's first pass).
+
+- **T15.1** A tool lands: a row in [`tools/README.md`](../../../tools/README.md) — what it does, the
+  command that runs it, what reads it — and the place that cites it, in the same change.
+- **T15.2** A tool is corrected or retired: its row and every citation move with it; a retired
+  tool's row goes with the file.
+- **T15.3** The map stays one page: one row a line; a tool that needs a paragraph is two tools or a
+  guide.
+
+### T16 · The checks — the rules the records rest on
+
+**Status.** Standing — open since P2. Rows so far: L63 (the `Reason` rule), L64 (the period rule).
+
+- **T16.1** [`stage_check.py`](../../../tools/stage_check.py) reads every form the records use —
+  `K`, `C`, `L`, `R`, the `Answers` cell, the policy's `Reason`, the `P` a status names — and a rule
+  lands with its first run on the tree.
+- **T16.2** A finding on an open stage is paid or recorded the day it appears; a finding on a closed
+  stage is read at its gate, not fixed here.
+- **T16.3** [`docs_links.py`](../../../tools/docs_links.py) resolves every relative link and
+  backticked path; a change that adds references does not raise the unresolved count.
+
+### T17 · The runs — a tool changed is a tool run
+
+**Status.** Standing — open since P2. Rows so far: L53 (the table fitted on the design's rows).
+
+- **T17.1** A tool that is changed is run once after the change, and its row says what it answered;
+  a tool whose run is not cheap is run on the smallest input that shows the change.
+- **T17.2** What a tool writes is its file's owner's: the clock's table is `film/timing.js`, stage
+  2's; a regeneration lands there, and this stage keeps the generator.

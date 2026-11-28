@@ -11,11 +11,14 @@ The records it reads:
   K<n>  a constraint   stages/stageN/design/constraints.md
   C<n>  a choice       stages/stageN/design/choices.md   (kind: choice, change, debt, system)
   L<n>  a result       stages/stageN/runtime/log.md
+  R<n>  a reason       stages/stageN/design/rationale.md  (its Answers cell names the K and C it explains)
 A row written `stage0/K3` is stage0's, and is read there.
 
 On the records themselves:
   S  a stage's five documents exist
-  P  every K and every C has a row in rationale.md; no rationale row is orphaned; no ID repeats
+  P  every K and every C is answered by a rationale row — by an `R<n>`'s Answers cell, or, in the
+     earlier form, by a row keyed with the row it answers; no Answers ref is orphaned; every reason
+     a policy line cites exists; every status names a period the sheet defines; no ID repeats
   N  a row of kind `change` names a K that exists
   T  every file under runtime/ but log.md is named in log.md: a run that left something is traced
 On a change, the pending one or one commit:
@@ -39,7 +42,7 @@ from pathlib import Path
 
 DOCS = ("design/plan.md", "design/constraints.md", "design/choices.md",
         "design/rationale.md", "runtime/log.md")
-ROW = re.compile(r"^\|\s*(?:(stage\d+)/)?([KCL])(\d+)\s*\|")
+ROW = re.compile(r"^\|\s*(?:(stage\d+)/)?([KCLR])(\d+)\s*\|")
 REF = re.compile(r"(?:(stage\d+)/)?K(\d+)")
 
 findings = []
@@ -128,13 +131,49 @@ def check_records(root):
                     if len(hits) > 1:
                         note(stage.name, "P", f"{name}: {id_} appears on lines " + ", ".join(str(n) for n, _ in hits))
         own = r.get(None, {})
+        keys = set(k.get(None, {})) | set(c.get(None, {}))
+        answered = {}  # K/C id -> the rationale row that answers it
+        for id_, hits in own.items():
+            for n, cells in hits:
+                if id_.startswith("R"):
+                    refs = re.findall(r"[KC]\d+", cells[1]) if len(cells) > 1 else []
+                    if not refs:
+                        note(stage.name, "P", f"rationale.md, line {n}: {id_} answers nothing")
+                    for ref in refs:
+                        if ref not in keys:
+                            note(stage.name, "P", f"rationale.md, line {n}: {id_} answers {ref}, which no row has")
+                        answered.setdefault(ref, id_)
+                elif id_ in keys:  # the earlier form: the row's key is the row it answers
+                    answered.setdefault(id_, id_)
+                else:
+                    note(stage.name, "P", f"rationale.md: {id_} matches no constraint and no choice")
+        sheet = stage / "design" / "policy.md"
+        text = sheet.read_text(encoding="utf-8") if sheet.is_file() else ""
+        periods = {int(n) for n in re.findall(r"\*\*P(\d+) ·", text)}
+        if periods:
+            in_line = False
+            for n, line in enumerate(text.splitlines(), 1):
+                if line.startswith("## "):
+                    in_line = line.strip() == "## The line"
+                    continue
+                if not in_line or not line.startswith("| "):
+                    continue
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                if len(cells) < 6 or cells[0] == "Scope" or all(c in "-: " for c in cells[0]):
+                    continue
+                m = re.search(r"P(\d+)", cells[1])
+                if not m:
+                    note(stage.name, "P", f"policy.md, line {n}: the status names no period")
+                elif int(m.group(1)) not in periods:
+                    note(stage.name, "P", f"policy.md, line {n}: the status names P{m.group(1)}, which the sheet does not define")
+        for n, line in enumerate(text.splitlines(), 1):
+            m = re.match(r"^\|.*\|\s*(R\d+)\s*\|\s*$", line)
+            if m and m.group(1) not in own:
+                note(stage.name, "P", f"policy.md, line {n}: {m.group(1)} is not a reason in rationale.md")
         for name, table in (("constraints.md", k), ("choices.md", c)):
             for id_ in table.get(None, {}):
-                if id_ not in own:
+                if id_ not in answered:
                     note(stage.name, "P", f"{name}: {id_} has no row in rationale.md")
-        for id_ in own:
-            if id_ not in k.get(None, {}) and id_ not in c.get(None, {}):
-                note(stage.name, "P", f"rationale.md: {id_} matches no constraint and no choice")
         for id_, hits in c.get(None, {}).items():
             for n, cells in hits:
                 if len(cells) > 2 and cells[2].lower() == "change":

@@ -16,7 +16,7 @@ where a copy and its owner disagree, the owner wins and the copy is corrected.
 
 | The fact | The owner — the decision | The execution copy |
 |---|---|---|
-| What the stack can do, and what a frame costs | [`stages/stage0/design/`](stages/stage0/design/) · K1–K18, L43–L45 | — |
+| What the stack can do, and what a frame costs | [`stages/stage0/design/`](stages/stage0/design/) · K1–K20, L43–L44 | — |
 | What the film is, and for whom | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C38 | [`BRIEF.md`](BRIEF.md) |
 | The 22 nodes: date, window, claim, device, verb, camera, joins, source | [`stage1/design/choices.md`](stages/stage1/design/choices.md) · C6–C28 | [`STORYBOARD.md`](STORYBOARD.md), one block a node |
 | The clock: curve, density, grid, windows, residual | [`stages/stage2/design/choices.md`](stages/stage2/design/choices.md) · C10 (the law, which moves [`stage1`](stages/stage1/design/choices.md) · C29) | [`tools/clock/generate.py`](tools/clock/generate.py) · `CLOCK`; `STORYBOARD.md`, front matter |
@@ -28,8 +28,8 @@ where a copy and its owner disagree, the owner wins and the copy is corrected.
 
 ## The build
 
-Eleven stages: 0 the stack, 1 the design, 2 the slice, 3–5 the three acts, 6 the frame, 7 the
-seams, 8 polish, 9 sound, 10 lock. The slice is the pilot — slots 2–3 at final quality — and it
+Eleven stages: 0 the environment — the stack and its tools, 1 the design, 2 the slice, 3–5 the
+three acts, 6 the frame, 7 the seams, 8 polish, 9 sound, 10 lock. The slice is the pilot — slots 2–3 at final quality — and it
 sets the bar every later node is held to. The 22 slots fall into ten batches, cut where the stack
 changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; this page is the map.
 
@@ -49,8 +49,10 @@ changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; th
   runs produced),
   `snapshots/`, `probes/` and the scripts that take a run. Nothing there ships; a composition
   there is a probe.
-- `tools/` — what builds and guards: the environment helpers, `stage_check.py`, and `clock/`, the
-  table's generator and its two checks.
+- `tools/` — what builds and guards the tree: the environment helpers, the records check, the link
+  check and the clock's generator and its checks, each mapped in
+  [`tools/README.md`](tools/README.md) with its command and its readers. Stage 0's policy keeps it
+  ([`stages/stage0/design/policy.md`](stages/stage0/design/policy.md) · P2).
 
 ## Working on it
 
@@ -76,8 +78,10 @@ every join. Acceptance looks at the same cuts, seams included.
   twenty-two rows have been run on its table (T7.7). Its scaffold preview ran and answered over
   HTTP (L55), and the gate's index of artifacts is assembled
   ([`stages/stage0/runtime/gate-index.md`](stages/stage0/runtime/gate-index.md)); the gate is the
-  package, not a sign-off. The film itself moved on 2026-11-26: its root mounts stage 2's
-  compositions and reads the table the generator writes.
+  package, not a sign-off. Its policy is new
+  ([`stages/stage0/design/policy.md`](stages/stage0/design/policy.md) · P2): the stack is sealed,
+  and the tools are the one scope in hand. The film itself moved on 2026-11-26: its root mounts
+  stage 2's compositions and reads the table the generator writes.
 - Stage 1: open; its design and deliverables are in — `BRIEF.md`, `STORYBOARD.md`, `frame.md`, the
   roadmap, and the plans of stages 2–6; the gate package is prepared
   ([`stages/stage1/runtime/gate-index.md`](stages/stage1/runtime/gate-index.md)), and the one-line

@@ -43,11 +43,15 @@ What the order was cut by. Three things in the film decided it
 | [9 · Sound](stage9/design/plan.md) | Does every change have a sound? | Audio post-production, on a locked picture | all |
 | [10 · Lock and delivery](stage10/design/plan.md) | Is every line right? | Picture lock, the screening, QC and delivery | all |
 
+Stage 0 is the one stage whose object outlives its build: what it leaves is the project's
+environment — the shell, the tools, the checks — and its policy keeps it open
+([`stage0/design/policy.md`](stage0/design/policy.md) · P2).
+
 **Why a slice.** The systems serve every scene and are judged across the film; a node is judged in
 its window. Built together into the first act, neither can be judged on its own, and the quality
 every later node is held to is not seen until many nodes exist. Apart, the slice makes that bar
 visible before any other node is built
-([`stage0/design/rationale.md`](stage0/design/rationale.md) · C11).
+([`stage0/design/rationale.md`](stage0/design/rationale.md) · R21).
 
 **Why a polish.** A pass that asks *where is it still weak* is open, and a gate that asks *is every
 line right* is closed. One is run after the other, the closed one last.
@@ -227,9 +231,10 @@ written but not yet read by a build.
 A stage may also carry a policy sheet, `design/policy.md`, where a period is worth labelling. It is
 not a page and not a constraint: it compresses an open plan, gives each scope a status — sealed,
 open, frozen or out — and ties it to a `Plan` task range. It is entered from the plan header,
-admitted by a `system` row; no `K` row binds it. Only stages 1–3 carry one today.
+admitted by a `system` row; no `K` row binds it. Only stages 0–3 carry one today.
 
-A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`.
+A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`, or
+`stages/stage0/design/rationale.md · R1`.
 
 Terms are defined once in [`glossary.md`](glossary.md): line, task, stage, gate, lane, mark,
 receipt, package, hands on, payer. A document uses them in that sense and does not redefine them.

@@ -61,9 +61,11 @@ is not building carries its pages written, not yet read by a build.
 
 **Its policy sheet** — `design/policy.md`, where the stage carries one. It is neither a record nor
 a page: it explains nothing, it compresses an open plan for a period, and it gives each scope a
-status — sealed, open, frozen or out — with a `Plan` task range and the `C`/`K` rows that decide.
+status — sealed, open, frozen or out — stamped with the period that set it (`P1`), with a `Plan`
+task range, the `C`/`K` rows that decide and the `R` that argues it. Under the line it judges the
+stage, one paragraph a period.
 It is entered from the plan header and admitted by a `system` row; no `K` row binds it. Read it
-before the plan. Only stages 1–3 carry one today.
+before the plan. Only stages 0–3 carry one today.
 
 A stage says what is built, when and under which constraints; a guide says how to do one kind of
 task. A task in a content stage's plan names the guide it follows. The stage records are answerable

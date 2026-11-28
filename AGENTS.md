@@ -60,7 +60,7 @@ file names. The reference's own on-screen strings are quoted data.
 | [`film/`](film/) | The film itself: what the root mounts and what ships — `layers/` (the five compositions), `systems/` (the modules a layer draws from), `devices/` (one module to a node), `timing.js` (the one table), `audio/` — the soundtrack's Csound orchestra now, the bed once it is real. A path the film ships through never carries a stage number. |
 | [`stages/`](stages/roadmap.md) | The build's record: one folder per stage, holding its plan, its constraints, its choices and debts, their rationale, its log, its probes and the scripts that take a run — and, where it carries one, `design/policy.md`, the period's line. Its `design/` may also carry the object pages — `space.md` (the set), `camera.md` (the camera over it) and `evidence.md` (the ledger against the original, one row per node) — and `aesthetic.md` (the expression reading) and `content.md` (the content register): design pages that decide nothing — the records still hold the decisions, the bindings and the reasons, and no page carries another's. Nothing under `stages/` ships: a composition there is a probe, kept as evidence and never promoted. |
 | `index.html`, `meta.json`, `assets/` | The root composition, which mounts `film/` in the stack's order; the project's metadata; the media the film and its probes use. `compositions/` is the registry's block path and stays empty unless a block is installed. |
-| `tools/` | What builds and guards, not what a stage owns: the environment helpers, `stage_check.py`, and `clock/` — the table's generator and its two checks. |
+| `tools/` | The project's tools, and Stage 0's to keep — not a film stage's: the environment helpers, the records check, the link check and the clock's generator and its checks, each mapped in `tools/README.md` with its command and its readers. Stage 0 is the project's environment, and its policy keeps this folder open ([`stages/stage0/design/policy.md`](stages/stage0/design/policy.md) · P2). A script that builds one node's content lives in that node's stage, not here. |
 | `eslint.config.js`, `stylelint.config.js`, `.prettierrc.json` | How the code is checked and laid out. `npm run lint` runs them. |
 
 **The film's tree, and the stages'.** Two trees, and each thing has one home: `film/` is what the
@@ -113,10 +113,13 @@ committed. Nothing is frozen but a policy line, and a change is recorded; `pytho
 tools/stage_check.py` says whether the pending change carries its records.
 
 **Policy.** A `design/policy.md` is a policy sheet, not a page and not a constraint: it explains
-nothing, it compresses an open plan for a period, and it points to the rows that decide. It owns
+nothing of its own, it compresses an open plan for a period, it points to the rows that decide,
+and on the line it cites the `R` row that argues each status. It owns
 the macro line — what is sealed, open, frozen or out — and the `Plan` admission that ties each
 scope to a task range. It is entered from the plan header, admitted by a `system` row; no `K` row
-binds it. It is read before the plan. Only stages 1–3 carry one today; a stage without
+binds it. A status names the period that set it, a move is written `P3 ← P1` with its reasons
+chained, and `## Standing` records what the sheet judged the stage worth in that period. It is read
+before the plan. Only stages 0–3 carry one today; a stage without
 one keeps the older *Open* / *Not open* plan line until it has a period worth labelling.
 
 **Two kinds of task.** *What does the original do?* is reference work. It is answered from the
