@@ -35,8 +35,10 @@ what decides it.
 A row's status is the period it was last set or moved in, and nothing else: nothing here closes and
 nothing reopens. The stage and its plan are open, so a row whose status is the current period is the
 one still moving, and every other row stands as the period it names left it. A later period that
-moves a row writes the move as `P3 ← P2` and adds its reason to the chain — `R106 → R110` — so the
-row belongs to both periods and neither link is dropped.
+moves a row opens as its own row in `choices.md`, writes the move as `P3 ← P2`, and adds its reason
+to the chain — `R106 → R110` — so the row belongs to both periods and neither link is dropped. The
+move is a `C`; its why is an `R`; and the `R` cites the `L` rows the move rests on — the results,
+cited and not restated.
 
 Seven scopes stand as P1 left them; the tools' row is P2's and still moving; the film's is not
 this stage's. What separates them is not the period but use: what a later reader may take from them,
