@@ -262,8 +262,12 @@
             // carry their own entrances and exits inside `play`; the mount batch's rows are gated here
             // instead, so a slot cannot inherit its neighbour's world — before this gate, the s15 island
             // and the s14 cloud stood in s16's paper, s17's black and s18's field (stage5 · mount).
-            if (SLOT_GATED.has(node.id)) object.visible = frame >= node.f0 && frame < node.f1;
-            if (!object.visible) continue;
+            // The gate is the mount's own rows': a device of the act's earlier slots hides and shows
+            // itself in its play, and one that was hidden at its making must still be played.
+            if (SLOT_GATED.has(node.id)) {
+              object.visible = frame >= node.f0 && frame < node.f1;
+              if (!object.visible) continue;
+            }
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;

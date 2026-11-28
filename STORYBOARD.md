@@ -181,7 +181,7 @@ weight, and once every word asks every pair's arc is held, so the shell is whole
 - claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
 - device: a hollow column of 84 fine lines, 460 px across where it lands and a third wider once it has risen, its open ring in white `paper`; 23 faint rings stack down it, each sooner than the last; the head climbs from the ring to the top of the picture; rain
 - verb: scale
-- camera: arrive f608–624, eased in and out; climb f636–652 head 1067 px, head x 70 px, kick; fall f700–716 head 0 px, head x 0 px; aim x -80, y 235
+- camera: arrive f608–624, eased in and out; climb f636–652 head 1067 px, head x 168 px, kick; fall f700–716 head 0 px, head x 0 px; aim x -80, y 235
 - joins: arrives as Frame 6's dome is flung out of the bottom and the column rises in with the head; leaves as the column leans over the camera and drops, the head falls back to its park, and the frame holds rain until the panel's dash
 - source: Brown et al., arXiv:2005.14165, 28 May 2020 · https://arxiv.org/abs/2005.14165
 

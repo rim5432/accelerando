@@ -145,7 +145,16 @@ Read against the film's rules:
 **Built, 2026-11-28** ([`choices.md`](choices.md) · C40): the wafer stack is not in the film and
 the sentence is not a column of type. The picture is the reference's own proportion — a bright
 row of nodes across the frame's lower third and a woven cap over it, five times as wide as tall —
-read from the camera's edge, on a void cleared to its corners ([`choices.md`](choices.md) · C41).
+read from the camera's edge. **Built again the same day** ([`choices.md`](choices.md) · C46): on the
+person's word that node 6 was right but for the background stars, the void is thinned as a whole —
+a fifth of its stars, sparse and not dark, as the reference's field is — and the sentence's places
+are stars first: through the crossing the nodes and the row's dots hang as the sky's own, and as the
+camera settles they return — the nodes flying home, the first word first, the row's dust tightening
+into its line, the last of it whole two and a half frames into the hold, with the camera still. Once
+the arcs stand they draw the stars about them in —
+each a comet with a lit head, swallowed where it meets the arc with a two-frame flare — about 55 in
+flight from k48 to k96, until the air about the dome is spent: the attention runs on compute, and the
+compute is seen to be drawn out of the air.
 The words are ticks of 24 px under their nodes; the weave is every pair's arc, as bright as the
 model's weight; the query's one long-range link is still the only red.
 
@@ -235,6 +244,15 @@ The picture is the reference's pipe — a hollow shaft of fine lines, its open r
 a little to the right — and its head rides it: the shaft shoots up under the HUD while the head
 climbs to the top of the picture, the ring opens as the shaft tips over the camera, and it drops.
 The scale is in the shoot and in the rings gathering down the shaft; there is no plate to read.
+**Built again the same day** ([`choices.md`](choices.md) · C46): on the person's word — built by
+particles that return, and sleeved on the accelerating curve — the shaft's axis is the curve's
+tangent at the station, 8.97° to the right of the picture's up, where it had leaned 8° against the
+beam's line; the head's climb runs along it, so the beam's line goes up the shaft's middle to the
+head. The pipe is built as it stands: its crown drawn round as it rises in, a spark down each line
+from the ring with the line hot behind it, each ring traced round sooner than the last, and to every
+point a star returning from the air, a comet with a lit head, flaring as it is taken; the sparks'
+speed grows with their run and the cadence closes on a square root, so the build gathers speed with
+the film's clock.
 
 
 ## Slot 8 · ChatGPT · 2022

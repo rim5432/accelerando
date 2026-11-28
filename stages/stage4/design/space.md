@@ -16,7 +16,8 @@ station, read from the front.
 **Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.2; entered through · *Design pages* and
 *Staging and camera*.
 Admitted by [`choices.md`](choices.md) · C7; bound by [`constraints.md`](constraints.md) ·
-K12, K16; answered in [`rationale.md`](rationale.md) · C7, K12. Per slot: C10, C40 (6), C11, C42 (7),
+K12, K16, K22; answered in [`rationale.md`](rationale.md) · C7, K12, K22. Per slot: C10, C40, C46 (6),
+C11, C42, C46 (7),
 C12 (8), C13 (9), C14 (10).
 
 ## Stations
@@ -24,8 +25,8 @@ C12 (8), C13 (9), C14 (10).
 ### Slot 6 · Transformer, 2017 · built
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6; [`choices.md`](choices.md) · C10,
-  C23, C25, C40; [`constraints.md`](constraints.md) · K12, K16; [`rationale.md`](rationale.md) ·
-  C10, C23, C40. The set is C40's, on C23's attention; the wafer stack of C31–C36 is not in the film.
+  C23, C25, C40, C46; [`constraints.md`](constraints.md) · K12, K16; [`rationale.md`](rationale.md) ·
+  C10, C23, C40, C46. The set is C40's, on C23's attention, and what it is made of is C46's; the wafer stack of C31–C36 is not in the film.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a sentence of eleven
   words as a row of nodes on an oval lying on the world, the attention a real Transformer gives it
   drawn between them as arcs, and the arcs of every pair together a woven cap over the row. The
@@ -57,9 +58,11 @@ C12 (8), C13 (9), C14 (10).
   above, 100 px over the crown; void behind (stage 1 · The depth bands). Nothing sits between the
   words.
 - **Support · ground · void.** The assembly floats on void `#06070B`; no ground, no pedestal, no
-  cast shadow. The dust that condenses into the nodes is the void's own material, gathered out of
-  the air in front of the row ([`choices.md`](choices.md) · C25), and the sky about the dome is
-  cleared to the frame's corners ([`choices.md`](choices.md) · C41).
+  cast shadow. The sentence's places are the void's own material first — stars that hang in the air
+  above the row and return to their seats as the camera settles — and once the arcs stand they take
+  the stars about them, 390 of the 720, as the compute the read runs on
+  ([`choices.md`](choices.md) · C46). The sky about the dome is thinned as a whole, a fifth of its
+  stars, the corners alike ([`choices.md`](choices.md) · C46; C41's clearing withdrawn).
 - **Light.** The line-and-idea family: nodes and arcs in `wire` and `paper`, the query's long-range
   link in `core`, the head `core` against the void ([`frame.md`](../../../frame.md) · Palette,
   Light). No lit faces: the arcs are strokes.
@@ -67,8 +70,11 @@ C12 (8), C13 (9), C14 (10).
   ember arc ends, and rests there to the fling. The reference's head parks at (338, 1036) ours at
   f513 and glides right along its row to (825, 1314) by f556; ours parks.
 - **Entrance · exit.** Arrives under the crossing: the row comes down from above onto the head as
-  the head rises out of the window before's rain, the dust gathers onto the eleven places, each
-  word wiped out of its node behind the gather ([`choices.md`](choices.md) · C25, C39); leaves as
+  the head rises out of the window before's star rain, and the stars that are its places go home as
+  the camera settles and land once it is still — the row's dust tightening into its dotted line, the
+  nodes flying in, the first word first, the row whole two and a half frames into the hold — each word
+  wiped out of its node as its node fills
+  ([`choices.md`](choices.md) · C39, C46); leaves as
   the camera rises past the dome and looks down on it, and the next window's fling carries it out
   of the bottom ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6, joins).
 - **Rhymes.** The arcs against slot 9's radial rack streaks: both are the same record seen as
@@ -80,8 +86,8 @@ C12 (8), C13 (9), C14 (10).
 ### Slot 7 · GPT-3, 2020 · built
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
-  [`choices.md`](choices.md) · C11, C42; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · C11, C42.
+  [`choices.md`](choices.md) · C11, C42, C46; [`constraints.md`](constraints.md) · K12, K16, K22;
+  [`rationale.md`](rationale.md) · C11, C42, C46, K22.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a hollow column of
   fine lines with an open ring at its top — the reference's pipe — and the beam's head in the ring.
   The wafer stack of C32–C37 is not in the film ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
@@ -90,36 +96,43 @@ C12 (8), C13 (9), C14 (10).
 - **Geometry.** In the device's frame: x across the picture, y up it, z toward the camera, the
   origin at the head's park. Eighty-four fine lines run from the open ring down 2600 px, the half
   toward the camera the brighter; the shaft is 460 px across where it lands, ×1.30 once it has
-  risen, and its foot is ×1.35 its ring. Its axis stands 30 px right of the park and it leans 8° to
-  the right. Twenty-three faint rings sit 110 px apart down it, each lighting in its turn, each
+  risen, and its foot is ×1.35 its ring. Its axis is the curve's tangent at the station, through the
+  head's park, as the picture sees it — (0.1556, 0.9858) in the station's frame, 8.97° to the right of
+  the frame's up — so the column sleeves the curve and the beam's line runs up its middle; the curve
+  leaves that line by 4 px in 900 ([`choices.md`](choices.md) · C46; [`constraints.md`](constraints.md) ·
+  K22). Twenty-three faint rings sit 110 px apart down it, each traced round in its turn, each
   sooner than the last — the cadence closes on a square root ([`choices.md`](choices.md) · C37,
-  C42). Bright wire on black and nothing solid.
+  C42). The wall is woven: a spark runs down each line from the ring, its speed growing with its
+  run, and to 588 points of the column a star returns from the air about it and flares as it is
+  taken ([`choices.md`](choices.md) · C46). Bright wire on black and nothing solid.
 - **Extent on screen.** The reference's still, for the record: f586, ring x 176–370 and y 194–317
   capture px, the shaft widening to ≈ 302 at the frame's bottom, the head at (294, 108) above it;
   f573 bbox (55, 593)–(298, 851), 50.6 %W, band 69.6–100 %H (`s4-7.jpg`). Ours, *computed* from
   the rig and the device ([`choices.md`](choices.md) · C42): landed, the ring about the head at
-  (616, 1319) px, 460 px across; risen, the ring's centre at y 779, 600 px across, its top edge
-  under the HUD's subtitle, the shaft past the bottom of the frame, the head at (687, 249).
+  (616, 1319) px, 447 px across; risen, the ring's centre at (699, 794), 581 px across, its top edge
+  under the HUD's subtitle, the shaft past the bottom of the frame — its axis at x 566 where it
+  leaves it — and the head at (781, 253).
 - **Depth band.** The shaft through the lower and middle bands and, risen, the whole height below
-  the HUD; the head in its ring, then above it; void behind, cleared to the corners; HUD screen
+  the HUD; the head in its ring, then above it; void behind, thinned as a whole; HUD screen
   band above, which the ring ends under and the head crosses behind.
 - **Support · ground · void.** Floats on the void; no ground, no plinth, no shadow-catcher. The
   rain falls over the void and in front of the shaft ([`choices.md`](choices.md) · C41).
 - **Light.** The line family: the shaft's lines in `paper` at a third and an eighth, the open ring
   in `paper` at full, the head `core` ([`frame.md`](../../../frame.md) · Palette). No lit faces.
 - **Occlusion.** The head is in the ring from the pulse to k12 and is seen through the shaft's
-  near wall once the ring has left it; from k28 it is above the ring, the beam's line running the
-  shaft's length. The reference's head rides the column's top and leaves off the top
+  near wall once the ring has left it; from k28 it is above the ring, the beam's line running up the
+  shaft's axis. The reference's head rides the column's top and leaves off the top
   (`head_runs.csv` stretch 9: P f585–587 at 288,100; M f588 at 290,79, offscreen top).
 - **Entrance · exit.** Arrives in with its head through the fling: it rises from below leaning 20°
-  over the eight frames before the pulse and lands with the head in its ring
-  ([`choices.md`](choices.md) · C39, C42); leaves as it tips over the camera, its ring opening,
+  over the eight frames before the pulse, its crown drawn round as it comes, and lands with the head
+  in its ring, its wall still being woven down from the crown and its rings traced round to k60
+  ([`choices.md`](choices.md) · C39, C42, C46); leaves as it tips over the camera, its ring opening,
   and drops out of the bottom, the head falling back to its park, the empty rain handing to slot 8
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7, joins).
 - **Rhymes.** Volume with the dome before it and the chain after it; the shaft has no earlier
   station to pair with — it is the film's first upward scale (readings § 7).
-- **What it affords.** A still frame while it performs: the object rises along the picture's up,
-  which is where its head can travel with it. The geometry does not decide the move — that is
+- **What it affords.** A still frame while it performs: the object rises along the curve's tangent, 8.97° off the picture's up,
+  which is where its head travels with it. The geometry does not decide the move — that is
   [`camera.md`](camera.md).
 
 

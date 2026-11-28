@@ -39,17 +39,25 @@ const TWINKLE = {
 // of the picture's pixels about the device's centre, the air thinned to `least` at its middle and full
 // again at its rim: no light added, none taken from the subject (stage2/C76). The shape is keyed by
 // slot as the devices are authored: the Perceptron's slab is 78 px above the head's park, Deep Blue's
-// Deep Blue's board 149 px above it and a little to its right. A device that fills the frame takes a
-// clearing nearly as large and a plateau over most of it: the reference keeps these two scenes dark
-// (its Transformer at 13 of 100, its GPT-3 at 9), and the stars would stand over all they show.
+// board 149 px above it and a little to its right.
 const CLEARING = {
   s02: { up: 78, right: 0, rx: 500, ry: 380, least: 0.12 },
   s03: { up: 149, right: -18, rx: 620, ry: 470, least: 0.12 },
-  s06: { up: 130, right: -80, rx: 900, ry: 1500, least: 0.04, plateau: 0.72 }, // the dome, wider than the frame; tall enough that the rise keeps the frame dark
-  s07: { up: 360, right: -60, rx: 900, ry: 1500, least: 0.04, plateau: 0.72 }, // the column from its landing to under the HUD
 };
 const CLEAR_IN = 8; // frames the clearing opens over, from the arrival
 const CLEAR_OUT = 4; // frames it closes over, into the dash that leaves
+// The fade (stage4/C46): what the sky keeps over a slot — `keep` of its stars, each at `light` of
+// its light — to the frame's corners alike. The Transformer's dome and the GPT-3 column are wire that
+// fills the frame, and the stars are what their devices build from: a clearing emptied the middle and
+// heaped the rest at the corners, and dimming the whole field left as many dots, only greyer. The
+// reference keeps an even field of small points, sparse and not dark — about 350 over its Transformer
+// frame, their middling brightness two fifths of white — so the sky is thinned, not darkened. What a
+// slot keeps comes in over the crossing's first frames, from whatever the slot before kept.
+const FADE = {
+  s06: { keep: 0.2, light: 0.6 },
+  s07: { keep: 0.15, light: 0.5 },
+};
+const FADE_IN = 8; // frames
 // The rain (stage4/C41): where the reference draws a layer of streaks while a device arrives or leaves
 // under a still camera, keyed by slot as the clearing is, in frames about the arrival pulse. A streak
 // is a thing of the seeded sky — its place, speed and length are drawn once — and its fall is the
@@ -97,28 +105,19 @@ function clearingOf(sky, t, project) {
   const node = nodeAtFrame(frame);
   const since = node.change ? frame - node.change.arrive : 0;
   const leaving = since < 0;
-  const own = CLEARING[node.id];
-  // A node that crosses to its stand (table `camera.arrive`) holds its own clearing open from its
-  // window's first frame — through the dash about its head, so the fling is dark as the reference's is,
-  // and on into the hold, which it comes to with its air already thin (stage4/C41).
-  const crossing = own && node.camera?.arrive;
-  const shape = crossing
-    ? own
-    : leaving
-      ? NODES[node.slot - 1] && CLEARING[NODES[node.slot - 1].id]
-      : own;
+  const shape = leaving
+    ? NODES[node.slot - 1] && CLEARING[NODES[node.slot - 1].id]
+    : CLEARING[node.id];
   if (!shape) return null;
-  const open = crossing
-    ? 1
-    : leaving
-      ? Math.max(0, 1 - (frame - node.f0) / CLEAR_OUT)
-      : Math.min(1, since / CLEAR_IN);
+  const open = leaving
+    ? Math.max(0, 1 - (frame - node.f0) / CLEAR_OUT)
+    : Math.min(1, since / CLEAR_IN);
   if (open <= 0) return null;
-  const origin = crossing && leaving ? sky.rig.headAt(t) : sky.rig.stationFrameAt(t).origin;
-  const e = sky.rig.stationFrameAt(t).basis.elements;
-  const x = origin.x + e[0] * shape.right * PIXEL + e[4] * shape.up * PIXEL;
-  const y = origin.y + e[1] * shape.right * PIXEL + e[5] * shape.up * PIXEL;
-  const z = origin.z + e[2] * shape.right * PIXEL + e[6] * shape.up * PIXEL;
+  const station = sky.rig.stationFrameAt(t);
+  const e = station.basis.elements;
+  const x = station.origin.x + e[0] * shape.right * PIXEL + e[4] * shape.up * PIXEL;
+  const y = station.origin.y + e[1] * shape.right * PIXEL + e[5] * shape.up * PIXEL;
+  const z = station.origin.z + e[2] * shape.right * PIXEL + e[6] * shape.up * PIXEL;
   const centre = project(x, y, z, {});
   if (!centre.front) return null;
   const zoom = sky.rig.moveAt(t).zoom;
@@ -128,7 +127,6 @@ function clearingOf(sky, t, project) {
     rx: shape.rx * zoom,
     ry: shape.ry * zoom,
     least: shape.least,
-    plateau: shape.plateau ?? 0,
     open,
   };
 }
@@ -137,26 +135,20 @@ function clearingOf(sky, t, project) {
 // no line shows where the air stops being thin. Baked at 64 px and drawn scaled, cached by its
 // strength: the clearing opens over eight frames and a hold makes one or two of them.
 const VEILS = new Map();
-// A veil is baked at 128 px and cached by its strength and its plateau — the share of its radius over
-// which the ink is taken evenly before the cosine brings it back. A plateau of none is the bell
-// stage 2 set; a device that fills the frame takes one, or the stars stand over most of it.
-function veilOf(dim, plateau) {
-  const strength = Math.max(0, Math.min(32, Math.round(dim * 32))) / 32;
-  const key = Math.round(strength * 32) * 16 + Math.round(plateau * 10);
+function veilOf(dim) {
+  const key = Math.max(0, Math.min(32, Math.round(dim * 32)));
   let veil = VEILS.get(key);
   if (veil) return veil;
   veil = document.createElement("canvas");
-  veil.width = veil.height = 128;
+  veil.width = veil.height = 64;
   const ctx = veil.getContext("2d");
-  const bell = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  const off = (r) =>
-    r < plateau ? 1 : 0.5 + 0.5 * Math.cos((Math.PI * (r - plateau)) / (1 - plateau));
-  for (let i = 0; i <= 32; i++) {
-    const r = i / 32;
-    bell.addColorStop(r, `rgba(0, 0, 0, ${strength * off(r)})`);
+  const bell = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  for (let i = 0; i <= 10; i++) {
+    const r = i / 10;
+    bell.addColorStop(r, `rgba(0, 0, 0, ${(key / 32) * (0.5 + 0.5 * Math.cos(Math.PI * r))})`);
   }
   ctx.fillStyle = bell;
-  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillRect(0, 0, 64, 64);
   VEILS.set(key, veil);
   return veil;
 }
@@ -236,6 +228,21 @@ function rainAt(node, frame) {
   );
 }
 
+const WHOLE = { keep: 1, light: 1 };
+// What the sky keeps at an instant: a slot that fades takes its share from FADE_IN frames into its
+// window, from whatever the slot before kept, and every other slot keeps all of it.
+function fadingOf(frame) {
+  const node = nodeAtFrame(frame);
+  const own = FADE[node?.id];
+  if (!own) return WHOLE;
+  const was = FADE[NODES[node.slot - 1]?.id] ?? WHOLE;
+  const u = Math.min(1, Math.max(0, (frame - node.f0) / FADE_IN));
+  return {
+    keep: was.keep + (own.keep - was.keep) * u,
+    light: was.light + (own.light - was.light) * u,
+  };
+}
+
 export function drawSky(ctx, sky, t) {
   // Every draw starts from an empty canvas: a layer that draws over its last draw carries state.
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
@@ -262,7 +269,8 @@ export function drawSky(ctx, sky, t) {
   // A dot is sized in pixels, so a wide framing would hold many times a hold's stars at a hold's
   // brightness and whiten the frame (stage2/C59): the share of them drawn is the square of the
   // magnification, so the light a frame carries is the same at every stand, in fewer, brighter stars.
-  const share = Math.min(1, sky.rig.moveAt(t).zoom ** 2);
+  const fade = fadingOf(frameOf(t));
+  const share = Math.min(1, sky.rig.moveAt(t).zoom ** 2) * fade.keep;
   for (const { size, alpha, stars, depth } of sky.bands) {
     const { x0, y0, x1, y1 } = seen(depth[1]);
     for (let shade = 0; shade < SHADES.length; shade++)
@@ -270,7 +278,7 @@ export function drawSky(ctx, sky, t) {
         const xyz = stars[shade][large];
         const width = size * (large ? 2 : 1);
         ctx.lineWidth = width;
-        ctx.globalAlpha = alpha * SHADES[shade];
+        ctx.globalAlpha = alpha * SHADES[shade] * fade.light;
         rain.length = 0;
         ctx.beginPath();
         for (let i = 0; i < xyz.length; i += 4) {
@@ -314,7 +322,7 @@ export function drawSky(ctx, sky, t) {
       continue;
     if (!now(spark.x, spark.y, spark.z, b).front) continue;
     const breath = 0.5 + 0.5 * Math.sin(2 * Math.PI * (spark.rate * t + spark.phase));
-    ctx.globalAlpha = spark.alpha * (0.25 + 0.75 * breath);
+    ctx.globalAlpha = spark.alpha * (0.25 + 0.75 * breath) * fade.light;
     ctx.drawImage(sky.sprite, b.x - spark.r, b.y - spark.r, 2 * spark.r, 2 * spark.r);
   }
   const room = seen(BOKEH.depth[1]);
@@ -328,7 +336,7 @@ export function drawSky(ctx, sky, t) {
     )
       continue;
     if (!now(star.x, star.y, star.z, b).front) continue;
-    ctx.globalAlpha = star.alpha;
+    ctx.globalAlpha = star.alpha * fade.light;
     const moved = was && was(star.x, star.y, star.z, a).front && Math.hypot(b.x - a.x, b.y - a.y);
     if (star.keep * Math.sqrt(Math.max(1, moved / star.r)) >= share) continue;
     if (!moved) {
@@ -364,12 +372,12 @@ export function drawSky(ctx, sky, t) {
   // no line where it stops, and the frame's corners keep their stars.
   const clearing = clearingOf(sky, t, now);
   if (clearing) {
-    const { x, y, rx, ry, least, plateau, open } = clearing;
+    const { x, y, rx, ry, least, open } = clearing;
     const dim = (1 - least) * open;
     // The bell is baked at its own size and drawn scaled: a radial gradient used through a scale is
     // painted in the space it was made in and comes out empty, so the veil is a sprite, cached by its
     // strength — one 64 px disc, its alpha a cosine from the middle to the rim.
-    const veil = veilOf(dim, plateau);
+    const veil = veilOf(dim);
     ctx.globalCompositeOperation = "destination-out";
     ctx.globalAlpha = 1;
     ctx.drawImage(veil, x - rx, y - ry, 2 * rx, 2 * ry);

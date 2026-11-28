@@ -170,7 +170,14 @@ and the sentence is a row of nodes on an oval lying on the world under a cap of 
 **Built, read on a draft** ([`runtime/log.md`](../runtime/log.md) · L22): the head rises
 (540, 1632) → (616, 1090) px over the crossing with no dip; the shell is whole by k50; the rise
 sinks the head 337 px and shows the dome from 25.8° above; the fling carries the dome out in six
-frames with the head riding between y 1235 and 1427. The person has not judged it.
+frames with the head riding between y 1235 and 1427. **Judged, and built again**
+([`choices.md`](choices.md) · C46; [`runtime/log.md`](../runtime/log.md) · L26): on the person's word
+of 2026-11-28 node 6 is right but for the background stars, and the sentence's places are to be
+stars that return. The sky over slots 6 and 7 is thinned as a whole — a fifth and three twentieths of its
+stars, the corners alike — in place of C41's clearing; through the crossing the nodes and the row's
+dots hang as the sky's own stars and go home as the camera settles and it is still, the row whole two
+and a half frames into the hold; once the arcs stand they take the stars about them, 390 of 720, about
+55 in flight from k48 to k96.
 
 
 ### T3 · Slot 7 · GPT-3
@@ -204,7 +211,13 @@ shoots 600 px while the head climbs to the top of the picture, tips over the cam
 under a camera that is still through the hold. **Built, read on a draft**
 ([`runtime/log.md`](../runtime/log.md) · L22): the ring's centre at y 779 and the head at
 (687, 249) from k28, where the reference's at f586 are 577 and 244; the ring opens from k56; the
-head is back at its park by f716. Owed with a payer: the sound (`C20`); C38's second half.
+head is back at its park by f716. **Built again** ([`choices.md`](choices.md) · C46;
+[`runtime/log.md`](../runtime/log.md) · L26): on the person's word the pipe is built by particles that
+return and is sleeved on the accelerating curve — its axis is the curve's tangent at the station,
+8.97° to the right of the picture's up, and the head's climb runs along it (`head x 168 px`), so the
+ring's centre risen is at (699, 794) and the head at (781, 253); the wall is woven down from the ring
+by k9, the rings are traced round k4–60, and 588 stars of the air return to the column as it is
+reached (`K22`). Owed with a payer: the sound (`C20`); C38's second half.
 
 
 ### T4 · Slot 8 · ChatGPT
