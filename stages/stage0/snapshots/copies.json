@@ -23,47 +23,19 @@
     "stages/stage3/probes/set4/assets/lib/gsap.min.js",
     "stages/stage3/probes/set5/assets/lib/gsap.min.js"
   ],
-  "stages/stage0/effects/shutter.js": ["stages/stage0/probes/device/shutter.js"],
-  "stages/stage0/effects/depth-blur.js": ["stages/stage0/probes/device/depth-blur.js"],
-  "assets/fonts/standin-latin.woff2": ["stages/stage0/probes/beam-post/fonts/standin-latin.woff2"],
-  "assets/fonts/standin-cjk.woff2": ["stages/stage0/probes/beam-post/fonts/standin-cjk.woff2"],
-  "assets/audio/standin-bed.wav": ["stages/stage0/probes/pipeline/standin-bed.wav"],
-  "film/timing.js": [
-    "stages/stage3/probes/set4/film/timing.js",
-    "stages/stage3/probes/set5/film/timing.js",
-    "stages/stage3/probes/head/film/timing.js"
+  "stages/stage0/effects/shutter.js": [
+    "stages/stage0/probes/device/shutter.js"
   ],
-  "film/systems/camera.js": [
-    "stages/stage3/probes/set4/film/systems/camera.js",
-    "stages/stage3/probes/set5/film/systems/camera.js"
+  "stages/stage0/effects/depth-blur.js": [
+    "stages/stage0/probes/device/depth-blur.js"
   ],
-  "film/systems/change.js": [
-    "stages/stage3/probes/set4/film/systems/change.js",
-    "stages/stage3/probes/set5/film/systems/change.js"
+  "assets/fonts/standin-latin.woff2": [
+    "stages/stage0/probes/beam-post/fonts/standin-latin.woff2"
   ],
-  "film/systems/curve.js": [
-    "stages/stage3/probes/set4/film/systems/curve.js",
-    "stages/stage3/probes/set5/film/systems/curve.js"
+  "assets/fonts/standin-cjk.woff2": [
+    "stages/stage0/probes/beam-post/fonts/standin-cjk.woff2"
   ],
-  "film/systems/journey.js": [
-    "stages/stage3/probes/set4/film/systems/journey.js",
-    "stages/stage3/probes/set5/film/systems/journey.js"
-  ],
-  "film/systems/post.js": ["stages/stage3/probes/set5/film/systems/post.js"],
-  "film/systems/materials.js": [
-    "stages/stage3/probes/set4/film/systems/materials.js",
-    "stages/stage3/probes/set5/film/systems/materials.js"
-  ],
-  "film/systems/tokens.js": [
-    "stages/stage3/probes/set4/film/systems/tokens.js",
-    "stages/stage3/probes/set5/film/systems/tokens.js",
-    "stages/stage3/probes/head/film/systems/tokens.js"
-  ],
-  "film/systems/depth.js": ["stages/stage3/probes/head/film/systems/depth.js"],
-  "film/systems/void.js": [
-    "stages/stage3/probes/set4/film/systems/void.js",
-    "stages/stage3/probes/set5/film/systems/void.js"
-  ],
-  "film/devices/alexnet.js": ["stages/stage3/probes/set4/film/devices/alexnet.js"],
-  "film/devices/alphago.js": ["stages/stage3/probes/set5/film/devices/alphago.js"]
+  "assets/audio/standin-bed.wav": [
+    "stages/stage0/probes/pipeline/standin-bed.wav"
+  ]
 }
