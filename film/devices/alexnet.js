@@ -20,6 +20,13 @@ import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import { PICTURE } from "./alexnet-picture.js";
 
+// The film's own typeface, for the class layer's written label and the AI's line.
+const filmFont = new window.FontFace("Film Latin", 'url("/assets/fonts/film-latin.woff2")');
+filmFont
+  .load()
+  .then((loaded) => document.fonts.add(loaded))
+  .catch(() => undefined);
+
 // Layout, px of the station frame.
 const PAPER = { w: 680, h: 760 }; // the picture's own size, its cells from the print
 const EYE = [0.395, 0.413]; // of the picture, from its top left corner: its left eye, where the head parks
@@ -364,6 +371,51 @@ export function makeAlexNet(THREE) {
     return { spec, body, head };
   });
 
+  // The class layer's written label: a `cat` at the confidence bar's left — the class the long bar
+  // stands for — drawn on a canvas, not set in HTML, so the whole device stays one world. The
+  // sentence itself is the HUD's note (film/notes.js), the red line the earlier devices speak in.
+  const labelSheet = document.createElement("canvas");
+  labelSheet.width = 128;
+  labelSheet.height = 64;
+  const labelCtx = labelSheet.getContext("2d");
+  const labelMap = new THREE.CanvasTexture(labelSheet);
+  labelMap.colorSpace = THREE.SRGBColorSpace;
+  const label = new THREE.Mesh(
+    unitFace,
+    new THREE.MeshBasicMaterial({
+      map: labelMap,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      toneMapped: false,
+    }),
+  );
+  label.frustumCulled = false;
+  labelCtx.font = '56px "Film Latin", serif';
+  labelCtx.textAlign = "center";
+  labelCtx.textBaseline = "middle";
+  labelCtx.fillStyle = PALETTE.paper;
+  labelCtx.fillText("cat", 64, 32);
+  labelMap.needsUpdate = true;
+  label.scale.set(px(100), px(50), 1);
+  label.position.set(px(LEFT - 50), px(62), px(8));
+  crest.add(label);
+
+  // The red eye at the confidence bar's head: the alert the slates before this one wear.
+  const spark = new THREE.Mesh(
+    unitFace,
+    new THREE.MeshBasicMaterial({
+      map: dot,
+      color: PALETTE.ember,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    }),
+  );
+  spark.scale.set(px(30), px(30), 1);
+  spark.position.set(px(LEFT + 420 + 22), px(62), px(8));
+  crest.add(spark);
+
   function play(since) {
     const sink = clamp((since - SINK.at) / SINK.frames);
     const drop = clamp((since - DROP.at) / DROP.frames);
@@ -454,6 +506,14 @@ export function makeAlexNet(THREE) {
         head.material.uniforms.gain.value = thin;
       }
     });
+
+    // The class layer's written label. `cat` sits at the confidence bar's left a beat after the
+    // readout is born, and is gone before the crest leaves, so the note below has the row to itself;
+    // the red eye blinks twice at the bar's head as it lands. What the machine says is the HUD's note
+    // (film/notes.js), which answers this strike with its own red flare.
+    label.material.opacity = 0.95 * out((since - 46) / 3) * (1 - within((since - 55) / 3));
+    spark.material.opacity =
+      since >= 52 && since < 56 ? (Math.floor(since - 52) % 2 === 0 ? 1 : 0.12) : 0;
   }
 
   return { object, park: new THREE.Vector3(), play };

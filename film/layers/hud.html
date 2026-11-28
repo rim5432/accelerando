@@ -89,11 +89,24 @@
           top: 680px;
         }
 
-        /* A note is a device's own line: the subtitle's row one below, in paper rather than smoke, so it
-           reads as spoken by the thing in the frame and not by the narrator (stage2/C79). */
+        /* A note is a device's own line: the subtitle's row one below — and not in paper: it wears
+           the ember of the dot (stage2/C92), so it reads as spoken by the thing in the frame, and
+           answers the head's shock with a flare that settles as the ring dies. */
         #layer-hud-note {
           top: 680px;
-          color: var(--paper);
+          color: color-mix(in srgb, var(--core) calc(20% * var(--glow, 0)), var(--ember));
+          text-shadow:
+            0 0 calc(2px + 15px * var(--glow, 0))
+              color-mix(in srgb, var(--ember) calc(30% + 34% * var(--glow, 0)), transparent),
+            0 0 calc(6px + 28px * var(--glow, 0))
+              color-mix(in srgb, var(--ember) calc(10% + 22% * var(--glow, 0)), transparent);
+        }
+
+        /* A note may hold a hesitation before its verdict: the words before the turn stay in the
+           metal grey, out of the flare, so the red word is the one that lands. */
+        #layer-hud-note .dim {
+          color: var(--smoke);
+          text-shadow: none;
         }
       </style>
       <div

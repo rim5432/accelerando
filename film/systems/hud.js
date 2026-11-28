@@ -13,6 +13,23 @@ const smooth = (p) => p * p * (3 - 2 * p);
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const digitsOf = (text) => Number(text.replace(/\D/g, ""));
 const shapeOf = (text) => text.replace(/\d/g, "#");
+
+// How long a note answers a shock (stage2/C92): the head's ring lives three frames (beam.js ·
+// IMPACT), and the words hold its light a few past that, so the glow is gone before the line is.
+const RING = 9;
+
+// The note's answer to the head, at a frame: 1 on the beat, easing to 0 across RING frames. The
+// beats are the strike, and the words' own landing — not their first fading frame but the one they
+// are fully in on, so the ring leaves words already spoken.
+function noteRing(note, node, at) {
+  const beats = [note.from + (note.in ?? 4), node.change?.arrive].filter(
+    (frame) => frame !== undefined,
+  );
+  const ages = beats.map((frame) => at - frame).filter((age) => age >= 0 && age < RING);
+  if (!ages.length) return { glow: 0, age: null };
+  const age = Math.min(...ages);
+  return { glow: 1 - age / RING, age };
+}
 const endOf = (node) => node.dateTo ?? node.date; // the date a window leaves the year on
 
 // A number's reels, the most significant first, each at its place in digit-steps: a reel turns only
@@ -72,14 +89,20 @@ export function hudAt(t) {
       ...held("new", node.sub, clamp((step.decoded - 1) / STEPS.subFor)),
     ],
     lines: (node.lines ?? []).map((text, i) => ({ key: String(i), text, opacity: 1 })),
-    // A note is a device's own line, in and out by opacity across its frames (stage2/C79).
+    // A note is a device's own line, in and out by opacity across its frames (stage2/C79) — and it
+    // answers the head's shock (stage2/C92): the words carry the dot's own red rather than paper,
+    // and the light that leaves the head on the strike runs through them as a flare that settles
+    // over the shock's own few frames. The note's beat is when it is in, since in this stage's two
+    // notes no strike falls inside the words' window.
     note: (() => {
       const note = NOTES[node.id];
       if (!note) return [];
       const inAt = clamp((at - note.from + 1) / (note.in ?? 4));
       const outAt = clamp((note.to - at) / (note.out ?? 4));
       const opacity = inAt * outAt;
-      return opacity > 0 ? [{ key: "note", text: note.text, opacity }] : [];
+      if (!(opacity > 0)) return [];
+      const ring = noteRing(note, node, at);
+      return [{ key: "note", text: note.text, opacity, glow: ring.glow, parts: note.parts }];
     })(),
     opacity: at === frame ? 1 : 1 - (frame - HUD_EXIT.f0 + 1) / (HUD_EXIT.f1 - HUD_EXIT.f0),
     gate: gateAtFrame(frame)?.kind ?? null,
@@ -116,13 +139,20 @@ function build(line) {
         el.append(reel);
       } else el.append(span("", char));
     }
+  else if (line.parts)
+    for (const part of line.parts) {
+      const piece = span(part.dim ? "part dim" : "part");
+      piece.textContent = part.text;
+      el.append(piece);
+    }
   else el.textContent = line.text;
   return el;
 }
 
-// What a line shows at the instant, set whole: its glyphs' opacities, its reels' places, its own.
+// What a line shows at the instant, set whole: its glyphs' opacities, its reels' places, its own
+// — and, for a note, the light the head's shock puts in it (stage2/C92).
 // A title is not yet a line to read while it decodes, and the layout's checks are told so.
-function update(el, { text, from, roll = 1, shown, opacity }) {
+function update(el, { text, from, roll = 1, shown, opacity, glow }) {
   if (shown !== undefined) {
     for (const [i, glyph] of [...el.children].entries())
       glyph.style.opacity = clamp((shown - i) / STEPS.glyphFor);
@@ -132,6 +162,12 @@ function update(el, { text, from, roll = 1, shown, opacity }) {
     const reels = places(value, text.replace(/\D/g, "").length);
     for (const strip of el.querySelectorAll(".strip"))
       strip.style.setProperty("--at", reels.shift());
+  }
+  if (glow !== undefined) {
+    // The field wears the light, not the line: the note's colour and its shadow are the field's
+    // declarations, so the value has to sit where those resolve (stage2/C92).
+    el.parentElement?.style.setProperty("--glow", glow.toFixed(3));
+    el.style.setProperty("--glow", glow.toFixed(3));
   }
   el.style.opacity = opacity;
 }

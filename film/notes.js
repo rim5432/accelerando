@@ -11,4 +11,14 @@ export const NOTES = {
   // it as a finish line — two words snapped in at the take, two frames, and still standing when the
   // board leaves. It runs past the node on purpose: the cut ends it, not a fade.
   s03: { text: "AI wins.", from: 293, to: 320, in: 2 },
+  // AlexNet's last word, once the stack has gone up and the frame is empty: the machine names the
+  // cat — the one thing the class layer's bars cannot say. `Almost.` is the hesitation, in the metal
+  // grey; `It's Cat.` is the verdict, in the alert red. The cut ends it, rather than a fade.
+  s04: {
+    text: "Almost. It's Cat.",
+    parts: [{ text: "Almost. ", dim: true }, { text: "It's Cat." }],
+    from: 388,
+    to: 404,
+    in: 2,
+  },
 };
