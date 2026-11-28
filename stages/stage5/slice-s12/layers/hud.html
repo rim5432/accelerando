@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Film Latin";
+          src: url("/assets/fonts/film-latin.woff2") format("woff2");
+          font-display: block;
+        }
+
+        [data-composition-id="layer-hud"] {
+          position: absolute;
+          inset: 0;
+        }
+
+        [data-composition-id="layer-hud"] .hud-field {
+          position: absolute;
+          left: 0;
+          width: 1080px;
+          text-align: center;
+          color: var(--paper);
+
+          /* No fallback family, against the lint's default (frame.md · Type): a generic could reach
+             an installed CJK face, and the film's face is cut to every glyph the HUD shows. */
+          /* stylelint-disable-next-line font-family-no-missing-generic-family-keyword */
+          font-family: "Film Latin";
+          white-space: nowrap;
+        }
+
+        /* A field's lines lie one over the other in its box, and never move (K6). */
+        [data-composition-id="layer-hud"] .line {
+          position: absolute;
+          inset: 0;
+        }
+
+        /* A reel is a window one digit high on a strip of eleven that travels on its own axis: the
+           only thing in the HUD that moves. */
+        [data-composition-id="layer-hud"] .reel {
+          --step: 120px; /* the date's line-height */
+
+          display: inline-block;
+          height: var(--step);
+          overflow: hidden;
+          vertical-align: top;
+        }
+
+        [data-composition-id="layer-hud"] .strip {
+          display: block;
+          transform: translateY(calc(var(--at, 0) * var(--step) * -1));
+        }
+
+        [data-composition-id="layer-hud"] .strip > span {
+          display: block;
+          height: var(--step);
+        }
+
+        #layer-hud-date {
+          top: 340px;
+          height: 120px;
+          font-size: 96px;
+          line-height: 120px;
+          letter-spacing: 0.08em;
+        }
+
+        #layer-hud-title {
+          top: 500px;
+          height: 80px;
+          font-size: 64px;
+          line-height: 80px;
+          letter-spacing: 0.06em;
+        }
+
+        #layer-hud-sub,
+        #layer-hud-line-1,
+        #layer-hud-line-2,
+        #layer-hud-note {
+          top: 628px;
+          height: 52px;
+          font-size: 38px;
+          line-height: 52px;
+          color: var(--smoke);
+        }
+
+        #layer-hud-line-2 {
+          top: 680px;
+        }
+
+        /* A note is a device's own line: the subtitle's row one below — and not in paper: it wears
+           the ember of the dot (stage2/C92), so it reads as spoken by the thing in the frame, and
+           answers the head's shock with a flare that settles as the ring dies. */
+        #layer-hud-note {
+          top: 680px;
+          color: color-mix(in srgb, var(--core) calc(20% * var(--glow, 0)), var(--ember));
+          text-shadow:
+            0 0 calc(2px + 15px * var(--glow, 0))
+              color-mix(in srgb, var(--ember) calc(30% + 34% * var(--glow, 0)), transparent),
+            0 0 calc(6px + 28px * var(--glow, 0))
+              color-mix(in srgb, var(--ember) calc(10% + 22% * var(--glow, 0)), transparent);
+        }
+
+        /* A note may hold a hesitation before its verdict: the words before the turn stay in the
+           metal grey, out of the flare, so the red word is the one that lands. */
+        #layer-hud-note .dim {
+          color: var(--smoke);
+          text-shadow: none;
+        }
+      </style>
+      <div
+        id="layer-hud"
+        data-composition-id="layer-hud"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="4.8"
+      >
+        <div id="layer-hud-date" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-title" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-sub" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-line-1" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-line-2" class="hud-field" data-layout-allow-safe-zone></div>
+        <div id="layer-hud-note" class="hud-field" data-layout-allow-safe-zone></div>
+      </div>
+      <script type="module">
+        // The HUD: fields that never move, each drawn from the instant (systems/hud.js) — the year
+        // through its reels, the title through its decode, the subtitle in, the old copy out.
+        //
+        // Slice seam: this composition's clock is local 0 … 4.800 s; the committed clock runs
+        // f1264–1407. Local t translates to film time before `hudAt`, so the clear / clearEnd /
+        // decode / arrive / focusEnd phases in timing.js land on their committed frames.
+        import { FILM } from "/film/timing.js";
+        import "/film/systems/tokens.js";
+        import { hudAt, makeHud } from "/film/systems/hud.js";
+        import { mountLayer } from "/film/systems/layer.js";
+
+        const SLOT_START = 1264; // s12 f0 (timing.js)
+        const root = document.getElementById("layer-hud");
+        const fields = Object.fromEntries(
+          ["date", "title", "sub", "line-1", "line-2", "note"].map((name) => [
+            name,
+            document.getElementById(`layer-hud-${name}`),
+          ]),
+        );
+
+        const drawHud = makeHud(fields);
+        mountLayer("layer-hud", (t) => {
+          const hud = hudAt(SLOT_START / FILM.fps + t);
+          drawHud(hud);
+          root.style.opacity = hud.opacity;
+          // The white gate covers the HUD: paper on paper is 1.12:1 (frame.md). The HUD sits above
+          // the gate, since the date crosses the black, so it steps out of the white itself, on the
+          // gate's own frame.
+          root.style.visibility = hud.gate === "white" ? "hidden" : "";
+        });
+      </script>
+    </template>
+  </body>
+</html>

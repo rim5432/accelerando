@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>slice-s12 · IMO 2025 vertical slice</title>
+    <!--
+      Slice-s12: a five-layer vertical slice of the film's slot 12 (IMO 2025), film clock
+      f1264–1407, 144 frames / 4.800 s at 30 fps, 1080×1920. Stack order, bottom → top, matches
+      the root film (`index.html`): void, world, beam, gate, hud. The root owns no pixels; each
+      layer is mounted from its own file and draws from the time of its `hf-seek` event alone.
+
+      This slice's own clock is local 0 … 4.800 s. Film time = 1264/30 + local t; the layers
+      that read the committed clock (hud, gate) translate before calling the film systems.
+      Gate carries no frame in this window (GATES sit at f2039+), so it is mounted but paints
+      nothing; its still is measured to prove that.
+    -->
+    <script src="/assets/lib/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      #layer-void {
+        z-index: 0;
+      }
+
+      #layer-world {
+        z-index: 1;
+      }
+
+      #layer-beam {
+        z-index: 2;
+      }
+
+      #layer-gate {
+        z-index: 3;
+      }
+
+      #layer-hud {
+        z-index: 4;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="slice-s12"
+      data-start="0"
+      data-duration="4.8"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div
+        id="layer-void"
+        class="clip"
+        data-composition-id="layer-void"
+        data-composition-src="layers/void.html"
+        data-start="0"
+        data-duration="4.8"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="layer-world"
+        class="clip"
+        data-composition-id="layer-world"
+        data-composition-src="layers/world.html"
+        data-start="0"
+        data-duration="4.8"
+        data-track-index="1"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="layer-beam"
+        class="clip"
+        data-composition-id="layer-beam"
+        data-composition-src="layers/beam.html"
+        data-start="0"
+        data-duration="4.8"
+        data-track-index="2"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="layer-gate"
+        class="clip"
+        data-composition-id="layer-gate"
+        data-composition-src="layers/gate.html"
+        data-start="0"
+        data-duration="4.8"
+        data-track-index="3"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="layer-hud"
+        class="clip"
+        data-composition-id="layer-hud"
+        data-composition-src="layers/hud.html"
+        data-start="0"
+        data-duration="4.8"
+        data-track-index="4"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script type="module">
+      // The root declares the slice's length and draws nothing.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 4.8 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["slice-s12"] = tl;
+    </script>
+  </body>
+</html>
