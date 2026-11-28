@@ -7,7 +7,7 @@ import { FILM } from "/film/timing.js";
 const D = 15.4008; // hold distance, station units
 const AZ = (16 * Math.PI) / 180; // view 16° left of the normal
 const EL = (9 * Math.PI) / 180; // 9° above the normal
-const DURATION = 5.5;
+const DURATION = 160 / 30;
 
 const T0 = { x: 0, y: 2.4, z: 0 }; // the body's rest target
 
@@ -28,9 +28,9 @@ function keys(view) {
       },
       T: { x: 0.5, y: 1.5, z: 0 },
     },
-    { t: 0.833, beat: "B", zoom: 1.0, roll: 0, P: hold, T: T0 },
+    { t: 0.8078, beat: "B", zoom: 1.0, roll: 0, P: hold, T: T0 },
     {
-      t: 3.6,
+      t: 3.4909,
       beat: "B",
       zoom: 1.01,
       roll: 0,
@@ -42,7 +42,7 @@ function keys(view) {
       T: { x: 0.18, y: 2.32, z: 0 },
     },
     {
-      t: 4.55,
+      t: 4.4121,
       beat: "C",
       zoom: 1.03,
       roll: -3.4,
@@ -54,7 +54,7 @@ function keys(view) {
       T: { x: 1.15, y: 2.2, z: 0 },
     },
     {
-      t: 5.5,
+      t: 5.3333,
       beat: "C",
       zoom: 1.05,
       roll: 1.6,

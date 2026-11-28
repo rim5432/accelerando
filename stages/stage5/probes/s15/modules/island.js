@@ -20,8 +20,6 @@
 // mount batch (C24 · T6.1). The stand-in camera distance and height live in modules/pose.js,
 // owed to the slot's own camera line (T1.2).
 
-import { PALETTE } from "/film/systems/tokens.js";
-
 const LAYOUT = {
   voxel: 0.5, // cube side, world units; one size for every instance
   rx: 12, // island half-extent along x, world units
@@ -50,8 +48,9 @@ const HILLS = [
 const CORRIDOR = { xHalf: 3, zMin: -4, zMax: 12, cap: 2.5, clear: 3 };
 
 // Pond: set in the front half the low fly-through crosses (the stand look runs −z from the
-// station); not behind the camera.
-const POND = { center: [0, 7.0], rx: 4.5, rz: 3.6 };
+// station); not behind the camera. Kept inside the corridor so the A pass reads one near-shore
+// patch, not a water band across the frame.
+const POND = { center: [0, 6.2], rx: 3.8, rz: 3.0 };
 
 // Strata bands down the cone, depth in world units below the ground plane. Three loam
 // shades, no fifth token.
@@ -61,11 +60,18 @@ const STRATA = [
   { to: Infinity, shade: 0.5 },
 ];
 
+// Probe-local daylight lift over the frozen palette: the hold is the act's brightest station
+// (K5 reads on the brightest sky), and the daylight world is kept by design (aesthetic.md §15,
+// K6) — the tokens move toward a lit afternoon, not toward the reference's washed-out sky.
 const TOKEN = {
-  leaf: PALETTE.leaf,
-  loam: PALETTE.loam,
-  water: PALETTE.water,
+  leaf: "#8CCE6B",
+  loam: "#C69A76",
+  water: "#6FA5CC",
 };
+
+// Probe-local sky tone: the 2D sky canvas and the depth fog share one value so the far band
+// fades to the same air it sits in.
+const SKY_TONE = "#CBD8E4";
 
 // Seeded LCG: the layout is reproducible from the seed alone — no Math.random, no clock.
 function lcg(seed) {
@@ -91,9 +97,9 @@ function fieldMaterial(THREE) {
     uniforms: {
       keyDir: { value: new THREE.Vector3(-0.45, 0.8, 0.4).normalize() },
       fillDir: { value: new THREE.Vector3(0.5, 0.2, -0.6).normalize() },
-      fogColor: { value: new THREE.Color(PALETTE.sky) },
-      fogNear: { value: 34 },
-      fogFar: { value: 130 },
+      fogColor: { value: new THREE.Color(SKY_TONE) },
+      fogNear: { value: 24 },
+      fogFar: { value: 95 },
     },
     vertexShader: /* glsl */ `
       varying vec3 vColor;
@@ -122,10 +128,13 @@ function fieldMaterial(THREE) {
 
       void main() {
         vec3 n = normalize(vNormal);
-        float key = 0.82 + 0.18 * max(dot(n, keyDir), 0.0);
-        float fill = 0.16 * max(dot(n, fillDir), 0.0);
+        // An ambient floor keeps the relief side faces out of shadow on the top-down reveal:
+        // the key/fill alone leave every wall dark, the read as a close-up instead of the disc.
+        float key = 0.85 + 0.15 * max(dot(n, keyDir), 0.0);
+        float fill = 0.25 * max(dot(n, fillDir), 0.0);
+        float amb = 0.46;
         float fog = smoothstep(fogNear, fogFar, vDepth);
-        vec3 col = vColor * (key + fill);
+        vec3 col = vColor * (amb + key * 0.55 + fill);
         col = mix(col, fogColor, fog);
         gl_FragColor = vec4(col, 1.0);
       }
@@ -183,7 +192,7 @@ export function planIsland() {
       // Soil body; the top voxel is leaf where the grass cover runs, loam on cliff and sand.
       for (let y = 0; y < layers; y++) {
         const top = y === layers - 1;
-        const token = top && !pond && r <= 0.82 ? "leaf" : "loam";
+        const token = top && !pond && r <= 0.88 ? "leaf" : "loam";
         voxels.push({ x, y, z, token, shade: 1 });
       }
       if (pond) {
@@ -191,7 +200,7 @@ export function planIsland() {
         voxels.push({ x, y: wy, z, token: "water", shade: 1 });
       }
 
-      columns.push({ x, z, hU, layers, r, pond, grass: !pond && r <= 0.82 && hU >= 3 });
+      columns.push({ x, z, hU, layers, r, pond, grass: !pond && r <= 0.88 && hU >= 3 });
     }
   }
 

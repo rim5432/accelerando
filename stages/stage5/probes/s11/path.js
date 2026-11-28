@@ -8,7 +8,7 @@
 // is the probe's stand-in closed form.
 //
 // `makePath(THREE, facts)` returns `{ poseAt, keys, segments, duration }`. `poseAt(t)` for
-// t = 0 … 140/30 s returns the pose `applyPose` takes: `{ position, target, up }`, plus
+// t = 0 … 144/30 s returns the pose `applyPose` takes: `{ position, target, up }`, plus
 // `zoom`, `rollDeg` and `beat` for the probe's readout and shutter tier. Every vector is made
 // at the call: a pose that edited one it returned before would carry the last seek into this
 // one.
@@ -25,7 +25,7 @@ const ELEVATION = 9 * DEG; // of the camera, above the station normal
 
 export function makePath(THREE, facts) {
   const fps = 30;
-  const FRAMES = 140;
+  const FRAMES = 144;
   const duration = FRAMES / fps;
 
   const park = new THREE.Vector3(...facts.park);
@@ -37,12 +37,12 @@ export function makePath(THREE, facts) {
   );
   const worldUp = new THREE.Vector3(0, 1, 0);
 
-  // Phase ends, designed from the reference's four beats over our 140-frame window. Module
-  // phase frame counts are not design values (camera.md · The path curve, smooth/broken).
-  const tA = 1.0;
-  const tB = 1.6;
-  const tC = 2.2;
-  const tD = 4.1;
+  // Phase ends, scaled proportionally from the reference's four beats over the 144-frame
+  // window. Module phase frame counts are not design values (camera.md · The path curve, smooth/broken).
+  const tA = 1.0286;
+  const tB = 1.6457;
+  const tC = 2.2629;
+  const tD = 4.2171;
 
   // Each beat carries its own from/to pose; the cut between beats snaps to the next beat's
   // stand, so the hold does not drag the glide's aim across itself. A rides the root and the

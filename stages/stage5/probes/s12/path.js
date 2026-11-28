@@ -17,10 +17,10 @@
 // Dolly anchor at zoom 1: the rig's station distance. d = 15.4008 / zoom.
 const DOLLY_AT_1 = 15.4008;
 
-// Beat ends, over our 99-frame / 3.300 s window (arrival offset 16 f; focus end 24 f).
-const T_A = 16 / 30; // 0.5333 s: punch through the shatter
-const T_B = 86 / 30; // 2.8667 s: hold and slow push; exit begins on the tail
-const DURATION = 99 / 30; // 3.3000 s
+// Beat ends, scaled proportionally over the 144-frame / 4.800 s window.
+const T_A = 0.7758; // 0.7758 s: punch through the shatter
+const T_B = 4.1697; // 4.1697 s: hold and slow push; exit begins on the tail
+const DURATION = 144 / 30; // 4.8000 s
 
 const clamp01 = (p) => Math.min(Math.max(p, 0), 1);
 const smooth = (p) => {

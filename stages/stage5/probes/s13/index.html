@@ -2,8 +2,8 @@
 <!--
   Stage 5 probe · slot 13, GR00T N1.7 (T4.1 set, T4.2 camera, T4.3 picture): the assembling body.
 
-  One composition, 1080 × 1920, 30 fps, 165 frames (film f1743–1907, 5.500 s). Composition time
-  t maps to film frame 1743 + round(30t). The strand frame stands from the first frame (K13); the
+  One composition, 1080 × 1920, 30 fps, 160 frames (film f1408–1567, 5.3333 s). Composition time
+  t maps to film frame 1408 + round(30t). The strand frame stands from the first frame (K13); the
   body's parts land and join it in steps over the hold, lit-solid faces over void, one solid, one
   frame, no second solid beside the body. The leave is the parts becoming spheres — a shape change,
   not a fade — the hand-off to slot 14's cloud.
@@ -62,7 +62,7 @@
       id="root"
       data-composition-id="probe-s13"
       data-start="0"
-      data-duration="5.5"
+      data-duration="5.3333"
       data-width="1080"
       data-height="1920"
       data-fps="30"
@@ -81,9 +81,9 @@
       import { makeGrootBody } from "/film/devices/groot-body.js";
       import { makePath } from "./path.js";
 
-      // Slot 13 window: film f1743–1907 inclusive, 165 frames.
-      const SLOT_START = 1743;
-      const FRAMES = 165;
+      // Slot 13 window: film f1408–1567 inclusive, 160 frames.
+      const SLOT_START = 1408;
+      const FRAMES = 160;
       const DURATION = FRAMES / FILM.fps;
 
       const readout = document.getElementById("readout");

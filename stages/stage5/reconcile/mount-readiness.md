@@ -63,7 +63,7 @@ Gates already in the table: `g01` white f2039–2048 (inside s16), `g02` black f
 | s15 | `film/devices/voxel-world.js` | `planIsland` L153, `buildIsland(THREE)` L355 → `{ object, count, byToken, facts }` | Module is promoted and on disk (C26, L30): three probe `modules/island.js` bodies copied verbatim under one film header. Export matches the s15 probe call `buildIsland(THREE)`. Remaining mount wiring is covered by rows 18–20; world scale, seed and lighting still owed to the mount. | T1.1 (done); mount batch for wiring | K9, K10, C24, C26 | ready | None for the module itself; its world wiring is blocked under rows 18–20 and the split. |
 | s11–s18 | probe-local `probes/sNN/path.js` | per-slot `makePath({ film })` | These are not film modules and must not be copied into `film/`. At mount each closed-form pose is re-homed into `camera.js` (row 14); the probe path file drops out of the composition. | T2.2–T9.2 | C23 | blocked | Split not lifted; re-home happens with the camera system opening. |
 
-**Tally.** 39 rows total: **5 ready** (rows 11, 26, 29, 31, 38), **34 blocked**.
+**Tally (recounted 2026-11-28).** 39 rows total: **5 ready** (rows 11, 26, 29, 31, 38), **34 blocked**. No readiness cell changed this pass: no render was run, no camera mount was wired, and no `film/` file was written; the count stands as the prior audit.
 
 ## 2. Patch order
 

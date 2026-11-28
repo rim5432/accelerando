@@ -3,17 +3,20 @@
   Stage 5 probe · slot 17 (The fall to black) · T8.1 set, T8.2 camera, T8.3 picture.
 
   One composition, 1080 × 1920, 30 fps, 160 frames (film f2048–2208, 5.3333 s). Composition time
-  t maps to film frame 2048 + round(30t). Set: Void, the origin at centre — no scenery, the
-  streaks are the only surface. A · whip with roll: three swings L–R–L through the void, eight
-  shutter instants, a blurred terrain pass in the lower band. B · locked hold, head at the origin;
-  nothing moves but the date, and the date rolling is the HUD line's own — this probe carries no
-  HUD (K17, hud.html stays in film/).
+  t maps to film frame 2048 + round(30t). Set: the void at centre, but the blurred pass carries
+  the voxel world's own material — the T1.1 island (film/devices/voxel-world.js, copied body in
+  ./modules/island.js, C26) — which turns top-down to side view and smears off in the lower band.
+  The streak field stays the upper void's faint air lines. A · whip with roll: three swings
+  L–R–L, eight shutter instants, the blurred terrain pass in the lower band. B · locked hold,
+  head at the origin; nothing moves but the date, and the date rolling is the HUD line's own —
+  this probe carries no HUD (K17, hud.html stays in film/).
 
   Camera seam: `path.js` · `makePath({ film })` is the single writer of the camera transform
-  (T8.2, C16): track 0, dolly 0, d = 15.401 u constant, v = a = 0 on the rig; the swing, zoom and
-  roll are the screen column's own. The black gate g02 (f2196–2208, local f148–159) is repainted
-  here from `timing.js` · GATES, the `film/layers/gate.html` semantics copied without importing
-  that read-only layer; its mount waits for T6.1/C24.
+  (T8.2, C16). The probe poses the island's own facts stand-in top-down → oblique → side lower
+  band; track/dolly/rig v/a stay zero (the film rig's solve is owed to the mount, C23), and the
+  booked sweep, zoom and roll remain the screen column's own. The black gate g02 (f2196–2208,
+  local f148–159) is repainted here from `timing.js` · GATES, the `film/layers/gate.html` semantics
+  copied without importing that read-only layer; its mount waits for T6.1/C24.
 
   The head here is the probe's own stand-in: an ember core and its tight halo at the origin, drawn
   on a layer above the gate fill. v2 decision (settling the `stage2/C17` question): the head rides
@@ -102,6 +105,7 @@
       import { FILM, gateAtFrame } from "/film/timing.js";
       import { makeShutter, OPEN } from "/film/systems/post.js";
       import { makeStreaks } from "./modules/streaks.js";
+      import { buildIsland } from "./modules/island.js";
       import { makePath } from "./path.js";
 
       // Slot 17 window: film f2048–2208 inclusive, 160 frames.
@@ -131,8 +135,20 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(38, FILM.width / FILM.height, 0.05, 500);
 
-      // The streak field, the void's only surface (T8.1). Facts carry the count, token split and
-      // extent; the camera line reads the same numbers the module exports.
+      // The voxel world, T1.1's own field, copied body-for-body from film/devices/voxel-world.js
+      // (C26). It is the blurred pass's substance: top-down disc → oblique tilt → side-on lower
+      // band, then sunk below the frame through B. Facts are the world-scale hand-off to the
+      // camera line; the camera reads the same numbers buildIsland exports.
+      const island = buildIsland(THREE);
+      // Turn the disc so the pond (facts: centre z = +7) faces the far side; the hold reads the
+      // near cliff / canopy band, not the water. Stand-in bearing, paid at the mount (C23).
+      island.object.rotation.y = Math.PI;
+      scene.add(island.object);
+      window.__islandFacts = island.facts;
+
+      // The streak field: the upper void's faint air lines (T8.1), not the pass's substance.
+      // Facts carry the count, token split and extent; the camera line reads the same numbers the
+      // module exports.
       const streaks = makeStreaks(THREE);
       scene.add(streaks.object);
 
@@ -186,6 +202,7 @@
         camera.updateProjectionMatrix();
         if (pose.rollDeg) camera.rotateZ((pose.rollDeg * Math.PI) / 180);
         camera.updateMatrixWorld();
+        island.object.position.y = pose.islandY ?? 0;
       }
 
       // Warm the shutter's targets once, before the first seek (post.js): a frame sought alone
@@ -233,6 +250,8 @@
         const calls = renderer.info.render.calls;
         const line =
           `probe-s17 · ${pose.beat} · t=${t.toFixed(3)} · film f${filmFrame} · ` +
+          `island=${island.count} (leaf ${island.byToken.leaf}, loam ${island.byToken.loam}, ` +
+          `water ${island.byToken.water}) · ` +
           `streaks=${streaks.facts.count} (wire ${streaks.facts.byToken.wire}, ` +
           `strand ${streaks.facts.byToken.strand}, smoke ${streaks.facts.byToken.smoke}) · ` +
           `head=(${headX},${headY}) · zoom ×${pose.zoom.toFixed(3)} · ` +
@@ -241,10 +260,10 @@
           `track ${pose.track} dolly ${pose.dolly} v ${pose.rigV} a ${pose.rigA} · ` +
           `samples ${samples} · gate ${gate ? gate.id : "none"} · calls=${calls}`;
         if (DEBUG_READOUT) readout.textContent = line;
-        else console.log(line, JSON.stringify(streaks.facts));
+        else console.log(line, JSON.stringify({ island: island.facts, streaks: streaks.facts }));
       }
 
-      window.__diag = { renderer, camera, path, streaks, headCtx, THREE };
+      window.__diag = { renderer, camera, path, island, streaks, headCtx, THREE };
 
       // One draw path: hf-seek. The timeline only declares the duration.
       const tl = gsap.timeline({ paused: true });

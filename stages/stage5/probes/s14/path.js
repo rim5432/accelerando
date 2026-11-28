@@ -28,15 +28,15 @@ const DOLLY_AT_1 = 15.401;
 
 export function makePath(rig = {}) {
   const fps = rig.film?.fps ?? 30;
-  const FRAMES = 254;
+  const FRAMES = 160;
   const duration = FRAMES / fps;
 
   const worldUp = new THREE.Vector3(0, 1, 0);
 
-  // Phase ends over the 254-frame window: A 69 f (0–2.30 s), B 90 f (2.30–5.30 s),
-  // C 95 f (5.30–8.467 s).
-  const tA = 2.3;
-  const tB = 5.3;
+  // Phase ends over the 160-frame window, the old 254-frame beat shares kept proportionally:
+  // A 43 f (0–1.449 s), B 57 f (1.449–3.338 s), C 60 f (3.338–5.3333 s).
+  const tA = 1.449;
+  const tB = 3.338;
   const segments = [
     { from: 0, to: tA, name: "A · fill: wide near-hold, head at the field centre", beat: "A" },
     { from: tA, to: tB, name: "B · glide left with the glide roll", beat: "B" },

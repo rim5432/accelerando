@@ -30,7 +30,7 @@ const DOLLY_AT_1 = 15.4008;
 const DEFAULT_FACTS = {
   groundY: 0,
   disc: { center: [0, 0, 0], rx: 12, rz: 13, edgeRadius: 12.5 },
-  pond: { center: [0, 1.5, 7.0], rx: 4.5, rz: 3.6 },
+  pond: { center: [0, 1.25, 6.2], rx: 3.8, rz: 3.0 },
   hills: [
     { center: [-5, 0, -3], sigma: 3.4, peakY: 9.25 },
     { center: [4, 0, 2], sigma: 2.6, peakY: 7.75 },

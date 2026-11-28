@@ -179,8 +179,7 @@ its outer branches draw out across the pull-back. The hold reads 93.1 % × 76.6 
 leave; the window is rendered at draft (140 f, 4.22 MB); the 24 px blur keeps the fan, the head's
 pool and the lit path's wash; seek is 0. Owed: the head glow, the branch counts and seed, the world
 scale and the exit's streak magnitude to the mount (`C24` · T6.1) and slot 11's camera line.
-The probe window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not the
-film clock's (1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anchor owed before the mount (`C27`).
+The probe window is re-anchored to the film clock (`C27` paid 2026-11-28): slot 11 sits on f1120–1264, 144 f / 4.8000 s; the old `SLOT_START` 1504 (140 f) stand-in no longer stands. Seek purity and the draft-cost retest remain on account pending the next render pass.
 
 ### T3 · Slot 12 · IMO 2025
 
@@ -204,9 +203,7 @@ draw-on and the very slow push read in the strip with no roll and no glide, the 
 point throughout; the exit enlarges and flies up-left, no fade; the 24 px blur keeps the figure,
 the stations and the head; seek is 0. Owed: the head glow to the mount (`C24` · T6.1), and the
 letter sprites, label offsets, world scale and the exit's flight magnitude to slot 12's camera
-line. The probe window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not
-the film clock's (1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anchor owed before the mount
-(`C27`).
+line. The probe window is re-anchored to the film clock (`C27` paid 2026-11-28): slot 12 sits on f1264–1408, 144 f / 4.8000 s; the old `SLOT_START` 1644 (99 f) stand-in no longer stands. Seek purity and the draft-cost retest remain on account pending the next render pass.
 
 ### T4 · Slot 13 · GR00T N1.7
 
@@ -222,9 +219,7 @@ the film clock's (1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anc
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the leave is the parts becoming
   spheres, not a fade.
 
-**Status.** Built, L12–L14. One body, one strand frame: seven parts join in steps and the block closes into lit-solid faces (v1 read as chips and wireframe and is recorded as the reason for v2), 556 body voxels in one InstancedMesh, five draw calls; the hold f1828 reads 42.5 % × 50.0 % of the frame against the Slot 13 band 41.2 % × 51.6 %, and at 24 px the assembled silhouette and the head's frame still read. The exit is seven spheres, a shape change and not a fade. Seek 0/0; `check` 0 errors (two known X3595 gather warnings). Proportion, voxel side and exit morph are stand-ins owed to the mount (`C24` · T6.1). The probe
-window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not the film clock's
-(1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anchor owed before the mount (`C27`).
+**Status.** Built, L12–L14. One body, one strand frame: seven parts join in steps and the block closes into lit-solid faces (v1 read as chips and wireframe and is recorded as the reason for v2), 556 body voxels in one InstancedMesh, five draw calls; the hold f1828 reads 42.5 % × 50.0 % of the frame against the Slot 13 band 41.2 % × 51.6 %, and at 24 px the assembled silhouette and the head's frame still read. The exit is seven spheres, a shape change and not a fade. Seek 0/0; `check` 0 errors (two known X3595 gather warnings). Proportion, voxel side and exit morph are stand-ins owed to the mount (`C24` · T6.1). The probe window is re-anchored to the film clock (`C27` paid 2026-11-28): slot 13 sits on f1408–1568, 160 f / 5.3333 s; the old `SLOT_START` 1743 (165 f) stand-in no longer stands. Seek purity and the draft-cost retest remain on account pending the next render pass.
 
 ### T5 · Slot 14 · Mythos 5
 
@@ -240,9 +235,7 @@ window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not t
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the exit hands the site's ground to
   slot 15, not a fade.
 
-**Status.** Built, L18–L20. The dust field stands from the first frame and converges on one landing ring; the hold f1939 reads 100.0 % × 66.0 % of the frame on any lit pixel (dense band 76.7 % × 37.4 %) against the Slot 14 band 64.6 % × 74.6 % — width met, the band's height still short, recorded as the void stand-in's exposure and not a system fault. The exit holds ring and ground with no fade; the head's ember is a five-pixel core. Seek 0/0; lint 0/0. Geometry, radii and seed are stand-ins owed to the mount and slot 14's camera line. The probe
-window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not the film clock's
-(1120–1264 / 1264–1408 / 1408–1568 / 1568–1728); re-anchor owed before the mount (`C27`).
+**Status.** Built, L18–L20. The dust field stands from the first frame and converges on one landing ring; the hold f1939 reads 100.0 % × 66.0 % of the frame on any lit pixel (dense band 76.7 % × 37.4 %) against the Slot 14 band 64.6 % × 74.6 % — width met, the band's height still short, recorded as the void stand-in's exposure and not a system fault. The exit holds ring and ground with no fade; the head's ember is a five-pixel core. Seek 0/0; lint 0/0. Geometry, radii and seed are stand-ins owed to the mount and slot 14's camera line. The probe window is re-anchored to the film clock (`C27` paid 2026-11-28): slot 14 sits on f1568–1728, 160 f / 5.3333 s, beats 43 / 57 / 60 f (fill / glide / dive); the old `SLOT_START` 1774 (254 f) stand-in no longer stands. Seek purity and the draft-cost retest remain on account pending the next render pass.
 
 ### T6 · Slot 15 · One Prompt
 
@@ -260,7 +253,7 @@ window (`SLOT_START` 1504 / 1644 / 1743 / 1774, 140 / 99 / 165 / 254 f) is not t
   HUD's contrast pass read on the brightest sky (`K5`). **Comes to:** 1080 × 1920, 30 fps, every
   frame of the slot; the hold still reads world, prompt and bands; the contrast pass clean.
 
-**Status.** Built, L15–L17. World, typed prompt and HUD in one window: island 52,555 cubes in one draw call, the prompt types at the head, the HUD re-homed to the slot clock with a daylight ink override (probe copy only — the committed layer is untouched). Hold f1845 median luma 160.7, lit 99.24 %; contrast against the brightest sky 9.02 : 1 primary and 6.05 : 1 subtitle, 39 of 40 pairs passing (one 2.73 : 1 panel-on-leaf warning at the C reveal, recorded). Seek 0/0; `check` 0 errors. The prompt string and the beam head are stand-ins owed to the mount (`C24`), and one fixed anchor cannot cover both the low A pass and the high hold.
+**Status.** Built, L15–L17. World, typed prompt and HUD in one window: island 52,854 cubes in one draw call, the prompt types at the head, the HUD re-homed to the slot clock with a daylight ink override (probe copy only — the committed layer is untouched). Hold f1845 median luma 160.7, lit 99.24 %; contrast against the brightest sky 9.02 : 1 primary and 6.05 : 1 subtitle, 39 of 40 pairs passing (one 2.73 : 1 panel-on-leaf warning at the C reveal, recorded). Seek 0/0; `check` 0 errors. The prompt string and the beam head are stand-ins owed to the mount (`C24`), and one fixed anchor cannot cover both the low A pass and the high hold.
 
 ### T7 · Slot 16 · The white gate
 

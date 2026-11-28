@@ -84,6 +84,7 @@
       import { FILM } from "/film/timing.js";
       import { makeShutter, OPEN } from "/film/systems/post.js";
       import { makeEquationFlow } from "/film/devices/equation-flow.js";
+      import { seatTerrain } from "./modules/terrain-seat.js";
       import { makePath } from "./path.js";
 
       // Slot 18 window: film f2208–2432 inclusive, 224 frames.
@@ -121,6 +122,9 @@
         width: FILM.width,
         height: FILM.height,
       });
+      // Probe stand-in framing for the rising terrain: group-level seat and stretch only; the
+      // device's profile, count and dust/wire material stay untouched (C24).
+      seatTerrain(flow);
       scene.add(flow.object);
 
       // The slot's own closed-form path (hold · track · locked centre · pull-back).

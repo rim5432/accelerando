@@ -2,10 +2,10 @@
 <!--
   Stage 5 probe · slot 11 (DeepSeek-R1) · the search tree (T2.1 set, T2.2 camera, T2.3 picture).
 
-  One composition, 1080 × 1920, 30 fps, 140 frames (film f1504–1643, 4.667 s). Composition
-  time t maps to film frame 1504 + round(30t). The tree — wire links over void, one lit path
+  One composition, 1080 × 1920, 30 fps, 144 frames (film f1120–1263, 4.800 s). Composition
+  time t maps to film frame 1120 + round(30t). The tree — wire links over void, one lit path
   root to end, the head at the path's front — stands from the first frame: no empty lead-in,
-  no fade-up (K13). The outer branches draw out across the pull-back beat; the hold at f1576
+  no fade-up (K13). The outer branches draw out across the pull-back beat; the hold at f1192
   (t = 2.400 s) is sized to the Slot 11 band: 90.2 % width × 72.8 % height (space.md · Slot 11).
 
   Camera seam: `path.js` · `makePath(THREE, facts)` is the single writer of the camera
@@ -65,7 +65,7 @@
       id="root"
       data-composition-id="probe-s11"
       data-start="0"
-      data-duration="4.6667"
+      data-duration="4.8"
       data-width="1080"
       data-height="1920"
       data-fps="30"
@@ -81,9 +81,9 @@
       import { makeSearchTree } from "/film/devices/search-tree.js";
       import { makePath } from "./path.js";
 
-      // Slot 11 window: film f1504–1643 inclusive, 140 frames.
-      const SLOT_START = 1504;
-      const FRAMES = 140;
+      // Slot 11 window: film f1120–1263 inclusive, 144 frames.
+      const SLOT_START = 1120;
+      const FRAMES = 144;
       const DURATION = FRAMES / FILM.fps;
 
       const readout = document.getElementById("readout");
@@ -117,7 +117,7 @@
       // dressing, seeded once at build; the film's sky system waits for the mount.
       const STAR_COUNT = 180;
       const starPos = new Float32Array(STAR_COUNT * 3);
-      let starSeed = 1511;
+      let starSeed = 1127;
       const starChance = () => (starSeed = (starSeed * 16807) % 2147483647) / 2147483647;
       for (let k = 0; k < STAR_COUNT; k++) {
         starPos[3 * k] = (starChance() - 0.5) * 16;

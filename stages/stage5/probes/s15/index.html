@@ -52,7 +52,7 @@
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: #b7c5d3;
+        background: #cbd8e4;
       }
 
       canvas {
@@ -109,7 +109,6 @@
     <script type="module">
       import * as THREE from "./assets/lib/three.module.js";
       import "/film/systems/tokens.js";
-      import { PALETTE } from "/film/systems/tokens.js";
       import { FILM } from "/film/timing.js";
       import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
       import { makeShutter, OPEN } from "/film/systems/post.js";
@@ -193,8 +192,12 @@
         else renderer.render(scene, camera);
       });
 
+      // Probe-local sky tone, matching modules/island.js · SKY_TONE: the brightest-station air
+      // the hold reads against. Not the reference's washed-out sky (aesthetic.md §15, K6).
+      const SKY_TONE = "#CBD8E4";
+
       function drawSky() {
-        skyCtx.fillStyle = PALETTE.sky;
+        skyCtx.fillStyle = SKY_TONE;
         skyCtx.fillRect(0, 0, FILM.width, FILM.height);
       }
 
