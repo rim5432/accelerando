@@ -761,5 +761,10 @@ export function makePerceptron(THREE, { solid, line }) {
     slab.rotation.y = 0.22 + 0.1 * clamp(since / 96); // the slab turns a little through the hold
   }
 
-  return { object, park: new THREE.Vector3(), play };
+  // Where the hold is sharp (stage2/C106): the rule, a little below its middle. The slab's face tilts to
+  // the camera, so its far half is crisp and the near band — the tray, the struck edge — softens first,
+  // the rings on the face staying sharp.
+  slab.updateMatrixWorld(true);
+  const sharp = slab.localToWorld(new THREE.Vector3(0, px(-30), px(46)));
+  return { object, park: new THREE.Vector3(), sharp, play };
 }

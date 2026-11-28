@@ -9,9 +9,9 @@ slots' ledger rows are complete, and the `camera` field of each slot in
 [`film/timing.js`](../../../film/timing.js) carries our numbers.
 
 **Reached from** [`plan.md`](plan.md) · T5.2, T5.5, T6.2, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C60, C25, C27, C35, C43, C48, C50, C54, C62, C63, C67. **Bound by**
+[`choices.md`](choices.md) · C60, C25, C27, C35, C43, C48, C50, C54, C62, C63, C67, C106. **Bound by**
 [`constraints.md`](constraints.md) · K3, K19, K20, K21, K22, K26. **Answers to**
-[`rationale.md`](rationale.md) · C60, C27, C35, C43, C50, C54, C62, C63, C67, K19, K20, K21, K22, K26.
+[`rationale.md`](rationale.md) · C60, C27, C35, C43, C50, C54, C62, C63, C67, C106, K19, K20, K21, K22, K26.
 This page is an explanatory design page: the plan reads it, and it decides nothing by itself.
 
 ## Slot 2 · Perceptron, 1958 · camera designed
@@ -64,8 +64,9 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
 - **Focus.** No focus pull: the arrival is in focus and the draw-back is the camera's own
   recoil (`choices.md` · C35, T9.3). The table's `focusEnd` f136 is the fifth step's mark
   and, on this slot, the close-up's push length (`change.pushFor`). The hold is crisp on the
-  line and the clusters. Depth blur bands by depth: rings on the plane stay sharp, the
-  star void behind softens first (`frame.md` · Motion look, Depth blur).
+  line and the clusters, and it wears the look's depth blur (`choices.md` · C106): sharp from the
+  rule back, the near band — the tray and the struck edge — softening first, by 4 px. The blur opens
+  over the draw-back, so nothing arrives out of focus (`frame.md` · Motion look, Depth blur).
 - **Motion blur.** Ride and crash take the faster shutter tiers; the hold is crisp; tier
   per move is owed to the camera/post task at the open (`choices.md` · C31, C33). The
   stars and the head's glow take the smear; the HUD never (`frame.md` · Motion look,
@@ -201,9 +202,10 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
 - **Focus.** No focus pull: the arrival is in focus and the draw-back is the camera's own
   recoil (`choices.md` · C35, T9.3). The table's `focusEnd` f248 is the fifth step's mark;
   the push here is the hold's own travel from the breath's end, not the step's length
-  (`choices.md` · C68). The hold is crisp on the board and the ring. Near tokens soften
-  first under the depth blur; the far rank stays sharp
-  (`frame.md` · Motion look, Depth blur).
+  (`choices.md` · C68). The hold is crisp on the board and the ring, and
+  it wears the look's depth blur (`choices.md` · C106): sharp from f5 back and over a piece in the
+  air, the near ranks softening first, by 12 px. The blur opens over the draw-back, so nothing
+  arrives out of focus (`frame.md` · Motion look, Depth blur).
 - **Motion blur.** Ride and crash take the faster tiers; the push, the dolly and the hold stay
   crisp; tier per move owed to the camera/post task at the open (`choices.md` · C31, C33).
   The board's leave takes the heavy blur as it tips away.

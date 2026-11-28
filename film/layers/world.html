@@ -158,7 +158,12 @@
         // macro hold the near band at the full radius; the slot 4 lift damps to DOF_RADIUS_LIFT so
         // the cat still reads. Every other frame of the act holds sharp. The focus distance is the
         // live camera's to the device's own sharp point — a pure function of the pose.
-        const DOF_NODES = new Set(["s04", "s05"]);
+        const DOF_NODES = new Set(["s02", "s03", "s04", "s05"]);
+        // The slice's holds wear the look's depth blur (stage2/C106): the near band soft, the far never
+        // — the tray and the struck edge at the slab, the near rank at the board — opened over the
+        // draw-back from the arrival, since nothing arrives out of focus (stage2/K7).
+        const DOF_HOLD = { s02: 4, s03: 12 };
+        const DOF_OPEN = 16; // frames from the arrival pulse that the blur takes to open
         const BEAT_RADIUS = { lift: DOF_RADIUS_LIFT, skim: DOF_RADIUS_MAX, macro: DOF_RADIUS_MAX };
         const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
         const smooth = (p) => {
@@ -187,7 +192,9 @@
           const holdBeat = beats.find((b) => b.name === "hold");
           const softFrom = arriveBeat ? arriveBeat.f0 : node.change?.arrive;
           const softTo = arriveBeat && holdBeat ? holdBeat.f0 : node.change?.focusEnd;
-          if (node.change && frame >= softFrom && frame < softTo) {
+          if (DOF_HOLD[node.id] !== undefined) {
+            radius = DOF_HOLD[node.id] * smooth((frame - node.change.arrive) / DOF_OPEN);
+          } else if (node.change && frame >= softFrom && frame < softTo) {
             const u = (frame - softFrom) / (softTo - softFrom);
             radius = DOF_RADIUS_MAX * (1 - smooth(u));
           } else {

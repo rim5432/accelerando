@@ -9,9 +9,9 @@ this stage's [`evidence.md`](evidence.md), and the move each station affords is 
 *placed*; a part we changed is marked *designed*.
 
 **Reached from** [`plan.md`](plan.md) · T6.1, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C59, C48, C49, C62, C63, C103, C104. **Bound by**
+[`choices.md`](choices.md) · C59, C48, C49, C62, C63, C103, C104, C106. **Bound by**
 [`constraints.md`](constraints.md) · K18, K4, K22. **Answers to**
-[`rationale.md`](rationale.md) · C59, C49, C62, C63, C103, C104, K18, K4, K22. This page is an
+[`rationale.md`](rationale.md) · C59, C49, C62, C63, C103, C104, C106, K18, K4, K22. This page is an
 explanatory design page: the plan reads it, and it decides nothing by itself.
 
 Both stations float on the act's black void; neither has a floor, a room, a scale
@@ -50,7 +50,9 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
 - **Depth band.** Slab plane mid; rings and wires on the plane's face; the bar a little
   nearer; the parked head in front of the lower edge. The void behind carries the star
   particles; the HUD's three fields read as the screen band, above the station
-  (stage 1 · The depth bands; `frame.md` · Motion look, Depth blur).
+  (stage 1 · The depth bands; `frame.md` · Motion look, Depth blur); and under the hold's depth blur
+  the face is sharp from the rule back and the near band — the tray, the struck edge — softens first
+  (`choices.md` · C106).
 - **Support · ground · void.** The assembly floats on void `#06070B` with star
   particles; no ground, no pedestal, no cast shadow on a floor. The dark field holds the
   station apart: the reference's hold median luma is 11.1 over f105–188 (*measured*,
@@ -109,7 +111,8 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
   7 s tile).
 - **Depth band.** Board slab mid; tokens near on their squares; the ring on the square's
   plane; the parked head in the clear-sky band above the far rim. The near band softens
-  first under the depth blur, the far band never (`frame.md` · Motion look, Depth blur).
+  first under the depth blur, the far band never (`frame.md` · Motion look, Depth blur;
+  `choices.md` · C106).
 - **Support · ground · void.** The slab floats on the void; no table, no floor, no shadow
   on a ground. Its median brightness stands apart from the dark field: the reference's
   hold median luma is 39.8 over f189–290 (*measured*, `frames.csv`; the register rounds

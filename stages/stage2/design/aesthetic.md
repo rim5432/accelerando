@@ -11,8 +11,8 @@ decision it names is a row in `choices.md`; C38 admits the page. The set geometr
 `evidence.md`; this page carries neither a set dimension nor a camera number.
 
 **Reached from** [`plan.md`](plan.md) · T4.1, T4.2, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C38, C55, C24, C94, C103, C104. **Bound by** [`constraints.md`](constraints.md) ·
-K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94, C103, C104. This
+[`choices.md`](choices.md) · C38, C55, C24, C94, C103, C104, C106. **Bound by** [`constraints.md`](constraints.md) ·
+K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94, C103, C104, C106. This
 page is an explanatory design page: the plan reads it, and it decides nothing by itself.
 
 The reference is evidence, not a model. Its reading is
@@ -154,7 +154,8 @@ samples — `smoke` at rest, two crowds about the two clusters — so the slab r
 twelve marks; the rule's light stands off the slab as a low ridge, and after each swing its last place
 stays as a faint ghost, the path it learned by. The strike wakes the slab: a ring of paper light runs
 out over the grid from the head's park, and the struck edge kicks up dust that falls back on the face
-([`choices.md`](choices.md) · C103). The set's geometry
+([`choices.md`](choices.md) · C103). The hold wears the look's depth blur: sharp from the rule back,
+the tray and the struck edge softening first ([`choices.md`](choices.md) · C106). The set's geometry
 and its depth bands are [`space.md`](space.md) · Slot 2; the camera that meets it is
 [`camera.md`](camera.md) · Slot 2.
 
@@ -219,7 +220,8 @@ second half of that stage: it lands on the board and then goes in — the magnif
 half again over thirty frames while the aim settles on the two squares the moves land on, the
 near rank leaving the bottom and the far rim rising clear of the HUD's sky — so the hold is a
 camera taken into the play, the only thing growing being the rings and the pieces between them
-([`choices.md`](choices.md) · C84). The set's
+([`choices.md`](choices.md) · C84). The hold is seen through a lens: the near rank soft, the play and
+a piece in the air over it sharp, the far rank sharp ([`choices.md`](choices.md) · C106). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
 [`camera.md`](camera.md) · Slot 3. At the frame the machine's rook lands, the win is a word in the
 film's own row — **AI wins.**, in the same `ember` the dot is drawn in, under the copy, whole

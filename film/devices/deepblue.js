@@ -592,5 +592,10 @@ export function makeDeepBlue(THREE, { solid, line }) {
     });
   }
 
-  return { object, park, play };
+  // Where the hold is sharp (stage2/C106): the square the machine's moves land on most, f5, lifted by
+  // half a carried piece's rise — so a piece in the air over it is as sharp as one standing on it, the
+  // near rank softens first and the far rank never (space.md · Slot 3).
+  board.updateMatrixWorld(true);
+  const sharp = board.localToWorld(squareOf([4.75, 4]).setZ(px(LIFT / 2)));
+  return { object, park, sharp, play };
 }

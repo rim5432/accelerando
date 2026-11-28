@@ -49,7 +49,7 @@
 >
 > **S2d (2026-11-28).** The slice's matter and light, opened by the person's word and left open — a
 > period row, not a task (C102); its first batches are the Perceptron's (C103, L43) and the board's
-> (C104, C105, L44).
+> (C104, C105, L44), and the depth blur in the two holds (C106, L45).
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
