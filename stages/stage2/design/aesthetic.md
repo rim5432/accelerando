@@ -156,8 +156,9 @@ take `leaf` for twelve frames, and the machine says so in its own line under the
 — in `ember`, the dot's own red, and lit by the dot's answering flare a beat after it lands
 ([`choices.md`](choices.md) · C79, C94). About the hero rings stand sixty smaller ones, the
 samples — `smoke` at rest, two crowds about the two clusters — so the slab reads a population and not
-twelve marks; the rule's light stands off the slab as a low ridge, and after each swing its last place
-stays as a faint ghost, the path it learned by. The strike wakes the slab: a ring of paper light runs
+twelve marks; the rule's light stands off the slab as a low ridge and keeps no place behind it —
+one boundary at a time, and the swing a step of two frames rather than a slide, the ring it
+corrects taking the same curve ([`choices.md`](choices.md) · C112). The strike wakes the slab: a ring of paper light runs
 out over the grid from the head's park, and the struck edge kicks up dust that falls back on the face
 ([`choices.md`](choices.md) · C103). The hold wears the look's depth blur: sharp from the rule back,
 the tray and the struck edge softening first ([`choices.md`](choices.md) · C106). The set's geometry

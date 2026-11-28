@@ -64,6 +64,10 @@ outside the `In` is a period row, not a task. The plan stays open either way.
   Perceptron keeps one line and takes its correction as a step, and Deep Blue's pieces and squares carry
   a finish — the slice rendered again (L50). Nothing built in it is the person's agreement until they
   have looked (C42).
+- The record is whole again (C114): the pages that still described a matte board and a ghost left
+  behind now say what the film does, `frame.md` carries the one exception once (`C113`), and
+  [`../README.md`](../README.md) is the stage's way in — layers, what exists, the map, what is open,
+  the directory's standing. No picture moved; no file was deleted.
 - The slice is the bar; a new scope is a period row, and none is open today — the read (C42) is what waits.
 - The build is finished; the plan stays open as the entry.
 

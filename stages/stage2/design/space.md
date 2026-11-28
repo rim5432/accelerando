@@ -118,9 +118,12 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
   hold median luma is 39.8 over f189–290 (*measured*, `frames.csv`; the register rounds
   it to 50, `reference/07_timeline/tracks.md` § 4).
 - **Light.** The lit-solid model: one key above-left about 45°, a third-fill from the
-  right, no rim; board and tokens are matte lit solids, one tone per face, no specular
-  (`frame.md` · Light, Materials 1). The reference's glossy wood and pieces are not
-  carried over; the only red is the beam's head. The machine's move ring is `paper` with
+  right; board and tokens are lit solids, one tone per face, and the board carries the
+  one finish in the film: the pieces catch a lobe of the key and a grazing rim, the
+  squares a hair proud under a satin band ([`choices.md`](choices.md) · C113; the
+  exception is recorded once in `frame.md` · Light, Materials 1). The reference's
+  glossy wood is not carried over as texture — the finish is the key's own light — and
+  the only red is the beam's head. The machine's move ring is `paper` with
   its own halo; the champion's answer ring is `smoke` (`choices.md` · C49). Each piece seats in the
   board under a soft shade toward the lower right, the rim's top edge is a lit line, and a mark is a
   soft ring of light with one clean edge (`choices.md` · C104).
