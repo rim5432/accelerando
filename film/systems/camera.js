@@ -1,7 +1,7 @@
 // The camera, posed by time from one state: where the film is on the curve. This module is the only
 // writer of a camera's transform in the film (stage2/K3). The world layer applies a pose to its
 // camera; a 2D layer projects through the same pose without touching the world's camera.
-import { FILM, NODES, nodeAtFrame } from "/film/timing.js";
+import { FILM, CHANGE, NODES, nodeAtFrame } from "/film/timing.js";
 import { changeAt } from "/film/systems/change.js";
 import { RISE, RUN, makeCurve, paramOf } from "./curve.js";
 import { journeyAt } from "./journey.js";
@@ -408,7 +408,12 @@ export function makeCameraSystem(THREE) {
   // the station's stand carries. The world layer mounts a flat device on it, and a path is written
   // in it.
   function deviceFrame(node) {
-    const origin = headAt((node.change.arrive + 1) / FILM.fps);
+    // A window that takes no standard change (s17, s18) has no arrival pulse to read: the standard change
+    // is synthesized on its first frame, so the dock sits at `f0 + CHANGE.arrive`. Taking plain `f0` put
+    // the frame on the window before it, still on that window's travel. Without the guard this line throws
+    // on a change-less node and takes the whole world layer down with it (stage5 · mount).
+    const dock = node.change ? node.change.arrive : node.f0 + CHANGE.arrive;
+    const origin = headAt((dock + 1) / FILM.fps);
     return {
       origin,
       basis: new THREE.Matrix4().makeBasis(...WORLD_AXES.map((v) => new THREE.Vector3(...v))),

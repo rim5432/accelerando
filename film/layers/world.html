@@ -37,7 +37,7 @@
         // The one world: one scene and one camera, posed by time (systems/camera.js). The curve is
         // built here once and nowhere else; the red head rides it.
         import * as THREE from "/assets/lib/three.module.js";
-        import { FILM, HUD_EXIT, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
+        import { FILM, CHANGE, HUD_EXIT, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
         import { mountLayer } from "/film/systems/layer.js";
         import { PIXEL, makeCamera, makeCameraSystem } from "/film/systems/camera.js";
         import { changeAt } from "/film/systems/change.js";
@@ -113,19 +113,20 @@
           ["s18", makeEquationFlow],
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
-          const { object, park, play, sharp, flat, soft, speed, knock } = make(THREE, materials);
+          const { object, park, play, sharp, flat, soft, speed, knock, follow } = make(
+            THREE,
+            materials,
+          );
           // A device that lies on the world's horizontal plane (a table, not a poster) stands in the
           // world's own frame, whatever lean the station's stand carries: its board is level and square
           // to the film, and its camera path is written in that frame (stage3/C22,
           // systems/camera.js · deviceFrame). Every other device keeps the station's frame.
-          // A window that takes no standard change (s16, s17) has no arrival pulse for the dock to
-          // read: its head stands at the station from the window's first frame, so that frame is the
-          // dock. `deviceFrame` still reads `change.arrive`, and no flat device mounts on a change-less
-          // slot, so only this branch needs the fallback (stage5/C row · mount s17).
-          const dock = node.change ? node.change.arrive : node.f0;
-          const frame = flat
-            ? rig.deviceFrame(node)
-            : rig.stationFrameAt((dock + 1) / FILM.fps);
+          // A window that takes no standard change (s16, s17, s18) has no arrival pulse for the dock
+          // to read: the standard change is synthesized on its first frame, so the dock sits at
+          // `f0 + CHANGE.arrive`. Taking plain `f0` put the device on the window BEFORE it — still on
+          // that window's travel, below the camera — and the slot rendered empty (stage5 · mount s18).
+          const dock = node.change ? node.change.arrive : node.f0 + CHANGE.arrive;
+          const frame = flat ? rig.deviceFrame(node) : rig.stationFrameAt((dock + 1) / FILM.fps);
           // The device parks its own parts in its local frame — the board hangs `park` below and behind
           // the head's dock — so the mount takes the dock: the device's origin goes where the head
           // stands, and `park` is subtracted once to put the BOARD's centre there. (The device keeps
@@ -149,6 +150,8 @@
             up: new THREE.Vector3().setFromMatrixColumn(frame.basis, 1),
             // A device that opens and closes its own blur through its slot names it (stage3, slot 5's dive).
             soft,
+            // A device whose sharp point travels names it, a point in its own frame per frame.
+            follow,
             // A device that travels under a still camera names its slide in station px a frame.
             speed,
           };
@@ -303,7 +306,13 @@
           shutter.draw(shutterAt(rig, t, travel).instants, (at, target) => {
             stand(at);
             const entry = devices.find((d) => d.node.id === nodeAtFrame(frameOf(at))?.id);
-            const { focus, radius, softDepth } = dofAt(at, entry?.focus, entry?.soft);
+            // A travelling sharp point — the board's stone while it falls — is set in the world here, per instant.
+            let sharp = entry?.focus;
+            if (entry?.follow) {
+              sharp = entry.follow(frameOf(at));
+              sharp.applyQuaternion(entry.object.quaternion).add(entry.object.position);
+            }
+            const { focus, radius, softDepth } = dofAt(at, sharp, entry?.soft);
             if (radius > 0) gather.renderInto(target, focus, radius, target === null, softDepth);
             else renderer.render(scene, camera);
           });
