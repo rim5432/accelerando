@@ -1,9 +1,9 @@
 # Stage 0 · Policy — the environment's periods
 
-A policy sheet, not a page and not a constraint. It explains nothing of its own; it labels the
-period, admits what the plan may run, points to the rows that decide, and on the line cites the `R`
-row that argues the period a row stands in. It is read from [`plan.md`](plan.md)'s header, not from the *Design
-pages* table.
+A policy sheet, not a page and not a constraint. It labels the periods, admits the plan's tasks by
+their numbers, and points to the rows that decide. Its terms are the [`glossary.md`](../../glossary.md)'s,
+the tree the [`roadmap.md`](../../roadmap.md)'s, the commands [`AGENTS.md`](../../../AGENTS.md)'s;
+this sheet restates none of them. It is read from [`plan.md`](plan.md)'s header.
 
 ## Period
 
@@ -18,31 +18,15 @@ Opened by the person's word of 2026-11-29 — this stage carries a policy too, a
 the project's tools, kept by the agents that use them ([`choices.md`](choices.md) · C72). The
 folder's map is the period's first result (`L60`), and it compresses T15–T17.
 
-The index is the sheet's own: `P<n>` numbers this stage's periods, and a row's period or a
-judgement carries the one it was written in.
-
 ## The line
 
-The `Plan` column is the admission, by the plan's own numbers — named, never restated. A period
-claims its set in `Compresses`, and the rows under it name exactly that set. A task inside a period's
-range is not rewritten; a new task outside the `In` is a period row, not a task. The plan stays
-open either way. A row is this
-stage's to answer for and no other's: another stage's goal, its plan, its files are read at most —
-never edited here, never answered for ([`../../roadmap.md`](../../roadmap.md) · *Who owns what*).
-The `Reason` column names the `R` row that argues the period a row stands in; the pointer still names
-what decides it.
-
-A row's status is the period it was last set or moved in, and nothing else: nothing here closes and
-nothing reopens. The stage and its plan are open, so a row whose status is the current period is the
-one still moving, and every other row stands as the period it names left it. A later period that
-moves a row opens as its own row in `choices.md`, writes the move as `P3 ← P2`, and adds its reason
-to the chain — `R106 → R110` — so the row belongs to both periods and neither link is dropped. The
-move is a `C`; its why is an `R`; and the `R` cites the `L` rows the move rests on — the results,
-cited and not restated.
-
-Seven scopes stand as P1 left them; the tools' row is P2's and still moving; the film's is not
-this stage's. What separates them is not the period but use: what a later reader may take from them,
-and where the live version of it now sits.
+The `Plan` column is the admission, by the plan's own numbers — named, never restated; a period
+claims its set in `Compresses`, and its rows name exactly that set. A task inside a period's range
+is not rewritten, and a new task outside its `In` is a period row, not a task. A row is this stage's
+alone: another stage's goal, plan or file is read, never answered for. A row's status is the period
+it was last set or moved in — nothing closes, nothing reopens. A move is a `C` row, its why an `R`,
+and the `R` cites the `L` rows it rests on; the cell then reads `P3 ← P2` and both reasons stay. The
+`Reason` cell names the `R` that argues the status; the `Pointer` still names what decides it.
 
 | Scope | Status | Plan | In | Out | Pointer | Reason |
 |---|---|---|---|---|---|---|
@@ -59,25 +43,16 @@ and where the live version of it now sits.
 ## Standing
 
 Judged at P2: nine scopes — seven standing since P1, one moving in P2, one not this stage's — and
-sixteen tasks, thirteen done and three standing. Nothing this stage built appears in a frame, and every frame is
-rendered through it: its weight is zero in the picture and total in the making. Its responsibility
-has changed in kind, not in size — from proving the stack to keeping what the proof left — and the
-direction is continuation: the build ends, the keeping does not.
+sixteen tasks, thirteen done and three standing. Nothing this stage built appears in a frame, and
+every frame is rendered through it: its weight is zero in the picture and total in the making. Its
+responsibility has changed in kind, not in size — from proving the stack to keeping what the proof
+left — and the direction is continuation: the build ends, the keeping does not.
 
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.
 
 ## Focus
 
-- Seven standing since P1, one moving in P2, one not this stage's. The build is finished; the plan
-  stays open as the entry, and the gate's index is the reading (`C66`).
-- **In service** is the environment: the film renders through the pin and the shell, the checks run
-  on every commit, and the tools are this stage's to keep (`K21`).
-- **Evidence** is the ground, the two effects and the camera — what the environment was proved on.
-  Each still runs; none ships; a probe is never promoted into the film (`K6`).
-- **Inherited** is the skeleton's rules, the pipelines' rules and the hand-off's rows: set here,
-  and the files they live in are later stages'. `K7`–`K20` hold on after this stage, and a row that
-  moves one is a change row where it stands.
 - The record system is not on this line: it changes by a `system` row in whatever stage is open,
   and this stage wrote its first rows (`C1`–`C26`, `C61`). Its own keeping is a duty, not a scope:
   the five pages and this sheet stay true by `tools/stage_check.py` and `tools/docs_links.py`, and a
@@ -95,6 +70,5 @@ none is deleted.
 | V6 | A font, an audio file and a registry block each get in by one path, and the path is checked | K15, K16; L9, L12–L14, L37 |
 | V7 | The hand-off: every row the stages after this build on is written, and the open questions have their payers | K7–K20; L42 |
 
-All seven were written at P1. A verdict is not a signature: it records what a period concluded, and
-the plan stays open. A later period may overturn one; it writes a new period row and its rationale.
-History keeps the old label.
+All seven were written at P1; a verdict records what a period concluded, never a signature — a
+later period overturns one by a new period row and its rationale, and history keeps the old label.
