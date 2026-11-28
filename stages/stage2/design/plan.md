@@ -43,6 +43,9 @@
 >
 > **S2b (2026-11-28).** The slice's code was read under stage1/K20 and its findings paid or held —
 > a period row, not a task (C95, L40); the policy line seals it again.
+>
+> **S2c (2026-11-28).** The slice's commands were run against the film as it stands and `K4`'s
+> command narrowed — a period row, not a task (C100, C101, L42).
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).

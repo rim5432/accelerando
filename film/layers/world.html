@@ -79,7 +79,7 @@
         const curveTube = makeCurveTube(THREE, rig.curve);
         scene.add(curveTube);
 
-        // The look's materials, and the two nodes' devices — in the world from the first frame, each
+        // The look's materials, and the devices — one to a node — in the world from the first frame, each
         // set so that the point its head parks on (stage2/T7.1) stands on the station where the beam
         // arrives, facing as the station's frame does: the camera's travel is what brings each into the
         // picture. Each plays its verb from the arrival pulse, and is knocked on it (stage2/C34).
@@ -215,7 +215,18 @@
           // A flat device parks its parts far from its own origin (the board hangs a `park` behind the
           // dock), so tipping it about the dock would throw the plate across the frame instead of rocking
           // it: those devices tip about the point they name, and the dock swings instead (stage3, slot 5).
-          for (const { node, object, play, rest, facing, up, flat, focus, knock, park } of devices) {
+          for (const {
+            node,
+            object,
+            play,
+            rest,
+            facing,
+            up,
+            flat,
+            focus,
+            knock,
+            park,
+          } of devices) {
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
@@ -228,9 +239,7 @@
             // positional jump. The previous station's device is not anchored here: it stays parked
             // and the camera throws it out of frame.
             if (node.id === "s07" && frame < node.change.arrive) {
-              object.position
-                .copy(headWorld)
-                .sub(park.clone().applyQuaternion(object.quaternion));
+              object.position.copy(headWorld).sub(park.clone().applyQuaternion(object.quaternion));
             }
             // A device whose own entrance precedes the clock's arrival pulse carries its knock with it:
             // it declares the lead and the span, so the pulse rides its entrance and is spent by its
