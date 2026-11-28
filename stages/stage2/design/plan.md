@@ -49,8 +49,8 @@ its system is a module under [`film/systems/`](../../../film/systems/), and a de
 under `film/devices/` — two stand-ins from T4.1 (`C26`); the devices that perform are T12's. Every layer reads one table,
 [`film/timing.js`](../../../film/timing.js), which no hand writes
 ([`tools/clock/generate.py`](../../../tools/clock/generate.py) does). The probes of the hardest
-move stood under `probes/` and were deleted once `film/` carried their findings (`C117`); this
-stage's folder holds the record and the scripts that take a run, and nothing in it ships.
+move stand under [`probes/`](../probes/) and are not mounted. This stage's folder holds the record
+and the scripts that take a run; nothing in it ships.
 
 The sound these two holds are meant to carry — what the devices say, and what the head's dash says —
 is stage 9's work, piloted in its lab (`stages/stage9/work/sound-lab`, gitignored and not kept):
@@ -270,7 +270,7 @@ warmed before the first seek).
   *Comes to:* two numbers in the log; `K13` holds.
 - **T10.4** The seek test on each.
 
-**Status.** Done — L20 (`C52`). Both probes were built, measured and seek-tested, then deleted once `film/` carried their findings — `C117`; their sources are history at `eb16d5e`.
+**Status.** Done — L20 (`C52`).
 
 ### T11 · The node change, once
 

@@ -1,0 +1,8 @@
+{
+  "name": "handoff",
+  "kind": "sealed",
+  "runnable": false,
+  "entry": "index.html",
+  "film_copy": false,
+  "sources": "f7fc6ec^:stages/stage2/probes/handoff/film"
+}
