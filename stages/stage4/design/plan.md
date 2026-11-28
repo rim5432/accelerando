@@ -88,7 +88,7 @@ the numbers. No speed or size is typed here; each value lives in the page the ro
 | Slot | Set task | Camera task | The test | Pointer |
 |---|---|---|---|---|
 | 6 · Transformer | Stand the lattice dome — outline first, then the woven shell — and the title plane in perspective; the shell is the act's only enclosure | Ease-out near-hold, then rise past the dome and look down; the act's one named bend to the hold rule; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Arrival, hold and departure stills match the ledger row; the dome reads one structure, not a knot; the ink stays on the shell through the rise | [`space.md`](space.md) · Slot 6; [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
-| 7 · GPT-3 | Stand the tall hollow column with its open ring; rain overlay through the shaft | Hold the station frame; the column rises past it; no camera travel inside the window; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station fixed and the column rising; the date holds; no travel inside the window | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
+| 7 · GPT-3 | Stand the carried six-wafer stack: six copies of the 260 px wafer, white seams with the `ember` on the head wafer alone; rain between the layers | Hold the station frame; the stack rises past it; no camera travel inside the window; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station fixed and the stack rising; the date holds; no travel inside the window | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | 8 · ChatGPT | Stand the panel in the station band; the typed strings live in the screen band | Frontal hold with the settled push; the panel drops out the bottom at the leave; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The panel reads one flat UI; the glyphs are crisp at each typed beat; the head parks on the caret; the push stays inside the zoom bound | [`space.md`](space.md) · Slot 8; [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
 | 9 · Aurora | Stand the ring of racks around the dust core; the wall is the only moving surface | Lock inside; the racks stream outward as the inferred treadmill; no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the opening fixed at centre and the racks radial; the core stays unresolved; the instance count is priced in T1.1 | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
 | 10 · AlphaFold | Stand the chain along the function of time: unfolded zigzag to folded bundle | Near-hold while it folds; the bundle releases and drops out lower-left on the drop handoff; no glide, no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Still at the three fold states — zigzag, mid-fold, bundle; one material and one line weight; the tangle drops lower-left at the leave | [`space.md`](space.md) · Slot 10; [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10 |
@@ -157,22 +157,23 @@ person chooses between the two (`choices.md` · C24). Its entrance is the conden
 
 ### T3 · Slot 7 · GPT-3
 
-- **T3.1** Set. `stages/stage4/probes/s07`: the tall hollow column of fine verticals with its open
-  ring crown, the rain overlay through the shaft; geometry, extent and depth band per
-  [`space.md`](space.md) · Slot 7. **Comes to:** the column stands on the window's first frame
-  (`K12`) and rises past the station's frame, its ring leaving the top; the column reads at its
-  extent.
+- **T3.1** Set. `stages/stage4/probes/s07`: our own wafer stack copied upward — six plates of the
+  260 px wafer, seams 44 / 39 / 36 / 34 / 34 px apart and compressing to 32, the seams white
+  `paper` with the `ember` on the head wafer alone, the rain between the layers; geometry, extent
+  and depth band per [`space.md`](space.md) · Slot 7 (`choices.md` · C32, C34; `runtime/log.md` ·
+  L18). **Comes to:** the stack stands on the window's first frame (`K12`) and rises past the
+  station's frame, the top slice leaving first near k106; the pillar reads at its extent.
 - **T3.2** Camera. `stages/stage4/probes/s07`: the held station frame, no travel inside the window,
   per [`camera.md`](camera.md) · Slot 7 and its *The path curve* block. **Comes to:** a strip
-  across the hold reads the station fixed and the column rising (`K13`); zoom and roll at the
+  across the hold reads the station fixed and the stack rising (`K13`); zoom and roll at the
   frame's own values, roll only where the block names it.
 - **T3.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
   to:** 1080 × 1920, 30 fps, every frame of f608–720; the hold still, blurred, reads *scale*; the
   exit is a smear and then dark (`K8`).
 
 **Status.** Done (`runtime/log.md` · L3, L8). The station frame holds at the block's (pose travel
-0.000 u, zoom ×1.000, roll 0.000°) while the column rises past it in one monotone motion — the ring's
-rim leaves the top at k99 and all of it by k108 — and the corner carries no readout. Debts with
+0.000 u, zoom ×1.000, roll 0.000°) while the stack rises past it in one monotone motion — the top
+slice leaves the frame near k106 (top y ≈ 339 px out) — and the corner carries no readout. Debts with
 payers: the wireframe/rain masks and the shutter tier (`choices.md` · C19's lane), the mount, the
 head and the sound (`C20`).
 
@@ -245,7 +246,7 @@ Slots 6–10, 20.8 s of the film's 91.3, in three batches. Its stack is line and
 | Slot | Window | Date · Title | The claim | The device and the verb | The move |
 |---|---|---|---|---|---|
 | 6 | 496–608 · 112 f | 2017 · "Transformer" | "No recurrence; words related by attention alone." | A lattice dome woven by the beam; verb *weave*; the paper's title "Attention Is All You Need" on a plane | [`camera.md`](camera.md) · Slot 6 |
-| 7 | 608–720 · 112 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | A tall hollow column with an open ring; verb *scale* | [`camera.md`](camera.md) · Slot 7 |
+| 7 | 608–720 · 112 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | Six copied wafers stacked on the head; white seams, the `ember` on the head wafer alone; verb *scale* | [`camera.md`](camera.md) · Slot 7 |
 | 8 | 720–848 · 128 f | 2022.11 · "ChatGPT" | "A chat window puts the model in anyone's hands." | A typed panel; a question typed; the world's question "Why is this happening so fast?" | [`camera.md`](camera.md) · Slot 8 |
 | 9 | 848–976 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | Racks ringing a dust core, seen from inside; verb *wire* | [`camera.md`](camera.md) · Slot 9 |
 | 10 | 976–1120 · 144 f | 2024.10 · "AlphaFold" | "Chemistry Nobel for predicted protein structures." | A chain that folds; verb *fold* | [`camera.md`](camera.md) · Slot 10 |
