@@ -7,7 +7,7 @@ repository, an install, an mp4. Those belong under `work/`, which Git ignores, o
 nowhere. A file under `stages/` that a stage's pages cite is tracked: a fresh
 checkout must be able to read every cross-stage citation, and another stage's
 scratch — its `work/` or a lab it keeps — is named in text, not linked. A stage's
-code worktree at `stages/stageN/film/wtN` is a copy of the tree, not a build
+code worktree at `stages/stageN/films/wtN` is a copy of the tree, not a build
 output; it is skipped.
 
 This tool reports; it never deletes or stages. `--strict` exits 1 when it finds
@@ -65,7 +65,7 @@ def is_output_dir(name: str) -> bool:
 
 def is_stage_worktree(root: str, name: str) -> bool:
     """A stage code worktree is a copy of the tree, not a stage's output."""
-    return Path(root).name == "film" and WORKTREE_NAME.fullmatch(name) is not None
+    return Path(root).name in ("film", "films") and WORKTREE_NAME.fullmatch(name) is not None
 
 
 def is_output_file(name: str) -> bool:

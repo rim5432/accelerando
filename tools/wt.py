@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """wt — code worktrees for the stage build.
 
-A stage's code is worked in ``stages/stage<N>/film/wt1`` on branch ``stage/<N>``. Its records
-stay in the main tree and are committed there. A stage branch carries code and evidence only;
-the pre-commit hook refuses a stage record or a generated table on it. ``land`` removes the
-sandbox after the code and the record are committed, so a landed stage leaves no worktree
-behind.
+A stage's code is worked in ``stages/stage<N>/films/wt<N>`` on branch ``stage/<N>`` (or
+``stage/<N>-wt<N>`` for a second workspace). Its records stay in the main tree and are committed
+there. A stage branch carries code and evidence only; the pre-commit hook refuses a stage record
+or a generated table on it. ``land`` removes the sandbox after the code and the record are
+committed, so a landed workspace leaves no worktree behind.
 
 Commands:
     python tools/wt.py init                 install the hook, set wt.trunk
-    python tools/wt.py new <N>              worktree + branch stage/<N> from trunk
+    python tools/wt.py new <N> [-Name wtN]  worktree + branch stage/<N> from trunk
     python tools/wt.py list                 worktrees, branches, unlanded commits, dirty count
-    python tools/wt.py sync <N>             reset a clean sandbox to trunk (refuses unlanded work)
-    python tools/wt.py land <N> -Subject …  squash code, regenerate the table, commit code + record, remove sandbox
-    python tools/wt.py rm <N>               remove an abandoned worktree and its branch
+    python tools/wt.py sync <N> [-Name wtN] reset a clean sandbox to trunk (refuses unlanded work)
+    python tools/wt.py land <N> [-Name wtN] -Subject … squash code, regenerate, commit, remove sandbox
+    python tools/wt.py rm <N> [-Name wtN]   remove an abandoned worktree and its branch
     python tools/wt.py doctor               worktrees, render lock, disk, hook
 """
 
@@ -120,6 +120,7 @@ def read_trunk():
 TRUNK = read_trunk()
 STAGES = MAIN / "stages"
 WORKTREE_NAME = re.compile(r"wt\d+")
+DEFAULT_WORKSPACE = "wt1"
 
 
 def stage_root(number):
@@ -138,18 +139,22 @@ def common_git_dir():
 class Stage:
     number: int
     name: str
+    workspace: str
     path: Path
     branch: str
 
 
-def stage_info(number):
+def stage_info(number, workspace=DEFAULT_WORKSPACE):
     if not number or not re.fullmatch(r"\d+", number):
         raise WtError("a stage number is required (new 3, land 4, ...)")
+    if not WORKTREE_NAME.fullmatch(workspace or ""):
+        raise WtError("a workspace is wt1, wt2, ...")
     n = int(number)
     root = stage_root(n)
     if not root.is_dir():
         raise WtError(f"no stage folder at {root}")
-    return Stage(n, f"stage{n}", root / "film" / "wt1", f"stage/{n}")
+    branch = f"stage/{n}" if workspace == DEFAULT_WORKSPACE else f"stage/{n}-{workspace}"
+    return Stage(n, f"stage{n}", workspace, root / "films" / workspace, branch)
 
 
 def dirty_lines(repo):
@@ -247,12 +252,12 @@ def trunk_changes():
 def cmd_init(_args):
     ensure_tree()
     print(f"wt: trunk={TRUNK}")
-    print(f"wt: stage worktree=stages/stage<N>/film/wt1")
+    print(f"wt: stage worktree=stages/stage<N>/films/wtN")
     return 0
 
 
 def cmd_new(args):
-    info = stage_info(args.stage)
+    info = stage_info(args.stage, args.name)
     if info.path.exists():
         raise WtError(f"{info.path} already exists")
     if git(MAIN, "branch", "--list", info.branch).stdout.strip():
@@ -274,10 +279,12 @@ def worktree_entries():
     entries = []
     for block in git_out(MAIN, "worktree", "list", "--porcelain").split("\n\n"):
         path = None
+        branch = None
         for line in block.splitlines():
             if line.startswith("worktree "):
                 path = Path(line[len("worktree ") :].strip()).resolve()
-                break
+            elif line.startswith("branch refs/heads/"):
+                branch = line[len("branch refs/heads/") :].strip()
         if path is None:
             continue
         managed = None
@@ -286,9 +293,9 @@ def worktree_entries():
         except ValueError:
             relative = None
         if relative:
-            match = re.fullmatch(r"stages/stage(\d+)/film/(wt\d+)", relative)
+            match = re.fullmatch(r"stages/stage(\d+)/films/(wt\d+)", relative)
             if match:
-                managed = (path, int(match.group(1)))
+                managed = (int(match.group(1)), match.group(2), branch)
         entries.append((path, managed))
     return entries
 
@@ -297,34 +304,35 @@ def cmd_list(_args):
     proc = git(MAIN, "worktree", "list")
     print(proc.stdout.rstrip())
     entries = worktree_entries()
-    managed = [(path, meta[1]) for path, meta in entries if meta is not None]
+    managed = [(path, meta) for path, meta in entries if meta is not None]
     if managed:
         print()
-        for path, number in sorted(managed, key=lambda item: item[1]):
-            branch = f"stage/{number}"
+        for path, (number, workspace, branch) in sorted(managed, key=lambda item: (item[1][0], item[1][1])):
+            if not branch:
+                branch = "detached"
             ahead = run(
                 [GIT, "-C", str(path), "rev-list", "--count", f"{TRUNK}..{branch}"],
                 check=False,
-            )
+            ) if branch != "detached" else None
             dirty = run([GIT, "-C", str(path), "status", "--porcelain"], check=False)
-            ahead_text = ahead.stdout.strip() if ahead.returncode == 0 else "?"
+            ahead_text = ahead.stdout.strip() if ahead and ahead.returncode == 0 else "?"
             dirty_count = len(dirty.stdout.splitlines()) if dirty.returncode == 0 else -1
             print(
-                f"{path.parent.parent.name}/{path.name:<5} {branch:<9} "
+                f"stage{number}/{workspace:<5} {branch:<14} "
                 f"ahead {ahead_text:<3} dirty {dirty_count}"
             )
 
     outside = [path for path, meta in entries if meta is None and path != MAIN.resolve()]
     if outside:
         print()
-        print("outside stages/stage<N>/film/wt<N> (not this project's worktree):")
+        print("outside stages/stage<N>/films/wt<N> (not this project's worktree):")
         for path in outside:
             print(f"  {path}")
     return 0
 
 
 def cmd_sync(args):
-    info = stage_info(args.stage)
+    info = stage_info(args.stage, args.name)
     if not info.path.exists():
         raise WtError(f"no worktree at {info.path}")
     assert_no_render(info.path)
@@ -342,7 +350,7 @@ def cmd_sync(args):
 
 
 def cmd_land(args):
-    info = stage_info(args.stage)
+    info = stage_info(args.stage, args.name)
     if not info.path.exists():
         raise WtError(f"no worktree at {info.path}")
     assert_no_render(info.path)
@@ -524,7 +532,7 @@ def remove_worktree(info, force=False):
 
 
 def cmd_rm(args):
-    info = stage_info(args.stage)
+    info = stage_info(args.stage, args.name)
     remove_worktree(info, force=args.force)
     return 0
 
@@ -564,11 +572,12 @@ def build_parser():
     )
     sub = parser.add_subparsers(dest="command")
 
-    init = sub.add_parser("init", help="install the hook and make the worktree root", allow_abbrev=False)
+    init = sub.add_parser("init", help="install the hook", allow_abbrev=False)
     init.set_defaults(func=cmd_init)
 
     new = sub.add_parser("new", help="worktree + branch stage/<N> from trunk", allow_abbrev=False)
     new.add_argument("stage")
+    new.add_argument("-Name", "--name", dest="name", default=DEFAULT_WORKSPACE)
     new.set_defaults(func=cmd_new)
 
     listing = sub.add_parser("list", help="worktrees, branches, unlanded commits, dirty count", allow_abbrev=False)
@@ -576,10 +585,12 @@ def build_parser():
 
     sync = sub.add_parser("sync", help="reset a clean sandbox to trunk", allow_abbrev=False)
     sync.add_argument("stage")
+    sync.add_argument("-Name", "--name", dest="name", default=DEFAULT_WORKSPACE)
     sync.set_defaults(func=cmd_sync)
 
     land = sub.add_parser("land", help="squash code, regenerate the table, commit code + record", allow_abbrev=False)
     land.add_argument("stage")
+    land.add_argument("-Name", "--name", dest="name", default=DEFAULT_WORKSPACE)
     land.add_argument("-Subject", "--subject", dest="subject", default=None)
     land.add_argument("-Body", "--body", dest="body", default=None)
     land.add_argument("-Check", "--check", dest="check", action="store_true")
@@ -587,6 +598,7 @@ def build_parser():
 
     remove = sub.add_parser("rm", help="remove the worktree and its branch", allow_abbrev=False)
     remove.add_argument("stage")
+    remove.add_argument("-Name", "--name", dest="name", default=DEFAULT_WORKSPACE)
     remove.add_argument("-Force", "--force", dest="force", action="store_true")
     remove.set_defaults(func=cmd_rm)
 

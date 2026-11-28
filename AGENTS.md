@@ -158,19 +158,21 @@ expression. Keep the two apart.
 
 ## Worktrees
 
-A stage's **code** may be worked in its own worktree; its **records** stay on trunk. One worktree
-per open stage, branch `stage/<N>`, at `stages/stage<N>/film/wt1`. The worktree lives under the
-stage that owns the code, nowhere else: not beside the repository, not in `_scratch`, not in a
-hand-named folder. The branch carries `film/**`, the film's root design files (`STORYBOARD.md`,
-`frame.md`, `BRIEF.md`), and the stage's `probes/**` and runtime JSON. It never carries
-`stages/**/design/**`, `stages/**/runtime/*.md`, `stages/roadmap.md`, `stages/glossary.md`,
-`film/timing.js` or `tools/clock/timing.json`; those are written and committed on trunk, once, at
-land.
+A stage's **code** may be worked in its own worktree; its **records** stay on trunk. A stage may
+keep one or more code workspaces, each at `stages/stage<N>/films/wtN` — `wt1` by default, `wt2`
+for a second line — with branch `stage/<N>` for `wt1` and `stage/<N>-wtN` for a later workspace.
+The worktree lives under the stage that owns the code, nowhere else: not beside the repository,
+not in `_scratch`, not in a hand-named folder. The branch carries `film/**`, the film's root design
+files (`STORYBOARD.md`, `frame.md`, `BRIEF.md`), and the stage's `probes/**` and runtime JSON. It
+never carries `stages/**/design/**`, `stages/**/runtime/*.md`, `stages/roadmap.md`,
+`stages/glossary.md`, `film/timing.js` or `tools/clock/timing.json`; those are written and
+committed on trunk, once, at land.
 
 ```text
-python tools/wt.py new 3
+python tools/wt.py new 3                 # stages/stage3/films/wt1, branch stage/3
+python tools/wt.py new 3 -Name wt2       # a second line, branch stage/3-wt2
 python tools/wt.py land 3 -Subject "stage3/T3.3: ..." -Body "..."
-python tools/wt.py rm 3
+python tools/wt.py rm 3                  # only an abandoned line; land already removes the sandbox
 ```
 
 `tools/wt.py` also has `init`, `list`, `sync` and `doctor`; the pre-commit hook it installs
