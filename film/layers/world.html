@@ -97,27 +97,19 @@
           ["s10", makeChain],
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
-          const frame = rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
-          const { object, park, play, sharp, flat, speed, knock } = make(THREE, materials);
-          // A device that lies on the world's horizontal plane (a table, not a poster) declares it:
-          // the station's own up leans with the curve's crossing, and the camera's elevation is
-          // measured against the world's up, so a flat device mounted on the station's basis would
-          // be edge-on to a camera that stands high above it. Re-base the mount on the world's up,
-          // keeping the station's own ray as the device's near axis. Every other device keeps the
-          // station's frame (stage3, slot 5 — the board lies flat).
-          const basis = flat
-            ? (() => {
-                const x = new THREE.Vector3().setFromMatrixColumn(frame.basis, 0).normalize();
-                const y = new THREE.Vector3(0, 1, 0).addScaledVector(x, -x.y).normalize();
-                const z = new THREE.Vector3().crossVectors(x, y).normalize();
-                return new THREE.Matrix4().makeBasis(x, y, z);
-              })()
-            : frame.basis;
+          const { object, park, play, sharp, flat, soft, speed, knock } = make(THREE, materials);
+          // A device that lies on the world's horizontal plane (a table, not a poster) stands in the
+          // world's own frame, whatever lean the station's stand carries: its board is level and square
+          // to the film, and its camera path is written in that frame (stage3/C22,
+          // systems/camera.js · deviceFrame). Every other device keeps the station's frame.
+          const frame = flat
+            ? rig.deviceFrame(node)
+            : rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
           // The device parks its own parts in its local frame — the board hangs `park` below and behind
           // the head's dock — so the mount takes the dock: the device's origin goes where the head
           // stands, and `park` is subtracted once to put the BOARD's centre there. (The device keeps
           // its parts where its own record put them; the mount is what resolves them, once.)
-          object.quaternion.setFromRotationMatrix(basis);
+          object.quaternion.setFromRotationMatrix(frame.basis);
           object.position.copy(frame.origin).sub(park.clone().applyQuaternion(object.quaternion));
           object.updateMatrixWorld(true);
           scene.add(object);
@@ -134,6 +126,8 @@
             focus: sharp ? object.localToWorld(sharp.clone()) : object.position.clone(),
             facing: object.quaternion.clone(),
             up: new THREE.Vector3().setFromMatrixColumn(frame.basis, 1),
+            // A device that opens and closes its own blur through its slot names it (stage3, slot 5's dive).
+            soft,
             // A device that travels under a still camera names its slide in station px a frame.
             speed,
           };
@@ -171,7 +165,7 @@
           return u * u * (3 - 2 * u);
         };
 
-        function dofAt(t, sharp) {
+        function dofAt(t, sharp, soft) {
           const frame = frameOf(t);
           const node = nodeAtFrame(frame);
           if (!node || !DOF_NODES.has(node.id) || !sharp)
@@ -201,6 +195,9 @@
             const beat = (node.camera?.beats ?? []).find((b) => frame >= b.f0 && frame <= b.f1);
             if (beat && beat.name in BEAT_RADIUS) radius = BEAT_RADIUS[beat.name];
           }
+          // The device's own curve stands over the beats': one blur from the push to the end of the rise,
+          // with no step at a beat's edge.
+          if (soft) radius = soft(frame);
           return { focus, radius, softDepth };
         }
 
@@ -275,7 +272,7 @@
           shutter.draw(shutterAt(rig, t, travel).instants, (at, target) => {
             stand(at);
             const entry = devices.find((d) => d.node.id === nodeAtFrame(frameOf(at))?.id);
-            const { focus, radius, softDepth } = dofAt(at, entry?.focus);
+            const { focus, radius, softDepth } = dofAt(at, entry?.focus, entry?.soft);
             if (radius > 0) gather.renderInto(target, focus, radius, target === null, softDepth);
             else renderer.render(scene, camera);
           });

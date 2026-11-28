@@ -1,372 +1,322 @@
-// The AlphaGo node's device: a Go board slab with its grid, the stones already set on it, and the
-// one move that lands — a black stone that seats, and the cream ring that blooms from it
-// (stage3/T3.1). It is authored in the station's frame (systems/camera.js): x across the picture,
-// y up the station (the tabletop's normal), z along the table's depth toward the camera. The board
-// lies flat: its top face is the station's horizontal x-z plane at the group's origin, the 100 px
-// of thickness below it (−y). A length is in pixels of the film at the station's depth.
+// The AlphaGo node's device: a Go board lying level on the world's plane, stones coming down onto it one after
+// another through the hold, as the original's do, and then the one move the node makes — a black stone that
+// falls from high above the board through the dive, seats at the macro, and the ring of light that spreads from
+// it across the board (stage3/T3.1, C22; the slot's path and its records). It is written in the device's frame
+// (systems/camera.js · deviceFrame): x across the film, y the world's up, z toward the viewer at the hold, the
+// board's centre at the path's own `x` and `z`. A length is in px of the board, an intersection in (file, rank),
+// file 1 the left and rank 1 the far side.
 //
-// Its verb is *play*, and the claim is *beats Lee Sedol four to one in Seoul*. The steady
-// position — the two corner groups and the far half — rides in with the plate, pre-set at rest;
-// no stone falls through the air. The 37th move is the only stone that arrives: it hovers as a
-// lens above its seat, then seats, and a soft additive cream ring spreads on the board's plane
-// around it. The plate leaves as one rigid body, dragged out the bottom edge; nothing scatters.
+// Its verb is *play*, its claim *beats Lee Sedol four to one in Seoul*. The board's arrival, the camera's
+// push, dive and rise are the path's, not the device's: the plate never moves by itself, and once the rise has
+// carried it out of the picture it is not drawn again — the rig's stand looks back over where it lies.
 //
-// Frames are the node's own window f400–496 (30 fps). `play(since)` receives the film's frames
-// since the arrival pulse (f416); the record below is anchored to f400, so the device shifts the
-// argument by the arrival offset before reading its own beats. Every state is a pure function
-// of that frame: no clock, no seeded chance, no state between frames.
+// Every state is a pure function of the film's frame: no clock, no chance, nothing kept between frames.
 import { PIXEL } from "/film/systems/camera.js";
+import { PALETTE } from "/film/systems/tokens.js";
+import { NODES } from "/film/timing.js";
 
-// --- Station geometry (contract, measured off the reference) -------------------------------
-const LINES = 19; // intersections a side; 19×19 lines, 18×18 cells
-const PITCH = 50.0; // px between lines, at the station's depth
-const GRID = (LINES - 1) * PITCH; // 900 px the lattice spans
-const FACE = 950; // the top face, square px (1.000)
-const RIM = (FACE - GRID) / 2; // bare wood between the outer line and the edge
-const THICK = 100; // the slab's thickness: below the top face, toward −y
-const STONE_R = 22.5; // a stone's radius, Ø 45 px = 0.45 of the pitch
-const STONE_H = 12.5; // the dome's crown height above the skirt
-const RING_R = 331; // the halo's radius, station px (f436 horizontal semi-axis 330.8 @1080);
-// the 62 px minor semi-axis is the descent's foreshortening, the camera's to produce
-const CLEAR = 120; // the head's park above the far rim, in clear sky
+const LINES = 19; // intersections a side
+const PITCH = 47.1; // px between lines: eighteen cells over 89 % of the face, the rest bare wood
+const GRID = PITCH * (LINES - 1);
+const FACE = 950;
+const THICK = 64; // the slab's, below the top face: 1.3 cells, as the original's side shows at the macro
+const STONE_R = 22; // a stone's radius: 0.94 of a cell
+const STONE_H = 9; // half its thickness: a lens 18 px tall, its rim 9 px above the face
+const RING_R = 104; // the ring's radius at full spread: 2.2 cells
+const RING_SIGMA = 4.2; // its glow's: a cream core that thins out over 12 px
+const WARMTH = 0.6; // of `amber` in the board's top, the rest `dust` (aesthetic.md · Slot 5 · The imagery)
 
-// --- Recorded beats, in frames since f400 (the film's own absolute frame in parentheses) -------
-const F0 = 400; // the node's first frame
-const ARRIVE = 416; // the arrival pulse; `since` counts from here
-const ENTRY = 11; // f411: the board's first pixels, a large defocused plate at full frame
-const SETTLE = 16; // f416: the plate has contracted into its place
-const HOVER = 49; // f449: the 37th black stone hovers as a lens above its seat
-const SEAT = 52; // f452: it seats; the ring opens (front/lower arc)
-const RING_FULL = 56; // f456: the ring is a full circle
-const RING_WIDE_END = 62; // f459–462: the ring's widest frames
-const RING_GONE = 66; // f466: the ring is gone
-const EXIT_START = 62; // f462: the rise takes the rigid plate down
-const EXIT_END = 77; // f477: the board's last pixel leaves the bottom edge
+// The frames are the node's own, f400–f496, each read off the original's through the uniform mapping of its
+// 136 frames onto our 96 (ours 400 + (theirs − 357) × 96/136).
+const ARRIVE = 416; // the clock's arrival pulse: the hold's first frame; `play` is called with the frames since it
+const ENTRY = 410.6; // the board's first frame (the original's f372): there all at once, nearly twice the hold's size, all blur
+const EXIT = 477.9; // the frame after its last (the original's f466): out of the picture by the rise, it is not drawn again
+const DROP = 2.2; // a stone's fall, in frames, from DROP_H
+const DROP_H = 90;
 
-// --- Material tokens, read off the reference capture ----------------------------------------
-const TOP = 0xc7af87; // (199,175,135) flat face wood
-const SIDE = 0x765c35; // (118,92,53) side face, 0.264× the top's relative luminance
-const INK = 0x765e39; // (118,94,57) lattice ink, 1 px core plus antialias
-const BLACK_FACE = 0x3a322a; // (58,50,42)
-const BLACK_EDGE = 0x0f0805; // (15,8,5) clamped lower edge
-const BLACK_HL = 0x483d32; // (72,61,50) crown crescent
-const WHITE_TOP = 0xe0d7c1; // (224,215,193)
-const WHITE_UNDER = 0xc6b593; // (198,181,147) shaded underside
-const WHITE_HL = 0xe4ddd6; // (228,221,214)
-const RING_CREAM = 0xe2d9cd; // (226,217,205)
-
-// The steady position, pre-set at rest: the two near corner groups and the far half. 17 black /
-// 15 white. The key stone is separate — it is the one that lands.
-const PREPLACED = [
-  // far half
-  { at: [3, 14], black: true },
-  { at: [8, 15], black: true },
-  { at: [15, 14], black: true },
-  { at: [6, 12], black: true },
-  { at: [10, 13], black: true },
-  { at: [13, 12], black: true },
-  { at: [11, 14], black: true },
-  { at: [5, 13], black: false },
-  { at: [9, 14], black: false },
-  { at: [12, 13], black: false },
-  { at: [7, 11], black: false },
-  { at: [16, 12], black: false },
-  // near-left corner group
-  { at: [1, 3], black: true },
-  { at: [2, 5], black: true },
-  { at: [3, 2], black: true },
-  { at: [1, 1], black: true },
-  { at: [2, 3], black: false },
-  { at: [3, 4], black: false },
-  { at: [1, 5], black: false },
-  { at: [4, 2], black: false },
-  { at: [2, 1], black: false },
-  // near-right corner group
-  { at: [16, 3], black: true },
-  { at: [15, 2], black: true },
-  { at: [14, 4], black: true },
-  { at: [17, 2], black: true },
-  { at: [15, 4], black: false },
-  { at: [16, 5], black: false },
-  { at: [17, 4], black: false },
-  { at: [14, 2], black: false },
-  // mid-right, around the move's seat
-  { at: [12, 5], black: true },
-  { at: [13, 6], black: true },
-  { at: [13, 4], black: false },
+// The stones standing at the end of the hold, read off the original's f396 intersection by intersection
+// (the reference's board, 2026-11-28): (file, rank, black, the frame it comes down at — 0 for those already
+// standing when the board arrives). Thirteen come down in the first burst, one a frame; seven after three
+// frames' pause. The original's order does not alternate, so this is its staging, not a game's record.
+const POSITION = [
+  [3, 4, 1, 0],
+  [9, 3, 1, 0],
+  [16, 4, 1, 0],
+  [3, 14, 1, 0],
+  [13, 16, 1, 0],
+  [14, 17, 1, 0],
+  [15, 16, 1, 0],
+  [16, 15, 1, 0],
+  [4, 10, 0, 0],
+  [4, 16, 0, 0],
+  [6, 17, 0, 0],
+  [15, 17, 0, 0],
+  [16, 17, 0, 0],
+  [17, 14, 0, 0],
+  [17, 16, 0, 0],
+  [3, 16, 1, 414.8],
+  [2, 16, 1, 415.9],
+  [2, 17, 1, 416.3],
+  [3, 15, 0, 416.6],
+  [4, 15, 1, 417.6],
+  [2, 15, 0, 418.3],
+  [4, 17, 1, 419.0],
+  [4, 18, 1, 419.7],
+  [2, 14, 0, 420.2],
+  [5, 16, 0, 420.6],
+  [3, 13, 0, 421.0],
+  [10, 16, 1, 421.3],
+  [3, 7, 0, 423.7],
+  [5, 4, 1, 424.0],
+  [17, 6, 0, 424.4],
+  [17, 5, 1, 424.8],
+  [16, 6, 0, 425.4],
+  [14, 4, 1, 425.9],
+  [16, 9, 0, 426.3],
 ];
-// The 37th move: the only stone that arrives, and the ring's centre.
-const KEY = { at: [9, 9], black: true };
+// The move's stone: black, on the fifth line from the right and the middle row (the original's macro, read
+// against its lattice). It shows from the hold's last frames as a point that grows to a stone, hangs about
+// 600 px over the board through the push (three of the original's push frames put its ray within 2–24 px of
+// the vertical over the seat), drops to 260 px as the dive begins, sinks slowly while the camera keeps it a
+// little above the middle of the picture, and seats with the last 70 px in under a frame. The heights are the
+// original's, read back along the ray through the stone (path2, keyfall).
+const KEY = [15, 10];
+const KEY_FALL = [
+  // film frame, px above the board
+  [424, 620],
+  [437, 600],
+  [440.6, 290],
+  [444.6, 225],
+  [448, 142],
+  [450.6, 68],
+  [451.5, 0],
+];
+const KEY_GROW = [
+  // film frame, the stone's size against its own
+  [424, 0.15],
+  [430, 1],
+];
 
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
-const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
-const between = (s, from, to) => clamp((s - from) / (to - from));
+const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+const smooth = (p) => {
+  const u = clamp01(p);
+  return u * u * (3 - 2 * u);
+};
 
-// A soft radial disc, shared by the contact shadows: dark at the centre, clear at the edge. The
-// disc hugs the stone's footprint — 12 % beyond the stone's Ø, not a halo around it.
-function shadowTexture(THREE) {
-  const c = document.createElement("canvas");
-  c.width = c.height = 128;
-  const ctx = c.getContext("2d");
-  const g = ctx.createRadialGradient(64, 64, 16, 64, 64, 64);
-  g.addColorStop(0, "rgba(20,14,8,0.16)");
-  g.addColorStop(0.55, "rgba(20,14,8,0.06)");
-  g.addColorStop(1, "rgba(20,14,8,0)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 128, 128);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-// The ring's halo: a cream band on the board's plane, a bright core decaying to a soft falloff —
-// not a drawn tube. Layered strokes give the core its width and the outer haze its edge.
-function ringTexture(THREE) {
-  const c = document.createElement("canvas");
-  c.width = c.height = 512;
-  const ctx = c.getContext("2d");
-  const cx = 256;
-  const planeHalf = RING_R + 40; // station px the plane covers to one side
-  const toCanvas = cx / planeHalf; // canvas px per station px
-  const radius = RING_R * toCanvas;
-  const creamRGB = new THREE.Color(RING_CREAM);
-  const cream = (a) =>
-    `rgba(${Math.round(creamRGB.r * 255)},${Math.round(creamRGB.g * 255)},${Math.round(
-      creamRGB.b * 255,
-    )},${a})`;
-  ctx.lineCap = "round";
-  // Station widths: bright core ≈22 px, mid falloff ≈32, diffuse edge ≈40 (spec 18–22 core,
-  // ≈40 falloff at the station's depth); the canvas conversion keeps them fixed as RING_R grows.
-  const band = (widthStation, alpha) => {
-    ctx.beginPath();
-    ctx.arc(cx, cx, radius, 0, Math.PI * 2);
-    ctx.strokeStyle = cream(alpha);
-    ctx.lineWidth = widthStation * toCanvas;
-    ctx.stroke();
+// One curve over the frames: the value at each key, eased between them — zero slope at no key but the first
+// and the last, so a fall accelerates and a spread never stops dead.
+function curve(keys) {
+  return (f) => {
+    if (f <= keys[0][0]) return keys[0][1];
+    for (let i = 0; i < keys.length - 1; i++) {
+      const [f0, v0] = keys[i];
+      const [f1, v1] = keys[i + 1];
+      if (f <= f1) return v0 + (v1 - v0) * smooth((f - f0) / (f1 - f0));
+    }
+    return keys[keys.length - 1][1];
   };
-  band(40, 0.07);
-  band(32, 0.16);
-  band(22, 0.28);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
 }
 
-export function makeAlphaGo(THREE) {
+// The same by straight lengths: for a fall whose speed is read frame by frame, where an ease at every key
+// would stop the stone at each of them.
+function line(keys) {
+  return (f) => {
+    if (f <= keys[0][0]) return keys[0][1];
+    for (let i = 0; i < keys.length - 1; i++) {
+      const [f0, v0] = keys[i];
+      const [f1, v1] = keys[i + 1];
+      if (f <= f1) return v0 + ((v1 - v0) * (f - f0)) / (f1 - f0);
+    }
+    return keys[keys.length - 1][1];
+  };
+}
+
+// A stone: a lens. Its profile is a superellipse's, so the rim is an edge and the crown a dome, and the
+// rim point is given twice to break the normal there.
+function lensGeometry(THREE, px) {
+  const points = [];
+  const steps = 12;
+  const rim = (u) => STONE_R * u;
+  const height = (u) => STONE_H * (1 - u ** 1.6) ** (1 / 1.6);
+  for (let i = 0; i <= steps; i++) points.push([rim(i / steps), -height(i / steps)]);
+  for (let i = steps; i >= 0; i--) points.push([rim(i / steps), height(i / steps)]);
+  return new THREE.LatheGeometry(
+    points.map(([r, h]) => new THREE.Vector2(px(r), px(h))),
+    28,
+  );
+}
+
+export function makeAlphaGo(THREE, materials) {
   const px = (n) => n * PIXEL;
   const object = new THREE.Group();
   const board = new THREE.Group();
+  const path = NODES.find((n) => n.id === "s05")?.camera?.path;
+  board.position.set(px(path?.x ?? 0), 0, px(path?.z ?? 0));
   object.add(board);
-  // The plate group: the entrance scale and the rigid exit translation ride here, so the rest
-  // pose the park sets on the board group is untouched.
   const plate = new THREE.Group();
   board.add(plate);
 
-  // The slab: one flat tan top face on the x-z plane, darker warm-brown sides, right-angled
-  // corners. The 100 px of thickness runs below the face (−y). No rim, bevel, paint border or
-  // cast shadow; the edges simply end. Box faces: +x, −x, +y (top), −y (foot), +z, −z.
-  const sideMat = new THREE.MeshBasicMaterial({ color: SIDE });
-  const topMat = new THREE.MeshBasicMaterial({ color: TOP });
-  const base = new THREE.Mesh(new THREE.BoxGeometry(px(FACE), px(THICK), px(FACE)), [
-    sideMat,
-    sideMat,
-    topMat,
-    sideMat,
-    sideMat,
-    sideMat,
-  ]);
-  base.position.y = -px(THICK / 2);
-  plate.add(base);
+  // The slab is one lit solid: its top in dust warmed toward amber, its sides the same wood, a tone
+  // each by the look's key and fill. Square edges; no rim, no bevel, no shadow on a floor.
+  const wood = new THREE.Color(PALETTE.dust).lerp(new THREE.Color(PALETTE.amber), WARMTH);
+  // The sides are the fill's own tone: the same wood a seventh darker, so the fill does not blow it white.
+  const slab = new THREE.Mesh(
+    new THREE.BoxGeometry(px(FACE), px(THICK), px(FACE)),
+    materials.solid(wood.clone().multiplyScalar(0.86)),
+  );
+  slab.position.y = px(-THICK / 2);
+  plate.add(slab);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(px(FACE), px(FACE)), materials.solid(wood));
+  face.rotation.x = -Math.PI / 2;
+  face.position.y = px(0.05);
+  plate.add(face);
 
-  // The 19×19 lattice: 1 px ink cores in the warm brown, lying on the top face, stopping at its
-  // boundary. The lines do not wrap the side face.
-  const gridMat = new THREE.MeshBasicMaterial({ color: INK });
-  const stripZ = new THREE.BoxGeometry(px(1), px(0.8), px(GRID));
-  const stripX = new THREE.BoxGeometry(px(GRID), px(0.8), px(1));
-  for (let i = 0; i < LINES; i++) {
-    const p = px((i - (LINES - 1) / 2) * PITCH);
-    const v = new THREE.Mesh(stripZ, gridMat);
-    v.position.set(p, px(0.4), 0);
-    plate.add(v);
-    const h = new THREE.Mesh(stripX, gridMat);
-    h.position.set(0, px(0.4), p);
-    plate.add(h);
-  }
-
-  const squareOf = ([file, rank]) =>
-    new THREE.Vector3(
-      px((file - (LINES - 1) / 2) * PITCH),
-      0,
-      px((rank - (LINES - 1) / 2) * PITCH),
-    );
-
-  const shadowTex = shadowTexture(THREE);
-
-  // A stone: a domed lens, not a flat disc. The dome stands on the face with its crown toward +y;
-  // the crown's own vertices shade from the lit top to the clamped lower edge, so there is no
-  // equator seam; a thin foot tucks under the rim; a crown crescent and a soft contact shadow
-  // finish it. No glow.
-  const stone = ({ at, black }) => {
-    const seat = squareOf(at);
-    const face = black ? BLACK_FACE : WHITE_TOP;
-    const under = black ? BLACK_EDGE : WHITE_UNDER;
-    const hl = black ? BLACK_HL : WHITE_HL;
-
-    // The contact shadow stays on the face: even the hovering key stone casts onto its seat.
-    // The disc is the footprint +12 %, not a halo. The plane lies on the x-z surface.
-    const shadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(px(STONE_R * 2 * 1.12), px(STONE_R * 2 * 1.12)),
-      new THREE.MeshBasicMaterial({
-        map: shadowTex,
-        transparent: true,
-        depthWrite: false,
-      }),
-    );
-    shadow.rotation.x = -Math.PI / 2;
-    shadow.position.copy(seat);
-    shadow.position.y = px(0.3);
-    plate.add(shadow);
-
-    const token = new THREE.Group();
-    const foot = new THREE.Mesh(
-      new THREE.CylinderGeometry(px(STONE_R * 0.9), px(STONE_R * 0.82), px(1.2), 24),
-      new THREE.MeshBasicMaterial({ color: under }),
-    );
-    foot.position.y = px(0.6);
-    token.add(foot);
-
-    const crownGeo = new THREE.SphereGeometry(px(STONE_R), 24, 16);
-    const crownPos = crownGeo.attributes.position;
-    const crownColors = new Float32Array(crownPos.count * 3);
-    const topC = new THREE.Color(face);
-    const underC = new THREE.Color(under);
-    const shade = new THREE.Color();
-    for (let i = 0; i < crownPos.count; i++) {
-      const t = (crownPos.getY(i) / px(STONE_R) + 1) / 2; // 0 at the lower pole, 1 at the crown pole
-      shade.copy(underC).lerp(topC, t);
-      crownColors[i * 3] = shade.r;
-      crownColors[i * 3 + 1] = shade.g;
-      crownColors[i * 3 + 2] = shade.b;
-    }
-    crownGeo.setAttribute("color", new THREE.BufferAttribute(crownColors, 3));
-    const crown = new THREE.Mesh(crownGeo, new THREE.MeshBasicMaterial({ vertexColors: true }));
-    crown.scale.y = 0.45;
-    crown.position.y = px(STONE_R * 0.45 * 0.5);
-    token.add(crown);
-
-    const crescent = new THREE.Mesh(
-      new THREE.CircleGeometry(px(STONE_R * 0.34), 16),
-      new THREE.MeshBasicMaterial({
-        color: hl,
-        transparent: true,
-        opacity: 0.7,
-        depthWrite: false,
-      }),
-    );
-    crescent.rotation.x = -Math.PI / 2;
-    crescent.position.set(
-      px(-STONE_R * 0.3),
-      px(STONE_R * 0.45 + STONE_H * 0.2),
-      px(STONE_R * 0.32),
-    );
-    token.add(crescent);
-
-    token.position.copy(seat);
-    plate.add(token);
-    return token;
+  // The lattice and its nine points are drawn lines in `panel`, laid a third of a pixel over the face.
+  const ink = new THREE.MeshBasicMaterial({
+    color: PALETTE.panel,
+    transparent: true,
+    opacity: 0.75,
+    depthWrite: false,
+  });
+  const LINE = 1.4;
+  const flat = (geometry, x, z) => {
+    geometry.rotateX(-Math.PI / 2);
+    const mesh = new THREE.Mesh(geometry, ink);
+    mesh.position.set(px(x), px(0.3), px(z));
+    plate.add(mesh);
   };
+  const grid = (i) => (i - (LINES - 1) / 2) * PITCH; // a lattice's line, counted from 0
+  const at = (n) => grid(n - 1); // a file or a rank, counted from 1, as the stones are
+  for (let i = 0; i < LINES; i++) {
+    flat(new THREE.PlaneGeometry(px(GRID + LINE), px(LINE)), 0, grid(i));
+    flat(new THREE.PlaneGeometry(px(LINE), px(GRID + LINE)), grid(i), 0);
+  }
+  for (const i of [3, 9, 15])
+    for (const j of [3, 9, 15]) flat(new THREE.CircleGeometry(px(3.4), 16), grid(i), grid(j));
 
-  PREPLACED.forEach((s) => stone(s));
+  const square = ([file, rank]) => new THREE.Vector3(px(at(file)), 0, px(at(rank)));
 
-  // The key stone: hidden until it hovers above its seat; the one stone that lands.
-  const keyStone = stone(KEY);
-  keyStone.visible = false;
+  // Stones are matte lit solids: black in `panel`, white in `paper`, each shaded by the look alone.
+  const lens = lensGeometry(THREE, px);
+  const black = materials.solid("panel");
+  const white = materials.solid("paper");
+  const stone = (seat, isBlack) => {
+    const mesh = new THREE.Mesh(lens, isBlack ? black : white);
+    mesh.position.copy(square(seat)).setY(px(STONE_H));
+    plate.add(mesh);
+    return mesh;
+  };
+  const drops = POSITION.filter(([, , , lands]) => lands > 0).map(
+    ([file, rank, isBlack, lands]) => ({
+      mesh: stone([file, rank], isBlack),
+      lands,
+    }),
+  );
+  POSITION.filter(([, , , lands]) => !lands).forEach(([file, rank, isBlack]) =>
+    stone([file, rank], isBlack),
+  );
 
-  // The ring: an additive cream halo concentric with the key stone, lying in the board's horizontal
-  // plane, around it.
+  const keyStone = stone(KEY, true);
+  const keyHeight = line(KEY_FALL);
+  const keySize = curve(KEY_GROW);
+
+  // The ring: light laid on the board's plane and added to what is under it — a cream core that thins out
+  // over twelve px, its far arc dimmer than its near, since the board is seen from low. Its width is in px of
+  // the board whatever its radius.
+  const extent = RING_R + 4 * RING_SIGMA;
   const ring = new THREE.Mesh(
-    new THREE.PlaneGeometry(px(2 * (RING_R + 40)), px(2 * (RING_R + 40))),
-    new THREE.MeshBasicMaterial({
-      map: ringTexture(THREE),
+    new THREE.PlaneGeometry(px(2 * extent), px(2 * extent)),
+    new THREE.ShaderMaterial({
+      uniforms: {
+        radius: { value: 0 },
+        sigma: { value: RING_SIGMA },
+        extent: { value: extent },
+        tone: { value: new THREE.Color(PALETTE.paper) },
+        gain: { value: 0 },
+      },
+      vertexShader: `
+        varying vec2 vBoard;
+        void main() {
+          vBoard = (position.xy) / ${PIXEL.toFixed(6)};
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform float radius;
+        uniform float sigma;
+        uniform vec3 tone;
+        uniform float gain;
+        varying vec2 vBoard;
+        void main() {
+          float d = length(vBoard) - radius;
+          float near = 1.0 - 0.45 * smoothstep(-radius, radius, vBoard.y);
+          float a = exp(-0.5 * d * d / (sigma * sigma)) * gain * near;
+          gl_FragColor = vec4(tone * a, a);
+          #include <colorspace_fragment>
+        }`,
       transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
       depthWrite: false,
+      blending: THREE.AdditiveBlending,
     }),
   );
   ring.rotation.x = -Math.PI / 2;
-  ring.position.copy(squareOf(KEY.at));
-  ring.position.y = px(2);
+  ring.position.copy(square(KEY)).setY(px(0.6));
   plate.add(ring);
+  const ringRadius = curve([
+    [452.2, STONE_R],
+    [455.8, RING_R],
+  ]);
+  const ringGain = curve([
+    [452.2, 0],
+    [453.6, 0.55],
+    [461.4, 0.55],
+    [465.6, 0],
+  ]);
 
-  // The park stands in clear sky above the far rim: the local origin is that point, so the head
-  // docks there wherever the station sets the board. The plate itself is level on the tabletop;
-  // the camera's descent produces the oblique reads.
-  const park = new THREE.Vector3(0, 0, -(GRID / 2 + RIM / 2) - CLEAR);
-  board.position.copy(park);
-
-  // Where the hold is sharp: the key stone's rest position, in the object's local frame (the
-  // board child's park offset is baked in so `object.localToWorld` resolves it once). The depth
-  // pass projects it to a world focus point (world.html); `focus` carries the same rest point.
-  const sharp = squareOf(KEY.at).add(board.position);
-  sharp.y = 0;
-  const focus = sharp.clone();
-
-  // What every part shows at a frame of the hold. The record's beats are anchored to f400;
-  // `since` counts from the arrival pulse, so shift it back to the node's first frame.
   function play(since) {
-    const f = since + (ARRIVE - F0);
-
-    // Entrance: a hard cut on a large blurred plate, contracting into its place by SETTLE.
-    const present = f >= ENTRY;
-    plate.visible = present;
-    if (!present) return;
-    const enter = between(f, ENTRY, SETTLE);
-    // The arrive beat sits at ×1.000 (the hold's framing); the device contracts 1.26 → 1.000,
-    // matching the reference's 531 → 422 px entry (≈1.26×) without multiplying the camera's zoom.
-    const enterScale = 1 + 0.26 * (1 - within(enter));
-    plate.scale.setScalar(enterScale);
-
-    // The key stone: hovers above its seat from HOVER, seats by SEAT. The children already sit on
-    // the face, so the token's own y is the lift alone, along +y.
-    const hover = between(f, HOVER, SEAT);
-    keyStone.visible = f >= HOVER;
+    const f = since + ARRIVE;
+    plate.visible = f >= ENTRY && f < EXIT;
+    if (!plate.visible) return;
+    for (const { mesh, lands } of drops) {
+      // A stone comes down from DROP_H, faster as it goes, and is seated at its frame.
+      const u = clamp01((f - (lands - DROP)) / DROP);
+      mesh.visible = u > 0;
+      mesh.position.y = px(STONE_H + DROP_H * (1 - u) ** 2);
+    }
+    keyStone.visible = f >= KEY_FALL[0][0];
     if (keyStone.visible) {
-      const lift = 56 * (1 - within(hover));
-      keyStone.position.y = px(lift);
+      keyStone.position.y = px(STONE_H * keySize(f) + keyHeight(f));
+      keyStone.scale.setScalar(keySize(f));
     }
-
-    // The ring: opens with the seat, full by RING_FULL, widest RING_WIDE–RING_WIDE_END, gone by
-    // RING_GONE. Radius grows from the stone to its full halo; the haze fades out at the end.
-    const spread = between(f, SEAT, RING_FULL);
-    const faded = between(f, RING_WIDE_END, RING_GONE);
-    const ringOn = spread > 0 && faded < 1;
-    ring.visible = ringOn;
-    if (ringOn) {
-      const eased = within(spread);
-      const radius = STONE_R + (RING_R - STONE_R) * eased;
-      ring.scale.setScalar(radius / RING_R);
-      ring.material.opacity = (0.25 + 0.75 * eased) * (1 - faded);
+    ring.visible = f >= 452.2 && f < 465.6;
+    if (ring.visible) {
+      ring.material.uniforms.radius.value = ringRadius(f);
+      ring.material.uniforms.gain.value = ringGain(f);
     }
-
-    // Exit: the whole plate — slab, lattice, stones, ring — rides down as one rigid body. The board's
-    // local y is its own normal, and the flat mount lays that on the world's up, so a negative local y
-    // is the world's down: the plate leaves through the bottom of the frame, not sideways in its plane.
-    const leave = between(f, EXIT_START, EXIT_END);
-    const leaveEase = within(leave);
-    plate.position.y = px(-1500 * leaveEase);
-    if (leave >= 1) plate.visible = false;
   }
+
+  // Where the hold is soft: the near band opens through the push and the dive, is widest at the macro — the
+  // move's stone sharp, the stones a cell nearer and the far side already soft — and closes through the rise.
+  const soft = curve([
+    [428, 0],
+    [437, 6],
+    [446, 10],
+    [452, 13],
+    [459, 13],
+    [474, 0],
+  ]);
+
+  // Where the hold is sharp: the move's seat, in the object's frame.
+  const sharp = square(KEY).add(board.position);
 
   return {
     object,
-    park,
+    park: new THREE.Vector3(),
     play,
     sharp,
-    focus,
+    focus: sharp.clone(),
     flat: true,
-    // The plate cuts in at ENTRY (f411) and its own pulse is spent by SETTLE (f416): the clock's
-    // arrival pulse is five frames later, so this device carries its knock with it (world.html).
-    knock: { lead: ARRIVE - ENTRY, frames: SETTLE - ENTRY },
+    soft,
+    // The board's arrival is the path's own: the arrival pulse rocks nothing.
+    knock: { frames: 1 },
   };
 }

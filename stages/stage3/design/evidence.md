@@ -80,3 +80,28 @@ only when both axes are in band: a width inside its band does not pass it if the
   s05; the slots have not been rendered.
 - The reference's in-world labels and its move-37 narrative are recorded here as evidence of
   how the original arranged the node; they are not our copy (`correspondence.md` rows 4–5).
+## Slot 5 · The camera against the original — T3.2 · C22, K18
+
+Ours beside the original at the instants the uniform mapping puts on ours (k = 96/136): stills of
+the root composition at HEAD `3a71e2a` with the node's change and nothing else, paired with the
+original's frames. The far edge is its height in the picture at x = 0 and x = 479 of the
+original's 480 × 852; the stone is the move's own, its centre.
+
+| Ours | Original | Far edge, original | Far edge, ours (the path's) | The move's stone, original (x, y) | The move's stone, ours | Read |
+|---|---|---|---|---|---|---|
+| f411 | f373 | 328, 331 | 329, 327 | not yet shown | not yet shown | the board's first frames: level, the same size |
+| f424 | f391 | 308, 309 | 310, 309 | — | — | the hold: every stone within 5 px of its place, read on the still |
+| f433 | f404 | 270, 269 | ≈ 275, 272 | 358, 480 | 356, 484 | the push: the stones along the far side within 2 px |
+| f445 | f421 | 469, 546 | 465, 540 | 250, 352 | 247, 348 | the dive: the far side's stones within 5 px, the near stones soft in both |
+| f452 | f431 | 302, 345 | 337, 382 | 245, 413 | 246, 412 | the landing: the ring opening about the stone; our far edge 35 px low, between its keys |
+| f456 | f436 | 304, 347 | 308, 349 | 242, 410 | 249, 420 | the macro: the ring 2.2 cells, the slab's side under the near edge |
+| f466 | f450 | 751, 791 | 750, 790 | 203, 568 (f455) | 207, 570 | the rise's first half: the move's stone and the white beside it within 9 px |
+| f471 | f458 | 812, 856 | 813, 858 | 190, 640 | 193, 642 | the rise: the far side's line held, the near stones gone below |
+| f477 | f466 | 833, 873 | 828, 861 | — | — | the rise: the last of the board at the frame's bottom |
+| f486 | f479 | stars and the head | stars and the head | — | — | the exit |
+
+Differences held, not closed: the slab's side stands about 100 px lower at the macro's left than
+the original's (the lens, `C22` · 6); the head's glow is a disc of its own where the original's is a
+point on a line (the beam layer); the sky's dust is far denser than the original's (the void layer);
+the copy types a beat behind (the HUD layer); and slot 4's outlined decks stand in the hold's
+upper left (slot 4's device, `T2`). None is this node's file.

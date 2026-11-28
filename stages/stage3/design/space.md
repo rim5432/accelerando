@@ -101,3 +101,14 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
   level turns the stones into bodies across a plain, which is what the skim exploits; the
   ring on one stone gives the dive and the macro hold their centre. The geometry does not
   decide the move — that is [`camera.md`](camera.md).
+- **Read again (`C23`).** The board as the original shows it, at 3× to 8×, on 2026-11-28: 950 px
+  square and **64 px thick** (1.3 cells, from the height of its side at the macro's right end);
+  its face in `dust` and `amber` at 0.6, its sides the same wood a seventh darker under the fill;
+  the lattice in `panel` at 0.75. **Thirty-five stones** stand at the end of the hold — eighteen
+  black, seventeen white — and fifteen of them come down while the camera holds or pushes,
+  one a frame ([`film/devices/alphago.js`](../../../film/devices/alphago.js) · `POSITION`). The
+  move's stone is black at **(15,10)** — the fifth line from the right, the middle row — and the
+  ring that spreads from it is **2.2 cells** wide, 104 px, a cream glow added to the board. The
+  stones are matte lit solids still: the original's are domed and glossy, and the look allows no
+  specular ([`aesthetic.md`](aesthetic.md) · Slot 5; `K6`, `K12`). The board is drawn from its
+  first frame to the frame after its last (`C24`, a change to `K13`).

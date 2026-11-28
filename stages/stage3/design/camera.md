@@ -452,3 +452,55 @@ ratio ≈1.00 — round, not foreshortened.
   · Slot 5. Rig: stage 1 `camera.md` · *The rig*. Decided by C10, admitted as a block by C13;
   C14's slot 5 path posed and measured; bound by K6, K14, K15, K17, K20, K21; reasons:
   [`rationale.md`](rationale.md) · C10, C13, C14, K21.
+### The path as tracked — T3.2 · C22, K5, K14, K15, K21
+
+Decided by `C22`; this block is the measured path in the rig's items (`K21`), not a second
+decision over it. It replaces the beat states above, which stay as the record of the designed
+path (`C10`, `C14`).
+
+- **Frame.** The board's own: x across its files, y its normal, z toward its near side — the
+  world's axes set at the head's park ([`film/systems/camera.js`](../../../film/systems/camera.js)
+  · `deviceFrame`), the board's centre at `x -90, z 762` from it. A length is in px of the board;
+  its face is 950 px square.
+- **The law replaced.** No dolly and no zoom: the lens is the rig's, 38°, and every pose is a key.
+- **The keys.** Ours, with the original's frame by k = 96/136; the camera's place over the board
+  and the pitch of its axis; the far edge's height in the picture at its left and right, in the
+  original's 480 × 852 pixels, as the path draws it and as the original's own frame shows it:
+
+| Ours | Original | Place (x, height, z) | Pitch | Far edge, ours | Far edge, original |
+|---|---|---|---|---|---|
+| f409 | f407.9 | the rig's law | — | — | — |
+| f410 | f371.8 | 60, 1,660, −150 | 90° | — | the board not yet in the picture |
+| f411 | f372.6 | 103, 2,199, 84 | 80° | 329, 327 | 328, 331 |
+| f416–424 | f379.7–391.0 | 41, 2,824, 271 — still | 80° | 310, 309 | 308, 309 |
+| f429 | f398.1 | 75, 2,683, 305 | 79° | 303, 300 | 304, 304 |
+| f437 | f409.4 | 430, 1,390, 457 | 61° | 189, 299 | 169, 270 |
+| f441 | f415.1 | 721, 505, 438 | 25° | 291, 434 | 282, 434 |
+| f443 | f417.9 | 723, 403, 527 | 16° | 398, 505 | 377, 499 |
+| f445 | f420.8 | 725, 291, 611 | 8° | 465, 540 | 469, 546 |
+| f448 | f425.0 | 749, 216, 668 | 6.5° | 440, 494 | 440, 493 |
+| f451 | f429.2 | 760, 165, 648 | 9° | 344, 390 | 345, 389 |
+| f459 | f440.6 | 764, 155, 679 — the macro, still f431–441 | 10.5° | 308, 349 | 304, 347 |
+| f465 | f449.1 | 769, 177, 718 | 9.7° | 341, 387 | 347, 389 |
+| f470 | f456.2 | 781, 189, 748 | 4.1° | 470, 517 | 502, 545 |
+| f474 | f461.8 | 784, 182, 736 | −4.5° | 655, 698 | 631, 675 |
+| f477 | f466.1 | 794, 149, 686 | −13.1° | 828, 861 | 833, 873 |
+| f490–494 | — | the rig's law, still from f474 | 6.7° | — | stars only |
+
+- **Speed.** The push closes 2,824 → 1,390 px in eleven of ours; the dive falls 1,390 → 505 px
+  in four, then 505 → 165 in ten; the rise tilts 24° in seventeen with a carry under 80 px. Between
+  the keys the speed is the cubic's own; no number of speed is typed into the film.
+- **Focus and blur.** Sharp in the hold; the near band opens from f428, is 10 px by f446 and 13 at
+  the macro, and closes by f474 — the device's curve (`C22` · 5), the point of focus the move's seat.
+- **Break frames.** f410 the whip, f437 the dive's start, f452 the seat, f477 the board's last
+  frame, f490 the law's stand.
+- **Measured, computed, designed.** Place, axis and far edge at the keys: measured off the
+  original, its named stones within 5 px. The cubics between: the rig's. f410's pose, the nod it
+  hides, the exit from f477 to f490 and the blur's curve: designed. The rise's poses are its
+  motion taken from the macro's pose, not absolute: its own first solve stands 100 px off the
+  macro's, the far side alone having fixed that one (`C22` · 6).
+- **What is not matched.** The lens, the slab's side at the macro's left, the nod of the
+  original's f410–413 (`C22` · 6). The head's park on the board at the hold is the rig's, not
+  read here.
+- **Where the rest is.** Proof: [`evidence.md`](evidence.md) · Slot 5 · The camera against the
+  original. Reasons: [`rationale.md`](rationale.md) · C22.

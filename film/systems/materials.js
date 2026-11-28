@@ -11,14 +11,16 @@ const SPILL_PX = 40;
 export function makeMaterials(THREE) {
   const head = { value: new THREE.Vector3() };
   const solids = new Map();
-  const solid = (token) => {
-    if (!solids.has(token)) {
+  // A solid's albedo is a palette token, or a colour mixed from tokens where a design page names the mix.
+  const solid = (tone) => {
+    const key = typeof tone === "string" ? tone : tone.getHexString();
+    if (!solids.has(key)) {
       solids.set(
-        token,
+        key,
         new THREE.ShaderMaterial({
           uniforms: {
             head,
-            albedo: { value: new THREE.Color(PALETTE[token]) },
+            albedo: { value: new THREE.Color(typeof tone === "string" ? PALETTE[tone] : tone) },
             ember: { value: new THREE.Color(PALETTE.ember) },
           },
           vertexShader: `
@@ -48,7 +50,7 @@ export function makeMaterials(THREE) {
         }),
       );
     }
-    return solids.get(token);
+    return solids.get(key);
   };
   const line = (opacity = 1) =>
     new THREE.LineBasicMaterial({ color: PALETTE.wire, transparent: opacity < 1, opacity });

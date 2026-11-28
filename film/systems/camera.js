@@ -97,6 +97,11 @@ const BEAT_X = { skim: SKIM_X };
 const HALF_ANGLE = (LENS.fov * Math.PI) / 360;
 const STATION_ELEV_DEG = (ELEVATION * 180) / Math.PI;
 const SKY_STAND = WIDE_LEAST; // the magnification the sky's box is laid out for: wider than any stand before the reveal
+const WORLD_AXES = [
+  [1, 0, 0], // the curve's run
+  [0, 1, 0], // its rise
+  [0, 0, 1], // toward the viewer
+];
 
 // The box of the sky this far behind the curve's plane: what a slab must fill for the camera to find
 // stars in it at every stand it takes — the curve's box, and the view's extent at the farthest.
@@ -253,6 +258,11 @@ export function makeCameraSystem(THREE) {
   function moveAt(t, journey = journeyAt(t)) {
     const node = journey.node;
     const cam = node.camera ?? {};
+    const path = onPath(node, t);
+    if (path) {
+      const pose = pathPose(node, path, t * FILM.fps);
+      return { kind: "path", zoom: DISTANCE / pose.position.distanceTo(pose.target), x: 0, y: 0 };
+    }
     const change = changeAt(node, t);
     // A window that takes no standard change simply holds at its station.
     if (!node.change) return { kind: "hold", ...framing(node) };
@@ -393,6 +403,102 @@ export function makeCameraSystem(THREE) {
     };
   }
 
+  // A flat device's frame (stage3/C22): the world's own axes set at the station's point — x the curve's
+  // run, y its rise, z toward the viewer — so a board lies level and square to the film whatever lean
+  // the station's stand carries. The world layer mounts a flat device on it, and a path is written
+  // in it.
+  function deviceFrame(node) {
+    const origin = headAt((node.change.arrive + 1) / FILM.fps);
+    return {
+      origin,
+      basis: new THREE.Matrix4().makeBasis(...WORLD_AXES.map((v) => new THREE.Vector3(...v))),
+    };
+  }
+
+  // A node's own path (stage3/C22): key poses read from the table (`camera.path`), each the camera's
+  // place, the point it looks at on the board's plane, and a roll in degrees, in px of the device's
+  // frame, whose origin is `path.x` and `path.z` from the station's point. Between two keys every
+  // part follows one cubic of the instant's frame: its slope at a key runs from the neighbour before
+  // to the neighbour after, and is zero where the key ends a hold — so a hold is still, a move leaves
+  // it from rest, and no boundary of a beat stops the camera. The path runs from its first key to its
+  // last; outside them the rig's own law stands.
+  function onPath(node, t) {
+    const path = node.camera?.path;
+    if (!path?.poses?.length) return null;
+    const at = t * FILM.fps;
+    const first = path.poses[0].f;
+    const last = path.poses[path.poses.length - 1].f;
+    return at >= first - 0.5 && at <= last + 0.5 ? path : null;
+  }
+
+  function keyed(values, frames, at) {
+    let i = 0;
+    while (i < frames.length - 2 && at >= frames[i + 1]) i++;
+    const span = frames[i + 1] - frames[i];
+    const u = Math.min(Math.max((at - frames[i]) / span, 0), 1);
+    // A key with no neighbour after it — the last — takes its slope from the one before: nothing past it exists.
+    const same = (a, b) => values[b] !== undefined && values[a].every((v, c) => v === values[b][c]);
+    const slope = (k) => {
+      if (same(k, k + 1) || (k > 0 && same(k, k - 1))) return values[k].map(() => 0);
+      const from = Math.max(k - 1, 0);
+      const to = Math.min(k + 1, frames.length - 1);
+      return values[k].map(
+        (v, c) => (values[to][c] - values[from][c]) / (frames[to] - frames[from]),
+      );
+    };
+    const m0 = slope(i);
+    const m1 = slope(i + 1);
+    const u2 = u * u;
+    const u3 = u2 * u;
+    return values[i].map(
+      (v, c) =>
+        (2 * u3 - 3 * u2 + 1) * v +
+        (u3 - 2 * u2 + u) * m0[c] * span +
+        (-2 * u3 + 3 * u2) * values[i + 1][c] +
+        (u3 - u2) * m1[c] * span,
+    );
+  }
+
+  function pathPose(node, path, at) {
+    const keys = path.poses;
+    const frames = keys.map((k) => k.f);
+    const p = keyed(
+      keys.map((k) => k.p),
+      frames,
+      at,
+    );
+    const aim = keyed(
+      keys.map((k) => k.t),
+      frames,
+      at,
+    );
+    const [roll] = keyed(
+      keys.map((k) => [k.r]),
+      frames,
+      at,
+    );
+    const { origin, basis } = deviceFrame(node);
+    const e = basis.elements;
+    const place = (v) =>
+      origin
+        .clone()
+        .addScaledVector(new THREE.Vector3(e[0], e[1], e[2]), (path.x + v[0]) * PIXEL)
+        .addScaledVector(new THREE.Vector3(e[4], e[5], e[6]), v[1] * PIXEL)
+        .addScaledVector(new THREE.Vector3(e[8], e[9], e[10]), (path.z + v[2]) * PIXEL);
+    const position = place(p);
+    const target = place(aim.length === 3 ? aim : [aim[0], 0, aim[1]]);
+    const forward = target.clone().sub(position).normalize();
+    // The picture's up is the world's up made square to the view — or the far side of the board, seen
+    // straight down — turned about the view by the roll.
+    const natural = new THREE.Vector3(0, 1, 0).addScaledVector(forward, -forward.y);
+    if (natural.lengthSq() < 1e-10) natural.set(0, 0, -1).addScaledVector(forward, forward.z);
+    return {
+      position,
+      up: natural.normalize().applyAxisAngle(forward, (roll * Math.PI) / 180),
+      target,
+    };
+  }
+
   // A node's crossing (table `camera.arrive`, stage4/C39): from the pose the window before came to
   // rest in, to this node's stand with the head parked — one travel over the row's frames on the
   // row's ease, and not the rig's draw-back and crash. Its aim follows the head: the stand's own look
@@ -436,6 +542,8 @@ export function makeCameraSystem(THREE) {
   function poseAt(t) {
     const journey = journeyAt(t);
     const node = journey.node;
+    const path = onPath(journey.node, t);
+    if (path) return pathPose(journey.node, path, t * FILM.fps);
     if (node.change && node.camera?.arrive && changeAt(node, t).since < 0) return crossing(node, t);
     const foot = curve.pointAt(journey.s);
     const {
@@ -529,6 +637,7 @@ export function makeCameraSystem(THREE) {
     projectorAt,
     projectAt,
     stationFrameAt,
+    deviceFrame,
     toView,
     headAt,
     headSlideAt,

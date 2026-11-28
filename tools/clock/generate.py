@@ -146,12 +146,33 @@ def parse_camera(line: str) -> dict:
     if m := re.search(r"aim\s+x\s*([−+-]?\d+(?:\.\d+)?)\s*,?\s*y\s*([−+-]?\d+(?:\.\d+)?)", line):
         camera["aim"] = {"x": number(m[1]), "y": number(m[2])}
 
+    # A slot's own path (stage3/C22): where the device's centre stands from the station's point, and the
+    # camera's key poses in the device's frame, in px of the board — its place, the point it looks at on
+    # the board's plane, and a roll in degrees. The beats beside it then only name the slot's phases.
+    if m := re.search(r"\bpath\s+x\s*([−+-]?\d+(?:\.\d+)?)\s+z\s*([−+-]?\d+(?:\.\d+)?)", line):
+        camera["path"] = {"x": number(m[1]), "z": number(m[2]), "poses": []}
+    poses = re.findall(
+        r"\bpose\s+f(\d+)\s+p\s*([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?)"
+        r"\s+t\s*([−+-]?\d+(?:\.\d+)?)(?:,([−+-]?\d+(?:\.\d+)?))?,([−+-]?\d+(?:\.\d+)?)\s+r\s*([−+-]?\d+(?:\.\d+)?)",
+        line,
+    )
+    if poses and "path" not in camera:
+        raise SystemExit(f"a camera line carries poses and no path: {line!r}")
+    for f, px, py, pz, tx, ty, tz, roll in poses:
+        # A pose looks at a point on the board's plane, written `t x,z`, or at one in the air, `t x,y,z`.
+        target = [number(tx), number(ty), number(tz)] if ty else [number(tx), number(tz)]
+        camera["path"]["poses"].append(
+            {"f": int(f), "p": [number(px), number(py), number(pz)], "t": target, "r": number(roll)}
+        )
+    if poses:
+        camera["path"]["poses"].sort(key=lambda p: p["f"])
+
     # A slot's own crossing onto its stand (stage4/C39): the rig's draw-back and crash do not run for
     # this node. Over f0–f1 the camera travels from the pose the window before came to rest in to this
     # node's stand, on the named ease, its aim following the head; it stands there from f1 to the
     # arrival pulse. The clause is pulled out before the beat pass so its own frames are not misread as
     # a beat: a beat may be named `arrive` as well, and a beat names no ease.
-    beat_line = line
+    beat_line = ";".join(seg for seg in line.split(";") if "pose f" not in seg)
     if m := re.search(r"arrive f(\d+)\s*[–-]\s*(\d+),\s*eased (out|in and out|in)(?!\d)", line):
         camera["arrive"] = {"f0": int(m[1]), "f1": int(m[2]), "ease": m[3]}
         beat_line = ";".join(seg for seg in line.split(";") if "arrive f" not in seg)
@@ -309,11 +330,22 @@ def table() -> dict:
                 )
             if "roll" in beat and beat["name"] != "dive":
                 raise SystemExit(f"slot {node['slot']}: only the dive carries a roll (K15): {beat['name']}")
+        poses = (node.get("camera") or {}).get("path", {}).get("poses", [])
+        if poses and any(len(p["t"]) != len(poses[0]["t"]) for p in poses):
+            raise SystemExit(f"slot {node['slot']}: its poses look at different kinds of point (on the plane, or in the air)")
+        last_pose = node["f0"] - 1
+        for pose in poses:
+            if not last_pose < pose["f"] <= node["f1"]:
+                raise SystemExit(
+                    f"slot {node['slot']}: pose f{pose['f']} is outside f{node['f0']}–f{node['f1']} or not in order"
+                )
+            last_pose = pose["f"]
+
         # A head that travels in its hold is back at its park by the window's end: the next dash
         # leaves from it.
-        path = (node.get("camera") or {}).get("beats", [])
         for key in ("headX", "headY"):
-            if [b[key] for b in path if key in b][-1:] not in ([], [0]):
+            held = [b[key] for b in (node.get("camera") or {}).get("beats", []) if key in b]
+            if held[-1:] not in ([], [0]):
                 raise SystemExit(f"slot {node['slot']}: its head's {key} does not return to its park")
         f0 = node["f1"]
 
@@ -333,6 +365,21 @@ def table() -> dict:
 
 def js(value: object) -> str:
     return json.dumps(value, ensure_ascii=False)
+
+
+PRINT_WIDTH = 100  # the formatter's (.prettierrc.json): the table's JSON is laid out as it keeps it
+
+
+def table_json(value: object) -> str:
+    """The table as JSON, an array of numbers that fits on its line written on it: the one place where Python's
+    indented dump and the formatter's layout disagree — a pose's place, target or roll."""
+
+    def joined(m: re.Match) -> str:
+        one = m[1] + "[" + ", ".join(re.findall(r"-?\d+(?:\.\d+)?", m[2])) + "]"
+        return one if len(one) <= PRINT_WIDTH else m[0]
+
+    text = json.dumps(value, ensure_ascii=False, indent=2)
+    return re.sub(r'(^[ \t]*"[^"]+": )(\[\n(?:[ ]+-?\d+(?:\.\d+)?,\n)*[ ]+-?\d+(?:\.\d+)?\n[ ]+\])', joined, text, flags=re.M) + "\n"
 
 
 def table_js(t: dict) -> str:
@@ -515,7 +562,7 @@ def main() -> None:
     ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if any file differs from what would be written")
     args = ap.parse_args()
     t = table()
-    wanted = {TABLE_JS: table_js(t), TABLE_JSON: json.dumps(t, ensure_ascii=False, indent=2) + "\n"}
+    wanted = {TABLE_JS: table_js(t), TABLE_JSON: table_json(t)}
     for path, edits in copies(t).items():
         wanted[path] = applied(path, edits)
     if args.check:
