@@ -57,6 +57,11 @@
         import { makeDeepBlue } from "/film/devices/deepblue.js";
         import { makeAlexNet } from "/film/devices/alexnet.js";
         import { makeAlphaGo } from "/film/devices/alphago.js";
+        import { makeTransformer } from "/film/devices/transformer.js";
+        import { makeColumn } from "/film/devices/column.js";
+        import { makePanel } from "/film/devices/panel.js";
+        import { makeRacks } from "/film/devices/racks.js";
+        import { makeChain } from "/film/devices/chain.js";
 
         const canvas = document.getElementById("layer-world-canvas");
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -85,6 +90,11 @@
           ["s03", makeDeepBlue],
           ["s04", makeAlexNet],
           ["s05", makeAlphaGo],
+          ["s06", makeTransformer],
+          ["s07", makeColumn],
+          ["s08", makePanel],
+          ["s09", makeRacks],
+          ["s10", makeChain],
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
           const frame = rig.stationFrameAt((node.change.arrive + 1) / FILM.fps);
@@ -200,15 +210,28 @@
           head.position.copy(rig.headAt(t));
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
           head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
+          head.getWorldPosition(headWorld);
           // The knock: on the arrival pulse the device lifts and tips, and settles — a damped swing.
           // A flat device parks its parts far from its own origin (the board hangs a `park` behind the
           // dock), so tipping it about the dock would throw the plate across the frame instead of rocking
           // it: those devices tip about the point they name, and the dock swings instead (stage3, slot 5).
-          for (const { node, object, play, rest, facing, up, flat, focus, knock } of devices) {
+          for (const { node, object, play, rest, facing, up, flat, focus, knock, park } of devices) {
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
             play(since);
+            // Anchor (stage4/T3 head-carry): through the dash before s07's arrival pulse the head
+            // carries the inherited six-slice stack for real — the object's origin sits on the live
+            // head world position, park subtracted in the device's own frame (same formula as the
+            // station mount, line 121). At the arrival pulse (f624) it hands back to the station
+            // rest; the park already holds the f607→f624 residual at 0, so the handoff has no
+            // positional jump. The previous station's device is not anchored here: it stays parked
+            // and the camera throws it out of frame.
+            if (node.id === "s07" && frame < node.change.arrive) {
+              object.position
+                .copy(headWorld)
+                .sub(park.clone().applyQuaternion(object.quaternion));
+            }
             // A device whose own entrance precedes the clock's arrival pulse carries its knock with it:
             // it declares the lead and the span, so the pulse rides its entrance and is spent by its
             // settle (stage3, slot 5: the plate cuts in at f411, the clock pulses at f416).

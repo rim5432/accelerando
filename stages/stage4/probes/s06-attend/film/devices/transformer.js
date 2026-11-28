@@ -1,12 +1,12 @@
 // Transformer's device: a sentence as a column of words, and the attention a real Transformer gives it,
 // drawn as arcs whose weight is their thickness (stage4/T2.1, second design). Authored in the station's
-// frame (systems/camera.js): x across the picture, y up it, z toward the camera, the origin at the head's
-// park — the node of the query word — and a length is in pixels of the film at the station's depth.
+// frame (systems/camera.js): x across the picture, y up it, z toward the camera, the origin at the query
+// word's node, and a length is in pixels of the film at the station's depth.
 //
 // It condenses, then it attends. Through the dash the sentence's dust gathers out of the air in front of
 // the camera onto its eleven places, a word to a place and the first word first, and each word is wiped
-// out of its node as the node fills; the head rides up the column and strikes the query's node on the
-// arrival pulse, which is where the ember arc will end; then the verb begins. An arc runs from a query
+// out of its node as the node fills; the arrival pulse is where the ember arc will end; then the verb
+// begins. An arc runs from a query
 // word's node to a key word's node, bowing left and toward the camera as far as its span. The weights are
 // the table's (`transformer-attention.js`): an arc is drawn only where the model gave weight, as thick as
 // the weight, and the query's one long-range binding is the node's one `ember`. A word's attention to
@@ -38,17 +38,13 @@ const FAR = 3; // steps from the query a word must be for its link to read as lo
 
 // The condensation: the dust is still until the window opens, gathers from its first frame, and a node
 // lands LAND_EVERY frames after the node above it, so the sentence fills from its first word down and is
-// whole before the head strikes. A thing's streak is what it has swept in TRAIL_FOR frames — longer than
+// whole before the pulse. A thing's streak is what it has swept in TRAIL_FOR frames — longer than
 // the film's shutter, which is what lets the gathering be read as lines.
 const LAND_FROM = -8;
 const LAND_EVERY = 0.6;
 const DUST = 26; // particles to a node
 const TRAIL_FOR = 1.5;
 const PASSERS = 28; // motes fixed in the air before the sentence, read only while the camera travels
-const HEAD_FROM = [-420, -2300, 300]; // station px: the head rides up the column from below the frame
-const HEAD_START = 0.12; // of its dash: the film's impulse — up to speed in a few frames, then even
-// On the film, y down: the curve's tangent at the station, the head's direction at rest.
-const TANGENT = [Math.cos((75.7 * Math.PI) / 180), -Math.sin((75.7 * Math.PI) / 180)];
 
 // How a weight is drawn. Below SHOWN — a thirty-second of all a query's heads give a key — the link is
 // not drawn: the softmax has all but removed it, and the few that stand are the sentence to be read.
@@ -95,9 +91,7 @@ const HERO = arcs
 const WIRE = 0;
 const PAPER = 1;
 const EMBER = 2;
-const BEAM = 3;
-const CORE = 4;
-const MOTE = 5;
+const MOTE = 3;
 const inkOf = (a) => (a === HERO ? EMBER : a.w >= 0.6 ? PAPER : WIRE);
 
 // An arc is a cubic bow: it leaves each node toward the left and the camera and meets its apex between.
@@ -154,15 +148,6 @@ const passers = Array.from({ length: PASSERS }, () => ({
   size: 5 + 8 * chance(),
   alpha: 0.12 + 0.2 * chance(),
 }));
-// The head's dash is the film's own (systems/journey.js): an impulse, up to speed within a few frames and
-// at that speed onto the park.
-const dash = (p) => {
-  const q = clamp(p);
-  const lag = HEAD_START * (1 - Math.exp(-q / HEAD_START));
-  return (q - lag) / (1 - HEAD_START * (1 - Math.exp(-1 / HEAD_START)));
-};
-const headAt = (gap) => HEAD_FROM.map((c) => c * (1 - dash(gap)));
-
 // A style is a texture of two rows, a texel a thing: row 0 (alpha, toward paper, ember, —), row 1
 // (reveal, half the width in eighths of a px, —, —). A thing's whole style is rewritten each frame from
 // the instant, never carried.
@@ -239,8 +224,6 @@ const SPRITE_VERTEX = `
   uniform vec3 wire;
   uniform vec3 paper;
   uniform vec3 ember;
-  uniform vec3 beam;
-  uniform vec3 core;
   uniform vec3 mote;
   varying vec2 vCorner;
   varying vec3 vColor;
@@ -255,9 +238,7 @@ const SPRITE_VERTEX = `
     vec3 ink = wire;
     if (look.z > 0.5) ink = paper;
     if (look.z > 1.5) ink = ember;
-    if (look.z > 2.5) ink = beam;
-    if (look.z > 3.5) ink = core;
-    if (look.z > 4.5) ink = mote;
+    if (look.z > 2.5) ink = mote;
     vColor = ink;
     vLook = look;
     vAxis = axis;
@@ -291,14 +272,12 @@ export function makeTransformer(THREE) {
   const object = new THREE.Group();
   const assembly = new THREE.Group();
   object.add(assembly);
-  // The inks: `wire` for a line, `paper` for what is lit, `ember` for the node's one accent, the beam's
-  // own two for the head's stand-in, `dust` for the vapour the sentence condenses from.
+  // The inks: `wire` for a line, `paper` for what is lit, `ember` for the node's one accent, `dust` for
+  // the vapour the sentence condenses from. The device draws no beam head or impact stand-in.
   const inks = {
     wire: { value: new THREE.Color(PALETTE.wire) },
     paper: { value: new THREE.Color(PALETTE.paper) },
     ember: { value: new THREE.Color(PALETTE.ember) },
-    beam: { value: new THREE.Color(PALETTE.beamPink) },
-    core: { value: new THREE.Color(PALETTE.core) },
     mote: { value: new THREE.Color(PALETTE.dust) },
   };
   const rest = new THREE.Color(PALETTE.smoke);
@@ -546,14 +525,11 @@ export function makeTransformer(THREE) {
       },
     };
   };
-  // The nodes, the rings and the head go under the words; the dust over them, being nearer; light last.
-  const HEAD = words.length * 2;
-  const IMPACT = HEAD + 1;
-  const flat = sprites(IMPACT + 1, THREE.NormalBlending, 3);
+  // The nodes and their rings go under the words; the dust over them, being nearer; light last. The
+  // device draws no beam head, trail or impact stand-in: the head belongs to the beam layer.
+  const flat = sprites(words.length * 2, THREE.NormalBlending, 3);
   const motes = sprites(dust.length * 2 + passers.length, THREE.NormalBlending, 5);
-  const lit = sprites(values.length + 2, THREE.AdditiveBlending, 6);
-  const TRAIL = values.length;
-  const GLOW = TRAIL + 1;
+  const lit = sprites(values.length, THREE.AdditiveBlending, 6);
 
   const here = [0, 0];
   const there = [0, 0];
@@ -575,8 +551,8 @@ export function makeTransformer(THREE) {
     i === HERO.k ? ANSWER[0] : i === query ? VALUE_LEAVE + VALUE : ALL_ASK[0];
   const landed = (i) => LAND_FROM + LAND_EVERY * i;
 
-  // `view` carries what the instant's camera gives: `at(tFilm)` the head's place on its dash and the
-  // camera's view-projection at that instant. Without it nothing streaks and the head stands on its park.
+  // `view` carries what the instant's camera gives: `at(tFilm)` the camera's view-projection at that
+  // instant, used to streak the dust. Without it nothing streaks.
   function play(since, view = {}) {
     const s = since;
     decodeTitle(view.decoded);
@@ -709,25 +685,21 @@ export function makeTransformer(THREE) {
     });
     titlePlane.material.uniforms.opacity.value = fade;
 
-    // The head: the film's own capsule along the beam, a stand-in here for the beam's layer. Through the
-    // dash it is turned along its travel with the beam-pink band behind it; at rest along the curve's
-    // tangent on the query's node, which it covers. Its impact: a band of ember leaves the node.
-    const head = headAt(now?.gap ?? 1);
-    const struck = s >= 0 || Math.hypot(head[0], head[1]) < 40;
+    // Nodes and bloom rings: the device draws no head capsule, beam-pink trail, glow or impact ring; the
+    // beam's head and its strike belong to the beam layer.
     flat.clear();
     words.forEach((_, i) => {
       const born = landed(i);
       const fills = ramp(s, [born, born + 2]);
-      if (!(i === query && struck))
-        put(
-          flat,
-          i,
-          [0, yAt(i), 0],
-          i === query ? 7 : 5,
-          ((i === query ? 0.95 : 0.7) + 0.5 * bump(s, born, 5)) * fills * fade,
-          i === query || allLit > 0 ? PAPER : WIRE,
-          NODE,
-        );
+      put(
+        flat,
+        i,
+        [0, yAt(i), 0],
+        i === query ? 7 : 5,
+        ((i === query ? 0.95 : 0.7) + 0.5 * bump(s, born, 5)) * fills * fade,
+        i === query || allLit > 0 ? PAPER : WIRE,
+        NODE,
+      );
       const age = (s - bloomAt(i)) / RING_FOR;
       put(
         flat,
@@ -739,36 +711,11 @@ export function makeTransformer(THREE) {
         RING,
       );
     });
-    const open = within(s / RING_FOR);
-    const hit = s >= 0 && s < RING_FOR;
-    put(
-      flat,
-      IMPACT,
-      [0, 0, 0],
-      mix(16, 120, open),
-      hit ? (1 - open) * 0.8 * fade : 0,
-      EMBER,
-      RING,
-    );
-    const rushing = s < 0 && ago;
-    put(flat, HEAD, head, 8, fade, CORE, DISC, rushing ? headAt(ago.gap) : null, TANGENT, 11);
     flat.sync();
 
     // Values: the query's leave on the pulse after their weights land; from ALL_ANSWER a value runs on
-    // every standing arc, a pulse behind each other, so they all land together. Under them the head's
-    // band and its glow.
+    // every standing arc, a pulse behind each other, so they all land together.
     lit.clear();
-    put(
-      lit,
-      TRAIL,
-      head,
-      9,
-      (rushing ? 0.55 : 0) * fade,
-      BEAM,
-      DISC,
-      rushing ? headAt(ago.gap) : null,
-    );
-    put(lit, GLOW, head, 44, 0.42 * fade, EMBER, DISC);
     values.forEach((a, i) => {
       let u = -1;
       if (a.q === query && s >= VALUE_LEAVE && s < VALUE_LEAVE + VALUE)

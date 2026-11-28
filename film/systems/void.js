@@ -43,6 +43,7 @@ const TWINKLE = {
 const CLEARING = {
   s02: { up: 78, right: 0, rx: 500, ry: 380, least: 0.12 },
   s03: { up: 149, right: -18, rx: 620, ry: 470, least: 0.12 },
+  s06: { up: 160, right: -190, rx: 440, ry: 460, least: 0.12 },
 };
 const CLEAR_IN = 8; // frames the clearing opens over, from the arrival
 const CLEAR_OUT = 4; // frames it closes over, into the dash that leaves
