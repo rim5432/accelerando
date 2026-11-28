@@ -11,8 +11,8 @@ decision it names is a row in `choices.md`; C38 admits the page. The set geometr
 `evidence.md`; this page carries neither a set dimension nor a camera number.
 
 **Reached from** [`plan.md`](plan.md) · T4.1, T4.2, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C38, C55, C24, C94, C103. **Bound by** [`constraints.md`](constraints.md) ·
-K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94, C103. This
+[`choices.md`](choices.md) · C38, C55, C24, C94, C103, C104. **Bound by** [`constraints.md`](constraints.md) ·
+K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94, C103, C104. This
 page is an explanatory design page: the plan reads it, and it decides nothing by itself.
 
 The reference is evidence, not a model. Its reading is
@@ -209,8 +209,12 @@ f5, the pawn that takes it, the rook that takes the queen ([`choices.md`](choice
 
 **The look.** A lit board in the void, the game's own position standing on the ranks, a white ring
 opening on a square and a grey ring answering for the champion; a map, a terrain, a stage — not a
-collector's table. Each ring sits on a bloom of paper light that opens with it and goes with it, so
-a move leaves the square it lands on lit ([`choices.md`](choices.md) · C74). The camera is the
+collector's table. Each ring sits on a bloom of paper light that opens with it, and the bloom stays — a
+quiet light — once the ring has gone, so a move leaves the square it lands on lit ([`choices.md`](choices.md)
+· C74, C104). A mark is a soft ring of light with one clean edge, not a target; each piece seats in the
+board under a soft shade, and the rim takes the key; a move leaves a wake along its path, paper for the
+machine's and wire for the champion's; and a piece a move takes is a burst of dust and a ring of light on
+its square, the queen's the largest ([`choices.md`](choices.md) · C104). The camera is the
 second half of that stage: it lands on the board and then goes in — the magnification grows by
 half again over thirty frames while the aim settles on the two squares the moves land on, the
 near rank leaving the bottom and the far rim rising clear of the HUD's sky — so the hold is a
@@ -230,7 +234,10 @@ machine's move marked in white, the champion's answer in grey on the very square
 offered, the machine's again; the camera makes the viewer a referee; the sound keeps the same room.
 Together they carry the copy: the machine beats the champion 3.5 to 2.5. The score is in the copy;
 the move is in the rings; the win is quiet, not a blow; the chord does not take a third, so the win
-is not a triumph. The ring is a mark of the move, and a second ring answers it on the same square.
+is not a triumph. The ring is a mark of the move, and a second ring answers it on the same square. The
+strike runs through the ranks, a hop at a time from the far rank, so the board is struck and not swung
+only; and the win is on the board before it is in the note — the rook's run up the e-file leaves a line of
+light, and the queen's square opens in a ring and stays the brightest ([`choices.md`](choices.md) · C104).
 
 **What is withheld.** The squares' names and the moves' notation: the game is shown, not read out,
 and the viewer must bring chess to see what the bishop on f5 cost. The

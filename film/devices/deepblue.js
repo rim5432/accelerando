@@ -13,11 +13,16 @@
 // is the game's too, twenty-six pieces on the squares the score leaves them. One ring to a move, paper
 // for the machine's and wire for the champion's, and the square a move lands on left lit. A piece a move
 // takes leaves as a chip leaves the Perceptron's tray: it lifts and shrinks out at the taker's pulse,
-// gone before the taker comes down on the square it stood on. Nothing is named on screen — no square, no
+// gone before the taker comes down on the square it stood on — and as it goes it is a burst of dust and
+// a ring of light on its square. Nothing is named on screen — no square, no
 // move, no score but the copy's. A piece is a lit solid turned to its own silhouette in twelve faces —
 // flat, one tone to a plane, no gloss (frame.md · Materials) — and the board is paper and smoke, so the
-// champion's dark pieces stand out on either square. Every state is a function of the frames since the
-// head arrived.
+// champion's dark pieces stand out on either square. The board is matter and its beats are events
+// (stage2/C104): each piece seats in the board under a soft shade, the rim takes the key, and a mark is a
+// soft ring of light with one clean edge; the strike runs through the ranks, a hop at a time from the far
+// rank; a move leaves a wake along its path, and its light stays on the square it lands on — the queen's
+// square the brightest, so the win is on the board and not only in the note. Every state is a function of
+// the frames since the head arrived.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
@@ -101,6 +106,12 @@ const EVERY = 13; // frames: a move to a pulse; one frame clear of CARRY + RING
 const CARRY = 9; // frames a piece is carried for
 const RING = 3; // frames the ring takes to open before a move, and to close on the piece after it
 const LEAVE = 3; // frames into the taker's carry that a taken piece starts to go: it leaves as the taker charges
+// The board's matter and its beats (stage2/C104).
+const SHADE = 0.45; // the light taken under a piece's foot: it seats in the board, on the side the key leaves
+const HOP = { px: 8, delay: 1.2, frames: 14 }; // the strike's wave through the ranks: each rank hops in turn, the far rank first
+const WAKE = { wide: 16, live: 0.6, rest: 0.24 }; // a move's path: its width, its light while the piece is carried and after
+const BURST = { grains: [110, 180], air: 22, fall: 0.35 }; // a taken piece's dust: a piece's and the queen's, the frames it is up, its fall
+const LIT = { mark: 0.22, rest: 0.1, win: 0.22 }; // a machine's move on its square: under the ring, left after it, and the win's left after it
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
 const between = (s, from, to) => clamp((s - from) / (to - from));
@@ -128,6 +139,46 @@ export function makeDeepBlue(THREE, { solid, line }) {
       tile.position.set(px((file - 3.5) * SQUARE), px((rank - 3.5) * SQUARE), px(1));
       board.add(tile);
     }
+  // The rim takes the key (stage2/C104): its top edge a line of light, as the Perceptron's slab's is, so
+  // the board reads a thing with a face and not a diagram laid on the void.
+  const side = across / 2 + RIM;
+  board.add(
+    new THREE.LineSegments(
+      new THREE.BufferGeometry().setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(
+          [
+            -side,
+            -side,
+            0.6,
+            side,
+            -side,
+            0.6,
+            side,
+            -side,
+            0.6,
+            side,
+            side,
+            0.6,
+            side,
+            side,
+            0.6,
+            -side,
+            side,
+            0.6,
+            -side,
+            side,
+            0.6,
+            -side,
+            -side,
+            0.6,
+          ].map(px),
+          3,
+        ),
+      ),
+      new THREE.LineBasicMaterial({ color: PALETTE.paper, transparent: true, opacity: 0.5 }),
+    ),
+  );
 
   // A square's centre on the board.
   const squareOf = ([file, rank]) =>
@@ -184,14 +235,44 @@ export function makeDeepBlue(THREE, { solid, line }) {
     }
     return token;
   };
+  // A piece seats in the board (stage2/C104): a soft shade under its foot, toward the side the key
+  // leaves — the board's own light under its own piece, not a shadow on a ground. It stays on the square
+  // while the piece is lifted, and goes with the piece when the piece is taken.
+  const shadeOf = (() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 64;
+    const ctx = canvas.getContext("2d");
+    const glow = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    glow.addColorStop(0, "rgba(0,0,0,0.85)");
+    glow.addColorStop(0.5, "rgba(0,0,0,0.4)");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(canvas);
+  })();
   const pieces = [];
   const put = (at, kind, white) => {
     const token = piece(kind, white);
     token.position.copy(squareOf(at));
     board.add(token);
+    const foot = PROFILES[kind][0][0] * SQUARE * 2.6;
+    const shade = new THREE.Mesh(
+      new THREE.PlaneGeometry(px(foot), px(foot)),
+      new THREE.MeshBasicMaterial({
+        map: shadeOf,
+        transparent: true,
+        opacity: SHADE,
+        depthWrite: false,
+      }),
+    );
+    shade.position.set(token.position.x + px(6), token.position.y - px(6), px(2.3));
+    board.add(shade);
     const move = MOVES[at.join()];
     pieces.push({
       token,
+      shade,
+      kind,
+      white,
       way: move ? [at, ...move.path] : [at],
       on: move?.on ?? [],
       taken: TAKEN[at.join()],
@@ -199,10 +280,45 @@ export function makeDeepBlue(THREE, { solid, line }) {
   };
   for (const [file, rank, kind, white] of POSITION) put([file, rank], kind, white);
 
-  // A ring marks the square a move lands on: a dark outline, so it reads on either tone of the board, and
-  // inside it the move's own colour — paper, in a soft halo of its light, for the machine; wire, thinner,
-  // for the champion. The rings write no depth: drawn far to near, a halo's front would otherwise hide
-  // the outline and the core lying under it.
+  // A mark on the square a move lands on (stage2/C104): a soft annulus of the move's light — paper for the
+  // machine, wire for the champion — and one clean edge inside it. Three concentric tori read as a target
+  // drawn on the square; the reference's mark is a blur of light. The rings write no depth: drawn far to
+  // near, a halo's front would otherwise hide the edge lying under it.
+  const annulus = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    const data = ctx.createImageData(128, 128);
+    for (let y = 0; y < 128; y++)
+      for (let x = 0; x < 128; x++) {
+        const reach = Math.hypot(x + 0.5 - 64, y + 0.5 - 64) / 64;
+        const i = 4 * (y * 128 + x);
+        data.data[i] = r;
+        data.data[i + 1] = g;
+        data.data[i + 2] = b;
+        data.data[i + 3] = Math.round(255 * Math.exp(-(((reach - 0.62) / 0.11) ** 2) / 2));
+      }
+    ctx.putImageData(data, 0, 0);
+    return new THREE.CanvasTexture(canvas);
+  };
+  const annuli = {};
+  const halo = (hex, size) => {
+    if (!annuli[hex]) annuli[hex] = annulus(hex);
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(px(size), px(size)),
+      new THREE.MeshBasicMaterial({
+        map: annuli[hex],
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }),
+    );
+    mesh.position.z = px(4);
+    board.add(mesh);
+    return mesh;
+  };
   const torus = (tube, color, opacity, z) => {
     const mesh = new THREE.Mesh(
       new THREE.TorusGeometry(px(0.62 * SQUARE), px(tube), 8, 56),
@@ -214,19 +330,19 @@ export function makeDeepBlue(THREE, { solid, line }) {
   };
   const rings = {
     true: [
-      [torus(38, PALETTE.paper, 0.3, 4), 0.3],
-      [torus(26, PALETTE.void, 0.75, 5), 0.75],
-      [torus(12, PALETTE.paper, 1, 6), 1],
+      [halo(PALETTE.paper, 2 * SQUARE), 0.5],
+      [torus(7, PALETTE.paper, 1, 6), 1],
     ],
     false: [
-      [torus(13, PALETTE.void, 0.65, 5), 0.65],
-      [torus(5.5, PALETTE.wire, 1, 6), 1],
+      [halo(PALETTE.wire, 1.7 * SQUARE), 0.4],
+      [torus(3, PALETTE.wire, 1, 6), 1],
     ],
   };
-  // The light a move leaves on the square it lands on: a soft disc under the ring, opening with it and
-  // going with it — the board is lit where the machine has been, not only marked (stage2/C68), and the
-  // champion's moves leave no light of the machine's. It is a gradient and not a circle, so it has no
-  // edge to read as one.
+  // The light a move leaves on the square it lands on (stage2/C68): a soft disc under the ring, opening
+  // with it — the board is lit where the machine has been, not only marked, and the champion's moves leave
+  // none of the machine's light. It is a gradient and not a circle, so it has no edge to read as one; and
+  // it stays, a quiet light, once the ring has gone (stage2/C104), so by the win the machine's path is
+  // read on the board.
   const sprite = document.createElement("canvas");
   sprite.width = sprite.height = 128;
   const ctx = sprite.getContext("2d");
@@ -236,18 +352,135 @@ export function makeDeepBlue(THREE, { solid, line }) {
   glow.addColorStop(1, rgba(PALETTE.paper, 0));
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 128, 128);
-  const pool = new THREE.Mesh(
-    new THREE.PlaneGeometry(px(1.9 * SQUARE), px(1.9 * SQUARE)),
-    new THREE.MeshBasicMaterial({
-      map: new THREE.CanvasTexture(sprite),
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
-  pool.position.z = px(3);
-  board.add(pool);
+  const pools = MARKS.map(() => {
+    const pool = new THREE.Mesh(
+      new THREE.PlaneGeometry(px(1.9 * SQUARE), px(1.9 * SQUARE)),
+      new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(sprite),
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }),
+    );
+    pool.position.z = px(3);
+    board.add(pool);
+    return pool;
+  });
+  // A move leaves a wake along its path (stage2/C104): a strip of the move's light, paper for the
+  // machine's and wire for the champion's, bright while the piece is carried and a quiet line after it.
+  // The light is the piece's own path, as the head's trail is the head's.
+  const wakeOf = (() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 16;
+    const ctx = canvas.getContext("2d");
+    const data = ctx.createImageData(64, 16);
+    for (let y = 0; y < 16; y++)
+      for (let x = 0; x < 64; x++) {
+        const along = (x + 0.5) / 64;
+        const across = 1 - ((y + 0.5) / 8 - 1) ** 2;
+        const i = 4 * (y * 64 + x);
+        data.data[i] = data.data[i + 1] = data.data[i + 2] = 255;
+        data.data[i + 3] = Math.round(255 * along * across * across);
+      }
+    ctx.putImageData(data, 0, 0);
+    return new THREE.CanvasTexture(canvas);
+  })();
+  for (const moving of pieces)
+    moving.wakes = moving.way.slice(1).map((to, leg) => {
+      const a = squareOf(moving.way[leg]);
+      const b = squareOf(to);
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(px(a.distanceTo(b)), px(WAKE.wide)),
+        new THREE.MeshBasicMaterial({
+          map: wakeOf,
+          color: moving.white ? PALETTE.paper : PALETTE.wire,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      mesh.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, px(2.6));
+      mesh.rotation.z = Math.atan2(b.y - a.y, b.x - a.x);
+      mesh.scale.setScalar(0.001);
+      board.add(mesh);
+      return mesh;
+    });
+  // A piece a move takes leaves as a burst (stage2/C104): its dust — square sprites in pixels of the film
+  // (frame.md · Materials), each a closed form of the frames since the take, their throws laid out once
+  // from a seed — and a ring of paper light opening on its square. The queen's is the larger: it is the
+  // win.
+  let seed = 1997;
+  const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const bursts = pieces
+    .filter(({ taken }) => taken !== undefined)
+    .map(({ way, on, taken, kind }) => {
+      const at = way[Math.min(on.filter((k) => k < taken).length, way.length - 1)];
+      const queen = kind === "queen";
+      const grains = Array.from({ length: BURST.grains[queen ? 1 : 0] }, () => {
+        const angle = chance() * 2 * Math.PI;
+        const run = 1.5 + chance() * 6;
+        return {
+          vx: Math.cos(angle) * run,
+          vy: Math.sin(angle) * run,
+          vz: 1.5 + chance() * 5,
+          size: 2.5 + chance() * 3.5,
+          bright: 0.35 + chance() * 0.5,
+        };
+      });
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute(
+        "position",
+        new THREE.BufferAttribute(new Float32Array(grains.length * 3), 3),
+      );
+      geo.setAttribute(
+        "aSize",
+        new THREE.Float32BufferAttribute(
+          grains.map((grain) => grain.size),
+          1,
+        ),
+      );
+      geo.setAttribute(
+        "aBright",
+        new THREE.Float32BufferAttribute(
+          grains.map((grain) => grain.bright),
+          1,
+        ),
+      );
+      geo.setDrawRange(0, 0);
+      const points = new THREE.Points(
+        geo,
+        new THREE.ShaderMaterial({
+          uniforms: { ink: { value: new THREE.Color(PALETTE.dust) }, fade: { value: 0 } },
+          vertexShader: `
+            attribute float aSize;
+            attribute float aBright;
+            varying float vBright;
+            void main() {
+              vBright = aBright;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              gl_PointSize = aSize;
+            }`,
+          fragmentShader: `
+            uniform vec3 ink;
+            uniform float fade;
+            varying float vBright;
+            void main() {
+              gl_FragColor = vec4(ink, vBright * fade);
+              #include <colorspace_fragment>
+            }`,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      board.add(points);
+      const ring = halo(PALETTE.paper, 2 * SQUARE);
+      ring.position.set(squareOf(at).x, squareOf(at).y, px(7));
+      return { at, taken, queen, grains, geo, points, ring };
+    });
 
   // The park stands in clear sky above the board's far rim: a point of the scene the board is set
   // under, a square's width right of its centre.
@@ -262,7 +495,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   // piece a move takes leaves at the pulse — it lifts and shrinks, and is gone before the taker lands.
   function play(since) {
     const pulse = (k) => FIRST + EVERY * k;
-    for (const { token, way, on, taken } of pieces) {
+    for (const { token, shade, way, on, taken, wakes } of pieces) {
       // The legs done, then the one under way: a piece stands at the end of every leg before it.
       const starts = on.map((k) => pulse(k));
       const done = starts.filter((start) => since >= start + CARRY).length;
@@ -272,7 +505,11 @@ export function makeDeepBlue(THREE, { solid, line }) {
       token.position.copy(
         squareOf([from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u]),
       );
-      token.position.z = px(LIFT * Math.sin(carried * Math.PI));
+      // The strike's wave (stage2/C104): the piece's rank hops in its turn, the far rank — under the
+      // head's park — first, so the board is struck like a table and not swung like a card.
+      const lag = (since - (FILES - 1 - from[1]) * HOP.delay) / HOP.frames;
+      const hop = lag > 0 && lag < 1 ? 2 * HOP.px * Math.sin(Math.PI * lag) * (1 - lag) : 0;
+      token.position.z = px(LIFT * Math.sin(carried * Math.PI) + hop);
       const leaving =
         taken === undefined ? 0 : between(since, pulse(taken) + LEAVE, pulse(taken) + LEAVE + GONE);
       token.visible = leaving < 1;
@@ -280,6 +517,48 @@ export function makeDeepBlue(THREE, { solid, line }) {
         token.position.z = px(TAKE * leaving);
         token.scale.setScalar(1 - 0.5 * leaving);
       }
+      // Its shade stays on the square, thinning as the piece rises, and goes with the piece.
+      const lifted = Math.min(Math.max(token.position.z / px(LIFT), 0), 1);
+      shade.position.set(token.position.x + px(6), token.position.y - px(6), px(2.3));
+      shade.material.opacity = SHADE * (1 - 0.6 * lifted) * (1 - leaving);
+      shade.scale.setScalar(leaving < 1 ? 1 + 0.3 * lifted : 0.001);
+      wakes.forEach((mesh, leg) => {
+        const run = between(since, starts[leg], starts[leg] + CARRY);
+        const lit =
+          run > 0 && run < 1
+            ? WAKE.live * Math.sin(Math.PI * run) + WAKE.rest * run
+            : since >= starts[leg]
+              ? WAKE.rest
+              : 0;
+        mesh.material.opacity = lit;
+        mesh.scale.setScalar(lit > 0 ? 1 : 0.001);
+      });
+    }
+    // A taken piece's burst: its dust up and falling, and the ring opening on its square.
+    for (const { at, taken, queen, grains, geo, points, ring } of bursts) {
+      const age = since - pulse(taken);
+      const up = age >= 0 && age < BURST.air;
+      geo.setDrawRange(0, up ? Infinity : 0);
+      if (!up) {
+        ring.scale.setScalar(0.001);
+        continue;
+      }
+      const { x, y } = squareOf(at);
+      grains.forEach((grain, k) =>
+        geo.attributes.position.array.set(
+          [
+            x + px(grain.vx * age),
+            y + px(grain.vy * age),
+            px(Math.max(2, 24 + grain.vz * age - (BURST.fall / 2) * age * age)),
+          ],
+          3 * k,
+        ),
+      );
+      geo.attributes.position.needsUpdate = true;
+      points.material.uniforms.fade.value = (1 - age / BURST.air) ** 2;
+      const open = between(age, 0, 9);
+      ring.scale.setScalar(open < 1 ? (queen ? 0.5 : 0.4) + (queen ? 1.6 : 1.1) * open : 0.001);
+      ring.material.opacity = (queen ? 0.8 : 0.6) * (1 - open) ** 1.5;
     }
     const mark = MARKS.find(
       ({ on }) => since >= pulse(on) - RING && since < pulse(on) + CARRY + RING,
@@ -298,15 +577,19 @@ export function makeDeepBlue(THREE, { solid, line }) {
         mesh.scale.setScalar(mine ? 1.5 - 0.5 * opens - 0.3 * closes : 0.001);
         mesh.material.opacity = strength * opens * (1 - closes);
       }
-    pool.visible = Boolean(mark?.white);
-    if (mark?.white) {
-      const opens = between(since, pulse(mark.on) - RING, pulse(mark.on));
-      const closes = between(since, pulse(mark.on) + CARRY, pulse(mark.on) + CARRY + RING);
-      pool.position.x = squareOf(mark.at).x;
-      pool.position.y = squareOf(mark.at).y;
+    // The light of each of the machine's marks on its square: opened with its ring, and left standing —
+    // the quietest where the champion has since taken, the win's own the brightest.
+    MARKS.forEach(({ at, on, white }, m) => {
+      const opens = between(since, pulse(on) - RING, pulse(on));
+      const closes = between(since, pulse(on) + CARRY, pulse(on) + CARRY + RING);
+      const pool = pools[m];
+      pool.position.x = squareOf(at).x;
+      pool.position.y = squareOf(at).y;
       pool.scale.setScalar(0.7 + 0.55 * opens);
-      pool.material.opacity = 0.22 * opens * (1 - closes);
-    }
+      pool.material.opacity = white
+        ? LIT.mark * opens * (1 - closes) + (m === MARKS.length - 1 ? LIT.win : LIT.rest) * closes
+        : 0;
+    });
   }
 
   return { object, park, play };

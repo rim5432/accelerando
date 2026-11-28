@@ -9,9 +9,9 @@ this stage's [`evidence.md`](evidence.md), and the move each station affords is 
 *placed*; a part we changed is marked *designed*.
 
 **Reached from** [`plan.md`](plan.md) · T6.1, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C59, C48, C49, C62, C63, C103. **Bound by**
+[`choices.md`](choices.md) · C59, C48, C49, C62, C63, C103, C104. **Bound by**
 [`constraints.md`](constraints.md) · K18, K4, K22. **Answers to**
-[`rationale.md`](rationale.md) · C59, C49, C62, C63, C103, K18, K4, K22. This page is an
+[`rationale.md`](rationale.md) · C59, C49, C62, C63, C103, C104, K18, K4, K22. This page is an
 explanatory design page: the plan reads it, and it decides nothing by itself.
 
 Both stations float on the act's black void; neither has a floor, a room, a scale
@@ -118,7 +118,9 @@ batch: the slab leaves on the head's dash and the board arrives on the same dash
   right, no rim; board and tokens are matte lit solids, one tone per face, no specular
   (`frame.md` · Light, Materials 1). The reference's glossy wood and pieces are not
   carried over; the only red is the beam's head. The machine's move ring is `paper` with
-  its own halo; the champion's answer ring is `smoke` (`choices.md` · C49).
+  its own halo; the champion's answer ring is `smoke` (`choices.md` · C49). Each piece seats in the
+  board under a soft shade toward the lower right, the rim's top edge is a lit line, and a mark is a
+  soft ring of light with one clean edge (`choices.md` · C104).
 - **Occlusion.** At the hold the nearest tokens read large and leave the lower frame; the
   far rank is smaller against the void. The head parks clear above the far rim
   (`head_runs.csv` stretch 3: parks f229–238 at 149,359 → 151,359; carried f239–293 to

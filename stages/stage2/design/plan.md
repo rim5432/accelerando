@@ -48,7 +48,8 @@
 > command narrowed — a period row, not a task (C100, C101, L42).
 >
 > **S2d (2026-11-28).** The slice's matter and light, opened by the person's word and left open — a
-> period row, not a task (C102); its first batch is the Perceptron's (C103, L43).
+> period row, not a task (C102); its first batches are the Perceptron's (C103, L43) and the board's
+> (C104, C105, L44).
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
