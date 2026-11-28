@@ -14,7 +14,7 @@ the build did. A worktree isolates the first; it does not duplicate the second.
 | `stages/**/design/**`, `stages/**/runtime/*.md`, `stages/roadmap.md`, `stages/glossary.md` | trunk only | no |
 | `film/timing.js`, `tools/clock/timing.json` | trunk, generated | no — regenerated at land |
 
-[`../tools/git-hooks/pre-commit`](../tools/git-hooks/pre-commit) refuses the third row on a
+[`../tools/git-hooks/pre-commit`](../tools/git-hooks/pre-commit) refuses the fourth row on a
 `stage/*` branch. On trunk it allows them.
 
 ## Why records stay on trunk
