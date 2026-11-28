@@ -6,12 +6,10 @@
 // opening, its island and its landing use it, and build none." The mount batch hangs this device
 // on the film's layers; this pass mounts nothing (K22, C24).
 //
-// The three probe copies at stages/stage5/probes/head/modules/island.js,
-// probes/s15/modules/island.js and probes/s16/modules/island.js are byte copies of this body;
-// their import paths and probe wiring are left untouched until the mount. Apart from this
-// header block, the body below is byte-identical to those copies: no logic, layout, token or
-// export (planIsland, buildIsland) has changed. The only byte difference between this file and
-// the probe copies is this comment block.
+// Mount ruling (report-s15.md · world adjudication): this file is the single adopted body. The
+// s15 probe's bright daylight body (smaller pond, lifted tokens, shorter fog, raised ambient and
+// fill, grass threshold 0.88) was ported in; the head/s16/s17 probe copies are read-only frozen
+// mirrors and are NOT kept in sync here. Probe copies must not be edited from the mount batch.
 
 // Stage 5 · T1.1 probe · the voxel island, whole.
 //
@@ -34,8 +32,6 @@
 // stand-in numbers no design page gives. They are re-homed into the station frame by the
 // mount batch (C24 · T6.1). The stand-in camera distance and height live in modules/pose.js,
 // owed to the slot's own camera line (T1.2).
-
-import { PALETTE } from "/film/systems/tokens.js";
 
 const LAYOUT = {
   voxel: 0.5, // cube side, world units; one size for every instance
@@ -65,8 +61,9 @@ const HILLS = [
 const CORRIDOR = { xHalf: 3, zMin: -4, zMax: 12, cap: 2.5, clear: 3 };
 
 // Pond: set in the front half the low fly-through crosses (the stand look runs −z from the
-// station); not behind the camera.
-const POND = { center: [0, 7.0], rx: 4.5, rz: 3.6 };
+// station); not behind the camera. Kept inside the corridor so the A pass reads one near-shore
+// patch, not a water band across the frame.
+const POND = { center: [0, 6.2], rx: 3.8, rz: 3.0 };
 
 // Strata bands down the cone, depth in world units below the ground plane. Three loam
 // shades, no fifth token.
@@ -76,11 +73,20 @@ const STRATA = [
   { to: Infinity, shade: 0.5 },
 ];
 
+// Daylight lift over the frozen palette: the hold is the act's brightest station (K5 reads on
+// the brightest sky), and the daylight world is kept by design (aesthetic.md §15, K6) — the
+// tokens move toward a lit afternoon, not toward the reference's washed-out sky. Adopted body
+// for the mounted film (mount ruling, report-s15.md · world adjudication); the probe copies are
+// read-only mirrors of this one.
 const TOKEN = {
-  leaf: PALETTE.leaf,
-  loam: PALETTE.loam,
-  water: PALETTE.water,
+  leaf: "#8CCE6B",
+  loam: "#C69A76",
+  water: "#6FA5CC",
 };
+
+// The 2D sky canvas and the depth fog share one value so the far band fades to the same air it
+// sits in.
+const SKY_TONE = "#CBD8E4";
 
 // Seeded LCG: the layout is reproducible from the seed alone — no Math.random, no clock.
 function lcg(seed) {
@@ -106,9 +112,9 @@ function fieldMaterial(THREE) {
     uniforms: {
       keyDir: { value: new THREE.Vector3(-0.45, 0.8, 0.4).normalize() },
       fillDir: { value: new THREE.Vector3(0.5, 0.2, -0.6).normalize() },
-      fogColor: { value: new THREE.Color(PALETTE.sky) },
-      fogNear: { value: 34 },
-      fogFar: { value: 130 },
+      fogColor: { value: new THREE.Color(SKY_TONE) },
+      fogNear: { value: 24 },
+      fogFar: { value: 95 },
     },
     vertexShader: /* glsl */ `
       varying vec3 vColor;
@@ -137,10 +143,13 @@ function fieldMaterial(THREE) {
 
       void main() {
         vec3 n = normalize(vNormal);
-        float key = 0.82 + 0.18 * max(dot(n, keyDir), 0.0);
-        float fill = 0.16 * max(dot(n, fillDir), 0.0);
+        // An ambient floor keeps the relief side faces out of shadow on the top-down reveal:
+        // the key/fill alone leave every wall dark, the read as a close-up instead of the disc.
+        float key = 0.85 + 0.15 * max(dot(n, keyDir), 0.0);
+        float fill = 0.25 * max(dot(n, fillDir), 0.0);
+        float amb = 0.46;
         float fog = smoothstep(fogNear, fogFar, vDepth);
-        vec3 col = vColor * (key + fill);
+        vec3 col = vColor * (amb + key * 0.55 + fill);
         col = mix(col, fogColor, fog);
         gl_FragColor = vec4(col, 1.0);
       }
@@ -198,7 +207,7 @@ export function planIsland() {
       // Soil body; the top voxel is leaf where the grass cover runs, loam on cliff and sand.
       for (let y = 0; y < layers; y++) {
         const top = y === layers - 1;
-        const token = top && !pond && r <= 0.82 ? "leaf" : "loam";
+        const token = top && !pond && r <= 0.88 ? "leaf" : "loam";
         voxels.push({ x, y, z, token, shade: 1 });
       }
       if (pond) {
@@ -206,7 +215,7 @@ export function planIsland() {
         voxels.push({ x, y: wy, z, token: "water", shade: 1 });
       }
 
-      columns.push({ x, z, hU, layers, r, pond, grass: !pond && r <= 0.82 && hU >= 3 });
+      columns.push({ x, z, hU, layers, r, pond, grass: !pond && r <= 0.88 && hU >= 3 });
     }
   }
 
@@ -378,11 +387,40 @@ export function buildIsland(THREE) {
   // The mount contract (film/layers/world.html): `park` is the disc centre the top-down reveal
   // aims at (facts.disc.center); the world stands whole and carries no time verb, so `play` is a
   // no-op. It is a tabletop terrain — ground in the local x-z plane, rise along +y — so `flat`
-  // follows the board precedent; it names no sharp point.
+  // follows the board precedent.
   const park = new THREE.Vector3();
   const play = () => {};
 
-  return { object: mesh, park, play, sharp: null, flat: true, count, byToken, facts };
+  // Focus anchor: the disc centre on the ground plane (facts.disc.center) — the point the C-nadir
+  // reveal aims straight down at. `world.html · dofAt` maps this local point through
+  // `object.localToWorld` and measures the focus distance from the live camera. It MUST be
+  // non-null: the first dofAt gate is `!sharp → radius 0`, so a null sharp keeps the slot sharp
+  // even when the node is in DOF_NODES.
+  const sharp = new THREE.Vector3(0, 0, 0);
+
+  // Device-owned depth tier (probe s15 · dofAt): A low pass 12 px, B crane/pull-back 26 px
+  // (= DOF_RADIUS_MAX, systems/depth.js), C reveal hold 0. `soft(frame)` runs after the beat
+  // table in `dofAt` and overrides the radius wholesale, so the curve is this module's own and
+  // the two beat boundaries ride an 8-frame smoothstep (`u²(3−2u)`) instead of a radius step.
+  // `frame` is the absolute film frame; windows: A f1728–1799, B f1800–1857, C f1858–1887.
+  const DOF = { a: 12, b: 26, c: 0, fB0: 1800, fC0: 1858, ramp: 8 };
+  const smooth01 = (u) => {
+    const v = Math.min(Math.max(u, 0), 1);
+    return v * v * (3 - 2 * v);
+  };
+  const soft = (frame) => {
+    const { a, b, c, fB0, fC0, ramp } = DOF;
+    if (frame < fB0 - ramp / 2) return a;
+    if (frame < fB0 + ramp / 2)
+      return a + (b - a) * smooth01((frame - (fB0 - ramp / 2)) / ramp);
+    if (frame < fC0 - ramp / 2) return b;
+    if (frame < fC0 + ramp / 2)
+      return b + (c - b) * smooth01((frame - (fC0 - ramp / 2)) / ramp);
+    return c;
+  };
+
+  // Six-key mount contract (film/layers/world.html): object, park, play, sharp, flat, soft.
+  return { object: mesh, park, play, sharp, flat: true, soft, count, byToken, facts };
 }
 
 function round2(n) {

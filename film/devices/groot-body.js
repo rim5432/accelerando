@@ -17,8 +17,11 @@ import { PALETTE, rgba } from "/film/systems/tokens.js";
 const VOXEL = 0.24; // voxel pitch, station units (centre-to-centre spacing)
 const CUBE = VOXEL * 1.04; // cube side: 4 % over pitch so shared faces meet and close the shell
 const SETTLE = 0.26; // seconds a part takes to seat after its join step
-const T_EXIT = 4.9; // probe-local seconds the parts begin to become spheres
-const MORPH = 0.55; // seconds the body voxels contract and the spheres grow
+// C27 re-anchor: the film window is 5.3333 s (f1408–1568), not the probe draft's 5.5 s. The
+// exit starts at the old window's t 5.2 frame and the morph phase keeps the old fraction; phase
+// re-time only, no exposure lift (probe mirror probes/s13/film/devices/groot-body.js).
+const T_EXIT = 4.7515; // probe-local seconds the parts begin to become spheres
+const MORPH = 0.5333; // seconds the body voxels contract and the spheres grow
 const FOG_NEAR = 26;
 const FOG_FAR = 110;
 
@@ -236,9 +239,13 @@ function glowSprite(THREE) {
   return new THREE.Sprite(material);
 }
 
-// The mount contract (film/layers/world.html) reads `{ object, park, play, sharp, flat }`:
-// `park` docks the head, `play(since)` poses the hold. The body names no sharp point and stands
-// upright, so `sharp` is null (focus falls back to the rest) and `flat` is false.
+// The mount contract (film/layers/world.html) reads `{ object, park, play, sharp, flat, soft }`:
+// `park` docks the head, `play(since)` poses the hold. `sharp` is the focus point in object-local
+// coords; the mount does `object.localToWorld` before measuring the camera distance to it. The
+// body stands upright, so `flat` is false. `soft(frame)` carries the probe's own gather law:
+// the B hold is crisp; the A fling and C leave wear the 12 px near-band gather (probe index.html
+// · dofAt), ramped over 8-frame smoothsteps so the radius does not jump in one frame. It overrides
+// the beat law once mounted.
 // Signature stays compatible with the probe's `makeGrootBody(THREE)`: a bare number in the second
 // slot is the legacy seed; an options object carries an optional seed third.
 export function makeGrootBody(THREE, options = {}, seed) {
@@ -310,7 +317,13 @@ export function makeGrootBody(THREE, options = {}, seed) {
   const centroid = new THREE.Vector3();
   const scale = new THREE.Vector3();
 
-  function play(t) {
+  // The mount (`film/layers/world.html`) calls `play(since)` with `since` in frames since the
+  // arrival pulse; this verb is authored on window-local seconds. Map frames back to local
+  // seconds: f0 (`since` = −16) → t = 0, the window end → t = 160/30.
+  const FPS = 30;
+  const ARRIVE_OFFSET = 16; // CHANGE.arrive: frames from f0 to the arrival pulse
+  function play(since) {
+    const t = Math.min(Math.max((since + ARRIVE_OFFSET) / FPS, 0), 160 / FPS);
     const morph = easeOutCubic(clamp01((t - T_EXIT) / MORPH));
     plan.voxels.forEach((v, i) => {
       const part = plan.parts[v.part];
@@ -348,6 +361,33 @@ export function makeGrootBody(THREE, options = {}, seed) {
 
   play(0);
 
+  // Focus point in object-local coords: the torso core (parts[1] centroid) — the largest stable
+  // mass that stays seated through the hold. Reference 053 keeps the body mass sharp; 054 the
+  // intact lower sphere reads clear while the breaking upper fragments trail off, so the focus
+  // plane sits on the torso, not the head glow (park) or the exit spheres.
+  const sharp = new THREE.Vector3(...plan.parts[1].centroid);
+
+  // Probe gather law in film frames: the B hold f1432–1539 is crisp; the A fling (f1408–1431)
+  // and C leave (f1540–1567) keep the probe's 12 px near-band gather. Three 8-frame smoothstep
+  // ramps (u²(3−2u), same as the s15 lane) so the radius eases instead of snapping in one frame:
+  //   · entrance open   f1408 → f1416  0 → 12
+  //   · settle to hold  f1424 → f1432 12 → 0
+  //   · leave open      f1539 → f1547  0 → 12
+  const GATHER_PX = 12;
+  const RAMP_FRAMES = 8;
+  const ramp = (u) => {
+    const x = clamp01(u);
+    return x * x * (3 - 2 * x);
+  };
+  const soft = (frame) => {
+    if (frame <= 1416) return GATHER_PX * ramp((frame - 1408) / RAMP_FRAMES);
+    if (frame < 1424) return GATHER_PX;
+    if (frame <= 1432) return GATHER_PX * (1 - ramp((frame - 1424) / RAMP_FRAMES));
+    if (frame < 1539) return 0;
+    if (frame <= 1547) return GATHER_PX * ramp((frame - 1539) / RAMP_FRAMES);
+    return GATHER_PX;
+  };
+
   // The hold frame at d = 15.401 u, zoom 1: frame height 10.606 u, width 5.966 u (camera.md ·
   // Slot 13). The band share reads the body against space.md · Slot 13's 41.2% × 51.6%.
   const HOLD_DISTANCE = 15.4008;
@@ -368,5 +408,5 @@ export function makeGrootBody(THREE, options = {}, seed) {
     park: [park.x, park.y, park.z],
   };
 
-  return { object: group, park, play, sharp: null, flat: false, facts };
+  return { object: group, park, play, sharp, soft, flat: false, facts };
 }

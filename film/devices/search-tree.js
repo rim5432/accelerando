@@ -19,12 +19,18 @@
 // (`C24` · T6.1). The head itself is not this module's: the probe places its own glow stand-in
 // at `park`; the beam's real head waits for the mount (`film/systems/beam.js`).
 import { PALETTE } from "/film/systems/tokens.js";
+import { FILM } from "/film/timing.js";
 
 export const SEARCH_TREE_SEED = 1120;
 
-const MAX_DEPTH = 8;
-const LEN0 = 1.55; // u: the root segment's length
-const LEN_K = 0.88; // per-depth segment length decay
+// The mount hands `play` the frames since the arrival pulse (systems/world.html · `changeAt`);
+// the device's own growth clock is seconds from the window's first frame. The arrival pulse sits
+// CHANGE.arrive frames into the window, so the window-local second is recovered from that offset.
+const ARRIVE_FRAMES = 16;
+
+const MAX_DEPTH = 6;
+const LEN0 = 1.9; // u: the root segment's length
+const LEN_K = 0.85; // per-depth segment length decay
 const GROW_SPREAD = 0.16; // s: between one depth's birth and the next
 const GROW_LEN = 0.22; // s: a segment draws out over this
 const EXIT_START = 4.1; // s: the streak-and-warp leave begins
@@ -54,21 +60,30 @@ function planTree(seed) {
     const pi = queue.shift();
     const parent = nodes[pi];
     if (parent.depth >= MAX_DEPTH) continue;
-    const kids = parent.depth === 0 ? 3 : chance() < 0.12 ? 1 : chance() < 0.62 ? 2 : 3;
+    // Fork: the trunk splits in two; limbs mostly fork twice, a few keep one continuation,
+    // a rare few thrice. A busier factor explodes the canopy into a parallel-line fan.
+    let kids;
+    if (parent.depth === 0) kids = 2;
+    else {
+      const r = chance();
+      kids = r < 0.15 ? 1 : r < 0.8 ? 2 : 3;
+    }
     for (let k = 0; k < kids; k++) {
       const L = LEN0 * Math.pow(LEN_K, parent.depth);
-      const spread = 0.3 + chance() * 0.3;
-      const az = chance() * Math.PI * 2;
-      const lat = [Math.cos(az), 0, Math.sin(az)];
+      // The fork lives in the picture plane (x across, y up): sides alternate so the canopy
+      // spreads both ways; z is held to a thin jitter so the plate reads flat like the
+      // reference, not a 3D thicket.
+      const spread = 0.22 + chance() * 0.2;
+      const side = k % 2 === 0 ? 1 : -1;
       const dir = normalize([
-        parent.dir[0] + lat[0] * Math.sin(spread) + 0.12,
-        parent.dir[1] + Math.cos(spread) * 0.5 + 0.1,
-        parent.dir[2] + lat[2] * Math.sin(spread),
+        parent.dir[0] + side * Math.sin(spread) * 0.75,
+        parent.dir[1] + Math.cos(spread) * 0.3 + 0.1,
+        (chance() - 0.5) * 0.1,
       ]);
       const p = [
         parent.p[0] + dir[0] * L,
         parent.p[1] + dir[1] * L,
-        parent.p[2] + dir[2] * L + (chance() - 0.5) * 0.5,
+        parent.p[2] + dir[2] * L + (chance() - 0.5) * 0.1,
       ];
       const child = {
         p,
@@ -87,7 +102,7 @@ function planTree(seed) {
 
   // The one lit path: root → the up-right-most child at each level. Its front is the head's
   // park; the unlit links are the candidates not taken.
-  const aim = normalize([0.5, 1, 0]);
+  const aim = normalize([0.15, 1, 0]);
   const litChain = [0];
   nodes[0].lit = true;
   let cur = 0;
@@ -139,7 +154,7 @@ export function makeSearchTree(THREE, { seed = SEARCH_TREE_SEED, duration = 140 
   const wireGeo = new THREE.BufferGeometry();
   wireGeo.setAttribute("position", new THREE.BufferAttribute(wirePos, 3));
   const wireCol = new Float32Array(wireSegs.length * 6);
-  const wireTint = new THREE.Color(PALETTE.wire).multiplyScalar(0.34);
+  const wireTint = new THREE.Color(PALETTE.wire).multiplyScalar(0.4);
   for (let v = 0; v < wireSegs.length * 2; v++) {
     wireCol[3 * v] = wireTint.r;
     wireCol[3 * v + 1] = wireTint.g;
@@ -160,7 +175,7 @@ export function makeSearchTree(THREE, { seed = SEARCH_TREE_SEED, duration = 140 
 
   const wireDotGeo = new THREE.BufferGeometry();
   wireDotGeo.setAttribute("position", new THREE.BufferAttribute(wireDotPos, 3));
-  const smokeTint = new THREE.Color(PALETTE.smoke).multiplyScalar(0.35);
+  const smokeTint = new THREE.Color(PALETTE.smoke).multiplyScalar(0.45);
   const wireDotCol = new Float32Array(wireDotIdx.length * 3);
   wireDotIdx.forEach((_, k) => {
     wireDotCol[3 * k] = smokeTint.r;
@@ -196,7 +211,7 @@ export function makeSearchTree(THREE, { seed = SEARCH_TREE_SEED, duration = 140 
   });
   const litDotMat = new THREE.PointsMaterial({
     vertexColors: true,
-    size: 5,
+    size: 4,
     sizeAttenuation: false,
     transparent: true,
     blending: THREE.AdditiveBlending,
@@ -297,16 +312,25 @@ export function makeSearchTree(THREE, { seed = SEARCH_TREE_SEED, duration = 140 
 
   // Pose the tree at an absolute time. Pure function of t: the layout constants are fixed at
   // build, so the same t always writes the same positions.
-  function play(t) {
-    const q = clamp01((t - EXIT_START) / (duration - EXIT_START));
-    writeSegs(wirePos, wireSegs, t, q);
-    writeSegs(litPos, litSegs, t, q);
-    wireDotIdx.forEach((node, slot) => writeDot(wireDotPos, slot, node, t));
-    litDotIdx.forEach((node, slot) => writeDot(litDotPos, slot, node, t));
+  function pose(secs) {
+    const q = clamp01((secs - EXIT_START) / (duration - EXIT_START));
+    writeSegs(wirePos, wireSegs, secs, q);
+    writeSegs(litPos, litSegs, secs, q);
+    wireDotIdx.forEach((node, slot) => writeDot(wireDotPos, slot, node, secs));
+    litDotIdx.forEach((node, slot) => writeDot(litDotPos, slot, node, secs));
     wireGeo.attributes.position.needsUpdate = true;
     litGeo.attributes.position.needsUpdate = true;
     wireDotGeo.attributes.position.needsUpdate = true;
     litDotGeo.attributes.position.needsUpdate = true;
+  }
+
+  // Mount contract (layers/world.html): `play(since, ride)` receives `since` in frames since the
+  // arrival pulse (systems/change.js), not local seconds; map the frame clock onto the window-local
+  // second the layout's growth/exit thresholds are authored in. The probe's closed-form path
+  // calls `play(t)` with seconds directly (no second argument), so that form keeps the raw clock.
+  function play(since, ride) {
+    const secs = ride !== undefined ? (since + ARRIVE_FRAMES) / FILM.fps : since;
+    pose(secs);
   }
 
   // The lit path's current tip at time t: where the head stand-in parks through the growth and
@@ -329,11 +353,21 @@ export function makeSearchTree(THREE, { seed = SEARCH_TREE_SEED, duration = 140 
     return out;
   }
 
+  // Mount contract (layers/world.html · six keys): `park` docks the head on the lit path's tip;
+  // `sharp` is the hold's focus point — that same tip, where the lit path ends; `flat` is true so
+  // the mount seats the tree in the rig's world-axis deviceFrame, which is the frame the camera
+  // path (`node.camera.path`) is written in. `soft` names no device-owned blur curve: the window
+  // holds sharp (the reference's arrive and hold are both crisp), so depth-of-field stays off.
+  const sharp = park.clone();
+
   return {
     object,
     park,
-    facts,
     play,
+    sharp,
+    flat: true,
+    soft: undefined,
+    facts,
     frontAt,
     count: segments.length,
     byKind: {

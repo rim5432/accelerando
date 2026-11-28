@@ -23,11 +23,30 @@
 // mount (C24, T6.1). What this module parks at point A is an ember dot with a soft glow,
 // not the mounted beam.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
+import { FILM } from "/film/timing.js";
 
 const CIRCLE_SEGMENTS = 96;
 const LINE_SEGMENTS = 24;
-const STAR_COUNT = 240;
+const STAR_COUNT = 180;
 const STAR_SEED = 20250712;
+
+// Beat boundaries on the committed 144-frame / 4.800 s window (C27 re-anchor):
+// A punch 0 … 0.7758, B hold 0.7758 … 4.1697, C exit 4.1697 … 4.8000. The old
+// inline 99-frame anchors (0.5333 / 2.8667 / 3.300) are superseded.
+const A_END = 0.7758;
+const C_START = 4.1697;
+const C_END = 4.8;
+
+// Rest scale the figure holds through the B read; the station band books 70.3 % of frame
+// height at the hold, and the geometry reads slightly short at zoom 1, so the rest sits
+// a hair over 1.
+const REST_SCALE = 1.05;
+
+// The mount hands `play` the frames since the arrival pulse (systems/world.html ·
+// changeAt); the device's own beat clock is seconds from the window's first frame.
+// The arrival pulse sits ARRIVE_FRAMES into the window, so the window-local second is
+// recovered from that offset.
+const ARRIVE_FRAMES = 16;
 
 // Circles: centre [x, y], radius. `t1` is the parent's completion beat, when its
 // stations land; the ink itself stands whole from the first frame (K13).
@@ -131,7 +150,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
   const inkMat = new THREE.LineBasicMaterial({
     color: PALETTE.wire,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.85,
   });
   const dotMat = new THREE.MeshBasicMaterial({ color: PALETTE.dust });
 
@@ -174,7 +193,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
       color: PALETTE.smoke,
       size: 0.055,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.35,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     }),
@@ -183,7 +202,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
   object.add(stars);
 
   const stations = [];
-  const dotGeo = new THREE.CircleGeometry(0.075, 20);
+  const dotGeo = new THREE.CircleGeometry(0.06, 20);
   for (const [letter, x, y, dx, dy, parent] of STATIONS) {
     const dot = new THREE.Mesh(dotGeo, dotMat);
     dot.position.set(x, y, 0.04);
@@ -199,7 +218,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
       }),
     );
     label.position.set(x + dx, y + dy, 0.06);
-    label.scale.setScalar(0.55);
+    label.scale.setScalar(0.46);
     label.visible = false;
     figure.add(label);
 
@@ -217,12 +236,12 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     new THREE.SpriteMaterial({
       map: glowTexture(THREE, PALETTE.ember),
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.6,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     }),
   );
-  headGlow.scale.setScalar(0.85);
+  headGlow.scale.setScalar(0.7);
   head.add(headDot, headGlow);
   const first = STATIONS[0];
   head.position.set(first[1], first[2], 0.08);
@@ -249,39 +268,68 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     stars: STAR_COUNT,
   };
 
-  // Pose the figure at an absolute time. Pure function of t: the label landings and the
-  // beat transform all read the time alone. `beat` names the camera's beat for the
-  // entrance settle and the exit flight.
-  function play(t, beat = "B") {
+  // Pose the figure at a window-local time. Pure function of secs: the label landings
+  // and the beat transform all read the time alone. `seg` names the beat for the entrance
+  // settle and the exit flight.
+  function pose(secs, seg = "B") {
     for (const st of stations) {
       const parent = byParent[st.parent];
       const land = parent.t1;
-      const dotP = smooth((t - land) / 0.1);
-      const labelP = smooth((t - land - 0.06) / 0.16);
+      const dotP = smooth((secs - land) / 0.1);
+      const labelP = smooth((secs - land - 0.06) / 0.16);
       st.dot.visible = dotP > 0;
       st.dot.scale.setScalar(0.5 + 0.5 * dotP);
       st.label.visible = labelP > 0;
-      st.label.material.opacity = labelP;
+      st.label.material.opacity = 0.85 * labelP;
     }
 
     // Entrance settle (beat A): the figure knocks in from a hair large, then rests at
-    // the station framing. Exit (beat C): the figure enlarges and flies up-left; the
-    // stars do not follow. No roll, no slide across the labels (camera.md · Slot 12).
-    if (beat === "A") {
-      const q = smooth(t / 0.5333);
-      figure.scale.setScalar(1.05 - 0.05 * q);
+    // the station framing. Exit (beat C): the figure enlarges and slides off; the stars
+    // do not follow. No roll, no slide across the labels (camera.md · Slot 12).
+    if (seg === "A") {
+      const q = smooth(secs / A_END);
+      figure.scale.setScalar(REST_SCALE + 0.05 * (1 - q));
       figure.position.set(0, 0, 0);
-    } else if (beat === "C") {
-      const q = smooth((t - 2.8667) / (3.3 - 2.8667));
-      figure.scale.setScalar(1 + 0.45 * q);
-      figure.position.set(-1.9 * q, 1.8 * q, 0);
+    } else if (seg === "C") {
+      const q = smooth((secs - C_START) / (C_END - C_START));
+      figure.scale.setScalar(REST_SCALE * (1 + 0.15 * q));
+      figure.position.set(-0.6 * q, 0, 0);
     } else {
-      figure.scale.setScalar(1);
+      figure.scale.setScalar(REST_SCALE);
       figure.position.set(0, 0, 0);
     }
   }
 
-  const park = new THREE.Vector3(first[1], first[2], 0);
+  // Mount contract (layers/world.html): `play(since)` receives frames since the arrival
+  // pulse. A second argument names the probe-style call, where the first argument is
+  // already window-local seconds; the beat defaults to the span the local second falls in.
+  function play(since, beat) {
+    const secs = beat !== undefined ? since : (since + ARRIVE_FRAMES) / FILM.fps;
+    const seg = beat ?? (secs < A_END ? "A" : secs > C_START ? "C" : "B");
+    pose(secs, seg);
+  }
 
-  return { object, figure, head, park, play, count, facts, width, height };
+  // Mount contract (layers/world.html · six keys): `park` docks the head on station A;
+  // `sharp` is the hold's focus point — that same station A; `flat` is true so the mount
+  // seats the figure in the rig's world-axis deviceFrame, which is the frame the camera
+  // path (`node.camera.path`) is written in. `soft` names no device-owned blur curve: the
+  // window holds sharp (the reference's arrive and hold are both crisp), so depth-of-field
+  // stays off.
+  const park = new THREE.Vector3(first[1], first[2], 0);
+  const sharp = park.clone();
+
+  return {
+    object,
+    figure,
+    head,
+    park,
+    play,
+    sharp,
+    flat: true,
+    soft: undefined,
+    count,
+    facts,
+    width,
+    height,
+  };
 }

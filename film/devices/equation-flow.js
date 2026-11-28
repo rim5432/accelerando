@@ -385,11 +385,20 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
   });
   resolveScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), resolveMat));
 
-  // ── Pose the four states at an absolute time. Pure function of t. ───────────────────────
+  // ── Pose the four states at an absolute time. Pure function of t (local seconds). ────────
   const centre = new THREE.Vector3(0, 0.2, 0);
   const posAttr = cloud.points.geometry.attributes.position;
 
-  function play(t) {
+  // Mount contract (film/layers/world.html): `play(since, ride)` receives `since` in frames
+  // since the arrival pulse (systems/change.js · `since = frame - arrive`), not local seconds.
+  // The promoted devices map that frame clock onto their own phase clock the same way
+  // (site-dust): t = (since + CHANGE.arrive) / FPS, clamped to the slot window. The probe's
+  // closed-form render path calls `flow` with seconds directly, so it keeps the raw clock.
+  const FPS = 30; // FILM.fps; kept local so the device carries no timing import (K9 one mechanism)
+  const ARRIVE_OFFSET = 16; // CHANGE.arrive, frames (systems/change.js)
+  const DURATION_SECONDS = 224 / FPS; // slot f2208–2432, 224 frames
+
+  function flow(t) {
     const pScatter = smooth((t - PHASE.scatter) / 0.6);
     const pContract = smooth((t - PHASE.contract) / 0.8);
     const pBurst = smooth((t - PHASE.burst) / 0.5);
@@ -466,11 +475,18 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
     }
   }
 
+  // Mount entry: world.html calls `play(since, ride)` with `since` in frames. Map the frame clock
+  // onto the local phase seconds (contract above); `ride` is the arrival knock, unused here.
+  function play(since) {
+    const t = Math.min(Math.max((since + ARRIVE_OFFSET) / FPS, 0), DURATION_SECONDS);
+    flow(t);
+  }
+
   // Render the four states at an instant: the copied cloud accumulates into the half-float
   // target and resolves clamped to dust; the overlay (stars, line, equation, orb, terrain,
   // head) draws over it. The composition owns the camera and the renderer.
   function render(renderer, camera, t, target = null) {
-    play(t);
+    flow(t);
     // No auto-clear: the resolved cloud must survive the overlay pass. The accum is cleared
     // by hand below; the resolve quad paints the whole target opaque, then the overlay draws
     // over it. A default auto-clear here would wipe the cloud before the overlay renders.
@@ -519,7 +535,10 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
     render,
     count,
     facts,
+    // The four-state field names no focus point and no own depth band: sharp opens no plane,
+    // soft opens no radius curve (world.html · dofAt); the set stands upright, flat: false.
     sharp: null,
     flat: false,
+    soft: null,
   };
 }

@@ -16,8 +16,9 @@
 // The canvas texture is redrawn from the instant's own state each play.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
-// The stand-in world line (aesthetic.md · Slot 15, "Make me a Minecraft clone."). Owed to stage 1's
-// strings at the mount (C24); no other copy is set here.
+// C24 stand-in: "Make me a Minecraft clone." is a probe placeholder, NOT committed copy.
+// Replaces with the stage-1 string at the copy pass; do not treat this literal as final.
+// No other copy of the world line is set here.
 const PROMPT = "Make me a Minecraft clone.";
 
 // The typing schedule, seconds of composition time. The first glyph lands a beat after the window
@@ -143,8 +144,8 @@ export function makePromptTyping(THREE, { text = PROMPT, width = 3.8 } = {}) {
 
   // The placement anchor: the line's own centre, parked over the island's near corridor so it
   // reads against the treeline and sky at the hold. The caret's local point rides the line's left
-  // end. The anchor is a probe stand-in: the mount's station frame and head dock owe it to T6.2/C24.
-  const park = new THREE.Vector3(0, 0, 0);
+  // end. The anchor docks the group in the island's world frame (flat), same device frame as the
+  // voxel world it floats over.
   const facts = {
     text,
     glyphs: text.length,
@@ -152,6 +153,14 @@ export function makePromptTyping(THREE, { text = PROMPT, width = 3.8 } = {}) {
     typeStart: TYPE_START,
     glyphEvery: GLYPH_EVERY,
   };
+  const park = new THREE.Vector3(...facts.anchor);
 
-  return { object, head, park, play, facts };
+  // Six-key mount contract (film/layers/world.html): object, park, play, sharp, flat, soft.
+  // DOF ownership: s15 mounts two rows on the same node (island first, this line second).
+  // `world.html · dofAt` takes `devices.find(d => d.node.id === …)`, the FIRST match, so the
+  // island row's sharp/soft are the slot's effective focus and radius curve. This row keeps
+  // sharp null / soft undefined on purpose: its own pair would be dead code under that order,
+  // and would fight the island focus if the row order ever changed. The line billboards the
+  // camera and carries no own depth verb.
+  return { object, park, play, sharp: null, flat: true, soft: undefined, head, facts };
 }

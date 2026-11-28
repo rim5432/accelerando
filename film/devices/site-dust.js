@@ -30,21 +30,31 @@ export const SITE_DUST_COUNT = 46358;
 
 const SEED = 1774;
 const DOLLY_DIST = 15.401;
+// Material clamp (stage5 · mount): the root loop drives only `play` + the normal shutter path;
+// the device's own accum/resolve pass is never called on root, so the additive field has no
+// offscreen cap. Each particle's contribution is scaled by this gain instead, so a thick
+// overlap stacks toward the dust token instead of clipping to white. Tuned on the root hold
+// f1686 against reference 056 (mean 22.1 / lit 10.74%).
+const PARTICLE_GAIN = 0.4;
 
 // Stand-in layout (owed to the mount's station frame, C24): the ring radius, the settled
 // ground disc, the shell the candidates condense from, and the cohort shares. No design page
 // gives these distances; the facts block reports them so the mount can re-home the set.
+// C30 mount port: the probe mirror retuned the cohort geometry, split shares, settle/suspended
+// timing and band toward the booked hold (probes/s14/film/devices/site-dust.js · LAYOUT). The
+// tightened hold reads mean 21.0 luma against the reference f1686's 21.7; the root default's wider
+// shell, taller band and ring-heavier split were the pre-tune stand-in.
 const LAYOUT = {
   ringRadius: 1.8,
-  groundRadius: 3.4,
-  shell: { x: 8, y: 15, z: 8 },
-  ringShare: 0.4, // settle on the ring band
-  groundShare: 0.3, // settle on the ground disc, centre-biased
+  groundRadius: 3.8,
+  shell: { x: 6.4, y: 13, z: 6.4 },
+  ringShare: 0.36, // settle on the ring band
+  groundShare: 0.34, // settle on the ground disc, centre-biased
   suspendedShare: 0.3, // trail overhead through the hold, the cloud's volume
   ringSegments: 128,
   ringPoints: 160,
-  settle: { delayMax: 0.5, spanMin: 1.2, spanMax: 4.0 },
-  suspended: { delayMin: 0.3, delayMax: 1.4, spanMin: 4.0, spanMax: 8.0, yMin: 3, yMax: 10 },
+  settle: { delayMax: 0.5, spanMin: 1.0, spanMax: 3.4 },
+  suspended: { delayMin: 0.5, delayMax: 1.7, spanMin: 4.6, spanMax: 8.6, yMin: 2.2, yMax: 7.5 },
 };
 
 // A seeded LCG (stage0/film convention): the layout is reproducible from the seed, never
@@ -82,9 +92,9 @@ function makeLayout(count) {
 
     if (c === 2) {
       // The overhead cohort stays in a narrower column over the site, not a wide shell.
-      origin[j] = rho * dirX * shell.x * 0.7;
+      origin[j] = rho * dirX * shell.x * 0.55;
       origin[j + 1] = suspended.yMin + Math.abs(dirY) * (suspended.yMax - suspended.yMin);
-      origin[j + 2] = rho * dirZ * shell.z * 0.7;
+      origin[j + 2] = rho * dirZ * shell.z * 0.55;
     } else {
       origin[j] = rho * dirX * shell.x;
       origin[j + 1] = 1.5 + Math.abs(rho * dirY) * shell.y;
@@ -104,7 +114,7 @@ function makeLayout(count) {
       target[j + 1] = (chance() - 0.5) * 0.6;
       target[j + 2] = Math.sin(ang) * r;
     } else {
-      const r = 1.0 * Math.pow(chance(), 0.8);
+      const r = 0.8 * Math.pow(chance(), 0.8);
       target[j] = Math.cos(ang) * r;
       target[j + 1] = 0.3;
       target[j + 2] = Math.sin(ang) * r;
@@ -160,7 +170,7 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
   const dust = new THREE.Color(PALETTE.dust);
   const voidCol = new THREE.Color(PALETTE.void);
   const mat = new THREE.ShaderMaterial({
-    uniforms: { dust: { value: dust } },
+    uniforms: { dust: { value: dust }, gain: { value: PARTICLE_GAIN } },
     vertexShader: `
       attribute float aSize;
       attribute float aBright;
@@ -174,11 +184,13 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
       }`,
     fragmentShader: `
       uniform vec3 dust;
+      uniform float gain;
       varying float vBright;
       void main() {
         // Square sprite (Materials 3): no round mask. The contribution is dust at the
-        // particle's own brightness, added linearly; the resolve below caps the sum at dust.
-        gl_FragColor = vec4(dust * vBright, 1.0);
+        // particle's own brightness, added linearly; the gain caps the stacked overlap on root
+        // (the offscreen resolve pass the probe owns is not driven by the mount).
+        gl_FragColor = vec4(dust * vBright * gain, 1.0);
       }`,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
@@ -202,10 +214,11 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
     ringPts[3 * i + 2] = Math.sin(a) * LAYOUT.ringRadius;
   }
   ringGeo.setAttribute("position", new THREE.BufferAttribute(ringPts, 3));
+  const ringLineColor = new THREE.Color(PALETTE.strand).multiplyScalar(PARTICLE_GAIN);
   const ringLine = new THREE.LineLoop(
     ringGeo,
     new THREE.LineBasicMaterial({
-      color: new THREE.Color(PALETTE.strand),
+      color: ringLineColor,
       transparent: true,
       opacity: 0.85,
       blending: THREE.AdditiveBlending,
@@ -234,7 +247,7 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
   const ringDots = new THREE.Points(
     ringDotGeo,
     new THREE.ShaderMaterial({
-      uniforms: { dust: { value: new THREE.Color(PALETTE.strand) } },
+      uniforms: { dust: { value: new THREE.Color(PALETTE.strand) }, gain: { value: PARTICLE_GAIN } },
       vertexShader: `
         attribute float aSize;
         attribute float aBright;
@@ -247,9 +260,10 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
         }`,
       fragmentShader: `
         uniform vec3 dust;
+        uniform float gain;
         varying float vBright;
         void main() {
-          gl_FragColor = vec4(dust * vBright, vBright);
+          gl_FragColor = vec4(dust * vBright * gain, vBright);
         }`,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -263,6 +277,10 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
   // Stand-in head: a small ember core with a narrow halo, parked at the ring's centre. Both
   // are distance-compensated in render so the dive does not blow them up into a ball.
   const headAnchor = new THREE.Vector3(0, 0.9, 0);
+  // Focus point in object-local coords: the converged site core — ring/ground centre at the
+  // cohort target height. Reference 056's sharp read is the bright core the cloud settles onto,
+  // not the suspended overhead cohort. The mount does object.localToWorld before measuring focus.
+  const sharp = new THREE.Vector3(0, 0.3, 0);
   const headGroup = new THREE.Group();
   const halo = new THREE.Sprite(
     new THREE.SpriteMaterial({
@@ -334,7 +352,13 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
   // layout constants, so the same t always writes the same positions. The brightness weight
   // rises with settle: a candidate in flight reads faint, a settled candidate bright — the
   // first frame's shell stays an embryo, not a fog. Returns the count already settled.
-  function play(t) {
+  // The mount (`film/layers/world.html`) calls `play(since)` with `since` in frames since the
+  // arrival pulse; this verb is authored on window-local seconds. Map frames back to local
+  // seconds: f0 (`since` = −16) → t = 0, the window end → t = 160/30.
+  const FPS = 30;
+  const ARRIVE_OFFSET = 16; // CHANGE.arrive: frames from f0 to the arrival pulse
+  function play(since) {
+    const t = Math.min(Math.max((since + ARRIVE_OFFSET) / FPS, 0), 160 / FPS);
     const { origin, target, delay, span, jitter } = layout;
     let settled = 0;
     for (let k = 0; k < count; k++) {
@@ -353,9 +377,11 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
   }
 
   // Render the field at an instant: accumulate into the target, resolve clamped to dust onto
-  // the canvas. The composition owns the camera and the renderer.
-  function render(renderer, camera, t) {
-    const settled = play(t);
+  // the canvas. The composition owns the camera and the renderer. `since` is the mount's frames
+  // since the arrival pulse, the same unit `play` takes; the resolve pass is the channel-wise
+  // min against the dust token so a thick overlap cannot clip to white.
+  function render(renderer, camera, since) {
+    const settled = play(since);
 
     // Keep the stand-in's apparent size pinned to the hold distance: scale follows the
     // camera's distance so the close dive cannot turn the ember into a ball.
@@ -392,8 +418,11 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
   };
 
   // The mount contract (film/layers/world.html): `park` docks the head at the ring's centre;
-  // `glow` stays for the probe, which reads the stand-in head group directly. The field names no
-  // sharp point and is a suspended cloud over void, not a tabletop, so `flat` is false.
+  // `glow` stays for the probe, which reads the stand-in head group directly. The field is a
+  // suspended cloud over void, not a tabletop, so `flat` is false. The probe carried no gather
+  // curve: once this slot enters DOF_NODES the generic arrive→focusEnd window (1584→1592) owns
+  // the entrance pull-focus at DOF_RADIUS_MAX, and the hold/dive stay sharp. `soft` stays
+  // undefined so that generic law stands; the focus point is the site core (`sharp` above).
   return {
     object,
     points,
@@ -403,7 +432,8 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
     render,
     count,
     facts,
-    sharp: null,
+    soft: undefined,
+    sharp,
     flat: false,
   };
 }
