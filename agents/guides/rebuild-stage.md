@@ -148,7 +148,7 @@ long it lives, hung or not: read the record before calling a render slow, and ki
 temp folder — on `D:` here, under `hf-render-span-*` — everything but `node_modules`, `.git`,
 `.cache`, `output`, `failures`, `dist`, `.next` and `.turbo`, then compiles the whole film before
 the span's first frame. Measured here on 2026-11-27: the 2.37 GB root, two draft seconds, 331 s,
-60 s of it capture; `stages/stage2/probes/handoff` (2.2 MB), two seconds, 77 s; three stills,
+60 s of it capture; stage 2's handoff probe (2.2 MB, deleted since), two seconds, 77 s; three stills,
 13.8 s. So a sample runs in the stage's probe, where the film is the node's own, with its copies
 synced from `film/` first; the root is rendered for a gate, not for iteration, and a span stays
 at two or three seconds.
