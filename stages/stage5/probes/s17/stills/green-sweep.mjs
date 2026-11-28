@@ -8,8 +8,6 @@ const THREE = await import("../assets/lib/three.module.js");
 const { planIsland } = await import("../modules/island.js");
 
 const TAN19 = Math.tan((38 * Math.PI) / 360);
-const W = 1080;
-const H = 1920;
 // coarse cell: one cell per 18 px keeps the sweep cheap and tracks share trends
 const CW = 60;
 const CH = 108;

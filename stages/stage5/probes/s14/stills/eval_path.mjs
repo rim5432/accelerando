@@ -5,7 +5,6 @@ import * as THREE from "../assets/lib/three.module.js";
 import { makePath } from "../path.js";
 
 const path = makePath({ film: { fps: 30 } });
-const FPS = 30;
 const DT = 1 / 60;
 const FOV = 38 * Math.PI / 180;
 const H = 1920;
