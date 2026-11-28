@@ -169,8 +169,8 @@ refuses a record on a `stage/*` branch. `land` squashes the code, regenerates th
 commits the record the stage wrote on trunk, refusing a sandbox a live render holds. `wt.ps1` is a
 four-line forwarder for PowerShell muscle memory; it holds no logic. Read
 [`agents/worktrees.md`](agents/worktrees.md) before the first one: it is the day, the path table
-and the rules. The split between stages is `stage3/C18`; this changes where code is edited, not
-who owns which file.
+and the rules. The split between stages is `stage3/C18`; the worktree rule and its runner are
+`stage0/C75`, `C76`. This changes where code is edited, not who owns which file.
 
 ## Commands
 

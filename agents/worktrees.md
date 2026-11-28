@@ -60,6 +60,7 @@ python tools/wt.py rm 3
   agent's changes.
 - A sandbox is disposable: its branch is reset to trunk after every land. Do not keep unlanded
   work there across a sync.
-- The stage boundary is not re-cut here. Stage 3 owns `film/systems`, `film/layers`, the clock and
+- The rule and its runner are `stage0/C75` and `C76`: the worktree is the project's environment,
+not a stage's process. The stage boundary is not re-cut here. Stage 3 owns `film/systems`, `film/layers`, the clock and
   its two devices; stage 4 owns its new devices and probes (`stage3/C18`). The worktree changes
   where code is edited, not who owns which file.
