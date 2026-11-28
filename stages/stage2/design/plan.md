@@ -1,7 +1,7 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
-> ([`choices.md`](choices.md) · C8). The build is finished, T1 to T14, each with its row; the plan
+> ([`choices.md`](choices.md) · C8). The work is finished, T1 to T19, each with its row; the plan
 > stays open for one thing only, the person's own read ([`policy.md`](policy.md) · P1; `C42`). The
 > periods after P1 are period rows in `choices.md`, not tasks.
 
@@ -123,6 +123,9 @@ Each system's first line searches the registry before it is hand-built
 `film/`; a path that starts with `/` is the repository root, and this stage's own scripts and
 sheets lie in its folder. Sheets are taken with
 [`snapshots/snapshot.py`](../snapshots/snapshot.py) and kept under `runtime/snapshots/`.
+
+The last five are the periods after the gate: `T15` to `T19` are `P2`'s to `P6`'s, each done,
+and the sheet claims each period's set in `Compresses`.
 
 ### T1 · The base, finished
 
@@ -319,3 +322,61 @@ reading is the person's (`C42`).
 gate is a record read under the person's delegation, and the expression is theirs when they
 choose (`C42`). Stage 3 is the next container, opened when its work starts.
 
+### T15 · The code, read by `K20` — the slice's own files, once
+
+- **T15.1** `stage1/K20`'s four passes over the slice's own `film/` files — `perceptron.js`,
+  `deepblue.js`, `world.html`, `curve.js`, `post.js` — every line read once, and each finding
+  either paid in the same change or entered as a debt with the stage that pays it
+  (`C95`–`C98`). *Comes to:* the debts' rows and L40.
+- **T15.2** The two probes the passes measure, left as they were measured; nothing in them is
+  rebuilt.
+
+**Status.** Done — L40. `C97` paid whole, `C96` and `C98` held as debts with their payers, and
+the exposure given one owner (`C95`).
+
+### T16 · The commands, run — every `K` row of this stage against the film
+
+- **T16.1** Every command a `K` row carries, run against the film as it stands; each finding paid
+  where the file is the slice's own and held as a debt where it is a later stage's
+  (`C99`–`C101`).
+- **T16.2** `K4`'s command narrowed to the slice's own eight lines and to refuse any other — the
+  film has written `visible` since `C71` (`C101`).
+
+**Status.** Done — L41, L42. Eleven rows hold by their commands and three do not: `K10` owes the
+note (`C98`), `K28` owes `beam.js`'s half (`C94`'s code), and `K4`'s is narrowed.
+
+### T17 · The matter and the light — the two devices, the dash, the blur
+
+- **T17.1** The Perceptron's own parts and its error lights, rebuilt as a batch and read to
+  [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md) (`C103`).
+- **T17.2** The board's tokens and their rank, `C105`'s correction, and the depth blur inside the
+  two holds (`C104`, `C106`).
+- **T17.3** The dash made a comet — one ribbon, its sparks and the head's light — and the slice
+  rendered again (`C107`, `C108`).
+
+**Status.** Done — L43–L48 (`C109`). Four batches built, three ideas named and not taken, and
+the slice measured again: 208 frames, 6.933 s.
+
+### T18 · `C94`'s code half — the note on the words, the glow inside the halo
+
+- **T18.1** `beam.js`: the note the head adds on the words' landing, its decay over nine frames,
+  and the head's light as its own light × (1 + the note) (`C110`).
+- **T18.2** `beam.html`: a second glow at 0.6 of the radius, inside the halo, drawn only where
+  the head is at its own light.
+- **T18.3** The six comments that still named `C92` corrected to `C94`, and the slice rendered
+  again.
+
+**Status.** Done — L49 (`C110`). The crash frames are what they were — 0 px at f129 — and both
+beats read in the encode.
+
+### T19 · The line's stray, the rule's one place, the board's matter
+
+- **T19.1** The curve's dim gated on the dash's own progress: nothing while the head stands on
+  its dock, the ridden stretch once it is off (`C111`).
+- **T19.2** The Perceptron's ghost boxes gone, and its correction a step over the same six
+  frames (`C112`).
+- **T19.3** The board's solids given a finish that lives in the solid's own light, off by
+  default, and its squares standing proud under a satin band (`C113`).
+
+**Status.** Done — L50 (`C111`–`C113`). The stroke at 7.533 s is gone, the rule holds one place,
+and the board is matter; no other frame moved.

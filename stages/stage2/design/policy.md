@@ -11,30 +11,30 @@ pages* table.
 (T1–T14, L1–L37); the plan is not closed. This stage answers for the grammar: the six systems, the
 node change, the two nodes at final quality and the slice — never what the later acts show (K9–K13).
 It stays open because one read is owed ([`choices.md`](choices.md) · C42), and the expression is the
-person's.
+person's. It compresses T1–T14.
 
 **P2 · The slice's code, maintained** — 2026-11-28 → 2026-11-28. **State: sealed.** Opened by the
 person's word, read under stage1/K20, paid as far as its files were free, and sealed by the row that
-opened it (C95).
+opened it (C95). It compresses T15.
 
 **P3 · The slice's commands, run** — 2026-11-28 → 2026-11-28. **State: sealed.** Opened by the
 person's word, every command a `K` row carries run against the film as it stands, each finding paid
-or owed, and sealed by the row that opened it (C100).
+or owed, and sealed by the row that opened it (C100). It compresses T16.
 
 **P4 · The slice's matter and light** — 2026-11-28 → 2026-11-28. **State: sealed.** Opened by the
 person's word, who handed the stage's line over with it: more matter in the two devices and more
 light at their beats, a batch at a time, inside the sealed grammar (C102); sealed on four batches,
-three ideas named and not taken (C109).
+three ideas named and not taken (C109). It compresses T17.
 
 **P5 · C94's code half** — 2026-11-29 → 2026-11-29. **State: sealed.** Opened by the person's `ok`
 to the proposal that the words' and the dot's resonance be put into the film — `beam.js`'s note, the
 glow drawn again on the beat, the six comments that said C92, the slice re-rendered (C110); sealed
-by the row that opened it.
+by the row that opened it. It compresses T18.
 
 **P6 · The line's stray, the rule's one place, the board's matter** — 2026-11-29 → 2026-11-29.
 **State: sealed.** Opened by the person's three notes on the seven-second slice — a bare stroke at
 the lower left, a rule keeping its earlier places, a board not yet matter — and sealed by the rows
-that answered them (C111–C113).
+that answered them (C111–C113). It compresses T19.
 
 The periods were numbered `S2` to `S2f` until the record system moved to `P` ([`choices.md`](choices.md) ·
 C115): `S2` is P1, and each later letter keeps its place — `S2b` P2, `S2c` P3, `S2d` P4, `S2e` P5,
@@ -43,10 +43,10 @@ judgement carries the one it was written in.
 
 ## The line
 
-The `Plan` column is the admission. Every one of the plan's fourteen tasks is P1's; the later
-periods carry no task — their `Plan` cell a dash, their work a row in [`choices.md`](choices.md).
-A task inside a sealed range is not reopened; a new task outside the `In` is a period row, not a
-task. The plan stays open either way. A row is this
+The `Plan` column is the admission, by the plan's own numbers — named, never restated. A period
+claims its set in `Compresses`, and the rows under it name exactly that set. A task inside a
+sealed range is not reopened; a new task outside the `In` is a period row, not a task. The plan
+stays open either way. A row is this
 stage's to answer for and no other's: another stage's goal, its plan, its files are read at most —
 never edited here, never answered for ([`../../roadmap.md`](../../roadmap.md) · *Who owns what*).
 The `Reason` column names the `R` row that argues a scope's status; the pointer still names what
@@ -60,18 +60,18 @@ use: what a later reader may take from them, and where the live version of it no
 | Scope | Status | Plan | In | Out | Pointer | Reason |
 |---|---|---|---|---|---|---|
 | Grammar proof | **sealed** · P1 | T1–T14 | The six systems, the node change, the two nodes, the slice and its bar | New devices, layers or nodes; changing the slice's grammar | [`choices.md`](choices.md) · C57; [`../runtime/log.md`](../runtime/log.md) · L23–L37 | R144 |
-| Code maintenance | **sealed** · P2 | — | K20's four passes on the slice's own `film/` files, read once: a finding paid or a debt; the two probes as they were measured | A second reading without a new period row; anything the grammar proof's `Out` names | C95–C98; [`../../stage1/design/constraints.md`](../../stage1/design/constraints.md) · K20 | R145 |
-| Commands | **sealed** · P3 | — | Every command a `K` row of this stage carries, run against the film as it stands: a finding paid where it is the slice's own, a debt where it is a later stage's; `K4`'s command narrowed to name its own lines | A rule's text; a second narrowing without a new period row; anything the grammar proof's `Out` names | C99–C101; [`../runtime/log.md`](../runtime/log.md) · L41, L42 | R146 |
-| Matter and light | **sealed** · P4 | — | The two devices' own parts and effects, the beam's dash, the sky's depth, a depth blur inside a hold: every new object, light and material a row, each batch read to the pages after it | The grammar's camera moves and change steps; the palette's rules — one red, `amber` a failed guess's; the HUD's stillness; a new layer, node or device; anything the grammar proof's `Out` names | C102–C109; [`../runtime/log.md`](../runtime/log.md) · L43–L48 | R147 |
-| C94's code half | **sealed** · P5 | — | `beam.js`'s `noteLight` and `ownLight`, the glow's second pass in `beam.html`, the six comments that named C92, and the slice rendered again | A new colour or a new beat; the words' ring's timing; anything the grammar proof's `Out` names | C110; [`../runtime/log.md`](../runtime/log.md) · L49 | R148 |
-| The stray line, the one rule, the board's matter | **sealed** · P6 | — | The curve's dim at a dash's opening, the rule's ghosts dropped and its swing stepped, the board's pieces and squares given a finish — every changed line of the slice's own `film/`, the slice rendered again | A new layer, node or device; the grammar's camera moves and change steps; a new colour; anything the grammar proof's `Out` names | C111–C113; [`../runtime/log.md`](../runtime/log.md) · L50 | R149 |
+| Code maintenance | **sealed** · P2 | T15 | K20's four passes on the slice's own `film/` files, read once: a finding paid or a debt; the two probes as they were measured | A second reading without a new period row; anything the grammar proof's `Out` names | C95–C98; [`../../stage1/design/constraints.md`](../../stage1/design/constraints.md) · K20 | R145 |
+| Commands | **sealed** · P3 | T16 | Every command a `K` row of this stage carries, run against the film as it stands: a finding paid where it is the slice's own, a debt where it is a later stage's; `K4`'s command narrowed to name its own lines | A rule's text; a second narrowing without a new period row; anything the grammar proof's `Out` names | C99–C101; [`../runtime/log.md`](../runtime/log.md) · L41, L42 | R146 |
+| Matter and light | **sealed** · P4 | T17 | The two devices' own parts and effects, the beam's dash, the sky's depth, a depth blur inside a hold: every new object, light and material a row, each batch read to the pages after it | The grammar's camera moves and change steps; the palette's rules — one red, `amber` a failed guess's; the HUD's stillness; a new layer, node or device; anything the grammar proof's `Out` names | C102–C109; [`../runtime/log.md`](../runtime/log.md) · L43–L48 | R147 |
+| C94's code half | **sealed** · P5 | T18 | `beam.js`'s `noteLight` and `ownLight`, the glow's second pass in `beam.html`, the six comments that named C92, and the slice rendered again | A new colour or a new beat; the words' ring's timing; anything the grammar proof's `Out` names | C110; [`../runtime/log.md`](../runtime/log.md) · L49 | R148 |
+| The stray line, the one rule, the board's matter | **sealed** · P6 | T19 | The curve's dim at a dash's opening, the rule's ghosts dropped and its swing stepped, the board's pieces and squares given a finish — every changed line of the slice's own `film/`, the slice rendered again | A new layer, node or device; the grammar's camera moves and change steps; a new colour; anything the grammar proof's `Out` names | C111–C113; [`../runtime/log.md`](../runtime/log.md) · L50 | R149 |
 | Expression read | **open** · P1 | — | The person watches the whole and the slice; one to three expression questions | New build to satisfy the read | [`choices.md`](choices.md) · C42; [`../runtime/gate-index.md`](../runtime/gate-index.md) | R150 |
 | Later acts | **frozen** · P1 | — | Build on the slice's grammar | Widening the slice, or adding elaboration before the read | [`constraints.md`](constraints.md) · K9–K13 | R151 |
 
 ## Standing
 
-Judged at P6: eight scopes — six sealed, one open at P1, one frozen at P1 — and fourteen tasks,
-every one with its row; fifty rows in the log, and eight verdicts sealed. Nothing this stage built
+Judged at P6: eight scopes — six sealed, one open at P1, one frozen at P1 — and nineteen tasks,
+every one with its row; fifty-one rows in the log, and eight verdicts sealed. Nothing this stage built
 sits beside the film: the six systems, the two devices and the five layers are `film/`'s own code,
 and the later stages build on them. Its weight is total in the picture and its duty is to hold the
 grammar the later acts read. Its responsibility changed in kind, not in size — from building the
@@ -83,8 +83,8 @@ none is deleted.
 
 ## Focus
 
-- Six sealed at P1–P6, one open at P1, one frozen at P1. The build is finished; the plan stays open
-  as the entry, and the gate's index is the reading (C57).
+- Six sealed at P1–P6, one open at P1, one frozen at P1. The work is finished, `T1`–`T19`; the plan
+  stays open as the entry, and the gate's index is the reading (C57).
 - P2's debts are C96 and C98 — C97 is paid (L41, L42). P3's finding that is a later stage's is a
   debt, not a task here (C101).
 - P4–P6 changed only the two devices, the beam's dash and the board's matter, each batch read to the
@@ -92,9 +92,9 @@ none is deleted.
 - The slice is the bar; a new scope is a period row, and none is open today — the read (C42) is what
   waits.
 - The record system is not on this line: it changes by a `system` row in whatever stage is open, and
-  this stage wrote its first (C115). Its own keeping is a duty, not a scope: the five documents and
-  this sheet stay true by `tools/stage_check.py` and `tools/docs_links.py`, and a change is logged
-  the day it lands.
+this stage wrote its first row (`C115`); the plan's convention is `stage1/C83`'s. Its own keeping is
+a duty, not a scope: the five documents and this sheet stay true by `tools/stage_check.py` and
+`tools/docs_links.py`, and a change is logged the day it lands.
 
 ## Verdicts
 

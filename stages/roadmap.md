@@ -236,8 +236,10 @@ written but not yet read by a build.
 
 A stage may also carry a policy sheet, `design/policy.md`, where a period is worth labelling. It is
 not a page and not a constraint: it compresses an open plan, gives each scope a status — sealed,
-open, frozen or out — and ties it to a `Plan` task range. It is entered from the plan header,
-admitted by a `system` row; no `K` row binds it. Only stages 0–3 carry one today.
+open, frozen or out — and ties it to a `Plan` task range. The plan is the expansion and the sheet
+the compression: every task belongs to a period, which claims its set in `Compresses`, and a
+period's work that no task carries is a task to write, not a dash. It is entered from the plan
+header, admitted by a `system` row; no `K` row binds it. Only stages 0–3 carry one today.
 
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`, or
 `stages/stage0/design/rationale.md · R1`.
