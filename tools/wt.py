@@ -331,9 +331,11 @@ def cmd_land(args):
 
     lock_path = common_git_dir() / "wt-land.lock"
     fd = None
+    acquired = False
     try:
         try:
             fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            acquired = True
         except FileExistsError:
             raise WtError(f"another land holds {lock_path}") from None
         os.write(
@@ -408,10 +410,11 @@ def cmd_land(args):
     finally:
         if fd is not None:
             os.close(fd)
-        try:
-            lock_path.unlink()
-        except OSError:
-            pass
+        if acquired:
+            try:
+                lock_path.unlink()
+            except OSError:
+                pass
     return 0
 
 
