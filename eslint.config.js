@@ -32,8 +32,8 @@ export default [
       ".zwork-*",
       // Vendored third-party bundles: their bytes are their identity, and the copy a probe
       // carries is held to them by a hash (stages/stage0/snapshots/copies.py), so neither may
-      // be reformatted.
-      "assets/lib/**",
+      // be reformatted — in a `lib` folder wherever a composition copies it, or loose in a probe.
+      "**/assets/lib/**",
       "**/probes/**/three.module.js",
       "**/probes/**/three.core.js",
       "**/probes/**/gsap.min.js",

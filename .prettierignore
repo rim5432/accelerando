@@ -2,8 +2,9 @@
 reference/
 
 # Vendored third-party bundles: their bytes are their identity, and a copy of
-# them inside a probe is held to them by the same hash (stage0/snapshots/copies.py)
-assets/lib/
+# them inside a probe is held to them by the same hash (stage0/snapshots/copies.py) —
+# in a lib folder wherever a composition copies it, or loose in a probe
+**/assets/lib/
 **/probes/**/three.module.js
 **/probes/**/three.core.js
 **/probes/**/gsap.min.js
@@ -11,8 +12,8 @@ assets/lib/
 # A probe's byte copies of the film's own modules (the same check)
 stages/**/probes/**/film/
 
-# Probe run outputs: measurements and stills, not source
-stages/**/probes/**/stills/
+# Run outputs: measurements and stills, not source
+stages/**/stills/
 stages/**/probes/**/*.json
 
 # Local scratch: nothing here is evidence (README · Where things are)
@@ -27,7 +28,7 @@ stages/**/runtime/
 .zwork-*
 
 # Generated: the film's clock writes it (tools/clock/generate.py)
-film/timing.js
+**/film/timing.js
 
 # Written by npm
 node_modules/

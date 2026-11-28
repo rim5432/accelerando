@@ -60,9 +60,7 @@
         const HEAD = { x: -1.85, y: 0.02, z: 0.08 };
         const GLOW = 18; // px, root beam.html
 
-        const ctx = document
-          .getElementById("layer-beam-canvas")
-          .getContext("2d");
+        const ctx = document.getElementById("layer-beam-canvas").getContext("2d");
         const pose = makeSlicePose(THREE);
 
         // White-hot core inside a red halo: core and ember are light, not paint (root beam).
@@ -89,8 +87,7 @@
           for (let k = 0; k < IMPACT.rings; k++) {
             const radius =
               IMPACT.from + IMPACT.speed * (0.55 + 0.45 * (k / (IMPACT.rings - 1))) * age;
-            const alpha =
-              0.9 * (1 - age / IMPACT.life) * (0.4 + 0.6 * (k / (IMPACT.rings - 1)));
+            const alpha = 0.9 * (1 - age / IMPACT.life) * (0.4 + 0.6 * (k / (IMPACT.rings - 1)));
             ctx.strokeStyle = rgba(PALETTE.paper, alpha);
             ctx.beginPath();
             ctx.arc(HEAD_PROJECTED.x, HEAD_PROJECTED.y, radius, 0, 2 * Math.PI);

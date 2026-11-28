@@ -13,12 +13,7 @@ import { makePath } from "/path.js";
 
 export function makeSlicePose(THREE) {
   const path = makePath(THREE);
-  const lens = new THREE.PerspectiveCamera(
-    38,
-    FILM.width / FILM.height,
-    0.05,
-    500,
-  );
+  const lens = new THREE.PerspectiveCamera(38, FILM.width / FILM.height, 0.05, 500);
   const tmp = new THREE.Vector3();
 
   function poseAt(t) {
