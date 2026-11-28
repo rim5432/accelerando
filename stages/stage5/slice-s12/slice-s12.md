@@ -180,7 +180,8 @@ this pass (background composition / device star brightness).
 ## 4. Validation state
 
 `hyperframes@0.9.94 check stages/stage5/slice-s12 --no-cache`
-(report `.hyperframes/artifacts/checks/3f123339-02ff-4594-894f-edaa9f3aa0c5.json`):
+(the report lived in the slice's engine check cache, pruned as regenerable; re-run the check to
+regenerate it):
 
 | Gate | Result |
 |---|---|

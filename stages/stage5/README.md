@@ -38,7 +38,37 @@ void + HUD already reads mean luma 13.5 against 039's 8.5 (1.59×). No device ti
 combined hold under 1.6× of 039. Against 038 (12.9) v15 reads 15.4 (1.19×). The reference choice
 (038 arrive vs 039 hold) and a per-slot void gain are open decisions, recorded in `OPEN-ISSUES.md`.
 
-Attempt history and numbers: [`mount/s11-attempts.md`](mount/s11-attempts.md).
+Attempt history and numbers: [`mount/iterations/s11/README.md`](mount/iterations/s11/README.md).
+
+## Documentation map
+
+Each slot has one request (`mount/requests/sXX.md`), one build report in a batch
+(`mount/report-*.md`), one measured check (`reconcile/after/sXX.md`), and one acceptance row in
+`mount/OPEN-ISSUES.md`. Do not add a new status page; this page is the only state page.
+
+| question | document | role |
+|---|---|---|
+| why stage 5 exists, what it covers | [`design/plan.md`](design/plan.md) | authoritative intent |
+| what it must obey | [`design/constraints.md`](design/constraints.md), [`design/rationale.md`](design/rationale.md) | authoritative constraints |
+| what was decided | [`design/choices.md`](design/choices.md) | decision ledger |
+| what stands in each slot | [`design/space.md`](design/space.md) | set design |
+| how each slot is shot | [`design/camera.md`](design/camera.md) | camera design |
+| how it should look | [`design/aesthetic.md`](design/aesthetic.md) | look brief |
+| correspondence with the original | [`design/evidence.md`](design/evidence.md) | design-time reading |
+| what each slot was asked to build | `mount/requests/s11.md` … `s18.md` | brief |
+| what was built | `mount/report-s11-s12.md` … `report-s18.md` | build record |
+| what was measured after mounting | `reconcile/after/s11.md` … `s18.md` | measurement |
+| what is still wrong or accepted | [`mount/OPEN-ISSUES.md`](mount/OPEN-ISSUES.md) | **sole acceptance record** |
+| what landed in the film | [`mount/ledger.md`](mount/ledger.md) | mount inventory |
+| what changed against the reference | [`mount/delta-mount.md`](mount/delta-mount.md) | measured delta |
+| where writes are allowed | [`mount/film-boundary.md`](mount/film-boundary.md) | write boundary |
+| what ran, in order | [`runtime/log.md`](runtime/log.md) | append-only log |
+| what s11 has tried | [`mount/iterations/s11/README.md`](mount/iterations/s11/README.md) | attempt log |
+
+**Authority order.** If two pages disagree, `OPEN-ISSUES.md` wins over `reconcile/after/sXX.md`,
+which wins over the build report, which wins over `design/`. A lower page is stale evidence, not a
+second opinion. `reconcile/delta.md`, `delta-11-14.md`, `delta-15-18.md`, `mirror-drift.md` and
+`mount-readiness.md` are probe-era inputs, not current acceptance.
 
 ## Boundaries
 
