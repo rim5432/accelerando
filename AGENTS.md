@@ -159,14 +159,15 @@ per open stage, branch `stage/<N>`, at `D:\myhyperframes\wt\stage<N>`. The branc
 `tools/clock/timing.json`; those are written and committed on trunk, once, at land.
 
 ```text
-powershell -File tools/wt.ps1 new 3
-powershell -File tools/wt.ps1 land 3 -Subject "stage3/T3.3: ..." -Body "..."
-powershell -File tools/wt.ps1 rm 3
+python tools/wt.py new 3
+python tools/wt.py land 3 -Subject "stage3/T3.3: ..." -Body "..."
+python tools/wt.py rm 3
 ```
 
-`tools/wt.ps1` also has `init`, `list`, `sync` and `doctor`; the pre-commit hook it installs
+`tools/wt.py` also has `init`, `list`, `sync` and `doctor`; the pre-commit hook it installs
 refuses a record on a `stage/*` branch. `land` squashes the code, regenerates the clock table and
-commits the record the stage wrote on trunk, refusing a sandbox a live render holds. Read
+commits the record the stage wrote on trunk, refusing a sandbox a live render holds. `wt.ps1` is a
+four-line forwarder for PowerShell muscle memory; it holds no logic. Read
 [`agents/worktrees.md`](agents/worktrees.md) before the first one: it is the day, the path table
 and the rules. The split between stages is `stage3/C18`; this changes where code is edited, not
 who owns which file.
