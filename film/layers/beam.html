@@ -84,14 +84,61 @@
         }
 
         // The trail lies along the head's own path (frame.md · Motion look): thin and faint at its
-        // tail, full at the head.
+        // tail, full at the head. Through a dash it is a comet: a band of `beam-pink` about the line
+        // — the look's own band while the head moves (frame.md · Light) — a ribbon wide and bright
+        // at the head and a hair at its tail, blurred once so that its edge is light and not an
+        // outline, and the head's sparks about it; the band folds into the line once the head has
+        // struck (stage2/C107).
+        const BAND = { head: 16, tail: 2, light: [0.12, 0.75], soft: 10 }; // the ribbon's px across at its tail and at the head, its light there, and the px of its blur
         function drawTrail(t) {
           const trail = beam.trailAt(t);
           if (!trail) return;
-          const { points, fade } = trail;
+          const { points, fade, live } = trail;
           const project = rig.projectorAt(t);
           const at = points.map((point) => ({ ...project(point.x, point.y, point.z) }));
+          const last = at.length - 1;
           ctx.lineCap = "round";
+          if (live > 0 && at.every((point) => point.front)) {
+            const normal = at.map((point, k) => {
+              const from = at[Math.max(0, k - 1)];
+              const to = at[Math.min(last, k + 1)];
+              const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+              return { x: -(to.y - from.y) / length, y: (to.x - from.x) / length };
+            });
+            const across = at.map((_, k) => BAND.tail + ((BAND.head - BAND.tail) * k) / last);
+            const side = (k, sign) => [
+              at[k].x + sign * normal[k].x * across[k] * 0.5,
+              at[k].y + sign * normal[k].y * across[k] * 0.5,
+            ];
+            const ribbon = new Path2D();
+            ribbon.moveTo(...side(0, 1));
+            for (let k = 1; k <= last; k++) ribbon.lineTo(...side(k, 1));
+            const turn = Math.atan2(normal[last].y, normal[last].x);
+            ribbon.arc(at[last].x, at[last].y, across[last] * 0.5, turn, turn + Math.PI, true);
+            for (let k = last - 1; k >= 0; k--) ribbon.lineTo(...side(k, -1));
+            ribbon.closePath();
+            const light = ctx.createLinearGradient(at[0].x, at[0].y, at[last].x, at[last].y);
+            light.addColorStop(0, rgba(PALETTE.beamPink, BAND.light[0] * live));
+            light.addColorStop(1, rgba(PALETTE.beamPink, BAND.light[1] * live));
+            ctx.filter = `blur(${BAND.soft}px)`;
+            ctx.fillStyle = light;
+            ctx.fill(ribbon);
+            ctx.filter = "none";
+            for (const { at: born, ahead, off, size, left } of beam.sparksAt(t)) {
+              const here = { ...project(born.x, born.y, born.z) };
+              const next = { ...project(ahead.x, ahead.y, ahead.z) };
+              if (!here.front || !next.front) continue;
+              const length = Math.hypot(next.x - here.x, next.y - here.y);
+              if (length < 0.5) continue; // a head that stands sheds nothing
+              ctx.fillStyle = rgba(PALETTE.ember, 0.85 * left);
+              ctx.fillRect(
+                here.x - ((next.y - here.y) / length) * off - size / 2,
+                here.y + ((next.x - here.x) / length) * off - size / 2,
+                size,
+                size,
+              );
+            }
+          }
           for (let k = 1; k < at.length; k++) {
             const from = at[k - 1];
             const to = at[k];

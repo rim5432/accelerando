@@ -31,7 +31,7 @@ outside the `In` is a period row, not a task. The plan stays open either way.
 | Grammar proof | **sealed** | T1–T14 | The six systems, the node change, the two nodes, the slice and its bar | New devices, layers or nodes; changing the slice's grammar | [`choices.md`](choices.md) · C57; [`../runtime/log.md`](../runtime/log.md) · L23–L37 |
 | Code maintenance | **sealed** | — · C95 | K20's four passes on the slice's own `film/` files, read once: a finding paid or a debt; the two probes as they were measured | A second reading without a new period row; anything the grammar proof's `Out` names | C95–C98; [`../../stage1/design/constraints.md`](../../stage1/design/constraints.md) · K20 |
 | Commands | **sealed** | — · C100 | Every command a `K` row of this stage carries, run against the film as it stands: a finding paid where it is the slice's own, a debt where it is a later stage's; `K4`'s command narrowed to name its own lines | A rule's text; a second narrowing without a new period row; anything the grammar proof's `Out` names | C99–C101; [`../runtime/log.md`](../runtime/log.md) · L41, L42 |
-| Matter and light | **open** | — · C102 | The two devices' own parts and effects, the beam's dash, the sky's depth, a depth blur inside a hold: every new object, light and material a row, each batch read to the pages after it | The grammar's camera moves and change steps; the palette's rules — one red, `amber` a failed guess's; the HUD's stillness; a new layer, node or device; anything the grammar proof's `Out` names | C102–C106; [`../runtime/log.md`](../runtime/log.md) · L43–L45 |
+| Matter and light | **open** | — · C102 | The two devices' own parts and effects, the beam's dash, the sky's depth, a depth blur inside a hold: every new object, light and material a row, each batch read to the pages after it | The grammar's camera moves and change steps; the palette's rules — one red, `amber` a failed guess's; the HUD's stillness; a new layer, node or device; anything the grammar proof's `Out` names | C102–C108; [`../runtime/log.md`](../runtime/log.md) · L43–L47 |
 | Expression read | **open** | — · C42 | The person watches the whole and the slice; one to three expression questions | New build to satisfy the read | [`choices.md`](choices.md) · C42; [`../runtime/gate-index.md`](../runtime/gate-index.md) |
 | Later acts | **frozen** | — | Build on the slice's grammar | Widening the slice, or adding elaboration before the read | [`constraints.md`](constraints.md) · K9–K13 |
 
@@ -41,7 +41,7 @@ outside the `In` is a period row, not a task. The plan stays open either way.
 - S2b is sealed (C95); its debts are C96 and C98 — C97 is paid (L41, L42). S2c is sealed (C100):
   `K4`'s command names its eight lines and refuses 27, every one a later stage's (C99).
 - S2d is open (C102): matter and light on the slice's two devices, a batch at a time — the Perceptron's
-  is C103, the board's C104 and the depth blur C106. Nothing built in it is the person's agreement until they have looked (C42).
+  is C103, the board's C104, the depth blur C106 and the dash's comet C107. Nothing built in it is the person's agreement until they have looked (C42).
 - The slice is the bar; a new scope is a period row, and S2d is the open one.
 - The build is finished; the plan stays open as the entry.
 

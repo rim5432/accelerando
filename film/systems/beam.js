@@ -1,6 +1,7 @@
 // What the beam adds to the head, each a function of the instant: its light — a burst node opens on
 // the head's blink and its boom — the shockwave of that boom, and the trail the head leaves through
-// a dash. The head itself is the world's; these are drawn at its projected place (stage2/C34, C43).
+// a dash, a comet while the dash lasts: a band about the line and the sparks off it. The head itself
+// is the world's; these are drawn at its projected place (stage2/C34, C43).
 // The arrival is the row's own (systems/change.js).
 import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
 import { changeAt } from "/film/systems/change.js";
@@ -17,9 +18,26 @@ const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by thi
 const TRAIL = 0.2; // s of the head's path the trail covers
 const SAMPLES = 10;
 const WAKE = 55; // frames the trail takes to cool once the head has stopped: the line stands behind the head while the device is read, as the reference keeps it
+const BAND_REST = 8; // frames after the strike that the band about the line takes to fold into it: the band is the motion, the line the light's wake
+const SPARKS = 56;
+const SPARK = { life: [4, 9], off: [4, 30], size: [2.5, 5] }; // a spark's frames alive, its reach off the line in px of the film, its px
 
 export function makeBeam(rig) {
   const burst = NODES.find((node) => node.camera?.burst);
+
+  // The comet's sparks, laid out once from a seed: each is dropped where the head is and scatters
+  // off one side of the line. Its age turns over on the frame clock, so a frame drawn alone finds
+  // every spark where a run would (stage0/K2).
+  let seed = 1950;
+  const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const between = ([from, to]) => from + chance() * (to - from);
+  const sparks = Array.from({ length: SPARKS }, () => ({
+    life: between(SPARK.life),
+    phase: chance() * SPARK.life[1],
+    side: chance() < 0.5 ? -1 : 1,
+    off: between(SPARK.off),
+    size: between(SPARK.size),
+  }));
 
   // The head's light as a multiple of its own.
   function lightAt(t) {
@@ -80,7 +98,31 @@ export function makeBeam(rig) {
       const at = head - TRAIL * (1 - k / SAMPLES);
       return rig.curve.pointAt(journeyAt(at).s);
     });
-    return { points, fade };
+    return { points, fade, live: since < 0 ? 1 : Math.max(0, 1 - since / BAND_REST) };
+  }
+
+  // The comet's dust through a dash: a spark is born where the head is and stays there, as the
+  // trail's own points do, so it streams back with the world; those born before the strike finish
+  // their flight over it. A spark born where the head stands is dropped by the caller, which sees
+  // the head's places on the film.
+  function sparksAt(t) {
+    const x = t * FILM.fps;
+    const since = changeAt(nodeAtFrame(frameOf(t)), t).since;
+    if (since > SPARK.life[1]) return [];
+    return sparks.flatMap(({ life, phase, side, off, size }) => {
+      const age = (x + phase) % life;
+      if (age < since) return [];
+      const born = t - age / FILM.fps;
+      return [
+        {
+          at: rig.curve.pointAt(journeyAt(born).s),
+          ahead: rig.curve.pointAt(journeyAt(born + 0.5 / FILM.fps).s),
+          off: side * off * (1 - (1 - age / life) ** 2),
+          size,
+          left: 1 - age / life,
+        },
+      ];
+    });
   }
 
   // The shock of an arrival: a small band leaves the head where it strikes the device, and is gone in
@@ -98,5 +140,5 @@ export function makeBeam(rig) {
     };
   }
 
-  return { lightAt, burstAt, impactAt, trailAt };
+  return { lightAt, burstAt, impactAt, trailAt, sparksAt };
 }

@@ -11,8 +11,8 @@ decision it names is a row in `choices.md`; C38 admits the page. The set geometr
 `evidence.md`; this page carries neither a set dimension nor a camera number.
 
 **Reached from** [`plan.md`](plan.md) · T4.1, T4.2, T12.1, T12.2. **Decided by**
-[`choices.md`](choices.md) · C38, C55, C24, C94, C103, C104, C106. **Bound by** [`constraints.md`](constraints.md) ·
-K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94, C103, C104, C106. This
+[`choices.md`](choices.md) · C38, C55, C24, C94, C103, C104, C106, C107. **Bound by** [`constraints.md`](constraints.md) ·
+K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94, C103, C104, C106, C107, C108. This
 page is an explanatory design page: the plan reads it, and it decides nothing by itself.
 
 The reference is evidence, not a model. Its reading is
@@ -56,6 +56,11 @@ cosine bell with no rim, so the subject reads against fewer of them and the fiel
 at the frame's edges ([`choices.md`](choices.md) · C75, C76).
 
 The head's line is the third. Through a dash the trail is the stretch of the curve the light has
+
+Through the dash itself it is a comet ([`choices.md`](choices.md) · C107): a band of `beam-pink`
+about the line, wide and bright at the head and a hair at its tail, with the head's sparks scattered
+off it — the look's own band while the head moves. The band folds into the line within eight frames
+of the strike, so what stays under the dot is the line and nothing more.
 just covered; once it has struck, that stretch is frozen where it landed and cools there, so the red
 line stands under the dot through the push and most of the glide and thins to a hair before the win
 — the light is still coming from somewhere while the board is read, which is the reference's own
