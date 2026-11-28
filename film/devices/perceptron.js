@@ -19,7 +19,7 @@
 //
 // The strike wakes it, and the rule is seen to be learned (stage2/C103): a front of light runs out over
 // the grid from the park, and the impact kicks up dust that falls back on the face. The rule's light
-// stands as a ridge off the slab, and after each swing its last place stays as a ghost. A failed guess
+// stands as a ridge off the slab. A failed guess
 // returns to it: an amber bead runs from each ring the guess lit to the line, and the line, taking it,
 // swings. About the hero rings stand the samples, small rings in two crowds — the wrong side of them
 // crosses at its correction with the heroes', and the wave takes them last. Every state is a function
@@ -66,10 +66,8 @@ const WAKE_REST = 10; // frames the lit grid takes to settle once the front is g
 const GRAINS = 320;
 const AIR = 30; // frames a grain is in the air
 const FALL = 0.45; // px a frame a frame: the dust's pull back to the face
-// The rule's light (stage2/C103): the ridge it stands as, the ghosts it leaves, and the beads a failed
-// guess returns to it as.
+// The rule's light (stage2/C103): the ridge it stands as and the beads a failed guess returns to it as.
 const WALL = 22; // px the ridge stands off the slab, bright at the face and gone at its top
-const GHOST = [0.28, 0.42]; // the light of the line's two earlier places, after the second swing
 const RETURN = 14; // frames an error takes from its ring to the rule: the swing waits for it
 // The samples: small rings about the two clusters, the population the hero rings sort with. Their
 // places are laid out once from a seed — in each crowd a scatter with none on another or on a hero
@@ -100,9 +98,12 @@ const RINGS = [
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
 const between = (s, from, to) => clamp((s - from) / (to - from));
+// A correction is a weight that has jumped, not a rule that leans (stage2/C111): the swing covers most
+// of its angle at once and settles the rest — read as a step, not as a slide.
 
 export function makePerceptron(THREE, { solid, line }) {
   const px = (n) => n * PIXEL;
+  const snap = (p) => 1 - (1 - clamp(p)) ** 3;
   const ink = new THREE.Color(PALETTE.wire);
   const amber = new THREE.Color(PALETTE.amber);
   const white = new THREE.Color(PALETTE.paper);
@@ -523,8 +524,9 @@ export function makePerceptron(THREE, { solid, line }) {
   barGlow.position.z = px(-1);
   rule.add(barGlow);
   // The rule's ridge (stage2/C103): the line's light stands off the slab as a low sheet — bright at
-  // the face, gone at its top and at its ends — and swings with the bar. After a swing the line's last
-  // place stays as a ghost: the path it learned by.
+  // the face, gone at its top and at its ends — and swings with the bar. It keeps no place behind it
+  // (stage2/C111): the weights are one line, and the board shows the one it holds now, not the path
+  // it learned by.
   const sheet = (() => {
     const canvas = document.createElement("canvas");
     canvas.width = 32;
@@ -557,16 +559,6 @@ export function makePerceptron(THREE, { solid, line }) {
   wall.rotation.x = Math.PI / 2;
   wall.position.z = px(WALL / 2);
   rule.add(wall);
-  const ghosts = LINE.slice(0, 2).map((angle) => {
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(px(2), px(292), px(1)),
-      new THREE.MeshBasicMaterial({ color: PALETTE.wire, transparent: true, opacity: 0 }),
-    );
-    mesh.rotation.z = angle;
-    mesh.position.z = px(45);
-    slab.add(mesh);
-    return mesh;
-  });
   // A failed guess returns to the rule (stage2/C103): from each hero ring the guess lit, an amber bead
   // runs to the nearest point of the line and is gone into it as the line swings for that ring — the
   // error is what moves the weight. It gathers speed as it goes, and the line takes its colour while
@@ -622,7 +614,7 @@ export function makePerceptron(THREE, { solid, line }) {
   function play(since) {
     const trial = Math.floor((since - FIRST) / TRIAL); // under way; below zero before the first
     const s = since - FIRST - trial * TRIAL; // frames into it
-    const swung = CORRECTIONS.map(({ swing }) => between(since, swing, swing + SWING));
+    const swung = CORRECTIONS.map(({ swing }) => snap(between(since, swing, swing + SWING)));
     const contact = 1 - between(since, 0, 6); // the rings light where the head strikes
     const travel = trial >= 0 ? between(s, 4, 9) : 0; // the input runs the wires after it is drawn in
     // The verdict: the line goes green as it settles, holds a breath, and is the weights' white again
@@ -633,11 +625,11 @@ export function makePerceptron(THREE, { solid, line }) {
     // What a sorted thing shows — a hero ring or a sample: its place between scatter and slot, how
     // far it is lit for a failed guess, and where the wave's crest is at it.
     const sorted = ({ from, to, fix }, order) => {
-      const gathered = fix === undefined ? between(since, GATHER[0], GATHER[1]) : swung[fix];
+      const gathered = fix === undefined ? within(between(since, GATHER[0], GATHER[1])) : swung[fix];
       const crest = s - 9 - order * 0.5;
       return {
-        x: px(from[0] + (to[0] - from[0]) * within(gathered)),
-        y: px(from[1] + (to[1] - from[1]) * within(gathered)),
+        x: px(from[0] + (to[0] - from[0]) * gathered),
+        y: px(from[1] + (to[1] - from[1]) * gathered),
         // A ring on the wrong side is lit from its failed guess until the line has carried it over.
         wrong:
           fix === undefined
@@ -729,14 +721,12 @@ export function makePerceptron(THREE, { solid, line }) {
     });
     bar.material.color.copy(white).lerp(quiet, green);
     // The rule's light (stage2/C103): amber while it takes an error and swings for it, green at the
-    // verdict; the wall wears what the bar's light wears, and the line's last places come back as
-    // ghosts as it leaves them.
+    // verdict; the wall wears what the bar's light wears. No place behind it (stage2/C111): a perceptron
+    // holds one line, so the swing is the whole of the correction and nothing of it stays.
     const warm = 0.6 * Math.max(Math.sin(Math.PI * swung[0]), Math.sin(Math.PI * swung[1]));
     barGlow.material.color.copy(white).lerp(amber, warm).lerp(quiet, green);
     wall.material.color.copy(barGlow.material.color);
     wall.material.opacity = 0.5 + 0.16 * Math.sin(travel * Math.PI) + 0.3 * green;
-    ghosts[0].material.opacity = GHOST[0] * swung[0];
-    ghosts[1].material.opacity = GHOST[1] * swung[1];
     beads.forEach(({ mesh, from, to, fix }) => {
       const u = between(since, CORRECTIONS[fix].swing - RETURN, CORRECTIONS[fix].swing);
       const run = u * u; // it gathers speed into the line
@@ -768,3 +758,4 @@ export function makePerceptron(THREE, { solid, line }) {
   const sharp = slab.localToWorld(new THREE.Vector3(0, px(-30), px(46)));
   return { object, park: new THREE.Vector3(), sharp, play };
 }
+

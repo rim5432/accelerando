@@ -28,6 +28,10 @@ this agent ([`choices.md`](choices.md) · C109).
 note, the glow drawn again on the beat, the six comments that said C92, the slice re-rendered
 ([`choices.md`](choices.md) · C110); sealed by the row that opened it.
 
+**S2f · The line's stray, the rule's one place, the board's matter** — 2026-11-29 → 2026-11-29.
+**State: sealed.** Opened by the person's note on the seven-second slice — a bare stroke at the lower
+left, a rule that kept its earlier places, a board whose pieces and squares were not matter
+([`choices.md`](choices.md) · C111–C113); sealed by the row that opened it.
 ## The line
 
 The `Plan` column is the admission. A task inside a sealed range is not reopened; a new task
@@ -40,6 +44,7 @@ outside the `In` is a period row, not a task. The plan stays open either way.
 | Commands | **sealed** | — · C100 | Every command a `K` row of this stage carries, run against the film as it stands: a finding paid where it is the slice's own, a debt where it is a later stage's; `K4`'s command narrowed to name its own lines | A rule's text; a second narrowing without a new period row; anything the grammar proof's `Out` names | C99–C101; [`../runtime/log.md`](../runtime/log.md) · L41, L42 |
 | Matter and light | **sealed** | — · C102, C109 | The two devices' own parts and effects, the beam's dash, the sky's depth, a depth blur inside a hold: every new object, light and material a row, each batch read to the pages after it | The grammar's camera moves and change steps; the palette's rules — one red, `amber` a failed guess's; the HUD's stillness; a new layer, node or device; anything the grammar proof's `Out` names | C102–C109; [`../runtime/log.md`](../runtime/log.md) · L43–L48 |
 | C94's code half | **sealed** | — · C110 | `beam.js`'s `noteLight` and `ownLight`, the glow's second pass in `beam.html`, the six comments that named C92, and the slice rendered again | A new colour or a new beat; the words' ring's timing; anything the grammar proof's `Out` names | C110; [`../runtime/log.md`](../runtime/log.md) · L49 |
+| The stray line, the one rule, the board's matter | **sealed** | — · C111–C113 | The curve's dim at a dash's opening, the rule's ghosts dropped and its swing stepped, the board's pieces and squares given a finish — every changed line of the slice's own `film/`, the slice rendered again | A new layer, node or device; the grammar's camera moves and change steps; a new colour; anything the grammar proof's `Out` names | C111–C113; [`../runtime/log.md`](../runtime/log.md) · L50 |
 | Expression read | **open** | — · C42 | The person watches the whole and the slice; one to three expression questions | New build to satisfy the read | [`choices.md`](choices.md) · C42; [`../runtime/gate-index.md`](../runtime/gate-index.md) |
 | Later acts | **frozen** | — | Build on the slice's grammar | Widening the slice, or adding elaboration before the read | [`constraints.md`](constraints.md) · K9–K13 |
 
@@ -55,6 +60,10 @@ outside the `In` is a period row, not a task. The plan stays open either way.
   light takes the note on its landing, the glow drawn a second time inside its halo, and the six
   comments that still said C92 now say C94 — and the slice rendered again (L49). Nothing built in it
   is the person's agreement until they have looked (C42).
+- S2f is sealed (C111–C113): the curve no longer hangs a bare stroke while a dash opens, the
+  Perceptron keeps one line and takes its correction as a step, and Deep Blue's pieces and squares carry
+  a finish — the slice rendered again (L50). Nothing built in it is the person's agreement until they
+  have looked (C42).
 - The slice is the bar; a new scope is a period row, and none is open today — the read (C42) is what waits.
 - The build is finished; the plan stays open as the entry.
 
@@ -77,4 +86,5 @@ overturn one; it writes a new period row and its rationale.
 
 A sealed scope reopens only by a new period row in [`choices.md`](choices.md), with its row in
 [`rationale.md`](rationale.md). A later stage may not widen it by editing this sheet.
+
 

@@ -56,7 +56,12 @@
 > `beam.js`'s note is the head's light on the words' landing, the glow is drawn a second time inside
 > its halo on that beat, the six comments that still said C92 now say C94, and the slice is rendered
 > again (L49). `C94`'s writing half was already `HEAD`'s; only its code was owed.
-
+>
+> **S2f (2026-11-29).** The person's three notes on the seven-second slice — a bare stroke at the
+> lower left, a rule keeping its earlier places, a board not yet matter — a period row, not a task
+> (C111–C113): the curve's dim is gated on the dash's own progress, the Perceptron's ghosts are gone
+> and its correction is a step, and the board's solids take a gloss and a rim while the squares stand
+> proud under a satin band; the slice is rendered again (L50).
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
@@ -367,3 +372,4 @@ reading is the person's (`C42`).
 **Status.** Done — L23 (`C57`): the package is [`gate-index.md`](../runtime/gate-index.md), the
 gate is a record read under the person's delegation, and the expression is theirs when they
 choose (`C42`). Stage 3 is the next container, opened when its work starts.
+

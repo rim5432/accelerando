@@ -127,18 +127,49 @@ export function makeDeepBlue(THREE, { solid, line }) {
   // The board: a dark base whose rim is its own, and sixty-four squares on it, paper and smoke — a1 smoke.
   const base = new THREE.Mesh(
     new THREE.BoxGeometry(px(across + 2 * RIM), px(across + 2 * RIM), px(10)),
-    solid("panel"),
+    solid("panel", { rim: 0.14 }),
   );
   base.position.z = px(-5);
   base.add(new THREE.LineSegments(new THREE.EdgesGeometry(base.geometry), line(0.7)));
   board.add(base);
-  const square = new THREE.BoxGeometry(px(SQUARE), px(SQUARE), px(2));
+  // The squares are inlaid tiles, not a diagram painted on the void (stage2/C111): each stands a hair
+  // proud of the base, so its edge catches the key as a bevel, and the face carries a satin sheen.
+  const square = new THREE.BoxGeometry(px(SQUARE), px(SQUARE), px(3));
   for (let rank = 0; rank < FILES; rank++)
     for (let file = 0; file < FILES; file++) {
-      const tile = new THREE.Mesh(square, solid((file + rank) % 2 ? "paper" : "smoke"));
-      tile.position.set(px((file - 3.5) * SQUARE), px((rank - 3.5) * SQUARE), px(1));
+      const tile = new THREE.Mesh(square, solid((file + rank) % 2 ? "paper" : "smoke", { rim: 0.1 }));
+      tile.position.set(px((file - 3.5) * SQUARE), px((rank - 3.5) * SQUARE), px(1.5));
       board.add(tile);
     }
+  // The face's satin (stage2/C111): a broad band of the key returned off the polished tiles — no
+  // texture, only the finish, so the squares read as a surface and not as two inks.
+  const sheen = (() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 64;
+    const ctx = canvas.getContext("2d");
+    const band = ctx.createLinearGradient(0, 64, 64, 0);
+    band.addColorStop(0, "rgba(255,255,255,0)");
+    band.addColorStop(0.4, "rgba(255,255,255,0)");
+    band.addColorStop(0.5, "rgba(255,255,255,0.6)");
+    band.addColorStop(0.6, "rgba(255,255,255,0)");
+    band.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = band;
+    ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(canvas);
+  })();
+  const satin = new THREE.Mesh(
+    new THREE.PlaneGeometry(px(across), px(across)),
+    new THREE.MeshBasicMaterial({
+      map: sheen,
+      transparent: true,
+      opacity: 0.22,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  satin.position.z = px(3.2);
+  board.add(satin);
+
   // The rim takes the key (stage2/C104): its top edge a line of light, as the Perceptron's slab's is, so
   // the board reads a thing with a face and not a diagram laid on the void.
   const side = across / 2 + RIM;
@@ -176,7 +207,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
           3,
         ),
       ),
-      new THREE.LineBasicMaterial({ color: PALETTE.paper, transparent: true, opacity: 0.5 }),
+      new THREE.LineBasicMaterial({ color: PALETTE.paper, transparent: true, opacity: 0.62 }),
     ),
   );
 
@@ -193,8 +224,8 @@ export function makeDeepBlue(THREE, { solid, line }) {
   // shows its tops in smoke: the champion's back rank stands against the void, where panel is lost.
   const piece = (kind, white) => {
     const token = new THREE.Group();
-    const side = solid(white ? "paper" : "panel");
-    const face = solid(white ? "paper" : "smoke"); // a turned part's top, a ball, a box's upper end
+    const side = solid(white ? "paper" : "panel", { gloss: white ? 0.55 : 1.15, rim: white ? 0.22 : 0.4 });
+    const face = solid(white ? "paper" : "smoke", { gloss: white ? 0.28 : 0.7, rim: 0.14 }); // a turned part's top, a ball, a box's upper end
     const turned = [side, face, side]; // a cylinder's groups: its side, its top, its foot
     const boxed = [side, side, side, side, face, side]; // a box's groups: +x, -x, +y, -y, +z, -z
     const toward = white ? -1 : 1; // a knight leans toward its foe
@@ -599,3 +630,6 @@ export function makeDeepBlue(THREE, { solid, line }) {
   const sharp = board.localToWorld(squareOf([4.75, 4]).setZ(px(LIFT / 2)));
   return { object, park, sharp, play };
 }
+
+
+
