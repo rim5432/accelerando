@@ -70,10 +70,15 @@ film is, `stages/` is what the build did.
   stack's order and carries the temp track, and every layer, system and device it mounts is a path
   under `film/`. Whatever a stage builds or a later pass polishes, it writes in `film/` — a node's
   device, a frame's module, the one table, the bed — and records it in its own folder.
-- **A stage folder is a record.** `design/`, `runtime/`, `probes/`, `snapshots/`, and the scripts
-  that take a run (a snapshot script, a measurement harness). A composition under `stages/` is a
-  probe — of a capability, a hard move, a gate package — built to be looked at and kept as
-  evidence. It is not a version of the film, and nothing is promoted out of it.
+- **A stage folder is a record.** `design/`, `runtime/`, `probes/` and `tools/` — the scripts that
+  take a run. A composition under `stages/` is a probe: a draft of a capability, a hard move, a gate
+  package, built to be looked at while the film does not yet have it. It is not a version of the
+  film, nothing is promoted out of it, and once the finding is in `film/`'s own code the probe is
+  deleted — its history is Git (`stage2/C117`), its stills and costs stay in the record.
+- **`work/` is a shelf, and a stage empties its own.** A stage's outputs — renders, probe output,
+  caches — live under `work/stage<N>/` while the stage needs them and are deleted when the work they
+  served is done and its record is written. `work/<topic>/` is one investigation the tree reads, and
+  nothing under `work/` is committed. No finished stage leaves a `work/stage<N>/` behind.
 - **Ownership is by window, not by path.** The stage with an open build scope writes `film/`; a
   change there is charged to its `choices.md` and `runtime/log.md` as any build change is. A stage
   whose build has finished owns no file in `film/`; its policy sheet seals that scope, and reopening
@@ -81,9 +86,10 @@ film is, `stages/` is what the build did.
 
 **Now.** The split has landed, as stage 2's `C20`: the five compositions stand in `film/layers/`,
 the six systems in `film/systems/`, the one table in `film/timing.js`, and its generator and two
-checks in `tools/clock/`. `stages/stage2/` holds the record, its probes and the scripts that take a
-run. Every file from here is written in `film/`; nothing new is written under a stage folder but a
-probe and the scripts that read the film.
+checks in `tools/clock/`. `stages/stage2/` holds the record and the scripts that take a
+run; its two probes were deleted once `film/` carried their findings (`C117`). Every file from here
+is written in `film/`; nothing new is written under a stage folder but a probe and the scripts that
+read the film.
 
 **Reading the reference.** Open [`reference/README.md`](reference/README.md) first for its map and
 its clock conventions: the per-frame tables, the audio tables, the contact sheets and the prose all
