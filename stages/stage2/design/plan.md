@@ -122,7 +122,7 @@ Each system's first line searches the registry before it is hand-built
 ([`roadmap.md`](../../roadmap.md), *Working a stage*). The code a line produces is written under
 `film/`; a path that starts with `/` is the repository root, and this stage's own scripts and
 sheets lie in its folder. Sheets are taken with
-[`snapshots/snapshot.py`](../snapshots/snapshot.py) and kept under `runtime/snapshots/`.
+[`snapshots/snapshot.py`](../tools/snapshot.py) and kept under `runtime/snapshots/`.
 
 The last five are the periods after the gate: `T15` to `T19` are `P2`'s to `P6`'s, each done,
 and the sheet claims each period's set in `Compresses`.

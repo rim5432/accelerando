@@ -1,7 +1,7 @@
 """K11's check: the HUD's three bands — the date, the title, the subtitle — are in the same place on
 every still they are looked for in.
 
-  python stages/stage2/snapshots/hud_rows.py <folder or stills> [--lines T12]
+  python stages/stage2/tools/hud_rows.py <folder or stills> [--lines T12]
 
 A band is a run of rows that carry the HUD's own ink: `paper` in the date and the title, `smoke` in the
 subtitle, each to within eight codes a channel, and enough of it in the middle columns that a star or

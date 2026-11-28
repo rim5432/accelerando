@@ -47,7 +47,7 @@ when the device performs. Until then the row is `designed`.
 |---|---|---|---|---|
 | AS01 | `assets/fonts/film-latin.woff2` — the face the HUD sets | [`../stage2/design/choices.md`](../../stage2/design/choices.md) · C24 | SIL OFL 1.1, [`OFL-IBMPlexSans.txt`](../../../assets/fonts/OFL-IBMPlexSans.txt) beside it | `git hash-object assets/fonts/film-latin.woff2` |
 | AS02 | `assets/audio/standin-bed.wav` — the stage 0 T8.2 stand-in bed | [`../stage0/design/choices.md`](../../stage0/design/choices.md) · C33, C44 | none — synthesised by ffmpeg alone, nothing captured (`stage0/K5`) | `stages/stage0/snapshots/make-audio.py --check`; committed to Git |
-| AS03 | `assets/audio/temp/track.wav` — the temp track | [`choices.md`](choices.md) · C41; [`../stage2/design/choices.md`](../../stage2/design/choices.md) · C14 | none — generated from the table, no recorded material | `stages/stage2/audio/make_track.py --check`; gitignored, no hash |
+| AS03 | `assets/audio/temp/track.wav` — the temp track | [`choices.md`](choices.md) · C41; [`../stage2/design/choices.md`](../../stage2/design/choices.md) · C14 | none — generated from the table, no recorded material | `stages/stage2/tools/make_track.py --check`; gitignored, no hash |
 
 ## The flow
 

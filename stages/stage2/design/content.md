@@ -22,8 +22,8 @@ copy is placed on screen, the verb is owed to T12.
 
 | ID | The asset | Owner | Licence | Receipt |
 |---|---|---|---|---|
-| AS01 | `assets/fonts/film-latin.woff2` — the face the two nodes' HUD sets | [`choices.md`](choices.md) · C24 | SIL OFL 1.1, [`OFL-IBMPlexSans.txt`](../../../assets/fonts/OFL-IBMPlexSans.txt) beside it | `git hash-object assets/fonts/film-latin.woff2` → `c83a0e5ba00f5ef76ae63d5bf7fadf1c99b1717a`; `stages/stage2/type/make_face.py --check` |
-| AS03 | `assets/audio/temp/track.wav` — the temp track under the two nodes | [`choices.md`](choices.md) · C14; [`../stage1/design/choices.md`](../stage1/design/choices.md) · C41 | none — generated from the table, no recorded material | `stages/stage2/audio/make_track.py --check`; gitignored, no hash |
+| AS01 | `assets/fonts/film-latin.woff2` — the face the two nodes' HUD sets | [`choices.md`](choices.md) · C24 | SIL OFL 1.1, [`OFL-IBMPlexSans.txt`](../../../assets/fonts/OFL-IBMPlexSans.txt) beside it | `git hash-object assets/fonts/film-latin.woff2` → `c83a0e5ba00f5ef76ae63d5bf7fadf1c99b1717a`; `stages/stage2/tools/make_face.py --check` |
+| AS03 | `assets/audio/temp/track.wav` — the temp track under the two nodes | [`choices.md`](choices.md) · C14; [`../stage1/design/choices.md`](../stage1/design/choices.md) · C41 | none — generated from the table, no recorded material | `stages/stage2/tools/make_track.py --check`; gitignored, no hash |
 
 ## The flow
 
@@ -36,5 +36,5 @@ stage logged, and the devices' verb stays owed to T12 (`C26`).
 
 - [`../../../STORYBOARD.md`](../../../STORYBOARD.md) · Frames 2–3 — the blocks' claim, window and source line.
 - [`choices.md`](choices.md) · C14, C24, C26; [`constraints.md`](constraints.md) · K8, K13; [`../stage1/design/constraints.md`](../stage1/design/constraints.md) · K13.
-- [`../../../assets/fonts/README.md`](../../../assets/fonts/README.md); [`../audio/make_track.py`](../audio/make_track.py).
+- [`../../../assets/fonts/README.md`](../../../assets/fonts/README.md); [`../tools/make_track.py`](../tools/make_track.py).
 - [`../../roadmap.md`](../../roadmap.md) · *Who owns what*.

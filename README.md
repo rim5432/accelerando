@@ -38,7 +38,7 @@ changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; th
 - `index.html`, `compositions/`, `assets/` — the root and its media. The root mounts the five
   compositions from `film/layers/` by path ([`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) ·
   T1.2) and carries the temp track, which is generated and not kept in Git:
-  `python stages/stage2/audio/make_track.py` writes it. Stage 0's stand-ins stay where they were
+  `python stages/stage2/tools/make_track.py` writes it. Stage 0's stand-ins stay where they were
   built, unmounted.
 - `film/` — the film itself: `layers/`, `systems/`, `devices/` as nodes are built, `timing.js`,
   and `audio/` once the bed is real. A path the film ships through carries no stage number.

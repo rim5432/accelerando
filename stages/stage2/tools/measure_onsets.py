@@ -1,7 +1,7 @@
 """Where each pulse's click lands in a render, to the sample.
 
-    python stages/stage2/audio/measure_onsets.py <render.mp4> [--from SECOND]
-    python stages/stage2/audio/measure_onsets.py --control
+    python stages/stage2/tools/measure_onsets.py <render.mp4> [--from SECOND]
+    python stages/stage2/tools/measure_onsets.py --control
 
 Decodes a render's sound to mono at 48 kHz and, for every pulse of the grid, finds the onset of its
 click within two frames either side of the pulse's sample: the first sample at which the 1,200 Hz

@@ -2,8 +2,8 @@
 features its digits need. It needs fontTools and brotli — the Python on PATH has both — and a download
 goes through the environment's proxy (`. ./tools/env.sh`).
 
-    python stages/stage2/type/make_face.py            write assets/fonts/film-latin.woff2 and its glyph list
-    python stages/stage2/type/make_face.py --check    write nothing; exit 1 if a file differs from what would be written
+    python stages/stage2/tools/make_face.py            write assets/fonts/film-latin.woff2 and its glyph list
+    python stages/stage2/tools/make_face.py --check    write nothing; exit 1 if a file differs from what would be written
 
 The glyph set is every character the table's HUD can show — each node's date, dateTo, title, sub and
 lines — plus printable ASCII, so a claim may change without the face being cut again. Its figures are

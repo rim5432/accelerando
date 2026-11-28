@@ -4,6 +4,5 @@
   "runnable": false,
   "entry": "index.html",
   "film_copy": false,
-  "archive": "work/stage2/sealed/handoff-2026-11-27",
-  "outputs": "work/stage2/sealed/handoff-2026-11-27"
+  "sources": "f7fc6ec^:stages/stage2/probes/handoff/film"
 }

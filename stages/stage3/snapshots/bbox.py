@@ -30,7 +30,7 @@ import numpy as np
 from PIL import Image
 
 VOID = (6, 7, 11)
-HUD_PX = 680  # the subtitle's band ends at row 680 in the 1,920 frame (`stage2/snapshots/hud_rows.py`)
+HUD_PX = 680  # the subtitle's band ends at row 680 in the 1,920 frame (`stage2/tools/hud_rows.py`)
 
 # The bands and the height's middle aim are `design/space.md` · Slot 4 / Slot 5. Slot 4's width
 # is an aim value, not a band; slot 5's width is a band.

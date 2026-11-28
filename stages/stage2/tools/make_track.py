@@ -1,7 +1,7 @@
 """The temp track: a click on every pulse of the film's grid and a placeholder bed, generated.
 
-    python stages/stage2/audio/make_track.py     write assets/audio/temp/track.wav
-    python stages/stage2/audio/make_track.py --check    write nothing; exit 0 if the file is what would be written
+    python stages/stage2/tools/make_track.py     write assets/audio/temp/track.wav
+    python stages/stage2/tools/make_track.py --check    write nothing; exit 0 if the file is what would be written
 
 Reads the grid and the arrival pulses from the table (tools/clock/timing.json) and lays
 every sound at its sample: a frame is 1,600 samples at 48 kHz and a pulse 16 frames, so nothing

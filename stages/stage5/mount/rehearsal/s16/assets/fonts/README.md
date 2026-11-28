@@ -5,7 +5,7 @@
 `film-latin.woff2` is the face the HUD sets (stage 2 · T4.1): IBM Plex Sans Regular, a grotesque
 whose figures are lining and whose digits are tabular by construction — each is 600 units of the
 1,000-unit em — so the year changes in place without jittering (`frame.md` · Type).
-`python stages/stage2/type/make_face.py --check` holds the file, its glyph list and its licence to
+`python stages/stage2/tools/make_face.py --check` holds the file, its glyph list and its licence to
 what the script writes.
 
 | File | Family | Licence | Full face | Subset (WOFF2) | Glyphs |

@@ -10,7 +10,7 @@ node_modules/
 out.mp4
 renders/
 
-# The temp track (regenerate with `python stages/stage2/audio/make_track.py`)
+# The temp track (regenerate with `python stages/stage2/tools/make_track.py`)
 assets/audio/temp/*.wav
 
 # Local scratch (nothing here is evidence; README · Where things are)
