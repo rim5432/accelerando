@@ -1,0 +1,70 @@
+{
+  "slot": "s16",
+  "name": "The white gate",
+  "window": { "f0": 1888, "f1": 2048, "frames": 160, "fps": 30, "t0": 62.933, "t1": 68.267 },
+  "kind": "free",
+  "reference": { "node": 16, "frames": "f1899–1908", "holdFrame": "f1904", "note": "reference R16 63.3–63.6 s, 0.3 s; sits near the opening of our 5.333 s window" },
+  "camera": {
+    "mount": "null",
+    "path": null,
+    "why": "No rig move is owed here: the camera stops and the gate layer does the change (camera.md · Slot 16; aesthetic.md §16). The row keeps `camera: null`; no `path` literal is written. The hold inherits slot 15's reveal endpoint; s16 owns no arrival, aim or beat.",
+    "inheritedStop": {
+      "zoom": 0.67,
+      "rollDeg": 1.0,
+      "target": [0, 0, 0],
+      "d_u_probeLaw": 22.986,
+      "d_u_filmLaw": 23.134,
+      "track_u": 0,
+      "dolly_u": 0,
+      "speed_u_s": 0,
+      "accel_u_s2": 0,
+      "source": "probes/s16/stills/sweep-path.log.txt · hold 160/160 frames, v=0, a=0; reconciled against the s15 reveal endpoint (C25)"
+    },
+    "referenceCamera": {
+      "booked": false,
+      "evidence": "reference/08_notes/camera.md § 2 · row G: none tracked, no camera row; reference/03_motion/camera.csv f1899–1908: no passing row. The whip into s17 begins at 63.5 s, before the white has gone.",
+      "microPush": "None recorded in the reference; no 2–3 key micro-pose is written. Per the mount brief, a hold with no booked micro-push carries no invented motion."
+    }
+  },
+  "device": {
+    "mount": false,
+    "why": "Void slot (C15): no tree, no body, no world in this window. `film/layers/world.html` gets no `s16` devices row.",
+    "note": "The only layer that spends this slot's frames is the global gate layer; s16 contributes no device module."
+  },
+  "gate": {
+    "id": "g01",
+    "kind": "white",
+    "f0": 2039,
+    "f1": 2047,
+    "frames": 9,
+    "insideWindow": true,
+    "layerEdit": "none owed: the generic gate layer fills paper/dip by `gateAtFrame`; the proof is a mounted-frame check, not a file change (readiness row 36 / 51)."
+  },
+  "hud": {
+    "title": "",
+    "sub": "",
+    "date": "2026.06",
+    "note": "No copy by design; the year holds 2026.06 and is covered under the gate rather than printed illegibly (aesthetic.md §16 · Copy). Strings are read from the timing row, not rewritten here."
+  },
+  "dollyLawError": {
+    "constants": {
+      "DISTANCE_film": 15.5,
+      "PROBE_D": 15.4008,
+      "frameHeight_u": 10.6742,
+      "pixel_u": 0.0055595,
+      "px_per_u": 179.87
+    },
+    "rows": [
+      { "zoom": 1.0, "d_probe_u": 15.4008, "d_film_u": 15.5, "gap_u": 0.0992, "gap_depth_px": 17.84 },
+      { "zoom": 0.67, "d_probe_u": 22.986, "d_film_u": 23.1343, "gap_u": 0.1481, "gap_depth_px": 26.63 }
+    ],
+    "note": "The probe authored poses against d = 15.4008/zoom; the rig factors DISTANCE = 15.5/zoom. Radial dolly is re-based to 15.5/zoom at mount; lateral/vertical offsets, azimuth, elevation, roll and aim targets carry unchanged (C28). This slot's hold pose has no lateral offset, so the lateral pose error is 0.0 px; the gap above is radial depth only."
+  },
+  "poseErrorTable": {
+    "lateral_pos_px": 0.0,
+    "target_px": 0.0,
+    "forward_deg": 0.0,
+    "roll_deg": 0.0,
+    "acceptance": "pose error ≤ 2 px: met on the inherited hold (no travel to fit); the radial law gap is reported above, not counted as a pose error."
+  }
+}

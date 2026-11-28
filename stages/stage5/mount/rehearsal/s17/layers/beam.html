@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-beam"] {
+          position: absolute;
+          inset: 0;
+        }
+
+        [data-composition-id="layer-beam"] canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+        }
+      </style>
+      <div
+        id="layer-beam"
+        data-composition-id="layer-beam"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <canvas
+          id="layer-beam-canvas"
+          width="1080"
+          height="1920"
+          data-layout-allow-overflow
+        ></canvas>
+      </div>
+      <script type="module">
+        // What the beam draws in 2D at the head's projected place: its glow, the shockwave a burst
+        // opens on, and the trail the head leaves through a dash (systems/beam.js). The head itself
+        // is the world's; this layer projects through the camera's pose for the same instant and so
+        // does not depend on which layer is drawn first.
+        import * as THREE from "/assets/lib/three.module.js";
+        import { FILM } from "/film/timing.js";
+        import { mountLayer } from "/film/systems/layer.js";
+        import { makeCameraSystem } from "/film/systems/camera.js";
+        import { makeBeam } from "/film/systems/beam.js";
+        import { shutterAt } from "/film/systems/post.js";
+        import { PALETTE, rgba } from "/film/systems/tokens.js";
+
+        const ctx = document.getElementById("layer-beam-canvas").getContext("2d");
+        const rig = makeCameraSystem(THREE);
+        const beam = makeBeam(rig);
+        const GLOW = 18; // the glow's radius on the film's canvas at a station, in pixels
+        const REACH = 1500; // px: past this the shockwave's band has left the frame
+
+        // The shock of an arrival is a band of the head's own light, drawn round it where it strikes.
+        function drawImpact(t) {
+          const impact = beam.impactAt(t);
+          if (!impact) return;
+          const at = rig.projectAt(t, rig.headAt(t));
+          ctx.lineWidth = 3;
+          for (const { radius, alpha } of impact.rings) {
+            ctx.strokeStyle = rgba(PALETTE.paper, alpha);
+            ctx.beginPath();
+            ctx.arc(at.x, at.y, radius, 0, 2 * Math.PI);
+            ctx.stroke();
+          }
+        }
+
+        // A white-hot core inside a red halo: `core` and `ember` are light, not paint (frame.md).
+        const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, GLOW);
+        glow.addColorStop(0, PALETTE.core);
+        glow.addColorStop(0.1, PALETTE.core);
+        glow.addColorStop(0.32, rgba(PALETTE.ember, 0.85));
+        glow.addColorStop(1, rgba(PALETTE.ember, 0));
+
+        function drawGlow(x, y, radius, alpha) {
+          ctx.translate(x, y);
+          ctx.scale(radius / GLOW, radius / GLOW);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = glow;
+          ctx.fillRect(-GLOW, -GLOW, 2 * GLOW, 2 * GLOW);
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.globalAlpha = 1;
+        }
+
+        // The trail lies along the head's own path (frame.md · Motion look): thin and faint at its
+        // tail, full at the head. Through a dash it is a comet: a band of `beam-pink` about the line
+        // — the look's own band while the head moves (frame.md · Light) — a ribbon wide and bright
+        // at the head and a hair at its tail, blurred once so that its edge is light and not an
+        // outline, and the head's sparks about it; the band folds into the line once the head has
+        // struck (stage2/C107).
+        const BAND = { head: 16, tail: 2, light: [0.12, 0.75], soft: 10 }; // the ribbon's px across at its tail and at the head, its light there, and the px of its blur
+        function drawTrail(t) {
+          const trail = beam.trailAt(t);
+          if (!trail) return;
+          const { points, fade, live } = trail;
+          const project = rig.projectorAt(t);
+          const at = points.map((point) => ({ ...project(point.x, point.y, point.z) }));
+          const last = at.length - 1;
+          ctx.lineCap = "round";
+          if (live > 0 && at.every((point) => point.front)) {
+            const normal = at.map((point, k) => {
+              const from = at[Math.max(0, k - 1)];
+              const to = at[Math.min(last, k + 1)];
+              const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+              return { x: -(to.y - from.y) / length, y: (to.x - from.x) / length };
+            });
+            const across = at.map((_, k) => BAND.tail + ((BAND.head - BAND.tail) * k) / last);
+            const side = (k, sign) => [
+              at[k].x + sign * normal[k].x * across[k] * 0.5,
+              at[k].y + sign * normal[k].y * across[k] * 0.5,
+            ];
+            const ribbon = new Path2D();
+            ribbon.moveTo(...side(0, 1));
+            for (let k = 1; k <= last; k++) ribbon.lineTo(...side(k, 1));
+            const turn = Math.atan2(normal[last].y, normal[last].x);
+            ribbon.arc(at[last].x, at[last].y, across[last] * 0.5, turn, turn + Math.PI, true);
+            for (let k = last - 1; k >= 0; k--) ribbon.lineTo(...side(k, -1));
+            ribbon.closePath();
+            const light = ctx.createLinearGradient(at[0].x, at[0].y, at[last].x, at[last].y);
+            light.addColorStop(0, rgba(PALETTE.beamPink, BAND.light[0] * live));
+            light.addColorStop(1, rgba(PALETTE.beamPink, BAND.light[1] * live));
+            ctx.filter = `blur(${BAND.soft}px)`;
+            ctx.fillStyle = light;
+            ctx.fill(ribbon);
+            ctx.filter = "none";
+            for (const { at: born, ahead, off, size, left } of beam.sparksAt(t)) {
+              const here = { ...project(born.x, born.y, born.z) };
+              const next = { ...project(ahead.x, ahead.y, ahead.z) };
+              if (!here.front || !next.front) continue;
+              const length = Math.hypot(next.x - here.x, next.y - here.y);
+              if (length < 0.5) continue; // a head that stands sheds nothing
+              ctx.fillStyle = rgba(PALETTE.ember, 0.85 * left);
+              ctx.fillRect(
+                here.x - ((next.y - here.y) / length) * off - size / 2,
+                here.y + ((next.x - here.x) / length) * off - size / 2,
+                size,
+                size,
+              );
+            }
+          }
+          for (let k = 1; k < at.length; k++) {
+            const from = at[k - 1];
+            const to = at[k];
+            const weight = Math.sqrt(k / (points.length - 1)) * fade;
+            if (!from.front || !to.front) continue;
+            if (weight < 0.08 || Math.hypot(to.x - from.x, to.y - from.y) < 0.5) continue;
+            ctx.strokeStyle = rgba(PALETTE.ember, 0.92 * weight);
+            ctx.lineWidth = 1.8 + 2.2 * (k / (points.length - 1));
+            ctx.beginPath();
+            ctx.moveTo(from.x, from.y);
+            ctx.lineTo(to.x, to.y);
+            ctx.stroke();
+          }
+        }
+
+        // The shockwave's rings are of the world: each is projected as it stands at this instant. The
+        // burst reads as three things at once — the flash at the head, the rings the front drags, and
+        // the spokes along the front's rim — so a boom is not a ring alone (stage2/C68).
+        function drawBurst(t) {
+          const burst = beam.burstAt(t);
+          if (!burst) return;
+          const { origin, up, depth, radius, rings, flash, spokes } = burst;
+          const project = rig.projectorAt(t);
+          const at = (r, angle) =>
+            project(
+              origin.x + (up.x * Math.cos(angle) + depth.x * Math.sin(angle)) * r,
+              origin.y + (up.y * Math.cos(angle) + depth.y * Math.sin(angle)) * r,
+              origin.z + (up.z * Math.cos(angle) + depth.z * Math.sin(angle)) * r,
+            );
+          // The projector hands back one object per call, so the centre is read off before the rim
+          // point takes it: the flash belongs to the head, not to the rim the front is tested on.
+          const { x: centreX, y: centreY } = project(origin.x, origin.y, origin.z);
+          const rim = at(radius, 0);
+          if (Math.hypot(rim.x - centreX, rim.y - centreY) > REACH) return;
+          if (flash > 0) drawGlow(centreX, centreY, 140 + 160 * flash, 0.8 * flash);
+          ctx.lineWidth = 2.5;
+          for (const { scale, alpha } of rings) {
+            ctx.strokeStyle = rgba(PALETTE.ember, alpha);
+            ctx.beginPath();
+            for (let k = 0; k <= 64; k++) {
+              const point = at(radius * scale, (k / 64) * 2 * Math.PI);
+              if (k === 0) ctx.moveTo(point.x, point.y);
+              else ctx.lineTo(point.x, point.y);
+            }
+            ctx.stroke();
+          }
+          ctx.lineWidth = 2;
+          for (const { angle, length, alpha } of spokes) {
+            // Each call takes the projector's one object, so both ends are read before the next one.
+            const { x: fromX, y: fromY } = at(radius * 1.02, angle);
+            const { x: toX, y: toY } = at(radius * (1 + length), angle);
+            ctx.strokeStyle = rgba(PALETTE.paper, alpha);
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.stroke();
+          }
+        }
+        mountLayer("layer-beam", (t) => {
+          ctx.clearRect(0, 0, FILM.width, FILM.height);
+          const light = beam.lightAt(t);
+          // The head is a thing of the world: nearer than a station, its halo grows with the square
+          // root of the magnification, and with its own light.
+          const radius = GLOW * Math.sqrt(rig.moveAt(t).zoom) * (1 + 0.12 * (light - 1));
+          const { samples, instants } = shutterAt(rig, t);
+          ctx.globalCompositeOperation = "lighter";
+          drawTrail(t);
+          drawBurst(t);
+          drawImpact(t);
+          // The glow is drawn at every instant of the exposure: a smear where the head moves, a halo
+          // where it does not.
+          for (const at of instants.map((time) => rig.projectAt(time, rig.headAt(time))))
+            if (at.front) drawGlow(at.x, at.y, radius, Math.min(light, 1) / samples);
+          ctx.globalCompositeOperation = "source-over";
+        });
+      </script>
+    </template>
+  </body>
+</html>

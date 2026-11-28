@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-world"] { position: absolute; inset: 0; }
+        [data-composition-id="layer-world"] canvas { position: absolute; inset: 0; display: block; }
+      </style>
+      <div
+        id="layer-world"
+        data-composition-id="layer-world"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="5.333"
+      >
+        <canvas id="layer-world-canvas" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      </div>
+      <script type="module">
+        // s16 world: no device (void slot, C15). The scene stays empty and transparent; the
+        // inherited s15 reveal endpoint poses the inherited rig, and the gate layer spends the
+        // white. Nothing here adds geometry, a head or an anchor.
+        import { mountLayer } from "/film/systems/layer.js";
+
+        const canvas = document.getElementById("layer-world-canvas");
+        const ctx = canvas.getContext("2d");
+        mountLayer("layer-world", () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+      </script>
+    </template>
+  </body>
+</html>

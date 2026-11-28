@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-world"] { position: absolute; inset: 0; }
+        [data-composition-id="layer-world"] canvas { position: absolute; inset: 0; display: block; }
+      </style>
+      <div
+        id="layer-world"
+        data-composition-id="layer-world"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="5.333"
+      >
+        <canvas id="layer-world-canvas" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      </div>
+      <script type="module">
+        // s17 world: promoted black-whip streak field + the rehearsal copy of the camera path.
+        // The cubic keyed interpolation mirrors film/systems/camera.js `keyed`/`pathPose`;
+        // the mirror has no station frame, so the device-frame origin is world origin and the
+        // basis is identity. This driver exists only to prove the whip path moves the frame;
+        // the mounted composition reads the path off the timing row through the real rig.
+        import * as THREE from "/assets/lib/three.module.js";
+        import { FILM } from "/film/timing.js";
+        import { mountLayer } from "/film/systems/layer.js";
+        import { makeBlackWhip } from "/film/devices/black-whip.js";
+
+        const SLOT_START = 2048;
+        const PIXEL = 0.0055595;
+        const KEYS = [
+  {
+    "f": 2048,
+    "p": [
+      0,
+      0,
+      2788.1
+    ],
+    "t": [
+      0,
+      0,
+      0
+    ],
+    "r": 0
+  },
+  {
+    "f": 2059,
+    "p": [
+      -745,
+      360,
+      2788.1
+    ],
+    "t": [
+      -745,
+      360,
+      0
+    ],
+    "r": 88
+  },
+  {
+    "f": 2070,
+    "p": [
+      -1053,
+      509,
+      2788.1
+    ],
+    "t": [
+      -1053,
+      509,
+      0
+    ],
+    "r": 125
+  },
+  {
+    "f": 2080,
+    "p": [
+      -745,
+      360,
+      2788.1
+    ],
+    "t": [
+      -745,
+      360,
+      0
+    ],
+    "r": 88
+  },
+  {
+    "f": 2091,
+    "p": [
+      0,
+      0,
+      2788.1
+    ],
+    "t": [
+      0,
+      0,
+      0
+    ],
+    "r": 0
+  },
+  {
+    "f": 2102,
+    "p": [
+      386,
+      -195,
+      2788.1
+    ],
+    "t": [
+      386,
+      -195,
+      0
+    ],
+    "r": -79
+  },
+  {
+    "f": 2113,
+    "p": [
+      546,
+      -276,
+      2788.1
+    ],
+    "t": [
+      546,
+      -276,
+      0
+    ],
+    "r": -112
+  },
+  {
+    "f": 2124,
+    "p": [
+      386,
+      -195,
+      2788.1
+    ],
+    "t": [
+      386,
+      -195,
+      0
+    ],
+    "r": -79
+  },
+  {
+    "f": 2134,
+    "p": [
+      0,
+      0,
+      2788.1
+    ],
+    "t": [
+      0,
+      0,
+      0
+    ],
+    "r": 0
+  },
+  {
+    "f": 2145,
+    "p": [
+      -745,
+      402,
+      2788.1
+    ],
+    "t": [
+      -745,
+      402,
+      0
+    ],
+    "r": 88
+  },
+  {
+    "f": 2156,
+    "p": [
+      -1053,
+      569,
+      2788.1
+    ],
+    "t": [
+      -1053,
+      569,
+      0
+    ],
+    "r": 125
+  },
+  {
+    "f": 2166,
+    "p": [
+      -745,
+      402,
+      2788.1
+    ],
+    "t": [
+      -745,
+      402,
+      0
+    ],
+    "r": 88
+  },
+  {
+    "f": 2177,
+    "p": [
+      0,
+      0,
+      2788.1
+    ],
+    "t": [
+      0,
+      0,
+      0
+    ],
+    "r": 0
+  },
+  {
+    "f": 2207,
+    "p": [
+      0,
+      0,
+      2788.1
+    ],
+    "t": [
+      0,
+      0,
+      0
+    ],
+    "r": 0
+  }
+];
+
+        function keyed(values, frames, at) {
+          let i = 0;
+          while (i < frames.length - 2 && at >= frames[i + 1]) i++;
+          const span = frames[i + 1] - frames[i];
+          const u = Math.min(Math.max((at - frames[i]) / span, 0), 1);
+          const same = (a, b) => values[a].every((v, c) => v === values[b][c]);
+          const slope = (k) => {
+            if (same(k, k + 1) || (k > 0 && same(k, k - 1))) return values[k].map(() => 0);
+            const from = Math.max(k - 1, 0);
+            const to = Math.min(k + 1, frames.length - 1);
+            return values[k].map(
+              (v, c) => (values[to][c] - values[from][c]) / (frames[to] - frames[from]),
+            );
+          };
+          const m0 = slope(i);
+          const m1 = slope(i + 1);
+          const u2 = u * u;
+          const u3 = u2 * u;
+          return values[i].map(
+            (v, c) =>
+              (2 * u3 - 3 * u2 + 1) * v +
+              (u3 - 2 * u2 + u) * m0[c] * span +
+              (-2 * u3 + 3 * u2) * values[i + 1][c] +
+              (u3 - u2) * m1[c] * span,
+          );
+        }
+
+        const canvas = document.getElementById("layer-world-canvas");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(FILM.width, FILM.height, false);
+        renderer.setPixelRatio(1);
+        renderer.setClearColor(0x000000, 0);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, FILM.width / FILM.height, 0.05, 500);
+
+        const device = makeBlackWhip(THREE);
+        scene.add(device.object);
+        device.play(0);
+
+        function poseAt(at) {
+          const frames = KEYS.map((k) => k.f);
+          const p = keyed(KEYS.map((k) => k.p), frames, at);
+          const aim = keyed(KEYS.map((k) => k.t), frames, at);
+          const [roll] = keyed(KEYS.map((k) => [k.r]), frames, at);
+          const position = new THREE.Vector3(p[0] * PIXEL, p[1] * PIXEL, p[2] * PIXEL);
+          const target = new THREE.Vector3(aim[0] * PIXEL, aim[1] * PIXEL, aim[2] * PIXEL);
+          const forward = target.clone().sub(position).normalize();
+          const natural = new THREE.Vector3(0, 1, 0).addScaledVector(forward, -forward.y);
+          if (natural.lengthSq() < 1e-10) natural.set(0, 0, -1).addScaledVector(forward, forward.z);
+          const up = natural.normalize().applyAxisAngle(forward, (roll * Math.PI) / 180);
+          return { position, target, up };
+        }
+
+        mountLayer("layer-world", (t) => {
+          const at = SLOT_START + Math.round(FILM.fps * t);
+          const pose = poseAt(at);
+          camera.position.copy(pose.position);
+          camera.up.copy(pose.up);
+          camera.lookAt(pose.target);
+          camera.updateMatrixWorld();
+          renderer.render(scene, camera);
+        });
+      </script>
+    </template>
+  </body>
+</html>

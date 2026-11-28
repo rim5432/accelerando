@@ -1,0 +1,1047 @@
+◆  Checking accelerando
+[hyperframes] check: the report is saved to D:\myhyperframes\accelerando\.hyperframes\artifacts\checks\23fd8ae2-cde7-48b2-bafc-db152f9d97bc.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (AMD)" renderer="ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)")
+⚠  Check report was not recorded: ENOENT: no such file or directory, open 'D:\myhyperframes\accelerando\debug-s18.html'
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/599
+[hyperframes] check: craft 3/599
+[hyperframes] check: craft 5/599
+[hyperframes] check: craft 7/599
+[hyperframes] check: craft 9/599
+[hyperframes] check: craft 11/599
+[hyperframes] check: craft 13/599
+[hyperframes] check: craft 15/599
+[hyperframes] check: craft 17/599
+[hyperframes] check: craft 19/599
+[hyperframes] check: craft 21/599
+[hyperframes] check: craft 23/599
+[hyperframes] check: craft 25/599
+[hyperframes] check: craft 27/599
+[hyperframes] check: craft 29/599
+[hyperframes] check: craft 31/599
+[hyperframes] check: craft 33/599
+[hyperframes] check: craft 35/599
+[hyperframes] check: craft 37/599
+[hyperframes] check: craft 39/599
+[hyperframes] check: craft 41/599
+[hyperframes] check: craft 43/599
+[hyperframes] check: craft 45/599
+[hyperframes] check: craft 47/599
+[hyperframes] check: craft 49/599
+[hyperframes] check: craft 51/599
+[hyperframes] check: craft 53/599
+[hyperframes] check: craft 55/599
+[hyperframes] check: craft 57/599
+[hyperframes] check: craft 59/599
+[hyperframes] check: craft 61/599
+[hyperframes] check: craft 63/599
+[hyperframes] check: craft 65/599
+[hyperframes] check: craft 67/599
+[hyperframes] check: craft 69/599
+[hyperframes] check: craft 71/599
+[hyperframes] check: craft 73/599
+[hyperframes] check: craft 75/599
+[hyperframes] check: craft 77/599
+[hyperframes] check: craft 79/599
+[hyperframes] check: craft 81/599
+[hyperframes] check: craft 83/599
+[hyperframes] check: craft 85/599
+[hyperframes] check: craft 87/599
+[hyperframes] check: craft 89/599
+[hyperframes] check: craft 91/599
+[hyperframes] check: craft 93/599
+[hyperframes] check: craft 95/599
+[hyperframes] check: craft 97/599
+[hyperframes] check: craft 99/599
+[hyperframes] check: craft 101/599
+[hyperframes] check: craft 103/599
+[hyperframes] check: craft 105/599
+[hyperframes] check: craft 107/599
+[hyperframes] check: craft 109/599
+[hyperframes] check: craft 111/599
+[hyperframes] check: craft 113/599
+[hyperframes] check: craft 115/599
+[hyperframes] check: craft 117/599
+[hyperframes] check: craft 119/599
+[hyperframes] check: craft 121/599
+[hyperframes] check: craft 123/599
+[hyperframes] check: craft 125/599
+[hyperframes] check: craft 127/599
+[hyperframes] check: craft 129/599
+[hyperframes] check: craft 131/599
+[hyperframes] check: craft 133/599
+[hyperframes] check: craft 135/599
+[hyperframes] check: craft 137/599
+[hyperframes] check: craft 139/599
+[hyperframes] check: craft 141/599
+[hyperframes] check: craft 143/599
+[hyperframes] check: still running the overlap pass (0 s in this step)
+[hyperframes] check: craft 145/599
+[hyperframes] check: craft 147/599
+[hyperframes] check: craft 149/599
+[hyperframes] check: craft 151/599
+[hyperframes] check: craft 153/599
+[hyperframes] check: craft 155/599
+[hyperframes] check: craft 157/599
+[hyperframes] check: craft 159/599
+[hyperframes] check: craft 161/599
+[hyperframes] check: craft 163/599
+[hyperframes] check: craft 165/599
+[hyperframes] check: craft 167/599
+[hyperframes] check: craft 169/599
+[hyperframes] check: craft 171/599
+[hyperframes] check: craft 173/599
+[hyperframes] check: craft 175/599
+[hyperframes] check: craft 177/599
+[hyperframes] check: craft 179/599
+[hyperframes] check: craft 181/599
+[hyperframes] check: craft 183/599
+[hyperframes] check: craft 185/599
+[hyperframes] check: craft 187/599
+[hyperframes] check: craft 189/599
+[hyperframes] check: craft 191/599
+[hyperframes] check: craft 192/599
+[hyperframes] check: craft 193/599
+[hyperframes] check: craft 194/599
+[hyperframes] check: craft 195/599
+[hyperframes] check: craft 196/599
+[hyperframes] check: craft 197/599
+[hyperframes] check: craft 198/599
+[hyperframes] check: craft 199/599
+[hyperframes] check: craft 200/599
+[hyperframes] check: craft 201/599
+[hyperframes] check: craft 202/599
+[hyperframes] check: craft 203/599
+[hyperframes] check: craft 204/599
+[hyperframes] check: craft 205/599
+[hyperframes] check: craft 206/599
+[hyperframes] check: craft 207/599
+[hyperframes] check: craft 208/599
+[hyperframes] check: craft 209/599
+[hyperframes] check: craft 210/599
+[hyperframes] check: craft 211/599
+[hyperframes] check: craft 212/599
+[hyperframes] check: craft 213/599
+[hyperframes] check: craft 214/599
+[hyperframes] check: craft 215/599
+[hyperframes] check: craft 216/599
+[hyperframes] check: craft 217/599
+[hyperframes] check: craft 218/599
+[hyperframes] check: craft 219/599
+[hyperframes] check: craft 220/599
+[hyperframes] check: craft 221/599
+[hyperframes] check: craft 222/599
+[hyperframes] check: craft 223/599
+[hyperframes] check: craft 224/599
+[hyperframes] check: craft 225/599
+[hyperframes] check: craft 226/599
+[hyperframes] check: craft 227/599
+[hyperframes] check: craft 228/599
+[hyperframes] check: craft 229/599
+[hyperframes] check: craft 230/599
+[hyperframes] check: craft 231/599
+[hyperframes] check: craft 232/599
+[hyperframes] check: craft 233/599
+[hyperframes] check: craft 234/599
+[hyperframes] check: craft 235/599
+[hyperframes] check: craft 236/599
+[hyperframes] check: craft 237/599
+[hyperframes] check: craft 238/599
+[hyperframes] check: craft 239/599
+[hyperframes] check: craft 240/599
+[hyperframes] check: craft 241/599
+[hyperframes] check: craft 242/599
+[hyperframes] check: craft 243/599
+[hyperframes] check: craft 244/599
+[hyperframes] check: craft 245/599
+[hyperframes] check: craft 246/599
+[hyperframes] check: craft 247/599
+[hyperframes] check: craft 248/599
+[hyperframes] check: craft 249/599
+[hyperframes] check: craft 250/599
+[hyperframes] check: craft 251/599
+[hyperframes] check: craft 252/599
+[hyperframes] check: craft 253/599
+[hyperframes] check: craft 254/599
+[hyperframes] check: craft 255/599
+[hyperframes] check: craft 256/599
+[hyperframes] check: craft 257/599
+[hyperframes] check: craft 258/599
+[hyperframes] check: craft 259/599
+[hyperframes] check: craft 260/599
+[hyperframes] check: craft 261/599
+[hyperframes] check: craft 262/599
+[hyperframes] check: craft 263/599
+[hyperframes] check: craft 264/599
+[hyperframes] check: craft 265/599
+[hyperframes] check: craft 266/599
+[hyperframes] check: craft 267/599
+[hyperframes] check: craft 268/599
+[hyperframes] check: craft 269/599
+[hyperframes] check: craft 270/599
+[hyperframes] check: craft 271/599
+[hyperframes] check: craft 272/599
+[hyperframes] check: craft 273/599
+[hyperframes] check: craft 274/599
+[hyperframes] check: craft 275/599
+[hyperframes] check: craft 276/599
+[hyperframes] check: craft 277/599
+[hyperframes] check: craft 278/599
+[hyperframes] check: craft 279/599
+[hyperframes] check: craft 280/599
+[hyperframes] check: craft 281/599
+[hyperframes] check: craft 282/599
+[hyperframes] check: craft 283/599
+[hyperframes] check: craft 284/599
+[hyperframes] check: craft 285/599
+[hyperframes] check: craft 286/599
+[hyperframes] check: craft 287/599
+[hyperframes] check: craft 288/599
+[hyperframes] check: craft 289/599
+[hyperframes] check: craft 290/599
+[hyperframes] check: craft 291/599
+[hyperframes] check: craft 292/599
+[hyperframes] check: craft 293/599
+[hyperframes] check: craft 294/599
+[hyperframes] check: craft 295/599
+[hyperframes] check: craft 296/599
+[hyperframes] check: craft 297/599
+[hyperframes] check: craft 298/599
+[hyperframes] check: craft 299/599
+[hyperframes] check: craft 300/599
+[hyperframes] check: craft 301/599
+[hyperframes] check: craft 302/599
+[hyperframes] check: craft 303/599
+[hyperframes] check: craft 304/599
+[hyperframes] check: craft 305/599
+[hyperframes] check: craft 306/599
+[hyperframes] check: craft 307/599
+[hyperframes] check: craft 308/599
+[hyperframes] check: craft 309/599
+[hyperframes] check: craft 310/599
+[hyperframes] check: craft 311/599
+[hyperframes] check: craft 312/599
+[hyperframes] check: craft 313/599
+[hyperframes] check: craft 314/599
+[hyperframes] check: craft 315/599
+[hyperframes] check: craft 316/599
+[hyperframes] check: craft 317/599
+[hyperframes] check: craft 318/599
+[hyperframes] check: craft 319/599
+[hyperframes] check: craft 320/599
+[hyperframes] check: craft 321/599
+[hyperframes] check: craft 322/599
+[hyperframes] check: craft 323/599
+[hyperframes] check: craft 324/599
+[hyperframes] check: craft 325/599
+[hyperframes] check: craft 326/599
+[hyperframes] check: craft 327/599
+[hyperframes] check: craft 328/599
+[hyperframes] check: craft 329/599
+[hyperframes] check: craft 330/599
+[hyperframes] check: craft 331/599
+[hyperframes] check: craft 332/599
+[hyperframes] check: craft 333/599
+[hyperframes] check: craft 334/599
+[hyperframes] check: craft 335/599
+[hyperframes] check: craft 336/599
+[hyperframes] check: craft 337/599
+[hyperframes] check: craft 338/599
+[hyperframes] check: craft 339/599
+[hyperframes] check: craft 340/599
+[hyperframes] check: craft 341/599
+[hyperframes] check: craft 342/599
+[hyperframes] check: craft 343/599
+[hyperframes] check: craft 344/599
+[hyperframes] check: craft 345/599
+[hyperframes] check: craft 346/599
+[hyperframes] check: craft 347/599
+[hyperframes] check: craft 348/599
+[hyperframes] check: craft 349/599
+[hyperframes] check: craft 350/599
+[hyperframes] check: craft 351/599
+[hyperframes] check: craft 352/599
+[hyperframes] check: craft 353/599
+[hyperframes] check: craft 354/599
+[hyperframes] check: craft 355/599
+[hyperframes] check: craft 356/599
+[hyperframes] check: craft 357/599
+[hyperframes] check: craft 358/599
+[hyperframes] check: craft 359/599
+[hyperframes] check: craft 360/599
+[hyperframes] check: craft 361/599
+[hyperframes] check: craft 362/599
+[hyperframes] check: craft 363/599
+[hyperframes] check: craft 364/599
+[hyperframes] check: craft 365/599
+[hyperframes] check: craft 366/599
+[hyperframes] check: craft 367/599
+[hyperframes] check: craft 368/599
+[hyperframes] check: craft 369/599
+[hyperframes] check: craft 370/599
+[hyperframes] check: craft 371/599
+[hyperframes] check: craft 372/599
+[hyperframes] check: craft 373/599
+[hyperframes] check: craft 374/599
+[hyperframes] check: craft 375/599
+[hyperframes] check: craft 376/599
+[hyperframes] check: craft 377/599
+[hyperframes] check: craft 378/599
+[hyperframes] check: craft 379/599
+[hyperframes] check: craft 380/599
+[hyperframes] check: craft 381/599
+[hyperframes] check: craft 382/599
+[hyperframes] check: craft 383/599
+[hyperframes] check: still running the overlap pass (0 s in this step)
+[hyperframes] check: craft 384/599
+[hyperframes] check: craft 385/599
+[hyperframes] check: craft 386/599
+[hyperframes] check: craft 387/599
+[hyperframes] check: craft 388/599
+[hyperframes] check: craft 389/599
+[hyperframes] check: craft 390/599
+[hyperframes] check: craft 391/599
+[hyperframes] check: craft 392/599
+[hyperframes] check: craft 393/599
+[hyperframes] check: craft 394/599
+[hyperframes] check: craft 395/599
+[hyperframes] check: craft 396/599
+[hyperframes] check: craft 397/599
+[hyperframes] check: craft 398/599
+[hyperframes] check: craft 399/599
+[hyperframes] check: craft 400/599
+[hyperframes] check: craft 401/599
+[hyperframes] check: craft 402/599
+[hyperframes] check: craft 403/599
+[hyperframes] check: craft 404/599
+[hyperframes] check: craft 405/599
+[hyperframes] check: craft 406/599
+[hyperframes] check: craft 407/599
+[hyperframes] check: craft 408/599
+[hyperframes] check: craft 409/599
+[hyperframes] check: craft 410/599
+[hyperframes] check: craft 411/599
+[hyperframes] check: craft 412/599
+[hyperframes] check: craft 413/599
+[hyperframes] check: craft 414/599
+[hyperframes] check: craft 415/599
+[hyperframes] check: craft 416/599
+[hyperframes] check: craft 417/599
+[hyperframes] check: craft 418/599
+[hyperframes] check: craft 419/599
+[hyperframes] check: craft 420/599
+[hyperframes] check: craft 421/599
+[hyperframes] check: craft 422/599
+[hyperframes] check: craft 423/599
+[hyperframes] check: craft 424/599
+[hyperframes] check: craft 425/599
+[hyperframes] check: craft 426/599
+[hyperframes] check: craft 427/599
+[hyperframes] check: craft 428/599
+[hyperframes] check: craft 429/599
+[hyperframes] check: craft 430/599
+[hyperframes] check: craft 431/599
+[hyperframes] check: craft 432/599
+[hyperframes] check: craft 433/599
+[hyperframes] check: craft 434/599
+[hyperframes] check: craft 435/599
+[hyperframes] check: craft 436/599
+[hyperframes] check: craft 437/599
+[hyperframes] check: craft 438/599
+[hyperframes] check: craft 439/599
+[hyperframes] check: craft 440/599
+[hyperframes] check: craft 441/599
+[hyperframes] check: craft 442/599
+[hyperframes] check: craft 443/599
+[hyperframes] check: craft 444/599
+[hyperframes] check: craft 445/599
+[hyperframes] check: craft 446/599
+[hyperframes] check: craft 447/599
+[hyperframes] check: craft 448/599
+[hyperframes] check: craft 449/599
+[hyperframes] check: craft 450/599
+[hyperframes] check: craft 451/599
+[hyperframes] check: craft 452/599
+[hyperframes] check: craft 453/599
+[hyperframes] check: craft 454/599
+[hyperframes] check: craft 455/599
+[hyperframes] check: craft 456/599
+[hyperframes] check: craft 457/599
+[hyperframes] check: craft 458/599
+[hyperframes] check: craft 459/599
+[hyperframes] check: craft 460/599
+[hyperframes] check: craft 461/599
+[hyperframes] check: craft 462/599
+[hyperframes] check: craft 463/599
+[hyperframes] check: craft 464/599
+[hyperframes] check: craft 465/599
+[hyperframes] check: craft 466/599
+[hyperframes] check: craft 467/599
+[hyperframes] check: craft 468/599
+[hyperframes] check: craft 469/599
+[hyperframes] check: craft 470/599
+[hyperframes] check: craft 471/599
+[hyperframes] check: craft 472/599
+[hyperframes] check: craft 473/599
+[hyperframes] check: craft 474/599
+[hyperframes] check: craft 475/599
+[hyperframes] check: craft 476/599
+[hyperframes] check: craft 477/599
+[hyperframes] check: craft 478/599
+[hyperframes] check: craft 479/599
+[hyperframes] check: craft 480/599
+[hyperframes] check: craft 481/599
+[hyperframes] check: craft 482/599
+[hyperframes] check: craft 483/599
+[hyperframes] check: craft 484/599
+[hyperframes] check: craft 485/599
+[hyperframes] check: craft 486/599
+[hyperframes] check: craft 487/599
+[hyperframes] check: craft 488/599
+[hyperframes] check: craft 489/599
+[hyperframes] check: craft 490/599
+[hyperframes] check: craft 491/599
+[hyperframes] check: craft 492/599
+[hyperframes] check: craft 493/599
+[hyperframes] check: craft 494/599
+[hyperframes] check: craft 495/599
+[hyperframes] check: craft 496/599
+[hyperframes] check: craft 497/599
+[hyperframes] check: craft 498/599
+[hyperframes] check: craft 499/599
+[hyperframes] check: craft 500/599
+[hyperframes] check: craft 501/599
+[hyperframes] check: craft 502/599
+[hyperframes] check: craft 503/599
+[hyperframes] check: craft 504/599
+[hyperframes] check: craft 505/599
+[hyperframes] check: craft 506/599
+[hyperframes] check: craft 507/599
+[hyperframes] check: craft 508/599
+[hyperframes] check: craft 509/599
+[hyperframes] check: craft 510/599
+[hyperframes] check: craft 511/599
+[hyperframes] check: craft 512/599
+[hyperframes] check: craft 513/599
+[hyperframes] check: craft 514/599
+[hyperframes] check: craft 515/599
+[hyperframes] check: craft 516/599
+[hyperframes] check: craft 517/599
+[hyperframes] check: craft 518/599
+[hyperframes] check: craft 519/599
+[hyperframes] check: craft 520/599
+[hyperframes] check: craft 521/599
+[hyperframes] check: craft 522/599
+[hyperframes] check: craft 523/599
+[hyperframes] check: craft 524/599
+[hyperframes] check: craft 525/599
+[hyperframes] check: craft 526/599
+[hyperframes] check: craft 527/599
+[hyperframes] check: craft 528/599
+[hyperframes] check: craft 529/599
+[hyperframes] check: craft 530/599
+[hyperframes] check: craft 531/599
+[hyperframes] check: craft 532/599
+[hyperframes] check: craft 533/599
+[hyperframes] check: craft 534/599
+[hyperframes] check: craft 535/599
+[hyperframes] check: craft 536/599
+[hyperframes] check: craft 537/599
+[hyperframes] check: craft 538/599
+[hyperframes] check: craft 539/599
+[hyperframes] check: craft 540/599
+[hyperframes] check: craft 541/599
+[hyperframes] check: craft 542/599
+[hyperframes] check: craft 543/599
+[hyperframes] check: craft 544/599
+[hyperframes] check: craft 545/599
+[hyperframes] check: craft 546/599
+[hyperframes] check: craft 547/599
+[hyperframes] check: craft 548/599
+[hyperframes] check: craft 549/599
+[hyperframes] check: craft 550/599
+[hyperframes] check: craft 551/599
+[hyperframes] check: craft 552/599
+[hyperframes] check: craft 553/599
+[hyperframes] check: craft 554/599
+[hyperframes] check: craft 555/599
+[hyperframes] check: craft 556/599
+[hyperframes] check: craft 557/599
+[hyperframes] check: craft 558/599
+[hyperframes] check: craft 559/599
+[hyperframes] check: craft 560/599
+[hyperframes] check: craft 561/599
+[hyperframes] check: craft 562/599
+[hyperframes] check: craft 563/599
+[hyperframes] check: craft 564/599
+[hyperframes] check: craft 565/599
+[hyperframes] check: craft 566/599
+[hyperframes] check: craft 567/599
+[hyperframes] check: craft 568/599
+[hyperframes] check: craft 569/599
+[hyperframes] check: craft 570/599
+[hyperframes] check: craft 571/599
+[hyperframes] check: craft 572/599
+[hyperframes] check: craft 573/599
+[hyperframes] check: craft 574/599
+[hyperframes] check: craft 575/599
+[hyperframes] check: craft 576/599
+[hyperframes] check: craft 577/599
+[hyperframes] check: craft 578/599
+[hyperframes] check: craft 579/599
+[hyperframes] check: craft 580/599
+[hyperframes] check: craft 581/599
+[hyperframes] check: craft 582/599
+[hyperframes] check: craft 583/599
+[hyperframes] check: craft 584/599
+[hyperframes] check: craft 585/599
+[hyperframes] check: craft 586/599
+[hyperframes] check: craft 587/599
+[hyperframes] check: craft 588/599
+[hyperframes] check: craft 589/599
+[hyperframes] check: craft 590/599
+[hyperframes] check: craft 591/599
+[hyperframes] check: craft 592/599
+[hyperframes] check: craft 593/599
+[hyperframes] check: craft 594/599
+[hyperframes] check: craft 595/599
+[hyperframes] check: craft 596/599
+[hyperframes] check: craft 597/599
+[hyperframes] check: craft 598/599
+[hyperframes] check: craft 599/599
+[hyperframes] check: overlap 1/23
+[hyperframes] check: overlap 2/23
+[hyperframes] check: overlap 3/23
+[hyperframes] check: overlap 4/23
+[hyperframes] check: overlap 5/23
+[hyperframes] check: overlap 6/23
+[hyperframes] check: overlap 7/23
+[hyperframes] check: overlap 8/23
+[hyperframes] check: overlap 9/23
+[hyperframes] check: overlap 10/23
+[hyperframes] check: overlap 11/23
+[hyperframes] check: overlap 12/23
+[hyperframes] check: overlap 13/23
+[hyperframes] check: overlap 14/23
+[hyperframes] check: overlap 15/23
+[hyperframes] check: overlap 16/23
+[hyperframes] check: overlap 17/23
+[hyperframes] check: overlap 18/23
+[hyperframes] check: overlap 19/23
+[hyperframes] check: overlap 20/23
+[hyperframes] check: overlap 21/23
+[hyperframes] check: overlap 22/23
+[hyperframes] check: overlap 23/23
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+[hyperframes] check: still analyzing the samples (0 s in this step)
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ✗ page_error: Cannot read properties of null (reading 'arrive')\x0adeviceFrame (http://127.0.0.1:52950/film/systems/camera.js:411:40)
+    index.html [data-composition-id] t=0s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.083s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.083s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.284s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.284s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.437s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.437s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.589s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.589s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.742s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.742s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.894s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.894s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.047s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.047s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.199s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.199s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.351s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.351s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.504s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.504s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.656s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.656s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.809s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.809s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.961s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.961s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.114s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.114s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.266s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.266s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.418s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.418s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.571s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.571s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.723s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.723s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.876s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.876s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.028s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.028s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.18s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.18s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.333s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.333s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.485s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.485s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.638s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.638s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.79s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.79s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.943s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.943s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.095s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.095s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.247s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.247s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.4s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.4s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.552s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.552s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.705s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.705s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.857s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.857s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.01s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.01s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.162s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.162s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.314s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.314s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.467s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.467s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.619s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.619s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.772s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.772s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.924s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.924s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.076s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.076s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.229s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.229s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.381s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.381s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.534s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.534s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.686s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.686s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.839s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.839s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.991s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.991s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.143s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.143s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.296s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.296s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.448s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.448s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.601s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.601s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.753s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.753s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.906s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.906s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.058s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.058s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.21s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.21s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.363s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.363s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.515s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.515s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.668s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.668s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.82s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.82s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.972s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.972s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.125s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.125s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.277s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.277s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.43s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.43s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.582s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.582s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.735s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.735s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.887s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.887s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.039s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.039s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.192s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.192s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.344s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.344s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.497s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.497s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.649s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.649s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.802s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.802s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.954s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.954s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.106s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.106s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.259s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.259s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.411s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.411s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.564s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.564s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.716s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.716s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.868s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.868s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.021s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.021s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.173s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.173s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.326s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.326s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.478s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.478s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.631s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.631s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.783s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.783s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.935s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.935s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=81.088s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=81.088s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.347s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.347s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.858s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=68.858s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.368s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.368s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.878s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=69.878s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.388s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.388s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.898s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=70.898s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.408s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.408s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.918s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=71.918s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.428s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.428s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.938s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=72.938s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.448s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.448s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.958s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=73.958s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.468s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.468s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.978s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=74.978s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.488s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.488s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.998s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=75.998s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.508s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=76.508s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.018s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.018s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.528s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=77.528s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.039s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.039s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.549s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=78.549s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.059s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.059s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.569s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=79.569s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.079s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.079s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.589s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=80.589s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=81.099s
+  ✗ page_error: Cannot read properties of null (reading 'arrive')
+    index.html [data-composition-id] t=81.099s
+  225 error(s), 0 warning(s), 0 info(s)
+
+Layout
+  ℹ t=81.099s content_overlap #layer-hud-sub > span:nth-of-type(1) inside #layer-hud-line-1 > span:nth-of-type(1) "10,000 agents, 88 hours; unconfirmed, disputed." — Two text blocks overlap and may render unreadable.
+        Fix: Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.
+  0 error(s), 0 warning(s), 1 info(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 29/29 text checks pass WCAG AA
+
+Craft
+  ⚠ line_unread: "2026" (1 word) is on screen 0.32 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.
+    film/layers/hud.html span.line t=1.524s
+  ⚠ line_unread: "Got it." (2 words) is on screen 0.02 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.
+    film/layers/hud.html #layer-hud-note > span:nth-of-type(1) t=7.011s
+  ⚠ line_unread: "AI wins." (2 words) is on screen 0.02 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.
+    film/layers/hud.html #layer-hud-note > span:nth-of-type(1) t=10.06s
+  ⚠ line_unread: "Almost. It's Cat." (3 words) is on screen 0.02 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.
+    film/layers/hud.html #layer-hud-note > span:nth-of-type(1) t=13.108s
+  ⚠ dead_stretch: Nothing on screen changes for 4.73 s (63.10–67.83 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.
+    index.html [data-composition-id] t=63.102s
+  ⚠ dead_stretch: Nothing on screen changes for 4.88 s (68.28–73.16 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.
+    index.html [data-composition-id] t=68.284s
+  ⚠ dead_stretch: Nothing on screen changes for 6.55 s (74.38–80.94 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.
+    index.html [data-composition-id] t=74.381s
+  ⚠ dead_stretch: Nothing on screen changes for 3.25 s (85.05–88.30 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.
+    index.html [data-composition-id] t=85.051s
+  0 error(s), 8 warning(s), 0 info(s)
+
+Audio
+  ◇ 0 errors, 0 warnings
+
+Snapshots
+  ◇ disabled
+
+◇  Check failed
