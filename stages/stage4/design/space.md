@@ -25,8 +25,8 @@ C12 (8), C13 (9), C14 (10).
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6; [`choices.md`](choices.md) · C10,
   C23, C25; [`constraints.md`](constraints.md) · K12, K16; [`rationale.md`](rationale.md) · C10,
-  C23. The set is C23's; its pages were written to it by the record line at the person's order
-  ([`choices.md`](choices.md) · C26).
+  C23, C36. The set is C23's and C36's; its pages were written to it by the record line at the
+  person's order ([`choices.md`](choices.md) · C26, C36).
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a sentence of eleven
   words as a column of word-nodes, the attention a real Transformer gives it drawn between them as
   arcs, and the paper's title on a perspective plane beside the column. The assembly is built from
@@ -34,11 +34,12 @@ C12 (8), C13 (9), C14 (10).
   [`choices.md`](choices.md) · C23). The words are Jay Alammar's sentence from *The Illustrated
   Transformer* (2018): "The animal didn't cross the street because it was too tired."
 - **Geometry.** Eleven node places, one word to a place, 80 px of the station frame apart up the
-  column, each word 64 px and set 28 px right of its node. In the last frames of the lift the arcs
-  close onto the column's centre and the eleven words' ticks press into one 260 px wafer, and that
-  wafer is copied into six — the model's six layers, the first time the film shows a layer as a
-  thing that can be repeated ([`choices.md`](choices.md) · C31;
-  [`../runtime/log.md`](../runtime/log.md) · L17). An arc runs from a query word's node to
+  column, each word 64 px and set 28 px right of its node. The model's six layers stand at the
+  column's foot from the first frame — six 260 × 20 px wafers on the node line's extension, their
+  centres 44 / 39 / 36 / 34 / 34 px apart, the top wafer's centre 340 px under the query's node
+  and 100 px under the last word's, the seams dark until each layer is run; once the sentence has
+  gone back into them they rise 500 px to the head and stand with it on the fifth wafer
+  ([`choices.md`](choices.md) · C34, C36) ([`../runtime/log.md`](../runtime/log.md) · L21). An arc runs from a query word's node to
   a key word's node, bowing left and toward the camera by 0.78 and 0.80 of its span. The arcs are
   the model's, not a stand-in: the last encoder layer of Helsinki-NLP/`opus-mt-en-de` at revision
   `6183067f` — the paper's base shape, six layers, eight heads, `d_model` 512 — on that sentence,
@@ -73,36 +74,38 @@ C12 (8), C13 (9), C14 (10).
 - **Entrance · exit.** Arrives out of the dash: the dust gathers onto the eleven places from the
   window's first frame, each word wiped out of its node behind the gather, the camera swooping
   from ×0.60 onto the hold and the head riding up the column onto the query's node on the arrival
-  pulse ([`choices.md`](choices.md) · C25); leaves as the sentence sinks out of the frame's bottom
-  while the camera lifts, handing off to slot 7 ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
-  Frame 6, joins). The six stand at station-frame y 160 / 116 / 77 / 41 / 7 / −27, the whole stack
-  inside y −37…+170 and x ±130 ([`choices.md`](choices.md) · C34;
-  [`../runtime/log.md`](../runtime/log.md) · L18); s06's stack stays drawn to f620 and leaves by
-  the camera's swing; it is not hidden on purpose.
+  pulse ([`choices.md`](choices.md) · C25); leaves as the words wipe back into their nodes, the
+  line carries the sentence down into the stack, and the stack rises to the head, which hands it
+  to slot 7 as it stands ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6, joins;
+  ([`choices.md`](choices.md) · C36)). At the foot the six stand at station-frame y −340 / −384 / −423 / −459 / −493 /
+  −527; on the head, from since 90 to the window's end, at y 160 / 116 / 77 / 41 / 7 / −27, the
+  whole stack inside y −37…+170 and x ±130 ([`choices.md`](choices.md) · C34); from f608 the stack is slot 7's and this
+  device draws nothing.
 - **Rhymes.** The arcs against slot 9's radial rack streaks: both are the same record seen as
   strokes leaving a centre (stage 1 · Set rhymes). Volume with slots 7 and 10 in this act.
-- **What it affords.** A held frame with a settled push, then a lift: the arcs need a still
-  picture to be read as weights, and the lift turns a column into something the camera passes
-  over. The geometry does not decide the move — that is [`camera.md`](camera.md).
+- **What it affords.** A held frame: the arcs need a still picture to be read as weights, and
+  the stack at the foot needs the frame to stay while it rises to the head. The geometry does
+  not decide the move — that is [`camera.md`](camera.md).
 
 ### Slot 7 · GPT-3, 2020 · designed
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
-  [`choices.md`](choices.md) · C11, C32; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · C11, C32.
+  [`choices.md`](choices.md) · C11, C32, C35, C37; [`constraints.md`](constraints.md) · K12, K16;
+  [`rationale.md`](rationale.md) · C11, C32, C35, C37.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): our own wafer
   stack copied upward into a pillar — six thin plates of the same 260 px wafer, the head
   carrying the six where slot 6 left them, identical wafers falling in beneath. The pillar and
-  the carried stack are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7).
+  the carried stack are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7), and
+  the first six are the same object slot 6 left, not a copy ([`choices.md`](choices.md) · C35).
   C11's borrowed tunnel shell is refused; only the mechanism is kept
   ([`choices.md`](choices.md) · C32). It is the film's only still volume: the camera holds and
   the stack rises past.
-- **Geometry.** Six wafers on one another, each 260 px wide and 20 px thick; the gaps stand
-  44 / 39 / 36 / 34 / 34 px apart and compress to 32 px lower in the stack, pitch 2–2.4× the
-  thickness ([`choices.md`](choices.md) · C34;
-  [`../runtime/log.md`](../runtime/log.md) · L18). The pillar's width is the wafer's width:
-  no plate is ever wider than the wafer. Once past legibility the middle becomes too many to
-  count; the foot is still growing while the top has left the frame.
+- **Geometry.** Six wafers on one another, each 260 px wide and 20 px thick; the inherited gaps
+  stand 44 / 39 / 36 / 34 / 34 px apart and every slice born in this slot takes 32 px, pitch
+  2–2.4× the thickness and then 1.6× ([`choices.md`](choices.md) · C34, C37). The pillar's width is the wafer's
+  width: no plate is ever wider than the wafer. Forty-eight new slices by the window's end;
+  once past legibility the middle becomes too many to count; the foot is still growing while
+  the top has left the frame.
 - **Extent on screen.** From `frames.csv` `obj_*`, the reference's still:
   - f573, 19.100 s, hold: bbox (55, 593)–(298, 851) — 243/480 ≈ 51 % of frame width, band
     69.6 %–100 % of frame height.
@@ -112,12 +115,13 @@ C12 (8), C13 (9), C14 (10).
     reference mass.
   - f614, 20.467 s, and f615, 20.500 s, departure: `obj_n` 0; the mass has left the top,
     only rain and the head remain.
-  - Ours: the pillar's foot runs −88 → −219 px over the window, and the top slice exits near
-    k106 (top y ≈ 339 px out of frame); the six stand at y 160 / 116 / 77 / 41 / 7 / −27 in
-    the station frame, the whole stack inside y −37…+170 and x ±130
-    ([`choices.md`](choices.md) · C34; [`../runtime/log.md`](../runtime/log.md) · L18).
-- **Depth band.** The stack in the mid-lower band; the head on the carried six near their top;
-  void behind; HUD screen band above. No second plane behind the pillar.
+  - Ours: the six stand at y 160 / 116 / 77 / 41 / 7 / −27 in the station frame, the whole
+    stack inside y −37…+170 and x ±130, the head on the fifth. The column rises 1,300 px by the
+    window's end: its crown is out of the frame's top at k105–106 and its foot, at y ≈ −283, is
+    still in the frame and still growing; a slice fades across y 520–820 as it rises
+    ([`choices.md`](choices.md) · C34, C37) ([`../runtime/log.md`](../runtime/log.md) · L21).
+- **Depth band.** The stack in the mid-lower band; the head on the fifth wafer of the carried
+  six; void behind; HUD screen band above, which the column crosses only as it dissolves. No second plane behind the pillar.
 - **Support · ground · void.** Floats on the void; no ground, no plinth, no shadow-catcher.
   The rain falls between the layers, never over a seam (stage 1 · The depth bands).
 - **Light.** The seams are white: `paper #F5F2EC` at full strength, additive over the picture;
@@ -125,13 +129,13 @@ C12 (8), C13 (9), C14 (10).
   ([`choices.md`](choices.md) · C34; [`../runtime/log.md`](../runtime/log.md) · L18). The plates
   themselves are the line family in `wire`; no lit faces
   ([`frame.md`](../../../frame.md) · Palette).
-- **Occlusion.** The head rides the carried stack near its top slice; the born wafers land in
-  beneath it one by one (`head_runs.csv` stretch 8 M runs to f583; stretch 9 P f585–587 at
-  288,100; M f588 at 290,79, offscreen top).
-- **Entrance · exit.** Arrives on slot 6's rise: s07's first frame holds the same six s06's
-  stack left at f607 — same count, same seam brightness, same place on the screen
-  ([`choices.md`](choices.md) · C32; [`../runtime/log.md`](../runtime/log.md) · L18); leaves
-  as the stack exits the top, the empty rain handing to slot 8
+- **Occlusion.** The head stands on the fifth wafer of the carried six while the column rises
+  past it; the born wafers land in beneath, each sooner than the last (`head_runs.csv` stretch
+  8 M runs to f583; stretch 9 P f585–587 at 288,100; M f588 at 290,79, offscreen top).
+- **Entrance · exit.** Arrives carrying slot 6's stack: s07's first frame holds the six s06's
+  last left on the head — the same rows, to the pixel — and the camera travels with the head
+  while the stack holds its place ([`choices.md`](choices.md) · C32, C35) ([`../runtime/log.md`](../runtime/log.md) · L21); leaves as the column takes off out of
+  the top, dissolving under the HUD's band, the empty rain handing to slot 8
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7, joins).
 - **Rhymes.** Volume with the dome before it and the chain after it; the pillar has no earlier
   station to pair with — it is the film's first upward scale (readings § 7).

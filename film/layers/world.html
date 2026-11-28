@@ -84,6 +84,10 @@
         // arrives, facing as the station's frame does: the camera's travel is what brings each into the
         // picture. Each plays its verb from the arrival pulse, and is knocked on it (stage2/C34).
         const KNOCK = { px: 22, turn: (5 * Math.PI) / 180, frames: 10 };
+        // A carried device is the one the window before left on the head: it is mounted on the head's
+        // live frame every instant, so through the approach it holds its place on the film while the
+        // world streams past, and at the arrival pulse the live frame is the station's own (stage4, slot 7).
+        const CARRIED = new Set(["s07"]);
         const materials = makeMaterials(THREE);
         const devices = [
           ["s02", makePerceptron],
@@ -231,15 +235,12 @@
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
             play(since);
-            // Anchor (stage4/T3 head-carry): through the dash before s07's arrival pulse the head
-            // carries the inherited six-slice stack for real — the object's origin sits on the live
-            // head world position, park subtracted in the device's own frame (same formula as the
-            // station mount, line 121). At the arrival pulse (f624) it hands back to the station
-            // rest; the park already holds the f607→f624 residual at 0, so the handoff has no
-            // positional jump. The previous station's device is not anchored here: it stays parked
-            // and the camera throws it out of frame.
-            if (node.id === "s07" && frame < node.change.arrive) {
-              object.position.copy(headWorld).sub(park.clone().applyQuaternion(object.quaternion));
+            if (CARRIED.has(node.id)) {
+              const live = rig.stationFrameAt(t);
+              object.quaternion.setFromRotationMatrix(live.basis);
+              object.position
+                .copy(live.origin)
+                .sub(park.clone().applyQuaternion(object.quaternion));
             }
             // A device whose own entrance precedes the clock's arrival pulse carries its knock with it:
             // it declares the lead and the span, so the pulse rides its entrance and is spent by its

@@ -266,7 +266,6 @@
       "slot": 6,
       "name": "Transformer",
       "camera": {
-        "push": 1.02,
         "aim": {
           "x": -88,
           "y": 235
@@ -277,22 +276,7 @@
           "from": 0.6,
           "to": 1,
           "rise": 420
-        },
-        "beats": [
-          {
-            "name": "push",
-            "f0": 512,
-            "f1": 560,
-            "zoom": 1.02
-          },
-          {
-            "name": "rise",
-            "f0": 560,
-            "f1": 596,
-            "boom": 1.2,
-            "up": 1.65
-          }
-        ]
+        }
       },
       "date": "2017",
       "dateTo": null,
@@ -318,7 +302,27 @@
     {
       "slot": 7,
       "name": "GPT-3",
-      "camera": null,
+      "camera": {
+        "aim": {
+          "x": -88,
+          "y": 235
+        },
+        "arrive": {
+          "f0": 608,
+          "f1": 624,
+          "from": 1,
+          "to": 1,
+          "rise": 0
+        },
+        "beats": [
+          {
+            "name": "push",
+            "f0": 640,
+            "f1": 712,
+            "zoom": 1.1
+          }
+        ]
+      },
       "date": "2020",
       "dateTo": null,
       "dateAt": null,

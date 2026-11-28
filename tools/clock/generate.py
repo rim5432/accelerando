@@ -300,7 +300,9 @@ def table() -> dict:
                 f"slot {node['slot']}: its arrival f{arr['f0']}–f{arr['f1']} "
                 f"is outside f{node['f0']}–f{node['f1']}"
             )
-        if arr and not (0 < arr["from"] < arr["to"] and "rise" in arr):
+        # The magnification may hold (`from` = `to`): a node that carries the window before's device
+        # onto its station travels with the head and changes nothing (stage4, slot 7).
+        if arr and not (0 < arr["from"] <= arr["to"] and "rise" in arr):
             raise SystemExit(f"slot {node['slot']}: its arrival entry is incomplete: {arr}")
         for beat in (node.get("camera") or {}).get("beats", []):
             if not node["f0"] <= beat["f0"] < beat["f1"] <= node["f1"]:

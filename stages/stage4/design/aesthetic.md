@@ -101,16 +101,20 @@ no recurrence, k48–64. The arcs and their weights are the model's, not the pro
 beam draws stays on the object in the 3D scene ([`constraints.md`](constraints.md) · K7). The
 entrance is the sentence condensing: dust gathers onto the eleven places from the window's first
 frame, each word wiped out of its node behind the gather, and the head rides up the column and
-strikes the query's node on the arrival pulse ([`choices.md`](choices.md) · C25). The slot leaves as
-the sentence sinks out of frame.
+strikes the query's node on the arrival pulse ([`choices.md`](choices.md) · C25). Through the read
+the six layers at the column's foot are run — a seam lights as each is passed, a shade more light
+on every word, the top layer's `ember` with the answer — and once more, in one wave, when every
+word asks. The slot leaves as the words wipe back into their nodes, the sentence runs down the
+line into the stack, and the stack rises to the head
+([`choices.md`](choices.md) · C36).
 
 **The camera language.** The states, the anchors and the measured probe row for this slot are
 [`camera.md`](camera.md) · Slot 6; our window and settled push are the ledger's row in
 [`evidence.md`](evidence.md). What the move makes visible here: a swoop onto the hold, so the
-sentence arrives and settles in one gesture; a held frame with the settled push, because arc
-thickness is only read when nothing moves; then a lift, the sentence sinking under the camera. The
-arrival is the slot's own, not the film's ×2.2 crash — a debt with a payer
-([`choices.md`](choices.md) · C28).
+sentence arrives and settles in one gesture; then a frame that holds to the end, because arc
+thickness is only read when nothing moves and because the stack has to end on the head. The
+arrival is the slot's own, not the film's ×2.2 crash
+([`choices.md`](choices.md) · C28, C36).
 
 **The sound.** Arrival on the arrival pulse: a bed accent plus a transient (event map · arrival).
 Departure on the leave: a transient (event map · departure). The decode event is not mapped to this
@@ -128,7 +132,7 @@ which are felt and not read.
 |---|---|---|---|
 | Copy | "The attention architecture — the common foundation of today's models." | "No recurrence; words related by attention alone." | [`script.md`](../../../reference/06_script/script.md) § 5; [`timing.js`](../../../film/timing.js) · s06; `stage1/C13` |
 | Device | White lattice dome; dashed arc outline; shell weaves in; title below the dome | A sentence of eleven words and the attention `opus-mt-en-de` actually gives it, drawn as arcs as thick as the weight (C23); dust condenses into the nodes and the head strikes the query's (C25) | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`space.md`](space.md) · Slot 6; `STORYBOARD.md` Frame 6 |
-| Camera | Rise eases out to a near-hold, then rises past the dome to above it | The swoop onto the hold through the dash, the settled push ×1.07, then the lift; no ×2.2 crash (C28) | [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
+| Camera | Rise eases out to a near-hold, then rises past the dome to above it | The swoop onto the hold through the dash, then a frame that holds to the end; no ×2.2 crash (C28, C36) | [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
 | Material · colour | White lattice on dark | `wire` strokes and type; `beam-pink` beam; `ember` head and the query's long-range link; no second red | [`frame.md`](../../../frame.md) · Palette |
 | Type | Paper title in an italic serif, small | One Latin-subset grotesque, three sizes; the words at 64 px in `wire` | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6; [`frame.md`](../../../frame.md) · Type; `stage2/C24` |
 
@@ -148,8 +152,8 @@ odometer walked 2018 → 2022 in five ticks
 ([`script.md`](../../../reference/06_script/script.md) § 6;
 [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7).
 
-**The imagery.** A pillar of six copied wafers, the head carrying the stack across
-the dash, rain between the layers throughout
+**The imagery.** A pillar of copied wafers grown from the six the head carries in its place
+while the world streams past, rain between the layers throughout
 ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7; scenes node 7).
 The plates are the line family in `wire`; their seams are white `paper`, and the
 `ember` sits on the head wafer's seam alone.
@@ -162,18 +166,20 @@ read off the object. The station's geometry, band and extent are
 body or face at the top, and the four-year walk.
 
 **The animation language.** The verb is *scale*. The pillar grows upward past the head
-carrying the six; identical wafers pitch in beneath; the rain streams through the
-gaps (Frame 7). The change steps
+carrying the six; identical wafers fall in beneath, each sooner than the last, until the seams
+are too many to count; the rain streams through the gaps (Frame 7;
+[`choices.md`](choices.md) · C37). The change steps
 ([`timing.js`](../../../film/timing.js) · s07): the clear, the clear end, the
-decode, the arrival, the focus end. The slot arrives on Transformer's rise
-and leaves as the stack exits the top (Frame 7).
+decode, the arrival, the focus end. The slot arrives carrying Transformer's stack and leaves
+as the column takes off out of the top, dissolving under the HUD (Frame 7;
+[`choices.md`](choices.md) · C35, C37).
 
-**The camera language.** The held camera and the pillar's own rise are chosen in
+**The camera language.** The carry, the held camera and the pillar's own rise are chosen in
 [`camera.md`](camera.md) · Slot 7; the reference's still reading and the capture's
-ambiguity are the ledger's row in [`evidence.md`](evidence.md). What the hold
-makes visible: a stack you cannot see the top of, rising past a fixed frame.
-Any camera travel a later probe finds is written in the camera page before the
-node is built (`stage3/K11`).
+ambiguity are the ledger's row in [`evidence.md`](evidence.md). What the move makes
+visible: a stack that is one object because it never moves on the film while the world streams
+past it, then a column you cannot see the top of, rising past a frame that only tightens
+([`choices.md`](choices.md) · C35, C37).
 
 **The sound.** Arrival on the arrival pulse: bed accent plus transient. Departure on the
 leave: transient. No decode event maps to this slot. The rain carries no separate event;
@@ -191,7 +197,7 @@ output on screen.
 | Copy | "175 billion parameters: bigger models, stronger abilities." | "175B parameters; few-shot skill arrives with scale." | [`script.md`](../../../reference/06_script/script.md) § 6; [`timing.js`](../../../film/timing.js) · s07; `stage1/C14` |
 | Date | Odometer walks 2018 → 2022, five ticks | Holds 2020; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; [`timing.js`](../../../film/timing.js) · s07 (`dateTo` null) |
 | Device | Hollow column of fine vertical lines, open ring crown, head inside, rain overlay | Six copied wafers in one carried stack; white seams, the `ember` on the head wafer alone; rain between the layers | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; Frame 7; `stage1/C14`; [`space.md`](space.md) · Slot 7 |
-| Camera | Still by the star dots; ride ambiguous from the capture | Held camera; the stack rises past, the camera does not climb | [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
+| Camera | Still by the star dots; ride ambiguous from the capture | The camera travels with the head through the approach, the stack still on the film; then a held frame with a push to ×1.10 (C35, C37) | [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | Type | Title and subtitle in grey, low contrast | HUD type holds the design's contrast (`paper`/`smoke` on `void`) | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 7; [`frame.md`](../../../frame.md) · Palette |
 
 Borrowed: the climbing head and the rain. Changed: the

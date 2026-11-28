@@ -59,9 +59,9 @@ range that does not produce it.
 ## What the capture cannot settle
 
 - **Slot 7.** The fit fails over f561–615 (ok 0/55); the star dots under 22 px/s cannot
-  separate a camera ride from the pillar's own rise. Our side holds the camera and lets the
-  stack rise; the hand-off across the dash is measured frame-level, not argued (the anchor
-  row above), and the ambiguity is recorded here, not resolved by adding travel.
+  separate a camera ride from the pillar's own rise. Our side carries the stack with the head,
+  then holds the camera and lets the column rise; the hand-off is measured frame-level, not
+  argued ([`../runtime/log.md`](../runtime/log.md) · L21), and the ambiguity is recorded here, not resolved by adding travel.
 - **Slot 9.** The locked-hold fit clears 10 of 118 frames. The note's own compounded ×316
   `[note]` does not reproduce over `reference/03_motion/camera.csv` f765–882 (product ×1.589;
   the mean-rate compound does not reproduce under the row's passing-frames convention). The

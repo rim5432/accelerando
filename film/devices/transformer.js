@@ -12,13 +12,13 @@
 // node's one `ember`. A word's attention to itself is no arc: it shows as the word's brightness. A value
 // leaves its key on a pulse and lands on the next. Every state is a function of the instant.
 //
-// The tail: in the last frames of the lift the arcs gather toward the column's core and the eleven word
-// ticks press into one thin wafer — about the sentence column's width, with no thickness to read. The
-// wafer then replicates into six identical slices: the model's six layers, same outline, only the gap
-// between layers. The `it → animal` ember stays on the head slice alone; the five copies carry the
-// bright white seam, the model's one accent kept on the held wafer. The stack is still drawn through
-// the next slot's opening — the camera dash carries it off, the device does not fade it out early.
-// The attention part itself is unchanged through the hold.
+// The stack is the machine. The model's six layers stand at the sentence's foot from the first frame,
+// their seams dark. As the query asks and is answered, the layers are passed once, bottom to top: a
+// seam lights as its layer is run, the line up the sentence's spine carries each to the words, and the
+// top layer's ember lights with the answer. When every word asks, the six run again in one wave. Then
+// the sentence goes back down its line into the stack, and the stack steps up to the head — the head
+// on the fifth wafer — where slot 7 takes it as it is and copies it into a column (devices/column.js
+// starts from these six: same slots, same pitch, same seams). The attention part is C23's and C25's.
 import { CHANGE, FILM } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
@@ -41,34 +41,33 @@ const ALL_ANSWER = [52, 64]; // the whole sentence resolves, and values run ever
 const RING_FOR = 8;
 const FAR = 3; // steps from the query a word must be for its link to read as long-range
 
-// The tail's beats, `since` frames (window k = since + 16): the column presses into one wafer over
-// PRESS, the wafer replicates into the six-layer stack over COPY, and the whole stack rides out on
-// EXIT. The attention read is untouched before PRESS[0].
-const PRESS = [90, 92]; // k106–k108: sentence column → one wafer
-const COPY = [92, 95]; // k108–k111: wafer → the six-slice stack
-// The stack stays drawn through the next slot's opening: f608 = since 96, f620 = since 108. It is the
-// camera dash that carries it off; the device keeps the stack lit and mounted, and only rides it down
-// after f620. Nothing hides the stack at the slot's own f1.
-const EXIT = [108, 112]; // k124–k128: the stack's ride out, after the s07 opening
+// The stack's beats, `since` frames (window k = since + 16). LAYER is when each layer is run while the
+// query asks, the bottom layer first; WAVE is the second pass, when every word asks. RETURN wipes the
+// words back into their nodes, INTO carries the sentence down the line into the stack, RAISE lifts the
+// stack from the foot to the head, and from HANDS on the stack is slot 7's: f608 is since 96.
+const LAYER = [1, 3.6, 6.2, 8.8, 11.4, 14];
+const WAVE = [48, 54];
+const RETURN = [66, 72];
+const INTO = [70, 78];
+const RAISE = [76, 90];
+const HANDS = 96;
 
-// The wafer: one thin plate the sentence column condenses into. Every later slice is a copy of this
-// same wafer — one outline, one ember seam, only the gap between layers.
+// The wafer: one thin plate, the model's layer. Slot 7 copies it unchanged — one outline, the `ember`
+// seam on the top wafer alone, the others `paper` — and reads the same two places.
 const WAFER_W = 260; // the wafer's fixed width; slot 7 repeats this exact width
 const WAFER_H = 20; // thin: the plate reads almost no height
 const WAFER_T = 3; // near-zero thickness; it must not read as a block or a wall
-const WAFER_X = 120; // wafer centre x, station px
-const WAFER_Y = 160; // wafer centre y: the column's vertical midpoint
-const SEAM_W = WAFER_W - 24; // the ember seam's run on the face
+const STACK_FOOT = -340; // the top wafer's centre while the sentence stands: the stack at the column's foot
+const STACK_DOCK = 160; // once the stack has risen to the head: the head on the fifth wafer, slot 7's first frame
+const SEAM_W = WAFER_W - 24; // the seam's run on the face
 const SEAM_H = 5; // held at five px, the accent's own width
 
-// The six slices' gaps, the same stack language slot 7 inherits: 44 to start, then 39 / 36 / 34 / 34
-// down (wafer height ~20, so a pitch is 2–2.4× the plate, not three widths). Slice 0 is the wafer
-// itself; the rest hang below it.
+// The six slices' gaps, the same stack language slot 7 takes over: 44 to start, then 39 / 36 / 34 / 34
+// down (wafer height ~20, so a pitch is 2–2.4× the plate, not three widths). Slice 0 is the top wafer;
+// the rest hang below it.
 const SLICE_COUNT = 6;
 const GAPS = [44, 39, 36, 34, 34];
 const sliceOffset = (j) => -GAPS.slice(0, j).reduce((a, g) => a + g, 0);
-const COPY_STAGGER = 0.3; // frames between each copy dropping in
-const COPY_EASE = 0.6; // frames a copy takes to slide to its layer slot
 
 // The condensation: the dust is still until the window opens, gathers from its first frame, and a node
 // lands LAND_EVERY frames after the node above it, so the sentence fills from its first word down and is
@@ -392,23 +391,26 @@ export function makeTransformer(THREE, materials = {}) {
   const arcUnder = arcPass(3.4, 0.1, THREE.AdditiveBlending, 1);
   const arcLine = arcPass(1, 1, THREE.NormalBlending, 2);
 
-  // The sentence's own order: a line through the nodes, drawn down behind the landing dust.
+  // The sentence's own order: a line through the nodes and on down into the stack, drawn down behind
+  // the landing dust. A layer's pass is a bright run up this line from the stack to the first word, and
+  // the leave a run the other way; both are vertex colours, rewritten each frame.
   const CHAIN = 81;
+  const CHAIN_FOOT = STACK_FOOT - 10;
+  const chainY = Array.from({ length: CHAIN }, (_, i) => mix(yAt(0), CHAIN_FOOT, i / (CHAIN - 1)));
+  const chainGlow = new Float32Array(CHAIN * 3);
   const chain = new THREE.Line(
-    new THREE.BufferGeometry().setAttribute(
-      "position",
-      new THREE.Float32BufferAttribute(
-        Array.from({ length: CHAIN }, (_, i) => [
-          0,
-          mix(yAt(0), yAt(words.length - 1), i / (CHAIN - 1)),
-          0,
-        ])
-          .flat()
-          .map(px),
-        3,
-      ),
-    ),
-    new THREE.LineBasicMaterial({ color: PALETTE.wire, transparent: true, opacity: 0.26 }),
+    new THREE.BufferGeometry()
+      .setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(chainY.map((y) => [0, px(y), 0]).flat(), 3),
+      )
+      .setAttribute("color", new THREE.BufferAttribute(chainGlow, 3)),
+    new THREE.LineBasicMaterial({
+      color: PALETTE.wire,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.26,
+    }),
   );
   chain.frustumCulled = false;
   chain.renderOrder = 0;
@@ -487,9 +489,9 @@ export function makeTransformer(THREE, materials = {}) {
     return mesh;
   });
 
-  // The six-slice stack: slice 0 is the wafer the column presses into; slices 1–5 are identical
-  // copies of it — same outline, same white seam; only the head slice keeps the ember seam. No opaque
-  // face: the device reads as bright wire on black, the seam the one light on the plate.
+  // The six layers: slice 0 is the top wafer, the one the ember seam is kept on; the five under it are
+  // identical — same outline, same paper seam. No opaque face: the device reads as bright wire on black,
+  // the seam the one light on the plate. A slice's slot is its centre below the top wafer's.
   const waferGroup = new THREE.Group();
   assembly.add(waferGroup);
   const waferGeo = new THREE.BoxGeometry(px(WAFER_W), px(WAFER_H), px(WAFER_T));
@@ -516,7 +518,7 @@ export function makeTransformer(THREE, materials = {}) {
     group.add(edge, seam);
     group.visible = false;
     waferGroup.add(group);
-    slices.push({ group, edgeMat, seamMat, isHead, slotY: WAFER_Y + sliceOffset(j) });
+    slices.push({ group, edgeMat, seamMat, isHead, slotY: sliceOffset(j) });
   }
 
   const values = arcs.filter((a) => a.w >= 0.25);
@@ -596,25 +598,54 @@ export function makeTransformer(THREE, materials = {}) {
   const bloomAt = (i) =>
     i === HERO.k ? ANSWER[0] : i === query ? VALUE_LEAVE + VALUE : ALL_ASK[0];
   const landed = (i) => LAND_FROM + LAND_EVERY * i;
+  const backAt = (i) => RETURN[0] + ((RETURN[1] - RETURN[0] - 2) * i) / (words.length - 1);
+  // A run along the spine between two heights over a beat: where the bright point is, or off the line.
+  const run = (s, from, to, t0, t1) =>
+    s < t0 || s > t1 ? -1e4 : mix(from, to, (s - t0) / (t1 - t0));
+  // Every pass the stack makes, bottom to top: the query's read, then the wave.
+  const passes = [
+    ...LAYER.map((at) => [at + 1.5, at + 6.5]),
+    ...LAYER.map((_, j) => {
+      const at = WAVE[0] + ((WAVE[1] - WAVE[0]) * j) / (LAYER.length - 1);
+      return [at, at + 3];
+    }),
+  ];
+  const ticks = [...LAYER, ...passes.slice(LAYER.length).map(([at]) => at)];
 
   // `since` is the frames after the arrival pulse; every state is a function of it alone.
   function play(since) {
     const s = since;
+    if (s >= HANDS) {
+      object.visible = false;
+      return;
+    }
+    object.visible = true;
     object.updateMatrixWorld();
 
-    // The tail: press the column into the wafer, replicate the stack, then ride the stack out.
-    const press = within(between(s, PRESS));
-    const copy = within(between(s, COPY));
-    const leave = within(between(s, EXIT));
-    const fade = 1 - leave;
-    assembly.position.y = px(-1100 * leave);
+    // The tail: the sentence goes back into the stack, and the stack steps up to the head.
+    const back = ramp(s, RETURN);
+    const step = within(between(s, RAISE));
+    const top = mix(STACK_FOOT, STACK_DOCK, step);
     for (const mesh of [arcUnder, arcLine, flat.mesh, motes.mesh, lit.mesh])
-      mesh.material.uniforms.fade.value = fade;
-    chain.material.opacity = 0.26 * fade * (1 - press);
+      mesh.material.uniforms.fade.value = 1 - back;
+    chain.material.opacity =
+      (0.26 + 0.6 * bump(s, INTO[0], INTO[1] - INTO[0])) * (1 - ramp(s, [RAISE[0], RAISE[0] + 6]));
     chain.geometry.setDrawRange(
       0,
-      2 + (CHAIN - 2) * clamp((s - LAND_FROM) / (LAND_EVERY * (words.length - 1))),
+      Math.max(2, Math.round(2 + (CHAIN - 2) * clamp((s - LAND_FROM) / 8))),
     );
+    chainY.forEach((y, i) => {
+      const runs = [
+        ...passes.map(([t0, t1]) => run(s, CHAIN_FOOT, yAt(0), t0, t1)),
+        run(s, yAt(0), CHAIN_FOOT, INTO[0], INTO[1]),
+      ];
+      const glow = runs.reduce((g, p) => g + Math.exp(-(((y - p) / 55) ** 2)), 0);
+      chainGlow.set(
+        [1, 1, 1].map((c) => c * (1 + Math.min(2.4, 1.9 * glow))),
+        i * 3,
+      );
+    });
+    chain.geometry.attributes.color.needsUpdate = true;
 
     // The dust: each particle bows to one side of its path and is sunk into its node, a bright head on the
     // line it has swept. The passers are fixed in the air before the sentence and read only while the
@@ -629,28 +660,19 @@ export function makeTransformer(THREE, materials = {}) {
         mix(m.from[1], yAt(m.i), u),
         mix(m.from[2], 0, u),
       ];
-      const alpha = m.alpha * (1 - clamp(gone / 2)) * fade * (1 - press);
+      const alpha = m.alpha * (1 - clamp(gone / 2));
       put(motes, 2 * i, at, m.size * 0.7, alpha * 0.55, MOTE, DISC);
       put(motes, 2 * i + 1, at, m.size, alpha, PAPER, DISC);
     });
     const travelling = s < 0 ? -s / CHANGE.arrive : 0;
     passers.forEach((m, i) => {
       if (travelling > 0)
-        put(
-          motes,
-          dust.length * 2 + i,
-          m.at,
-          m.size,
-          m.alpha * travelling * fade * (1 - press),
-          MOTE,
-          DISC,
-        );
+        put(motes, dust.length * 2 + i, m.at, m.size, m.alpha * travelling, MOTE, DISC);
     });
     motes.sync();
 
     // The query's arcs go out to every word at once and thin to what the model weights; every other
-    // word asks the same question in one frame and resolves the same way. As the press gathers, every
-    // arc falls away but the ember binding, which hands its line over to the slab's seam.
+    // word asks the same question in one frame and resolves the same way. All of them go with the words.
     const ask = ramp(s, ASK);
     const answer = ramp(s, ANSWER);
     const allAsk = ramp(s, ALL_ASK);
@@ -659,10 +681,9 @@ export function makeTransformer(THREE, materials = {}) {
       const own = a.q === query;
       arcStyle.set(a.index, {
         alpha:
-          mix(own ? 0.45 * ask : 0.2 * allAsk, alphaOf(a.w), own ? answer : allAnswer) *
-          (1 - press),
-        paper: paperOf(a.w) * (own ? answer : allAnswer) * (1 - press),
-        ember: a === HERO ? answer * (1 - press) : 0,
+          mix(own ? 0.45 * ask : 0.2 * allAsk, alphaOf(a.w), own ? answer : allAnswer) * (1 - back),
+        paper: paperOf(a.w) * (own ? answer : allAnswer) * (1 - back),
+        ember: a === HERO ? answer * (1 - back) : 0,
         reveal: own ? ask : allAsk,
         width: own ? mix(1.6, widthOf(a), answer) : mix(1.2, widthOf(a), allAnswer),
       });
@@ -671,42 +692,44 @@ export function makeTransformer(THREE, materials = {}) {
 
     // Words: wiped out of their nodes as the dust fills them, solid ink, `smoke` at rest and `paper`
     // once lit — the query as it asks, its key as the weight lands, all of them once the sentence has
-    // resolved. In the press the glyphs slide onto the slab's place and fade out as the plate forms.
+    // resolved, and every one a shade brighter as each layer is run. On the leave each wipes back into
+    // its node, the first word first, and the line takes them down into the stack.
     const allLit = ramp(s, ALL_ANSWER);
+    const tick = 0.35 * ticks.reduce((g, at) => g + bump(s, at + 1.5, 5), 0);
     wordPlanes.forEach((plane, i) => {
       const born = landed(i);
-      let lit = 0.5 * bump(s, born, 4) + 0.45 * bump(s, ASK[1], 6) + allLit;
+      let lit = 0.5 * bump(s, born, 4) + 0.45 * bump(s, ASK[1], 6) + allLit + tick;
       let scale = 1;
       if (i === query) {
-        lit = ramp(s, [ASK[0], ASK[0] + 4]);
+        lit = ramp(s, [ASK[0], ASK[0] + 4]) + tick;
         scale = 1 + 0.12 * bump(s, VALUE_LEAVE + VALUE, RING_FOR);
       } else if (i === HERO.k) {
-        lit = answer;
+        lit = answer + tick;
       }
       const { color, opacity, reveal } = plane.material.uniforms;
       color.value.copy(rest).lerp(inks.paper.value, Math.min(1, lit));
-      opacity.value = fade * (1 - press);
-      reveal.value = mix(-0.05, 1.05, ramp(s, [born, born + 3]));
-      plane.scale.set(scale, scale, 1);
-      plane.position.set(
-        px(mix(TEXT_X + plane.userData.inkW / 2, WAFER_X, press)),
-        px(mix(yAt(i), WAFER_Y, press)),
-        0,
+      opacity.value = 1;
+      reveal.value = mix(
+        mix(-0.05, 1.05, ramp(s, [born, born + 3])),
+        -0.05,
+        ramp(s, [backAt(i), backAt(i) + 2]),
       );
+      plane.scale.set(scale, scale, 1);
+      plane.position.set(px(TEXT_X + plane.userData.inkW / 2), px(yAt(i)), 0);
     });
 
-    // Nodes and bloom rings: through the press the ticks gather onto the slab's centre line.
+    // Nodes and bloom rings; a node goes with its word.
     flat.clear();
     words.forEach((_, i) => {
       const born = landed(i);
       const fills = ramp(s, [born, born + 2]);
-      const nodeY = mix(yAt(i), WAFER_Y, press);
+      const stays = 1 - ramp(s, [backAt(i), backAt(i) + 2]);
       put(
         flat,
         i,
-        [0, nodeY, 0],
+        [0, yAt(i), 0],
         i === query ? 7 : 5,
-        ((i === query ? 0.95 : 0.7) + 0.5 * bump(s, born, 5)) * fills * fade * (1 - press),
+        ((i === query ? 0.95 : 0.7) + 0.5 * bump(s, born, 5)) * fills * stays,
         i === query || allLit > 0 ? PAPER : WIRE,
         NODE,
       );
@@ -714,9 +737,9 @@ export function makeTransformer(THREE, materials = {}) {
       put(
         flat,
         words.length + i,
-        [-26, nodeY, 0],
+        [-26, yAt(i), 0],
         mix(14, i === query ? 110 : 96, within(age)),
-        age > 0 && age < 1 ? (1 - within(age)) * fade * (1 - press) : 0,
+        age > 0 && age < 1 ? (1 - within(age)) * (1 - back) : 0,
         i === query ? EMBER : PAPER,
         RING,
       );
@@ -738,23 +761,25 @@ export function makeTransformer(THREE, materials = {}) {
         i,
         cubic(PATHS[a.index], 1 - u),
         10 + 14 * clamp(a.w / 1.2),
-        edge * fade * (1 - press),
+        edge * (1 - back),
         inkOf(a),
         DISC,
       );
     });
     lit.sync();
 
-    // The stack: the wafer shows at the column's centre on the press; each copy slides out to its
-    // layer slot on the copy beat, its own seam ramping with it. The whole stack rides out on leave.
+    // The stack: the six layers at the sentence's foot from the first frame, their seams dark. A layer's
+    // seam lights as the layer is run and stays lit; in the wave every outline brightens with it. The
+    // sentence's arrival down the line is a flash, and the stack then steps up to the head.
+    const takes = bump(s, INTO[1] - 1, 8);
     slices.forEach((slice, j) => {
-      const start = COPY[0] + COPY_STAGGER * j;
-      const uj = within((s - start) / COPY_EASE);
-      const born = j === 0 ? press : Math.max(press, copy * uj);
-      slice.group.visible = born > 0.01 || leave > 0.01;
-      slice.group.position.y = px(mix(WAFER_Y, slice.slotY, uj));
-      slice.edgeMat.opacity = 0.55 * born * fade;
-      slice.seamMat.opacity = (slice.isHead ? 0.9 : 1.0) * born * fade;
+      const litAt = ramp(s, [LAYER[5 - j], LAYER[5 - j] + 3]);
+      const wave = bump(s, WAVE[0] + ((WAVE[1] - WAVE[0]) * (5 - j)) / (LAYER.length - 1), 5);
+      slice.group.visible = true;
+      slice.group.position.y = px(top + slice.slotY);
+      slice.edgeMat.opacity = Math.min(1, 0.55 + 0.3 * wave + 0.45 * takes);
+      slice.seamMat.opacity =
+        (slice.isHead ? 0.9 : 1.0) * Math.min(1, litAt + 0.1 * wave + 0.1 * takes);
     });
   }
 

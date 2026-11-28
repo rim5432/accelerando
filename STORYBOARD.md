@@ -155,14 +155,14 @@ because a board seen from above is a map, not a game.
 ## Frame 6 — Transformer
 
 - status: outline
-- scene: A sentence of eleven words, and the attention a real Transformer gives it, drawn as arcs
+- scene: A sentence of eleven words, the attention a real Transformer gives it drawn as arcs, and the model's six layers as a wafer stack at the column's foot
 - window: 496–608 (112 f, 3.733 s) · 16.533–20.267 s
 - mark: changed
 - claim: 2017 · "Transformer" · "No recurrence; words related by attention alone."
-- device: eleven word-nodes in a column, the query's arcs drawn as thick as the model's own weight, values running along them
+- device: eleven word-nodes in a column, the query's arcs drawn as thick as the model's own weight, values running along them; six wafers at the column's foot, a seam lighting as each layer is run
 - verb: attend
-- camera: arrive f496–512 from ×0.60 to ×1.00, aim 420 px higher, ease-out; push f512–560 ×1.02; rise f560–596 up 1.65 u boom 1.2 u; aim x -88, y 235; stand push to ×1.02
-- joins: arrives as Frame 5's board drops below, the dust gathering onto the nodes; leaves as the sentence sinks out of frame
+- camera: arrive f496–512 from ×0.60 to ×1.00, aim 420 px higher, ease-out; the frame stays to the end; aim x -88, y 235
+- joins: arrives as Frame 5's board drops below, the dust gathering onto the nodes; leaves as the sentence goes back down its line into the stack and the stack steps up to the head
 - source: Vaswani et al., arXiv:1706.03762, 12 Jun 2017 · https://arxiv.org/abs/1706.03762 · weights: Helsinki-NLP/opus-mt-en-de rev 6183067f
 
 The one sentence is the paper's own: attention replaces recurrence. In the world the words are
@@ -174,14 +174,14 @@ the heads summed into one arc, nothing drawn below a quarter of a query's weight
 ## Frame 7 — GPT-3
 
 - status: outline
-- scene: The six-wafer stack the head carries across the dash, rain between the layers
+- scene: The stack Frame 6 left on the head, carried in its place, then copied upward into a column, rain between the layers
 - window: 608–720 (112 f, 3.733 s) · 20.267–24.000 s
 - mark: changed
 - claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
-- device: six copied wafers stacked on the head, seams 44 / 39 / 36 / 34 / 34 px apart and compressing to 32, white `paper` seams with the `ember` on the head wafer alone, the pillar no wider than the 260 px wafer
+- device: the six inherited wafers with the head on the fifth, seams 44 / 39 / 36 / 34 / 34 px apart, new wafers falling in beneath at 32 px, faster and faster, the white `paper` seams with the `ember` on the top wafer alone, the column no wider than the 260 px wafer
 - verb: scale
-- camera: the station's own stand; the head carries the six and the wafers pitch in beneath, all inside the device's own motion
-- joins: arrives on Transformer's rise, leaves as the stack exits the top
+- camera: arrive f608–624 from ×1.00 to ×1.00, aim 0 px higher, the camera travelling with the head; push f640–712 ×1.10; aim x -88, y 235
+- joins: arrives carrying Frame 6's stack where it stood, leaves as the column takes off out of the top
 - source: Brown et al., arXiv:2005.14165, 28 May 2020 · https://arxiv.org/abs/2005.14165
 
 The reference walked 2018 to 2022 through one shaft. One model and one number say the same thing

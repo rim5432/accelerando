@@ -1,58 +1,76 @@
-// Slot 7 · GPT-3 — the model's own structure copied, slice on slice (stage4/T3.1–T3.3). The head
-// holds the inherited six-slice stack and climbs one notch at a time; underneath, the same wafer
-// keeps dropping in — this is our structure copied into a column, only the head-climbs / column-
-// grows-along mechanism. Authored in the station's frame (systems/camera.js): x across the picture,
-// y up it, z toward the camera, the origin at the head's park; a length is in pixels of the film at
-// the station's depth.
+// Slot 7 · GPT-3 — the model's own structure copied, slice on slice (stage4/T3.1–T3.3). Authored in the
+// station's frame (systems/camera.js): x across the picture, y up it, z toward the camera, the origin
+// at the head's park; a length is in pixels of the film at the station's depth.
 //
-// Its verb is *scale*. The first new slice drops slowly; from the third the cadence accelerates, the
-// pitches compress, and the mid-stack becomes too many slices to count. Each gap seam lights as its
-// slice lands — one added parameter per seam. The head keeps climbing, the base keeps growing
-// downward, and the crown exits the top before the window ends. The rain falls only between layers: a
-// streak stays in its own gap and never crosses a lit seam. There is no tunnel shell — no cylinder
-// wall, no crown ring. No opaque face: bright wire on black, the seams the only light on the plates.
+// The first six slices are slot 6's, the six its last frame left with the head on the fifth — same
+// slots, same pitch, the `ember` seam on the top wafer alone — and they are carried: the world layer
+// mounts this device on the head's live frame, so through the approach the stack holds its place on
+// the film while the world streams past it.
+//
+// Its verb is *scale*. The first new slice drops slowly and each next one sooner: the cadence closes
+// on a square root — two new slices by k32, twelve by k64, forty-eight by the window's end, one a
+// frame at the last. The foot grows down all the while. The column rises on a power of the time, never
+// a pitch in a frame (a crisp hold cannot blur a faster slide, and the seams would read as going the
+// other way), so the top passes out of the frame near k105 while the foot is still in it; what rises
+// under the HUD's band dissolves as it goes. Each new gap seam lights as its slice lands — one added
+// parameter per seam. The rain falls only between layers: a streak stays in its own gap and never
+// crosses a lit seam. No opaque face: bright wire on black, the seams the only light on the plates.
 import { FILM } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
 
-// The wafer, copied unchanged from slot 6: one thin plate, same outline. The inherited head slice
-// keeps its ember seam; every other slice carries the bright white seam. The width is fixed at the
-// wafer's — the stack must never read as a half-frame wall.
+// The wafer, copied unchanged from slot 6: one thin plate, same outline. The inherited top slice keeps
+// its ember seam; every other slice carries the bright white seam. The width is fixed at the wafer's —
+// the column must never read as a half-frame wall.
 const WAFER_W = 260;
 const WAFER_H = 20;
 const WAFER_T = 3;
 const SEAM_W = WAFER_W - 24;
 const SEAM_H = 5;
 
-// The inherited stack: six slices on the first frame, the same six slot 6 leaves on its last frame.
-// Gap pitches, the shared stack language: 44 to start, then 39 / 36 / 34 / 34, and 32 once compressed
-// (floor 30–34, uncountable).
+// The inherited stack: six slices on the first frame, the six slot 6 leaves on its last. Their pitches
+// are slot 6's; every slice born here takes the one pitch, the floor where two seams still read as two.
+const INHERITED = 6;
 const GAPS = [44, 39, 36, 34, 34];
 const GAP_LATE = 32;
 const pitchAt = (j) => (j < GAPS.length ? GAPS[j] : GAP_LATE);
 
-// Birth cadence, window frames. The first six are already held; slice 6 (the first new one) drops
-// over 18 frames, slice 7 holds at 14, slice 8 at 10, afterwards 8 — the acceleration lands on the
-// third new slice.
-const BIRTH_GAP = [0, 0, 0, 0, 0, 0, 18, 14, 10];
-const BIRTH_LATE = 8;
-const SLICES = 30; // generous; off-frame slices stay invisible
-
-// The climb: the held stack rides up, slow across the hold and accelerating into the leave; the
-// crown passes the frame's top between f700 and f712, the base still growing below.
-const TOP0 = 160; // top slice's centre on the first frame, matching slot 6's wafer
-const CLIMB_END = 190; // px the crown rigidly rises by the window's end; kept under the base's
-// downward growth so the net bottom still descends ≥120 px by f720
-const CLIMB_POWER = 1.35;
+// Birth, window frames k (k0 = the window's first frame): the first new slice shows at FIRST and each
+// next one sooner, the count a square root of the time since — so the first waits longest and the last
+// three arrive in the final frames.
 const WINDOW_FRAMES = 111;
+const FIRST = 18;
+const NEW = 48;
+const SLICES = INHERITED + NEW;
+const birth = [
+  ...Array(INHERITED).fill(0),
+  ...Array.from(
+    { length: NEW },
+    (_, n) => FIRST + (WINDOW_FRAMES - FIRST) * Math.sqrt(n / (NEW - 1)),
+  ),
+];
+// When a new slice settles into its slot: it drops in over the time since the one before it showed.
+const settle = (j) => birth[j] + Math.max(1, birth[j] - birth[j - 1]);
+
+// The climb: the column rises CLIMB_END px by the window's end, on a power of the time, so the hold
+// opens still and the leave is the column's own take-off. The crown passes the frame's top near k105.
+const TOP0 = 160; // the top slice's centre on the first frame: slot 6's last
+const CLIMB_END = 1300;
+const CLIMB_POWER = 2.2;
+
+// The veil: station px of height across which a slice fades as it rises under the HUD's band, so the
+// copy above stays readable and the column reads as passing behind it. Read at ×1.00 the column is
+// whole below the subtitle and gone by the title's band; the hold's push moves it a little nearer.
+const VEIL = [520, 820];
 
 // The rain: seeded streaks, each held inside its own layer gap. It falls between slices; it never
-// spans a seam.
+// spans a seam, and it comes in over the first frames so the seam from slot 6 is unbroken.
 const RAIN = 64;
 const RAIN_LEN = 30;
 const RAIN_SLANT = 7;
 const RAIN_SPEED = 620; // px/s
 const STREAK = 0.28;
+const RAIN_IN = 8;
 const GROUND = -1600; // an unborn gap's lower bound, below the frame
 
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
@@ -60,12 +78,6 @@ const within = (p) => {
   const q = clamp(p);
   return q * q * (3 - 2 * q);
 };
-
-// Birth frame of every slice, a closed form of the cadence — no clock read, no state carried.
-const birth = [0];
-for (let j = 1; j < SLICES; j++) {
-  birth[j] = birth[j - 1] + (j < BIRTH_GAP.length ? BIRTH_GAP[j] : BIRTH_LATE);
-}
 
 // A seeded stream, so the rain's place and jitter are a closed form of the seed, not a clock read.
 function seeded() {
@@ -88,8 +100,8 @@ export function makeColumn(THREE, materials = {}) {
   const stack = new THREE.Group();
   object.add(stack);
 
-  // One wafer per slot: a wire outline and the inherited ember seam, no opaque body. The shape is
-  // identical down the stack; only the pitch differs per slot so the mid-stack compresses.
+  // One wafer per slot: a wire outline and its seam, no opaque body. The shape is identical down the
+  // stack; only the pitch differs per slot so the mid-stack compresses.
   const waferGeo = new THREE.BoxGeometry(px(WAFER_W), px(WAFER_H), px(WAFER_T));
   const waferEdges = new THREE.EdgesGeometry(waferGeo);
   const slices = [];
@@ -97,7 +109,7 @@ export function makeColumn(THREE, materials = {}) {
     const group = new THREE.Group();
     const edgeMat = line(0.55);
     const edge = new THREE.LineSegments(waferEdges, edgeMat);
-    // Only the inherited head slice (j0) carries the ember binding; every later slice — inherited
+    // Only the inherited top slice (j0) carries the ember binding; every other slice — inherited
     // copies and new drops alike — carries the full-bright white paper seam, additive, in front.
     const isHead = j === 0;
     const seamMat = new THREE.MeshBasicMaterial({
@@ -114,18 +126,13 @@ export function makeColumn(THREE, materials = {}) {
     group.add(edge, seam);
     group.visible = false;
     stack.add(group);
-    slices.push({
-      group,
-      edgeMat,
-      seamMat,
-      isHead,
-      slotY: TOP0 - GAPS.slice(0, j).reduce((a, g) => a + g, 0),
-    });
+    slices.push({ group, edgeMat, seamMat, isHead });
   }
 
-  // The gap seams: one horizontal bright line per boundary. Each lights when its lower slice lands —
-  // the parameter that slice adds — and holds lit afterwards, full-bright additive white, drawn in
-  // front of the outlines so a seam reads as one added parameter.
+  // The gap seams: one horizontal bright line per boundary a new slice makes. Each lights when its
+  // lower slice lands — the parameter that slice adds — and holds lit afterwards, full-bright additive
+  // white, drawn in front of the outlines so a seam reads as one added parameter. The inherited six
+  // took no parameter: their boundaries stay dark, as they are in slot 6's last frame.
   const seams = [];
   for (let j = 0; j < SLICES - 1; j++) {
     const geo = new THREE.BufferGeometry().setAttribute(
@@ -167,55 +174,53 @@ export function makeColumn(THREE, materials = {}) {
   rain.renderOrder = 2;
   object.add(rain);
 
-  // The park: the stack's axis just under the crown, where the head's climb passes.
-  // Frame-level alignment (align/align2.mjs): at the f624 hold the inherited six-slice stack must sit
-  // where the s06 last frame (f607) left it. The f624 pose's sensitivity is 2.2337 screen px per
-  // station px; the before residual was dx +260.00, dy +434.98 (506.76 px). Converted to station
-  // local px and negated for the mount formula world = origin + basis·(p − park), the park holds
-  // (−116.4, +194.7, 0). After correction the f624 stack center lands on the f607 center with a 0 px
-  // residual; the f608 approach dash stays off-frame by camera travel, which is not a park matter.
-  const park = new THREE.Vector3(px(-116.4), px(194.7), 0);
+  // The park is the origin: slot 6 left the head on the fifth wafer, and the stack is the same object
+  // here, so the head keeps that place on it through the carry and the hold.
+  const park = new THREE.Vector3();
 
-  // Boundary y of every gap seam at instant k: the top slice rides the climb; each slice hangs its
-  // pitch below the one above.
+  // Where a thing stands on the film's terms as it rises under the HUD: whole below the band's foot,
+  // gone by its top.
+  const veil = (y) => 1 - clamp((y - VEIL[0]) / (VEIL[1] - VEIL[0]));
+
+  // Every slice's place at instant k: the top slice's centre rides the climb from TOP0 — the centre
+  // slot 6 left it at — and each slice hangs its pitch below the one above, so the inherited six stand
+  // in slot 6's own slots; a boundary is halfway between two centres.
   const seamY = new Array(SLICES).fill(0);
   function layout(k) {
     const climb = CLIMB_END * clamp(k / WINDOW_FRAMES) ** CLIMB_POWER;
-    const topY = TOP0 + climb;
-    let edge = topY;
+    let center = TOP0 + climb;
     for (let j = 0; j < SLICES; j++) {
       const born = k >= birth[j];
-      const gap = j === 0 ? 0 : birth[j] - birth[j - 1];
-      // A new slice drops in from below its slot, settling over its own birth gap.
-      const drop = born ? 1 - within((k - birth[j]) / Math.max(1, gap)) : 0;
-      const slot = edge - pitchAt(j) / 2;
-      const center = slot - drop * pitchAt(j) * 1.4;
-      slices[j].group.position.y = px(center);
-      slices[j].group.visible = born && center > -2400 && center < 1500;
-      slices[j].edgeMat.opacity = born ? 0.55 : 0;
-      slices[j].seamMat.opacity = born ? (slices[j].isHead ? 0.9 : 1.0) : 0;
-      edge -= pitchAt(j);
-      seamY[j] = edge; // boundary between slice j and slice j+1
+      // A new slice drops in from below its slot; the inherited six are already in theirs.
+      const drop = j < INHERITED || !born ? 0 : 1 - within((k - birth[j]) / (settle(j) - birth[j]));
+      const at = center - drop * pitchAt(j) * 1.4;
+      const seen = born ? veil(at) : 0;
+      slices[j].group.position.y = px(at);
+      slices[j].group.visible = seen > 0 && at > -2400;
+      slices[j].edgeMat.opacity = 0.55 * seen;
+      slices[j].seamMat.opacity = (slices[j].isHead ? 0.9 : 1.0) * seen;
+      seamY[j] = center - pitchAt(j) / 2; // boundary between slice j and slice j+1
+      center -= pitchAt(j);
     }
-    return topY;
   }
 
-  // `since` is frames after the arrival pulse; the window-local frame k is since plus the arrival
-  // offset (CHANGE.arrive − node.f0).
+  // `since` is frames after the arrival pulse, continuous in the instant; the window-local frame k is
+  // since plus the arrival offset (CHANGE.arrive − node.f0).
   function play(since) {
-    const k = Math.round(since + 16);
+    const k = since + 16;
     const tLocal = k / FILM.fps;
     layout(k);
 
-    // Gap seams: a boundary lights three frames after its lower slice lands, then holds full-bright.
+    // Gap seams: a new boundary lights as its lower slice settles, over three frames, then holds.
     for (let j = 0; j < seams.length; j++) {
-      const landed = k - birth[j + 1];
-      const on = landed >= 0;
-      seams[j].visible = on;
-      if (!on) continue;
-      const lit = within(landed / 3);
+      if (j + 1 < INHERITED || k < settle(j + 1)) {
+        seams[j].visible = false;
+        continue;
+      }
+      const landed = k - settle(j + 1);
+      seams[j].visible = true;
       seams[j].position.y = px(seamY[j]);
-      seams[j].material.opacity = lit;
+      seams[j].material.opacity = within(landed / 3) * veil(seamY[j]);
     }
 
     // Rain: each streak falls inside its own gap, wrapped between that gap's two seams (or the ground
@@ -239,7 +244,7 @@ export function makeColumn(THREE, materials = {}) {
       pos[i + 5] = px(b.z);
     }
     rainGeo.attributes.position.needsUpdate = true;
-    rainMat.opacity = STREAK;
+    rainMat.opacity = STREAK * within(k / RAIN_IN);
   }
 
   return { object, park, play, sharp: new THREE.Vector3(0, px(pitchAt(0) / 2), 0) };
