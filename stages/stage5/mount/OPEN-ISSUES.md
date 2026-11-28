@@ -47,6 +47,14 @@ Reference frames: `reference/01_frames/1fps/038.jpg` … `080.jpg`, measured wit
 - **Too bright.** hold `mean_luma 13.8` against 039's 8.5 — 1.62×; `lit_pct 3.81` against 2.20.
 - Debts carried: C24 (composition), C37 (the mount passes frames while the device's growth thresholds
   are seconds).
+- **Single-scene loop (2026-11-29).** v15 is the latest attempt: 187 nodes, 5.17 × 10.88 u, visible fork
+  levels and joint dots, but the canopy is sparse and vertical, the crown top sits at ~38 % of frame
+  against 038's ~27 %, and the lower-left quadrant is bare. Not accepted. Attempt log:
+  [`s11-attempts.md`](s11-attempts.md), comparison `iterations/s11/ref-vs-v15.jpg`.
+- **Hold brightness is layer-blocked.** With the tree hidden, void + HUD reads mean luma 13.5 against
+  039's 8.5 (1.59×), so no device tint can bring the combined hold under 1.6× of 039. Against 038
+  (12.9) v15 reads 15.4 (1.19×). The hold comparator (038 arrive vs 039 hold) and a per-slot void
+  gain are open decisions; this is not an s11 device item.
 - Next round must prove, and nothing else counts: (1) visible fork levels and joints, not an even fan;
   (2) the right crown within 0.8 u of the probe band; (3) hold luma no more than 1.6× the reference's.
 
