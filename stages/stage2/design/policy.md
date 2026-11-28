@@ -28,7 +28,8 @@ outside the `In` is a period row, not a task. The plan stays open either way.
 ## Focus
 
 - C42, and nothing else.
-- S2b is sealed (C95); its debts are C96, C97 and C98.
+- S2b is sealed (C95); its debts are C96, C97 — half paid (L41) — and C98. `K4`'s command owes its
+  narrowing (C99).
 - The slice is the bar; no new scope.
 - The build is finished; the plan stays open as the entry.
 

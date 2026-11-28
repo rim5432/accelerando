@@ -80,9 +80,6 @@ const SKIM_X = 1.6; // units the aim travels across the stones on the skim
 const BEAT_UP = { lift: LIFT_UP, leave: 0 };
 const BEAT_X = { skim: SKIM_X };
 
-// The dive's one named roll (K15): the row's target angle in degrees, reached over the dive's own
-// frames and held by the beats after it; no other beat carries a roll token.
-
 const HALF_ANGLE = (LENS.fov * Math.PI) / 360;
 const STATION_ELEV_DEG = (ELEVATION * 180) / Math.PI;
 const SKY_STAND = WIDE_LEAST; // the magnification the sky's box is laid out for: wider than any stand before the reveal
