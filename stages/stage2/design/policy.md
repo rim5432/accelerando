@@ -71,7 +71,7 @@ use: what a later reader may take from them, and where the live version of it no
 ## Standing
 
 Judged at P6: eight scopes — six sealed, one open at P1, one frozen at P1 — and nineteen tasks,
-every one with its row; fifty-two rows in the log, and eight verdicts sealed. Nothing this stage built
+every one with its row; fifty-three rows in the log, and eight verdicts sealed. Nothing this stage built
 sits beside the film: the six systems, the two devices and the five layers are `film/`'s own code,
 and the later stages build on them. Its weight is total in the picture and its duty is to hold the
 grammar the later acts read. Its responsibility changed in kind, not in size — from building the

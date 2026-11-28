@@ -165,7 +165,7 @@ its record; what it builds is written into `film/` while it is open.
 |---|---|
 | `design/` | `plan.md`, `constraints.md`, `choices.md`, `rationale.md` — what was intended, what was decided, and why; and, where a stage carries them, the four explanatory pages `space.md` (the set), `camera.md` (the camera and its path block), `evidence.md` (the correspondence ledger) and `aesthetic.md` (the expression reading), plus `content.md` (the content register) — none of which decide anything; and, where a period is worth labelling, `policy.md` — the macro line, not a page and not a constraint |
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
-| `snapshots/` | The stage's own snapshot scripts and their instruments: for a line, which frames at which moments |
+| `tools/` | The stage's own scripts that take a run — the temp track, the face, the snapshot, a measurement — and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
 
 A stage folder is not a bin: it holds the records, the probe sources and the results a run names; a
@@ -173,6 +173,12 @@ build output — `.hyperframes/`, `renders/`, `export/` or `export-*`, `node_mod
 tree — lives under `work/` or nowhere ([`stage0/design/constraints.md`](stage0/design/constraints.md) · K22).
 A probe or sheet a tracked record cites is tracked; `python tools/stage_house.py --strict` reports what a
 fresh checkout would lack.
+
+Scratch has one shelf. `work/stage<N>/` holds what a stage's runs produced and Git must not carry —
+renders, probe outputs, caches; `work/<topic>/` holds one investigation the whole tree reads, named by
+its topic, and the contact sheets by slot sit in `work/evidence/`. Nothing under `work/` is committed,
+and a record cites a path there as provenance, not as proof; a scratch script no record needs lives
+outside the tree.
 
 The root composition, `index.html`, mounts `film/layers/…` by path and reads `film/timing.js`; no
 path it mounts carries a stage number. A stage owns the work in its window, not the files: while

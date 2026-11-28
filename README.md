@@ -46,13 +46,16 @@ changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; th
   pages `space.md`, `camera.md` and `evidence.md` where the stage carries them — the set, the camera
   over it, and the ledger against the original; and `aesthetic.md`, the expression reading, and
   `content.md`, the content register — none of them decides anything), its `runtime/` (log and what
-  runs produced),
-  `snapshots/`, `probes/` and the scripts that take a run. Nothing there ships; a composition
-  there is a probe.
+  runs produced), `probes/`, and `tools/` — the stage's own scripts that take a run. Nothing there
+  ships; a composition there is a probe.
 - `tools/` — what builds and guards the tree: the environment helpers, the records check, the link
   check and the clock's generator and its checks, each mapped in
   [`tools/README.md`](tools/README.md) with its command and its readers. Stage 0's policy keeps it
   ([`stages/stage0/design/policy.md`](stages/stage0/design/policy.md) · P2).
+- `work/` — scratch, gitignored and never committed: a stage's own outputs under `work/stage<N>/`
+  (renders, probe outputs, caches), one investigation of the whole tree under `work/<topic>/`, and
+  the contact sheets by slot under `work/evidence/`. A record cites a path there as provenance; the
+  proof is the tracked page.
 
 ## Working on it
 
