@@ -47,10 +47,10 @@
 > **S2c (2026-11-28).** The slice's commands were run against the film as it stands and `K4`'s
 > command narrowed — a period row, not a task (C100, C101, L42).
 >
-> **S2d (2026-11-28).** The slice's matter and light, opened by the person's word and left open — a
-> period row, not a task (C102); its batches are the Perceptron's (C103, L43), the board's (C104,
-> C105, L44), the depth blur in the two holds (C106, L45) and the dash as a comet (C107, C108,
-> L47).
+> **S2d (2026-11-28).** The slice's matter and light, opened by the person's word — a period row, not a
+> task (C102); its batches are the Perceptron's (C103, L43), the board's (C104, C105, L44), the depth
+> blur in the two holds (C106, L45) and the dash as a comet (C107, C108, L47); sealed on them, three
+> ideas named and not taken (C109, L48).
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
