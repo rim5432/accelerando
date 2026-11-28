@@ -2,7 +2,7 @@
 
 *In force* is what this stage builds under. *Hands on* is what the stages after it build on,
 written as the stage closes. A row is a command and a path, with the way it is checked. Why
-each row holds is in [`rationale.md`](rationale.md), under the same ID.
+each row holds is in [`rationale.md`](rationale.md), under the row its *Answers* cell names.
 
 A row is changed as [`roadmap.md`](../../roadmap.md) says: corrected here, and recorded in
 [`choices.md`](choices.md) as a *change* that names it.

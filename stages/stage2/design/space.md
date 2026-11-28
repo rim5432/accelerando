@@ -11,7 +11,7 @@ this stage's [`evidence.md`](evidence.md), and the move each station affords is 
 **Reached from** [`plan.md`](plan.md) · T6.1, T12.1, T12.2. **Decided by**
 [`choices.md`](choices.md) · C59, C48, C49, C62, C63, C103, C104, C106. **Bound by**
 [`constraints.md`](constraints.md) · K18, K4, K22. **Answers to**
-[`rationale.md`](rationale.md) · C59, C49, C62, C63, C103, C104, C106, K18, K4, K22. This page is an
+[`rationale.md`](rationale.md) · R76, R66, R79, R80, R131, R132, R134, R82, R4, R86. This page is an
 explanatory design page: the plan reads it, and it decides nothing by itself.
 
 Both stations float on the act's black void; neither has a floor, a room, a scale

@@ -12,7 +12,7 @@ decision it names is a row in `choices.md`; C38 admits the page. The set geometr
 
 **Reached from** [`plan.md`](plan.md) · T4.1, T4.2, T12.1, T12.2. **Decided by**
 [`choices.md`](choices.md) · C38, C55, C24, C94, C103, C104, C106, C107. **Bound by** [`constraints.md`](constraints.md) ·
-K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · C38, C55, K17, K16, K8, C94, C103, C104, C106, C107, C108. This
+K17, K16, K8, K28. **Answers to** [`rationale.md`](rationale.md) · R55, R72, R54, R38, R8, R122, R131, R132, R134, R135, R136. This
 page is an explanatory design page: the plan reads it, and it decides nothing by itself.
 
 The reference is evidence, not a model. Its reading is

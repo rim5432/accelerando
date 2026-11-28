@@ -1,74 +1,20 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
-> ([`choices.md`](choices.md) · C8). It opened on a base that had just been reviewed: the table's
-> seconds started ten nodes a frame late, the clock's windows had no generator, and this plan named
-> no file; C9 to C11 settle the three, and every line below names what it produces and the command
-> that shows it.
-
-> **Where it stands (2026-11-27, its gate read).** Every task below has its row, L1 to L23, and the
-> hands-on rows are confirmed as the build left them. The gate is a record ([`choices.md`](choices.md) ·
-> C57): the package stands at [`gate-index.md`](../runtime/gate-index.md) (T14), and nothing is
-> signed. The reading was the delegation's, not the person's (`C42`): what they overturn is a row of
-> the stage then open, and the expression — the stretch at speed — is theirs when they choose. The
-> slice is `renders/stage2-slice.mp4`; the whole film as it stands is `renders/stage2-whole.mp4`.
-> Stage 3 is the next container, opened when its work starts.
->
-> **After the gate (2026-11-27).** The world's units, the dash's legs and the two devices were
-> revised in one pass and recorded after it (`C68`): the code now stands at the rig's frame of eight
-> units a year, the dash is a boom and a dive, and the devices are rebuilt in those units. The
-> slice and the whole film were rendered again on that build (L24); the gate's clip is superseded.
-> `C42` stands — the expression is the person's, and none of this has been seen by them.
->
-> **The expression's second pass (2026-11-27).** The person read the two holds and asked for four
-> things, built and recorded after them (`C71`–`C74`): the crash's band made a shockwave that crosses
-> the frame, the Perceptron given a magazine of inputs and its own light, the sky a twinkle, the
-> Deep Blue's marks a bloom, and slot 3's hold split into two beats — the push lands, then the camera
-> glides. The slice was rendered again (L25); the whole film is L24's build, not this one.
-
-> **Build finished (2026-11-27); the plan stays open.** The production *is* `film/`: the six systems, the
-> two devices and the five layers this stage built are the film's own code, and nothing of the stage
-> is left standing in a bench. The last pass put the camera inside the play (`C84`), the win on the
-> frame it happens (`C88`), the head's line left cooling behind the dot (`C89`), and stage 9's
-> stage-2 cue table re-pinned to the build's own frames (`C90`) — so the pilot's sound and the
-> picture it was written against now agree. The stage's sample is the cut the sound bench is
-> built against — f96–f303, `renders/stage2-full-aiwin.mp4` (L37); the node3 fragment is `renders/stage2-node3.mp4` (L35). `C42` stands: none of it has been signed by the person, and what they overturn
-> is a row of the stage they name. The stage's question — does the grammar hold? — is answered by
-> use: the later stages are building on it. Stage 3 is the container now.
+> ([`choices.md`](choices.md) · C8). The build is finished, T1 to T14, each with its row; the plan
+> stays open for one thing only, the person's own read ([`policy.md`](policy.md) · P1; `C42`). The
+> periods after P1 are period rows in `choices.md`, not tasks.
 
 > **The one question.** Does the grammar hold?
 
-> **The plan stays open.** The policy line seals T1–T14, opens C42, and freezes the later acts.
-> No stage close; a new build task is a period row, not a task.
->
-> **S2b (2026-11-28).** The slice's code was read under stage1/K20 and its findings paid or held —
-> a period row, not a task (C95, L40); the policy line seals it again.
->
-> **S2c (2026-11-28).** The slice's commands were run against the film as it stands and `K4`'s
-> command narrowed — a period row, not a task (C100, C101, L42).
->
-> **S2d (2026-11-28).** The slice's matter and light, opened by the person's word — a period row, not a
-> task (C102); its batches are the Perceptron's (C103, L43), the board's (C104, C105, L44), the depth
-> blur in the two holds (C106, L45) and the dash as a comet (C107, C108, L47); sealed on them, three
-> ideas named and not taken (C109, L48).
->
-> **S2e (2026-11-29).** `C94`'s code half, on the person's `ok` — a period row, not a task (C110):
-> `beam.js`'s note is the head's light on the words' landing, the glow is drawn a second time inside
-> its halo on that beat, the six comments that still said C92 now say C94, and the slice is rendered
-> again (L49). `C94`'s writing half was already `HEAD`'s; only its code was owed.
->
-> **S2f (2026-11-29).** The person's three notes on the seven-second slice — a bare stroke at the
-> lower left, a rule keeping its earlier places, a board not yet matter — a period row, not a task
-> (C111–C113): the curve's dim is gated on the dash's own progress, the Perceptron's ghosts are gone
-> and its correction is a step, and the board's solids take a gloss and a rim while the squares stand
-> proud under a satin band; the slice is rendered again (L50).
-Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
+Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
 Stations: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Measured ledger:
 [`evidence.md`](evidence.md). Content register: [`content.md`](content.md). Results:
 [`log.md`](../runtime/log.md). A line is finished
-when it has a row in the log. Each line is worked as
+when it has a row in the log; each task carries one **Status** line naming those rows, and that line
+is where its state is read. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
 ## Its object

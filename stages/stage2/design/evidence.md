@@ -10,7 +10,7 @@ admits no camera choice (`stage1/design/constraints.md` · K16).
 
 **Reached from** [`plan.md`](plan.md) · T3.2, T4.1, T12.1, T12.2. **Decided by**
 [`choices.md`](choices.md) · C61. **Bound by** [`constraints.md`](constraints.md) · K23.
-**Answers to** [`rationale.md`](rationale.md) · C61, K23. This page is an explanatory ledger:
+**Answers to** [`rationale.md`](rationale.md) · R78, R87. This page is an explanatory ledger:
 the plan reads it, and it decides nothing by itself.
 
 The capture is 480×852 at 30 fps; pixels here are capture pixels, ×2.25 for the film's

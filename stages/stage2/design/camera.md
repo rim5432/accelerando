@@ -11,7 +11,7 @@ slots' ledger rows are complete, and the `camera` field of each slot in
 **Reached from** [`plan.md`](plan.md) · T5.2, T5.5, T6.2, T12.1, T12.2. **Decided by**
 [`choices.md`](choices.md) · C60, C25, C27, C35, C43, C48, C50, C54, C62, C63, C67, C106. **Bound by**
 [`constraints.md`](constraints.md) · K3, K19, K20, K21, K22, K26. **Answers to**
-[`rationale.md`](rationale.md) · C60, C27, C35, C43, C50, C54, C62, C63, C67, C106, K19, K20, K21, K22, K26.
+[`rationale.md`](rationale.md) · R77, R43, R51, R60, R67, R71, R79, R80, R92, R134, R83, R84, R85, R86, R93.
 This page is an explanatory design page: the plan reads it, and it decides nothing by itself.
 
 ## Slot 2 · Perceptron, 1958 · camera designed
@@ -139,8 +139,7 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 2. Proof:
   [`evidence.md`](evidence.md) · Slot 2. Rig:
   [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig*. Decided by `C60`,
-  `C62`, `C67`; bound by `K19`, `K20`, `K26`; reasons: [`rationale.md`](rationale.md) · C60,
-  C62, C67, K19, K20, K26.
+  `C62`, `C67`; bound by `K19`, `K20`, `K26`; reasons: [`rationale.md`](rationale.md) · R77, R79, R92, R83, R84, R93.
 
 ## Slot 3 · Deep Blue, 1997 · camera placed on the push into the play, arrival and stand designed
 
@@ -281,5 +280,4 @@ This page is an explanatory design page: the plan reads it, and it decides nothi
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 3. Proof:
   [`evidence.md`](evidence.md) · Slot 3. Rig:
   [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig*. Decided by `C60`,
-  `C63`, `C67`, `C84`; bound by `K19`, `K20`, `K26`; reasons: [`rationale.md`](rationale.md) · C60,
-  C63, C67, C84, K19, K20, K26.
+  `C63`, `C67`, `C84`; bound by `K19`, `K20`, `K26`; reasons: [`rationale.md`](rationale.md) · R77, R80, R92, R112, R83, R84, R93.
