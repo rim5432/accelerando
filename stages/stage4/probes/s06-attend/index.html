@@ -68,13 +68,13 @@
     <script type="module">
       import * as THREE from "/assets/lib/three.module.js";
 
-      import { FILM, NODES } from "/film/timing.js";
-      import { changeAt } from "/film/systems/change.js";
-      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
-      import { drawSky, makeSky } from "/film/systems/void.js";
-      import { makeMaterials } from "/film/systems/materials.js";
-      import { makeProbePose } from "/film/systems/s06-pose.js";
-      import { makeTransformer } from "/film/devices/transformer.js";
+      import { FILM, NODES } from "/timing.js";
+      import { changeAt } from "/systems/change.js";
+      import { makeCamera, makeCameraSystem } from "/systems/camera.js";
+      import { drawSky, makeSky } from "/systems/void.js";
+      import { makeMaterials } from "/systems/materials.js";
+      import { makeProbePose } from "/systems/s06-pose.js";
+      import { makeTransformer } from "/devices/transformer.js";
 
       const node = NODES.find((n) => n.id === "s06");
       const tNode0 = node.f0 / FILM.fps;

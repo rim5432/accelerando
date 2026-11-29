@@ -1,32 +1,12 @@
-// Transformer's device: a row of words under a woven dome of attention (stage4/T2.1, fifth design).
-// Authored flat, in a frame that stands on the world's horizontal (world.html · stand): x along the
-// picture's right, y the world's up, z across both, the origin where the query word's node is, and a
-// length is in pixels of the film at the station's depth.
-//
-// It condenses, then it attends. Through the crossing the sentence's places are passive stars, no
-// other than the sky's: each word's node, and the dots round the oval between them, hangs in the air
-// twinkling. As the camera settles on the station they return to their seats — the nodes flying in,
-// the first word first, and the row's dust tightening into its dotted line, the last of it whole two
-// and a half frames into the hold, with the camera still — and each word is wiped out of its node as
-// the node fills. The words stand on a shallow oval
-// lying on the world, wider than the frame and seen from its edge — the sentence as a row of nodes,
-// not a line of type — and an arc runs from a query word's node to a key word's node, bowing up over
-// the oval as high as the shell stands above its chord: the query's ten arcs are the ribs of a fan,
-// and when every word asks, the ribs weave a dome, a cap five times as wide as it is tall, as the
-// reference's is. The weights are the table's (`transformer-attention.js`): an arc is as thick and as
-// bright as the weight, and the query's one long-range binding is the node's one `ember`. A word's
-// attention to itself is no arc: it shows as the word's brightness. A value leaves its key on a pulse
-// and lands on the next. Then the arcs feed: from the moment one stands it takes the stars about it,
-// the nearest first, each drawn in from where it hung and swallowed where it meets the arc — the
-// attention runs on compute, and the compute is drawn out of the air. Every state is a function of
-// the instant.
-//
-// The work is in the weaving, as the reference's is: while the query is answered the model's six
-// layers are run once, and each run is a run of light round the row from the query, the words a shade
-// brighter for it; when every word asks, the six run again in one wave. The device does not leave by
-// itself: the camera rises past the dome (the slot's `rise` beat) and the next window's crossing
-// flings it out of the frame (devices/column.js, systems/camera.js · crossing). The attention part is
-// C23's, C25's and C40's; the stars that return and the arcs that feed are C46's.
+// Stage 4 · slot 6 · Transformer's device: the sentence's places, the attention drawn over them,
+// the six layers run and the stars that return.
+// Clauses: stage4/A6 (words as nodes, the model's attention as arcs), stage4/A7 (weight as thickness,
+// self-attention as the node's brightness, one ember link), stage4/A8 (the line family and its
+// colours), stage4/A9 (the entrance), stage4/A10 (the read), stage4/A11 (the leave),
+// stage4/A12 (what is withheld).
+// Authored flat, in a frame that stands on the world's horizontal (`world.html` · stand): x along
+// the picture's right, y the world's up, z across both, the origin where the query word's node is; a
+// length is in pixels of the film at the station's depth. Every state is a function of the instant.
 import { FILM } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";

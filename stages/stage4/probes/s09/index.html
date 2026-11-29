@@ -57,14 +57,14 @@
     </div>
     <script type="module">
       import * as THREE from "./assets/lib/three.module.js";
-      import "/film/systems/tokens.js";
-      import { FILM, NODES } from "/film/timing.js";
-      import { changeAt } from "/film/systems/change.js";
-      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
-      import { makeMaterials } from "/film/systems/materials.js";
-      import { drawSky, makeSky } from "/film/systems/void.js";
-      import { makeRacks } from "/film/devices/racks.js";
-      import { makeProbePose } from "/film/systems/s09-pose.js";
+      import "/systems/tokens.js";
+      import { FILM, NODES } from "/timing.js";
+      import { changeAt } from "/systems/change.js";
+      import { makeCamera, makeCameraSystem } from "/systems/camera.js";
+      import { makeMaterials } from "/systems/materials.js";
+      import { drawSky, makeSky } from "/systems/void.js";
+      import { makeRacks } from "/devices/racks.js";
+      import { makeProbePose } from "/systems/s09-pose.js";
 
       const node = NODES.find((n) => n.id === "s09");
       const tNode0 = node.f0 / FILM.fps;

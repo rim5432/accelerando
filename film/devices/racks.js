@@ -1,16 +1,10 @@
-// Slot 9 · Aurora, 2023 — the ring of racks seen from inside (stage4/T5.1).
-//
-// The film's first enclosed space: a circular wall of rack slabs around an unresolved dust core,
-// the wall at the perimeter on every side, no far band beyond it (space.md · Slot 9). Authored in
-// the station's frame (systems/camera.js): x across the picture, y up it, z toward the camera, the
-// origin at the core's centre, a length in pixels of the film at the station's depth.
-//
-// The verb is *stream* — the inferred treadmill (evidence.md · Slot 9; choices.md C4, C13): the
-// racks ride a radial belt outward past the fixed opening at the centre, the ring itself holds
-// still, the camera never orbits. A dark backing shell closes behind the liner: beyond the wall is
-// black, not starry. The core stays unresolved through the hold: a faint loose cluster, no face to
-// read. At the leave the tunnel is flung off as a streaked mass — the racks accelerate outward and
-// stretch, the shell and the core disperse — and the window goes dark.
+// Stage 4 · slot 9 · Aurora, 2023 · the ring of racks seen from inside.
+// Clauses: stage4/A26 (an interior never left), stage4/A27 (lit solids; the core's dust, unresolved),
+// stage4/A28 (the treadmill moves the racks, not the camera), stage4/A29 (the claim as settled counts,
+// not dread), stage4/A30 (the month walk and the warp refused; the leave as the tunnel flung off).
+// Authored in the station's frame (`systems/camera.js`): x across the picture, y up it, z toward the
+// camera, the origin at the core's centre; a length is in pixels of the film at the station's depth.
+// Every state is a function of the instant.
 import { PIXEL } from "/film/systems/camera.js";
 import { FILM, NODES } from "/film/timing.js";
 import { PALETTE } from "/film/systems/tokens.js";

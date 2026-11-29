@@ -64,13 +64,13 @@
     </div>
     <script type="module">
       import * as THREE from "./assets/lib/three.module.js";
-      import "/film/systems/tokens.js";
-      import { FILM, NODES } from "/film/timing.js";
-      import { changeAt } from "/film/systems/change.js";
-      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
-      import { makeMaterials } from "/film/systems/materials.js";
-      import { drawSky, makeSky } from "/film/systems/void.js";
-      import { makeColumn } from "/film/devices/column.js";
+      import "/systems/tokens.js";
+      import { FILM, NODES } from "/timing.js";
+      import { changeAt } from "/systems/change.js";
+      import { makeCamera, makeCameraSystem } from "/systems/camera.js";
+      import { makeMaterials } from "/systems/materials.js";
+      import { drawSky, makeSky } from "/systems/void.js";
+      import { makeColumn } from "/devices/column.js";
 
       const node = NODES.find((n) => n.id === "s07");
       const DURATION = (node.f1 - node.f0) / FILM.fps;

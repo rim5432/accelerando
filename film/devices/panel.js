@@ -1,16 +1,14 @@
-// Slot 8 · ChatGPT · 2022.11 — the film's first flat interface: one dark rounded panel in the
-// station band, an input bar along its lower edge and the send place at the field's right end. The
-// world's question types glyph by glyph into the bar, lifts into a bubble at the upper right, and
-// the model's reply types in a row beneath it beside its avatar dot (stage4/space.md · Slot 8;
-// aesthetic.md · The panel).
-//
-// Authored in the station's frame (systems/camera.js): x across the picture, y up it, z toward the
-// camera, the local origin at the panel's middle; the caret in the input field's left end — the
-// point the film's head docks on — is recorded as the local `caret`. A length is in pixels of the
-// film at the station's depth. The panel is a dark translucent plane: a panel tone at an alpha so
-// the sky reads through, a faint smoke wash, one inner shadow along its top edge, a dim thin rim
-// with corner glow only — no glass, no gradient fill, no blur (frame.md · Light · The DOM panel).
-// Every state is a function of the frames since the head arrived; nothing reads a clock.
+// Stage 4 · slot 8 · ChatGPT · 2022.11 · the film's first flat UI: the panel, its field, the caret
+// the head docks on.
+// Clauses: stage4/A19 (the flat UI held as what the hand reaches for), stage4/A20 (the panel's matter —
+// flat fills, one inner shadow, type `paper`, caret `ember`, no gradient, no blur), stage4/A21 (the
+// head parks as the caret), stage4/A22 (the question types; the panel drops), stage4/A23 (glyphs
+// crisp; the typewriter's rhythm the panel's), stage4/A24 (the adoption figure, attributed),
+// stage4/A25 (what is withheld).
+// Authored in the station's frame (`systems/camera.js`): x across the picture, y up it, z toward the
+// camera, the origin at the panel's middle; the caret's point recorded as the local `caret`; a length
+// is in pixels of the film at the station's depth. Every state is a function of the frames since the
+// head arrived; nothing reads a clock.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 

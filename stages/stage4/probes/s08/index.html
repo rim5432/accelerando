@@ -67,11 +67,11 @@
     </div>
     <script type="module">
       import * as THREE from "./assets/lib/three.module.js";
-      import { FILM, NODES, frameOf } from "/film/timing.js";
-      import { changeAt } from "/film/systems/change.js";
-      import { makeCameraSystem, makeCamera } from "/film/systems/camera.js";
-      import { makeSky, drawSky } from "/film/systems/void.js";
-      import { makePanel } from "/film/devices/panel.js";
+      import { FILM, NODES, frameOf } from "/timing.js";
+      import { changeAt } from "/systems/change.js";
+      import { makeCameraSystem, makeCamera } from "/systems/camera.js";
+      import { makeSky, drawSky } from "/systems/void.js";
+      import { makePanel } from "/devices/panel.js";
 
       const node = NODES.find((n) => n.id === "s08");
       const DURATION = (node.f1 - node.f0) / FILM.fps;

@@ -74,14 +74,14 @@
     </div>
     <script type="module">
       import * as THREE from "./assets/lib/three.module.js";
-      import "/film/systems/tokens.js";
-      import { FILM, NODES } from "/film/timing.js";
-      import { changeAt } from "/film/systems/change.js";
-      import { makeCamera, makeCameraSystem } from "/film/systems/camera.js";
-      import { makeMaterials } from "/film/systems/materials.js";
-      import { drawSky, makeSky } from "/film/systems/void.js";
-      import { makeChain } from "/film/devices/chain.js";
-      import { makeS10Pose } from "/film/pose.js";
+      import "/systems/tokens.js";
+      import { FILM, NODES } from "/timing.js";
+      import { changeAt } from "/systems/change.js";
+      import { makeCamera, makeCameraSystem } from "/systems/camera.js";
+      import { makeMaterials } from "/systems/materials.js";
+      import { drawSky, makeSky } from "/systems/void.js";
+      import { makeChain } from "/devices/chain.js";
+      import { makeS10Pose } from "/pose.js";
 
       const DURATION = (1120 - 976) / FILM.fps;
       const node = NODES.find((n) => n.id === "s10");

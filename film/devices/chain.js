@@ -1,19 +1,10 @@
-// Slot 10 · AlphaFold, 2024.10 — the protein's chain that folds by itself (stage4/T6.1).
-//
-// One open tube strung as the chain, authored in the station's frame (systems/camera.js):
-// x across the picture, y up it, z toward the camera, the origin at the bundle's centre; a length is
-// in pixels of the film at the station's depth. The tube is a real swept section — a ring strip
-// round a Catmull-Rom centreline, a 10 px radius at 1080P (20 px diameter, the original's ≈9 px at
-// 480P ×2.25) — with a lit matte surface and the key from above-left, not a flat line mesh.
-//
-// The verb is *fold*. On the window's first frame the chain stands wide as one unfolded serpentine
-// in the mid band; through the hold it contracts by itself in one continuous motion into the folded
-// bundle; the two free ends trail the bundle's lower left. There is no intermediate anchor that
-// re-parameterises the fold: every frame's geometry is the same A→C blend of the window's instant,
-// so the bbox only contracts — it does not knot and stand up again. The bundle turns slowly only
-// after it has formed. At the leave the bundle releases and drops out lower-left as a stretched
-// smear, then dark — no fade, no wipe, no per-window visibility toggle, no focus-out. Every state
-// is a function of the frame's time alone.
+// Stage 4 · slot 10 · AlphaFold, 2024.10 · the chain that folds by itself.
+// Clauses: stage4/A31 (a line contracting into a body by its own motion), stage4/A32 (one material,
+// one line weight, the tube model), stage4/A33 (the hold reads the fold; the release drops it; the
+// focus-out refused), stage4/A34 (the Nobel as proof; what is withheld).
+// Authored in the station's frame (`systems/camera.js`): x across the picture, y up it, z toward the
+// camera, the origin at the bundle's centre; a length is in pixels of the film at the station's depth.
+// Every state is a function of the frame's time alone.
 import { PIXEL } from "/film/systems/camera.js";
 import { FILM, NODES } from "/film/timing.js";
 import { PALETTE } from "/film/systems/tokens.js";

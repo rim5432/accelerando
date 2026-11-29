@@ -1,18 +1,11 @@
-// Slot 7 · GPT-3 — the horn: a dark tube, narrow at its mouth, that its head rises out of and that
-// falls away after it (stage4/T3.1–T3.3, sixth design). Authored in the device's frame
-// (systems/camera.js · deviceFrame): the world's axes at the head's park — x the curve's run, y up, z
-// toward the viewer; a length is in pixels of the film at the park's depth.
-//
-// The reference's pipe, read at its own size (stage4/C47), is not a cage of lines but a solid, dark
-// tube with a light rim and a coil of rings inside its mouth, turned to face the camera and widening
-// to the frame's foot. Its head rises in the mouth and leaves off the top of the picture; the tube
-// hangs a moment and drops. It stands here as that: a cone whose axis is the curve's tangent as the
-// picture sees it (K22), leaned out of the picture toward the viewer so its mouth opens as the
-// reference's does. Its ring rides in with the head, drawn round by the stars that return to it, and
-// closes on the pulse. The head takes off, and the body pours out behind it, woven out of the stars
-// about it — each lands as the front reaches its place and flares, the front faster the farther it
-// has gone — while stars stream up its wall. Its mouth stops under the HUD and hangs open; then the
-// horn falls out of the bottom. Every state is a function of the instant.
+// Stage 4 · slot 7 · GPT-3 · the horn: the tube its head rises out of and the fall after it.
+// Clauses: stage4/A13 (capacity said by outrunning the frame), stage4/A14 (the reference's pipe at
+// its own size, built out of returning stars), stage4/A15 (the weave), stage4/A16 (head out, mouth
+// stopping under the HUD, the fall), stage4/A17 (the camera holds), stage4/A18 (the date holds; what
+// is withheld).
+// Authored in the device's frame (`systems/camera.js` · deviceFrame): x the curve's run, y up, z
+// toward the viewer, the origin at the head's park; a length is in pixels of the film at the park's
+// depth. Every state is a function of the instant.
 import { NODES } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { makeCurve, paramOf } from "/film/systems/curve.js";
