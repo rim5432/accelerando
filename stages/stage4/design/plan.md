@@ -7,8 +7,8 @@
 > `stages/stage4/` and new device modules under `film/devices/`, renders its five slots from its
 > own probes, and writes no file stage 3 holds. Its tasks are now cut to lines (below): the head
 > probe (`T1`) before the batch (`K1`), then slots 6–10, each a probe with its own rig copy
-> (`stage0/C28`). The exits those copies leave are the stage's last task, `T7`, after the slots and
-before the gate ([`choices.md`](choices.md) · C52). The copy, the beam, the effects, the sound events, the seams between windows
+> (`stage0/C28`). The exits those copies leave were the stage's last task, `T7`, after the slots and before the
+gate, and are taken ([`../runtime/log.md`](../runtime/log.md) · L34; [`choices.md`](choices.md) · C52). The copy, the beam, the effects, the sound events, the seams between windows
 > and the mounts into `film/` are not in this pass; each thing left undone is a row of
 > [`choices.md`](choices.md) naming the stage that pays it.
 
@@ -299,14 +299,15 @@ in the middle band, folds once without a knot or a late expansion, holds as a bu
   ([`aesthetic.md`](aesthetic.md); `stage1/C89`), never a pointer to `space.md` or `camera.md`.
   **Comes to:** the five sentences the rows' checks read are gone, and each header names its range.
 - **T7.3** The bench and the worktree. The bench the stage keeps off the film goes to
-  `work/stage4/`, and the stage's code is worked in `stages/stage4/films/wt1` (`stage3/C33`): no
-  `film/` edit stands on the main tree, and no stage folder carries bench. **Comes to:**
-  `python tools/wt.py doctor` lists stage 4 with its `films/wt1`; `python tools/stage_check.py` · `W`
-  finds nothing in `stages/stage4/`; `git status` shows no `film/` edit by this stage.
+  `work/stage4/`, and the stage's code is worked in its own worktree (`wt1`, `stage3/C33`), not on
+  the main tree; no stage folder carries bench. **Comes to:** `python tools/wt.py doctor` listed
+  stage 4 with `wt1` while it stood and lists none after the land ([`../runtime/log.md`](../runtime/log.md) · L34);
+  `python tools/stage_check.py` · `W` finds nothing in `stages/stage4/`; `git status` shows no
+  `film/` edit by this stage.
 
-**Status.** Open — not started. None of the three lines has a row in
-[`../runtime/log.md`](../runtime/log.md). The six exits stand, `T7.1` and `T7.2` are their lines and
-`T7.3` the workspace rule's.
+**Status.** Done ([`../runtime/log.md`](../runtime/log.md) · L34): `T7.1` and `T7.2` landed with `T7.3`, in one worktree
+(the stage's worktree `wt1`) and one land — the eight probes are their own projects, the five headers
+citations, and the bench is on `work/stage4/`. The six exits are `retired` in [`scaffold.md`](scaffold.md).
 
 ## The act's nodes
 
