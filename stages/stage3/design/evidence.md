@@ -181,7 +181,7 @@ and the subtitle's whole row stands on the wood for about a third of a second �
 87 % of that band tan at 14.40 and 89 % at 14.50, clear again by 14.70. The HUD's three bands are
 stage 2's anchor and the original's own HUD sits 130–200 px higher (its year at 94–119, title
 149–168, subtitle 188–207 of 852). The anchor is a film-level value and not this stage's to move:
-**owed to stage 8**, or to the next opening of the HUD's anchors.
+**owed to stage 8**, or to the next opening of the HUD's anchors. The ink-on-wood ratios measured across that overlap (wood median RGB 210,179,130, L ≈ 0.476): `smoke` ≈ 1.08 : 1, `paper` ≈ 1.79 : 1, `ember` ≈ 1.94 : 1 — none reaches AA 4.5 : 1 or large-text 3 : 1; the numbers go to stage 8 with the debt, the bands are not moved here.
 
 ## Slot 5 · The effects, read on the beats — T3.5
 
@@ -199,6 +199,50 @@ dive 438–444, skim 445–451, macro 452–459, rise 460–477; the readings be
 Time boundaries are taken by frame number, since a beat's last drawn frame and its first blank
 can be two samples of one instant: the exit's `EXIT` is 477.9 and the board's last edge still
 shows at 15.933 (f478), which is the smear the beat wants.
+
+## The S3b material, read on the beats — W1–W3 · C38–C45
+
+The second period's pile, read on its own stills (`snapshots/s3b-W1-*.jpg`, `s3b-W2-*.jpg`,
+`s3b-W3-*.jpg`). Numbers are film px at the beat's own pose and depth; a bbox Δ of 0 means the
+outline did not move.
+
+| Material | The read |
+|---|---|
+| The print's ink area (`C38`) | Mean ink area 1.000; rest dot Ø 9.822 px; a cell's dot runs 8.302–11.086 px (rad 0.845–1.129); widest dot half-width 5.543 < pitch/2 6.296. The 3,240 instances are the device's own, zero new draws. bbox: 10.667 s 1,066 × 1,155 (−2 / 0), 11.500 s 761 × 1,112 (0 / 0), 12.100 s 470 × 928 (0 / −1) |
+| The comb's light (`C39`) | Gain `min(1, dot / (dot + smear))`; at rest 1.0, the clamp never binds. The smear caps three rows — `COMB_ROWS = 3`, 38.0 px (`3 · 760 / 60`) — not a 760 px wash across the face |
+| The ring's inner line (`C41`) | Inner edge a fwidth step; the outer smoothstep kept. Half-width keys Δ0 (open 106 / f453 108 / f459 17.64 / f463 gone); visible feather `2(w+e)` → `2w+e`: f453 16.24 → 13.24, f459 23.64 → 20.64, −3.00 board px (macro ≈ −1.5 px) |
+| The hold's stillness (`C45`) | s05's middle pose copied to f417 / f420 / f423; f417–423 slides 0.0 px/frame on tier 1. The key count, the path, and every zoom and roll landing are unchanged |
+| The hang, the patch, the seats (`C42`, `C43`) | Hang albedo `panel` ↔ `smoke` at `HANG_MIX = 0.5`; board patch alpha 0.30 → 0.16 (0.55 stop 0.10 → 0.06, `PATCH_PAD = 0.12`); seat ellipse `SEAT_R = 0.9 · STONE_R = 19.8 px`, Ø 39.6 ≤ the stone trace Ø 44, `SEAT_ALPHA = 0.12`. bbox: 14.500 s 1,080 × 1,240 (Δ0 / 0), 15.200 s 1,080 × 1,180 (Δ0 / 0) |
+
+## Open debts carried out of S3b
+
+Each entry: what it is, why it is not done now, and who picks it up. None moved an outline or a
+beat in this period.
+
+- **Eight contact rings on the head's depth.** The arrival's eight rings still balloon by the
+  picture law the halo used before `C28`; the same `glowZoom` projector that sized the halo could
+  size them, on the `C44` element that is kept. Drafted this period and reverted; held for the
+  person to see before another pass. *Who:* this stage's beam hand, at its next opening.
+- **Deck slice-by-slice — withdrawn.** The 42 existing struts per echo were drafted to reveal over
+  the echo's own eight-frame rise; the f345 bbox moved 761 × 1,112 → 677 × 1,059 (width −84,
+  height −53). The outline moves, which the hard boundary forbids; withdrawn in `e3ce516`, not
+  rebuilt here. *Who:* the T2 set hand, if a later period retries inside the unchanged outline.
+- **Head light on the print.** The print is an instanced field; `frame.md` · Light rules that
+  family no shadow casting, so landing the 40 px spill on the dots needs a second light path. Not
+  built. *Who:* the light/look hand at a later pass.
+- **RAIN table, s04 leave and s05 entry/rise.** The 44-drop seeded system carries the s06/s07
+  rows only; s04's vertical leave out of the print's comb and s05's leaning-up entry/rise are
+  described by the pages but absent from the table. Deferred this period. *Who:* the rain/void hand
+  with stage 9's event map.
+- **Air's near band into the world depth pass.** The motes still soften as a picture layer, not
+  through the gather's depth law; it is the only idea that closes residual (4), but it rides a new
+  pass row and was held out of this pile. Deferred. *Who:* the T2.5 / T3.5 effects hand.
+- **Decode tick not mounted.** `C46`'s CSD writes the Tick and Accent at f312, but the score is
+  not on the render's audio path; the tick is inaudible until stage 9 mounts the sound
+  (`stage2/K8`). *Who:* stage 9.
+- **The label's ≈44 px Type size.** The `cat` label reads 43.75 ≈ 44 px on screen, between the
+  act's three Type sizes; a new size is a C row under Materials 6/Type, costed both ways and not
+  built. *Who:* the Type/look hand at a later opening.
 
 ## Slot 5 · The macro's claim with the copy off — T3.6
 

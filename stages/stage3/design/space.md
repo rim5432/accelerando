@@ -29,6 +29,8 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
   receding up and to the right behind it; the readout's board, 290 × 190 px, on top with the
   three bars across it, the long one growing to the bright head
   ([`film/devices/alexnet.js`](../../../film/devices/alexnet.js); [`choices.md`](choices.md) · C19).
+  The print's ink reads in dot area, not alpha alone: a cell's dot grows with its own tone, the
+  alpha fixed, the mean coverage held 1.000 (`C38`).
 - **Extent on screen.** From `frames.csv` `obj_*` at the reference still:
   - f345, 11.500 s: bbox x0 0, y0 337, x1 333, y1 851 capture px — 333/480 ≈ 69 % of frame
     width, band 39.5 %–99.6 % of frame height.
@@ -96,7 +98,10 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
   across the board reads as a skim (`frame.md` · Motion look, Depth blur).
 - **Support · ground · void.** The slab floats on the void; no ground, no table, no shadow on
   a floor. Its median brightness stands apart from the dark field, as the reference's board
-  does (`constraints.md` · K6).
+  does (`constraints.md` · K6). Two contact marks share one footprint law: the slab's own 12 %
+  patch (centre alpha 0.16, 0.55 stop 0.06, `PATCH_PAD = 0.12`) and each seated stone's ellipse
+  (`SEAT_R = 0.9 · STONE_R = 19.8 px`, Ø 39.6 ≤ the trace Ø 44, `SEAT_ALPHA = 0.12`); they are
+  tuned as a pair so the stones do not read pasted onto the floating slab (`C43`).
 - **Light.** The lit-solid model's key and third-fill, no rim; board and stones are matte lit
   solids, one tone per plane, no specular (`frame.md` · Light, Materials 1).
 - **Occlusion.** At the skim the nearest stones soften and leave the frame's lower band; the
