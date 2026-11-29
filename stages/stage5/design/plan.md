@@ -195,27 +195,36 @@ The probe window is re-anchored to the film clock (`C27` paid 2026-11-28): slot 
 
 ### T3 · Slot 12 · IMO 2025
 
-- **T3.1** Set. `stages/stage5/probes/s12`: the plane figure — circles, diameter, chords, secants,
-  points A–P as staging — drawn line by line on the Paper plane; geometry and extent per
-  [`space.md`](space.md) · Slot 12. **Comes to:** the figure stands from the window's first frame;
-  the labels land as it resolves; the hold still, blurred, reads figure, points and the head at the
-  first point.
-- **T3.2** Camera. `stages/stage5/probes/s12`: the punch through the shatter, then the frontal hold
-  with the very slow push at one reading distance, per [`camera.md`](camera.md) · Slot 12 and its
-  *The path curve* block; no roll, no glide. **Comes to:** every frame posed from its time alone;
-  the strip reads punch, draw-on and push; the head returns to the first point.
-- **T3.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
+- **T3.1** Set. `stages/stage5/probes/s12`: IMO 2025 P2's own construction, solved and set on a
+  vertical line of centres — Ω (M, lower) and Γ (N, upper) meeting at A and B, the axis MN cutting
+  Ω at C and Γ at D, P the circumcentre of △ACD, the line AP meeting Ω again at E and Γ again at F,
+  H the orthocentre of △PMN — drawn in the construction's own order on the Paper plane; geometry and
+  extent per [`space.md`](space.md) · Slot 12. **Comes to:** the pen lands on A on the window's first
+  frame (the transition node is the drawing node); Ω, Γ, the axis, AC, AD, the two bisectors, AP,
+  PM, PN, the altitude; the points land as the figure resolves; the hold still, blurred, reads
+  figure, points and the head at A.
+- **T3.2** Camera. `stages/stage5/probes/s12`: the punch onto A, then the frontal hold with the very
+  slow push at one reading distance and one monotonic drift (+x, 0.14 u over the window), per
+  [`camera.md`](camera.md) · Slot 12 and its *The path curve* block; no roll, no second direction.
+  **Comes to:** every frame posed from its time alone; the strip reads punch, draw-on, push and
+  drift; the head returns to A and holds.
+- **T3.3** The picture. The window rendered at `--quality looks`, the stills, the seek test.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the exit is the figure's enlargement
   and flight up-left, not a fade.
 
-**Status.** Built, L4–L6. The figure stands on `Paper` from frame 0 (three circles, a vertical
-diameter, two chords, a secant, 16 staged stations A–P, 240 stars behind); the hold reads 77.5 % ×
-68.5 % against the 74.4 % × 70.3 % band, its width over on the letter sprites; the punch, the
-draw-on and the very slow push read in the strip with no roll and no glide, the head at the first
-point throughout; the exit enlarges and flies up-left, no fade; the 24 px blur keeps the figure,
-the stations and the head; seek is 0. Owed: the head glow to the mount (`C24` · T6.1), and the
-letter sprites, label offsets, world scale and the exit's flight magnitude to slot 12's camera
-line. The probe window is re-anchored to the film clock (`C27` paid 2026-11-28): slot 12 sits on f1264–1408, 144 f / 4.8000 s; the old `SLOT_START` 1644 (99 f) stand-in no longer stands. Seek purity and the draft-cost retest remain on account pending the next render pass.
+**Status.** Rebuilt 2026-11-30 (`C48`, `L68`): the figure is P2's solved construction, not a
+generic plane sketch (the old three circles and the 16 pseudo-stations are gone). rΩ 2.0, rΓ 2.6,
+MN 2.5 solve A(−1.874, 0.698), B(1.874, 0.698), C(0,−2), D(0,5.1), P(2.231,1.55), E(1.442,1.386),
+F(2.437,1.593), H(0.66,1.55); the pen starts on A at frame 0 and draws Ω 0.02–0.56, Γ 0.56–1.10
+over the top, the axis 1.14–1.40, AC, AD, the two bisectors, AP with E and F, PM/PN and the
+altitude that puts H by 2.82, then returns to A. The hold reads 75.8 % × 63.5 % (bbox 72,593–896,1812)
+with centroid 44.8 % ×, 62.6 % y against the 74.4 × 70.3 / 45.3 / 62.6 band — the 6.8 pp height gap
+is the reference's dashed halo, not ours (A14); the one-way drift reads in the strip; the exit
+enlarges and flies up-left, no fade; the looks render is 144 f / 4.800 s / 1080 × 1920 (1,504,800 B,
+s12-construction-v7.mp4) and was sent to Feishu on the user's instruction. Seek is 0. Owed: the head
+glow to the mount (`C24` · T6.1), and the film camera's own drift to the mount batch — the probe's
+`path.js` carries the stand-in. The probe window is re-anchored to the film clock (`C27` paid
+2026-11-28): slot 12 sits on f1264–1408, 144 f / 4.8000 s.
 
 ### T4 · Slot 13 · GR00T N1.7
 

@@ -86,22 +86,24 @@ Set: Paper, the labelled diagram ([`space.md`](space.md) · Slot 12). Reference 
 | State | Shot | Path and states | Speed (ref. measured) | Zoom | Roll | Focus · blur | Anchors · occlusions |
 |---|---|---|---|---|---|---|---|
 | A · punch; tree shatters; head returns | punch-in through the shatter | the old tree breaks; the head returns to the first point | −65, +119 then −9, −12 px/s | +42 then −3 %/s | 0 | focus the returning head; heavy shutter in the shatter | head out the bottom, back up to point A |
-| B · hold with a very slow push | frontal hold, one reading distance | the figure is drawn and held; the head creeps from the first point | −3, +2 px/s | +2 %/s, endpoint ×1.13 | 0 | focus the figure and the point labels; crisp | head creeps from the first point; labels kept clear of the HUD band |
+| B · hold with a very slow push | frontal hold, one reading distance | the figure draws itself from A, then holds; the head creeps from the first point; the aim drifts one way (+x, 0.14 u over the window) | −3, +2 px/s | +2 %/s, endpoint ×1.13 | 0 | focus the figure and the point labels; crisp | head creeps from the first point; labels kept clear of the HUD band |
 
 - Means per phase: [`evidence.md`](evidence.md) · Slot 12 (`reference/03_motion/camera.csv` per-phase rows).
 - **Transition out.** The figure enlarges and flies off up-left; the gap is rain, 46.8–47.5 s.
 - **Why this move.** The set is a labelled diagram, and a diagram is read at one distance: any
-  glide or roll would ask the viewer to re-read the labels. The long hold with the slow push is
-  the Paper affordance, not a slow shot for its own sake
-  ([`stage1/design/camera.md`](../../stage1/design/camera.md) · Paper). The push stays inside
-  the ×1.4 inside-node limit.
+  glide or roll would ask the viewer to re-read the labels. The draw is the entrance — the
+  transition node is the drawing node, and the pen lands on A on the window's first frame. The
+  long hold with the slow push is the Paper affordance, not a slow shot for its own sake
+  ([`stage1/design/camera.md`](../../stage1/design/camera.md) · Paper). The one drift is
+  monotonic and never crosses the label band; it gives the star field its parallax (space
+  against the plane). The push stays inside the ×1.4 inside-node limit.
 
 ### The path curve
 
 - **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (the rig, [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md)) and not the narrative arc.
 - **Station.** P(s = 0.9783) = (156.528, 184.978, 0), P(s = 0.9848) = (157.568, 199.984, 0) [`computed`]; the roll +1.56°, tangent 86.2° at s = 0.9848.
-- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot; view direction fixed 16° left, 9° above the normal (`stage1` · rig); position = target + view/zoom. Hold: zoom 1.13, d = 15.4008/1.13 = 13.629 u.
-- **Rule.** position = target + view/zoom: the dolly along the normal is the slow push; the aim's offset is held in screen pixels; the track keeps the figure on one reading distance; the push is smoothstep, the creep linear (rig easing).
+- **Poses** [`designed`; coordinate triples computed at the module as it stands, not yet posed here]: target the station foot; view direction fixed 16° left, 9° above the normal (`stage1` · rig); position = target + view/zoom. Hold: zoom 1.13, d = 15.4008/1.13 = 13.629 u. The aim's own x drifts one way across the window, +0.14 u from its first value (−0.015 in the probe's station frame), linear in t; the drift is the only track, no second direction.
+- **Rule.** position = target + view/zoom: the dolly along the normal is the slow push; the aim's offset is held in screen pixels and its one-way drift is the only track; the track keeps the figure on one reading distance; the push is smoothstep, the creep linear (rig easing).
 - **d(t), v(t), a(t).** d = 15.4008/zoom: 13.629 u at the hold [`computed`]. v and a split into the track and the dolly; the push is where the dolly term, not the track, does the work; no speed in the hold.
 - **Curvature.** κ_c(s) runs 0.000387 → 0.000331 u⁻¹ across s 0.9783 → 0.9848 (radius 2,586 → 3,020 u) [`computed`]; the dolly term −V·zoom′/zoom² adds to the track curvature; κ = 0 in the hold.
 - **Length.** Track arc 15.1 u plus dolly 1.8 u = 16.9 u over the slot, ≈ 3.52 u/s over our 4.800 s window [`computed`].

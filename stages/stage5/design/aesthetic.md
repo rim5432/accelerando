@@ -82,11 +82,11 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 | # | Clause | Decided |
 |---|---|---|
-| A11 | The figure is Paper: flat ink on `void` — circles, a diameter, chords, secants, points A–P as staging, one letter a point; the beam is the pen, the ink is `wire`. | C11 |
+| A11 | The figure is Paper: flat ink on `void` — IMO 2025 P2's own construction, two circles on one line of centres, the axis, the chords, the bisectors, the line AP, the triangle PMN and its altitudes; points A–H, M, N, P as staging, one letter a point. The beam is the pen; the ink is `wire` at two weights, the given lines brighter than the construction that puts the derived points. | C11, C48 |
 | A12 | There is no surface, no solid, no token but the line and the head: the figure floats in the star field, and the labels sit with the figure on the plane, not in the screen band. | C11 |
-| A13 | The verb is prove: the beam draws the figure line by line, the points land as the figure resolves, the hold lets it be read, and the figure enlarges and flies off up-left. | C11 |
-| A14 | The reference's labels A–Γ and the flare at point E are not carried over; ours stage A–P, and the E flare is dropped. | C11 |
-| A15 | The stance is a reader at a blackboard, not a solver inside the problem: a frontal hold at one reading distance, the slow push the plainest close attention, with no glide and no roll. | C11 |
+| A13 | The verb is prove: the pen lands on A on the window's first frame and draws the construction in its own order — Ω, Γ, the axis CD, AC, AD, the two bisectors that put P, the line AP with E and F, PM and PN, the altitude that puts H; the points land as the figure resolves, the hold lets it be read, and the figure enlarges and flies off up-left. | C11, C48 |
+| A14 | The reference's circle-name labels and its flare at point E are not carried over; ours stage A–H, M, N and P, and the flare is dropped. The claim's circle and tangent are not drawn: the verdict stays withheld (A16). | C11, C48 |
+| A15 | The stance is a reader at a blackboard, not a solver inside the problem: a frontal hold at one reading distance, the slow push the plainest close attention, and one monotonic drift (+x, 0.14 world unit over the window) the only track; no roll, no second direction. | C11, C48 |
 | A16 | The line is the beauty; the score is the claim: the problem itself, the marks' names beyond A–P and the verdict on the solution stay withheld. | C11 |
 
 ### Slot 13 · GR00T N1.7 · 2026.04

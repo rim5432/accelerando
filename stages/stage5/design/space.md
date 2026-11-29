@@ -77,23 +77,33 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 - **Family.** **Paper**: a drawn figure on a plane — lines and labels, nothing lit
   ([`stage1/design/space.md`](../../stage1/design/space.md) · *Seven set families*, Paper; the
   reference member is the plane figure 41.3–46.7 s).
-- **What stands.** The beam-drawn plane figure: circles, a diameter, chords, secants; points
-  A–P as staging, one letter a point. The beam is the pen; the ink is `wire`. There is no
+- **What stands.** IMO 2025 P2's construction, solved and set on a vertical line of centres:
+  Ω (centre M, the smaller, lower) and Γ (centre N, the larger, upper) meet at A and B; the
+  line MN cuts Ω at C and Γ at D, with C, M, N, D in that order; P is the circumcentre of
+  △ACD; the line AP meets Ω again at E and Γ again at F; H is the orthocentre of △PMN. Every
+  point is where its construction puts it — rΩ 2.0, rΓ 2.6, MN 2.5 (raw), solved by
+  [`../../../work/geometry_p2.py`](../../../work/geometry_p2.py). The beam is the pen;
+  the ink is `wire` at two weights (the given lines 0.86, the construction that puts the
+  derived points 0.52); points A–H, M, N, P as staging, one letter a point. There is no
   surface, no solid, no token but the line and the head.
 - **Support · ground · void.** The figure floats in the star field; no ground. The labels sit
   with the figure on the plane, not in the screen band.
-- **Extent at the hold** (`frames.csv` f1347, still 44.90 s): bbox (22, 249)–(379, 848) —
-  74.4 % width, 70.3 % height; centroid 45.3 % ×, 62.6 % y; `obj_n` 914. Hold band median
-  77.1 % width, 68.7 % height.
+- **Extent at the hold** (t = 3.0 s, still 44.90 s): bbox (72, 593)–(896, 1812) — 75.8 %
+  width, 63.5 % height; centroid 44.8 % ×, 62.6 % y. Band: 74.4 % width, 70.3 % height,
+  centroid 45.3 % / 62.6 %. The 6.8 pp height gap is real: the band's height counts the
+  reference's dashed halo, which this slot does not carry (A14).
 - **Light / material.** Flat ink on nothing: `wire` lines, one face for the point labels. No
   glow, no shadow, no outline on the type ([`frame.md`](../../../frame.md) · *Light*, *Type*).
-- **Entrance · exit.** Arrives out of slot 11's streaks; leaves as the figure enlarges and
-  flies off up-left (gap 46.8–47.5, `camera.md` § 3).
-- **What it affords.** One move only: a long hold with a very slow push. A labelled diagram is
-  read at one distance; any glide or roll would ask the viewer to re-read the labels
-  ([`stage1/design/camera.md`](../../stage1/design/camera.md) · *The grammar: set → move → why*,
-  Paper). The reference's flare at point E is not carried here. The defence — that the
-  affordance, not the pacing, carries the read — is [`aesthetic.md`](aesthetic.md) · Slot 12.
+- **Entrance · exit.** The window's first frame lands the pen on A, and the drawing is the
+  entrance — the transition node is the drawing node; the ink arrives in the construction's
+  own order. The figure leaves as it enlarges and flies off up-left (gap 46.8–47.5,
+  `camera.md` § 3).
+- **What it affords.** The draw itself, then one move: a long hold with a very slow push and
+  one monotonic drift (+x, 0.14 world unit over the window). A labelled diagram is read at
+  one distance; no roll, no second direction ([`stage1/design/camera.md`](../../stage1/design/camera.md)
+  · *The grammar: set → move → why*, Paper). The reference's flare at point E and its
+  circle-name labels are not carried (A14). The defence — that the affordance, not the
+  pacing, carries the read — is [`aesthetic.md`](aesthetic.md) · Slot 12.
 
 ### Slot 13 · GR00T N1.7 · reference f1401–1626 · ours f1408–1568
 - **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C12, K13, K20.
