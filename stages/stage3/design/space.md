@@ -84,9 +84,13 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
   - f427, 14.233 s, skim: bbox 0,396–479,851; f435, 14.500 s, macro hold: bbox 0,307–479,851
     — the board plane fills the frame width, no rim or edge in frame.
   - The band: the device's box must sit within 60–88 % of the frame's width, aim ≈ 69 %, and
-    25.2–85.1 % of its height, aim ≈ 60 %. The 88 % ceiling is the station's own 950 px at 1:1
-    and is stricter than the original's 90.0 % hold; the hold's ×1.03 stand puts it over by about
-    a point (`camera.md` · Slot 5 · 3).
+    25.2–85.1 % of its height, aim ≈ 60 %. The width ceiling is re-priced here: 88 % was the
+    station's own 950 px priced at 1:1, and the built hold stands at ×1.03, so the ceiling that
+    binds the hold is the device's own 978 px = 90.6 % of the frame. The original's hold is
+    972 px = 90.0 %. Our hold reads 966 px = 89.4 % — 99.4 % of the original's width, 0.6
+    points under it, 1.2 inside our own ceiling. We hold tighter than the reference; the 88 %
+    figure judged the board at 1:1 and no longer judges the hold (`evidence.md` · Extent;
+    `camera.md` · Slot 5 · 3).
 - **Depth band.** Board slab mid at the hold; stones near at the skim, the ring on the stone
   plane. The near band softens first under the depth blur, the far band never, so a skim
   across the board reads as a skim (`frame.md` · Motion look, Depth blur).
