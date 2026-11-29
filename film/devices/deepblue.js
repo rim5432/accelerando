@@ -2,7 +2,7 @@
 // (systems/camera.js) — x across, y up, z toward the camera, origin at the head's park above the
 // board's far rim; lengths in pixels at the station's depth. Its verb is *move*; the board stands at
 // the position after Kasparov's 16…Bc6 and plays the three plies before the resignation
-// (stage2/A22–A29, C77). Nothing is named on screen; the copy carries the score. Pieces are lit
+// (stage2/A22–A29, A34). Nothing is named on screen; the copy carries the score. Pieces are lit
 // solids, flat, one tone to a plane, no gloss (frame.md · Materials); the board is paper and smoke.
 // Every state is a function of the frames since the head arrived.
 import { PIXEL } from "/film/systems/camera.js";
@@ -88,7 +88,7 @@ const EVERY = 13; // frames: a move to a pulse; one frame clear of CARRY + RING
 const CARRY = 9; // frames a piece is carried for
 const RING = 3; // frames the ring takes to open before a move, and to close on the piece after it
 const LEAVE = 3; // frames into the taker's carry that a taken piece starts to go: it leaves as the taker charges
-// The board's matter and its beats (stage2/C104).
+// The board's matter and its beats (stage2/A22–A25, A34).
 const SHADE = 0.45; // the light taken under a piece's foot: it seats in the board, on the side the key leaves
 const HOP = { px: 8, delay: 1.2, frames: 14 }; // the strike's wave through the ranks: each rank hops in turn, the far rank first
 const WAKE = { wide: 16, live: 0.6, rest: 0.24 }; // a move's path: its width, its light while the piece is carried and after
@@ -115,7 +115,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   base.add(new THREE.LineSegments(new THREE.EdgesGeometry(base.geometry), line(0.7)));
   board.add(base);
   // The squares are inlaid tiles, a hair proud of the base so the edge catches the key as a bevel;
-  // the face carries a satin sheen (stage2/C111).
+  // the face carries a satin sheen (stage2/A24).
   const square = new THREE.BoxGeometry(px(SQUARE), px(SQUARE), px(3));
   for (let rank = 0; rank < FILES; rank++)
     for (let file = 0; file < FILES; file++) {
@@ -126,7 +126,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
       tile.position.set(px((file - 3.5) * SQUARE), px((rank - 3.5) * SQUARE), px(1.5));
       board.add(tile);
     }
-  // The face's satin (stage2/C111): a broad band of the key returned off the polished tiles — no
+  // The face's satin (stage2/A24): a broad band of the key returned off the polished tiles — no
   // texture, only the finish, so the squares read as a surface and not as two inks.
   const sheen = (() => {
     const canvas = document.createElement("canvas");
@@ -155,7 +155,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   satin.position.z = px(3.2);
   board.add(satin);
 
-  // The rim takes the key (stage2/A24, C104): its top edge a line of light, so the board reads a
+  // The rim takes the key (stage2/A24): its top edge a line of light, so the board reads a
   // thing with a face and not a diagram laid on the void.
   const side = across / 2 + RIM;
   board.add(
@@ -254,7 +254,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
     }
     return token;
   };
-  // A piece seats in the board (stage2/A24, C104): a soft shade under its foot, toward the side the
+  // A piece seats in the board (stage2/A24): a soft shade under its foot, toward the side the
   // key leaves. It stays while the piece lifts and goes with it when taken.
   const shadeOf = (() => {
     const canvas = document.createElement("canvas");
@@ -298,7 +298,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   };
   for (const [file, rank, kind, white] of POSITION) put([file, rank], kind, white);
 
-  // A mark on the square a move lands on (stage2/A24, C104): a soft annulus in the move's light —
+  // A mark on the square a move lands on (stage2/A24): a soft annulus in the move's light —
   // paper for the machine, wire for the champion — one clean edge inside it. Three concentric tori
   // would read as a target; the rings write no depth, so a halo's front cannot hide the edge under it.
   const annulus = (hex) => {
@@ -355,7 +355,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
       [torus(3, PALETTE.wire, 1, 6), 1],
     ],
   };
-  // The light a move leaves on its square (stage2/A23, C68, C104): a soft disc, opening with the ring
+  // The light a move leaves on its square (stage2/A23): a soft disc, opening with the ring
   // and staying after it, so the machine's path is read on the board by the win; the champion's moves
   // leave none of it.
   const sprite = document.createElement("canvas");
@@ -382,7 +382,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
     board.add(pool);
     return pool;
   });
-  // A move leaves a wake along its path (stage2/A25, C104): a strip of the move's light — paper for
+  // A move leaves a wake along its path (stage2/A25): a strip of the move's light — paper for
   // the machine, wire for the champion — bright while carried, a quiet line after.
   const wakeOf = (() => {
     const canvas = document.createElement("canvas");
@@ -422,7 +422,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
       board.add(mesh);
       return mesh;
     });
-  // A taken piece leaves as a burst (stage2/A25, C104): dust — square sprites in pixels, each a closed
+  // A taken piece leaves as a burst (stage2/A25): dust — square sprites in pixels, each a closed
   // form of the frames since the take, throws seeded — and a ring of paper light on its square; the
   // queen's is the larger, because it is the win.
   let seed = 1997;
@@ -518,7 +518,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
       token.position.copy(
         squareOf([from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u]),
       );
-      // The strike's wave (stage2/C104): the piece's rank hops in its turn, the far rank — under the
+      // The strike's wave (stage2/A34): the piece's rank hops in its turn, the far rank — under the
       // head's park — first, so the board is struck like a table and not swung like a card.
       const lag = (since - (FILES - 1 - from[1]) * HOP.delay) / HOP.frames;
       const hop = lag > 0 && lag < 1 ? 2 * HOP.px * Math.sin(Math.PI * lag) * (1 - lag) : 0;
@@ -605,9 +605,9 @@ export function makeDeepBlue(THREE, { solid, line }) {
     });
   }
 
-  // Where the hold is sharp (stage2/C106): the square the machine's moves land on most, f5, lifted by
+  // Where the hold is sharp (stage2/A27): the square the machine's moves land on most, f5, lifted by
   // half a carried piece's rise — so a piece in the air over it is as sharp as one standing on it, the
-  // near rank softens first and the far rank never (space.md · Slot 3).
+  // near rank softens first and the far rank never (stage2/A27).
   board.updateMatrixWorld(true);
   const sharp = board.localToWorld(squareOf([4.75, 4]).setZ(px(LIFT / 2)));
   return { object, park, sharp, play };

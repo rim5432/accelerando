@@ -1,6 +1,6 @@
 // The HUD's three fields (stage2/K6, K11): the year, the title and the subtitle, each a still of
 // what its window's strings have done by an instant. Every value is a function of the instant
-// (stage2/C38).
+// (stage2/A10).
 import { FILM, HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/film/timing.js";
 import { STEPS, changeAt } from "/film/systems/change.js";
 import { NOTES } from "/film/notes.js";
@@ -11,7 +11,7 @@ const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const digitsOf = (text) => Number(text.replace(/\D/g, ""));
 const shapeOf = (text) => text.replace(/\d/g, "#");
 
-// The note's answer lasts nine frames, matching beam.js's ring (stage2/A9, C94).
+// The note's answer lasts nine frames, matching beam.js's ring (stage2/A9).
 const RING = 9;
 
 // The note's answer to the head, at a frame: 1 on the beat, easing to 0 across RING frames. The
@@ -85,7 +85,7 @@ export function hudAt(t) {
       ...held("new", node.sub, clamp((step.decoded - 1) / STEPS.subFor)),
     ],
     lines: (node.lines ?? []).map((text, i) => ({ key: String(i), text, opacity: 1 })),
-    // A note is the device's own line (stage2/A8–A9, C79, C94): in and out by opacity across its
+    // A note is the device's own line (stage2/A8–A9): in and out by opacity across its
     // frames, in the dot's own red, and carrying the head's answering flare. The note's beat is
     // when it is in; in this stage's two notes no strike falls inside the words' window.
     note: (() => {
@@ -144,7 +144,7 @@ function build(line) {
 }
 
 // What a line shows at the instant, set whole: its glyphs' opacities, its reels' places, its own
-// — and, for a note, the light the head's shock puts in it (stage2/C94).
+// — and, for a note, the light the head's shock puts in it (stage2/A9).
 // A title is not yet a line to read while it decodes, and the layout's checks are told so.
 function update(el, { text, from, roll = 1, shown, opacity, glow }) {
   if (shown !== undefined) {
@@ -159,7 +159,7 @@ function update(el, { text, from, roll = 1, shown, opacity, glow }) {
   }
   if (glow !== undefined) {
     // The field wears the light, not the line: the note's colour and its shadow are the field's
-    // declarations, so the value has to sit where those resolve (stage2/C94).
+    // declarations, so the value has to sit where those resolve.
     el.parentElement?.style.setProperty("--glow", glow.toFixed(3));
     el.style.setProperty("--glow", glow.toFixed(3));
   }

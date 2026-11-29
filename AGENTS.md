@@ -25,7 +25,8 @@ a code block in a reply.
   aesthetic is not a comment but a stand-in of the record: it is an `E` row in the stage that owns
   the file, and it exits at that stage's line (`stage1/K21`). A semantic setting the code needs
   points at the aesthetic clause that carries it (`stageN/A<n>`); it is not restated beside the
-  line.
+  line, and it does not point at `space.md` or `camera.md` directly — the clause carries that
+  pointer.
 - **Documentation.** Place file and module documentation at the top. Keep a local comment only where
   it is necessary, and do not relocate a critical explanation away from the code just to centralize
   it.

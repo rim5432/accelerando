@@ -220,7 +220,7 @@ The reading is [`AGENTS.md`](../../../AGENTS.md) · *Code*, applied to `film/`, 
    `E` row, and it leaves at that stage's line. The test is the referent, not the length — a sentence
    that can be lifted out of the code and read unchanged in a stage page belongs in that page. A
    setting the code needs is cited there, not restated: the page's `A` clause is its address
-   (`stageN/A<n>`).
+   (`stageN/A<n>`), and the clause, not the code, names the object page that carries its dimension.
 3. **The state.** Every frame is a function of its time alone: no clock, no unseeded chance, no
    value carried from the frame before, and one `hf-seek` path.
 4. **The dead.** No unused export, no commented-out code, and no helper copied into a second

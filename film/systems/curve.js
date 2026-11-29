@@ -3,7 +3,7 @@
 //
 // The run is eight units to a year. A station's frame is six units wide, and the camera's legs
 // between stations need the room; at a quarter of a unit a year the origin lay under the
-// Perceptron's slab (stage2/C59).
+// Perceptron's slab (stage2/A16).
 import { CLOCK, FILM } from "/film/timing.js";
 import { PALETTE } from "./tokens.js";
 
@@ -119,7 +119,7 @@ export function makeCurveTube(THREE, curve, segments = 320) {
   group.add(tube(TUBE_RADIUS - 0.5, pink.clone().lerp(new THREE.Color(PALETTE.core), 0.6), 0.15));
   // The window: `cut` the head's place on the clock, `reveal` true from the reveal slot on, and
   // `dim` how much of the ridden stretch still shows — the head parks off the curve on a device, so
-  // a stub left at the cut hangs in the empty frame beside the dot and reads as a scratch (C91).
+  // a stub left at the cut hangs in the empty frame beside the dot and reads as a scratch.
   group.setWindow = (cut, reveal, dim = 1) => {
     group.visible = reveal || dim > 0;
     if (!group.visible) return;

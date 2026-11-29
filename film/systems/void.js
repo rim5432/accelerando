@@ -6,8 +6,8 @@ import { LENS, PIXEL, skyBox } from "./camera.js";
 import { OPEN, PALETTE, rgba } from "./tokens.js";
 
 // A band: depth range, density over its whole box, dot width and brightness. The far band barely
-// moves in a ride; the near one crosses the frame in a third of it. Densities are C45's counts over
-// twenty units, so a hold's sky is what it was when the run grew eightfold (stage2/C59).
+// moves in a ride; the near one crosses the frame in a third of it. Densities are the sky's counts over
+// twenty units, so a hold's sky is what it was when the run grew eightfold (stage2/A4).
 const BANDS = [
   { depth: [250, 600], density: 0.0828, size: 2, alpha: 0.5 },
   { depth: [35, 100], density: 0.206, size: 3, alpha: 0.66 },
@@ -30,7 +30,7 @@ const TWINKLE = {
 };
 // The air around the subject: a soft ellipse of the picture's pixels about the device's centre, the
 // air thinned to `least` at the middle and full at the rim — no light added, none taken from the
-// subject (stage2/A4, C76). The shape is keyed by slot: the Perceptron's slab is 78 px above the
+// subject (stage2/A4). The shape is keyed by slot: the Perceptron's slab is 78 px above the
 // head's park, Deep Blue's board 149 px above it and a little to its right.
 const CLEARING = {
   s02: { up: 78, right: 0, rx: 500, ry: 380, least: 0.12 },
@@ -255,7 +255,7 @@ export function drawSky(ctx, sky, t) {
   ctx.fillStyle = ctx.strokeStyle = PALETTE.paper;
   ctx.lineCap = "butt";
   // A dot is sized in pixels, so a wide framing would hold many times a hold's stars at a hold's
-  // brightness and whiten the frame (stage2/C59): the share of them drawn is the square of the
+  // brightness and whiten the frame (stage2/A4): the share of them drawn is the square of the
   // magnification, so the light a frame carries is the same at every stand, in fewer, brighter stars.
   const fade = fadingOf(frameOf(t));
   const share = Math.min(1, sky.rig.moveAt(t).zoom ** 2) * fade.keep;
@@ -278,7 +278,7 @@ export function drawSky(ctx, sky, t) {
           const trail = was && was(x, y, z, a).front ? Math.hypot(b.x - a.x, b.y - a.y) : 0;
           // A trail is its dot's light along its length, so a frame of trails carries that many
           // times a hold's: as trails lengthen the share of them falls with the square root of the
-          // stretch, and a dash is a few bright streaks on the void, not a white one (stage2/C81).
+          // stretch, and a dash is a few bright streaks on the void, not a white one (stage2/A2).
           if (xyz[i + 3] * Math.sqrt(Math.max(1, trail / width)) >= share) continue;
           if (trail >= width) rain.push(a.x, a.y, b.x, b.y);
           else {

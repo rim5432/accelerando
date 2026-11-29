@@ -329,10 +329,12 @@ The weights, in order:
 - **Evidence proves.** An `evidence.md` is the only page that may claim correspondence with the
   original: frames and times, the still, the measured row, our side, the difference. A node without
   a complete row is not evidenced, whatever the prose says.
-- **The aesthetic page reads and decides nothing.** Its only authority is over the meaning of what
-  is already designed, and it carries no dimension or magnitude: it cites the page that does. Its
-  `A` clauses are that authority made citable — one setting to a row, the `C` that decides it named
-  on the row — and a comment points at a clause instead of restating it.
+- **The aesthetic page reads and decides nothing, and it is the code-facing layer.** Its only
+  authority is over the meaning of what is already designed, and it carries no dimension or
+  magnitude, no count and no frame count: it cites the page that does. Its `A` clauses are that
+  authority made citable — one setting to a row, the `C` that decides it named on the row, the
+  object page it cites where one carries the dimension. A comment points at a clause, never at
+  `space.md` or `camera.md` directly.
 - **The register tracks and decides nothing.** It holds where the content's state lives, not the
   content itself.
 - **Each page answers to its rows.** Every section of an explanatory page names the `C` row that

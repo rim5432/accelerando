@@ -38,7 +38,7 @@ export function makeBeam(rig) {
     size: between(SPARK.size),
   }));
 
-  // On a note's beat the head's light takes the words' ring and gives its own (stage2/A9, C94);
+  // On a note's beat the head's light takes the words' ring and gives its own (stage2/A9);
   // RING matches hud.js's note glow.
   const RING = 9; // frames the answer lasts
   function noteLight(t) {
@@ -47,7 +47,7 @@ export function makeBeam(rig) {
     const note = NOTES[node.id];
     if (!note) return 0;
     // The words' landing alone: the arrival already draws the head white through its own burst, and
-    // answering it again puts a second flare on the crash (C110).
+    // answering it again puts a second flare on the crash (stage2/A9).
     const beat = note.from + (note.in ?? 4);
     const age = frame - beat;
     return age >= 0 && age < RING ? 0.45 * (1 - age / RING) : 0;

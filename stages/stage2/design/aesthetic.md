@@ -30,6 +30,12 @@ it. A clause decides nothing by itself; it is the page's citable form of a decis
 recorded. The prose below is the reading that explains the clauses; where a reading and a clause
 disagree, the clause wins.
 
+This page is the code-facing layer. [`space.md`](space.md) and [`camera.md`](camera.md) carry the
+project-facing detail — dimensions, magnitudes, paths — and the clauses below cite them; a code
+comment cites a clause, never the object page directly (`stage1/C89`). A clause carries no binding
+number — no dimension, magnitude, count or frame count; the number lives in the `C`/`K` that decides
+it or the object page that carries it. Its job is the meaning the code cites.
+
 ## The clauses
 
 ### The stage
@@ -41,40 +47,47 @@ disagree, the clause wins.
 | A3 | The boom is a ring of the head's light: a thin annulus, frame-wide when it leaves, its lines reading as striations, the spokes outside it — a wall crossing the picture, not a ring that blinks. | C75 |
 | A4 | The air thins about the subject: the nearest stars carry a share of their light, a cosine bell with no rim; the field keeps its density at the frame's edges. | C76 |
 | A5 | Through the dash the trail is a comet: a band of `beam-pink` about the line, wide and bright at the head, a hair at its tail, the head's sparks scattered off it. | C107 |
-| A6 | The band folds into the line within eight frames of the strike; under the dot only the line remains. | C107 |
+| A6 | The band folds into the line within the strike's first frames; under the dot only the line remains. | C107 |
 | A7 | After the strike the covered stretch freezes where it landed and cools; it stands under the dot through the push and most of the glide, and thins to a hair before the win. | C89 |
 | A8 | The note's line is in the dot's own `ember`, the only colour the light has; the word reads as spoken by the lit thing, not captioned by the film. | C79 |
-| A9 | The note and the dot answer on one clock: the word takes a shadow of its own red for nine frames while the dot flares, and both settle together. | C94 |
+| A9 | The note and the dot answer on one clock: the word takes a shadow of its own red for a beat while the dot flares, and both settle together. | C94 |
 | A10 | The palette is `paper`, `wire`, `ember`, with `panel` and `void` as grounds; `amber` is a failed guess; `smoke` is the board's light squares and the champion's answer; one face. | C38, `frame.md` |
 | A11 | The sound is an A open fifth, a click on every pulse, a lower accent and a doubled click at each arrival; no third. | C14 |
 | A12 | The bed borrows a continuous bass-led room and a hit at each change; it adds no whoosh and no riser; the tempo is ours. | C11, `BRIEF.md` |
 
+**Object pages.** No set or camera page at the stage: the film-wide look is [`frame.md`](../../../frame.md);
+the camera's grammar is [`stage1/design/camera.md`](../../stage1/design/camera.md).
+
 ### Slot 2 · Perceptron · 1958
+
+**Object pages.** [`space.md`](space.md) · Slot 2; [`camera.md`](camera.md) · Slot 2.
 
 | # | Clause | Decided |
 |---|---|---|
 | A13 | Slot 2 is a grid slab waiting in the dark, two clusters of ring-nodes wired across it, a bright bar dividing them; the weights are a line, the rings what it sorts. | C72 |
-| A14 | A magazine of eight input chips stands in a tray along the slab's lower edge; one chip is drawn in at each trial. | C72 |
-| A15 | The slab's light has no edge: one gradient is every halo — the bar a capsule that swings with the rule, a ring a pool at 3.8 of its radius with a second spill, a pulse a bead. | C80 |
-| A16 | The face is three tiers — cell lines, a half-cell lattice, the crossings as dust; the slab is at 1.12 so the board fills the frame as the reference's does. | C80 |
-| A17 | At the sort the rule and the face take `leaf` for twelve frames; the machine says **“Got it.”** in `ember`, lit by the dot's answering flare a beat after it lands. | C79, C94 |
-| A18 | Sixty smaller rings stand about the hero rings as samples, `smoke` at rest, two crowds about the two clusters; the rule's light stands off the slab as a low ridge and keeps no place behind it. | C112 |
-| A19 | The correction is one boundary at a time and a step of two frames, not a slide; the ring it corrects takes the same curve. | C112 |
+| A14 | A magazine of input chips stands in a tray along the slab's lower edge; one chip is drawn in at each trial. | C72 |
+| A15 | The slab's light has no edge: one gradient is every halo — the bar a capsule that swings with the rule, a ring a pool at its radius with a second spill, a pulse a bead. | C80 |
+| A16 | The face is tiered — cell lines, a half-cell lattice, the crossings as dust; the slab fills the frame as the reference's does. | C80 |
+| A17 | At the sort the rule and the face take `leaf` for a beat; the machine says **“Got it.”** in `ember`, lit by the dot's answering flare a beat after it lands. | C79, C94 |
+| A18 | Smaller rings stand about the hero rings as samples, `smoke` at rest, two crowds about the two clusters; the rule's light stands off the slab as a low ridge and keeps no place behind it. | C112 |
+| A19 | The correction is one boundary at a time and a step, not a slide; the ring it corrects takes the same curve. | C112 |
 | A20 | The strike wakes the slab: a ring of paper light runs out from the head's park; the struck edge kicks up dust that falls back on the face. | C103 |
 | A21 | The hold wears the look's depth blur: sharp from the rule back; the tray and the struck edge soften first. | C106 |
 
 ### Slot 3 · Deep Blue · 1997
 
+**Object pages.** [`space.md`](space.md) · Slot 3; [`camera.md`](camera.md) · Slot 3.
+
 | # | Clause | Decided |
 |---|---|---|
 | A22 | Slot 3 is a lit board in the void, the game's position on the ranks; a white ring opens on a square, a grey ring answers for the champion; a map, not a collector's table. | C77 |
 | A23 | Each ring sits on a bloom of paper light that opens with it and stays after the ring has gone; a move leaves its square lit. | C74, C104 |
-| A24 | A mark is a soft ring of light with one clean edge, not a target; each piece seats under a soft shade; the rim takes the key. | C104 |
+| A24 | A mark is a soft ring of light with one clean edge, not a target; each piece seats under a soft shade; the board's face returns a satin sheen; the rim takes the key. | C104, C113 |
 | A25 | A move leaves a wake — `paper` for the machine, `wire` for the champion; a taken piece is dust and a ring on its square, the queen's the largest. | C104 |
-| A26 | The camera lands on the board and goes in: magnification grows by half again over thirty frames while the aim settles on the two landing squares; the near rank leaves the bottom and the far rim rises clear of the HUD's sky. | C84 |
+| A26 | The camera lands on the board and goes in: the push closes on the play while the aim settles on the two landing squares; the near rank leaves the bottom and the far rim rises clear of the HUD's sky. | C84 |
 | A27 | The hold is seen through a lens: the near rank soft, the play and a piece in the air over it sharp, the far rank sharp. | C106 |
-| A28 | At the rook's landing the win is a word in the film's own row — **“AI wins.”** in `ember`, whole within two frames and held until the cut; the word and the dot answer on one flare, nine frames on both. | C88, C94 |
-| A29 | The three pulses sit thirteen frames apart; the winning landing is eleven frames clear of the boundary. | C77, C78 |
+| A28 | At the rook's landing the win is a word in the film's own row — **“AI wins.”** in `ember`, whole as it lands and held until the cut; the word and the dot answer on one flare. | C88, C94 |
+| A29 | The three pulses sit on the clock's spacing; the winning landing clears the boundary by its own gap. | C77, C78 |
 
 ### The curve
 
@@ -82,6 +95,30 @@ disagree, the clause wins.
 |---|---|---|
 | A30 | The two windows are the film's first date-density pair: the earlier machine takes the longer window, the later one the shorter; the difference is the dates bunching, not a faster cut. | `BRIEF.md`, K16 |
 | A31 | The scale rises from the slab to the board; that rise is the camera's first step, not a cut. | K16, T5.2 |
+
+### The camera
+
+**Object pages.** [`camera.md`](camera.md) · Slot 2, Slot 3; the grammar is [`stage1/design/camera.md`](../../stage1/design/camera.md).
+
+| # | Clause | Decided |
+|---|---|---|
+| A32 | The camera has one approach to a station: no second push inside a node. | C68, `stage1/camera.md` · rule 8 |
+| A33 | Slot 2's camera rides the head through the gap, swings onto the slab at the crash, recoils and settles, then pushes to the close-up. | C25, C27, C35, C68 |
+
+A26 is the third camera clause: slot 3's arrival and push into the play. The camera's numbers — shot
+size, angle, height, lens, speed, zoom, roll, focus — stay in [`camera.md`](camera.md); these clauses
+say what the camera is doing, not how many degrees or units it moves.
+
+### The board's strike
+
+**Object pages.** [`space.md`](space.md) · Slot 3.
+
+| # | Clause | Decided |
+|---|---|---|
+| A34 | The strike runs through the ranks a hop at a time, so the board is struck, not swung. | C104 |
+
+A citation to `A<n>` is a citation to the `C` named on its row, not a second authority. The clauses
+are the page's citable form; they decide nothing.
 
 The reference speaks Chinese; ours speaks English ([`BRIEF.md`](../../../BRIEF.md) ·
 *Customizations*; [`frame.md`](../../../frame.md) · *Type*; [`choices.md`](choices.md) C24).
@@ -96,33 +133,6 @@ and C54's, on the person's direction of 2026-11-27. The page is read to the buil
 gate was assembled ([`choices.md`](choices.md) · C55): what a frame of the slice shows is
 named here; whether it reads at speed is the person's reading, owed under
 [`choices.md`](choices.md) · C42.
-
-## The stage's articles
-
-[`frame.md`](../../../frame.md) is the constitution, and stage 1's *The constitution* reads it
-film-wide; this table is what the slice's look holds as its own. Each article is read from the
-row that holds it. The numbers are this page's: a citation to A3 is a citation to C75, not a
-second authority. Nothing here decides: a later stage cites the article, and the row behind
-it, not restates it.
-
-| The article | What it holds | What it refuses | The rows |
-|---|---|---|---|
-| **A1 · The world** | Lit solids in the void; `paper`, `wire`, `ember`, with `panel` and `void` as grounds; two colours are the devices' own — `amber`, a failed guess, and `smoke`, the board's light squares and the champion's answer; one face. | A world token, a landscape, a sky; a second red; a second face. | [`frame.md`](../../../frame.md) · *Palette*, *Materials*, *Type*; K16; C38, C24 |
-| **A2 · The note line** | Where a node lends a word, it is drawn in `ember`, the dot's own red — the stage's only line that is neither `paper` nor `smoke`; the word and the dot take one flare and settle together over nine frames. | A caption in the film's voice; a word that borrows the light on a different beat. | C79, C94 |
-| **A3 · The boom** | A thin annulus of the head's light, as wide as the frame when it leaves, its lines reading as striations, the spokes dragged outside it — a wall crossing the picture. | A ring that blinks; a circular shockwave. | C75 |
-| **A4 · The air** | The stars nearest a device carry only a share of their light, a cosine bell with no rim, so the subject reads against fewer of them and the field keeps its density at the frame's edges. | A vignette; a visible edge; a darkening that reads as a mask. | C76 |
-| **A5 · The beam's band** | A `beam-pink` band about the line while the head moves, wide at the head and a hair at its tail, with the head's sparks; it folds into the line within eight frames of the strike; the struck stretch cools under the dot and thins to a hair before the win. | A band that stays; a glow that keeps travelling after the strike; a line that leaves. | C107, C89 |
-| **A6 · The Perceptron's verdict** | The rule and the face take `leaf` for twelve frames at the frame it sorts; the machine says **"Got it."** in `ember`, lit by the dot's answering flare a beat after it lands. | A green that stays; a verdict captioned by the film; a second green. | C79, C94 |
-| **A7 · The error and the correction** | The error is `amber`, not `ember`; a failed guess sends an `amber` bead back from the ring it lit to the rule, and the rule, taking it, swings; the samples on the wrong side cross with their heroes. | A red error; a correction without a cause; an amber that stays lit as an alarm. | C103, C112 |
-| **A8 · The rule, one place** | The rule's light stands off the slab as a low ridge and keeps no place behind it; one boundary at a time; its swing is a step of two frames rather than a slide; the ring it corrects takes the same curve. | A second boundary; a rule that slides; a residue behind the rule. | C112 |
-| **A9 · The board is matter** | Each ring sits on a bloom of paper light that opens with it and stays; a mark is a soft ring with one clean edge, not a target; each piece seats under a soft shade and the rim takes the key; a move leaves a wake; a take is dust and a ring, the queen's largest. | A checkerboard diagram; a target ring; a collector's table; a piece that floats. | C74, C104, C113 |
-| **A10 · The board's camera** | The camera lands on the board and goes in — magnification grows by half again over thirty frames while the aim settles on the two squares; the near rank leaves the bottom and the far rim rises clear; the hold is seen through a lens, near rank soft, the play sharp. | A product shot; a dolly that outruns the moves; a hold that only swings. | C84, C106 |
-| **A11 · The win** | **AI wins.** is a word in the film's own row, in `ember`, under the copy, whole within two frames and held until the cut; the word and the dot answer each other on one nine-frame flare; the chord takes no third, so the win is not a triumph. | A fanfare; a fade; a win only in the copy; a chord that judges. | C88, C94, C14 |
-| **A12 · The sound** | An A open fifth under both nodes, no third; a dry click on every pulse; a lower accent and a doubled click at each arrival; the bed fades over its last stretch, the clicks stay to the last pulse. | A downbeat; a whoosh; a riser; a chord that tells you how to feel. | C14, K8, K11 |
-| **A13 · The scale** | The earlier machine takes the longer window, the later the shorter; the difference is the dates bunching, not a faster cut; the scale rises from the slab to the board; the still shows the tube leaving the chord. | A cut; a faster cut that fakes scale; a scale that rises by a new world. | K16; T5.2; C11 |
-| **A14 · The withheld** | The weights' values, the third cluster, the direction of the error; the squares' names and the moves' notation; the chord's third and with it the judgment. | Reading the game out; naming the error; a chord that scores. | C77, C78, C14 |
-| **A15 · The failure tests** | An amber that reads as an alarm; a close-up that reads as a product shot; rings that read as decoration; a checkerboard diagram; a crash that lands as a landing; a flat grid. Each fails the same check: the device must be seen doing its verb. | A device that is only present; a mark that never changes state; a win only in the copy. | [`plan.md`](plan.md) · T12.1–T12.2 |
-| **A16 · The limit** | The page can say what a frame shows and what each thing does; it cannot say whether the two nodes read at speed — that is the person's, owed under C42. | A claim of at-speed reading from a still; a page that decides the expression. | C42; [`gate-index.md`](../runtime/gate-index.md) |
 
 ## The stage
 
@@ -144,7 +154,7 @@ The head's line is the third. Through a dash the trail is the stretch of the cur
 just covered. Through the dash itself it is a comet ([`choices.md`](choices.md) · C107): a band of
 `beam-pink` about the line, wide and bright at the head and a hair at its tail, with the head's
 sparks scattered off it — the look's own band while the head moves. The band folds into the line
-within eight frames of the strike, so what stays under the dot is the line and nothing more.
+within the strike's first frames, so what stays under the dot is the line and nothing more.
 Once it has struck, that stretch is frozen where it landed and cools there, so the red line stands
 under the dot through the push and most of the glide and thins to a hair before the win — the light
 is still coming from somewhere while the board is read, which is the reference's own figure
@@ -154,7 +164,7 @@ The note's line is the fourth — and it is not the film's `paper`. Where a node
 the frame a word (*Got it.*, *AI wins.*), that word is drawn in the dot's own `ember`, the one
 colour the light has, so the remark reads as spoken by the thing that is lit and not captioned by
 the film; it is the stage's only line that is neither `paper` nor `smoke`. And it answers the
-head's ring: from the frame the words are in, they take a shadow of their own red for nine frames
+head's ring: from the frame the words are in, they take a shadow of their own red for a beat
 while the dot flares on the same instant, so the word and the light go brighter together and
 settle together, on one clock rather than one borrowing the other's light
 ([`choices.md`](choices.md) · C79, C94).
@@ -229,19 +239,19 @@ a guess, a failure, a correction.
 
 **The look.** A grid slab waiting in the dark, two clusters of ring-nodes wired across it, a bright
 bar dividing them; the machine's weights as a line, the rings as what it sorts. A magazine of
-inputs stands in a tray along the slab's own lower edge — eight chips, one drawn in at each trial
+inputs stands in a tray along the slab's own lower edge — the chips, one drawn in at each trial
 — the rings carry their own light, and the working edge is lit where the beam docks
 ([`choices.md`](choices.md) · C72). That light has no edge anywhere: one gradient, tinted, is every
-halo — the bar's a capsule that swings with the rule, a ring's a pool at 3.8 of its radius with a
-second spill under it, a pulse's a bead — and the face is three tiers (cell lines, a half-cell
-lattice, the crossings as dust), with the slab at 1.12 so the board fills the frame as the
+halo — the bar's a capsule that swings with the rule, a ring's a pool at its radius with a
+second spill under it, a pulse's a bead — and the face is tiered (cell lines, a half-cell
+lattice, the crossings as dust), so the slab fills the frame as the
 reference's does ([`choices.md`](choices.md) · C80). At the frame it sorts, the rule and the face
-take `leaf` for twelve frames, and the machine says so in its own line under the film's: **"Got it."**
+take `leaf` for a beat, and the machine says so in its own line under the film's: **"Got it."**
 — in `ember`, the dot's own red, and lit by the dot's answering flare a beat after it lands
-([`choices.md`](choices.md) · C79, C94). About the hero rings stand sixty smaller ones, the
+([`choices.md`](choices.md) · C79, C94). About the hero rings stand smaller ones, the
 samples — `smoke` at rest, two crowds about the two clusters — so the slab reads a population and not
-twelve marks; the rule's light stands off the slab as a low ridge and keeps no place behind it —
-one boundary at a time, and the swing a step of two frames rather than a slide, the ring it
+a diagram's marks; the rule's light stands off the slab as a low ridge and keeps no place behind it —
+one boundary at a time, and the swing a step rather than a slide, the ring it
 corrects taking the same curve ([`choices.md`](choices.md) · C112). The strike wakes the slab: a ring of paper light runs
 out over the grid from the head's park, and the struck edge kicks up dust that falls back on the face
 ([`choices.md`](choices.md) · C103). The hold wears the look's depth blur: sharp from the rule back,
@@ -256,7 +266,7 @@ room. Together they carry the copy: failed guesses correct the weights until it 
 the amber ring, not the red: `ember` is the spine; the correction is the swing; the chord does not
 score the error, it holds. The ring here is an eye that can be wrong, not yet a marker. And the
 hold has one frame that is the claim itself: at the settled line the rule and the board's own grid
-take `leaf` for twelve frames, a green wave runs out over the face, and under the film's subtitle
+take `leaf` for a beat, a green wave runs out over the face, and under the film's subtitle
 the machine says **"Got it."** — the only line in the film spoken by a thing on the screen rather
 than by the film ([`choices.md`](choices.md) · C79), and the only line in the stage that wears the
 dot's red: when it is whole, both it and the dot take one flare and settle
@@ -306,19 +316,19 @@ quiet light — once the ring has gone, so a move leaves the square it lands on 
 board under a soft shade, and the rim takes the key; a move leaves a wake along its path, paper for the
 machine's and wire for the champion's; and a piece a move takes is a burst of dust and a ring of light on
 its square, the queen's the largest ([`choices.md`](choices.md) · C104). The camera is the
-second half of that stage: it lands on the board and then goes in — the magnification grows by
-half again over thirty frames while the aim settles on the two squares the moves land on, the
-near rank leaving the bottom and the far rim rising clear of the HUD's sky — so the hold is a
+second half of that stage: it lands on the board and then goes in — the push closes on the play
+while the aim settles on the two squares the moves land on, the near rank leaving the bottom and
+the far rim rising clear of the HUD's sky — so the hold is a
 camera taken into the play, the only thing growing being the rings and the pieces between them
 ([`choices.md`](choices.md) · C84). The hold is seen through a lens: the near rank soft, the play and
 a piece in the air over it sharp, the far rank sharp ([`choices.md`](choices.md) · C106). The set's
 geometry and its depth bands are [`space.md`](space.md) · Slot 3; the camera that meets it is
 [`camera.md`](camera.md) · Slot 3. At the frame the machine's rook lands, the win is a word in the
 film's own row — **AI wins.**, in the same `ember` the dot is drawn in, under the copy, whole
-within two frames and held until the cut takes it, so the node ends on the statement instead of
+as it lands and held until the cut takes it, so the node ends on the statement instead of
 fading it ([`choices.md`](choices.md) · C88); the word and the dot answer each other on one flare,
-nine frames on both, so the win lands lit and leaves lit ([`choices.md`](choices.md) · C94); the
-three pulses sit thirteen frames apart, which leaves the winning landing eleven frames clear of the
+so the win lands lit and leaves lit ([`choices.md`](choices.md) · C94); the
+three pulses sit on the clock's spacing, which leaves the winning landing clear of the
 boundary (C77, C78 revised in the numbers).
 
 **The expression.** The imagery makes the board a map; the animation makes the win a move — the
