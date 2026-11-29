@@ -16,7 +16,7 @@
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
 What stands in each slot: [`space.md`](space.md). The move in each slot: [`camera.md`](camera.md).
-The proof: [`evidence.md`](evidence.md).
+The proof: [`evidence.md`](evidence.md). The exits: [`scaffold.md`](scaffold.md).
 Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
@@ -71,6 +71,8 @@ table; no line below restates a value the page owns (`constraints.md` · K19).
 - The act's cost at delivery quality, by node, is in the log.
 - Each of the act's own rows — `K5` to `K8`, `K12` to `K17`, `K19`, `K20` — is answered in the film or in `choices.md`.
 - `npm run check` is clean.
+- Every `E` row of [`scaffold.md`](scaffold.md) says its state, and a `standing` row names the
+  stage that pays its exit.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - The person has watched the act.
 
@@ -153,8 +155,9 @@ dolly and the shutter tiers are debts with named payers (`choices.md` · C19, C2
 dome is not the device to show. A second design is built in `stages/stage4/probes/s06-attend`: a sentence
 of words and the attention a real Transformer gives it, verb *attend* — the query asks every word, the
 weights land as the arcs' thickness, values run in on the pulse, every word asks in one frame. Its lines
-are T2.1–T2.3 run again there (`runtime/log.md` · L12); the object pages still carry C22's shell until the
-\1
+are T2.1–T2.3 run again there (`runtime/log.md` · L12); the object pages still carried C22's shell
+until the person's word of 2026-11-28 chose the original's picture ([`choices.md`](choices.md) ·
+C40), and they were rewritten to it.
 
 **The stack is the machine** ([`choices.md`](choices.md) · C35, C36). On the person's word of
 2026-11-28 the model's six layers stand at the sentence's foot from the first frame and are run
