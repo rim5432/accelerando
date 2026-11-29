@@ -214,6 +214,18 @@ outline did not move.
 | The hold's stillness (`C45`) | s05's middle pose copied to f417 / f420 / f423; f417–423 slides 0.0 px/frame on tier 1. The key count, the path, and every zoom and roll landing are unchanged |
 | The hang, the patch, the seats (`C42`, `C43`) | Hang albedo `panel` ↔ `smoke` at `HANG_MIX = 0.5`; board patch alpha 0.30 → 0.16 (0.55 stop 0.10 → 0.06, `PATCH_PAD = 0.12`); seat ellipse `SEAT_R = 0.9 · STONE_R = 19.8 px`, Ø 39.6 ≤ the stone trace Ø 44, `SEAT_ALPHA = 0.12`. bbox: 14.500 s 1,080 × 1,240 (Δ0 / 0), 15.200 s 1,080 × 1,180 (Δ0 / 0) |
 
+## Slot 5 · The sheen, the dust, the board's answer — W6 · C47–C49
+
+Read on the seconds the rows above read, so a Δ is against `C38`'s and `C43`'s numbers.
+
+| Material | The read |
+|---|---|
+| The board's sheen (`C47`) | At 14.5 s (the macro) the face's median luma 189 → 194 of 255 by the `K6` mask, the void's 7 at both. Gloss 0.10 face / 0.03 side / 0.18 black / 0.14 white, rim 0.045 / 0.06 / 0.06 / 0.05 — under a fifth of the chessboard's lightest piece (0.55) and a quarter of its lightest rim (0.22), `stage2/C113`. A first pass at 0.26 / 0.20 on the stones read as moulded plastic and does not stand |
+| The dust (`C48`) | 264 motes in one draw: 19 seats × 10, the key stone's 26 on its 385 px fall, 48 drifting (6–44 px height, `frame × 0.021`); `DUST_GAIN` 0.14; sizes 3.0–8.0 / 3.2–7.8 / 2.4–4.6 px; tone `dust` lerped 45 % to `paper`; `DUST_AMBIENT_R` 392 against the face's half-width 475, so no mote stands outside the footprint |
+| The board's answer (`C49`) | A soft ring leaves each seat at 17 px a frame, its alpha ceiling 0.55, `TOUCH_GAIN` 0.24; the 19 stones that land answer and the key's fall does not — the ring is its answer; `spill` at `RING_SPILL` 0.055, alive only while the ring is. Both quads carry the rim mask, so neither crosses the footprint |
+| The outline | bbox at 11.5 / 12.1 / 14.5 / 15.2 s: 761 × 1,112 (Δ0 / 0), 470 × 928 (0 / 0), 1,080 × 1,240 (0 / 0), 1,080 × 1,180 (0 / 0) — the same four rows `C38` and `C43` read |
+| The signal that does not work | Raising the lattice's ink near a seat cannot glow: the line lays `panel` over the wood, so alpha only deepens it. Withdrawn whole; the shader stands byte-identical |
+
 ## Open debts carried out of S3b
 
 Each entry: what it is, why it is not done now, and who picks it up. None moved an outline or a
@@ -234,9 +246,11 @@ beat in this period.
   rows only; s04's vertical leave out of the print's comb and s05's leaning-up entry/rise are
   described by the pages but absent from the table. Deferred this period. *Who:* the rain/void hand
   with stage 9's event map.
-- **Air's near band into the world depth pass.** The motes still soften as a picture layer, not
-  through the gather's depth law; it is the only idea that closes residual (4), but it rides a new
-  pass row and was held out of this pile. Deferred. *Who:* the T2.5 / T3.5 effects hand.
+- **Air's near band into the world depth pass.** The board's own dust is now the device's
+  (`C48`), but the air remains a picture layer with no depth: its motes soften by a picture law,
+  not through the gather's depth law, and stand over the board. It is the only idea that closes
+  residual (4), but it rides a new pass row and was held out of this pile. Deferred. *Who:* the
+  T2.5 / T3.5 effects hand.
 - **Decode tick not mounted.** `C46`'s CSD writes the Tick and Accent at f312, but the score is
   not on the render's audio path; the tick is inaudible until stage 9 mounts the sound
   (`stage2/K8`). *Who:* stage 9.

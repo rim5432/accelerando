@@ -41,8 +41,10 @@ One model per family, six, and nothing lit two ways at once.
   about 45°, one fill at a third of it from the right, no rim. Faces are flat: one tone per plane,
   a plane's edge a single pixel darker. One exception, and it is matter rather than paint: the
   chessboard's pieces and squares catch a lobe of the key and a grazing rim, because the person
-  asked the board to have substance (`stage2/C113`); every other lit solid keeps this bullet as
-  written.
+  asked the board to have substance (`stage2/C113`); and the 2016 Go board's face and its 35 stones
+  take a sheen of their own — gloss 0.10 on the face, 0.03 on the side, 0.18 on the black stones and
+  0.14 on the white, a rim of 0.045–0.06 — because the person asked for the grain and the stones'
+  polish (`stage3/C47`). Every other lit solid keeps this bullet as written.
 - **The instanced field and the particles** (dust, cloud, the 240,000 grains, the burst). No
   shadow casting, one term: colour scaled by the normal's angle to the key. Additive, with a
   clamp so a thick cloud saturates to `dust` and never to white.
@@ -58,9 +60,9 @@ One model per family, six, and nothing lit two ways at once.
 ## Materials, six families
 
 1. **Lit solid** — flat faces, one tone step per plane, no specular, no texture. Cut edges are
-   square; a rounded edge exists only on the beam. The one exception is the chessboard, and it
-   is the same one as in Light: its pieces and squares hold a highlight (`stage2/C113`), and no
-   other solid does.
+   square; a rounded edge exists only on the beam. The exceptions are the chessboard, whose pieces
+   and squares hold a highlight (`stage2/C113`), and the 2016 Go board with its 35 stones, which
+   hold a sheen under the caps Light writes (`stage3/C47`); no other solid does.
 2. **Instanced field** — cubes at one size, untextured, tone by depth, no rotation.
 3. **Particles** — square sprites, additive, sized in screen pixels so they read at any zoom.
 4. **Tube** — a smooth emissive line, one tube radius across the framing; a 2 px core inside it.

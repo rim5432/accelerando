@@ -67,7 +67,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | # | Clause | Decided |
 |---|---|---|
 | A23 | The board is the slot's wide solid: a warm tan board apart from the void, lit under the same one key. | C10, K6 |
-| A24 | Ours keeps the reference's warmth, not its gloss: the board is a matte solid in paper and dust warmed toward amber, the stones matte lit solids in the panel and core tokens the palette names; lit solids take no specular; the board's median brightness stands apart from the void, as a held constraint. | C23, K6, `frame.md` · Materials 1, Palette |
+| A24 | Ours keeps the reference's warmth, not its gloss: the board is a matte solid in paper and dust warmed toward amber, the stones matte lit solids in the panel and core tokens the palette names; lit solids take no specular; the board's median brightness stands apart from the void, as a held constraint; `A46` narrows this row's no-specular sentence to the board's face and its stones, and the other lit solids keep it. | C23, K6, `frame.md` · Materials 1, Palette |
 | A25 | The ring is a thin white line on the board's plane, blooming from the chosen stone. | C23, K7 |
 | A26 | The background stays void with star particles; the only red is the beam's head. | `frame.md` · Palette, `BRIEF.md` |
 | A27 | The board's geometry, its extent and the stones' scale at the skim are the space page's. | C6, `space.md` · Slot 5 |
@@ -89,6 +89,9 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | A43 | The arrival lands on the pulse, on our pulse grid. | `frame.md` · Motion look, `stage2/C11` |
 | A44 | The reference's own sync — its arrival, leave, title and device offsets and its bass-fill thumps — is evidence only, the ledger's reference-side sync. | `evidence.md` · Slot 5 |
 | A45 | No whoosh, no riser; every event a line of the map. | `BRIEF.md` · Customizations, `stage1/K11` |
+| A46 | The 2016 board's face and its stones catch a sheen and a grazing rim — the person's grain and polish, held well under the chessboard's caps — while every other lit solid stays matte; `A24`'s no-specular sentence narrows to those two meshes. | C47, `frame.md` · Light, Materials 1 |
+| A47 | The board raises its own dust: a kick off each seat, the key stone's fall, and a drift over the face — cream and not gold, and never outside the board's footprint. | C48 |
+| A48 | The board answers every landing with a small ring that leaves the seat and fades in a handful of frames; the chosen move's ring lets a little light past the rim; the key stone's fall gets no small ring, because the ring itself is its answer. | C49 |
 
 A citation to `A<n>` is a citation to the `C` or `K` named on its row, not a second authority. The
 clauses are the page's citable form; they decide nothing, and the numbers — dimensions, magnitudes,
