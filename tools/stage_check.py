@@ -25,11 +25,11 @@ On the records themselves:
      earlier form, by a row keyed with the row it answers; no Answers ref is orphaned; every reason
      a policy line cites exists; every status names a period the sheet defines; every task a Plan cell
      names exists; each period's `Compresses` set is the tasks its rows name and no other, and every
-     task in the plan is claimed by exactly one period; no ID repeats
+     task in the plan is claimed by exactly one period; no ID repeats; a stage folder that carries
+     the exit ledger carries records only — design/, runtime/, probes/, snapshots/, tools/, README.md
+     and its films/ worktree
   N  a row of kind `change` names a K that exists
   T  every file under runtime/ but log.md is named in log.md: a run that left something is traced
-  W  a stage folder carries records only — design/, runtime/, probes/, snapshots/, tools/, README.md and
-     its films/ worktree — for every stage that carries the exit ledger (design/scaffold.md)
 On a change, the pending one or one commit:
   A  a tracked constraints.md is modified: the same stage's choices.md and rationale.md changed too
   B  a file of the film changed: some stage's runtime/log.md changed too
@@ -209,13 +209,13 @@ STAGE_FOLDERS = {"design", "runtime", "probes", "snapshots", "tools", "films", "
 
 
 def check_workspace(stage):
-    """W: a stage folder that carries the exit ledger carries records only."""
+    """P's folder clause: a stage folder that carries the exit ledger carries records only."""
     if not (stage / "design" / "scaffold.md").is_file():
         return
     for entry in sorted(stage.iterdir()):
         if entry.name in STAGE_FOLDERS:
             continue
-        note(stage.name, "W", f"{entry.name} is outside the stage's folders; its bench goes to work/{stage.name}/, or a record says why it stays")
+        note(stage.name, "P", f"{entry.name} is outside the stage's folders; its bench goes to work/{stage.name}/, or a record says why it stays")
 
 
 def check_records(root):

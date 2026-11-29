@@ -194,7 +194,7 @@ memory; it holds no logic. Read [`agents/worktrees.md`](agents/worktrees.md) bef
 it is the day, the path table and the rules. The split between stages is `stage3/C18`; the
 worktree rule and its runner are `stage0/C75`, `C76`; the stage-native path and the
 empty-after-land rule are `stage0/C86`; the one rule for every stage is `stage3/C33` — `tools/stage_check.py`
-rule `W` reports a stage folder that carries its bench beside its records, and `python tools/wt.py doctor`
+rule `P` reports a stage folder that carries its bench beside its records, and `python tools/wt.py doctor`
 lists the stages with no `films/wtN`. This changes where code is edited, not who owns which file.
 
 ## Commands

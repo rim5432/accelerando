@@ -5,7 +5,7 @@ A stage's code is worked in its own worktree at `stages/stage<N>/films/wtN` (`wt
 named period, the tag read from `wt.tag<N>` (`git config wt.tag3 s3b`; `wt.py new 3 -Tag s3b`).
 Its records do not leave the main tree. One rule for every stage
 (`stage3/C33`): a stage that edits `film/` on the main tree is out of it, and `python tools/wt.py
-doctor` lists the stages with no `films/wtN`; `tools/stage_check.py` rule `W` reports a stage folder
+doctor` lists the stages with no `films/wtN`; `tools/stage_check.py` rule `P` reports a stage folder
 that carries its bench beside its records. The split is the one
 the stage system already makes: `film/` is what the film is, `stages/` is what the build did. A
 worktree isolates the first; it does not duplicate the second.
