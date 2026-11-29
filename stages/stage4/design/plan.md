@@ -86,8 +86,6 @@ table; no line below restates a value the page owns (`constraints.md` · K19).
 2. **The exits.** After the last window is read: the eight probes become their own projects and the
    five headers their citations (`T7.1`, `T7.2`), the bench and the code where `stage3/C33` says
    (`T7.3`); then the gate.
-3. **The piles.** After the deliveries are read: the shared systems' contact and edges (`T8`), then the
-   field's own matter on slots 6–10 (`T9`); each closes a measured debt in row, on the existing matter.
 
 ## Staging and camera
 
@@ -310,47 +308,6 @@ in the middle band, folds once without a knot or a late expansion, holds as a bu
 **Status.** Done ([`../runtime/log.md`](../runtime/log.md) · L34): `T7.1` and `T7.2` landed with `T7.3`, in one worktree
 (the stage's worktree `wt1`) and one land — the eight probes are their own projects, the five headers
 citations, and the bench is on `work/stage4/`. The six exits are `retired` in [`scaffold.md`](scaffold.md).
-
-### T8 · The film's contact and the track's edges — the shared systems
-
-- **T8.1** The shared systems' contact. The nine adopted entries ([`choices.md`](choices.md) · C53), one
-  light model per family, existing tokens, a closed form of `t`, gateable by slot: the pool that rests on
-  the face the head touches (`sys-01`, `sys-02`, `sys-14`), the band turning coherently through a corner
-  (`sys-04`, `sys-06`), the loaded stretch cooling ring by ring from the tail (`sys-09`), the CoC band's
-  eased edge (`sys-16`, `sys-32`), and the rain's lean with the leave's horizontal slide (`sys-26`). The
-  terms read the head's own light, the halo's station scale, the ring's own place along the stretch, the
-  focus gap and the rig's slide; each closes on the instant and carries no state between frames.
-- **Scope.** The shared systems' own existing families — the spill and tone terms in `materials.js`, the
-  ribbon in `wake.js`, the CoC in `depth.js`, the `dofAt` law in `world.html`, the rain streak family in
-  `void.js` — fed the measures above; a device whose face is a particle field takes nothing.
-- **Out of scope.** No new node, beat, camera move, colour or type size; the HUD is untouched; slot 6's
-  arrival dolly and the shutter tiers stay out (`C19`, `C20`).
-- **Comes to.** One strip across three arrivals in three acts reads the pool on a slab, a board and a
-  hull; strips across the holds read the CoC edge eased across the focus plane, the stretch cooling end to
-  end, the band's sides turning with the bend, and the rain leaning with the leave. The probe and its
-  strips leave at the systems' landing change; the measurement bench is named in
-  [`scaffold.md`](scaffold.md) · E8.
-
-### T9 · The field's own matter — slots 6–10's piles
-
-- **T9.1** The device piles. The ten adopted entries ([`choices.md`](choices.md) · C54), layout on the
-  devices' own planes, no added geometry: the held-link dot and the held-off cohort (`s06-02`, `s06-07`),
-  the question filed bar to pill (`s08-01`), the staggered rack rows, the spread heart, the tick columns
-  and the continuous black (`s09-01`, `s09-03`, `s09-06`, `s09-08`), the interleaved loop centres, the
-  opening box against tightened loops, and the index-delay gather (`s10-01`, `s10-02`, `s10-07`).
-- **Scope.** Each device's own layout law on the existing planes: one half-pitch offset on the row theta,
-  one inner radial constant in the seeded layout, seeded tangential places in the existing stria band, the
-  existing shell and veil, the seeded centre walk, one box half-width and one loop-radius term, one
-  per-loop index delay in the existing blend.
-- **Out of scope.** No new node, beat, camera move, colour or type size; the HUD is untouched; the arrival
-  dolly and the shutter tiers stay out; no added plane, strand, particle family or count.
-- **Comes to.** On the f912/f957 holds s09's pockets close from 32 toward the REF 5–19 band and the dense
-  heart spreads toward ≈35×38; on the f930/f1010/f1048 strips s10's crossings rise from 82–84/100² toward
-  ≈332, the bundle opens to the recorded width states while the fill drops to 0.188–0.235; s06's
-  selectivity and s08's filed message read on their own holds. The cross-section and pocket measurements
-  leave at the piles' landing change; the bench is named in [`scaffold.md`](scaffold.md) · E9.
-
-**Status.** Open — the entries are adopted in `C53` and `C54`; no run yet, and no log row for either line.
 
 ## The act's nodes
 

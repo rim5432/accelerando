@@ -21,11 +21,6 @@ rule `stage3/C33`. The eight probes ran on a copy of the film's rig, five header
 their slots, and the bench and the code stood on the main tree; all three were taken at `T7`, in one
 worktree and one land ([`../runtime/log.md`](../runtime/log.md) · L34). It compresses T7.
 
-**P3 · The contact and the field's piles** (S4c) — opened 2026-11-29, in progress. **State: open —
-building.** The deliveries are read; this round closes the shared systems' contact and edges (`T8`) and
-the field's own matter on slots 6–10 (`T9`), each a measured debt closed on the existing matter. It
-compresses T8–T9.
-
 ## The line
 
 The `Plan` column is the admission, by the plan's own numbers — named, never restated; a period
@@ -44,25 +39,21 @@ the `R` that argues the status, its *Answers* naming the row;
 | Slot 8 · ChatGPT | **P1** | T4 | The panel in the station band, the question typed across the hold, a frontal hold with the settled push and a drop out the bottom | The film-side mount, the HUD copy, the beam and the sound — debts with named payers (`C19`, `C20`) | [`choices.md`](choices.md) · C12; [`../runtime/log.md`](../runtime/log.md) · L4, L6 | R38 |
 | Slot 9 · Aurora | **P1** | T5 | The ring of racks around an unresolved dust core, seen from inside, the wall the only moving surface, the racks streaming outward as the inferred treadmill | A far side, a core resolved; the near-rank density and the audio — debts with payers | [`choices.md`](choices.md) · C13; [`../runtime/log.md`](../runtime/log.md) · L5 | R38 |
 | Slot 10 · AlphaFold | **P1** | T6 | The chain along a function of time — unfolded zigzag to folded bundle, one material and one line weight — the fold the device's own, the drop its leave | The bundle's density and the mid-fold's width — polish debts, `work/stage4/s10` · D2, D6 | [`choices.md`](choices.md) · C14; [`../runtime/log.md`](../runtime/log.md) · L7, L10 | R38 |
-| The shared systems' contact and edges | **P3** | T8 | The nine adopted `sys-*` entries: the pool on the face the head touches, the band through a corner, the stretch's cooling, the blur's edge, the rain's lean; one light model per family, existing tokens, a closed form of `t`, gateable by slot | A new node, beat, camera move, colour or type size; the HUD; slot 6's arrival dolly and the shutter tiers (`C19`, `C20`) | [`choices.md`](choices.md) · C53; [`scaffold.md`](scaffold.md) · E8 | R75 |
-| The field's own matter, slots 6–10's piles | **P3** | T9 | The ten adopted entries: the held dot and cohort, the filed message, the staggered rows, the spread heart, the tick columns and the continuous black, the interleaved centres, the opening box and the index-delay gather; layout on the existing planes, no added geometry | A new node, beat, camera move, colour or type size; the HUD; the arrival dolly and the shutter tiers; a new plane, strand or particle count | [`choices.md`](choices.md) · C54; [`scaffold.md`](scaffold.md) · E9 | R76 |
 | The exits — the eight probes' copies, the five headers, the bench | **P2** | T7 | The eight probes as their own projects — `index.html`, `probe.json`, no `film/` subtree, no byte-identical module (`stage1/C84`) — and the five headers cut to citations of `A6`–`A34` (`stage1/C89`); the bench on `work/stage4/` and the code in `stages/stage4/films/wt1` (`stage3/C33`) | A probe left on a copy of the film; a header retelling a setting a page carries; a stage folder carrying bench | [`scaffold.md`](scaffold.md) · E1–E7; [`../runtime/log.md`](../runtime/log.md) · L33, L34; [`../../stage1/design/choices.md`](../../stage1/design/choices.md) · C84, C86, C89; [`../../stage3/design/choices.md`](../../stage3/design/choices.md) · C33 | R71 |
 | The act's gate | **P1** | — | The act from its entry to its exit, played at speed against the temp track, and the person's read of it | The gate read as passed while a slot's delivery or an `E` row is open | [`plan.md`](plan.md) · *Done means*; [`scaffold.md`](scaffold.md) | R38 |
 | The film's files, and the batch that mounts them | **P1** | — | — | Not this stage's: the mount takes the film's own files for its length and hands them back with rows of its own (`C30`); the beam, the effects, the sound events, the copy and dates wait for it | [`choices.md`](choices.md) · C19, C20, C30 | R50 |
 
 ## Standing
 
-Judged today: eleven rows — nine on the plan's tasks, one the gate, one out — and nine tasks:
+Judged today: nine rows — seven on the plan's tasks, one the gate, one out — and seven tasks:
 `T1`–`T6` done in the plan's own status (`T1` `L1`; `T2` `L2`, `L9`; `T3` `L27`; `T4` `L4`, `L6`;
-`T5` `L5`; `T6` `L7`, `L10`), `T7` done at `L34`, and `T8`, `T9` open on this round. One thing is
-still not closed: the gate is not recorded. `P2` is sealed and the exits are retired in it; a new
-scope is a period row, not a task.
+`T5` `L5`; `T6` `L7`, `L10`), and `T7` done at `L34`. One thing is still not closed: the gate is not
+recorded. `P2` is sealed and the exits are retired in it; a new scope is a period row, not a task.
 
 ## Focus
 
-- Three periods, each claim the plan's own: `P1` `T1`–`T6`, open, `P2` `T7`, sealed (`L34`), and
-  `P3` `T8`–`T9`, open; no task invented and none claimed twice (`stage1/C83`). The plan stays open as
-  the entry (`stage1/C82`). The sheet is `C49`'s.
+- Two periods, each claim the plan's own: `P1` `T1`–`T6`, open, and `P2` `T7`, sealed (`L34`); no
+  task invented and none claimed twice (`stage1/C83`). The plan stays open as the entry (`stage1/C82`). The sheet is `C49`'s.
 - What is not on this line is named in its last row: the film's files are the mount's (`C30`), and
   the beam, the effects, the sound events, the copy and dates wait for it (`C19`, `C20`).
 - The exits were the line's last task and are taken: the six rows are `retired` at `T7`, whose
