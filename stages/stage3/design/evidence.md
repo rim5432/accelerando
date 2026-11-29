@@ -235,7 +235,8 @@ Read on the seconds the rows above read, so a Δ is against `C38`'s and `C43`'s 
 | The outline | bbox 14.5 s 1,080 × 1,240 (Δ0 / 0), 15.2 s 1,080 × 1,180 (0 / 0) — the same rows `C43` read |
 | The switch-off | at 15.067 s (f452) the sprite is out and the stone is black on the board; the ring opens on the same frame, so the answer and the silence are one frame |
 
-## Open debts carried out of S3b
+| The trace (`C52`) | The ridden stretch cools over 3 frames of the landing (was 12); the wake covers `TRAIL` 0.12 s, cools in `WAKE` 6 frames, stands at `WAKE_LIGHT` 0.15 and folds its band in `BAND_REST` 4. At 13.88 (f416) the hair runs from the dot into the board's top edge, straight, 3–4 px wide; at 14.0 (f424) it is gone; at 17.2 (the next whip) it reads at the reference's length, not off the frame. Reference read on `reference/00_source/original.mp4`: r402 ≈ 40 px at 480 (90 at 1080), r406 ≈ 230 px at 480 (520 at 1080), 3.5–4.5 px wide, nothing by r422–426 |
+`r`n## Open debts carried out of S3b
 
 Each entry: what it is, why it is not done now, and who picks it up. None moved an outline or a
 beat in this period.

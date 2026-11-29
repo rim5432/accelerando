@@ -94,6 +94,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | A48 | The board answers every landing with a small ring that leaves the seat and fades in a handful of frames; the chosen move's ring lets a little light past the rim; the key stone's fall gets no small ring, because the ring itself is its answer. | C49 |
 | A49 | The move's stone wears a red ember while it is in the air — an edging of the dot's red, pulsing once across the fall — and seats black; the red is light on the body, never a red stone. | C50, `frame.md` · Palette |
 | A50 | The node says what the move is in the note row's own red, in the same breath as the ember, and the copy above it does not change. | C51, `stage2/C79` |
+| A51 | The dot's trace is a hair in its own red: as long as the road it covered, never longer, and gone within three frames of the landing. | C52, `stage2/C91` |
 
 A citation to `A<n>` is a citation to the `C` or `K` named on its row, not a second authority. The
 clauses are the page's citable form; they decide nothing, and the numbers — dimensions, magnitudes,
