@@ -1,49 +1,48 @@
-// Stage 5 · slot 14 (Mythos 5 · The world seed) · the candidate field condensing onto one site (K9).
+// Stage 5 · slot 14 · the candidate field condensing onto one site. Clauses: stage5/A22 (square
+// `dust` sprites, additive, clamped so a thick cloud saturates to `dust` and never to white; over
+// `void`, no island, no world token), stage5/A23 (candidates draw in from a wide shell and settle
+// onto one site; a suspended cohort trails overhead so the cloud reads as a volume converging to
+// one site, not a flat ring; a ring marks the landing), stage5/A24 (the verb: the cloud fills,
+// drifts toward the site, dives onto the committed site), stage5/A25 (the ring returns the ring
+// motif as the mark of a resolved target).
 //
 // One mechanism: candidates draw in from a wide shell around the origin and settle onto the
 // landing ring and the thin ground disc beneath it; a suspended cohort trails overhead through
-// the hold so the cloud reads as a volume converging to one site, not a flat ring. The set is
-// additive `dust` over `void` — no island, no world token (space.md · Slot 14; K13 the field
-// stands from the first frame).
+// the hold so the cloud reads as a volume converging to one site, not a flat ring.
 //
-// The count is the design page's, not a guess: space.md · Slot 14, the hold f1686 reads
-// `obj_n` 46,358 over a bbox of 64.6 % width × 74.6 % height; the tail f1710 fills 99.8 %
-// width × 74.6 % height.
+// The booked particle count is SITE_DUST_COUNT below; this module does not guess it.
 //
-// Seek purity (K2, K8): every particle's place is a closed form of the absolute time `t`.
+// Seek purity: every particle's place is a closed form of the absolute time `t`.
 // The seed LCG lays out the base, the targets and the phases once, at build; nothing is
 // carried from the frame before, and no clock or unseeded chance is read at play time. A seek
 // draws the frame from its time alone.
 //
 // The head glow beside the ring is a probe stand-in: a small ember core with a narrow halo at
 // the site's centre, distance-compensated so it does not balloon on the dive. The beam's real
-// head parks on this set only when the mount batch places it (C24); the mount replaces this
-// sprite, nothing in the device owns the beam.
+// head parks on this set only when the mount batch places it; the mount replaces this sprite,
+// nothing in the device owns the beam.
 //
 // Authored in the station's frame: x across the picture, y up it, z toward the camera, the
 // site at the origin. Lengths are world units at the station's depth; sprite size is in screen
 // pixels so it reads at any zoom.
+//
+// Stand-in: ring radius, ground disc radius, shell dimensions, cohort shares and seed are
+// stand-in numbers owed to the mount batch, stage5/T11.
 import { PALETTE } from "/film/systems/tokens.js";
 
-// The design's own count: space.md · Slot 14, hold f1686, `obj_n` 46,358.
+// The booked particle count for this slot.
 export const SITE_DUST_COUNT = 46358;
 
 const SEED = 1774;
 const DOLLY_DIST = 15.401;
-// Material clamp (stage5 · mount): the root loop drives only `play` + the normal shutter path;
-// the device's own accum/resolve pass is never called on root, so the additive field has no
-// offscreen cap. Each particle's contribution is scaled by this gain instead, so a thick
-// overlap stacks toward the dust token instead of clipping to white. Tuned on the root hold
-// f1686 against reference 056 (mean 22.1 / lit 10.74%).
+// Material clamp: the root loop drives only `play` + the normal shutter path; the device's own
+// accum/resolve pass is never called on root, so the additive field has no offscreen cap. Each
+// particle's contribution is scaled by this gain instead, so a thick overlap stacks toward the
+// dust token instead of clipping to white.
 const PARTICLE_GAIN = 0.4;
 
-// Stand-in layout (owed to the mount's station frame, C24): the ring radius, the settled
-// ground disc, the shell the candidates condense from, and the cohort shares. No design page
-// gives these distances; the facts block reports them so the mount can re-home the set.
-// C30 mount port: the probe mirror retuned the cohort geometry, split shares, settle/suspended
-// timing and band toward the booked hold (probes/s14/film/devices/site-dust.js · LAYOUT). The
-// tightened hold reads mean 21.0 luma against the reference f1686's 21.7; the root default's wider
-// shell, taller band and ring-heavier split were the pre-tune stand-in.
+// Stand-in layout: the ring radius, the settled ground disc, the shell the candidates condense
+// from, and the cohort shares. The facts block reports them so the mount can re-home the set.
 const LAYOUT = {
   ringRadius: 1.8,
   groundRadius: 3.8,
@@ -278,8 +277,8 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
   // are distance-compensated in render so the dive does not blow them up into a ball.
   const headAnchor = new THREE.Vector3(0, 0.9, 0);
   // Focus point in object-local coords: the converged site core — ring/ground centre at the
-  // cohort target height. Reference 056's sharp read is the bright core the cloud settles onto,
-  // not the suspended overhead cohort. The mount does object.localToWorld before measuring focus.
+  // cohort target height, not the suspended overhead cohort. The mount does
+  // object.localToWorld before measuring focus.
   const sharp = new THREE.Vector3(0, 0.3, 0);
   const headGroup = new THREE.Group();
   const halo = new THREE.Sprite(

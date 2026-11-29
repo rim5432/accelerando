@@ -1,38 +1,40 @@
-// Stage 5 · slot 17 (The fall to black) · the void's streak field.
-//
-// Promoted at the mount batch from `stages/stage5/probes/s17/modules/streaks.js`, which was a
-// probe-local stand-in with no film counterpart (mount-readiness row 37 / first-pit #2). The
-// streak field is the only surface the whip reads against in the s17 void: no set stands here,
-// the lines are what the three-swing whip passes through (space.md · Slot 17, Void;
-// camera.md · Slot 17, A whip; evidence.md · row 17).
+// Stage 5 · slot 17 · the void's streak field. Clauses: stage5/A39 (the second erasure: after
+// the dive the station band is empty, the void band is black space with the origin at the
+// centre), stage5/A40 (the fall is a dive, not a fade; the whip carries the act's one exception
+// roll), stage5/A41 (the streak field is the only surface the whip reads against: a suspended air
+// field in the station frame, not a level tabletop; `wire`, `strand`, `smoke` only — no `dust`,
+// no `paper`; additive at a low per-line alpha so the averaged pass does not wash to white),
+// stage5/A42 (the blurred lower band carries the dragged world; the three-token streaks stay only
+// as the upper void's faint air lines).
 //
 // Mount contract (film/layers/world.html L104 destructure `{ object, park, play, sharp, flat,
 // soft }`): this module answers all six keys.
 //   - `object`  the LineSegments field, added to the world scene as one group.
 //   - `park`    the head dock at the origin, over the g02 black dip; the beam layer parks its
-//               real head here (stage2/C17; C24).
+//               real head here.
 //   - `play`    seek-pure no-op: the smear the whip reads is the shutter's sweep through the
-//               frame's instants, not a state carried from the frame before (K2, K8).
+//               frame's instants, not a state carried from the frame before.
 //   - `sharp`   null: the field names no focus point; DOF stays on the rig's own rest depth.
 //   - `flat`    false: a suspended air field in the station frame, not a level tabletop board.
 //   - `soft`    null: no device-owned depth-blur curve.
 //
-// Stand-in debts (C24): the count, spread, lengths, token split and seed are probe facts; the
-// film's star/air system and the real beam field wait for the mount. This device draws no ember
-// of its own: the probe's 2D head-layer ember is a stand-in that must not be doubled against
-// the beam layer's real head (readiness first-pit #4).
+// This device draws no ember of its own: the probe's 2D head-layer ember is a stand-in that must
+// not be doubled against the beam layer's real head.
 //
 // Tokens: `wire`, `strand`, `smoke` only — no `dust`, no `paper`. The lines accumulate
 // additively into the half-float shutter target; the per-line alpha stays low and the tones are
 // the muted wire/strand/smoke family so the whip's eight-instant average does not wash to white.
+//
+// Stand-in: streak count, spread, lengths, token split and seed are stand-in numbers owed to the
+// mount batch, stage5/T11. The film's star/air system and the real beam field wait for the mount.
 
 import { PALETTE } from "/film/systems/tokens.js";
 
 const SEED = 2048;
 const COUNT = 240;
-// The lower band carries the blurred terrain pass (camera.md · Slot 17: "blurred pass through
-// terrain at 64.6"); the rest are the open void's passing streaks. Both sit in the upper void
-// above the terrain line; the band itself carries no additive lines (probe stand-in, C24).
+// The lower band carries the blurred terrain pass; the rest are the open void's passing streaks.
+// Both sit in the upper void above the terrain line; the band itself carries no additive lines
+// (stage5/A42).
 const TERRAIN_BAND = { y0: 1.0, y1: 3.0, count: 80 };
 
 const TOKENS = ["wire", "strand", "smoke"];
@@ -89,7 +91,7 @@ export function makeBlackWhip(THREE, materials) {
     const radius = 2.5 + rng() * 8.5;
     const cx = Math.cos(angle) * radius;
     // All air lines stay in the upper void above the terrain line; the upper void reads dark
-    // and the streaks only faint (probe stand-in, C24).
+    // and the streaks only faint.
     const cy = inBand
       ? TERRAIN_BAND.y0 + rng() * (TERRAIN_BAND.y1 - TERRAIN_BAND.y0)
       : 3.0 + rng() * 3.5;
@@ -140,7 +142,7 @@ export function makeBlackWhip(THREE, materials) {
   object.frustumCulled = false;
 
   // The head dock: origin over the dip. The real head is the beam layer's; nothing here draws
-  // an ember (readiness first-pit #4).
+  // an ember.
   const park = new THREE.Vector3(0, 0, 0);
   // Seek-pure: no per-frame verb. Kept as a contract key; the field does not animate.
   const play = () => {};

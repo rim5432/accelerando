@@ -1,25 +1,34 @@
-// Stage 5 · T9.1, slot 18 (Navier–Stokes) · the four-state equation-to-terrain hand-off (K9, K16).
+// Stage 5 · slot 18 · the four-state equation-to-terrain hand-off. Clauses: stage5/A45 (one
+// continuity across four states: typed equation, particle cloud, orb, rising terrain, handed
+// off without a cut; one beam line and one head run through all four, the continuity is the line,
+// not an edit), stage5/A46 (the equation is flat ink; the cloud is additive clamped dust; the orb
+// is emissive `core`; the terrain is the instanced field in dust and wire tones, no world token),
+// stage5/A47 (the verb: glyphs scatter into particles, the cloud condenses to the orb, the orb
+// whites out and bursts radially, the thinning field hands its matter to the terrain rising
+// below), stage5/A48 (the proof does not close in the picture: no settled result, no
+// proof-complete line, no model label beside the beam), stage5/A50 (the terrain rises from below
+// and is the only ground the node builds; the first three states float over `void`).
 //
-// One node, one shot, no cut: the typed equation scatters into T1.3's settled cloud, the cloud
-// contracts to the orb, the orb whites out and bursts radially, and the thinning field hands its
-// matter to the rising terrain. One beam line and one head run through all four states; the
-// continuity is the line, not an edit (space.md · Slot 18; choices.md · C17).
+// One node, one shot, no cut: the typed equation scatters into the slot-14 settled cloud, the
+// cloud contracts to the orb, the orb whites out and bursts radially, and the thinning field
+// hands its matter to the rising terrain.
 //
-// The particle field is T1.3's cloud, copied from `./finale-cloud.js`, not rebuilt: the same
+// The particle field is the slot-14 cloud, copied from `./finale-cloud.js`, not rebuilt: the same
 // 71,584 two-lobe additive dust particles, seed LCG 1950, half-float accumulate clamped to
 // `dust`. This module owns only the four-state lifecycle laid over that settled field.
 //
-// Seek purity (K2, K8): every particle's place is a closed form of the absolute time `t`. The
+// Seek purity: every particle's place is a closed form of the absolute time `t`. The
 // lifecycle anchors and delays are laid out once at build by this module's own seeded LCG; the
 // cloud base is snapshotted once from the settled module's seed. Nothing is carried from the
 // frame before, and no clock or unseeded chance is read at play time.
 //
-// Stand-in debt: the four state beats, the orb radius, the terrain profile and the anchors are
-// stand-in numbers no design page gives; the mount batch (C24) re-homes them into the station
-// frame. The beam line and the head here are the probe's own stand-ins: the film's beam layer
+// The beam line and the head here are the probe's own stand-ins: the film's beam layer
 // and its real head wait for the mount. The reference world strings — the proof-complete line,
 // the Lean / No-goals readout, the two model labels, the day reel — are not faked here; they
 // wait for stage 1's strings at the mount.
+//
+// Stand-in: the four state beats, orb radius, terrain profile and anchors are stand-in numbers
+// owed to the mount batch, stage5/T11.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 import { makeFinaleCloud, FINALE_CLOUD_COUNT } from "./finale-cloud.js";
 
@@ -43,9 +52,8 @@ const PHASE = {
 const STAR_COUNT = 240;
 const STAR_SEED = 2218;
 
-// Terrain stand-in layout: one instanced shell of columns over a seeded grid. The reference's
-// terrain mass (space.md · Slot 18, f2300) reads `obj_n` 109,503; this probe's instance count
-// is the shell's own, reported beside the reference number, not against it.
+// Terrain layout: one instanced shell of columns over a seeded grid. This probe's instance
+// count is the shell's own, reported in `facts` beside the reference number, not against it.
 const TERRAIN = {
   colsX: 30,
   colsZ: 22,
@@ -73,11 +81,9 @@ function lcg(seed) {
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-// The equation's stand-in block (script.md § 14 world line). The copy waits for stage 1's
-// strings at the mount (C24); these glyph rows are the probe's own placeholder, owed to the
-// mount. Three stacked rows — main momentum equation, incompressibility condition, boundary
-// / material row — so the block fills the station band as the reference frame does; the
-// glyphs are not stretched to height, the rows carry it.
+// The equation block is placeholder copy: it waits for stage 1's strings at the mount. Three
+// stacked rows — main momentum equation, incompressibility condition, boundary / material row —
+// so the block fills the station band; the glyphs are not stretched to height, the rows carry it.
 const EQUATION_LINES = ["∂u/∂t + (u·∇)u = −(1/ρ)∇p + ν∇²u + f", "∇·u = 0", "u|∂Ω = 0,   ρ, ν > 0"];
 
 function equationTexture(THREE) {
@@ -133,7 +139,7 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
   const overlay = new THREE.Group();
   object.add(overlay);
 
-  // ── The copied cloud (T1.3, not rebuilt) ──────────────────────────────────────────────────
+  // ── The copied cloud (not rebuilt) ────────────────────────────────────────────────────────
   const cloud = makeFinaleCloud(THREE, {
     count: FINALE_CLOUD_COUNT,
     width,
@@ -215,8 +221,8 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
   overlay.add(equation);
 
   // The beam line: one thin `ember` ray through all four states. Probe stand-in — the film's
-  // beam layer parks on this set only when the mount batch places it (C24); this line is not
-  // that layer.
+  // beam layer parks on this set only when the mount batch places it; this line is not that
+  // layer.
   const beamGeo = new THREE.BufferGeometry().setFromPoints([
     new THREE.Vector3(-0.35, -4.6, 0),
     new THREE.Vector3(0.25, 4.6, 0),
@@ -235,7 +241,7 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
   overlay.add(beam);
 
   // The head stand-in: an ember dot with a soft glow on the line. The mounted beam's real head
-  // replaces this at the mount (C24); the glow is not the film's device head.
+  // replaces this at the mount; the glow is not the film's device head.
   const head = new THREE.Group();
   const headDot = new THREE.Mesh(
     new THREE.SphereGeometry(0.08, 14, 10),
@@ -280,7 +286,7 @@ export function makeEquationFlow(THREE, { width = 1080, height = 1920 } = {}) {
   overlay.add(orb);
 
   // The white-out flash: a full-frame additive bloom over the orb's peak, gone before the
-  // thinning settles (effects.md · E7b: two white frames for the orb, then the burst).
+  // thinning settles.
   const flash = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(THREE, PALETTE.paper),

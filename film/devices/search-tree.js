@@ -1,12 +1,11 @@
-// Stage 5 · T2.1, slot 11 (DeepSeek-R1) · the search tree (K9; one mechanism per file).
+// Stage 5 · slot 11 · the search tree. Clauses: stage5/A6 (`wire` links over `void`, one path
+// lit root to its end, the head at the path's front; the unlit branches are the candidates not
+// taken), stage5/A7 (the set floats: no surface, solid or world token, no plinth, floor or
+// shadow-catcher), stage5/A8 (the lit path is the beam's own line; the links carry no face),
+// stage5/A9 (the verb: the tree grows, the head rides the lit path's front, the lines collapse
+// into vertical streaks on the leave), stage5/A10 (the lit path is a spine, not a verdict).
 //
-// The set for slot 11 (`space.md` · Slot 11): a search tree of `wire` links over `void`, one
-// path lit from root to its end, the head at the path's front. The unlit branches are the
-// candidates not taken; no surface, no solid, no world token. The tree floats — its root sits
-// in the lower frame, the crown rises into the upper frame, no plinth, no floor, no shadow
-// catcher.
-//
-// Seek purity (K2, K8): the layout — nodes, links, the chosen lit path, the per-segment seed —
+// Seek purity: the layout — nodes, links, the chosen lit path, the per-segment seed —
 // is laid out once at build by a seeded LCG; every frame's positions are a closed form of the
 // absolute time `t`. Nothing is carried from the frame before, and no clock or unseeded chance
 // is read at play time. A seek draws the frame from its time alone.
@@ -14,21 +13,23 @@
 // Authored in the station frame (`systems/camera.js`): x across the picture, y up it, z toward
 // the camera; the origin near the root. Lengths are world units at the station's depth.
 //
-// Drawing, revised for the film's own framing (C39): links are ribbons with a world width, not
-// `LineBasicMaterial` strokes — a line is one device pixel whatever the world size, which is
-// exactly what made the mount read as a hairline fan. Joints are points in world size
-// (`sizeAttenuation` on), sized against the same world scale as the ribbons so a joint stays
-// readable at the film's hold distance and shrinks honestly when the camera pulls back.
+// Drawing: links are ribbons with a world width, not `LineBasicMaterial` strokes — a line is one
+// device pixel whatever the world size, which is exactly what made the mount read as a hairline
+// fan. Joints are points in world size (`sizeAttenuation` on), sized against the same world scale
+// as the ribbons so a joint stays readable at the film's hold distance and shrinks honestly
+// when the camera pulls back.
 //
-// Debt: the branch counts, segment lengths and seed are probe stand-ins (`C24` · T6.1). The head
-// itself is not this module's: `film/systems/beam.js` draws it at `park`.
+// The head itself is not this module's: `film/systems/beam.js` draws it at `park`.
+//
+// Stand-in: branch counts, segment lengths and seed are stand-in numbers owed to the mount
+// batch, stage5/T11.
 import { PALETTE } from "/film/systems/tokens.js";
 import { FILM } from "/film/timing.js";
 
 export const SEARCH_TREE_SEED = 1133;
 
 // The mount hands `play` the frames since the arrival pulse (layers/world.html · `changeAt`);
-// the device's own growth clock is seconds from the window's first frame (C37).
+// the device's own growth clock is seconds from the window's first frame.
 const ARRIVE_FRAMES = 16;
 
 const MAX_DEPTH = 11;
@@ -42,14 +43,14 @@ const ROOT = [0, -4.2, 0];
 
 // The fork is an angle added to the parent's angle from the trunk, not a nudge to an already
 // normalised direction: nudging re-normalises toward +y each generation and the canopy collapses
-// into a fan of near-parallel rays (C39).
+// into a fan of near-parallel rays.
 const DEG_CAP = 0.9; // rad: a limb arcs back before it folds below the horizontal
 const TARGET_RIGHT = 1.45; // u: the crown's right bound the probe band set (+1.49 u)
 const CROWN_STRETCH_MAX = 1.55; // x-only stretch allowed to reach TARGET_RIGHT
 
 // Ribbon half-width and joint diameter, in world units at the station's depth. At the hold the
 // tree's 7.83 u height fills ~66 % of 1920 px, i.e. ~162 px per unit, so a 0.030 u ribbon reads
-// ~5 px and a 0.14 u joint ~7 px — the reference's bar and dot weights (038.jpg).
+// ~5 px and a 0.14 u joint ~7 px.
 const RIB_HALF = 0.01; // u: ~2.5 px at hold
 const JOINT_WIRE = 0.055; // u: diameter, ~7 px at hold
 const JOINT_LIT = 0.05; // u
@@ -119,7 +120,7 @@ function planTree(seed) {
         }
       } else if (k === 0 && kids > 1) {
         // The continuation: a slim child that bends gently toward the axis, so the tree keeps a
-        // central spine for the lit path to climb (038.jpg) instead of every limb splaying out.
+        // central spine for the lit path to climb instead of every limb splaying out.
         spread = 0.03 + chance() * 0.05;
         side = parent.deg > 0 ? -1 : 1;
       } else if (k === 1 && parent.depth <= 3) {
@@ -127,9 +128,9 @@ function planTree(seed) {
         side = chance() < 0.5 ? 1 : -1;
       } else {
         spread = 0.3 + chance() * 0.25;
-        // Branch sides are chosen per child, not inherited: a single canopy with crossing limbs
-        // reads like 038.jpg, while fixed sides produced two curtains with a bare axis between
-        // them. A limb already far out on one side still turns back at the fork.
+        // Branch sides are chosen per child, not inherited: crossing limbs read as one canopy,
+        // while fixed sides produced two curtains with a bare axis between them. A limb already
+        // far out on one side still turns back at the fork.
         side = chance() < 0.5 ? 1 : -1;
         if (parent.deg * side > DEG_CAP * 0.75) side = -side;
         if (parent.p[0] * side > 1.9) side = -side;
@@ -175,10 +176,10 @@ function planTree(seed) {
     }
   }
 
-  // The one lit path: root → the child nearest the trunk axis at each level. The reference's lit
-  // path is the central spine of the tree, rising from the root to the head near the axis
-  // (038.jpg); picking by direction instead lets the chain wander out along a limb and park the
-  // head at the canopy's far corner.
+  // The one lit path: root → the child nearest the trunk axis at each level. The lit path runs
+  // the central spine of the tree, rising from the root to the head near the axis; picking by
+  // direction instead lets the chain wander out along a limb and park the head at the canopy's
+  // far corner.
   const litChain = [0];
   nodes[0].lit = true;
   let cur = 0;
@@ -197,9 +198,9 @@ function planTree(seed) {
     litChain.push(cur);
   }
 
-  // Re-home the crown on the lit head: the reference red line ends near the visual axis (038.jpg),
-  // and the camera parks on this node. Shift x by the head and squeeze slightly so the right
-  // crown keeps the frame without dragging the whole tree off-centre.
+  // Re-home the crown on the lit head: the lit line ends near the visual axis, and the camera
+  // parks on this node. Shift x by the head and squeeze slightly so the right crown keeps the
+  // frame without dragging the whole tree off-centre.
   const headX = nodes[litChain[litChain.length - 1]].p[0];
   const SX = 0.9;
   for (const n of nodes) {
@@ -340,7 +341,7 @@ export function makeSearchTree(THREE, { seed = SEARCH_TREE_SEED, duration = 140 
 
   // The leave: the links collapse into vertical streaks and warp — a streak along the branch,
   // a sinusoidal x-warp on top. The colour and alpha hold; this is not a fade to black or a
-  // dissolve (space.md · Slot 11, entrance · exit).
+  // dissolve (stage5/A9).
   function applyExit(pt, seg, q) {
     if (q <= 0) return pt;
     const sign = seg.seed > 0.5 ? 1 : -1;
@@ -459,7 +460,7 @@ export function makeSearchTree(THREE, { seed = SEARCH_TREE_SEED, duration = 140 
   // `sharp` is the hold's focus point — that same tip, where the lit path ends; `flat` is true so
   // the mount seats the tree in the rig's world-axis deviceFrame, which is the frame the camera
   // path (`node.camera.path`) is written in. `soft` names no device-owned blur curve: the window
-  // holds sharp (the reference's arrive and hold are both crisp), so depth-of-field stays off.
+  // holds sharp, so depth-of-field stays off.
   const sharp = park.clone();
 
   return {

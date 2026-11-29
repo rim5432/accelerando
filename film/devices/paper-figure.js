@@ -1,27 +1,30 @@
-// Stage 5 · T3.1, slot 12 (IMO 2025) · the beam-drawn plane figure (Paper, K9).
-//
-// The set the grammar calls Paper: flat ink on `void` — circles, a diameter, chords,
-// secants, points A–P as staging, one letter a point. The beam is the pen; the ink is
-// `wire`. There is no surface, no solid, no token but the line and the head
-// (space.md · Slot 12; aesthetic.md · Slot 12, *The imagery*).
+// Stage 5 · slot 12 · the beam-drawn plane figure. Clauses: stage5/A11 (Paper: flat ink on
+// `void` — circles, a diameter, chords, secants, points A–P as staging, one letter a point; the
+// beam is the pen, the ink is `wire`), stage5/A12 (no surface, solid or token but the line and
+// the head; the figure floats in the star field, the labels on the plane not the screen band),
+// stage5/A13 (the verb: the beam draws line by line, the points land as the figure resolves, the
+// hold reads it, the figure enlarges and flies off up-left), stage5/A14 (ours stage A–P; the
+// reference's A–Γ labels and the E flare are not carried over), stage5/A15 (the stance: a reader
+// at a blackboard, frontal, no glide, no roll), stage5/A16 (the line is the beauty; the problem,
+// the marks' names beyond A–P and the verdict stay withheld).
 //
 // The figure is authored in the station's frame: x across the picture, y up it, z toward
-// the camera, the plane at z = 0; lengths are world units at the station's depth. The
-// reference's gold-standard labels A–Γ and the flare at point E are not carried over;
-// ours stage A–P, and the E flare is dropped (choices.md · C11).
+// the camera, the plane at z = 0; lengths are world units at the station's depth.
 //
-// The set stands whole from the window's first frame (K13): the ink is present at t = 0,
+// The set stands whole from the window's first frame: the ink is present at t = 0,
 // no empty lead-in, no fade-up. The points and their letters land in the opening beat,
 // each after its parent element resolves; the staged order is the beam's own pen order.
 //
-// Seek purity (K2, K8): every label's landing and the beat's own transform are closed
+// Seek purity: every label's landing and the beat's own transform are closed
 // forms of the absolute time `t`. The seed LCG lays out the star field once at build;
 // nothing is carried from the frame before, and no clock or unseeded chance is read at
 // play time. A seek draws the frame from its time alone.
 //
-// The head glow here is the probe's own stand-in: the beam's real head waits for the
-// mount (C24, T6.1). What this module parks at point A is an ember dot with a soft glow,
-// not the mounted beam.
+// The head glow here is the probe's own stand-in: the beam's real head waits for the mount.
+// What this module parks at point A is an ember dot with a soft glow, not the mounted beam.
+//
+// Stand-in: figure layout coordinates, beat anchors, star count and seed are stand-in numbers
+// owed to the mount batch, stage5/T11.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 import { FILM } from "/film/timing.js";
 
@@ -30,16 +33,14 @@ const LINE_SEGMENTS = 24;
 const STAR_COUNT = 180;
 const STAR_SEED = 20250712;
 
-// Beat boundaries on the committed 144-frame / 4.800 s window (C27 re-anchor):
-// A punch 0 … 0.7758, B hold 0.7758 … 4.1697, C exit 4.1697 … 4.8000. The old
-// inline 99-frame anchors (0.5333 / 2.8667 / 3.300) are superseded.
+// Beat boundaries on the committed 144-frame / 4.800 s window:
+// A punch 0 … 0.7758, B hold 0.7758 … 4.1697, C exit 4.1697 … 4.8000.
 const A_END = 0.7758;
 const C_START = 4.1697;
 const C_END = 4.8;
 
-// Rest scale the figure holds through the B read; the station band books 70.3 % of frame
-// height at the hold, and the geometry reads slightly short at zoom 1, so the rest sits
-// a hair over 1.
+// Rest scale the figure holds through the B read; the geometry reads slightly short at
+// zoom 1, so the rest sits a hair over 1.
 const REST_SCALE = 1.05;
 
 // The mount hands `play` the frames since the arrival pulse (systems/world.html ·
@@ -49,7 +50,7 @@ const REST_SCALE = 1.05;
 const ARRIVE_FRAMES = 16;
 
 // Circles: centre [x, y], radius. `t1` is the parent's completion beat, when its
-// stations land; the ink itself stands whole from the first frame (K13).
+// stations land; the ink itself stands whole from the first frame.
 const CIRCLES = [
   { id: "outer", c: [0, 0.1], r: 3.3, t1: 0.48 },
   { id: "medium", c: [-0.55, 0.02], r: 1.45, t1: 0.6 },
@@ -175,7 +176,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     byParent[lineDef.id] = el;
   }
 
-  // Star field behind the ink: the void band (space.md · Slot 12 depth bands). Seeded
+  // Star field behind the ink: the void band behind the figure. Seeded
   // LCG, laid out once; the points do not move with the figure.
   let seed = STAR_SEED;
   const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -226,7 +227,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
   }
 
   // The head stand-in: an ember dot at point A with a soft glow. The mounted beam's
-  // head replaces this at the mount (C24); the glow is not the film's device head.
+  // head replaces this at the mount; the glow is not the film's device head.
   const head = new THREE.Group();
   const headDot = new THREE.Mesh(
     new THREE.CircleGeometry(0.1, 20),
@@ -285,7 +286,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
 
     // Entrance settle (beat A): the figure knocks in from a hair large, then rests at
     // the station framing. Exit (beat C): the figure enlarges and slides off; the stars
-    // do not follow. No roll, no slide across the labels (camera.md · Slot 12).
+    // do not follow. No roll, no slide across the labels (stage5/A15).
     if (seg === "A") {
       const q = smooth(secs / A_END);
       figure.scale.setScalar(REST_SCALE + 0.05 * (1 - q));
@@ -313,8 +314,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
   // `sharp` is the hold's focus point — that same station A; `flat` is true so the mount
   // seats the figure in the rig's world-axis deviceFrame, which is the frame the camera
   // path (`node.camera.path`) is written in. `soft` names no device-owned blur curve: the
-  // window holds sharp (the reference's arrive and hold are both crisp), so depth-of-field
-  // stays off.
+  // window holds sharp, so depth-of-field stays off.
   const park = new THREE.Vector3(first[1], first[2], 0);
   const sharp = park.clone();
 

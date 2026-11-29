@@ -1,24 +1,28 @@
-// Stage 5 · T6.1, slot 15 (One Prompt) · the typed prompt in the world band (K9, "a word in the
-// world that comes and goes").
+// Stage 5 · slot 15 · the typed prompt in the world band. Clauses: stage5/A29 (the prompt typed
+// at the head over the island: one billboarded line in the world band, not the screen band; the
+// caret stands for the beam's red head), stage5/A33 (the demo status is in the copy; the image
+// does not grade the world).
 //
-// The set the grammar calls the world: the prompt typed at the head over the voxel island, the
-// four world tokens already standing on the ground. The line is a billboarded canvas-text plane in
-// the scene — world band, not the screen band (camera.md · Anchors across the act) — and the caret
-// is the probe's own stand-in for the beam's red head.
+// The set: the prompt typed at the head over the voxel island, the four world tokens already
+// standing on the ground. The line is a billboarded canvas-text plane in the scene — world band,
+// not the screen band — and the caret is the probe's own stand-in for the beam's red head.
 //
-// The string is a stand-in until stage 1's strings land at the mount (C24): the committed node row
+// The string is a stand-in until stage 1's strings land at the mount: the committed node row
 // in film/timing.js · s15 carries the copy; this device's literal is the probe's own placeholder
 // for the world line, owed to the mount batch. The head glow here is likewise the probe's stand-in;
 // the beam's real head waits for the mount.
 //
-// Seek purity (K2, K8): the glyph count and the caret's blink are closed forms of the absolute time
+// Seek purity: the glyph count and the caret's blink are closed forms of the absolute time
 // t. Nothing is carried from the frame before; no clock and no unseeded chance is read at play time.
 // The canvas texture is redrawn from the instant's own state each play.
+//
+// Stand-in: the prompt string, type start, glyph interval, blink period, canvas layout and anchor
+// point are stand-in copy and numbers owed to the mount batch, stage5/T11.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
-// C24 stand-in: "Make me a Minecraft clone." is a probe placeholder, NOT committed copy.
-// Replaces with the stage-1 string at the copy pass; do not treat this literal as final.
-// No other copy of the world line is set here.
+// Placeholder copy: the literal below is not committed. It is replaced with the stage-1 string
+// at the copy pass; do not treat this literal as final. No other copy of the world line is set
+// here.
 const PROMPT = "Make me a Minecraft clone.";
 
 // The typing schedule, seconds of composition time. The first glyph lands a beat after the window
@@ -80,8 +84,8 @@ export function makePromptTyping(THREE, { text = PROMPT, width = 3.8 } = {}) {
   object.add(sprite);
 
   // The head stand-in: an ember core with its soft pool, parked at the line's start. Both billboard
-  // the camera, as the probe's other stand-ins do. The mounted beam's head replaces this at the
-  // mount (C24); the glow is not the film's device head.
+  // the camera. The mounted beam's head replaces this at the mount; the glow is not the film's
+  // device head.
   const head = new THREE.Group();
   const headGlow = new THREE.Sprite(
     new THREE.SpriteMaterial({

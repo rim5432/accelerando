@@ -1,17 +1,9 @@
-// Stage 5 · film-owned device module · the voxel world (K9, K10; choices.md · C26).
-//
-// This module owns the act's voxel world: the instanced terrain field with its lattice, its
-// sky and its dawn. K9 hands on "the voxel world with its lattice, its sky and its dawn, built
-// first by the head probe, its T1.1 (slot 15)"; K10: "The voxel world is one system. The frame's
-// opening, its island and its landing use it, and build none." The mount batch hangs this device
-// on the film's layers; this pass mounts nothing (K22, C24).
-//
-// Mount ruling (report-s15.md · world adjudication): this file is the single adopted body. The
-// s15 probe's bright daylight body (smaller pond, lifted tokens, shorter fog, raised ambient and
-// fill, grass threshold 0.88) was ported in; the head/s16/s17 probe copies are read-only frozen
-// mirrors and are NOT kept in sync here. Probe copies must not be edited from the mount batch.
-
-// Stage 5 · T1.1 probe · the voxel island, whole.
+// Stage 5 · slot 15 · the voxel world. Clauses: stage5/A27 (the world's block hills, block
+// trees, pond and four world tokens; the sky token stays on the sky canvas), stage5/A28 (the
+// instanced terrain field: one cube size, untextured, tone by the key's normal angle and the
+// distance depth tone; the strata shades stay inside the loam family), stage5/A31 (one world
+// system shared by the opening, the island and the landing, which build none), stage5/A32
+// (daylight reads on the brightest sky).
 //
 // One instanced field: every terrain cube, every tree, the pond and the strata cone below
 // live in a single InstancedMesh on one box geometry — one draw call for the terrain.
@@ -23,15 +15,16 @@
 // are per-instance colour scales of the loam token, not a fifth token.
 //
 // `buildIsland` returns the mesh plus a `facts` block of world-scale numbers the camera line
-// (T1.2) reads when it re-homes its stand-in key poses into the island's own frame: the bbox
+// reads when it re-homes its stand-in key poses into the island's own frame: the bbox
 // and ground plane, the disc centre and edge radius, the pond, the hill peaks, the tree
 // heights, and the per-token instance count. The draw call count is read off
 // `renderer.info.render.calls` in the index; this module does not own the renderer.
 //
-// Debt: the world extent, voxel side, hill profile, pond size, tree count and cone depth are
-// stand-in numbers no design page gives. They are re-homed into the station frame by the
-// mount batch (C24 · T6.1). The stand-in camera distance and height live in modules/pose.js,
-// owed to the slot's own camera line (T1.2).
+// The mount contract is film/layers/world.html; this pass mounts nothing.
+//
+// Stand-in: world extent, voxel side, hill profile, pond size, tree count, cone depth and seed
+// are stand-in numbers owed to the mount batch, stage5/T11. The stand-in camera distance and
+// height live in modules/pose.js, owed to the slot's own camera line.
 
 const LAYOUT = {
   voxel: 0.5, // cube side, world units; one size for every instance
@@ -53,16 +46,16 @@ const HILLS = [
 
 // Fly corridor: a low valley cut along the axis for the phase-A low fly-through.
 // The band's ground is capped to `cap`; the side hills keep their stands. The
-// half-width covers the A path's drift to its K2 end (x ≈ 3), not just the
+// half-width covers the A path's drift to its end (x ≈ 3), not just the
 // axis. Trees are kept outside the band plus a `clear` margin so no canopy
 // hangs over the flight line. Facts report the band range, its tallest ground
 // column and the nearest trunk distance for the camera line to re-ground its
 // key poses.
 const CORRIDOR = { xHalf: 3, zMin: -4, zMax: 12, cap: 2.5, clear: 3 };
 
-// Pond: set in the front half the low fly-through crosses (the stand look runs −z from the
-// station); not behind the camera. Kept inside the corridor so the A pass reads one near-shore
-// patch, not a water band across the frame.
+// Pond: set in the front half the low fly-through crosses, toward −z from the station; not
+// behind the camera. Kept inside the corridor so the A pass reads one near-shore patch, not a
+// water band across the frame.
 const POND = { center: [0, 6.2], rx: 3.8, rz: 3.0 };
 
 // Strata bands down the cone, depth in world units below the ground plane. Three loam
@@ -73,11 +66,8 @@ const STRATA = [
   { to: Infinity, shade: 0.5 },
 ];
 
-// Daylight lift over the frozen palette: the hold is the act's brightest station (K5 reads on
-// the brightest sky), and the daylight world is kept by design (aesthetic.md §15, K6) — the
-// tokens move toward a lit afternoon, not toward the reference's washed-out sky. Adopted body
-// for the mounted film (mount ruling, report-s15.md · world adjudication); the probe copies are
-// read-only mirrors of this one.
+// Daylight lift over the frozen palette: the hold reads on the brightest sky (stage5/A32); the
+// tokens move toward a lit afternoon, not a washed-out sky.
 const TOKEN = {
   leaf: "#8CCE6B",
   loam: "#C69A76",
@@ -398,7 +388,7 @@ export function buildIsland(THREE) {
   // even when the node is in DOF_NODES.
   const sharp = new THREE.Vector3(0, 0, 0);
 
-  // Device-owned depth tier (probe s15 · dofAt): A low pass 12 px, B crane/pull-back 26 px
+  // Device-owned depth tier (world.html · dofAt): A low pass 12 px, B crane/pull-back 26 px
   // (= DOF_RADIUS_MAX, systems/depth.js), C reveal hold 0. `soft(frame)` runs after the beat
   // table in `dofAt` and overrides the radius wholesale, so the curve is this module's own and
   // the two beat boundaries ride an 8-frame smoothstep (`u²(3−2u)`) instead of a radius step.

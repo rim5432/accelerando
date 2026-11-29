@@ -1,25 +1,25 @@
-// Slot 13 · GR00T N1.7 (stage 5 · T4.1): the assembling body. One body, one strand frame. Parts
-// land and join the frame in steps over the hold; lit-solid faces over void — flat, one tone per
-// plane, no gloss, no specular, no second solid beside the body (space.md · Slot 13; aesthetic.md
-// · Slot 13). The strand frame stands from the first frame of the window (K13). The leave is the
-// parts becoming spheres: a shape change, not a fade — the hand-off to slot 14's cloud.
+// Stage 5 · slot 13 · the assembling body. Clauses: stage5/A17 (one `strand` frame, parts join
+// along it in steps; the body floats over void, no second solid beside it), stage5/A18 (lit-solid
+// faces: flat, one tone per plane, no gloss, no specular), stage5/A19 (the verb: parts land and
+// join, still until they join; the leave is the parts becoming spheres — a shape change, not a
+// fade — handing off to slot 14's cloud), stage5/A20 (no part builds the next part, no model
+// label tags a solid), stage5/A21 (the viewer stands beside the frame as a mechanic; the head
+// parks where the last part joins).
 //
-// Seek purity (K2, K8): every part's place is a closed form of the absolute time t. The seeded
+// Seek purity: every part's place is a closed form of the absolute time t. The seeded
 // LCG lays out the grid once at build; nothing is carried from the frame before, no clock and no
 // unseeded chance at play time.
 //
-// Stand-in debt: the body's proportions, voxel side, part order, arrival offsets and the exit
-// morph are stand-in numbers no design page gives; they are re-homed into the station frame by
-// the mount batch (C24 · T6.1). The beam head's glow here is the probe's own stand-in — the
-// beam's real head waits for the mount; it parks where the last part joins.
+// Stand-in: body proportions, voxel side, part order, arrival offsets, exit morph and seed are
+// stand-in numbers owed to the mount batch, stage5/T11. The beam head's glow here is the probe's
+// own stand-in — the beam's real head waits for the mount; it parks where the last part joins.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
 const VOXEL = 0.24; // voxel pitch, station units (centre-to-centre spacing)
 const CUBE = VOXEL * 1.04; // cube side: 4 % over pitch so shared faces meet and close the shell
 const SETTLE = 0.26; // seconds a part takes to seat after its join step
-// C27 re-anchor: the film window is 5.3333 s (f1408–1568), not the probe draft's 5.5 s. The
-// exit starts at the old window's t 5.2 frame and the morph phase keeps the old fraction; phase
-// re-time only, no exposure lift (probe mirror probes/s13/film/devices/groot-body.js).
+// The film window is 5.3333 s (f1408–1568). The exit starts at the old window's t 5.2 frame and
+// the morph phase keeps the old fraction; phase re-time only, no exposure lift.
 const T_EXIT = 4.7515; // probe-local seconds the parts begin to become spheres
 const MORPH = 0.5333; // seconds the body voxels contract and the spheres grow
 const FOG_NEAR = 26;
@@ -172,8 +172,7 @@ function planBody(seed) {
 }
 
 // The lit-solid material: flat faces, one tone step per plane, no specular, no texture. The key
-// is above-left at about 45°, a third fill from the right; depth fogs to the void (frame.md ·
-// Light, Materials 1).
+// is above-left at about 45°, a third fill from the right; depth fogs to the void (stage5/A18).
 function litSolidMaterial(THREE) {
   return new THREE.ShaderMaterial({
     uniforms: {
@@ -242,9 +241,9 @@ function glowSprite(THREE) {
 // The mount contract (film/layers/world.html) reads `{ object, park, play, sharp, flat, soft }`:
 // `park` docks the head, `play(since)` poses the hold. `sharp` is the focus point in object-local
 // coords; the mount does `object.localToWorld` before measuring the camera distance to it. The
-// body stands upright, so `flat` is false. `soft(frame)` carries the probe's own gather law:
-// the B hold is crisp; the A fling and C leave wear the 12 px near-band gather (probe index.html
-// · dofAt), ramped over 8-frame smoothsteps so the radius does not jump in one frame. It overrides
+// body stands upright, so `flat` is false. `soft(frame)` carries this device's own gather law:
+// the B hold is crisp; the A fling and C leave wear the 12 px near-band gather (world.html ·
+// dofAt), ramped over 8-frame smoothsteps so the radius does not jump in one frame. It overrides
 // the beat law once mounted.
 // Signature stays compatible with the probe's `makeGrootBody(THREE)`: a bare number in the second
 // slot is the legacy seed; an options object carries an optional seed third.
@@ -362,14 +361,13 @@ export function makeGrootBody(THREE, options = {}, seed) {
   play(0);
 
   // Focus point in object-local coords: the torso core (parts[1] centroid) — the largest stable
-  // mass that stays seated through the hold. Reference 053 keeps the body mass sharp; 054 the
-  // intact lower sphere reads clear while the breaking upper fragments trail off, so the focus
-  // plane sits on the torso, not the head glow (park) or the exit spheres.
+  // mass that stays seated through the hold; the focus plane sits on the torso, not the head
+  // glow (park) or the exit spheres.
   const sharp = new THREE.Vector3(...plan.parts[1].centroid);
 
-  // Probe gather law in film frames: the B hold f1432–1539 is crisp; the A fling (f1408–1431)
-  // and C leave (f1540–1567) keep the probe's 12 px near-band gather. Three 8-frame smoothstep
-  // ramps (u²(3−2u), same as the s15 lane) so the radius eases instead of snapping in one frame:
+  // Gather law in film frames: the B hold f1432–1539 is crisp; the A fling (f1408–1431)
+  // and C leave (f1540–1567) keep the 12 px near-band gather. Three 8-frame smoothstep
+  // ramps (u²(3−2u)) so the radius eases instead of snapping in one frame:
   //   · entrance open   f1408 → f1416  0 → 12
   //   · settle to hold  f1424 → f1432 12 → 0
   //   · leave open      f1539 → f1547  0 → 12
@@ -388,8 +386,8 @@ export function makeGrootBody(THREE, options = {}, seed) {
     return GATHER_PX;
   };
 
-  // The hold frame at d = 15.401 u, zoom 1: frame height 10.606 u, width 5.966 u (camera.md ·
-  // Slot 13). The band share reads the body against space.md · Slot 13's 41.2% × 51.6%.
+  // The hold frame at d = 15.401 u, zoom 1: frame height 10.606 u, width 5.966 u. The band share
+  // reads the body extent against that frame.
   const HOLD_DISTANCE = 15.4008;
   const HOLD_FRAME_H = 2 * HOLD_DISTANCE * Math.tan(THREE.MathUtils.degToRad(38) / 2);
   const HOLD_FRAME_W = HOLD_FRAME_H * (1080 / 1920);
