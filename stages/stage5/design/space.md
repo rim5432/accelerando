@@ -6,9 +6,10 @@
 > [`camera.md`](camera.md), and every row rests on its ledger row in
 > [`evidence.md`](evidence.md). Grammar: [`stage1/design/space.md`](../../stage1/design/space.md).
 >
-> Reached from [`plan.md`](plan.md) · *Design pages*; read by T1.1 and the per-slot set tasks
-> 11–18. Admitted in [`choices.md`](choices.md) · C7; bound by [`constraints.md`](constraints.md) ·
-> K13, K20; why: [`rationale.md`](rationale.md) · C7, K13, K20.
+**Reached from** [`plan.md`](plan.md) · *Design pages*, and T1.1, T2.1–T9.1. **Decided by**
+[`choices.md`](choices.md) · C7. **Bound by** [`constraints.md`](constraints.md) · K13, K20.
+**Answers to** [`rationale.md`](rationale.md) · R30. This page is an explanatory design page: the
+plan reads it, and it decides nothing by itself.
 
 ## The act's sets in order
 

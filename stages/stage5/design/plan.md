@@ -4,22 +4,25 @@
 > 调优stage5设计的片段", given in the conversation. Stages 3 and 4 are mid-act and stay so; three
 > stages are open at once, and the split runs where [`choices.md`](choices.md) · C21 writes it:
 > this stage writes `stages/stage5/`, new device modules under `film/devices/`, and its probes;
-> it writes no file stage 3 or stage 4 holds, and nothing it builds is mounted in `film/` this
-> pass. Its tasks are now cut to lines (below): the head probe (`T1`) before the batch (`K1`),
-> then slots 11–18, each a probe with its own rig copy (`stage0/C28`). The copy, the beam, the
-> gates, the effects, the sound events, the seams between windows and the mounts into `film/` are
-> not in this pass; each thing left undone is a row of [`choices.md`](choices.md) naming the stage
-> that pays it.
+> it writes no file stage 3 or stage 4 holds. Its tasks are cut to lines (below): the head probe
+> (`T1`) before the batch (`K1`), then slots 11–18, each a probe with its own rig copy
+> (`stage0/C28`). The copy, the beam, the gates, the effects, the sound events, the seams between
+> windows and the mount into `film/` wait on the mount batch (`T11`, `C24`); each thing left
+> undone is a row of [`choices.md`](choices.md) naming the stage that pays it.
 
 > **The one question.** Does each node stand?
 
+Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate
+(`C40`, `stage2/C128`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
-Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). The
-set: [`space.md`](space.md). The camera: [`camera.md`](camera.md). The correspondence:
-[`evidence.md`](evidence.md). Results: [`log.md`](../runtime/log.md). A line is finished when it
-has a row in the log. Each line is worked as
+Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md) — its
+numbered `A` clauses, the page's citable form (`C41`). Stations: [`space.md`](space.md). Camera:
+[`camera.md`](camera.md). Measured ledger: [`evidence.md`](evidence.md). Content register:
+[`content.md`](content.md). Results: [`log.md`](../runtime/log.md). A line is finished
+when it has a row in the log; each task carries one **Status** line naming those rows, and that
+line is where its state is read. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
-Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task (`C39`).
 
 ## Its object
 
@@ -60,6 +63,11 @@ and the voxel world: `K9` to `K11` of [`constraints.md`](constraints.md).
   rationale rows (K19, K20).
 - The look page [`aesthetic.md`](aesthetic.md) is read at each slot's gate: imagery, material,
   stance and expression named against the slot, carrying no dimension, magnitude or clock frame.
+- The eight device modules' comments cite the look page's clause that decides each set, material,
+  motion and expression (`stage5/A<n>`), and carry no retelling of the plan, the rationale or the
+  aesthetic (`C42`).
+- The standing exits in [`scaffold.md`](scaffold.md) name the mount batch (`T11`) as their payer;
+  no scaffolding stands unnamed (`C40`).
 - The person has watched the act.
 
 ## Debts this stage pays
@@ -90,34 +98,37 @@ line that pays it.
 The stage's explanatory pages, and what each task reads them for. The plan enters through this
 table; no line below restates a value the page owns ([`constraints.md`](constraints.md) · K19).
 
-| Page | What it explains | Tasks that read it | Records that admit and bind it |
+| Page | What it explains | Tasks that read it (T-IDs) | Records that admit and bind it (C/K rows) |
 |---|---|---|---|
-| [`space.md`](space.md) | The eight stations and two erasures: family, depth band, support · ground · void, hold extent, what the geometry affords; no move and no expression | T1.1; T2.1–T9.1 | C7; K13, K20 |
-| [`camera.md`](camera.md) | The eight shot lists: shot, path and states, speed, zoom, roll, focus, anchors, transition out, and the affordance that entails the move; each slot's *The path curve* block carries the rig's world-space trajectory; no set dimension | T1.2; T2.2–T9.2 | C8, C19, C20; K14, K15, K17, K18, K21 |
-| [`evidence.md`](evidence.md) | The eight ledger rows: reference frames and times, still, set observed, measured camera row, RE source, our side, difference, status; the 16–18 re-segmentation | each slot's set line, before its camera line | C9; K18 |
-| [`aesthetic.md`](aesthetic.md) | The expression per slot — imagery, material, stance, expression — read as look only; no dimension, magnitude or clock frame number | each slot's picture line at the gate | C6; K12 |
+| [`space.md`](space.md) | The eight stations and two erasures: family, depth band, support · ground · void, hold extent, what the geometry affords; no move and no expression | T1.1, T2.1–T9.1 | Admits `C7`; binds `K13`, `K20` |
+| [`camera.md`](camera.md) | The eight shot lists: shot, path and states, speed, zoom, roll, focus, anchors, transition out, and the affordance that entails the move; each slot's *The path curve* block carries the rig's world-space trajectory; no set dimension | T1.2, T2.2–T9.2 | Admits `C8`, `C19`, `C20`; binds `K14`, `K15`, `K17`, `K18`, `K21` |
+| [`evidence.md`](evidence.md) | The eight ledger rows: reference frames and times, still, set observed, measured camera row, RE source, our side, difference, status; the 16–18 re-segmentation | T2.1–T9.1, before each camera line | Admits `C9`; binds `K18` |
+| [`aesthetic.md`](aesthetic.md) | The expression per slot — imagery, material, stance, expression — read as look only; no dimension, magnitude or clock frame number | T2.3–T9.3 at the gate; T10 | Admits `C6`, `C41`; binds `K12` |
 
 ## The order
 
 0. **The head probe.** The hardest move of the act, before the first batch (`K1`).
 1. **By batch, in time order. In a batch, by node. In a node, by layer** (`K2`). A node is joined
    to the one before it as it arrives.
+2. **The read.** The eight modules' comments are read against the design after the probes (`T10`);
+   the mount batch (`T11`) takes the devices into `film/` and pays the standing exits.
 
 ## Where the code is
 
 The root composition mounts the five layers from `film/` in the stack's order, and every layer
-reads `film/timing.js`. This pass mounts nothing: each probe under this stage's folder is its
+reads `film/timing.js`. The probe pass mounts nothing: each probe under this stage's folder is its
 own project (`stage0/C28`), carrying copies of the systems, layers and table it needs, read from
 `film/` and never written. A device a probe settles is written under `film/devices/` as its own
-file; no system, layer or table is edited by this stage while stages 3 and 4 hold them (`C21`).
+file; no system, layer or table is edited while stages 3 and 4 hold them (`C21`). The mount into
+the committed stack is the mount batch, `T11`.
 
 ## Tasks, in order
 
 Cut at the open ([`choices.md`](choices.md) · C5, C21): a task is one node's piece of one layer,
 and what belongs to no one node is a task by itself. Each line names the file it produces and what
-it comes to; a line's values are its pages' (`K19`). The lines this pass does not carry — the
-beam's work, the copy and dates, the effects, the sound events, the gates' full-frame proof, the
-seams and the mounts — wait for the batch that mounts each slot, and are rows of
+it comes to; a line's values are its pages' (`K19`). The lines the probe pass does not carry —
+the beam's work, the copy and dates, the effects, the sound events, the gates' full-frame proof,
+the seams and the mounts — wait for the mount batch (`T11`), and are rows of
 [`choices.md`](choices.md) · C24.
 
 ### T1 · The head probe — the island, the world in motion, and the cloud
@@ -303,6 +314,28 @@ line. The probe window is re-anchored to the film clock (`C27` paid 2026-11-28):
 
 **Status.** Built, L27–L29. The four states in one uncut shot: the equation types and stands whole from the first frame (three stacked lines, 87.6 % width; the band's 65.5 % height carries the reference's HUD group, which waits for stage 1's strings), scatters into T1.3's copied cloud (71,584 particles), contracts to an orb that grows to a half-frame white-out (50.8 % × 28.9 % core, 89.8 % × 68.5 % with its halo), bursts, and the terrain rises (94.6 % × 25.1 %, width met and the lower-band height recorded as framing debt). One beam line and one head through all four (`K16`). Six-state seek 0/0; `check` 0 errors; draft window 225 frames, 1080 × 1920, 30 fps. Beat timings, orb radius, terrain profile and world scale are stand-ins owed to the mount and slot 18's camera line.
 
+### T10 · The code read
+
+- **T10.1** The eight device modules' comments read against this stage's design: what each module
+  states about the set, the material, the motion and the expression now cites the look page's
+  clause that decides it (`stage5/A<n>`); what is local — a unit, an order, a pitfall — stays in
+  the code. The comments that retold the plan, the rationale or the aesthetic were stand-ins of the
+  record (`stage2/C128`) and are cut.
+- **T10.2** Each finding is paid in the same change or entered as a debt with the stage that pays
+  it (`K20`); no comment survives the change that made it false.
+
+**Status.** Done — the change `C42` and the log row it carries.
+
+### T11 · The mount batch
+
+- **T11.1** The batch that takes the eight devices into `film/` and pays every exit standing in
+  [`scaffold.md`](scaffold.md) (`C24`): the film-owned pose functions against the rig
+  (`C23`), the stand-in numbers ported to the film modules, the copy and dates, the beam, the
+  gates' full-frame proof, the effects and the seams between the eight windows.
+
+**Status.** Open — not started; the plan carries it so the exits have a line to name, and
+`stage_check` rule `X` reads it as the payer.
+
 ## Staging and camera
 
 The eight slots, in time order. The set task builds what [`space.md`](space.md) names; the camera
@@ -327,7 +360,7 @@ ledger, the throws and first numbers are owed to the build's camera line
 
 Each slot's lines are cut above. The reading below is what the build keeps in view: its device,
 its camera, and the check that says the node stands; the beam's work, the copy and dates, the
-effects, the sound events and the mount are C24's, not this pass's.
+effects, the sound events and the mount are the mount batch's (`T11`, `C24`).
 
 - **Slot 11 · DeepSeek-R1.** Set: the tree grows out of slot 10's tangle; the lit path climbs while
   dim branches spread. Camera: the four phases of [`camera.md`](camera.md) · Slot 11, and its *The path curve* block; the head

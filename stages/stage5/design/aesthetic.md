@@ -9,10 +9,12 @@ names is a row in `choices.md`; C6 admits the page. It reads the object, the mat
 stance and the expression; it carries no set dimension and no camera magnitude — those are
 measured on the pages above and cited here. The bed is film-wide, and this page states what the
 act's nodes sound like and what the bed does there.
->
-> Reached from [`plan.md`](plan.md) · *Design pages*; read by the per-slot tasks at the gate.
-> Admitted in [`choices.md`](choices.md) · C6; bound by [`constraints.md`](constraints.md) · K12;
-> why: [`rationale.md`](rationale.md) · C6, K12.
+
+**Reached from** [`plan.md`](plan.md) · *Design pages*; read by the per-slot tasks at the gate.
+**Decided by** [`choices.md`](choices.md) · C6, C41. **Bound by**
+[`constraints.md`](constraints.md) · K12, K4, K6, K7, K16. **Answers to**
+[`rationale.md`](rationale.md) · R29, R64. This page is an explanatory design page: the plan
+reads it, and it decides nothing by itself.
 
 No agreed still exists yet. The motion grammar this page reads is [`frame.md`](../../../frame.md)
 · *Motion look*; the probe's real-island build and fly-through are [`plan.md`](plan.md) · T1.1,
@@ -38,6 +40,157 @@ reference's constructed readers — the insider, the anxious reader, the passer-
 [`correspondence.md`](../../../reference/11_aesthetics/correspondence.md) — are not our audience
 and drive no row here; what they felt is recorded there as evidence about the reference, not as a
 design target.
+
+The page's clauses are its binding lines: one setting to a row, each naming the `C` that decides
+it. A clause decides nothing by itself; it is the page's citable form of a decision already
+recorded. The prose below is the reading that explains the clauses; where a reading and a clause
+disagree, the clause wins.
+
+This page is the code-facing layer. [`space.md`](space.md) and [`camera.md`](camera.md) carry the
+project-facing detail — dimensions, magnitudes, paths — and the clauses below cite them; a code
+comment cites a clause, never the object page directly (`stage1/C89`). A clause carries no binding
+number — no dimension, magnitude, count or frame count; the number lives in the `C`/`K` that
+decides it or the object page that carries it. Its job is the meaning the code cites.
+
+## The clauses
+
+### The stage
+
+| # | Clause | Decided |
+|---|---|---|
+| A1 | The act holds eight nodes in four batches: the two line devices, the wireframe body, the cloud and the voxel world, the two gates, and the particle finale. | C1 |
+| A2 | The look inherits the film's constitution whole — the palette tokens and the one red, one light model per family, the material families, the one face and the HUD slots, the two hard colour gates, the shutter, the depth blur and the rare roll; nothing in this act re-litigates it. | C6, `frame.md` |
+| A3 | What the act adds is scale: the devices climb in generality, the windows hold their density, and the only made landscape of the history sits here. | C14, K4 |
+| A4 | The nodes before this act are machines, structures and a molecule you can place on a table; these eight are reasoning, a medal, a body, a design, a world and a proof under review, and the last node is the loudest picture in the film for the least certain claim. | C17 |
+| A5 | The reference's act is evidence for the grammar, not the argument: where its node carried a claim no opened page confirmed, our node keeps the shape of that promise and states the thing that exists; its own readers drive no row here. | C18 |
+
+### Slot 11 · DeepSeek-R1 · 2025.01
+
+**Object pages.** [`space.md`](space.md) · Slot 11; [`camera.md`](camera.md) · Slot 11.
+
+| # | Clause | Decided |
+|---|---|---|
+| A6 | The tree is line, not solid: `wire` links over `void`, one path lit from root to its end, the beam's head at the path's front; the unlit branches are the candidates not taken. | C10 |
+| A7 | There is no surface, no solid, no world token: the tree floats, its root in the lower frame and the crown rising, with no plinth, floor or shadow-catcher. | C10 |
+| A8 | The lit path is the beam's own line and the head carries the `ember`; the links carry no face, and the lit-solid model does not apply to line. | C10 |
+| A9 | The verb is search: the tree grows while the camera gives it room, the head rides the lit path's front, and after the hold the tree's own lines collapse into vertical streaks as it leaves. | C10 |
+| A10 | The lit path is the spine, not a verdict: the copy names the chain, the picture shows the path; the weights, the branch's score and the answer itself stay withheld, and the viewer reads above the diagram, not inside the thought. | C10 |
+
+### Slot 12 · IMO 2025 · 2025.07
+
+**Object pages.** [`space.md`](space.md) · Slot 12; [`camera.md`](camera.md) · Slot 12.
+
+| # | Clause | Decided |
+|---|---|---|
+| A11 | The figure is Paper: flat ink on `void` — circles, a diameter, chords, secants, points A–P as staging, one letter a point; the beam is the pen, the ink is `wire`. | C11 |
+| A12 | There is no surface, no solid, no token but the line and the head: the figure floats in the star field, and the labels sit with the figure on the plane, not in the screen band. | C11 |
+| A13 | The verb is prove: the beam draws the figure line by line, the points land as the figure resolves, the hold lets it be read, and the figure enlarges and flies off up-left. | C11 |
+| A14 | The reference's labels A–Γ and the flare at point E are not carried over; ours stage A–P, and the E flare is dropped. | C11 |
+| A15 | The stance is a reader at a blackboard, not a solver inside the problem: a frontal hold at one reading distance, the slow push the plainest close attention, with no glide and no roll. | C11 |
+| A16 | The line is the beauty; the score is the claim: the problem itself, the marks' names beyond A–P and the verdict on the solution stay withheld. | C11 |
+
+### Slot 13 · GR00T N1.7 · 2026.04
+
+**Object pages.** [`space.md`](space.md) · Slot 13; [`camera.md`](camera.md) · Slot 13.
+
+| # | Clause | Decided |
+|---|---|---|
+| A17 | The body is one frame of parts: a `strand` frame, parts joining along it in steps; the body floats over `void`, and no second solid stands beside it. | C12 |
+| A18 | The faces are lit-solid: flat, one tone per plane, no gloss and no specular; the dense reference mesh's moiré is not rebuilt. | C12 |
+| A19 | The verb is build: each part lands and joins the frame, the parts are still until they join, the glide reads the body whole, and the leave is the parts becoming spheres — a shape change, not a fade — handing off to slot 14's cloud. | C12 |
+| A20 | The recursion is refused: no part builds the next part, no model label tags a solid, and the model's name sits in the HUD. | C12 |
+| A21 | The viewer stands beside the frame as a mechanic, not inside the machine; the head parks where the last part joins. | C12 |
+
+### Slot 14 · Mythos 5 · 2026.06
+
+**Object pages.** [`space.md`](space.md) · Slot 14; [`camera.md`](camera.md) · Slot 14.
+
+| # | Clause | Decided |
+|---|---|---|
+| A22 | The field is a cloud of candidates: square `dust` sprites, additive, clamped so a thick cloud saturates to `dust` and never to white; it hangs over `void`, with no island and no world token. | C13 |
+| A23 | Candidates draw in from a wide shell and settle onto one site; a suspended cohort trails overhead so the cloud reads as a volume converging to one site, not a flat ring; a ring marks where it lands. | C13 |
+| A24 | The verb is precipitate: the cloud fills, drifts toward the site, and dives onto the committed site; the site's ground streams in below, handing slot 15 its world. | C13 |
+| A25 | The ring returns the film's ring motif as the mark of a resolved target; the molecule, the assay and the comparison to aided work stay withheld. | C13 |
+| A26 | The viewer is above the field, brought down to the target; the reference's dawn mauve and its island belong to slot 15 and the frame, not here. | C13 |
+
+### Slot 15 · One Prompt · 2026.06
+
+**Object pages.** [`space.md`](space.md) · Slot 15; [`camera.md`](camera.md) · Slot 15.
+
+| # | Clause | Decided |
+|---|---|---|
+| A27 | The world is the act's only made landscape: block hills, block trees, a pond, and the four world tokens `leaf`, `loam`, `water`, `sky`, which appear here and nowhere else in the history; the sky token sits on the sky canvas behind the field. | C14 |
+| A28 | The terrain is an instanced field: cubes at one size, untextured, tone by the key's normal angle and the distance depth tone, never a texture; the strata shades stay inside the loam family — a shade, not a fifth token. | C14 |
+| A29 | The prompt is typed at the head over the island: one billboarded line in the world band, not the screen band; the caret stands for the beam's red head. | C14 |
+| A30 | The verb is generate: the world is present from the arrival and the camera discovers it; the fly-through is the closed-form path the head probe proves on the island it builds. | C14, C3 |
+| A31 | The voxel world is one system: the frame's opening, its island and its landing use it and build none; the film-owned module owns the lattice, the sky and the dawn. | C4, C26 |
+| A32 | The daylight reads on the brightest sky, and our HUD carries its own contrast; white is spent only at the gates, never before them. | C14, K5, K6 |
+| A33 | The demo status is in the copy; the image does not grade the world: the model behind the demo, the line count and whether the world holds up stay withheld. | C14 |
+
+### Slot 16 · The white gate · 2026.06
+
+**Object pages.** [`space.md`](space.md) · Slot 16; [`camera.md`](camera.md) · Slot 16.
+
+| # | Clause | Decided |
+|---|---|---|
+| A34 | This is an erasure, not a device: there is no verb, no object that performs, no camera, and the station and void bands hold no geometry. | C15 |
+| A35 | What the white covers is the disc's last lit frames and the HUD; the gate sits below the HUD and above the beam, and under the white the HUD steps out itself rather than print illegibly. | C15 |
+| A36 | The disc blows out to white; the gate holds its last frames as a hard step — no dissolve, no ramp — and the camera stops while the light does it. | C15, K6 |
+| A37 | The white marks a completion: a frame with no object to read takes slot 15's world away whole; the white carries no content and no transition into the next node. | C15 |
+| A38 | The whip into slot 17 begins before the white has gone. | C15 |
+
+### Slot 17 · The fall to black · 2026.06 → 09
+
+**Object pages.** [`space.md`](space.md) · Slot 17; [`camera.md`](camera.md) · Slot 17.
+
+| # | Clause | Decided |
+|---|---|---|
+| A39 | This is the second erasure: a dive out of the world, not a device; after the dive the station band is empty and the void band is black space with the origin at the centre. | C16 |
+| A40 | The fall is a dive and not a fade: motion to the last lit frame, then black; the whip carries the act's one exception roll. | C16, K7 |
+| A41 | The void's streak field is the only surface the whip reads against: a suspended air field in the station frame, not a level tabletop, in `wire`, `strand` and `smoke` only — no `dust`, no `paper` — additive at a low per-line alpha so the averaged pass does not wash to white. | C16, C29 |
+| A42 | The blurred lower band carries the voxel world dragged past; the three-token streaks remain only as the upper void's faint air lines. | C29 |
+| A43 | What crosses the black is the date: `paper` on `dip` passes, the subtitle does not; the head is held at the centre in black space, the only place the date reads in the dark. | C16 |
+| A44 | The world is left by travel, not cut away; the held black is what the next node opens on. | C16 |
+
+### Slot 18 · Navier–Stokes · 2026.09.01 → 09.08
+
+**Object pages.** [`space.md`](space.md) · Slot 18; [`camera.md`](camera.md) · Slot 18.
+
+| # | Clause | Decided |
+|---|---|---|
+| A45 | The node holds four states on one continuity: the typed equation, the particle cloud, the orb, the rising terrain, handed off without a cut; one beam line and one head run through all four, and the continuity is the line, not an edit. | C17, K16 |
+| A46 | The equation is type, flat ink; the cloud is particles in `dust`, additive and clamped; the orb is an emissive `core`; the terrain is the instanced field in `dust` and `wire` tones, with no world token. | C17 |
+| A47 | The verb is prove, held at its weakest: the glyphs scatter into particles, the cloud drifts and condenses to the orb, the orb whites out and bursts radially, and the thinning field hands its matter to the terrain rising below. | C17 |
+| A48 | The proof does not close in the picture: the burst and the terrain are the last resolution the film allows; there is no settled result, no proof-complete line, and no model label beside the beam. | C17 |
+| A49 | The copy carries three states — announced, unconfirmed, priority disputed — and neither the picture nor the copy may be read as settling the claim. | C17 |
+| A50 | The terrain rises from below and is the only ground the node builds; the first three states float over `void`. | C17 |
+
+### The curve
+
+| # | Clause | Decided |
+|---|---|---|
+| A51 | Each window's length is the date's density on the clock, not a faster or slower cut; the density bunching, not the cut, is what the curve shows. | C10, C11 |
+| A52 | The scale rises line to line, body, field and world: a tree, a figure, then a body in volume, a field, a made landscape; no device is less general than the one before. | C12, C13, C14, K4 |
+| A53 | The last three nodes hold equal windows: the world, the white and the black run the same length, and slot 18's window is the film's reserve for the last node. | C14, C15, C16, C17 |
+| A54 | The act's broadest frame sits before the erasure; after the world the two gates remove the picture. | C15, C16 |
+
+### The camera
+
+**Object pages.** [`camera.md`](camera.md) · Slots 11–18; the grammar is [`stage1/design/camera.md`](../../stage1/design/camera.md).
+
+| # | Clause | Decided |
+|---|---|---|
+| A55 | The camera holds while the device works; a move is named only where the set's affordance entails it, one named move per node inside the grammar's band, with roll only where the camera row names it. | C8, K14, K15 |
+| A56 | The act holds far more than it travels: five stations perform while the camera reads them, one world is flown through and left from above, and the two erasures spend no move at all. | C8, C15, C16 |
+| A57 | The act's only sideways track is slot 18's across the cloud's two lobes; its only fly-through is slot 15's; its one exceptional roll is slot 17's whip. | C14, C16, C17 |
+| A58 | The camera has one approach to a station: no second push inside a node; stations are read frontally at eye level, the world from player height then above, the void from the origin outward. | C8, C11 |
+
+The camera's numbers — shot size, angle, height, lens, speed, zoom, roll, focus — stay in
+[`camera.md`](camera.md); the set's extents stay in [`space.md`](space.md); the frames are the
+film's clock. These clauses say what the thing is doing, not how many units or degrees it moves.
+
+A citation to `A<n>` is a citation to the `C` named on its row, not a second authority. The
+clauses are the page's citable form; they decide nothing.
 
 ## The stage
 

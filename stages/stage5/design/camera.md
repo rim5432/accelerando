@@ -7,11 +7,11 @@
 > ledger row in [`evidence.md`](evidence.md). Grammar and bands:
 > [`stage1/design/camera.md`](../../stage1/design/camera.md).
 >
-> Reached from [`plan.md`](plan.md) · *Design pages*; read by T1.2 and the per-slot camera
-> tasks 11–18. Admitted in [`choices.md`](choices.md) · C8, C19; bound by
-> [`constraints.md`](constraints.md) · K14, K15, K17, K18, K21; why:
-> [`rationale.md`](rationale.md) · C8, C19, K14, K15, K17, K18, K21. Each slot's own
-> *Camera path curve* block is where its trajectory in the world stands (`C19`, `K21`).
+**Reached from** [`plan.md`](plan.md) · *Design pages*, and T1.2, T2.2–T9.2. **Decided by**
+[`choices.md`](choices.md) · C8, C19, C20. **Bound by** [`constraints.md`](constraints.md) ·
+K14, K15, K17, K18, K21. **Answers to** [`rationale.md`](rationale.md) · R31, R42, R43. This page
+is an explanatory design page: the plan reads it, and it decides nothing by itself. Each slot's
+own *Camera path curve* block is where its trajectory in the world stands (`C19`, `K21`).
 
 ## The act's camera in one paragraph
 

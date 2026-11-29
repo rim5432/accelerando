@@ -1,0 +1,46 @@
+# Stage 5 · Content register — slots 11–18 at build depth
+
+This is the register at build depth for the eight nodes this stage builds: slots 11–18 of act
+*The proof*. It carries what those eight blocks carry, the assets they set, and the receipts that
+hold them. It does not restate the flow:
+[`../stage1/design/content.md`](../stage1/design/content.md) · *The flow* is the register's flow,
+and this page follows it. It decides nothing, holds no string and no reason; the strings stay in
+[`STORYBOARD.md`](../../../STORYBOARD.md), the checks in [`constraints.md`](constraints.md), the
+reasons in [`rationale.md`](rationale.md).
+
+The eight devices are probe builds that perform no film copy yet: the copy waits for the mount
+batch, and the verb is owed with it (`C24`).
+
+## The copy at build depth
+
+| ID | The content | Owner | Status | Check | Source dossier |
+|---|---|---|---|---|---|
+| CT12 | 2025.01 · "DeepSeek-R1" · "A long chain of reasoning before it answers." | `STORYBOARD.md` · Frame 11 · DeepSeek-R1 | `owed` — the copy waits for the mount batch (`C24`) | `stage1/K13`; [`constraints.md`](constraints.md) · K17 | DeepSeek-R1, arXiv:2501.12948, 22 Jan 2025 · https://arxiv.org/abs/2501.12948 |
+| CT13 | 2025.07 · "IMO 2025" · "IMO graders: 35 of 42 points, gold-medal level." | `STORYBOARD.md` · Frame 12 · IMO 2025 | `owed` — the copy waits for the mount batch (`C24`) | `stage1/K13`; [`constraints.md`](constraints.md) · K17 | Google DeepMind, 21 Jul 2025 · https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/ |
+| CT14 | 2026.04 · "GR00T N1.7" · "A 3B model turns video and words into motion." | `STORYBOARD.md` · Frame 13 · GR00T N1.7 | `owed` — the copy waits for the mount batch (`C24`) | `stage1/K13`; [`constraints.md`](constraints.md) · K17 | NVIDIA, Hugging Face blog, 17 Apr 2026 · https://huggingface.co/blog/nvidia/gr00t-n1-7 |
+| CT15 | 2026.06 · "Mythos 5" · "Unaided, candidates for 9 of 14 drug targets." | `STORYBOARD.md` · Frame 14 · Mythos 5 | `owed` — the copy waits for the mount batch (`C24`) | `stage1/K13`; [`constraints.md`](constraints.md) · K17 | Anthropic, 9 Jun 2026 · https://www.anthropic.com/news/claude-fable-5-mythos-5 |
+| CT16 | 2026.06 · "One Prompt" · "A builder's demo; a playable world in minutes." | `STORYBOARD.md` · Frame 15 · One Prompt | `owed` — the copy waits for the mount batch (`C24`) | `stage1/K13`; [`constraints.md`](constraints.md) · K5, K17 | Anthropic, 9 Jun 2026; the builder's write-up, 11 Jun 2026 · https://www.saify.me/blog/claude-fable-5-minecraft-clone-one-shot |
+| CT17 | no copy; the year holds 2026.06 | `STORYBOARD.md` · Frame 16 · The white gate | `owed` — the year under the gate waits for the mount batch (`C24`) | [`constraints.md`](constraints.md) · K6 | none — the film's own step (`C39`); the capture's first white |
+| CT18 | no copy; the year holds 2026.06 → 09 | `STORYBOARD.md` · Frame 17 · The fall to black | `owed` — the year under the gate waits for the mount batch (`C24`) | [`constraints.md`](constraints.md) · K7 | none — the film's own step (`C39`); the capture's first black |
+| CT19 | 2026.09.01 → 09.08 · "Navier–Stokes" · "10,000 agents, 88 hours; unconfirmed, disputed." | `STORYBOARD.md` · Frame 18 · Navier–Stokes | `owed` — the copy waits for the mount batch (`C24`) | `stage1/K13`; [`constraints.md`](constraints.md) · K16, K17 | OpenAI, 8 Sep 2026 · https://openai.com/index/navier-stokes-solution/; Science/AAAS, 8 Sep 2026 · https://www.science.org/content/article/how-ai-math-breakthrough-ignited-controversy |
+
+## The assets at build depth
+
+| ID | The asset | Owner | Licence | Receipt |
+|---|---|---|---|---|
+| AS01 | `assets/fonts/film-latin.woff2` — the face the act's HUD sets | [`../../stage2/design/choices.md`](../../stage2/design/choices.md) · C24 | SIL OFL 1.1, [`OFL-IBMPlexSans.txt`](../../../assets/fonts/OFL-IBMPlexSans.txt) beside it | `git hash-object assets/fonts/film-latin.woff2` → `c83a0e5ba00f5ef76ae63d5bf7fadf1c99b1717a`; `stages/stage2/tools/make_face.py --check` |
+| AS03 | `assets/audio/temp/track.wav` — the temp track under the act | [`../../stage1/design/choices.md`](../../stage1/design/choices.md) · C41; [`../../stage2/design/choices.md`](../../stage2/design/choices.md) · C14 | none — generated from the table, no recorded material | `stages/stage2/tools/make_track.py --check`; gitignored, no hash |
+
+## The flow
+
+The register's flow is [`../stage1/design/content.md`](../stage1/design/content.md) ·
+*The flow*; this page does not restate it. Here a row moves only as this stage's build places the
+copy: the eight rows above are `owed` against the mount batch (`C24`) — the probe renders carry no
+HUD strings — and the devices' verb stays owed with it.
+
+## Sources
+
+- [`../../../STORYBOARD.md`](../../../STORYBOARD.md) · Frames 11–18 — the blocks' claim, window and source line.
+- [`choices.md`](choices.md) · C24; [`constraints.md`](constraints.md) · K5, K6, K7, K16, K17; [`../../stage1/design/constraints.md`](../../stage1/design/constraints.md) · K13.
+- [`../../../assets/fonts/README.md`](../../../assets/fonts/README.md); [`../stage2/tools/make_track.py`](../stage2/tools/make_track.py).
+- [`../../roadmap.md`](../../roadmap.md) · *Who owns what*.

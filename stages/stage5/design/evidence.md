@@ -6,9 +6,10 @@
 > [`camera.md`](camera.md), a set to [`space.md`](space.md), a decision to
 > [`choices.md`](choices.md). Capture pixels are 480 × 852; fractions are of that frame.
 >
-> Reached from [`plan.md`](plan.md) · *Design pages*; read by the per-slot tasks before each
-> camera task. Admitted in [`choices.md`](choices.md) · C9; bound by
-> [`constraints.md`](constraints.md) · K18; why: [`rationale.md`](rationale.md) · C9, K18.
+**Reached from** [`plan.md`](plan.md) · *Design pages*, and T2.1–T9.1 before each camera line.
+**Decided by** [`choices.md`](choices.md) · C9. **Bound by** [`constraints.md`](constraints.md) ·
+K18. **Answers to** [`rationale.md`](rationale.md) · R32. This page is an explanatory ledger:
+the plan reads it, and it decides nothing by itself.
 >
 > **Camera column, units and attribution.** The speeds quoted are the note's per-phase values
 > (`reference/08_notes/camera.md` § 2), each with the phase and time range the note counted; our own f range and ok
