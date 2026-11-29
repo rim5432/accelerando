@@ -51,7 +51,7 @@ table; no line below restates a value the page owns (`constraints.md` · K19).
 | [`space.md`](space.md) | The five stations: family, geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the geometry affords | T1.1, T1.2; the per-slot set tasks cut at the open (`C5`) | C7; K12, K16 |
 | [`camera.md`](camera.md) | Each slot's shot list and path states, speed, zoom, roll, focus, motion blur, anchors, transition out, and why the set entails the move; the five *The path curve* blocks | T1.1, T1.2; the per-slot camera tasks cut at the open (`C5`) | C8, C16; K13, K14, K16, K17, K18 |
 | [`evidence.md`](evidence.md) | The five ledger rows: arrival, hold, departure, still, set observed, measured row, RE source, our side, difference, status | T1.1, T1.4 | C9; K17 |
-| [`aesthetic.md`](aesthetic.md) | The expression each slot reads as: imagery, materials, animation language, camera motive, sound, curve, the check | T1.1, T1.2 | C6; K11 |
+| [`aesthetic.md`](aesthetic.md) | The expression each slot reads as — imagery, materials, animation language, camera motive, sound, curve, the check — and its numbered `A` clauses, the page's citable form | T1.1, T1.2 | C6, C51; K11 |
 
 ## Done means
 

@@ -16,10 +16,21 @@ and-time proof of correspondence is [`evidence.md`](evidence.md). This page read
 three make visible, what they withhold, and what the viewer must bring; it carries no set
 dimension and no camera magnitude (stage 1 · K15).
 
+The page's clauses are its binding lines: one setting to a row, each naming the `C` or `K` that
+decides it. A clause decides nothing by itself; it is the page's citable form of a decision already
+recorded. The prose below is the reading that explains the clauses; where a reading and a clause
+disagree, the clause wins.
+
+This page is the code-facing layer. [`space.md`](space.md) and [`camera.md`](camera.md) carry the
+project-facing detail — dimensions, magnitudes, paths — and the clauses cite them; a code comment
+cites a clause, never the object page directly (`stage1/C89`). A clause carries no binding number —
+no dimension, magnitude, count or frame count; the number lives in the `C`/`K` that decides it or
+the object page that carries it. Its job is the meaning the code cites.
+
 **Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.2; entered through · *Design pages* and
 *Staging and camera*.
-Admitted by [`choices.md`](choices.md) · C6; bound by [`constraints.md`](constraints.md) ·
-K11; answered in [`rationale.md`](rationale.md) · R11, R17. The per-slot pairings are
+Admitted by [`choices.md`](choices.md) · C6, C51; bound by [`constraints.md`](constraints.md) ·
+K11; answered in [`rationale.md`](rationale.md) · R11, R17, R70. The per-slot pairings are
 `choices.md` · C10 to C14.
 
 The reference is evidence, not a model. The evidence behind these readings, recorded on
@@ -36,6 +47,77 @@ correspondence's "felt" column records the constructed readers the reference
 arranged for; those readers are not our audience, and that column never drives a
 choice here. The reference speaks Chinese; our copy is English, one Latin-subset
 face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
+
+## The clauses
+
+### The act
+
+| # | Clause | Decided |
+|---|---|---|
+| A1 | Act II stands inside five structures the film builds or enters — a dome woven by its own beam, a scale whose top is out of frame, an interface in the hand, an interior never left, a form that folds — and the act's proof is that none of them reads as a diagram. | C1, `stage1/C34` |
+| A2 | The act is three batches — two nodes of ink and shell, two of panel and interior, one of the folding chain — and no cut separates the five slots: each leave hands to the next arrival. | C1, K15 |
+| A3 | The act's hinge is slot 8: the arc turns from looking at machines to holding one, and the panel is what the hand reaches for. | C12, `stage1/C15` |
+| A4 | The stack is the constitution of [`frame.md`](../../../frame.md) — its palette, light as meaning, one lighting model to a material family, type as files — and no lit-solid face appears before slot 9's racks. | `stage1/K10`, K5 |
+| A5 | The act plays against the film-wide bed on the clock's grid, every event in it a line of the event map, and no riser or whoosh carries a movement the bed's pulse can. | `stage1/C41`, `stage1/K11`, `stage1/C32` |
+
+### Slot 6 · Transformer · 2017
+
+| # | Clause | Decided |
+|---|---|---|
+| A6 | Slot 6 is a sentence you can read and a mechanism you can follow: words as nodes, and the attention the model actually gives them drawn as arcs between them. | C23 |
+| A7 | An arc is drawn only where the model gave weight and is as thick as that weight; a word's attention to itself is its own brightness, not an arc; the query's one long-range link is the node's single red accent. | C23, K5 |
+| A8 | The words and the arcs are the line family — `wire` strokes and type, the beam in `beam-pink`, the head `core` against the `void` — with no faces, no fill and no matrix. | C23, K5 |
+| A9 | The entrance is the sentence condensing: dust gathers onto the words, and the head rides up the column and strikes the query's node on the arrival pulse. | C25 |
+| A10 | The read is the model running: the layers at the column's foot light as each is passed, every word asks in one frame — no recurrence — and the arcs draw stars in as the attention's compute. | C23, C46 |
+| A11 | The slot leaves as the words wipe back into their nodes and the stack rises to the head. | C36 |
+| A12 | Withheld: the per-head diagrams, the token and position vectors, the softmax numbers as text, and the numbers behind the thickness — felt, not read. | C40, C23 |
+
+### Slot 7 · GPT-3 · 2020
+
+| # | Clause | Decided |
+|---|---|---|
+| A13 | Slot 7 is a tube whose foot is out of frame: its capacity is said by outrunning the picture, never by a count on screen. | C47 |
+| A14 | The horn is the reference's pipe at its own size — a solid dark body, a light rim, a coil inside its mouth — built out of returning stars rather than simply there. | C46, C47 |
+| A15 | The build is the weave: the mouth rises with the head and the body is woven behind it out of the air, a star landing at each point as the front reaches it. | C46 |
+| A16 | The head outruns the tube and leaves off the top; the mouth stops under the HUD, and the horn hangs open and falls away. | C47 |
+| A17 | The camera does not move while the tube outruns its frame, and the head then outruns the tube. | C39, C42 |
+| A18 | The date holds and the reference's walking odometer is refused; withheld also are a body at the mouth and any visible count of parameters. | K6, C47 |
+
+### Slot 8 · ChatGPT · 2022
+
+| # | Clause | Decided |
+|---|---|---|
+| A19 | Slot 8 is the film's first flat UI: a panel floating in the void, held as what the hand reaches for, with the interface itself the news. | C12, `stage1/C15` |
+| A20 | The panel is the DOM family's: flat fills, one inner shadow at its top edge, no gradient, no blur; type `paper` on it, and the caret `ember`. | `stage1/K10`, C12 |
+| A21 | The head free-falls to the input field and parks as the caret. | C12 |
+| A22 | The verb is type: the question types glyph by glyph under a slow push, and the panel then drops out the bottom. | C12 |
+| A23 | Every typed glyph stays crisp, and the typewriter's rhythm is the panel's, not the pulse's. | K8 |
+| A24 | The adoption figure stays an attributed world string; it never becomes the subtitle's claim. | `stage1/C15` |
+| A25 | Withheld: any model capability beyond the window, and a settled adoption fact. | `stage1/C15` |
+
+### Slot 9 · Aurora · 2023
+
+| # | Clause | Decided |
+|---|---|---|
+| A26 | Slot 9 is an interior the camera never leaves: a wall of lit slots around an unresolved dust core, and nobody in it. | C13 |
+| A27 | The racks are lit solids, and the core is the instanced field's dust, unresolved to the end. | C13 |
+| A28 | The treadmill moves the racks, not the camera: the ring stays still while the racks stream outward past the held frame. | C13 |
+| A29 | The machine's claim is its settled counts in the subtitle, not an atmosphere of dread; emptiness carries no reading of its own. | `stage1/C16`, C13 |
+| A30 | The slot refuses the reference's month walk and its radial-warp exit, and leaves as the tunnel is flung off. | `stage1/C16`, C13 |
+
+### Slot 10 · AlphaFold · 2024.10
+
+| # | Clause | Decided |
+|---|---|---|
+| A31 | Slot 10 is a chain that folds by itself: a line drawn, contracting into a body by its own motion, and the act closes on it. | C14, K3 |
+| A32 | The chain is one material and one line weight, lit by the tube model, and no second biological colour enters it. | K5, C14 |
+| A33 | The hold reads the fold, the release drops the tangle to the lower left, and the reference's focus-out exit is refused. | C14, K10 |
+| A34 | The claim is the Nobel as proof, not the prediction as the feat; withheld are the protein's name and structure, its accuracy, and any ribbon-diagram detail. | `stage1/C17`, C14 |
+
+A citation to `A<n>` is a citation to the `C` or `K` named on its row, not a second authority. The
+clauses are the page's citable form; they decide nothing, and the numbers — dimensions, magnitudes,
+frame counts, parameter counts — stay in `space.md`, `camera.md`, `evidence.md` and the `C`/`K` that
+decide them.
 
 ## The stage
 
