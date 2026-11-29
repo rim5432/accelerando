@@ -6,8 +6,9 @@
 // stage5/A47 (the verb: glyphs scatter into particles, the cloud condenses to the orb, the orb
 // whites out and bursts radially, the thinning field hands its matter to the terrain rising
 // below), stage5/A48 (the proof does not close in the picture: no settled result, no
-// proof-complete line, no model label beside the beam), stage5/A50 (the terrain rises from below
-// and is the only ground the node builds; the first three states float over `void`).
+// proof-complete line, no model label beside the beam), stage5/A49 (copy of the prior slot's
+// settled cloud; neither the picture nor the copy settles a claim), stage5/A50 (the terrain rises
+// from below and is the only ground the node builds; the first three states float over `void`).
 //
 // One node, one shot, no cut: the typed equation scatters into the slot-14 settled cloud, the
 // cloud contracts to the orb, the orb whites out and bursts radially, and the thinning field
@@ -35,8 +36,8 @@ import { makeFinaleCloud, FINALE_CLOUD_COUNT } from "./finale-cloud.js";
 // This module's own lifecycle seed (the cloud keeps 1950; this seed lays out the hand-off).
 const FLOW_SEED = 2208;
 
-// Probe-local phase boundaries (seconds). Stand-in: the design page names the four states and
-// their extents, not the beat times; these are reported in `facts` for the mount to re-home.
+// Phase boundaries (seconds). The design page names the four states and their extents, not the
+// beat times; these are reported in `facts` for the mount to re-home.
 const PHASE = {
   scatter: 1.5, // the equation breaks into particles
   cloud: 2.1, // the scatter settles into the two-lobe cloud
@@ -52,7 +53,7 @@ const PHASE = {
 const STAR_COUNT = 240;
 const STAR_SEED = 2218;
 
-// Terrain layout: one instanced shell of columns over a seeded grid. This probe's instance
+// Terrain layout: one instanced shell of columns over a seeded grid. The instance
 // count is the shell's own, reported in `facts` beside the reference number, not against it.
 const TERRAIN = {
   colsX: 30,

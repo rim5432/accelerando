@@ -160,8 +160,8 @@ function planTree(seed) {
   }
 
   // Crown fill: the trunk axis is x = 0, so the right bound is simply max x. When the canopy's
-  // right side falls short of the band the earlier probe reached, stretch x only — a
-  // composition fix that leaves heights, births and the growth clock untouched.
+  // right side falls short of the band, stretch x only — a composition fix that leaves heights,
+  // births and the growth clock untouched.
   let maxX = -Infinity;
   let minX = Infinity;
   for (const n of nodes) {

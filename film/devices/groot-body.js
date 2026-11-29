@@ -26,7 +26,7 @@ const FOG_NEAR = 26;
 const FOG_FAR = 110;
 
 // The parts, in the order they join. Box is [x0, x1, y0, y1, z0, z1] in the body's own frame,
-// feet at y = 0. `join` is the probe-local second the part seats; `arrive` is where it drops in
+// feet at y = 0. `join` is the local second the part seats; `arrive` is where it drops in
 // from while the step lands.
 const PARTS = [
   {
