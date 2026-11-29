@@ -16,7 +16,8 @@
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
 What stands in each slot: [`space.md`](space.md). The move in each slot: [`camera.md`](camera.md).
-The proof: [`evidence.md`](evidence.md). The exits: [`scaffold.md`](scaffold.md).
+The proof: [`evidence.md`](evidence.md). The exits: [scaffold.md](scaffold.md).
+The periods: [policy.md](policy.md).
 Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
