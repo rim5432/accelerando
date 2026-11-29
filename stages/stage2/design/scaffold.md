@@ -75,6 +75,27 @@ root is stage 3's rationale half, carried by its live file, and stage 3's to rem
 that carries a
 `scaffold.md` writes its own `E` rows; this sheet does not reach into its folder.
 
+## The working surface
+
+This sheet answers for T1–T19. A stage also has a surface no task owns: a loose module at the
+root, a one-off sheet, a draft a live page has absorbed, the scratch of `work/stage<N>/`. Those are
+not `E` rows — an `E` row is one task's scaffolding, and a sheet that listed every file would read
+a class as a path, the fault `E1` made (`C126`). The surface is cleared when the work it served is
+done and its record written, under the roadmap's shelf rule: `work/stage<N>/` holds the stage's
+runs and is empty then; a topic lives under `work/<topic>/`; contact sheets under `work/evidence/`;
+nothing sits at `work/`'s top level but a directory. A file whose header belongs to another stage — a draft,
+a worktree, an export — is that stage's, named in *The boundary*, not deleted here (`C127`).
+
+Before a file of the surface is deleted, four questions, in order: **whose** — the header and the
+content, not the path, and a file whose maker no record names is a debt, not a deletion; **a home**
+— a live file that carries it, else the fact is written into a `C`, an `R` or an `L` first;
+**evidence** — a `C`, `L`, `R` or `E` check cites it, and a prose mention is not a citation
+(`C123`); **a bench** — a copy moved into `work/` is still a copy, and `C121` keeps no copy as a
+bench. The record is a `C` for the class and the why, an `L` for the
+command and the count, and the `E` row's state where a task is involved. The check is the exact
+path and a sweep of its class — the root's loose modules, `work/`'s top level, `git worktree
+list` — because a check is only as wide as its claim (`C126`).
+
 ## The check
 
 [`../../../tools/stage_check.py`](../../../tools/stage_check.py) rule `X` reads this sheet where a
