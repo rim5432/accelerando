@@ -97,7 +97,7 @@ the numbers. No speed or size is typed here; each value lives in the page the ro
 | 6 · Transformer | Stand the sentence as a row of word-nodes on an oval lying on the world, the attention a real Transformer gives it as arcs bowing up into a woven cap over the row — the query asks, then every word asks in its turn — the six layers' passes runs of light round the row | The crossing onto the stand with the aim following the head; the still hold; the rise past the dome, the hold's one travel, on the kick; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The still, blurred and with no copy, reads the weave as one shell; a strip across the rise shows the dome sinking and opening; the head is on the film in every frame of the crossing and the fling | [`space.md`](space.md) · Slot 6; [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
 | 7 · GPT-3 | Stand the spiral column — the person's design: a helix of streaks on the trail's line round the head, onto the axis on the pulse, growing after the head and closing on it; blown apart as the head is fired, the head bursting red | The fling onto the stand with the aim following the head; the hold — the camera swings under the docking and trembles at the chase's end, pushes, then fires the head to the bottom of the picture; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station frame fixed while the mouth rises and the head climbs; the head is in its ring on the pulse and back at its park by the window's end; the head is on the film in every frame of the fling and, in the hold, leaves only through the top | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | 8 · ChatGPT | Stand the panel in the station band; the typed strings live in the screen band | Frontal hold with the settled push; the panel drops out the bottom at the leave; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The panel reads one flat UI; the glyphs are crisp at each typed beat; the head parks on the caret; the push stays inside the zoom bound | [`space.md`](space.md) · Slot 8; [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
-| 9 · Aurora | Stand the ring of racks around the dust core; the wall is the only moving surface | Lock inside; the racks stream outward as the inferred treadmill; no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the opening fixed at centre and the racks radial; the core stays unresolved; the instance count is priced in T1.1 | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
+| 9 · Aurora | Stand the tunnel: courses of rack staves round the axis, a dust core at the dark far end, motes in the tunnel; the wall wipes in from the vanishing point as the camera dives | The rig's dash down the tunnel's axis onto the crash and back to the stand; the glide across the tunnel and back, the head on its park; the leave shakes as the wall tears; no roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows every drawn stave running down the tunnel at the conveyor's pace while the head holds its park; the camera never enters the wall and the far end is never reached (`K23`); the core stays unresolved | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
 | 10 · AlphaFold | Stand the chain along the function of time: unfolded zigzag to folded bundle | Near-hold while it folds; the bundle releases and drops out lower-left on the drop handoff; no glide, no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Still at the three fold states — zigzag, mid-fold, bundle; one material and one line weight; the tangle drops lower-left at the leave | [`space.md`](space.md) · Slot 10; [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10 |
 
 ## Tasks, in order
@@ -239,28 +239,42 @@ second half.
 at 81.3 %W × 71.7 %H with its bottom cut at 100.1 %H — the ledger's band (81.2 %W, 28.4–100 %H); the
 poses are the block's and the push is not widened; the question types in 30 crisp glyphs and
 completes at f798 (t 2.600 s). The panel's drop, the film-side mount, the HUD copy, the beam and the
-sound are debts with named payers (`choices.md` · C19, C20).
+sound are debts with named payers (`choices.md` · C19, C20). Not finished: on the person's word of
+2026-11-30 the node's work is not over — it must carry the complete ChatGPT page, GPT-3's extended
+parameters and ChatGPT's two-person scene being one node in their reading
+([`choices.md`](choices.md) · C58). The chat page is a later round's work; nothing of slot 8 was
+built in this round.
 
 ### T5 · Slot 9 · Aurora
 
-- **T5.1** Set. `stages/stage4/probes/s09`: the ring of racks around an unresolved dust core, seen
-  from inside, the wall the only moving surface; geometry, extent and depth band per
-  [`space.md`](space.md) · Slot 9. **Comes to:** the ring stands on the window's first frame
-  (`K12`); no far side reads; the core stays unresolved; the instance count is priced, not guessed
-  (`T1.3`).
-- **T5.2** Camera. `stages/stage4/probes/s09`: locked inside, the racks streaming outward as the
-  inferred treadmill, no travel and no roll, per [`camera.md`](camera.md) · Slot 9 and its *The
-  path curve* block. **Comes to:** a strip across the hold reads the opening fixed at centre and
-  the racks radial (`K13`).
-- **T5.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
-  to:** 1080 × 1920, 30 fps, every frame of f848–976; the hold still, blurred, reads *wire*; the
-  exit is the tunnel flung off as a streaked mass, then dark (`K8`).
+- **T5.1** Set. `film/devices/racks.js`: the tunnel — courses of rack staves round the axis the
+  camera flies down, a dust core hanging at its dark far end, motes filling the tunnel; geometry,
+  extent and depth band per [`space.md`](space.md) · Slot 9 ([`choices.md`](choices.md) · C56).
+  **Comes to:** the tunnel stands round the camera from the window's first frame, wiped in from
+  the vanishing point (`K12`); the camera never enters its wall and the far end is never reached
+  (`K23`); the core stays unresolved; the wall reads beside the reference's own frame
+  (`snapshots/measure.py`).
+- **T5.2** Camera. `STORYBOARD.md` · Frame 9's camera line, into the table; `film/systems/camera.js` · `STATION_AIM`: the rig's dash down the tunnel's axis onto the crash
+  and back to the stand; the glide across the tunnel and back with its head on its park; the leave
+  shaken as the wall tears, per [`camera.md`](camera.md) · Slot 9 and its *The path curve* block;
+  no roll. **Comes to:** every frame posed from its time alone (`stage0/K2`); the glide is a
+  hold's travel and the head stays on its park (`K13`); the tunnel is flung, gone before the next
+  window (`K15`, `K23`).
+- **T5.3** The picture. The window and the dash around it rendered at `--quality draft`, the
+  stills, the seek test. **Comes to:** 1080 × 1920, 30 fps, every frame of f848–976; the hold,
+  blurred and with no copy, reads *wire*; the exit is the tunnel flung off as a streaked mass,
+  then dark (`K8`).
 
-**Status.** Done (`runtime/log.md` · L5). The ring stands on the first frame at 98 %W with the core
-unresolved at centre and a 0.0 px drift across the hold; the racks stream outward as the inferred
-treadmill at 269.8 station px/s while the camera stays locked at the block's pose. The treadmill
-stays the inferred reading the ledger names, its delivery price is `T1.3`'s table, and the near-rank
-density and the audio are debts with payers.
+**Status.** Built as the tunnel ([`choices.md`](choices.md) · C56;
+[`runtime/log.md`](../runtime/log.md) · L42), on the person's direction of 2026-11-30, in place of
+v0's ring (L24). In the window f848–976 (k = f − 864): the far end opens over k−16…−12 and the
+courses wipe in from the vanishing point; the crash lands ×2.200 at f864; the conveyor runs 120 px
+a frame from k24 and 200 at k104; the tear at k104 (f968) flings the staves, gone by k112 (f976),
+the camera trembling 26.0 px; nothing of the tunnel on the next window's first frame. The wall
+reads beside the reference's own frame at f900/f924/f954 — wall 35.1–35.8, face 36.3–36.7, lit
+wires 0.041–0.043, dust 3,629–4,654 — where v0's f957 fails three of the four. Two checks:
+`snapshots/tunnel.mjs` (17 lines, `K12, K13, the tunnel · PASS`) and `snapshots/measure.py`. The
+sound is `C20`'s; the delivery price is not measured.
 
 ### T6 · Slot 10 · AlphaFold
 
@@ -314,7 +328,7 @@ Slots 6–10, 20.8 s of the film's 91.3, in three batches. Its stack is line and
 | 6 | 496–608 · 112 f | 2017 · "Transformer" | "No recurrence; words related by attention alone." | A row of words on an oval and the attention a real Transformer gives them, woven as arcs into a cap over it; the places are stars that return to them; verb *attend* | [`camera.md`](camera.md) · Slot 6 |
 | 7 | 608–720 · 112 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | The spiral column: a helix of streaks on the trail's line round the head, closing on it high in the picture; blown apart as the head is fired; verb *scale* | [`camera.md`](camera.md) · Slot 7 |
 | 8 | 720–848 · 128 f | 2022.11 · "ChatGPT" | "A chat window puts the model in anyone's hands." | A typed panel; a question typed; the world's question "Why is this happening so fast?" | [`camera.md`](camera.md) · Slot 8 |
-| 9 | 848–976 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | Racks ringing a dust core, seen from inside; verb *wire* | [`camera.md`](camera.md) · Slot 9 |
+| 9 | 848–976 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | A tunnel of rack staves the camera flies down, the courses streaming out of a dark far end past the lens, a dust core hanging at its end that never resolves; verb *wire* | [`camera.md`](camera.md) · Slot 9 |
 | 10 | 976–1120 · 144 f | 2024.10 · "AlphaFold" | "Chemistry Nobel for predicted protein structures." | A chain that folds; verb *fold* | [`camera.md`](camera.md) · Slot 10 |
 
 The act is built in three batches, in time order: 6–7 ink and shell, 8–9 panel and interior,

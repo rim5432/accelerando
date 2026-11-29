@@ -99,11 +99,11 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 
 | # | Clause | Decided |
 |---|---|---|
-| A26 | Slot 9 is an interior the camera never leaves: a wall of lit slots around an unresolved dust core, and nobody in it. | C13 |
-| A27 | The racks are lit solids, and the core is the instanced field's dust, unresolved to the end. | C13 |
-| A28 | The treadmill moves the racks, not the camera: the ring stays still while the racks stream outward past the held frame. | C13 |
+| A26 | Slot 9 is an interior the camera never leaves: a tunnel of racks round a dark far end that is never reached, and nobody in it. | C56 |
+| A27 | The racks are lit solids with lit wires along their faces, set apart by dark channels; the core is dust that never resolves to the end, and motes fill the tunnel. | C56 |
+| A28 | The flight moves the racks, not the station: the courses stream out of the far end and past the camera while the head keeps its park; through the hold the camera drifts across the tunnel and back — the glide — its head on its park. | C56, C57 |
 | A29 | The machine's claim is its settled counts in the subtitle, not an atmosphere of dread; emptiness carries no reading of its own. | `stage1/C16`, C13 |
-| A30 | The slot refuses the reference's month walk and its radial-warp exit, and leaves as the tunnel is flung off. | `stage1/C16`, C13 |
+| A30 | The slot refuses the reference's month walk and its radial-warp exit, and leaves as the tunnel is flung off, gone before the next window. | `stage1/C16`, C56 |
 
 ### Slot 10 · AlphaFold · 2024.10
 
@@ -457,38 +457,48 @@ twenty-two ticks ([`script.md`](../../../reference/06_script/script.md) § 8;
 [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9). Ours
 names one machine and carries its three settled counts in the subtitle.
 
-**The imagery.** Racks ringing a dust core, seen from inside ([`STORYBOARD.md`](../../../STORYBOARD.md)
-· Frame 9; scenes node 9). A circular wall of lit slots; the core is unresolved
-dust at the centre; the head parks beside the core. The racks are lit solids —
-the family that holds slabs, boards, columns, racks and a body's parts
-([`frame.md`](../../../frame.md) · Light). The dust core is the instanced field
-and particles family, `dust`; the lit slots carry the small warm light
-that family allows. This is the act's only enclosed space: the camera never
-leaves the ring (Frame 9). The station's geometry, its depth band and its
-extent are [`space.md`](space.md) · Slot 9.
+**The imagery.** A tunnel of racks the camera flies down, a dust core hanging at
+its dark far end ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9; scenes
+node 9) — the person's direction of 2026-11-30 (“然后node9是算力军备竞赛”, “有很多粒子在管道内”, “一层一层环绕而成的管道中移动移动懂吧”, “这里非常考验运镜理解，和空间跟随感”): simple rack models wrapped layer on layer,
+particles inside. The racks are the system's lit solid, cloned for the wall —
+lit wires wandering along their faces, the faces set apart by dark channels, a
+stave's end turned to the camera taking half the tone
+([`frame.md`](../../../frame.md) · Light; [`choices.md`](choices.md) · C56).
+The core is `dust` that never resolves, dense at its heart before the far end,
+and motes fill the tunnel, riding the conveyor. This is the act's only enclosed
+space: the camera never leaves the tunnel (Frame 9). The station's geometry,
+its depth band and its extent are [`space.md`](space.md) · Slot 9.
 Withheld: the core's internals, any person, and a map of where the racks stand.
 
-**The animation language.** The verb is *wire*. The racks ring the core; a treadmill of racks streams
-outward from the ring's centre while the ring stays still (Frame 9;
-[`choices.md`](choices.md) · C13). The change steps
+**The animation language.** The verb is *wire*. The courses stream out of the dark far end and past
+the camera on the conveyor while the head keeps its park — the flight moves the
+racks, not the station; the wall wipes in from the vanishing point as the
+camera dives, a course born unseen at the far end, and the tunnel is flung off
+at the tear, the camera trembling, the dust riding with it
+(Frame 9; [`choices.md`](choices.md) · C56). The reference's wall is still
+through its hold — 0 px of radial flow a frame, f797–f875 — so the streaming is
+ours, on the person's word. The change steps
 ([`timing.js`](../../../film/timing.js) · s09): the clear, the clear end, the
 decode, the arrival, the focus end. The slot arrives as Frame 8's panel
 drops, and leaves as the tunnel is flung off as a streaked mass (Frame 9).
 
-**The camera language.** The locked hold and the radial stream are
-[`camera.md`](camera.md) · Slot 9; the treadmill's inference and the
-reference's measured row are the ledger's row in [`evidence.md`](evidence.md). What the interior makes
-visible: a wall around you, an unresolved cloud at the centre, nobody in it.
-The treadmill's speed and the ring's scale are owed to the node line; the head
-probe prices the ring's instance count first ([`plan.md`](plan.md) · T1.1;
-`C13`).
+**The camera language.** The dash, the glide and the leave are chosen in
+[`camera.md`](camera.md) · Slot 9; the reference's still reading is the ledger's
+row in [`evidence.md`](evidence.md), kept as evidence and no longer the device's
+target. The rig's own dash is kept: the camera draws back as the head bolts,
+dives down the tunnel's axis onto the crash and recoils to the stand; the hold
+then carries the glide, the camera drifting across the tunnel and back while
+its head keeps its park (C56, C57); the leave shakes as the wall tears. What
+the interior makes visible: a tunnel passing a held eye, a dark end never
+reached, the head holding its place on the film.
 
 **The sound.** Arrival on the arrival pulse: bed accent plus transient. Departure on the
-leave: transient. No decode event maps to this slot. The treadmill carries no whoosh and no riser
+leave: transient. No decode event maps to this slot. The conveyor carries no whoosh and no riser
 (`stage1/C32`); the movement reads against the bed's pulse, not a sweep.
 
 **The expression.** What the slot carries: thousands of accelerators wired into one thing, and the
-interior you stand in is the machine. What it withholds: performance numbers,
+interior you fly through is the machine — racks on every side, a heart of dust
+that never resolves. What it withholds: performance numbers,
 benchmarks, the name of any race, and the core's purpose.
 
 **What we borrow, what we change.**
@@ -497,19 +507,23 @@ benchmarks, the name of any race, and the core's purpose.
 |---|---|---|---|
 | Copy | "Tens of thousands of GPUs wired into one supercomputer." | "63,744 accelerators in 166 racks, 10,624 nodes." | [`script.md`](../../../reference/06_script/script.md) § 8; [`timing.js`](../../../film/timing.js) · s09; `stage1/C16` |
 | Date | Month-a-step walk, 2022.12 → 2024.09, 22 ticks | Holds 2023; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; [`tracks.md`](../../../reference/07_timeline/tracks.md) row 136 |
-| Device | Ring of racks around an unresolved dust core; head left of the core | Same ring and core; head parked beside it; racks named Aurora | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; Frame 9; [`space.md`](space.md) · Slot 9 |
-| Camera | Locked inside the ring; treadmill of slabs | Hold inside the ring; treadmill outward, ring still; instances priced by T1.1 | [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
-| Effects | Dust core as soft discs; month ticks; radial warp at the exit | Core as the instanced field; exit is the flung tunnel, not the reference's radial warp | [`effects.md`](../../../reference/08_notes/effects.md) E14 (dust core), E9 (month ticks), E3 (radial warp); Frame 9 |
+| Device | A tunnel of blocks the camera rides through, born out of its opening's rim, its wall still through the hold, streaking radially at its exit; the core a dense heart with a wide halo of points | A tunnel of rack staves on a conveyor, born unseen at the far end and wiped in from the vanishing point as the camera dives; a dust core before the far end and motes in the tunnel; the courses stream through the hold, on the person's word | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; Frame 9; [`space.md`](space.md) · Slot 9; [`choices.md`](choices.md) · C56 |
+| Camera | The entry's fit fails; the hold reads locked with the wall still; the exit streaks radially, the head fires left, a blurred mass sweeps the lens, then black | The rig's dash down the axis onto the crash and back to the stand; the glide across the tunnel and back with the head on its park; the tear's tremor; no roll | [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9; [`choices.md`](choices.md) · C56, C57 |
+| Effects | Dust core as soft discs; month ticks; radial warp at the exit | Dust and motes ride the conveyor, a fast one the streak of its run in the exposure; the exit is the flung tunnel with the tremor, not the reference's radial warp | [`effects.md`](../../../reference/08_notes/effects.md) E14 (dust core), E9 (month ticks), E3 (radial warp); Frame 9 |
 
-Borrowed: the ring, the unresolved core, the interior hold and the treadmill.
-Changed: the generic race to the named machine and its three counts. Refused:
+Borrowed: the tunnel ride, the unresolved core, and the flung-tunnel leave.
+Changed: the generic race to the named machine and its three counts; and, on
+the person's word of 2026-11-30, the movement — the reference's wall is still
+through its hold (0 px of radial flow a frame, f797–f875), ours streams on the
+conveyor, because the ask is the camera moving through a tunnel of racks and
+the spatial follow it asks of the eye (C56). Refused:
 the month walk, the radial-warp exit, and any reading carried by emptiness
 alone — the reference notes its dread may be the viewer's rather than the
 author's ([`readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
-§ 9); our slot carries the counts, not an atmosphere. The cost: an instanced
-ring whose treadmill streams past a held camera, a particle core that stays
-unresolved, and the interior's light model; the probe prices the instance count
-before the batch (`K1`; `C13`).
+§ 9); our slot carries the counts, not an atmosphere. The cost: a wall of
+instanced staves on the system's one solid, and 3,800 sprites of dust and
+motes — the checks price what a still cannot
+(`tunnel.mjs`, `measure.py`; C56).
 
 **The curve.** The slot's place on the arc and its window are
 [`timing.js`](../../../film/timing.js) · s09. The curve sits near its vertical end; our
@@ -517,14 +531,22 @@ slot's own tangent is not measured here (`stage2/K16`).
 
 **The failure / the check.**
 
-- Inside the ring, the racks read as wired to one core; with the copy off and
-  the picture blurred, the three-count claim still stands.
-- The racks are lit solids apart from the void; the core runs one instanced-field
-  light model ([`frame.md`](../../../frame.md) · Light).
-- The treadmill moves the racks, not the camera: a strip across the hold shows
-  the station fixed and the ring streaming (`C13`; `stage2/K3`).
-- The instance count stands inside the priced ladder (`stage1/C36`); the probe's
-  per-node cost lands in the log (`K1`).
+- The tunnel reads as an interior with the copy off and the picture blurred:
+  racks on every side, lit wires along the faces, a dark end that never comes
+  nearer (`A26`, `A27`; `measure.py`).
+- The flight moves the racks, not the station: through the hold every drawn
+  stave runs down the tunnel at the conveyor's pace while the head holds its
+  park, and the camera carries no tremor through the glide (`A28`;
+  `tunnel.mjs`; `stage2/K3`).
+- The camera never enters the wall and the far end is never reached; a course is
+  born unseen and the wipe never shrinks; nothing of the tunnel is drawn on the
+  next window's first frame; a frame sought alone equals the same frame sought
+  after its neighbours (`tunnel.mjs`; `K23`; `stage0/K2`).
+- The wall reads beside the reference's own frame: wall, face, lit wires and
+  dust inside its bands, on the clip's own frames (`measure.py`; C56).
+- The leave is the flung tunnel and the tremor, not a dissolve or a fade; the
+  tremor is a beat's own modifier in the table, not a layer's, and one camera
+  writer poses it (`K15`; `stage2/K3`; `A30`).
 
 ## Slot 10 · AlphaFold · 2024.10
 

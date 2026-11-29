@@ -560,7 +560,34 @@
     {
       "slot": 9,
       "name": "Aurora",
-      "camera": null,
+      "camera": {
+        "beats": [
+          {
+            "name": "glide",
+            "f0": 876,
+            "f1": 924,
+            "zoom": 1.08,
+            "aimX": 260,
+            "elev": 6,
+            "headX": 260
+          },
+          {
+            "name": "hold",
+            "f0": 924,
+            "f1": 954,
+            "zoom": 1,
+            "aimX": 0,
+            "elev": 9,
+            "headX": 0
+          },
+          {
+            "name": "leave",
+            "f0": 954,
+            "f1": 970,
+            "shake": 26
+          }
+        ]
+      },
       "date": "2023",
       "dateTo": null,
       "dateAt": null,

@@ -62,7 +62,7 @@ export const NODES = [
   { slot: 9, id: "s09", kind: "free", f0: 848, f1: 976, u: 0.904026, at: 2023.0,
     name: "Aurora", date: "2023", dateTo: null, dateAt: null,
     title: "Aurora", sub: "63,744 accelerators in 166 racks, 10,624 nodes.", lines: null, change: { clear: 848, clearEnd: 852, decode: 856, arrive: 864, focusEnd: 872 },
-    camera: null },
+    camera: { beats: [{"name": "glide", "f0": 876, "f1": 924, "zoom": 1.08, "aimX": 260, "elev": 6, "headX": 260}, {"name": "hold", "f0": 924, "f1": 954, "zoom": 1, "aimX": 0, "elev": 9, "headX": 0}, {"name": "leave", "f0": 954, "f1": 970, "shake": 26}] } },
   { slot: 10, id: "s10", kind: "free", f0: 976, f1: 1120, u: 0.949979, at: 2024.833333,
     name: "AlphaFold", date: "2024.10", dateTo: null, dateAt: null,
     title: "AlphaFold", sub: "Chemistry Nobel for predicted protein structures.", lines: null, change: { clear: 976, clearEnd: 980, decode: 984, arrive: 992, focusEnd: 1000 },

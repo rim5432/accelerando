@@ -170,46 +170,50 @@ C12 (8), C13 (9), C14 (10).
 
 ### Slot 9 · Aurora, 2023 · designed
 
-- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T1.1, the treadmill probe);
-  [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · R30.
-- **Station.** The slot's own set, in the family *Interior* (stage 1 · Space): a circular
-  wall of rack slabs around an unresolved dust core, seen from inside. The ring and the core
-  are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9). This act's only
-  enclosed space, and the film's first interior.
-- **Geometry.** A ring of dark slabs with lit slot marks, surrounding the core on every side;
-  the core is an unresolved particle cluster at the centre. There is no far side: the wall
-  surrounds the camera, and beyond the wall is black. No opposite wall reads for depth.
-- **Extent on screen.** From `frames.csv` `obj_*`:
-  - f810, 27.000 s, hold: bbox (0, 215)–(479, 851) — 479/480 ≈ 100 % of frame width, band
-    25.2 %–100 % of frame height; the rack wall fills the frame perimeter, the core at centre
-    (`work/evidence/s4-9.jpg`, tile f810; inside-ring crop `s4-9-core.jpg`).
-  - f759, 25.300 s, arrival: bbox (0, 315)–(479, 753), ≈ 100 %W; the ring not yet closed,
-    dust gathering at the head.
-  - f855, 28.500 s, second hold: the same full-frame ring; racks have streamed outward.
-  - f893, 29.767 s, and f894, 29.800 s, departure: `obj_n` 15 then 27; the ring is torn
-    away, black with the title's partial decode.
-- **Depth band.** Interior: rack wall at the near perimeter, core mid; there is no far band
-  in this station. The HUD's three slots hold the screen band above the ring
-  (stage 1 · The depth bands).
-- **Support · ground · void.** No floor, no ceiling; the wall itself surrounds. The void
-  beyond the wall reads as black, not as a room's back wall.
-- **Light.** Racks are lit solids: one key above-left about 45°, a third-fill from the right,
-  no rim, one tone per plane; the core is the instanced field and particles family, `dust`,
-  additive with a clamp; the lit slots carry the small warm light that family allows
+- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T5.1);
+  [`choices.md`](choices.md) · C13, C56, C57; [`constraints.md`](constraints.md) · K12, K16, K23;
+  [`rationale.md`](rationale.md) · R30, R78.
+- **Station.** The slot's own set, in the family *Interior* (stage 1 · Space): a tunnel of
+  rack staves round an axis the camera flies down, a dust core hanging at its dark far end.
+  The tunnel stands in the station's frame, its origin on the tunnel's axis at the head's dock,
+  z toward the camera; the head parks 134 px (`STATION_AIM`) below the axis. This act's only
+  enclosed space, and the film's first interior
+  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9).
+- **Geometry.** Sixteen courses of 40 rack staves each — 640 instances of one box — course
+  pitch 1,105 px; a stave 147 px across, 74 % of its 204 px share, the rest the channel; 975 px
+  along the axis, 120 px thick, the dark 520 px behind the faces; the faces 1,300 px from the
+  axis. Each course staggered half a share from the one before; each rack turned ±0.035 rad and
+  set ±15 px in or out of the wall, so a course is a row of machines. Four lit wires on a face,
+  wandering and broken to the rack's own seed; 8 % of the racks amber. The far end, −5,400 px
+  from the dock, is a disc and a wall of the void's own colour; the core is 2,200 dust sprites
+  before it at (300, 60, −3,200) in the tunnel's frame, 800 px to its edge, dense at its heart,
+  and 1,600 motes fill the tunnel.
+- **Extent on screen.** The far end's disc reads 443–458 px in radius on the film through the
+  hold — 87 % of the frame's half-width — and is never reached; the wall fills the frame's
+  perimeter, and the opening reads as the tunnel's depth.
+- **Depth band.** Interior: staves ride from the near perimeter down the tunnel to the far
+  end; beyond the far end's dark there is no far band in this station. The HUD's three slots
+  hold the screen band above the tunnel (stage 1 · The depth bands).
+- **Support · ground · void.** No floor, no ceiling; the wall itself surrounds. Beyond the far
+  end's disc the void reads as the void's own colour; wherever the wipe has not yet laid the
+  wall, the sky shows.
+- **Light.** The system's solid, cloned for the wall: one key, the ring's bottom lit, its top
+  dark behind the HUD; the stave's end turned to the camera takes half the tone; four lit wires
+  a face; the core and the motes additive
   ([`frame.md`](../../../frame.md) · Light, The lit solid / The instanced field).
-- **Occlusion.** The head parks left of the core, clear of the wall's slots
-  (`head_runs.csv` stretch 14: M f759–786 from 88,514 to 187,429; P f787–819 at 174,426;
-  small moves through f882). The nearest racks sit at the frame's perimeter and soften out
-  at the edges.
-- **Entrance · exit.** Arrives as slot 8's panel drops; leaves as the tunnel is flung off as
-  a streaked mass, the black gap handing to slot 10
+- **Occlusion.** The head parks 134 px below the axis, inside the tunnel's mouth, clear of the
+  staves' faces; the camera holds on the axis and never enters the wall (K23). The reference's
+  own head readings are the ledger's ([`evidence.md`](evidence.md) · Slot 9).
+- **Entrance · exit.** The far end opens from nothing over k−16…−12 and the courses wipe in
+  from the vanishing point as the camera dives; at the tear the staves are flung outward and
+  the conveyor carries the mass past the lens, the tunnel gone before the next window
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9, joins).
-- **Rhymes.** Dome against tunnel: slot 6's shell seen from outside and above, this ring from
-  inside (stage 1 · Set rhymes) — the film moving in.
-- **What it affords.** A locked hold with a radial stream: with no far side there is no push
-  and no pull that reads; the only surface that can move is the wall, streaming outward from
-  the centre while the ring holds. The geometry does not decide the move — that is
+- **Rhymes.** Dome against tunnel: slot 6's shell seen from outside and above, this tunnel
+  from inside (stage 1 · Set rhymes) — the film moving in.
+- **What it affords.** A dolly axis with depth on every side: the dash can fly the axis because
+  the tunnel lies along the rig's dolly line; the flight can be the wall's own streaming — the
+  conveyor — while the camera holds; the wall's radius is the room a drift across the frame can
+  cross and return from. The geometry does not decide the move — that is
   [`camera.md`](camera.md).
 
 ### Slot 10 · AlphaFold, 2024.10 · designed

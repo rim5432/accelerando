@@ -213,15 +213,15 @@ visitors, so it stays in the world, attributed, and the copy says what the windo
 ## Frame 9 — Aurora
 
 - status: outline
-- scene: Racks ringing a dust core, the camera locked inside the ring
+- scene: A tunnel of racks the camera flies down, a dust core hanging at its dark end
 - window: 848–976 (128 f, 4.267 s) · 28.267–32.533 s
 - mark: replaced
 - claim: 2023 · "Aurora" · "63,744 accelerators in 166 racks, 10,624 nodes."
-- device: racks around a dust core, seen from inside
+- device: courses of rack staves round the axis, their faces turned to it, streaming out of the far end and past the lens; motes in the tunnel; the core never resolves
 - verb: wire
-- camera: the tunnel arrives from the left; then the camera holds and a treadmill of racks streams outward from the ring's centre while the ring stays still; head parked beside the core
-- joins: arrives as Frame 8's panel drops, leaves as the tunnel is flung off as a streaked mass
-- measured: f912/f957 — 100 %W; wall 210.2 / 208.7 px in the REF 204–274 band; mean luma 28.3 in the REF 22.2–33.1 band; entry assembles once, arrive 864 → focusEnd 872, in place f880; gate f825 clean. Debts: gap black 0.336 / 0.326 below the REF 0.513–0.620 band; ≥20 px black pockets 32 vs REF 5–19 (the ring's black has not closed into one continuous opening); dense heart 20×21 vs REF ≈35×38; face luma 31.9 vs REF 37.2–39.0, frozen on the read-only material albedo
+- camera: the rig's dash — the camera draws back as the head bolts, then dives down the tunnel's axis onto the crash and recoils to the stand; the courses stream past the held camera; glide f876–924, ×1.08, aim x 260 px, head x 260 px, elev 6°; hold f924–954, ×1.00, aim x 0 px, head x 0 px, elev 9°; leave f954–970, shake 26 px
+- joins: arrives as Frame 8's panel drops — the far end opens and the courses wipe in from the vanishing point while the camera dives; leaves as the tunnel is flung off as a streaked mass
+- measured: f900/f924/f954, the draft's own frames against the reference's 27 s frame read the same way (`stages/stage4/snapshots/measure.py`) — the wall's band below the opening: mean luma 35.1–35.8 (REF 39.2), face 36.3–36.7 (REF 36.7), lit wires 4.1–4.3 % of it (REF 3.9 %); the opening's dust 3,629–4,654 px brighter than 60 in a 360 × 400 window at the head's upper right (REF 2,414); the camera on the tunnel's axis as the hold opens and 270 px off it at the glide's end, never nearer the staves than 1,030 px; 7.9 courses pass over f894–954; the conveyor 1,700 px a frame at the tear, the tremor 26 px; nothing of the tunnel drawn on f976. Draft: 174 frames (f826–f999) in 6m 53s at four workers, 0 PAGEERROR
 - source: Argonne National Laboratory · the Aurora SC23 update, 16 Nov 2023, and the factsheet, Jul 2024 · https://www.anl.gov/aurora
 
 The reference ran a generic compute race from 2022.12 to 2024.09 — dates no page carries and a
