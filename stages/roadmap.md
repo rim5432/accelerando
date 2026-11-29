@@ -222,7 +222,8 @@ explains it, and its state — `retired`, `none`, or `standing` with the stage t
 The row is written with the plan: a task has its `E` row from the day it is cut into the plan,
 `standing` with what it will build and the step and the stage that pay, or `none`; its state is
 set, with its check run, in the change that takes each exit. A `standing` row's *Exits at* names
-the payer's line, written `stage<N>/T<n>`, where the payer's plan carries it. It decides nothing
+the payer's line, written `stage<N>/T<n>`, or its line `stage<N>/T<n>.<m>`, where the payer's plan
+carries it. It decides nothing
 and binds nothing; it is read from the plan header and with the plan at the gate, and
 `tools/stage_check.py` reads its completeness where a stage carries one. A stage that is open today
 writes the rows of its finished tasks once, from its log and its tree, and the rows of its tasks to

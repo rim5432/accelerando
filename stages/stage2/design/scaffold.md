@@ -77,7 +77,8 @@ stage carries one: one `E<n>` row per plan task, `E<n>` answering `T<n>`, each r
 exists and an `R` that answers it — or, where the stage's rationale keeps the earlier form, its own
 `C` keyed there — each state one of `retired`, `none`, or `standing` with a stage that exists, and
 a `standing` row naming the stage that pays it and, where the payer's plan is open, the payer's
-line, written `stage<N>/T<n>`. The commands in the *Check* column are the row's own proof; a
+line, written `stage<N>/T<n>`, or its line `stage<N>/T<n>.<m>`. The commands in the *Check* column
+are the row's own proof; a
 `retired` row's commands run where the row says, and a `standing` row's at the stage that pays it.
 While a row stands, each of its checks fails today for the thing it names; a check that already
 holds says nothing about the exit.
