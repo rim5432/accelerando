@@ -1,8 +1,9 @@
 # Stage 5 · Rationale
 
-**Reached from** [`plan.md`](plan.md) · *Design pages*; **Decided by**
+**Reached from** [`plan.md`](plan.md) · header, *Why*; **Decided by**
 [`choices.md`](choices.md) · C40; **Bound by**
-[`constraints.md`](constraints.md) · K19, K20; **Answers to** this page's rows.
+[`constraints.md`](constraints.md) · K19, K20; **Answers to** the macro plan —
+[`roadmap.md`](../../roadmap.md) and [`plan.md`](plan.md).
 
 Why each constraint holds and each choice was made, seen from the viewpoint it answers to: a
 property of the spine, a dependency between the layers, the content's structure, or a lens of one
@@ -18,7 +19,7 @@ The rows written before the record system numbered reasons
 ([`stage2/design/choices.md`](../../stage2/design/choices.md) · C115) keep their words and take a
 number of their own, in the order they stand, each *Answers* cell naming the row it was written
 for; the reasons written with the sheet follow them. This stage's own adoption is
-[`choices.md`](choices.md) · C40, the row this records pass writes in the same commit as this page.
+[`choices.md`](choices.md) · C40.
 
 This page answers to the macro plan — [`roadmap.md`](../../roadmap.md) and
 [`plan.md`](plan.md). Where it disagrees with either, one of them is corrected, and the correction
