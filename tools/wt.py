@@ -125,6 +125,14 @@ WORKTREE_NAME = re.compile(r"wt\d+")
 DEFAULT_WORKSPACE = "wt1"
 
 
+def read_tag(number):
+    """The period a stage is working, as a branch suffix: wt.tag<N> sets it (s3b)."""
+    proc = run([GIT, "-C", str(MAIN), "config", "--get", f"wt.tag{number}"], check=False)
+    if proc.returncode == 0 and proc.stdout.strip():
+        return proc.stdout.strip()
+    return ""
+
+
 def stage_root(number):
     return STAGES / f"stage{number}"
 
@@ -155,7 +163,13 @@ def stage_info(number, workspace=DEFAULT_WORKSPACE):
     root = stage_root(n)
     if not root.is_dir():
         raise WtError(f"no stage folder at {root}")
-    branch = f"stage/{n}" if workspace == DEFAULT_WORKSPACE else f"stage/{n}-{workspace}"
+    tag = read_tag(n)
+    if tag and not re.fullmatch(r"[a-z0-9]+", tag):
+        raise WtError(f"wt.tag.{n} is {tag!r}; a tag is lower-case letters and digits (s3b)")
+    if tag:
+        branch = f"stage/{n}-{tag}"
+    else:
+        branch = f"stage/{n}" if workspace == DEFAULT_WORKSPACE else f"stage/{n}-{workspace}"
     return Stage(n, f"stage{n}", workspace, root / "films" / workspace, branch)
 
 
@@ -259,6 +273,10 @@ def cmd_init(_args):
 
 
 def cmd_new(args):
+    if getattr(args, "tag", None):
+        if not re.fullmatch(r"[a-z0-9]+", args.tag):
+            raise WtError("a tag is lower-case letters and digits (s3b)")
+        git(MAIN, "config", f"wt.tag{int(args.stage)}", args.tag)
     info = stage_info(args.stage, args.name)
     if info.path.exists():
         raise WtError(f"{info.path} already exists")
@@ -592,6 +610,13 @@ def build_parser():
     new = sub.add_parser("new", help="worktree + branch stage/<N> from trunk", allow_abbrev=False)
     new.add_argument("stage")
     new.add_argument("-Name", "--name", dest="name", default=DEFAULT_WORKSPACE)
+    new.add_argument(
+        "-Tag",
+        "--tag",
+        dest="tag",
+        default=None,
+        help="the period the stage works; the branch reads stage/<N>-<tag> (s3b)",
+    )
     new.set_defaults(func=cmd_new)
 
     listing = sub.add_parser("list", help="worktrees, branches, unlanded commits, dirty count", allow_abbrev=False)

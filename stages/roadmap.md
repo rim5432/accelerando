@@ -167,7 +167,7 @@ its record; what it builds is written into `film/` while it is open.
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
 | `tools/` | The stage's own scripts that take a run — the temp track, the face, the snapshot, a measurement — and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
-| `films/wtN/` | The stage's code worktree — `wt1`, or `wt2` for a second line — a copy of the tree Git never carries; created before the first code edit and removed at land ([`../AGENTS.md`](../AGENTS.md) · *Worktrees*, [`../agents/worktrees.md`](../agents/worktrees.md)) |
+| `films/wtN/` | The stage's code worktree — `wt1`, or `wt2` for a second line — a copy of the tree Git never carries; created before the first code edit and removed at land; its branch is `stage/<N>`, tagged `stage/<N>-<period>` when the stage works one (`wt.tag<N>`) ([`../AGENTS.md`](../AGENTS.md) · *Worktrees*, [`../agents/worktrees.md`](../agents/worktrees.md)) |
 
 A stage folder is not a bin: it holds the records, the probe sources and the results a run names; a
 build output — `.hyperframes/`, `renders/`, `export/` or `export-*`, `node_modules/`, an mp4, a copy of the

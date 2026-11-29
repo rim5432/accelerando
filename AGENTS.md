@@ -169,6 +169,8 @@ expression. Keep the two apart.
 A stage's **code** is worked in its own worktree; its **records** stay on trunk. One rule for every
 stage: one or more code workspaces, each at `stages/stage<N>/films/wtN` — `wt1` by default, `wt2`
 for a second line — with branch `stage/<N>` for `wt1` and `stage/<N>-wtN` for a later workspace.
+A stage that works a named period tags its branch: `wt.tag<N>` (`git config wt.tag3 s3b`) makes
+`wt1`'s branch read `stage/<N>-<tag>` — `stage/3-s3b` — while the folder stays `films/wtN`.
 The worktree lives under the stage that owns the code, nowhere else: not beside the repository,
 not in `_scratch`, not in a hand-named folder. The branch carries `film/**`, the film's root design
 files (`STORYBOARD.md`, `frame.md`, `BRIEF.md`), and the stage's `probes/**` and runtime JSON. It
