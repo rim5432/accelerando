@@ -282,8 +282,7 @@ density and the audio are debts with payers.
 **Status.** Done (`runtime/log.md` · L7, L10). The chain stands on the first frame as one serpentine
 in the middle band, folds once without a knot or a late expansion, holds as a bundle at 75.1 %W ×
 70.6 %H with its free ends lower-left, and leaves as its own drop — the camera frozen at the block,
-0 px/s. The bundle's density and the mid-fold's width dip are polish-pass debts (`work/stage4/s10`
-· D2, D6).
+0 px/s. The bundle's density and the mid-fold's width dip are polish-pass debts (`D2`, `D6`).
 
 ### T7 · The exits, taken — the probes' own projects, and the headers' citations
 

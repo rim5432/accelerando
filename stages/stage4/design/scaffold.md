@@ -51,11 +51,11 @@ as its own project with a `probe.json`, and no module of it is byte-identical to
 | E4 | T4 | `probes/s08/film`: nine modules, `tokens.js` byte-identical, eight diverged — among them `panel.js`, the slot's device as the probe held it; no module of its own. And `film/devices/panel.js`'s header, which retells the panel's world — the input bar, the reply beside its avatar, the alpha plane — a stand-in of the record | The same change for the folder, and the same comment pass for the module, citing [`aesthetic.md`](aesthetic.md) · `A19`–`A25` rather than retelling it (`stage1/C89`) — `stage4/T7.1` and `stage4/T7.2` ([`choices.md`](choices.md) · C52); landed at `T7` | `C48`, `C12` | `R67`, `R29` | retired — `T7.1` and `T7.2` paid it ([`../runtime/log.md`](../runtime/log.md) · L34) | `test ! -e stages/stage4/probes/s08/film`; `grep -c 'first flat interface' film/devices/panel.js` = 0 |
 | E5 | T5 | `probes/s09/film`: ten modules, `tokens.js` byte-identical, eight diverged; `s09-pose.js` is the probe's own and stays. And `film/devices/racks.js`'s header, which retells the enclosed ring — the radial belt, the unresolved core, the flung exit — a stand-in of the record | The same change for the folder, and the same comment pass for the module, citing [`aesthetic.md`](aesthetic.md) · `A26`–`A30` rather than retelling it (`stage1/C89`) — `stage4/T7.1` and `stage4/T7.2` ([`choices.md`](choices.md) · C52); landed at `T7` | `C48`, `C13` | `R67`, `R30` | retired — `T7.1` and `T7.2` paid it ([`../runtime/log.md`](../runtime/log.md) · L34) | `test ! -e stages/stage4/probes/s09/film`; `grep -c 'first enclosed space' film/devices/racks.js` = 0 |
 | E6 | T6 | `probes/s10/film`: eleven modules, `tokens.js` byte-identical, nine diverged; `pose.js`, at the copy's top, is the probe's own and stays. And `film/devices/chain.js`'s header, which retells the fold — the unfolded serpentine, the one continuous motion, the lower-left drop — a stand-in of the record | The same change for the folder, and the same comment pass for the module, citing [`aesthetic.md`](aesthetic.md) · `A31`–`A34` rather than retelling it (`stage1/C89`) — `stage4/T7.1` and `stage4/T7.2` ([`choices.md`](choices.md) · C52); landed at `T7` | `C48`, `C14` | `R67`, `R31` | retired — `T7.1` and `T7.2` paid it ([`../runtime/log.md`](../runtime/log.md) · L34) | `test ! -e stages/stage4/probes/s10/film`; `grep -c 'unfolded serpentine' film/devices/chain.js` = 0 |
-| E7 | T7 | None — `T7` takes the exits rather than builds: what it leaves is each probe its own project, the five headers citations, the bench on `work/stage4/`, and the code in `stages/stage4/films/wt1` | — (`E1`–`E6` exit there; `T7` builds no scaffolding of its own) | `C52` | `R71` | none | `test -z "$(git ls-files 'stages/stage4/probes/*/film/*')"` |
+| E7 | T7 | The bench this stage kept off the film, `work/stage4/`: the critique probe (`probes/critique` — its `design-critique.md`, its eight parts, the pairs and frames it cut), the rounds' draft clips, strips and patches, the scripts that wrote the rows, and the head probe's readings. Trials of the reading, none of them the record, and the tree reads none of it | The gate — the bench is emptied when the work it served is done and its record is written ([`../../../AGENTS.md`](../../../AGENTS.md) · *`work/` is a shelf, and a stage empties its own*), `stage4/T7.3` ([`choices.md`](choices.md) · C52); emptied 2026-11-29 | `C52` | `R71` | retired — the bench emptied 2026-11-29 ([`../runtime/log.md`](../runtime/log.md) · L39); `work/stage4/` carries the live takeover's one clip and nothing else | `test ! -d work/stage4/probes -a ! -d work/stage4/rebuild -a -z "$(ls work/stage4/*.py 2>/dev/null)"` |
 
 ## Standing
 
-Judged today, 2026-11-29, from the tree and the log: seven rows — six `retired`, one `none`; one
+Judged today, 2026-11-29, from the tree and the log: seven rows — seven `retired`; one
 payer, this stage, and it has paid. The copies are gone: the eighty-one tracked modules that stood
 under eight `film/` subtrees stand in the probes now as their own projects, the nine that were
 byte-identical to the film's carrying a header of their cut (`systems/tokens.js` in all eight,
@@ -63,28 +63,30 @@ byte-identical to the film's carrying a header of their cut (`systems/tokens.js`
 narration is gone: the five headers (`transformer.js`, `column.js`, `panel.js`, `racks.js`,
 `chain.js`) are citations now — `A6`–`A12`, `A13`–`A18`, `A19`–`A25`, `A26`–`A30`, `A31`–`A34`
 (`stage1/C89`) — and the numbers of the cut are in [`../runtime/log.md`](../runtime/log.md) · L34.
-`E7` stays `none`: `T7` built no scaffolding. The sweep
-`git ls-files 'stages/stage4/probes/*/film/*' | wc -l` reads 0, and each `E1`–`E6` check passes
+`E7` retired when the bench was emptied on 2026-11-29: the critique probe, the rounds' draft clips,
+strips and patches, and the scripts that wrote the rows are gone, and `work/stage4/` carries only
+the live takeover's one clip. The sweep
+`git ls-files 'stages/stage4/probes/*/film/*' | wc -l` reads 0, and each `E1`–`E7` check passes
 (`L34`).
 
 ## The boundary
 
 This sheet answers for T1–T7 of this stage and no other. The mount batch is `C30`'s and no task of
 this plan carries it; what it built is the film's own files, and its workspaces and readings are
-the batch's bench, named by the log rows that took them, not by this sheet. The readings taken
-beside the probes — the rebuild's ref tables and after-snapshots, the critique's pairs and notes —
-are evidence and stay, cited by the log rows that took them; a tracked record that cites them lands
-with them (roadmap · *A probe or sheet a tracked record cites is tracked*). What belongs to stages
-3, 5 and 6 — the systems and layers they hold, the other halves of the seams, the probes they
-carry — is theirs. A later stage that carries a `scaffold.md` writes its own `E` rows; this sheet
-does not reach into its folder.
+the batch's bench — this sheet names no row for them, and `E7` empties what stood under
+`work/stage4/`. The readings taken beside the probes — the rebuild's ref tables and after-snapshots,
+the critique's pairs and notes — are the bench, not evidence: trials of the reading, served and
+gone; `E7` empties them at the gate, and the critique probe is retired with them (2026-11-29). What
+belongs to stages 3, 5 and 6 — the systems and layers they hold, the other halves of the seams, the
+probes they carry — is theirs. A later stage that carries a `scaffold.md` writes its own `E` rows;
+this sheet does not reach into its folder.
 
 ## The check
 
 [`../../../tools/stage_check.py`](../../../tools/stage_check.py) rule `X` reads this sheet: one
 `E<n>` row per plan task, each naming a `C` this stage's choices carry and the `R` whose *Answers* names it,
 each state one of the three, and a standing row naming the stage that pays it and the payer's line.
-No row stands today: the six are `retired` at `T7`, and `E7` is `T7`'s own, `none`. The commands in
+No row stands today: the six are `retired` at `T7`, and `E7` is retired with its bench. The commands in
 the *Check* column are the row's own proof, run from the repository root through Git Bash; they were
 run on 2026-11-29, before the land and after it, and their numbers are in
 [`../runtime/log.md`](../runtime/log.md) · L34.
