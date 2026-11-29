@@ -10,9 +10,9 @@ and [`constraints.md`](constraints.md) (how it is checked). The set each station
 the two rest on are [`evidence.md`](evidence.md). This page decides nothing by itself: a
 decision it names is a row of `choices.md`; C5 admits the page.
 
-Read by [`plan.md`](plan.md) · T1.1, T2.6, T3.6. Admitted by [`choices.md`](choices.md) · C5;
+Read by [`plan.md`](plan.md) · T1.1, T2.6, T3.6. Admitted by [`choices.md`](choices.md) · C5, C36;
 bound by [`constraints.md`](constraints.md) · K12, K20; the reason is
-[`rationale.md`](rationale.md) · R17, R12, R25.
+[`rationale.md`](rationale.md) · R17, R12, R25, R56.
 
 The reference is a measured capture, not a model: its node order, camera speeds and effect
 timings are evidence for what to borrow, recorded in `reference/11_aesthetics/` (`readings.md`,
@@ -21,6 +21,79 @@ timings are evidence for what to borrow, recorded in `reference/11_aesthetics/` 
 `07_timeline/rhythm.md` § 2–3, § 5; our own records are listed at the end. What the reference's
 constructed readers take away from a node is recorded there; they are not our audience, and this
 page does not write for them.
+
+The page's clauses are its binding lines: one setting to a row, each naming the `C` that decides
+it. A clause decides nothing by itself; it is the page's citable form of a decision already
+recorded. The prose below is the reading that explains the clauses; where a reading and a clause
+disagree, the clause wins.
+
+This page is the code-facing layer. [`space.md`](space.md) and [`camera.md`](camera.md) carry the
+project-facing detail — dimensions, magnitudes, paths — and the clauses below cite them; a code
+comment cites a clause, never the object page directly (`stage1/C89`). A clause carries no binding
+number — no dimension, magnitude, count or frame count; the number lives in the `C`/`K` that
+decides it or the object page that carries it. Its job is the meaning the code cites.
+
+## The clauses
+
+### Slot 4 · AlexNet · 2012
+
+| # | Clause | Decided |
+|---|---|---|
+| A1 | The cat is the slot's first image: a real photograph, our own and CC0, printed once onto the palette as its dots and nothing else, so it is translucent and the void and the stars are seen through it. | C19, `tools/picture.py` |
+| A2 | Ours carries the reference's warmth in the paper, dust and amber tokens, unlit: a print, not a lit solid. | C19, `frame.md` · Palette |
+| A3 | The copies above it are the same print at fewer cells and in grey, each on a pane of the panel's tone and fronting a deck of outlined slices in the wire token; their placing and the bars' are the space page's. | C19, K12, `space.md` · Slot 4 |
+| A4 | The three bars stand in three grey steps — wire, smoke, dust; the long bar grows to a bright head in the core token, the beam's own. | C19, `frame.md` · Palette |
+| A5 | The background is the void token the palette names, with star particles; no second red appears. | `frame.md` · Palette, `BRIEF.md` |
+| A6 | The change's grammar stands from the slice: the old slot leaves in vertical rain; our change runs clear, clearEnd, decode, arrive, focusEnd. | `stage1/K8`, K16 |
+| A7 | The device stands in the world from the window's first frame; the arrival is a meeting, not a summoning. | K13, `stage2/C35` |
+| A8 | Inside the stay the print's screen settles into the photograph; the column then sinks through the frame while each copy rises out of the top of the one below, fronting its deck, and the bars grow, the long one to its head: two mechanisms are first built here, the image drawn through layers and the bars that grow to a head. | C19, K9 |
+| A9 | A pixel is a vertical pill: round at rest, a streak as long as its travel, so a print in motion reads as a comb and settles back into the photograph. | C19 |
+| A10 | At the leave the device breaks into vertical streaks, the top first; the rain streams vertically, the exit smear runs its short streak and goes dark, never a fade. | K8, `frame.md` · Motion look, Rain |
+| A11 | The depth blur is banded by depth: near soft and far sharp. | C2, K1, `frame.md` · Motion look |
+| A12 | The shutter tiers are set by the motion look; which tier each move takes is not owned yet, owed to the camera/post task at the open. | `frame.md` · Motion look, `stage2/C31`, `stage2/C33` |
+| A13 | The slot's move is a lift, then the leave counter-state at the node's end; the star dots fall with the content. | C9, C12 |
+| A14 | The measured reference row, the frames it rests on and our proposed path are the camera and evidence pages'; the lift-and-leave shape is kept, and the speeds, zoom and roll are the open's camera task to settle inside the grammar's band. | C14, K5, K11, `camera.md` · Slot 4, `evidence.md` · Slot 4 |
+| A15 | This slot takes no named roll; the reference's small lift roll is evidence only in the ledger; the one dive roll belongs to slot 5. | C9, K15, `frame.md` · Motion look, Roll |
+| A16 | The slot's camera row in the clock is null; the head parks on the kitten's left eye and re-aims between nodes. | C19, K17, `stage2/K5` |
+| A17 | The motive is a climb from the photograph through its own copies toward the bars. | C9, C19 |
+| A18 | The bed is the stage 2 temp track, running through this slot; no bed is written here. | `stage2/C14`, `stage1/C41` |
+| A19 | The events are the lines of the event map: an arrival accent and transient on the arrival; a decode transient and sparse accent on the decode, as this is one of the decode slots; a departure transient on the leave; the head's re-aim across the boundary a quiet dart. | `stage1/K11`, `STORYBOARD.md` · front matter `sound_map` |
+| A20 | Our pulse grid is the motion look's: the decode sits on the offbeat before the arrival, the arrival on the pulse. | `frame.md` · Motion look, `stage2/C11` |
+| A21 | The reference's own sync — its arrival, leave, title and device offsets — is evidence only, the ledger's reference-side sync. | `evidence.md` · Slot 4 |
+| A22 | There is no whoosh and no riser; every sound event is a line of the map. | `BRIEF.md` · Customizations, `stage1/K11` |
+
+### Slot 5 · AlphaGo · 2016
+
+| # | Clause | Decided |
+|---|---|---|
+| A23 | The board is the slot's wide solid: a warm tan board apart from the void, lit under the same one key. | C10, K6 |
+| A24 | Ours keeps the reference's warmth, not its gloss: the board is a matte solid in paper and dust warmed toward amber, the stones matte lit solids in the panel and core tokens the palette names; lit solids take no specular; the board's median brightness stands apart from the void, as a held constraint. | C23, K6, `frame.md` · Materials 1, Palette |
+| A25 | The ring is a thin white line on the board's plane, blooming from the chosen stone. | C23, K7 |
+| A26 | The background stays void with star particles; the only red is the beam's head. | `frame.md` · Palette, `BRIEF.md` |
+| A27 | The board's geometry, its extent and the stones' scale at the skim are the space page's. | C6, `space.md` · Slot 5 |
+| A28 | The change's grammar runs clear, clearEnd, decode, arrive, focusEnd. | `stage1/K8` |
+| A29 | The device stands in the world from the window's first frame; the board rises into it from below. | K13, C24, `stage2/C35` |
+| A30 | Inside the hold the stones are played one after another; one stone lands, and the ring blooms from it and spreads across the board plane; the board drops away at the departure. | C23, K7 |
+| A31 | The inside events — each stone, the ring's spread — are free of the grid, as the reference's own are. | C23, `reference/07_timeline/rhythm.md` § 5 |
+| A32 | The ring spreads on the constraint's timing. | K7, `effects.md` E15b |
+| A33 | The depth blur is banded by depth. | C2, `frame.md` · Motion look |
+| A34 | The shutter tiers are set by the motion look; which tier each move takes is owed to the camera/post task at the open. | `frame.md` · Motion look, `stage2/C31`, `stage2/C33` |
+| A35 | The rain leaves upward through the act's rise, leaning with the motion. | K9, `frame.md` · Motion look, Rain |
+| A36 | The slot's beats are the storyboard's: a drop, the board rising; a hold, then a slow push; a dive with the one roll the look names; a skim between the stones; a rise as the board drops away. | C10, C22 |
+| A37 | The measured reference row, the state boundaries and our proposed path are the camera and evidence pages'; the beats are kept, and the speed, zoom and roll of each are the open's camera task to settle inside the grammar's band. | C14, C22, K5, K11, `camera.md` · Slot 5, `evidence.md` · Slot 5 |
+| A38 | The dive's roll is the one dive roll the look permits this side of the film. | K15, `frame.md` · Motion look, Roll |
+| A39 | The slot's camera row in the clock is null; the head parks on a point of the device and re-aims between nodes. | C10, K17, `stage2/K5` |
+| A40 | The motive is a drop onto the board: the camera comes down to the stones' level so the board is a landscape and the stones are bodies, before it lifts away; the skim between stones is this film's only macro shot. | C10, C22 |
+| A41 | The bed again is the stage 2 temp track; no bed is written here. | `stage2/C14`, `stage1/C41` |
+| A42 | The events are the map's lines: an arrival accent and transient on the arrival; a departure transient on the leave; the boundary dart a quiet re-aim. Slot 5 carries no decode event: the figure does not resolve in this slot, so there is no decode transient and sparse accent. | `stage1/K11`, `STORYBOARD.md` · front matter `sound_map` |
+| A43 | The arrival lands on the pulse, on our pulse grid. | `frame.md` · Motion look, `stage2/C11` |
+| A44 | The reference's own sync — its arrival, leave, title and device offsets and its bass-fill thumps — is evidence only, the ledger's reference-side sync. | `evidence.md` · Slot 5 |
+| A45 | No whoosh, no riser; every event a line of the map. | `BRIEF.md` · Customizations, `stage1/K11` |
+
+A citation to `A<n>` is a citation to the `C` or `K` named on its row, not a second authority. The
+clauses are the page's citable form; they decide nothing, and the numbers — dimensions, magnitudes,
+frame counts, counts — stay in `space.md`, `camera.md`, `evidence.md` and the `C`/`K` that decide
+them.
 
 ## The stage
 
