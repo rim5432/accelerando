@@ -114,7 +114,7 @@ export function makeBeam(rig) {
       const at = head - TRAIL * (1 - k / SAMPLES);
       return rig.curve.pointAt(journeyAt(at).s);
     });
-    return { points, fade, live: since < 0 ? 1 : Math.max(0, 1 - since / BAND_REST) };
+    return { points, fade, live: since < 0 ? 1 : Math.max(0, 1 - since / BAND_REST), since };
   }
 
   // The comet's dust through a dash: a spark is born where the head is and stays there, as the
@@ -158,4 +158,3 @@ export function makeBeam(rig) {
 
   return { lightAt, noteLight, ownLight, burstAt, impactAt, trailAt, sparksAt };
 }
-

@@ -105,7 +105,11 @@ const GATHER_FRAGMENT = /* glsl */ `
     }
     float d = viewDistance(depth);
     // One-sided: only fragments in front of the focus plane are soft. d > focus stays sharp.
-    float coc = clamp((focus - d) / max(softDepth, 1.0e-3), 0.0, 1.0) * radius;
+    // The band's edge eases across the focus plane: the ramp runs through a smoothstep over the
+    // softDepth band, so the near band comes in gradually and no cut shows at the boundary; the
+    // far side still never softens (stage2/C131 · sys-16).
+    float cocU = clamp((focus - d) / max(softDepth, 1.0e-3), 0.0, 1.0);
+    float coc = cocU * cocU * (3.0 - 2.0 * cocU) * radius;
     // Gather RGB only. Alpha is kept from the center pixel: a depth blur has no business
     // averaging transparency, and premultiplied alpha over the gathered RGB would darken
     // edges that were never translucent.

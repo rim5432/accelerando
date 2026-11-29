@@ -8,11 +8,14 @@ import { OPEN, PALETTE, rgba } from "./tokens.js";
 // A band: depth range, density over its whole box, dot width and brightness. The far band barely
 // moves in a ride; the near one crosses the frame in a third of it. Densities are the sky's counts over
 // twenty units, so a hold's sky is what it was when the run grew eightfold (stage2/A4).
+// `pow` is the trail-share exponent: the far bands move little, so their short trails keep a softer
+// exponent and survive as short strokes instead of being cut to dots; the near bands keep the
+// square-root law (stage2/C131 · sys-28). Densities, sizes and seeded places hold.
 const BANDS = [
-  { depth: [250, 600], density: 0.0828, size: 2, alpha: 0.5 },
-  { depth: [35, 100], density: 0.206, size: 3, alpha: 0.66 },
-  { depth: [5, 14], density: 2.03, size: 4, alpha: 0.85 },
-  { depth: [0.6, 4.5], density: 1.28, size: 3.2, alpha: 0.8 }, // the nearest: a dash's long streaks
+  { depth: [250, 600], density: 0.0828, size: 2, alpha: 0.5, pow: 1 / 3 },
+  { depth: [35, 100], density: 0.206, size: 3, alpha: 0.66, pow: 1 / 3 },
+  { depth: [5, 14], density: 2.03, size: 4, alpha: 0.85, pow: 1 / 2 },
+  { depth: [0.6, 4.5], density: 1.28, size: 3.2, alpha: 0.8, pow: 1 / 2 }, // the nearest: a dash's long streaks
 ];
 const SHADES = [0.55, 0.8, 1]; // of a band's brightness, one to each star
 const LARGE = 1 / 7; // of a band's stars are large, at twice the width
@@ -259,7 +262,7 @@ export function drawSky(ctx, sky, t) {
   // magnification, so the light a frame carries is the same at every stand, in fewer, brighter stars.
   const fade = fadingOf(frameOf(t));
   const share = Math.min(1, sky.rig.moveAt(t).zoom ** 2) * fade.keep;
-  for (const { size, alpha, stars, depth } of sky.bands) {
+  for (const { size, alpha, stars, depth, pow } of sky.bands) {
     const { x0, y0, x1, y1 } = seen(depth[1]);
     for (let shade = 0; shade < SHADES.length; shade++)
       for (let large = 0; large < 2; large++) {
@@ -277,9 +280,9 @@ export function drawSky(ctx, sky, t) {
           if (!now(x, y, z, b).front) continue;
           const trail = was && was(x, y, z, a).front ? Math.hypot(b.x - a.x, b.y - a.y) : 0;
           // A trail is its dot's light along its length, so a frame of trails carries that many
-          // times a hold's: as trails lengthen the share of them falls with the square root of the
-          // stretch, and a dash is a few bright streaks on the void, not a white one (stage2/A2).
-          if (xyz[i + 3] * Math.sqrt(Math.max(1, trail / width)) >= share) continue;
+          // times a hold's: as trails lengthen the share of them falls with the stretch's share
+          // exponent, and a dash is a few bright streaks on the void, not a white one (stage2/A2).
+          if (xyz[i + 3] * Math.pow(Math.max(1, trail / width), pow) >= share) continue;
           if (trail >= width) rain.push(a.x, a.y, b.x, b.y);
           else {
             ctx.moveTo(b.x + width / 2, b.y);

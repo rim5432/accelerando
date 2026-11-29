@@ -435,4 +435,4 @@ and the board is matter; no other frame moved.
   hold's blur edge at `s02`, read to [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md); the
   seek test holds on each changed part.
 
-**Status.** Open — `C131`; the batch's bench is `E22`.
+**Status.** Done — L65 (`C131`, `R167`).

@@ -298,6 +298,11 @@
             object.quaternion.premultiply(rot);
           }
           rig.toView(camera, head.getWorldPosition(headWorld), materials.head.value);
+          // The pool reads the head's own light only inside the slice's two slots; outside them the
+          // fixed spill stands as it was, so no other slot's face moves (stage2/C131 · sys-01).
+          const standNode = nodeAtFrame(frameOf(t));
+          const inSlice = standNode && (standNode.id === "s02" || standNode.id === "s03");
+          materials.headLight.value = inSlice ? Math.min(Math.max(beam.lightAt(t), 0), 1) : 1;
         }
 
         // The shutter's targets take the scene once, and its averaging pass runs once, before the
@@ -336,4 +341,3 @@
     </template>
   </body>
 </html>
-

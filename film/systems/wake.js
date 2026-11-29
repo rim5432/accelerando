@@ -28,6 +28,8 @@ const TAIL_BEND = 1.3; // the taper's shape: the tail thins faster than it runs
 const EYE = 0.45; // of the inverse depth the width answers to: 1 is a world of true thickness, 0 a picture's
 const HEAD_CORE = 0.8; // of the ribbon's length where the head's white has taken the band
 const WAKE_LIGHT = 0.45; // how much of the ribbon's light stands once the head has struck (the line)
+const WAKE = 55; // frames the trail takes to cool once the head stops (mirrors beam.js · WAKE)
+const RING_HOLD = 6; // frames the head-side rings hold past the tail's cool-out: the stretch cools end to end, not as one dimming pass (stage2/C131 · sys-09)
 const WIDEST = 7; // px, the ribbon's half-width at its widest: a burst's tight stand must not draw a stick
 
 export function makeWake(THREE, rig, beam, camera) {
@@ -139,7 +141,7 @@ export function makeWake(THREE, rig, beam, camera) {
     if (!group.visible) return;
     ribbon.visible = Boolean(trail);
     if (trail) {
-      const { points, fade, live } = trail;
+      const { points, fade, live, since } = trail;
       const last = points.length - 1;
       // The band is the motion and the line the wake (C107): while the dash lasts the band burns at
       // its own light, and once the head has struck only the line's faint light stands and cools.
@@ -166,8 +168,14 @@ export function makeWake(THREE, rig, beam, camera) {
           positions[v + 2] = at.z + left.z * half * (side ? -1 : 1);
         }
         // The tail leaves in nothing; the head burns core; a light that stopped would read as a stick.
-        tint.copy(shades[0]).lerp(shades[1], Math.min(1, Math.max(0, (u - (1 - HEAD_CORE)) / HEAD_CORE)));
-        const glow = light * (0.3 + 0.7 * Math.pow(u, 1.2));
+        tint
+          .copy(shades[0])
+          .lerp(shades[1], Math.min(1, Math.max(0, (u - (1 - HEAD_CORE)) / HEAD_CORE)));
+        // The tail lets go first: the head-side rings hold a short band past it, so the stretch
+        // loses its heat end to end rather than as one scalar dimming (sys-09). WAKE mirrors beam.js.
+        const ringAge = Math.max(0, since + RING_HOLD * (1 - u));
+        const ringFade = Math.max(0, 1 - ringAge / WAKE);
+        const glow = light * ringFade * (0.3 + 0.7 * Math.pow(u, 1.2));
         for (let side = 0; side < 2; side++) {
           const v = (k * 2 + side) * 3;
           colours[v] = tint.r;
@@ -211,4 +219,3 @@ export function makeWake(THREE, rig, beam, camera) {
 
   return { object: group, update };
 }
-

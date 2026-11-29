@@ -10,6 +10,10 @@ const SPILL_PX = 40;
 
 export function makeMaterials(THREE) {
   const head = { value: new THREE.Vector3() };
+  // The head's own light beside its place: the spill's near term scales with it, capped at the
+  // level the fixed term already holds (stage2/C131 · sys-01). Default 1 keeps the fixed spill
+  // where the slice's two slots do not gate it.
+  const headLight = { value: 1 };
   const solids = new Map();
   // A solid's albedo is a palette token, or a colour mixed from tokens where a design page names the mix.
   // A solid may also name how much of the key it *catches*: `gloss` is a tight lobe of the key's own
@@ -24,6 +28,7 @@ export function makeMaterials(THREE) {
         new THREE.ShaderMaterial({
           uniforms: {
             head,
+            headLight,
             albedo: { value: new THREE.Color(typeof tone === "string" ? PALETTE[tone] : tone) },
             ember: { value: new THREE.Color(PALETTE.ember) },
             gloss: { value: gloss },
@@ -40,6 +45,7 @@ export function makeMaterials(THREE) {
             }`,
           fragmentShader: `
             uniform vec3 head;
+            uniform float headLight;
             uniform vec3 albedo;
             uniform vec3 ember;
             uniform float gloss;
@@ -53,6 +59,13 @@ export function makeMaterials(THREE) {
               // 40 px of the frame's height, at this fragment's depth: 2 · tan(19°) of it is in view.
               float radius = ${SPILL_PX}.0 / 1920.0 * 0.6886 * -vView.z;
               float near = 1.0 - smoothstep(0.0, radius, distance(vView, head));
+              // The pool reads the head's own light, not a fixed ember wash (sys-01); capped at the
+              // fixed term's level, so a full-light pool is what the old spill held.
+              float pool = near * clamp(headLight, 0.0, 1.0);
+              // Before the additive ember, the pooled fragment takes one warm step in its own albedo:
+              // the red lifts and the blue drops a little, green holds — a surface lit by the head,
+              // not red paint laid over it (sys-14). Darker-leaning, no bright wash.
+              vec3 warmed = albedo * vec3(1.0 + 0.12 * pool, 1.0, 1.0 - 0.10 * pool);
               // The key's own light, caught in a tight lobe where the half-angle between it and the eye
               // stands off the surface — the highlight of a thing with a finish — over a broad sheen of
               // the same light, which is what a turned body shows across its round.
@@ -60,7 +73,7 @@ export function makeMaterials(THREE) {
               float lobe = gloss * (0.35 * pow(caught, 6.0) + 0.65 * pow(caught, 34.0));
               // And the grazing light along the edge, the surface turning away: a body reads as one.
               float edge = rim * pow(1.0 - max(dot(n, eye), 0.0), 3.0);
-              gl_FragColor = vec4(albedo * tone + ember * near + vec3(lobe) + albedo * edge, 1.0);
+              gl_FragColor = vec4(warmed * tone + ember * pool + vec3(lobe) + warmed * edge, 1.0);
               #include <colorspace_fragment>
             }`,
         }),
@@ -70,6 +83,5 @@ export function makeMaterials(THREE) {
   };
   const line = (opacity = 1) =>
     new THREE.LineBasicMaterial({ color: PALETTE.wire, transparent: opacity < 1, opacity });
-  return { solid, line, head };
+  return { solid, line, head, headLight };
 }
-
