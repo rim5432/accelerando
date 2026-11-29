@@ -14,6 +14,12 @@ order (`K2`). The five windows are built and read on drafts; the gate is not rec
 the act at speed is in the [`log.md`](../runtime/log.md), and the six exits [`scaffold.md`](scaffold.md)
 names still stand, paid by this stage. It compresses T1–T6.
 
+**P2 · The exits, taken** (S4b) — opened 2026-11-29, in progress. **State: open — building.**
+Opened on the person's word of 2026-11-29, which named the scaffolding cleanup as what is left —
+「现在的就是脚手架清理，E 是不到位的」([`choices.md`](choices.md) · C52) — and under the workspace
+rule `stage3/C33`. The eight probes still run on a copy of the film's rig, five headers still
+retell their slots, and the bench and the code still stand on the main tree. It compresses T7.
+
 ## The line
 
 The `Plan` column is the admission, by the plan's own numbers — named, never restated; a period
@@ -32,15 +38,17 @@ the `R` that argues the status, its *Answers* naming the row;
 | Slot 8 · ChatGPT | **P1** | T4 | The panel in the station band, the question typed across the hold, a frontal hold with the settled push and a drop out the bottom | The film-side mount, the HUD copy, the beam and the sound — debts with named payers (`C19`, `C20`) | [`choices.md`](choices.md) · C12; [`../runtime/log.md`](../runtime/log.md) · L4, L6 | R38 |
 | Slot 9 · Aurora | **P1** | T5 | The ring of racks around an unresolved dust core, seen from inside, the wall the only moving surface, the racks streaming outward as the inferred treadmill | A far side, a core resolved; the near-rank density and the audio — debts with payers | [`choices.md`](choices.md) · C13; [`../runtime/log.md`](../runtime/log.md) · L5 | R38 |
 | Slot 10 · AlphaFold | **P1** | T6 | The chain along a function of time — unfolded zigzag to folded bundle, one material and one line weight — the fold the device's own, the drop its leave | The bundle's density and the mid-fold's width — polish debts, `work/stage4/s10` · D2, D6 | [`choices.md`](choices.md) · C14; [`../runtime/log.md`](../runtime/log.md) · L7, L10 | R38 |
+| The exits — the eight probes' copies, the five headers, the bench | **P2** | T7 | The eight probes as their own projects — `index.html`, `probe.json`, no `film/` subtree, no byte-identical module (`stage1/C84`) — and the five headers cut to citations of `A6`–`A34` (`stage1/C89`); the bench on `work/stage4/` and the code in `stages/stage4/films/wt1` (`stage3/C33`) | A probe left on a copy of the film; a header retelling a setting a page carries; a stage folder carrying bench | [`scaffold.md`](scaffold.md) · E1–E7; [`../runtime/log.md`](../runtime/log.md) · L33; [`../../stage1/design/choices.md`](../../stage1/design/choices.md) · C84, C86, C89; [`../../stage3/design/choices.md`](../../stage3/design/choices.md) · C33 | R71 |
 | The act's gate | **P1** | — | The act from its entry to its exit, played at speed against the temp track, and the person's read of it | The gate read as passed while a slot's delivery or an `E` row is open | [`plan.md`](plan.md) · *Done means*; [`scaffold.md`](scaffold.md) | R38 |
 | The film's files, and the batch that mounts them | **P1** | — | — | Not this stage's: the mount takes the film's own files for its length and hands them back with rows of its own (`C30`); the beam, the effects, the sound events, the copy and dates wait for it | [`choices.md`](choices.md) · C19, C20, C30 | R50 |
 
 ## Standing
 
-Judged at P1: eight rows — six on the plan's tasks, one the gate, one out — and six tasks, each done
-in the plan's own status: `T1` (`L1`), `T2` (`L2`, `L9`), `T3` (`L27`), `T4` (`L4`, `L6`), `T5`
-(`L5`), `T6` (`L7`, `L10`). Nothing here is closed: the gate is not recorded, the exits stand, and a
-new scope is a period row, not a task.
+Judged today: nine rows — seven on the plan's tasks, one the gate, one out — and seven tasks:
+`T1`–`T6` done in the plan's own status (`T1` `L1`; `T2` `L2`, `L9`; `T3` `L27`; `T4` `L4`, `L6`;
+`T5` `L5`; `T6` `L7`, `L10`), and `T7` open, its three lines cut and none with a log row. Nothing
+here is closed: the gate is not recorded, the exits stand in `P2`, and a new scope is a period row,
+not a task.
 
 Its weight is the act's own five slots and nothing else: this stage writes `stages/stage4/` and new
 devices under `film/devices/`, and writes no file stage 3 holds (`stage3/C18`). The direction is
@@ -51,11 +59,11 @@ none is deleted.
 
 ## Focus
 
-- One period, and its claim is the plan's own: `T1`–`T6`, no task invented and none claimed twice
-  (`stage1/C83`). The plan stays open as the entry (`stage1/C82`). The sheet is `C49`'s.
+- Two periods, each claim the plan's own: `P1` `T1`–`T6` and `P2` `T7`, no task invented and none
+  claimed twice (`stage1/C83`). The plan stays open as the entry (`stage1/C82`). The sheet is `C49`'s.
 - What is not on this line is named in its last row: the film's files are the mount's (`C30`), and
   the beam, the effects, the sound events, the copy and dates wait for it (`C19`, `C20`).
-- The exits are the sheet's, not the line's: `scaffold.md` · `E1`–`E6` stand, and their payer is
-  this stage (`C48`).
+- The exits are the line's last task now: the six standing rows name `T7`, whose period is `P2`
+  (`C52`); the sheet and its standard stay stage 1's (`C48`).
 - The record system is not on this line: it changes by a `system` row in whatever stage is open, and
   the periods, the line and its reasons are stage 1's (`stage1/C81`–`C83`), applied here.

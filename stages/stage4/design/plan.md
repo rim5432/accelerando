@@ -7,7 +7,8 @@
 > `stages/stage4/` and new device modules under `film/devices/`, renders its five slots from its
 > own probes, and writes no file stage 3 holds. Its tasks are now cut to lines (below): the head
 > probe (`T1`) before the batch (`K1`), then slots 6–10, each a probe with its own rig copy
-> (`stage0/C28`). The copy, the beam, the effects, the sound events, the seams between windows
+> (`stage0/C28`). The exits those copies leave are the stage's last task, `T7`, after the slots and
+before the gate ([`choices.md`](choices.md) · C52). The copy, the beam, the effects, the sound events, the seams between windows
 > and the mounts into `film/` are not in this pass; each thing left undone is a row of
 > [`choices.md`](choices.md) naming the stage that pays it.
 
@@ -51,7 +52,7 @@ table; no line below restates a value the page owns (`constraints.md` · K19).
 | [`space.md`](space.md) | The five stations: family, geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the geometry affords | T1.1, T1.2; the per-slot set tasks cut at the open (`C5`) | C7; K12, K16 |
 | [`camera.md`](camera.md) | Each slot's shot list and path states, speed, zoom, roll, focus, motion blur, anchors, transition out, and why the set entails the move; the five *The path curve* blocks | T1.1, T1.2; the per-slot camera tasks cut at the open (`C5`) | C8, C16; K13, K14, K16, K17, K18 |
 | [`evidence.md`](evidence.md) | The five ledger rows: arrival, hold, departure, still, set observed, measured row, RE source, our side, difference, status | T1.1, T1.4 | C9; K17 |
-| [`aesthetic.md`](aesthetic.md) | The expression each slot reads as — imagery, materials, animation language, camera motive, sound, curve, the check — and its numbered `A` clauses, the page's citable form | T1.1, T1.2 | C6, C51; K11 |
+| [`aesthetic.md`](aesthetic.md) | The expression each slot reads as — imagery, materials, animation language, camera motive, sound, curve, the check — and its numbered `A` clauses, the page's citable form | T1.1, T1.2; T7.2 (the citations) | C6, C51; K11 |
 
 ## Done means
 
@@ -73,7 +74,7 @@ table; no line below restates a value the page owns (`constraints.md` · K19).
 - Each of the act's own rows — `K5` to `K8`, `K12` to `K17`, `K19`, `K20` — is answered in the film or in `choices.md`.
 - `npm run check` is clean.
 - Every `E` row of [`scaffold.md`](scaffold.md) says its state, and a `standing` row names the
-  stage that pays its exit.
+  stage that pays its exit and the line that takes it; no row stands when the gate is read.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
 - The person has watched the act.
 
@@ -82,6 +83,9 @@ table; no line below restates a value the page owns (`constraints.md` · K19).
 0. **The head probe.** The hardest move of the act, before the first batch (`K1`).
 1. **By batch, in time order. In a batch, by node. In a node, by layer** (`K2`). A node is joined
    to the one before it as it arrives.
+2. **The exits.** After the last window is read: the eight probes become their own projects and the
+   five headers their citations (`T7.1`, `T7.2`), the bench and the code where `stage3/C33` says
+   (`T7.3`); then the gate.
 
 ## Staging and camera
 
@@ -280,6 +284,29 @@ in the middle band, folds once without a knot or a late expansion, holds as a bu
 70.6 %H with its free ends lower-left, and leaves as its own drop — the camera frozen at the block,
 0 px/s. The bundle's density and the mid-fold's width dip are polish-pass debts (`work/stage4/s10`
 · D2, D6).
+
+### T7 · The exits, taken — the probes' own projects, and the headers' citations
+
+- **T7.1** The probes as projects. Each of the eight folders under `stages/stage4/probes/` becomes
+  its own project — `index.html`, `probe.json`, the third-party `assets/lib` — and its `film/`
+  subtree goes; no module is byte-identical to the film's, and the probe opens without the film's
+  tree ([`choices.md`](choices.md) · C52; `stage1/C84`). **Comes to:** the sweep of
+  [`scaffold.md`](scaffold.md) reads 0, each probe carries a `probe.json`, and each of the six
+  standing rows' checks passes.
+- **T7.2** The headers as citations. `film/devices/transformer.js`, `column.js`, `panel.js`,
+  `racks.js`, `chain.js`: each header shrinks to a citation of the clause that carries its slot's
+  setting — `A6`–`A12`, `A13`–`A18`, `A19`–`A25`, `A26`–`A30`, `A31`–`A34`
+  ([`aesthetic.md`](aesthetic.md); `stage1/C89`), never a pointer to `space.md` or `camera.md`.
+  **Comes to:** the five sentences the rows' checks read are gone, and each header names its range.
+- **T7.3** The bench and the worktree. The bench the stage keeps off the film goes to
+  `work/stage4/`, and the stage's code is worked in `stages/stage4/films/wt1` (`stage3/C33`): no
+  `film/` edit stands on the main tree, and no stage folder carries bench. **Comes to:**
+  `python tools/wt.py doctor` lists stage 4 with its `films/wt1`; `python tools/stage_check.py` · `W`
+  finds nothing in `stages/stage4/`; `git status` shows no `film/` edit by this stage.
+
+**Status.** Open — not started. None of the three lines has a row in
+[`../runtime/log.md`](../runtime/log.md). The six exits stand, `T7.1` and `T7.2` are their lines and
+`T7.3` the workspace rule's.
 
 ## The act's nodes
 
