@@ -426,9 +426,9 @@ export function makeAlphaGo(THREE, materials) {
     const rgba = (a) => `rgba(${(v >> 16) & 255}, ${(v >> 8) & 255}, ${v & 255}, ${a})`;
     const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
     grad.addColorStop(0, rgba(0));
-    grad.addColorStop(0.66, rgba(0));
-    grad.addColorStop(0.75, rgba(1));
-    grad.addColorStop(0.87, rgba(0.22));
+    grad.addColorStop(0.6, rgba(0));
+    grad.addColorStop(0.74, rgba(1));
+    grad.addColorStop(0.88, rgba(0.3));
     grad.addColorStop(1, rgba(0));
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
@@ -815,10 +815,10 @@ export function makeAlphaGo(THREE, materials) {
     // it, and killed over its last three frames (C50).
     ember.visible = f >= KEY_FALL[0][0] && f < RING_OPEN;
     if (ember.visible) {
-      const wide = STONE_R * keySize(f) * 2.15;
+      const wide = STONE_R * keySize(f) * 2.8;
       ember.position.copy(keyStone.position);
       ember.scale.set(px(wide), px(wide), 1);
-      ember.material.opacity = (0.55 + 0.3 * pulse) * clamp01((RING_OPEN - f) / 3);
+      ember.material.opacity = (0.62 + 0.3 * pulse) * clamp01((RING_OPEN - f) / 3);
     }
     for (let i = 0; i < seatSpots.length; i++) {
       const spot = seatSpots[i];
