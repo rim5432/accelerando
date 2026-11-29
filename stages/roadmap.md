@@ -219,10 +219,15 @@ what is convenient at the moment.
 the exit ledger (`C117`). It carries, one `E<n>` to one `T<n>`, what of that task's process is
 scaffolding, the step in the plan that removes it, the `C` row that judges it, the `R` row that
 explains it, and its state — `retired`, `none`, or `standing` with the stage that pays its exit.
-It decides nothing and binds nothing; it is read from the plan header and with the plan at the
-gate, and `tools/stage_check.py` reads its completeness where a stage carries one. It is not one of
-the five, and a stage that does not carry one owes only what the older rule said: it clears its own
-`work/stage<N>/`.
+The row is written with the plan: a task has its `E` row from the day it is cut into the plan,
+`standing` with what it will build and the step and the stage that pay, or `none`; its state is
+set, with its check run, in the change that takes each exit. A `standing` row's *Exits at* names
+the payer's line, written `stage<N>/T<n>`, where the payer's plan carries it. It decides nothing
+and binds nothing; it is read from the plan header and with the plan at the gate, and
+`tools/stage_check.py` reads its completeness where a stage carries one. A stage that is open today
+writes the rows of its finished tasks once, from its log and its tree, and the rows of its tasks to
+come before their first line is worked. It is not one of the five, and a stage that does not carry
+one owes only what the older rule said: it clears its own `work/stage<N>/`.
 
 Five design pages are carried beside these, and are not records.
 
@@ -438,10 +443,13 @@ still open is its draft until that stage confirms it at its close.
    those stages handed on; confirm, change or drop each row of its `choices.md`; confirm its rows
    in force — those handed on, cited as `stage0/K3`, and its own — and add any row it needs before
    it builds, each with its row in `rationale.md`. Take up every debt whose payer this stage is:
-   the plan carries a line for each, naming the row that opened it. Its snapshot script is the
-   stage before's, copied unchanged into its `snapshots/`: it finds its stage from its own place.
+   the plan carries a line for each, naming the row that opened it; and, where a stage before
+   carries a `scaffold.md`, every `standing` `E` row whose payer this stage is. Its snapshot script
+   is the stage before's, copied unchanged into its `snapshots/`: it finds its stage from its own
+   place.
 2. **Work.** One line at a time. A line is finished when its frames have been looked at, `npm run
-   check` is clean if code changed, and its result is a row in `log.md`. A measurement is not shown
+   check` is clean if code changed, its result is a row in `log.md`, and — where the stage carries
+   a `design/scaffold.md` — its `E` row is set. A measurement is not shown
    to the person as a question: the tools carry the numbers, and a review shows a composed
    stretch's expression ([`AGENTS.md`](../AGENTS.md) · *What the person is shown*). Before a
    system or a
@@ -452,7 +460,8 @@ still open is its draft until that stage confirms it at its close.
    built, when and under which constraints; the guide says how. Every rebuild task is read first
    through [`rebuild-stage.md`](../agents/guides/rebuild-stage.md): how one task sits in a stage.
 3. **Close.** When *done* means holds — the gate, as *How a stage is evaluated* says — write the
-   *hands on* rows with their rationale, see that every debt names the stage that pays it. Closing
+   *hands on* rows with their rationale, see that every debt names the stage that pays it, and that
+   every `E` row is `retired`, `none`, or `standing` with its payer, its check run. Closing
    gates nothing: the stage after this one opens when its own work starts, under the paragraph
    above. The package is the record; no separate sign-off is required.
 

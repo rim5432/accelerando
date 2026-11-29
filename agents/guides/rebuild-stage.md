@@ -22,7 +22,8 @@
 - **Records, design pages and a policy sheet are three kinds of writing.** The records are
   `plan.md`, `constraints.md`, `choices.md`, `rationale.md` and `runtime/log.md`; the design pages
   are `space.md`, `camera.md`, `evidence.md`, `aesthetic.md` and `content.md`; `design/policy.md`
-  is the period's macro line, not a page and not a constraint. A page reads and decides nothing: a
+  is the period's macro line, not a page and not a constraint; and, where the stage carries one,
+  `design/scaffold.md` is the exit ledger, one `E` row to a task. A page reads and decides nothing: a
   decision it names is a row of `choices.md`, a thing it needs true is a row of `constraints.md`,
   and a reason is a row of `rationale.md`. Cite a page where its reading is needed: `choices.md`
   for the decision that admitted it, `rationale.md` for the depth behind a choice, by link. A `K`
@@ -116,7 +117,8 @@ One line at a time, in the plan's order or the ask's.
    in stage 0), and a direct seek against playback.
 3. **Log the result.** A row in `runtime/log.md`: the line's ID, what ran, what it produced —
    numbers, paths, a verdict. Written after the run, never before. Keep the task's `Status` line
-   in `plan.md` current — `Done — L<n>`, or `Open`. The snapshot script ends by
+   in `plan.md` current — `Done — L<n>`, or `Open` — and, where the stage carries a
+   `design/scaffold.md`, the task's `E` row set at the exit. The snapshot script ends by
    printing the row it owes, with its Result left to fill in, and `python tools/stage_check.py`
    reports a sheet under `runtime/` that no row names.
 4. **Record what was decided.** A choice made on the way is a row in `design/choices.md`, with its
@@ -125,7 +127,8 @@ One line at a time, in the plan's order or the ask's.
    stands; record a row of kind *change* in `choices.md`, naming it; explain it in `rationale.md`;
    keep the result that showed it in the log.
 6. **If something is left for later, name who pays.** A row of kind *debt* in `choices.md`: what,
-   why now, and the stage that pays it.
+   why now, and the stage that pays it; and, where the stage carries a `design/scaffold.md`, the
+   task's `E` row `standing`, naming the stage and its line.
 7. **Check the records.** `python tools/stage_check.py` on the pending change, before it is
    committed.
 
@@ -205,7 +208,7 @@ next agent can find why it looks that way.
 - **Beside what the line must come to** — its line in the plan, and the check of each constraint
   it is under.
 - **The code** — `npm run check`, clean.
-- **The records** — `python tools/stage_check.py`, clean.
+- **The records** — `python tools/stage_check.py`, clean, and each `E` row's own check run.
 - **The pages against their owners** — `python tools/measure_scan.py <stage>` lists every line of
   the stage's `design/plan.md` and `design/aesthetic.md` that carries a number with a unit. Read
   each line: a set dimension moves to `space.md`, a camera magnitude to `camera.md`; a number that

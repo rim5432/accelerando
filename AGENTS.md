@@ -44,7 +44,8 @@ from them is a decision, and is written down as one.
 [`stages/roadmap.md`](stages/roadmap.md) gives the order. A plan stays open; its policy sheet says
 which scope is in, sealed, frozen or out, and the stage with an open scope is the one in progress.
 Its `plan.md` says what it builds, its `runtime/log.md` what is done; where it carries one,
-`design/scaffold.md` says what each task's process must leave, and the step that removes it. Where
+`design/scaffold.md` says what each task's process must leave — the row written with the task, from
+the day it is cut into the plan — and the step that removes it. Where
 a stage carries no policy sheet, its plan's *Open* / *Not open* line is the only state it has. The
 root composition is at the target format; what it mounts is what exists.
 

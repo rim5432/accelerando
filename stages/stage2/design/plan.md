@@ -47,7 +47,7 @@ the curve, the red head, the devices at their stations),
 [`film/layers/hud.html`](../../../film/layers/hud.html) — the HUD above the gate, since the date
 crosses the black (`C16`) — and carries the temp track. A composition is a mount and a draw loop;
 its system is a module under [`film/systems/`](../../../film/systems/), and a device is a module
-under `film/devices/` — two stand-ins from T4.1 (`C26`); the devices that perform are T12's. Every layer reads one table,
+under `film/devices/` — the two devices T12 built on T4.1's stand-ins, `C26` paid. Every layer reads one table,
 [`film/timing.js`](../../../film/timing.js), which no hand writes
 ([`tools/clock/generate.py`](../../../tools/clock/generate.py) does). The probes of the hardest
 move stand under [`probes/`](../probes/) and are not mounted. This stage's folder holds the record
