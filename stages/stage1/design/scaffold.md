@@ -42,26 +42,28 @@ row in the stage that owns the file. This stage writes no code (`K6`).
 ### The comment exits
 
 The entries under `E12`, one line to a file. *What leaves* is the narration — the sentence that still
-reads in a stage page; the local why, a unit, an order or a pitfall stays. A payer is the stage that
-owns the file; its line is named when that stage opens the pass.
+reads in a stage page; the local why, a unit, an order or a pitfall stays. *Goes to* is the page and
+section that already carries the sentence: if it has no such entry, the row is a debt to write it
+before the comment leaves. A payer is the stage that owns the file; its line is named when that stage
+opens the pass.
 
-| # | File | What leaves | Payer | State |
-|---|---|---|---|---|
-| 1 | `film/devices/perceptron.js` | The device story in the header — the rings, the magazine, the strike | `stage2/T15.3` | retired |
-| 2 | `film/systems/camera.js` | The arrival story — the two legs, the recoil, the attend | `stage2/T15.3` | retired |
-| 3 | `film/systems/journey.js` | The window/dash story in the header | `stage2/T15.3` | retired |
-| 4 | `film/notes.js` | The paragraph under each note | `stage2/T15.3` | retired |
-| 5 | `film/layers/world.html` | The mount and curve-window stories | `stage2/T15.3` | retired |
-| 6 | `film/systems/change.js` | The opening change story; keep the `STEPS` units and the no-change fallback | stage 2, next comment pass | standing |
-| 7 | `film/systems/curve.js` | The two-paragraph shape/run story; keep the eight-units-a-year and the station-leg reason | stage 2, next comment pass | standing |
-| 8 | `film/systems/beam.js` | The beam and trail story; keep `YAW`, `WAKE`, `BAND_REST` and their reasons | stage 2, next comment pass | standing |
-| 9 | `film/systems/hud.js` | The three-field reel story; keep `RING` and the note-beat reason | stage 2, next comment pass | standing |
-| 10 | `film/systems/void.js` | The sky and star story; keep the band densities and the camera-speed trail | stage 2, next comment pass | standing |
-| 11 | `film/devices/deepblue.js` | The game and position story in the header; keep the board frame, the three moves and the score | stage 2, next comment pass | standing |
-| 12 | `film/systems/depth.js` | The depth-model essay; keep the one-sided model, the seek contract and the injected `THREE` | stage 3, its gate | standing |
-| 13 | `film/devices/voxel-world.js` | The island story in the header; keep its frame and seeded places | stage 5, its gate | standing |
-| 14 | `film/devices/transformer.js` | The architecture story in the header; keep the block and attention invariants | stage 4, its gate | standing |
-| 15 | `film/devices/alphago.js` | The game story in the header; keep the board and stone invariants | stage 3, its gate | standing |
+| # | File | What leaves | Goes to | Payer | State |
+|---|---|---|---|---|---|
+| 1 | `film/devices/perceptron.js` | The device story in the header — the rings, the magazine, the strike | `stage2/aesthetic.md` · Slot 2 · The look, The expression | `stage2/T15.3` | retired |
+| 2 | `film/systems/camera.js` | The arrival story — the two legs, the recoil, the attend | `stage2/camera.md` · Slot 2, Slot 3 | `stage2/T15.3` | retired |
+| 3 | `film/systems/journey.js` | The window/dash story in the header | `stage2/camera.md` · Slot 2, Slot 3; `stage2/aesthetic.md` · The stage | `stage2/T15.3` | retired |
+| 4 | `film/notes.js` | The paragraph under each note | `stage2/aesthetic.md` · Slot 2 · The look (**“Got it.”**), Slot 3 · The look (**“AI wins.”**) | `stage2/T15.3` | retired |
+| 5 | `film/layers/world.html` | The mount and curve-window stories | `stage2/space.md` · Slot 2, Slot 3; `stage2/aesthetic.md` · The stage, The curve | `stage2/T15.3` | retired |
+| 6 | `film/systems/change.js` | The opening change story; keep the `STEPS` units and the no-change fallback | `stage2/aesthetic.md` · The stage | stage 2, next comment pass | standing |
+| 7 | `film/systems/curve.js` | The two-paragraph shape/run story; keep the eight-units-a-year and the station-leg reason | `stage2/aesthetic.md` · The curve | stage 2, next comment pass | standing |
+| 8 | `film/systems/beam.js` | The beam and trail story; keep `YAW`, `WAKE`, `BAND_REST` and their reasons | `stage2/aesthetic.md` · The stage | stage 2, next comment pass | standing |
+| 9 | `film/systems/hud.js` | The three-field reel story; keep `RING` and the note-beat reason | `stage2/aesthetic.md` · The stage, Slot 2, Slot 3 | stage 2, next comment pass | standing |
+| 10 | `film/systems/void.js` | The sky and star story; keep the band densities and the camera-speed trail | `stage2/aesthetic.md` · The stage | stage 2, next comment pass | standing |
+| 11 | `film/devices/deepblue.js` | The game and position story in the header; keep the board frame, the three moves and the score | `stage2/aesthetic.md` · Slot 3 · The look, The expression | stage 2, next comment pass | standing |
+| 12 | `film/systems/depth.js` | The depth-model essay; keep the one-sided model, the seek contract and the injected `THREE` | `stage3/aesthetic.md` · Slot 4 · The look; Slot 5 · The look | stage 3, its gate | standing |
+| 13 | `film/devices/voxel-world.js` | The island story in the header; keep its frame and seeded places | `stage5/aesthetic.md` · The stage; Slot 15 · One Prompt | stage 5, its gate | standing |
+| 14 | `film/devices/transformer.js` | The architecture story in the header; keep the block and attention invariants | `stage4/aesthetic.md` · Slot 6 · Transformer | stage 4, its gate | standing |
+| 15 | `film/devices/alphago.js` | The game story in the header; keep the board and stone invariants | `stage3/aesthetic.md` · Slot 5 · AlphaGo | stage 3, its gate | standing |
 
 ## Standing
 
