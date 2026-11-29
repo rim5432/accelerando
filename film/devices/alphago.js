@@ -287,7 +287,11 @@ export function makeAlphaGo(THREE, materials) {
         uniform float gain;
         varying vec2 vBoard;
         void main() {
-          float a = gain * (1.0 - smoothstep(width - edge, width + edge, abs(length(vBoard) - radius)));
+          float d = length(vBoard) - radius; // signed: <0 inside the ring, >0 outside
+          // Inner edge a step on the band's inner radius, fwidth AA; the outer edge keeps its falloff (C23 · 4; K7).
+          float inner = clamp((width + d) / fwidth(d) + 0.5, 0.0, 1.0);
+          float outer = 1.0 - smoothstep(width - edge, width + edge, d);
+          float a = gain * inner * outer;
           gl_FragColor = vec4(tone, a);
           #include <colorspace_fragment>
         }`,

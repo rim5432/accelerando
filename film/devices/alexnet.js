@@ -261,6 +261,15 @@ export function makeAlexNet(THREE) {
     m4.compose(at, quat, scale.set(px(thick), len, px(thick)));
     mesh.setMatrixAt(k, m4);
   };
+  // A strut drafted to `r` of its baked pose: the baked basis scaled about its own anchor, the
+  // anchor held. At r = 1 the written matrix is the baked one element for element.
+  const revealStrut = (arr, baked, k, r) => {
+    const o = k * 16;
+    for (const e of [0, 1, 2, 4, 5, 6, 8, 9, 10]) arr[o + e] = baked[o + e] * r;
+    arr[o + 12] = baked[o + 12];
+    arr[o + 13] = baked[o + 13];
+    arr[o + 14] = baked[o + 14];
+  };
   // Every dot of a print as a pill: a dot wide, as tall as its streak, kept inside the face.
   const streaked = (sheet, half, face) => {
     for (let m = 0; m < sheet.count; m++) {
@@ -315,6 +324,8 @@ export function makeAlexNet(THREE) {
         point(t * lw + back * right, lh + back * up, -back * deep),
       );
     }
+    frame.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    const baked = frame.instanceMatrix.array.slice();
     group.add(frame);
     // The glass: a pane of the panel's tone just behind the front slice. What stands behind an echo
     // — the stars, the echoes below it — is seen through it dimmed, so its print is not one more
@@ -332,7 +343,7 @@ export function makeAlexNet(THREE) {
     group.add(strands);
     const sheet = printOf(echo.cols, echo.rows, echo.w, echo.h, 0.85);
     Object.assign(sheet, dots(sheet, group, 0.66));
-    return { link: echo, group, frame, glass, strands, sheet };
+    return { link: echo, group, frame, baked, glass, strands, sheet };
   });
 
   // The class layer: one outlined plane, its two rows of dots, three bars in three gray steps and
@@ -456,7 +467,7 @@ export function makeAlexNet(THREE) {
     streaked(shot, (shot.dot + smear) / 2, PAPER.h);
 
     const states = stackAt(since);
-    links.forEach(({ link, group, frame, glass, strands, sheet }, k) => {
+    links.forEach(({ link, group, frame, baked, glass, strands, sheet }, k) => {
       const state = states[k];
       const { gone, rising } = leaveAt(since, k);
       group.position.y = px(top + state.top - link.h / 2 + gone);
@@ -472,8 +483,27 @@ export function makeAlexNet(THREE) {
       // A deck in flight is its lines' light along their length: it thins as the leave gathers speed.
       const thin = link.h / (link.h + TRAIL * rising);
       frame.material.opacity = 0.3 * thin;
-      glass.material.opacity = 0.45 * born * thin;
-      strands.material.opacity = 0.6 * thin;
+      // The deck drafts out slice by slice over the echo's own rise: slice i's four struts come up
+      // one a frame, the laces with the back slice, and the pane and the strands hang on last. Each
+      // term is a function of frames since birth alone, off the baked pose (C19.3); nothing carries
+      // between frames, and by the rise's end every matrix is the baked one again.
+      const t = since - link.birth;
+      if (t >= 0) {
+        const arr = frame.instanceMatrix.array;
+        let live = false;
+        for (let i = 0; i < SLICES; i++) {
+          const r = within((t - i) / 1);
+          if (r < 1) live = true;
+          for (let s = 0; s < 4; s++) revealStrut(arr, baked, 4 * i + s, r);
+        }
+        const rLace = within((t - (SLICES - 1)) / 1);
+        if (rLace < 1) live = true;
+        for (let q = SLICES * 4; q < SLICES * 4 + 10; q++) revealStrut(arr, baked, q, rLace);
+        if (live) frame.instanceMatrix.needsUpdate = true;
+      }
+      const tail = within((t - SLICES) / 1);
+      glass.material.opacity = 0.45 * born * thin * tail;
+      strands.material.opacity = 0.6 * thin * tail;
       const foot = -link.h / 2;
       // The first echo's strands reach the photograph, which drops on after the stack has stopped.
       const open = Math.max(0, state.top - link.h) + (k === 0 ? DROP.px * within(drop) : 0);
