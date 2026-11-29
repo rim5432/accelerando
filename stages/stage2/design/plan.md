@@ -1,8 +1,9 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
-> ([`choices.md`](choices.md) · C8). The work is finished, T1 to T19, each with its row; the plan
-> stays open for one thing only, the person's own read ([`policy.md`](policy.md) · P1; `C42`). The
+> ([`choices.md`](choices.md) · C8). The work T1 to T19 is finished, each with its row; `T20` and
+> `T21` are `P7`'s open lines. The plan stays open for the person's own read
+> ([`policy.md`](policy.md) · P1; `C42`) and for `P7`'s second pass. The
 > periods after P1 are period rows in `choices.md`, not tasks.
 
 > **The one question.** Does the grammar hold?
@@ -128,7 +129,7 @@ sheets lie in its folder. Sheets are taken with
 [`snapshots/snapshot.py`](../tools/snapshot.py) and kept under `runtime/snapshots/`.
 
 The last five are the periods after the gate: `T15` to `T19` are `P2`'s to `P6`'s, each done,
-and the sheet claims each period's set in `Compresses`.
+and the sheet claims each period's set in `Compresses`. `T20`, `T21` are `P7`'s, open.
 
 ### T1 · The base, finished
 
@@ -390,3 +391,32 @@ beats read in the encode.
 
 **Status.** Done — L50 (`C111`–`C113`). The stroke at 7.533 s is gone, the rule holds one place,
 and the board is matter; no other frame moved.
+
+### T20 · The slice's matter, second pass
+
+- **T20.1** The Perceptron's intake contact and its strike residue, piled from the read:
+  `s02-04` — the web's root-side links light as the chip enters, so the intake accepts the trial;
+  `s02-09` — strike dust settles on the face as a faint residue to the verdict.
+- **T20.2** Deep Blue's whole-board contact, its carried wakes and its empty seats: `s03-09` —
+  pools, wakes, shades and empty seats carry the exchange across the whole board; `s03-04` — the
+  carried wake holds its rest tier, so the three routes read on the board.
+- Out of scope: every system (`film/systems/*`), the camera, the HUD, the gates; no new part
+  family, token, beat or colour. Each entry's gate line is the entry's own, and this row does not
+  restate it (`C129`).
+- *Comes to:* one strip across a trial's intake and one across the board's exchange, named by
+  frame, read to [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md); the seek test holds on
+  each changed part.
+
+**Status.** Open — `C129`; the batch's bench is `E20`.
+
+### T21 · The film's pile read
+
+- **T21.1** The reading that produced `work/ideas/**`: seven slice files, a `SPEC.md` and a
+  `README.md`, 183 entries, indexed by the batch each pile belongs to. The read is not a build and
+  decides nothing: no entry here is a device, a light or a beat until a `C` row takes it; the `C`
+  rows decide.
+- **T21.2** The shelf leaves with the last of the four batches' `C` rows (`E21`); an entry not
+  taken by a batch is named and not taken in that batch's row, and nothing stays in the tree as a
+  copy.
+
+**Status.** Open — `C130`; the shelf stands, `E21`.

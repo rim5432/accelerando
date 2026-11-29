@@ -36,6 +36,15 @@ by the row that opened it. It compresses T18.
 the lower left, a rule keeping its earlier places, a board not yet matter — and sealed by the rows
 that answered them (C111–C113). It compresses T19.
 
+**P7 · The slice's matter, second pass** — 2026-11-29 → 2026-11-29. **State: open — piling
+material.** Opened by the person's word to pile material after the film's whole-pile read
+([`choices.md`](choices.md) · C130); it reopens P4's matter-and-light scope (`P7 ← P4`,
+[`rationale.md`](rationale.md) · R165). In: matter and light on the slice's two devices' own parts,
+and the film-wide reading that decided what to add. Out: a new node, layer, device or beat; a
+camera move or change step; a new colour or palette token; any change to the film's systems
+(`film/systems/*`) — this round the systems are stage 4's, charged there once; the HUD's stillness;
+the gates; anything the grammar proof's `Out` names. It compresses T20, T21.
+
 The periods were numbered `S2` to `S2f` until the record system moved to `P` ([`choices.md`](choices.md) ·
 C115): `S2` is P1, and each later letter keeps its place — `S2b` P2, `S2c` P3, `S2d` P4, `S2e` P5,
 `S2f` P6. The index is the sheet's own: `P<n>` numbers this stage's periods, and a status or a
@@ -65,6 +74,7 @@ use: what a later reader may take from them, and where the live version of it no
 | Matter and light | **sealed** · P4 | T17 | The two devices' own parts and effects, the beam's dash, the sky's depth, a depth blur inside a hold: every new object, light and material a row, each batch read to the pages after it | The grammar's camera moves and change steps; the palette's rules — one red, `amber` a failed guess's; the HUD's stillness; a new layer, node or device; anything the grammar proof's `Out` names | C102–C109; [`../runtime/log.md`](../runtime/log.md) · L43–L48 | R147 |
 | C94's code half | **sealed** · P5 | T18 | `beam.js`'s `noteLight` and `ownLight`, the glow's second pass in `beam.html`, the six comments that named C92, and the slice rendered again | A new colour or a new beat; the words' ring's timing; anything the grammar proof's `Out` names | C110; [`../runtime/log.md`](../runtime/log.md) · L49 | R148 |
 | The stray line, the one rule, the board's matter | **sealed** · P6 | T19 | The curve's dim at a dash's opening, the rule's ghosts dropped and its swing stepped, the board's pieces and squares given a finish — every changed line of the slice's own `film/`, the slice rendered again | A new layer, node or device; the grammar's camera moves and change steps; a new colour; anything the grammar proof's `Out` names | C111–C113; [`../runtime/log.md`](../runtime/log.md) · L50 | R149 |
+| The slice's matter, second pass | **open** · P7 ← P4 | T20, T21 | Matter and light on the two devices' own parts and their light; the film-wide pile read that decided what to add, kept as a shelf until its batches land | A new device, layer, node or beat; a camera move or change step; a new colour or token; any change to `film/systems/*` (stage 4's this round, charged there once); the HUD's stillness; the gates; anything the grammar proof's `Out` names | C129, C130; [`scaffold.md`](scaffold.md) · E20, E21 | R165, R166 |
 | Expression read | **open** · P1 | — | The person watches the whole and the slice; one to three expression questions | New build to satisfy the read | [`choices.md`](choices.md) · C42; [`../runtime/gate-index.md`](../runtime/gate-index.md) | R150 |
 | Later acts | **frozen** · P1 | — | Build on the slice's grammar | Widening the slice, or adding elaboration before the read | [`constraints.md`](constraints.md) · K9–K13 | R151 |
 
@@ -77,6 +87,11 @@ and the later stages build on them. Its weight is total in the picture and its d
 grammar the later acts read. Its responsibility changed in kind, not in size — from building the
 grammar to keeping it — and the direction is the read: one person, at speed, and what they overturn
 is a row of the stage then open (C42).
+
+Judged today, 2026-11-29, `P7`: nine scopes — six sealed at `P1`–`P6`, one open at `P1`, one
+frozen at `P1`, one open at `P7` — and twenty-one tasks, every one with its row. `P7` carries two
+lines: `T20` the second-pass matter on the two devices, and `T21` the pile read, which builds
+nothing and decides nothing. Its shelf stands until the last paying batch lands (`E21`).
 
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.
@@ -91,6 +106,9 @@ none is deleted.
   pages after it; what they did not take is named in the row that sealed them (C109, C113).
 - The slice is the bar; a new scope is a period row, and none is open today — the read (C42) is what
   waits.
+- `P7` reopens `P4`'s matter-and-light scope (`P7 ← P4`): `T20` piles the four device entries the
+  read adopted, on the two devices' own parts and their light; the systems are stage 4's this round.
+  `T21` is the read itself, a shelf (`C130`, `E21`), not a build.
 - The record system is not on this line: it changes by a `system` row in whatever stage is open, and
 this stage wrote its first row (`C115`) and its second (`C117`, the exit ledger); the plan's
 convention is `stage1/C83`'s. Its own keeping is a duty, not a scope: the five documents, the
