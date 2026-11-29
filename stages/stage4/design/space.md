@@ -153,7 +153,7 @@ C12 (8), C13 (9), C14 (10).
   typed strings follow the screen band's fixity (stage 1 · The depth bands). Panel and typed
   question are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 8).
 - **Geometry.** A single plane, rounded rectangle; an input bar along its lower edge; the
-  question sits in a bubble above the bar; ours carries one question, no reply bubble.
+  question lifts to a bubble above the bar; a reply row types beneath it beside its avatar dot.
 - **Extent on screen.** From `frames.csv` `obj_*`:
   - f702, 23.400 s, hold: bbox (1, 242)–(391, 851) — 390/480 ≈ 81 % of frame width, band
     28.4 %–100 % of frame height.
@@ -171,7 +171,7 @@ C12 (8), C13 (9), C14 (10).
 - **Occlusion.** The head drops to the input field and parks as that caret, clear of the
   panel's right edge (`head_runs.csv` stretch 13: M f623–638 from 256,36 to 85,613; P
   f639–672 at 83,616; held through f724; M f733–743 drops 82,636 to 71,798 with the panel).
-  The panel clears the HUD band; the void does not bleed through our opaque surface.
+  The panel clears the HUD band; the translucent alpha plane lets the sky read through.
 - **Entrance · exit.** Arrives out of slot 7's rain; leaves with the panel's fall out the
   bottom, slot 9's ring arriving as it drops
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 8, joins).
@@ -235,7 +235,8 @@ C12 (8), C13 (9), C14 (10).
   chain drawn as a zigzag, then folded into a bundle; two free ends. The chain and its bundle
   are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10).
 - **Geometry.** One emissive tube strung as the protein's chain; unfolded it crosses the
-  frame as a wide zigzag; folded it contracts into a barrel of helices; the two ends stay
+  frame as a wide zigzag; folded it contracts into an irregular crumple of overlapping
+  curls; the two ends stay
   free at the bundle's lower left.
 - **Extent on screen.** From `frames.csv` `obj_*`:
   - f948, 31.600 s, hold: bbox (59, 236)–(419, 851) — 360/480 ≈ 75 % of frame width, band

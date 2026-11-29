@@ -269,8 +269,8 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
   left end; reference park (83, 616), 21.3–24.1 (`camera.md` § 4 row 7; `head_runs.csv`
   stretch 13: M f623–638 from 256,36 to 85,613, 0.533 s, mean 1,129 px/s, peak 2,770; P
   f639–672 at 83,616; held through f724; M f733–743 drops with the panel to 71,798).
-- **Occlusions.** The panel clears the HUD band; our opaque surface does not let the void
-  bleed through. The parked head sits clear of the panel's right edge and the send place.
+- **Occlusions.** The panel clears the HUD band; the translucent alpha plane lets the void
+  read through. The parked head sits clear of the panel's right edge and the send place.
 - **Transition out.** The panel falls out the bottom, the head going with it; the next ring
   returns from the left (`camera.md` § 3, 24.4–25.4).
 - **Why this move.** A plane has no interior to travel through; a frontal hold plus a slow

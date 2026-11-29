@@ -354,7 +354,7 @@ geometry, band and extent are [`space.md`](space.md) · Slot 8.
 
 The reference panel is translucent: stars show through it, and the effect is
 subtle at 480p ([`readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
-§ 8). Ours is an opaque flat panel; the void does not bleed through. What rises
+§ 8). Ours is a translucent alpha canvas plane; the sky reads through the panel. What rises
 here is how much a device can be said to do, not its extent
 (`K4`; the reference's own screen-extent rule,
 [`script.md`](../../../reference/06_script/script.md) · six rules).
@@ -381,11 +381,11 @@ The free-fall's number is owed to the node's camera line at open.
 before the arrival: a figure resolves — transient plus sparse accent (event map · decode,
 slot 8). Departure on the leave: transient. The typed glyphs run free of the grid: the typewriter's rhythm is
 the panel's, not the pulse's ([`rhythm.md`](../../../reference/07_timeline/rhythm.md)
-§ 4). There is no reply to type, and no event for one.
+§ 4). The reply types beneath the question beside the avatar dot; it carries no dedicated sound event of its own.
 
 **The expression.** What the slot carries: the model reaches anyone's hands, and the interface itself
-is the news. What it withholds: any model capability beyond the window, a
-reply, and a settled adoption fact. The estimate stays an attributed world
+is the news. What it withholds: any model capability beyond the window,
+and a settled adoption fact. The estimate stays an attributed world
 string; it never becomes the subtitle's claim.
 
 **What we borrow, what we change.**
@@ -393,11 +393,11 @@ string; it never becomes the subtitle's claim.
 | Element | The reference (node 8) | Ours (slot 8) | Where |
 |---|---|---|---|
 | Copy | "Anyone can talk to AI; 100M users in two months." | "A chat window puts the model in anyone's hands." | [`script.md`](../../../reference/06_script/script.md) § 7; [`timing.js`](../../../film/timing.js) · s08; `stage1/C15` |
-| World text | Question "Can machines think?"; reply "That depends on how we define 'thinking'." | Question "Why is this happening so fast?"; no reply bubble | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; Frame 8; `stage1/C15`; `stage1/C49` |
+| World text | Question "Can machines think?"; reply "That depends on how we define 'thinking'." | Question "Why is this happening so fast?"; a reply row beneath it beside the avatar dot | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; Frame 8; `stage1/C15`; `stage1/C49` |
 | The figure | "100M in two months" on screen as fact | In the world only, attributed to UBS/Similarweb's estimate of unique visitors, reported by the Guardian; wording owed to the copy layer | Frame 8 block; `stage1/C15` |
-| Device | Dark translucent rounded panel; stars show through; red caret; send button | Opaque flat panel; one top inner shadow; no gradient, no blur; caret `ember` | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; [`frame.md`](../../../frame.md) · Light · The DOM panel; [`space.md`](space.md) · Slot 8 |
+| Device | Dark translucent rounded panel; stars show through; red caret; send button | Translucent alpha canvas plane; panel tone at 0.86, a faint wash, one top inner band, dim thin rim with corner glow; no gradient fill, no blur; caret `ember` | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; [`frame.md`](../../../frame.md) · Light · The DOM panel; [`space.md`](space.md) · Slot 8 |
 | Camera | Free-fall to the input field; hold on the film's smallest push; panel drops with the head | Free-fall to the caret; hold on the settled push; panel drops the bottom; free-fall number owed at open | [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
-| Type | Question and reply typed, typewriter | One question typed; glyphs crisp, never smeared | [`effects.md`](../../../reference/08_notes/effects.md) E11; `K8` |
+| Type | Question and reply typed, typewriter | Question lifts to its bubble; reply types beneath beside the avatar dot; glyphs crisp, never smeared | [`effects.md`](../../../reference/08_notes/effects.md) E11; `K8` |
 
 Borrowed: the panel, the typed question, the caret-park and the held push.
 Changed: the copy to the hands claim; the adoption figure demoted from on-screen
@@ -516,13 +516,11 @@ act closes on a form that folds by itself.
 **The imagery.** A chain that folds, then a tangle that drops out
 ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10;
 [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 10).
-The chain is `strand`, the tube family — a smooth emissive line
+The chain is a swept tube — a ring strip round a Catmull-Rom centreline
 ([`frame.md`](../../../frame.md) · Materials) strung as the protein's chain. The
 reference chain is a blue tangled tube, soft-shaded, with green and yellow ends
-and matte soft highlights (scenes node 10); ours carries no second biological
-colour. `amber` is held in the palette for a fold's heat
-([`frame.md`](../../../frame.md) · Palette); whether the fold takes it is the
-node's line, settled when the slot is built. The bundle turns slowly while it
+and matte soft highlights (scenes node 10); ours carries amber and leaf tips on
+the two free ends, the body a water-to-blue ramp, never a pale strand. The bundle turns slowly while it
 folds (Frame 10; [`tracks.md`](../../../reference/07_timeline/tracks.md) row
 137). The station's geometry, band and extent are
 [`space.md`](space.md) · Slot 10. Withheld: the protein's name and structure,
@@ -560,14 +558,14 @@ What it withholds: which protein, how the prediction was scored, any lab bench.
 | Element | The reference (node 10) | Ours (slot 10) | Where |
 |---|---|---|---|
 | Copy | "AI predicts protein structures; Nobel Prize in Chemistry." | "Chemistry Nobel for predicted protein structures." | [`script.md`](../../../reference/06_script/script.md) § 9; [`timing.js`](../../../film/timing.js) · s10; `stage1/C17` |
-| Device | Blue tangled tube, soft-shaded, green and yellow ends, matte soft highlights | `strand` chain, tube family; no second biological colour; `amber` for the fold's heat only if the node line takes it | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 10; [`frame.md`](../../../frame.md) · Palette, Materials; [`space.md`](space.md) · Slot 10 |
+| Device | Blue tangled tube, soft-shaded, green and yellow ends, matte soft highlights | Swept tube chain; blue body lightening to cyan, amber and leaf tips on the two free ends | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 10; [`frame.md`](../../../frame.md) · Palette, Materials; [`space.md`](space.md) · Slot 10 |
 | Camera | Hold; near-hold while the chain folds; bundle slow rotation; focus-out exit | Near-hold through the fold; release and drop; exit by the tangle dropping lower-left, not a focus-out | [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10; [`effects.md`](../../../reference/08_notes/effects.md) E8; Frame 10 |
-| Effects | Soft coloured object among the dark; glow only at the object | Strand chain lit by the tube model; glow on the chain alone where used | [`effects.md`](../../../reference/08_notes/effects.md) E6; [`frame.md`](../../../frame.md) · Light |
+| Effects | Soft coloured object among the dark; glow only at the object | Tube chain lit by the tube model; glow on the chain alone where used | [`effects.md`](../../../reference/08_notes/effects.md) E6; [`frame.md`](../../../frame.md) · Light |
 
 Borrowed: the drawn chain, the self-fold, the slow turn and the lower-left
-drop. Changed: the copy to the Nobel-as-proof claim; the material from the blue
-tube to `strand`. Refused: the blue biological material, the two end colours,
-and the focus-out exit. The reference's ribbon illustration reads to a stranger
+drop. Changed: the copy to the Nobel-as-proof claim; the continuous biological
+strand to a swept tube. Refused: the reference's pale blue worm read, and the
+focus-out exit; the two end colours are now carried as amber/leaf tips. The reference's ribbon illustration reads to a stranger
 as a blue worm ([`readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
 § 10); ours leans on the fold's own motion, not on recognisable biology. The
 cost: a chain that contracts into a bundle by its own motion, and an exit that
