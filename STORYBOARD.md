@@ -181,7 +181,7 @@ weight, and once every word asks every pair's arc is held, so the shell is whole
 - claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
 - device: the horn: a cone 450 px across at its mouth and 3.65 times that at its foot, its axis the curve's tangent leaned 48° out of the picture toward the viewer; a light rim and a coil of nine rings inside the mouth, stars streaming up its wall; its ring rides in with the head and closes on the pulse, and the body is woven behind the taking-off head out of the stars about it, each landing as the build's front reaches it; rain through the hold
 - verb: scale
-- camera: arrive f608–624, eased in and out; climb f636–652 head 1067 px, head x 168 px, kick; fall f700–716 head 0 px, head x 0 px; aim x -80, y 235
+- camera: arrive f608–624, eased in and out; climb f626–642 head 1500 px, head x 237 px, kick; fall f694–710 head 0 px, head x 0 px; aim x -80, y 235
 - joins: arrives as Frame 6's dome is flung out of the bottom and the ring closes round the head; leaves as the head goes out of the top of the picture, the horn falls out of the bottom, and the rain carries the head's fall back to its park before the panel's dash
 - source: Brown et al., arXiv:2005.14165, 28 May 2020 · https://arxiv.org/abs/2005.14165
 

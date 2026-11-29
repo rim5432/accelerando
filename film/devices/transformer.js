@@ -471,11 +471,12 @@ export function makeTransformer(THREE) {
   ];
   const ticks = [...RUN, ...passes.slice(RUN.length).map(([at]) => at)];
 
-  // `since` is the frames after the arrival pulse; every state is a function of it alone.
+  // `since` is the frames after the arrival pulse; every state is a function of it alone. The window
+  // is gated on the assembly: the mount loop enters `play` only while the outer object is visible.
   function play(since) {
     const s = since;
-    object.visible = s > SHOW[0] && s < SHOW[1];
-    if (!object.visible) return;
+    assembly.visible = s > SHOW[0] && s < SHOW[1];
+    if (!assembly.visible) return;
 
     // A pass's light on the oval at `u` of the way round from the query: a bright point, or none.
     const glowAt = (u) =>

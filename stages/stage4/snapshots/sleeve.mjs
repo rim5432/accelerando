@@ -1,5 +1,7 @@
 // Stage 4 · K12, K15, K21 and K22, computed from the rig without a browser, with the horn's own pose
-// read back from its device: in the world from its window's first frame; the head on the film
+// read back from its device, entered as the mount loop enters it (`play` only while its outer object
+// is visible, and in the world only while a part of it draws): in the world from its window's first
+// frame; the head on the film
 // through the crossing and, in its climb, out only through the top of the picture, back at its park
 // by the window's end; the horn's axis the curve's tangent as the picture sees it, turned to the
 // camera by its pitch; its mouth on the beam's line, clear under the HUD; the head in the mouth as
@@ -78,7 +80,7 @@ function stand(k) {
     project(...rig.headAt(t).toArray(), seen);
     return { x: seen.x, y: seen.y, front: seen.front };
   };
-  horn.play(k, null);
+  if (horn.object.visible) horn.play(k, null);
   const rim = Array.from({ length: ring }, (_, i) =>
     film(
       new THREE.Vector3()
@@ -91,7 +93,7 @@ function stand(k) {
   const ys = rim.map((p) => p.y);
   return {
     t,
-    visible: horn.object.visible,
+    visible: horn.object.visible && horn.object.children.some((c) => c.visible),
     head: head(),
     mouth: {
       x: (Math.min(...xs) + Math.max(...xs)) / 2,

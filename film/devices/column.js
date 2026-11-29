@@ -288,6 +288,8 @@ export function makeColumn(THREE) {
   const flies = makeSprites(THREE, inks, 3 * THINGS, THREE.AdditiveBlending, 3, true);
   const sparks = makeSprites(THREE, inks, FLARES + FRONT, THREE.AdditiveBlending, 5, true);
   object.add(stars.mesh, stream.mesh, flies.mesh, sparks.mesh);
+  // The window is gated on the parts: the mount loop enters `play` only while the outer object is visible.
+  const parts = [horn, stars.mesh, stream.mesh, flies.mesh, sparks.mesh];
 
   // The mouth's centre in the device's frame: risen toward its stop, fallen from it, and — through the
   // dash before the pulse — where the head is off its park (`ride`).
@@ -302,8 +304,9 @@ export function makeColumn(THREE) {
   // `since` itself: the pulse is k0.
   function play(since, ride) {
     const k = since;
-    object.visible = k > SHOW[0] && k < SHOW[1];
-    if (!object.visible) return;
+    const shown = k > SHOW[0] && k < SHOW[1];
+    for (const part of parts) part.visible = shown;
+    if (!shown) return;
     if (!sleeved) {
       // The curve's tangent at the station as the picture sees it: the horn's lean, its depth along
       // the view left out.
