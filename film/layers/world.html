@@ -318,7 +318,12 @@
           const travel = device?.speed
             ? device.speed(changeAt(device.node, t).since) * rig.moveAt(t).zoom
             : 0;
-          shutter.draw(shutterAt(rig, t, travel).instants, (at, target) => {
+          // The frame's own blur caps the shutter's tier: the gather already carries the softness, so a
+          // blurred frame never also compounds the top smear (post.js · shutterAt; post-depth.md · P10).
+          // The radius is this device's own, from the one depth law (`dofAt`) at the frame time — the
+          // same number the gather consumes, not a second derivation.
+          const { radius: frameRadius } = dofAt(t, device?.focus, device?.soft);
+          shutter.draw(shutterAt(rig, t, travel, frameRadius).instants, (at, target) => {
             stand(at);
             const entry = devices.find((d) => d.node.id === nodeAtFrame(frameOf(at))?.id);
             // A travelling sharp point — the board's stone while it falls — is set in the world here, per instant.
@@ -336,4 +341,3 @@
     </template>
   </body>
 </html>
-

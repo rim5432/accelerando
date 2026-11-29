@@ -55,6 +55,7 @@ const SLICES = 8; // outlined slices in an echo's deck
 const SLICE = [0.07, 0.035, 0.1]; // of the echo's width: right, up and back each slice stands behind the last
 const EDGE = 2; // px an outline is drawn
 const TRAIL = 3; // px of streak to a px a frame's travel
+const COMB_ROWS = 3; // rows the print's pills may streak over: a three-row comb, not a face wash (P4 · C19.5)
 // Of its own motion the picture sinks by SINK.px and then drops DROPS.px further as the camera comes
 // back, so it is gone before the next node; the echoes sink with the first and rise out of the frame
 // by LEAVE.px, the top one first and each below it `lag` frames later. With the camera's lift
@@ -446,9 +447,12 @@ export function makeAlexNet(THREE) {
       shot.tones.needsUpdate = true;
     }
     // A print in motion keeps its light: a pill's share falls with how many lie over a point, so a
-    // comb reads as bright as the dots it settles into.
-    const smear = Math.min(TRAIL * (sinking + dropping), PAPER.h) * settle;
-    shot.light.uniforms.gain.value = Math.min(1, (2.4 * shot.pitch) / (shot.dot + smear));
+    // comb reads as bright as the dots it settles into. C19.5: rest coverage (dot/pitch)² equals the
+    // streaked pill's (dot/pitch)·((dot+smear)/pitch), so the compensating gain is dot/(dot+smear)
+    // (K = dot/pitch = 0.78 in the old pitch form); the clamp stays a guard and never binds.
+    const smear =
+      Math.min(TRAIL * (sinking + dropping), COMB_ROWS * (PAPER.h / PICTURE.rows)) * settle;
+    shot.light.uniforms.gain.value = Math.min(1, shot.dot / (shot.dot + smear));
     streaked(shot, (shot.dot + smear) / 2, PAPER.h);
 
     const states = stackAt(since);
@@ -462,8 +466,8 @@ export function makeAlexNet(THREE) {
         link.h * (1 + 2 * clamp(rising / ((2 * LEAVE.px) / LEAVE.frames))),
       );
       const born = clamp((since - link.birth) / (0.4 * link.rise));
-      sheet.light.uniforms.gain.value =
-        born * Math.min(1, (2.4 * sheet.pitch) / (sheet.dot + smear));
+      // same coverage compensation as the print, C19.5: gain = dot/(dot+smear)
+      sheet.light.uniforms.gain.value = born * Math.min(1, sheet.dot / (sheet.dot + smear));
       streaked(sheet, (sheet.dot + smear) / 2, link.h);
       // A deck in flight is its lines' light along their length: it thins as the leave gathers speed.
       const thin = link.h / (link.h + TRAIL * rising);

@@ -24,7 +24,7 @@ const RING_R = 106; // the ring's radius once it has opened: 2.25 cells
 const RING_OUT = 250; // and once it has run out over the board, thin and gone
 const LINE = 3; // a lattice line's width
 const POINT = 3.4; // a star point's radius
-const INK = 0.6; // how much of `panel` the lattice lays over the wood
+const INK = 0.75; // how much of `panel` the lattice lays over the wood (C23.5)
 const WARMTH = 0.6; // of `amber` in the board's top, the rest `dust` (aesthetic.md · Slot 5 · The imagery)
 
 // The frames are the node's own, f400–f496, each read off the original's through the uniform mapping of its
