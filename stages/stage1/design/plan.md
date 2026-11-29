@@ -218,7 +218,9 @@ The reading is [`AGENTS.md`](../../../AGENTS.md) · *Code*, applied to `film/`, 
    that made it false. A comment that retells a stage's plan, rationale, aesthetic, a scene's story
    or a `C`/`K` chain is not a comment but a **stand-in of the record**: it is the paying stage's
    `E` row, and it leaves at that stage's line. The test is the referent, not the length — a sentence
-   that can be lifted out of the code and read unchanged in a stage page belongs in that page.
+   that can be lifted out of the code and read unchanged in a stage page belongs in that page. A
+   setting the code needs is cited there, not restated: the page's `A` clause is its address
+   (`stageN/A<n>`).
 3. **The state.** Every frame is a function of its time alone: no clock, no unseeded chance, no
    value carried from the frame before, and one `hf-seek` path.
 4. **The dead.** No unused export, no commented-out code, and no helper copied into a second

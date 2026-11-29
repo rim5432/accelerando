@@ -1,8 +1,6 @@
-// What the beam adds to the head, each a function of the instant: its light — a burst node opens on
-// the head's blink and its boom — the shockwave of that boom, and the trail the head leaves through
-// a dash, a comet while the dash lasts: a band about the line and the sparks off it. The head itself
-// is the world's; these are drawn at its projected place (stage2/C34, C43).
-// The arrival is the row's own (systems/change.js).
+// What the beam adds to the head, each a function of the instant: its light, the boom's shockwave,
+// and the trail through a dash (stage2/A5–A7). The head is the world's; these draw at its projected
+// place. The arrival is the row's own (systems/change.js).
 import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
 import { changeAt } from "/film/systems/change.js";
 import { NOTES } from "/film/notes.js";
@@ -18,7 +16,7 @@ const SPEED = [0.78, 0.4, 1.35]; // world units: the front's radius is the first
 const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse three-quarters wide
 const TRAIL = 0.2; // s of the head's path the trail covers
 const SAMPLES = 10;
-const WAKE = 55; // frames the trail takes to cool once the head has stopped: the line stands behind the head while the device is read, as the reference keeps it
+const WAKE = 55; // frames the trail takes to cool once the head stops; the line stands while the device is read
 const BAND_REST = 8; // frames after the strike that the band about the line takes to fold into it: the band is the motion, the line the light's wake
 const SPARKS = 56;
 const SPARK = { life: [4, 9], off: [4, 30], size: [2.5, 5] }; // a spark's frames alive, its reach off the line in px of the film, its px
@@ -40,10 +38,9 @@ export function makeBeam(rig) {
     size: between(SPARK.size),
   }));
 
-  // The head's light as a multiple of its own — and, on a note's beat, a little beyond it
-  // (stage2/C94): the words take the head's ring, and the head takes the words', so the line and
-  // the dot ring together rather than one borrowing the other's light.
-  const RING = 9; // frames the answer lasts, the same span hud.js gives the note's glow
+  // On a note's beat the head's light takes the words' ring and gives its own (stage2/A9, C94);
+  // RING matches hud.js's note glow.
+  const RING = 9; // frames the answer lasts
   function noteLight(t) {
     const frame = frameOf(t);
     const node = nodeAtFrame(frame);

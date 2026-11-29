@@ -336,10 +336,13 @@ choose (`C42`). Stage 3 is the next container, opened when its work starts.
 - **T15.3** The comment exits: every comment in the slice's own files read against `stage1/K21` —
   a comment that retells a stage page leaves (`E15`), and the local why, a unit, an order or a pitfall
   stays (`C128`). *Comes to:* E15 retired and L61.
+- **T15.4** The second comment pass over the slice's remaining six files — `change.js`, `curve.js`,
+  `beam.js`, `hud.js`, `void.js`, `deepblue.js` — the same test: narration leaves (`E15`), the local
+  why, a unit, an order or a pitfall stays. *Comes to:* E15 retired and L62.
 
-**Status.** Done — L40, L61. `C97` paid whole, `C96` and `C98` held as debts with their payers, and
-the exposure given one owner (`C95`). The comment pass cut the slice's narration and kept the local
-whys (`C128`, `E15`).
+**Status.** Done — L40, L61, L62. `C97` paid whole, `C96` and `C98` held as debts with their payers,
+and the exposure given one owner (`C95`). The two comment passes cut the slice's narration and kept
+the local whys (`C128`, `E15`).
 
 ### T16 · The commands, run — every `K` row of this stage against the film
 

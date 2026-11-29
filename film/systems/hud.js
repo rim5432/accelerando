@@ -1,9 +1,6 @@
-// The HUD's three fields (stage2/K6, K11): the year, the title and the subtitle, each a still of what
-// its window's strings have done by an instant. The year is one number seen through per-digit reels: it
-// holds, and rolls to its next date while the head dashes — a reel turns only as the reel below it
-// carries, so the units reel is the last still moving and the last to land. The title is laid out whole,
-// centred, and revealed one glyph a frame from the left; the subtitle comes in under it; the old copy
-// goes over the change's first frames. Every value is a function of the instant (stage2/C38).
+// The HUD's three fields (stage2/K6, K11): the year, the title and the subtitle, each a still of
+// what its window's strings have done by an instant. Every value is a function of the instant
+// (stage2/C38).
 import { FILM, HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/film/timing.js";
 import { STEPS, changeAt } from "/film/systems/change.js";
 import { NOTES } from "/film/notes.js";
@@ -14,8 +11,7 @@ const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const digitsOf = (text) => Number(text.replace(/\D/g, ""));
 const shapeOf = (text) => text.replace(/\d/g, "#");
 
-// How long a note answers a shock (stage2/C94): the head's ring lives three frames (beam.js ·
-// IMPACT), and the words hold its light a few past that, so the glow is gone before the line is.
+// The note's answer lasts nine frames, matching beam.js's ring (stage2/A9, C94).
 const RING = 9;
 
 // The note's answer to the head, at a frame: 1 on the beat, easing to 0 across RING frames. The
@@ -89,11 +85,9 @@ export function hudAt(t) {
       ...held("new", node.sub, clamp((step.decoded - 1) / STEPS.subFor)),
     ],
     lines: (node.lines ?? []).map((text, i) => ({ key: String(i), text, opacity: 1 })),
-    // A note is a device's own line, in and out by opacity across its frames (stage2/C79) — and it
-    // answers the head's shock (stage2/C94): the words carry the dot's own red rather than paper,
-    // and the light that leaves the head on the strike runs through them as a flare that settles
-    // over the shock's own few frames. The note's beat is when it is in, since in this stage's two
-    // notes no strike falls inside the words' window.
+    // A note is the device's own line (stage2/A8–A9, C79, C94): in and out by opacity across its
+    // frames, in the dot's own red, and carrying the head's answering flare. The note's beat is
+    // when it is in; in this stage's two notes no strike falls inside the words' window.
     note: (() => {
       const note = NOTES[node.id];
       if (!note) return [];

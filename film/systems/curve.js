@@ -1,14 +1,9 @@
-// The curve: one object in 3D, the clock made solid (stage0/K19). Its run is the span laid along
-// x, a year to a length; its height is the exponential the history is told on — a straight, low
-// line through the first act, bending after 2005 and rising almost vertically at the end, as the
-// reference's own line is in its scenes and when it is shown whole (stage2/C34). A date's place on
-// the clock, the table's `u`, decides its window and not its height.
+// The curve: the clock made solid (stage0/K19). A date's `u` decides its window, not its height;
+// the run and rise are the framing's (stage2/A30–A31).
 //
 // The run is eight units to a year. A station's frame is six units wide, and the camera's legs
-// between two stations — the draw-back that leaves, the travel, the dive that arrives — need room
-// the first length did not give them: at a quarter of a unit a year the origin lay under the
-// Perceptron's slab (stage2/C59). The rise keeps its ratio to the run, so the curve's shape, and
-// every framing at a station, are what they were.
+// between stations need the room; at a quarter of a unit a year the origin lay under the
+// Perceptron's slab (stage2/C59).
 import { CLOCK, FILM } from "/film/timing.js";
 import { PALETTE } from "./tokens.js";
 
@@ -29,18 +24,14 @@ export function makeCurve(THREE) {
   return { pointAt, tangentAt };
 }
 
-// The curve as the film draws it: emissive along its length, brighter where it is steep — the
-// segment's brightness follows its height, so the last years are the brightest thing in the frame
-// and the origin the dimmest — with a 2 px core inside the tube (frame.md · Light and Materials).
-// One tube radius across the framings (frame.md · Materials): the tube is built a unit wide, and its
-// vertex shader brings every ring of it in to a circle of `radius` px round the ring's centre, wherever
-// the camera stands.
+// The curve as the film draws it: emissive, brighter where steep — brightness follows height, so
+// the last years are brightest and the origin dimmest — with a 2 px core in the tube (frame.md ·
+// Light, Materials). One radius at every depth: the tube is built a unit wide, and its shader brings
+// every ring to `TUBE_RADIUS` px about the ring's centre.
 //
-// Until the reveal the world curve is withheld: only the stretch the head has already ridden is drawn,
-// running off-screen behind it; the stretch ahead of the head is clipped ring by ring, not deleted, so
-// the whole geometry stands ready for the reveal's pull-back. `setWindow(cut, reveal, dim)` names the
-// head's parameter `cut`; with `reveal` false every ring past `cut` is moved out of the clip, and with
-// it true the whole tube draws as built.
+// Until the reveal only the ridden stretch draws, running off-screen behind the head; the stretch
+// ahead is clipped ring by ring, not deleted, so the whole geometry stands ready for the pull-back.
+// `setWindow(cut, reveal, dim)`: with `reveal` false every ring past `cut` is moved out of the clip.
 export function makeCurveTube(THREE, curve, segments = 320) {
   const path = new THREE.CatmullRomCurve3(
     Array.from({ length: 161 }, (_, i) => curve.pointAt(i / 160)),

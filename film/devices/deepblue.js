@@ -1,28 +1,10 @@
-// Deep Blue's device: a chessboard with the game on it, and what it does with it (stage 2 · T12, the
-// second device). It is authored in the station's frame (systems/camera.js): x across the picture, y up
-// it, z toward the camera, the origin at the head's park — a point of clear sky above the board's far
-// rim, a little right of its centre, where the beam docks — and a length is in pixels of the film at the
-// station's depth.
-//
-// Its verb is *move*, and the claim is *beats the reigning world champion, 3.5 to 2.5*. The board stands
-// at the position of the sixth and last game of the 1997 rematch, after Kasparov's sixteenth move — the
-// Caro-Kann he chose against the machine, a knight given on e6 eight moves earlier — and the hold plays
-// the three plies before the resignation: the machine's bishop out to f5, the champion's pawn taking it,
-// the machine's rook taking the queen on e7; 18…Bxe7 and 19.c4 followed, and Black resigned. The
-// machine's half of the score is those three moves, and they are the game's own: the position under them
-// is the game's too, twenty-six pieces on the squares the score leaves them. One ring to a move, paper
-// for the machine's and wire for the champion's, and the square a move lands on left lit. A piece a move
-// takes leaves as a chip leaves the Perceptron's tray: it lifts and shrinks out at the taker's pulse,
-// gone before the taker comes down on the square it stood on — and as it goes it is a burst of dust and
-// a ring of light on its square. Nothing is named on screen — no square, no
-// move, no score but the copy's. A piece is a lit solid turned to its own silhouette in twelve faces —
-// flat, one tone to a plane, no gloss (frame.md · Materials) — and the board is paper and smoke, so the
-// champion's dark pieces stand out on either square. The board is matter and its beats are events
-// (stage2/C104): each piece seats in the board under a soft shade, the rim takes the key, and a mark is a
-// soft ring of light with one clean edge; the strike runs through the ranks, a hop at a time from the far
-// rank; a move leaves a wake along its path, and its light stays on the square it lands on — the queen's
-// square the brightest, so the win is on the board and not only in the note. Every state is a function of
-// the frames since the head arrived.
+// Deep Blue's device: a chessboard with the game on it, authored in the station's frame
+// (systems/camera.js) — x across, y up, z toward the camera, origin at the head's park above the
+// board's far rim; lengths in pixels at the station's depth. Its verb is *move*; the board stands at
+// the position after Kasparov's 16…Bc6 and plays the three plies before the resignation
+// (stage2/A22–A29, C77). Nothing is named on screen; the copy carries the score. Pieces are lit
+// solids, flat, one tone to a plane, no gloss (frame.md · Materials); the board is paper and smoke.
+// Every state is a function of the frames since the head arrived.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
@@ -132,12 +114,15 @@ export function makeDeepBlue(THREE, { solid, line }) {
   base.position.z = px(-5);
   base.add(new THREE.LineSegments(new THREE.EdgesGeometry(base.geometry), line(0.7)));
   board.add(base);
-  // The squares are inlaid tiles, not a diagram painted on the void (stage2/C111): each stands a hair
-  // proud of the base, so its edge catches the key as a bevel, and the face carries a satin sheen.
+  // The squares are inlaid tiles, a hair proud of the base so the edge catches the key as a bevel;
+  // the face carries a satin sheen (stage2/C111).
   const square = new THREE.BoxGeometry(px(SQUARE), px(SQUARE), px(3));
   for (let rank = 0; rank < FILES; rank++)
     for (let file = 0; file < FILES; file++) {
-      const tile = new THREE.Mesh(square, solid((file + rank) % 2 ? "paper" : "smoke", { rim: 0.1 }));
+      const tile = new THREE.Mesh(
+        square,
+        solid((file + rank) % 2 ? "paper" : "smoke", { rim: 0.1 }),
+      );
       tile.position.set(px((file - 3.5) * SQUARE), px((rank - 3.5) * SQUARE), px(1.5));
       board.add(tile);
     }
@@ -170,8 +155,8 @@ export function makeDeepBlue(THREE, { solid, line }) {
   satin.position.z = px(3.2);
   board.add(satin);
 
-  // The rim takes the key (stage2/C104): its top edge a line of light, as the Perceptron's slab's is, so
-  // the board reads a thing with a face and not a diagram laid on the void.
+  // The rim takes the key (stage2/A24, C104): its top edge a line of light, so the board reads a
+  // thing with a face and not a diagram laid on the void.
   const side = across / 2 + RIM;
   board.add(
     new THREE.LineSegments(
@@ -224,7 +209,10 @@ export function makeDeepBlue(THREE, { solid, line }) {
   // shows its tops in smoke: the champion's back rank stands against the void, where panel is lost.
   const piece = (kind, white) => {
     const token = new THREE.Group();
-    const side = solid(white ? "paper" : "panel", { gloss: white ? 0.55 : 1.15, rim: white ? 0.22 : 0.4 });
+    const side = solid(white ? "paper" : "panel", {
+      gloss: white ? 0.55 : 1.15,
+      rim: white ? 0.22 : 0.4,
+    });
     const face = solid(white ? "paper" : "smoke", { gloss: white ? 0.28 : 0.7, rim: 0.14 }); // a turned part's top, a ball, a box's upper end
     const turned = [side, face, side]; // a cylinder's groups: its side, its top, its foot
     const boxed = [side, side, side, side, face, side]; // a box's groups: +x, -x, +y, -y, +z, -z
@@ -266,9 +254,8 @@ export function makeDeepBlue(THREE, { solid, line }) {
     }
     return token;
   };
-  // A piece seats in the board (stage2/C104): a soft shade under its foot, toward the side the key
-  // leaves — the board's own light under its own piece, not a shadow on a ground. It stays on the square
-  // while the piece is lifted, and goes with the piece when the piece is taken.
+  // A piece seats in the board (stage2/A24, C104): a soft shade under its foot, toward the side the
+  // key leaves. It stays while the piece lifts and goes with it when taken.
   const shadeOf = (() => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 64;
@@ -311,10 +298,9 @@ export function makeDeepBlue(THREE, { solid, line }) {
   };
   for (const [file, rank, kind, white] of POSITION) put([file, rank], kind, white);
 
-  // A mark on the square a move lands on (stage2/C104): a soft annulus of the move's light — paper for the
-  // machine, wire for the champion — and one clean edge inside it. Three concentric tori read as a target
-  // drawn on the square; the reference's mark is a blur of light. The rings write no depth: drawn far to
-  // near, a halo's front would otherwise hide the edge lying under it.
+  // A mark on the square a move lands on (stage2/A24, C104): a soft annulus in the move's light —
+  // paper for the machine, wire for the champion — one clean edge inside it. Three concentric tori
+  // would read as a target; the rings write no depth, so a halo's front cannot hide the edge under it.
   const annulus = (hex) => {
     const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
     const canvas = document.createElement("canvas");
@@ -369,11 +355,9 @@ export function makeDeepBlue(THREE, { solid, line }) {
       [torus(3, PALETTE.wire, 1, 6), 1],
     ],
   };
-  // The light a move leaves on the square it lands on (stage2/C68): a soft disc under the ring, opening
-  // with it — the board is lit where the machine has been, not only marked, and the champion's moves leave
-  // none of the machine's light. It is a gradient and not a circle, so it has no edge to read as one; and
-  // it stays, a quiet light, once the ring has gone (stage2/C104), so by the win the machine's path is
-  // read on the board.
+  // The light a move leaves on its square (stage2/A23, C68, C104): a soft disc, opening with the ring
+  // and staying after it, so the machine's path is read on the board by the win; the champion's moves
+  // leave none of it.
   const sprite = document.createElement("canvas");
   sprite.width = sprite.height = 128;
   const ctx = sprite.getContext("2d");
@@ -398,9 +382,8 @@ export function makeDeepBlue(THREE, { solid, line }) {
     board.add(pool);
     return pool;
   });
-  // A move leaves a wake along its path (stage2/C104): a strip of the move's light, paper for the
-  // machine's and wire for the champion's, bright while the piece is carried and a quiet line after it.
-  // The light is the piece's own path, as the head's trail is the head's.
+  // A move leaves a wake along its path (stage2/A25, C104): a strip of the move's light — paper for
+  // the machine, wire for the champion — bright while carried, a quiet line after.
   const wakeOf = (() => {
     const canvas = document.createElement("canvas");
     canvas.width = 64;
@@ -439,10 +422,9 @@ export function makeDeepBlue(THREE, { solid, line }) {
       board.add(mesh);
       return mesh;
     });
-  // A piece a move takes leaves as a burst (stage2/C104): its dust — square sprites in pixels of the film
-  // (frame.md · Materials), each a closed form of the frames since the take, their throws laid out once
-  // from a seed — and a ring of paper light opening on its square. The queen's is the larger: it is the
-  // win.
+  // A taken piece leaves as a burst (stage2/A25, C104): dust — square sprites in pixels, each a closed
+  // form of the frames since the take, throws seeded — and a ring of paper light on its square; the
+  // queen's is the larger, because it is the win.
   let seed = 1997;
   const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const bursts = pieces
@@ -630,6 +612,3 @@ export function makeDeepBlue(THREE, { solid, line }) {
   const sharp = board.localToWorld(squareOf([4.75, 4]).setZ(px(LIFT / 2)));
   return { object, park, sharp, play };
 }
-
-
-

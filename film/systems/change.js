@@ -1,8 +1,5 @@
-// The node change, read from one row of the table (stage2/K10): its steps as functions of the instant
-// and of that row alone. A window opens on its change — the old copy clears and the year starts to
-// roll while the head dashes, its trail lit; the new title decodes from the offbeat; on the arrival
-// pulse the head crashes into the device, and the camera pushes onto it over the row's own frames
-// (stage2/C11, C35). Every system that plays a part reads it from here, and none keeps a step of its own.
+// The node change, read from one row of the table (stage2/K10): every step is a function of the
+// instant and that row alone, and every system that plays a part reads it here.
 import { CHANGE, FILM, frameOf } from "/film/timing.js";
 
 // The lengths the row does not carry, each on the grid's fractions — a pulse is sixteen frames.
@@ -30,11 +27,10 @@ function changeOf(node) {
   return changes.get(node);
 }
 
-// What a node's change has done by an instant. `clear` is how far the old copy has gone; `roll` the
-// year's from the window's first frame and `gap` the head's from its launch, both to the arrival pulse, continuous in
-// the instant so that a smear can be drawn inside a frame; `decoded` counts the title's glyphs, the
-// first at one; `since` is the frames since the arrival pulse, negative through the dash; `pushFor` is
-// the push onto the device, in frames.
+// What a node's change has done by an instant, continuous in the frame so a smear can be drawn:
+// `clear` the old copy's exit, `roll` and `gap` the year's and the head's progress to the arrival,
+// `decoded` the title's glyphs, `since` frames since the arrival (negative through the dash),
+// `pushFor` the push in frames.
 export function changeAt(node, t) {
   // The instant in frames, continuous, but anchored on the frame it names: 128 / 30 is the 128th.
   const whole = frameOf(t);

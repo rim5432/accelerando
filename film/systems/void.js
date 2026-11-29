@@ -1,18 +1,13 @@
-// The sky: stars in four bands of depth behind the curve's plane, each a point of the one world,
-// carried to the film's canvas through the camera's pose at every frame, and the nearest of them out
-// of focus — soft discs. A star is drawn between where the camera's exposure opened and where it
-// closed, so its trail is the camera's own speed at that star: a dot in a hold, long and near in a
-// ride or a pull. Their places are laid out once by a seeded generator; nothing here reads a clock.
+// The sky: stars in four depth bands behind the curve's plane, carried through the camera's pose
+// each frame; the nearest are out of focus. A star is drawn between the exposure's open and close,
+// so its trail is the camera's speed. Places are seeded; nothing here reads a clock.
 import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
 import { LENS, PIXEL, skyBox } from "./camera.js";
 import { OPEN, PALETTE, rgba } from "./tokens.js";
 
-// A band: its range of depth behind the plane, how many stars a unit of its plane carries, and the
-// dot's width and brightness on the canvas. The far band is near enough to infinity that a ride
-// barely carries it; the near one crosses the frame in a third of a ride. A count is the density over
-// the band's whole box, of which a hold shows a twentieth to a half: the densities are the counts
-// C45 set over the run of twenty units, so a hold's sky is what it was when the run grew eightfold
-// (stage2/C59).
+// A band: depth range, density over its whole box, dot width and brightness. The far band barely
+// moves in a ride; the near one crosses the frame in a third of it. Densities are C45's counts over
+// twenty units, so a hold's sky is what it was when the run grew eightfold (stage2/C59).
 const BANDS = [
   { depth: [250, 600], density: 0.0828, size: 2, alpha: 0.5 },
   { depth: [35, 100], density: 0.206, size: 3, alpha: 0.66 },
@@ -21,12 +16,11 @@ const BANDS = [
 ];
 const SHADES = [0.55, 0.8, 1]; // of a band's brightness, one to each star
 const LARGE = 1 / 7; // of a band's stars are large, at twice the width
-// The nearest stars are out of focus: soft discs, wide and faint, the first to streak when the camera
-// moves and the only stars a tight stand has many of.
+// The nearest stars are out of focus: soft discs, wide and faint, the first to streak when the
+// camera moves.
 const BOKEH = { depth: [1.5, 4], density: 0.046, radius: [5, 12], alpha: [0.28, 0.6] };
-// The twinkle: stars close enough to read as points and few enough to be drawn one at a time, each
-// breathing on its own phase and rate, so a hold's sky moves without a clock and without a flicker
-// across the frame. Their brightness' low half is the point: a sky that only dims is a lens, not air.
+// The twinkle: points few enough to draw one at a time, each on its own phase and rate, so a hold's
+// sky moves without a clock; low enough that the frame never whitens.
 const TWINKLE = {
   depth: [6, 42],
   count: 150,
@@ -34,25 +28,19 @@ const TWINKLE = {
   rate: [0.55, 1.7],
   alpha: [0.1, 0.4],
 };
-// The air around what a frame is showing: a device stands in the sky through its node's hold, and the
-// stars inside its silhouette read as dust on its face. A clearing is the void's own — a soft ellipse
-// of the picture's pixels about the device's centre, the air thinned to `least` at its middle and full
-// again at its rim: no light added, none taken from the subject (stage2/C76). The shape is keyed by
-// slot as the devices are authored: the Perceptron's slab is 78 px above the head's park, Deep Blue's
-// board 149 px above it and a little to its right.
+// The air around the subject: a soft ellipse of the picture's pixels about the device's centre, the
+// air thinned to `least` at the middle and full at the rim — no light added, none taken from the
+// subject (stage2/A4, C76). The shape is keyed by slot: the Perceptron's slab is 78 px above the
+// head's park, Deep Blue's board 149 px above it and a little to its right.
 const CLEARING = {
   s02: { up: 78, right: 0, rx: 500, ry: 380, least: 0.12 },
   s03: { up: 149, right: -18, rx: 620, ry: 470, least: 0.12 },
 };
 const CLEAR_IN = 8; // frames the clearing opens over, from the arrival
 const CLEAR_OUT = 4; // frames it closes over, into the dash that leaves
-// The fade (stage4/C46): what the sky keeps over a slot — `keep` of its stars, each at `light` of
-// its light — to the frame's corners alike. The Transformer's dome and the GPT-3 column are wire that
-// fills the frame, and the stars are what their devices build from: a clearing emptied the middle and
-// heaped the rest at the corners, and dimming the whole field left as many dots, only greyer. The
-// reference keeps an even field of small points, sparse and not dark — about 350 over its Transformer
-// frame, their middling brightness two fifths of white — so the sky is thinned, not darkened. What a
-// slot keeps comes in over the crossing's first frames, from whatever the slot before kept.
+// The fade (stage4/C46): what the sky keeps over a slot — `keep` of its stars at `light` of theirs.
+// The sky is thinned, not darkened: a clearing emptied the middle and heaped the rest at the corners;
+// dimming left as many dots, only greyer. What a slot keeps comes in over the crossing's first frames.
 const FADE = {
   s06: { keep: 0.2, light: 0.6 },
   s07: { keep: 0.15, light: 0.5 },
