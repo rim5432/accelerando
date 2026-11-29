@@ -344,6 +344,7 @@ export function makeAlphaGo(THREE, materials) {
   hang.uniforms.head = black.uniforms.head;
   const panelTone = new THREE.Color(PALETTE.panel);
   const smokeTone = new THREE.Color(PALETTE.smoke);
+  const emberTone = new THREE.Color(PALETTE.ember);
   const stone = (seat, isBlack, mat = isBlack ? black : white) => {
     const mesh = new THREE.Mesh(lens, mat);
     mesh.position.copy(square(seat)).setY(px(STONE_H));
@@ -411,6 +412,39 @@ export function makeAlphaGo(THREE, materials) {
   const keyStone = stone(KEY, true, hang);
   const keyHeight = line(KEY_FALL);
   const keySize = curve(KEY_GROW);
+
+  // The ember on the move's stone while it is in the air (C50): a red edging that pulses on the fall
+  // and is gone the frame the seat takes it. A ring, not a disc — the centre is clear, so the stone
+  // keeps its own black body and only its rim goes hot; the body takes a little of the ember too, and
+  // `C42`'s panel-to-smoke hang stays as the base mix.
+  const ember = (() => {
+    const size = 64;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    const v = parseInt(PALETTE.ember.slice(1), 16);
+    const rgba = (a) => `rgba(${(v >> 16) & 255}, ${(v >> 8) & 255}, ${v & 255}, ${a})`;
+    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0, rgba(0));
+    grad.addColorStop(0.66, rgba(0));
+    grad.addColorStop(0.75, rgba(1));
+    grad.addColorStop(0.87, rgba(0.22));
+    grad.addColorStop(1, rgba(0));
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+    const sprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(canvas),
+        depthWrite: false,
+        transparent: true,
+        opacity: 0,
+      }),
+    );
+    sprite.visible = false;
+    sprite.renderOrder = 4;
+    plate.add(sprite);
+    return sprite;
+  })();
 
   // The ring: a band of light on the board's plane, laid over what is under it — white, covering the lines it
   // crosses, as the original's does. It opens from the stone in a frame and a half to a little over two cells,
@@ -763,12 +797,28 @@ export function makeAlphaGo(THREE, materials) {
       mesh.position.y = px(STONE_H + DROP_H * (1 - u) ** 2);
     }
     keyStone.visible = f >= KEY_FALL[0][0];
+    // Two waves, incommensurate, so the ember's pulse never reads as a metronome.
+    const pulse = 0.5 + 0.5 * Math.sin(f * 0.52) * Math.cos(f * 0.19 + 0.9);
     if (keyStone.visible) {
       keyStone.position.y = px(STONE_H * keySize(f) + keyHeight(f));
       keyStone.scale.setScalar(keySize(f));
       // The hang lifts toward `smoke` with its height above the face, and returns to `panel` at the seat.
       const air = clamp01(keyHeight(f) / KEY_FALL[0][1]);
-      hang.uniforms.albedo.value.copy(panelTone).lerp(smokeTone, air * HANG_MIX);
+      // The body takes a breath of the ember while it is in the air and gives it back at the seat
+      // (C50): a twentieth at most, so the stone stays black and the red reads as light on it.
+      hang.uniforms.albedo.value
+        .copy(panelTone)
+        .lerp(smokeTone, air * HANG_MIX)
+        .lerp(emberTone, 0.06 * (0.4 + 0.6 * pulse) * air);
+    }
+    // The edge carries the red: visible while the stone is in the air, gone the frame the seat takes
+    // it, and killed over its last three frames (C50).
+    ember.visible = f >= KEY_FALL[0][0] && f < RING_OPEN;
+    if (ember.visible) {
+      const wide = STONE_R * keySize(f) * 2.15;
+      ember.position.copy(keyStone.position);
+      ember.scale.set(px(wide), px(wide), 1);
+      ember.material.opacity = (0.55 + 0.3 * pulse) * clamp01((RING_OPEN - f) / 3);
     }
     for (let i = 0; i < seatSpots.length; i++) {
       const spot = seatSpots[i];
