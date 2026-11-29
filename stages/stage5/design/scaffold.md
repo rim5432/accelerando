@@ -45,13 +45,11 @@ it is the film, not the scaffold.
 | E11 | T11 | The batch builds no scaffolding; what stands is the batch's own landing — the eight devices' figures decided into the committed stack: the stand-in numbers, the copy and dates, the beam, the gates' proof, the effects, the seams (`C24`). Its audit half ran (`L51`–`L58`); the mount into `film/` has not started (`C21`). | `stage5/T11` | C24, C43 | R66 | standing — stage 5 pays | `grep -l '^// Stand-in:' film/devices/*.js` names no file — today it names eight. |
 
 **The copy, read as a class (`C126`).** The copy is any second copy of the film's files — a
-tree or a loose module, wherever it stands; it is not the folder it happens to sit in. Today
-the class stands in `stages/stage5/slice-s12/film`: `git ls-files
-stages/stage5/slice-s12/film | wc -l`, taken 2026-11-29, names fourteen paths — thirteen film
-files and the slice's own pose adapter, `stages/stage5/slice-s12/film/systems/slice-pose.js`. The row that carries it
-is E3; its trial was `C33`'s answer, recorded `L50`, and has passed, its removal a `C` row's.
-What is not a copy: the probes' mirrors, which stay with their probes as evidence (`C123`), and
-the rehearsal mirrors under `mount/rehearsal/`, which are this period's bench, not the class.
+tree or a loose module, wherever it stands; it is not the folder it happens to sit in. The class
+stood in the slice's own film segment — fourteen paths on 2026-11-29, thirteen film files and
+the slice's own pose adapter — was read once (`E3`, `C33`'s answer, `L50`), and was removed at
+`C44`. What is not a copy: the probes' mirrors, which stay with their probes as evidence (`C123`), and
+the rehearsal mirrors that were this period's bench — they left with it (`C45`).
 
 ## Standing
 
@@ -60,14 +58,14 @@ standing carry one payer: the mount batch, `stage5/T11` (`C24`); the film-owned 
 against the rig (`C23`), the stand-in numbers, the copy and dates, the beam, the gates'
 full-frame proof, the effects and the seams wait for it. The batch still owes two halves: the
 mount into `film/` — the eight devices ported into the committed stack, the stand-ins replaced,
-the exits paid — and the bench this sheet's exits remove, the working surface under `mount/`,
-`reconcile/`, `slice-s12/` and `.lane/`, which leaves with the batch's period. Nothing else
+the exits paid — and the bench this sheet's exits remove: `mount/` and `reconcile/` left at
+`C45`; `slice-s12/` and `.lane/` leave with the batch's period. Nothing else
 this stage built as scaffolding stands: the narration comments left at T10's pass
 (`C128`, `C42`); the paid probe clock offsets left in `C27`'s change; the trials left at
 their rows. The eight devices are the film's; the stand-ins inside them are what the rows
 name.
 
-The stage folder carries `mount/`, `reconcile/`, `slice-s12/` and `.lane/` outside the four
+The stage folder carries `slice-s12/` and `.lane/` outside the four
 parts — the bench those exits remove, not this sheet's to move.
 
 ## The boundary

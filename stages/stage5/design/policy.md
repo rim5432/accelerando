@@ -22,8 +22,8 @@ retold the plan, the rationale or the aesthetic were stand-ins of the record and
 is local — a unit, an order, a pitfall — stays in the code (`C42`, `K20`). It compresses T10.
 
 **P3 · The mount batch** — opened 2026-11-28 by the owner's instruction (`K23`); carried by the
-plan today. **State: in part.** Its audit half ran: the eight devices' reconciles and stills, the
-nine mount reports in `stages/stage5/mount/`, and the two segments and the continuous block the
+plan today. **State: in part.** Its audit half ran: the eight devices' reconciles and stills,
+and the two segments and the continuous block the
 audit delivered (`L51`–`L58`, `C38`). Its mount half is open: the batch that ports the eight
 devices into `film/` and pays every exit standing in [`scaffold.md`](scaffold.md) (`C24`) — the
 film-owned pose functions against the rig (`C23`), the stand-in numbers, the copy and dates, the

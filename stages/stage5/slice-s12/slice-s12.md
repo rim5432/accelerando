@@ -53,7 +53,7 @@ there is no independent post layer in the committed stack.
 
 | Layer | Slice file | Root source reused | Role | Still evidence |
 |---|---|---|---|---|
-| void | `layers/void.html` | `film/systems/void.js`, `tokens.js`, `layer.js`; pose via `film/systems/slice-pose.js` (adapter over `path.js`) | 2D canvas star field, four depth bands, projected through the same pose as the world camera | `stills/layers/void-hold.png`, `void-arrive.png` |
+| void | `layers/void.html` | `film/systems/void.js`, `tokens.js`, `layer.js`; pose via the slice's own adapter over `path.js` (removed at `C44`) | 2D canvas star field, four depth bands, projected through the same pose as the world camera | `stills/layers/void-hold.png`, `void-arrive.png` |
 | world | `layers/world.html` | `film/systems/post.js` (shutter), `film/devices/paper-figure.js` (probe mirror), `path.js` (probe closed-form pose) | three.js scene: circles, diameter, chords, secant, stations A–P, ember stand-in at A; camera 38° fov, alpha renderer | `world-hold.png`, `world-arrive.png` |
 | beam | `layers/beam.html` | `film/systems/beam.js` constants, `tokens.js`; pose via adapter | 2D head glow at the projected A point; arrival impact rings; `lighter` compositing | `beam-hold.png`, `beam-arrive.png` |
 | gate | `layers/gate.html` | `film/systems/change.js`, `film/timing.js` gate table | full-frame hard-cut colour block; expected empty in a `kind: "free"` slot | `gate-hold.png`, `gate-arrive.png` |
@@ -61,7 +61,7 @@ there is no independent post layer in the committed stack.
 | full stack | `index.html` | mounts the five layers above in root order | composite check | `full-hold.png`, `full-arrive.png` |
 
 Slice-owned non-mirror files: `path.js` (probe closed-form camera, copied),
-`film/systems/slice-pose.js` (adapter exposing the rig subset `poseAt / projectorAt /
+the slice's own pose adapter (removed at `C44`; it exposed the rig subset `poseAt / projectorAt /
 moveAt / stationFrameAt` to the 2D layers, backed by `path.js`), and the five layer
 html files.
 
@@ -349,5 +349,5 @@ fault is the flat geometry and unanchored light, not the absence of bloom or gra
 - Read-only inputs (not modified): the five layer files under `film/layers/` (void, world, beam, gate, hud),
   the eleven systems under `film/systems/` (post, hud, beam, camera, void, layer, tokens, change, curve, depth, journey),
   `film/timing.js`, the probe `stages/stage5/probes/s12/` (index, path, film tree, modules),
-  `stages/stage5/reconcile/after/s12.md`, `reconcile/mirror-drift.md`,
+  the reconcile pages (removed at `C45`),
   `reference/08_notes/effects.md`, `stages/stage5/runtime/snapshots/slice-s12-ref/`.

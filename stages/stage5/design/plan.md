@@ -329,7 +329,7 @@ line. The probe window is re-anchored to the film clock (`C27` paid 2026-11-28):
 ### T11 · The mount batch
 
 - **T11.1** The pre-mount audit. The eight devices' pose deltas, reconciles and reconcile stills,
-  the nine mount reports in `stages/stage5/mount/`, and the audit rows the log carries
+  and the audit rows the log carries
   (`L51`–`L58`): the act's two segments and the continuous block it plays through.
 - **T11.2** The mount into `film/`. The batch that ports the eight devices into the committed
   stack and pays every exit standing in [`scaffold.md`](scaffold.md) (`C24`): the film-owned pose
