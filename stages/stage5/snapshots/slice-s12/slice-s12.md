@@ -1,7 +1,7 @@
 # Slice s12 · vertical slice report (IMO 2025)
 
 > Scope: one independent five-layer composition for film slot s12, built inside
-> `stages/stage5/slice-s12/`. Root `film/` live files and `probes/s12/` source were
+> `stages/stage5/snapshots/slice-s12/`. Root `film/` live files and `probes/s12/` source were
 > not edited. All measurements below are on disk under `stills/layers/`; render logs
 > are next to the mp4s in `renders/`.
 
@@ -179,7 +179,7 @@ this pass (background composition / device star brightness).
 
 ## 4. Validation state
 
-`hyperframes@0.9.94 check stages/stage5/slice-s12 --no-cache`
+`hyperframes@0.9.94 check stages/stage5/runtime/slice-s12 --no-cache`
 (the report lived in the slice's engine check cache, pruned as regenerable; re-run the check to
 regenerate it):
 

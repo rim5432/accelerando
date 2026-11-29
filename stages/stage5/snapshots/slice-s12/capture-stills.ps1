@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location 'D:\myhyperframes\accelerando'
 . .\tools\env.ps1
 
-$slice = 'stages\stage5\slice-s12'
+$slice = 'stages\\stage5\\runtime\\slice-s12'
 $out = Join-Path $slice 'stills\layers'
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 

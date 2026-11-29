@@ -2,7 +2,7 @@
 # Each root junctions the shared film/assets/layers mirrors; path.js is copied (file junction
 # is not supported on NTFS). This is a still-capture convenience only; it ships no runtime code.
 $ErrorActionPreference = 'Stop'
-$slice = 'D:\myhyperframes\accelerando\stages\stage5\slice-s12'
+$slice = 'D:\myhyperframes\accelerando\stages\\stage5\\runtime\\slice-s12'
 $roots = Join-Path $slice 'stills\layers\roots'
 
 $layers = @('void', 'world', 'beam', 'gate', 'hud')

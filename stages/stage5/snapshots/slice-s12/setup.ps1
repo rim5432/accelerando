@@ -2,7 +2,7 @@
 # Does NOT touch film/ live files or probes/s12/ source. Run once from repo root.
 $ErrorActionPreference = 'Stop'
 $repo = 'D:\myhyperframes\accelerando'
-$slice = Join-Path $repo 'stages\stage5\slice-s12'
+$slice = Join-Path $repo 'stages\\stage5\\runtime\\slice-s12'
 
 $dirs = @(
   'film\systems', 'film\devices', 'layers',

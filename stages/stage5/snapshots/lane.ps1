@@ -7,7 +7,8 @@
 #
 # `run` is the safe form: it takes the lock, runs the command, and gives the lock back even when
 # the command fails. A lock left by a killed agent goes stale after -StaleMin minutes and the next
-# waiter clears it. The lock is a directory at stages/stage5/.lane: its creation is the one atomic
+# waiter clears it. The lock is a directory at work/stage5/.lane — the bench shelf, not the stage
+# folder: a stage folder holds records only (`C47`). Its creation is the one atomic
 # step, so two agents cannot both hold it.
 param(
   [Parameter(Position = 0)][ValidateSet('status', 'acquire', 'release', 'run', 'queue')][string]$Action = 'status',
@@ -21,7 +22,7 @@ param(
 $ErrorActionPreference = 'Stop'
 # The lock lives beside the stage's runtime/, not inside it: runtime/ is a record, and every file
 # there must be named by a log row (tools/stage_check.py · T).
-$lock = Join-Path (Split-Path -Parent $PSScriptRoot) '.lane'
+$lock = Join-Path (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))) 'work\stage5\.lane'
 $owner = Join-Path $lock 'owner.json'
 
 function Read-Owner {
