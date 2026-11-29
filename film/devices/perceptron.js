@@ -26,6 +26,7 @@ const CORRECTIONS = [
   { lit: FIRST + 40, swing: FIRST + 54 },
 ];
 const LINE = [-30, -10, 8].map((d) => (d * Math.PI) / 180); // the line's lean: at the crash, after each swing
+const RIM = 63; // slab-local y where the off-face rule meets the board's top silhouette on screen (C133, measured)
 const WIRE = [0.13, 0.24, 0.36]; // the web's even light, as each correction leaves it
 const PATH = 0.34; // the light a trial's own path carries over the web
 const INTAKE = 0.12; // one light step the web's input-side links take while a chip feeds the root
@@ -512,10 +513,44 @@ export function makePerceptron(THREE, { solid, line }) {
   const rule = new THREE.Group();
   rule.position.z = px(46);
   slab.add(rule);
+  // The rule's two ends run out of ink (stage2/C133). The outer end fades to 0 just inside the
+  // slab's rim over ~8 px, so it never hangs past the edge in the air; the inner end only softens
+  // the capsule's hard cap over 2–3 px, its reach kept. The fade rides the bar's own material as an
+  // end alpha on the existing geometry — no new part, layer or token; brightness, colour, the reach
+  // on the board and the position keep their measured values.
+  const END = {
+    outerZero: { value: px(RIM) },
+    outerRamp: { value: px(8) },
+    innerZero: { value: px(-147.5) },
+    innerRamp: { value: px(2.5) },
+  };
+  const inkEnds = (material) => {
+    material.transparent = true;
+    material.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, END);
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying float vAxis;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvAxis = position.y;");
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform float outerZero;\nuniform float outerRamp;\nuniform float innerZero;\nuniform float innerRamp;\nvarying float vAxis;",
+        )
+        .replace(
+          "#include <color_fragment>",
+          `#include <color_fragment>
+        float endAlpha = 1.0;
+        endAlpha *= 1.0 - smoothstep(outerZero, outerZero + outerRamp, vAxis);
+        endAlpha *= smoothstep(innerZero - innerRamp, innerZero, vAxis);
+        diffuseColor.a *= endAlpha;`,
+        );
+    };
+  };
   const bar = new THREE.Mesh(
     new THREE.BoxGeometry(px(4), px(300), px(2)),
     new THREE.MeshBasicMaterial({ color: PALETTE.paper }),
   );
+  inkEnds(bar.material);
   rule.add(bar);
   const barGlow = new THREE.Mesh(
     new THREE.PlaneGeometry(px(36), px(316)),
@@ -527,6 +562,7 @@ export function makePerceptron(THREE, { solid, line }) {
       depthWrite: false,
     }),
   );
+  inkEnds(barGlow.material);
   barGlow.position.z = px(-1);
   rule.add(barGlow);
   // The rule's ridge (stage2/C103): the line's light stands off the slab as a low sheet — bright at
@@ -629,6 +665,14 @@ export function makePerceptron(THREE, { solid, line }) {
     const green =
       between(since, LEARN - 1, LEARN + 1) * (1 - between(since, LEARN + 2, LEARN + GREEN));
     rule.rotation.z = LINE[0] + (LINE[1] - LINE[0]) * swung[0] + (LINE[2] - LINE[1]) * swung[1];
+    // The outer ink-out rides the line's own lean: where the bar crosses the slab's rim in this
+    // pose, it ends a hair inside it over the 8 px before the edge (stage2/C133). RIM is the
+    // slab-local y where the off-face bar (z=46) meets the board's top silhouette on screen — the
+    // rim itself sits at z=8 under the station's tilt, so the plain half-height overhangs the face.
+    const th = rule.rotation.z;
+    const vTop = RIM / Math.max(Math.cos(th), 0.2);
+    const vSide = WIDTH / 2 / Math.max(Math.abs(Math.sin(th)), 0.3);
+    END.outerZero.value = (Math.min(vTop, vSide) - 1) * PIXEL;
     // What a sorted thing shows — a hero ring or a sample: its place between scatter and slot, how
     // far it is lit for a failed guess, and where the wave's crest is at it.
     const sorted = ({ from, to, fix }, order) => {

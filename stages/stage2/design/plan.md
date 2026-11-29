@@ -1,7 +1,7 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
-> ([`choices.md`](choices.md) · C8). The work T1 to T22 is finished, each with its row; `T23`
+> ([`choices.md`](choices.md) · C8). The work T1 to T23 is finished, each with its row; `T24`
 > is `P7`'s open line. The plan stays open for the person's own read
 > ([`policy.md`](policy.md) · P1; `C42`) and for `P7`'s second pass. The
 > periods after P1 are period rows in `choices.md`, not tasks.
@@ -461,3 +461,20 @@ and the board is matter; no other frame moved.
   against the pre-change still.
 
 **Status.** Done — L66 (`C132`, `R168`).
+
+### T24 · The rule line's two ends run out of ink
+
+- **T24.1** The Perceptron's rule bar and its glow carry their own end alpha on the existing geometry:
+  the outer end fades continuously to 0 over ~8 px just inside the slab's rim, so it never hangs past
+  the edge in the air; the inner end softens the capsule's hard cap over 2–3 px, and its reach to the
+  head keeps the measured ~160 px. The outer zero rides the line's own lean through the three poses;
+  the ridge wall owns neither end and is untouched.
+- Out of scope: every other device and slot, `timing.js`, any new node, layer, part, mesh, mask plane,
+  beat, camera move, colour or token; brightness, colour, on-board length and position keep their
+  measured values; the web links, the wake and the curve stub stand as they were; the HUD and the two
+  gates untouched; slot 5's arrival (`C26`) stands as it was.
+- *Comes to:* two inked ends on the slot 2 rule, read to [`aesthetic.md`](aesthetic.md) A13/A15/A18
+  and [`space.md`](space.md) · Slot 2; the seek test holds on the changed part; slot 5's arrival is
+  re-verified byte-identical against the same-encoder still.
+
+**Status.** Done — L67 (`C133`, `R169`).
