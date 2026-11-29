@@ -23,12 +23,12 @@ import { PALETTE } from "./tokens.js";
 
 const RINGS = 41; // vertices along the ribbon: the trail's SAMPLES + 1
 const HEAD_PX = 2.4; // px across the ribbon's half-width at the head, at a station's depth
-const TAIL_PX = 0.35; // the same at its tail: a hair, so the ribbon leaves rather than stops
+const TAIL_PX = 0; // the same at its tail: the ribbon narrows to a point, it leaves rather than cuts
 const TAIL_BEND = 1.3; // the taper's shape: the tail thins faster than it runs
 const EYE = 0.45; // of the inverse depth the width answers to: 1 is a world of true thickness, 0 a picture's
 const HEAD_CORE = 0.8; // of the ribbon's length where the head's white has taken the band
-const WAKE_LIGHT = 0.45; // how much of the ribbon's light stands once the head has struck (the line)
-const WAKE = 55; // frames the trail takes to cool once the head stops (mirrors beam.js · WAKE)
+const WAKE_LIGHT = 0.12; // how much light stands once the head has struck: a cold hairline, not a match for the board's grid, rings and decision line
+const WAKE = 32; // frames the after-image takes to cool once the head stops (mirrors beam.js · WAKE)
 const RING_HOLD = 6; // frames the head-side rings hold past the tail's cool-out: the stretch cools end to end, not as one dimming pass (stage2/C131 · sys-09)
 const WIDEST = 7; // px, the ribbon's half-width at its widest: a burst's tight stand must not draw a stick
 
@@ -173,9 +173,10 @@ export function makeWake(THREE, rig, beam, camera) {
           .lerp(shades[1], Math.min(1, Math.max(0, (u - (1 - HEAD_CORE)) / HEAD_CORE)));
         // The tail lets go first: the head-side rings hold a short band past it, so the stretch
         // loses its heat end to end rather than as one scalar dimming (sys-09). WAKE mirrors beam.js.
+        // The tail's own light runs to true 0 with the width: no floor keeps a stub lit at the end.
         const ringAge = Math.max(0, since + RING_HOLD * (1 - u));
         const ringFade = Math.max(0, 1 - ringAge / WAKE);
-        const glow = light * ringFade * (0.3 + 0.7 * Math.pow(u, 1.2));
+        const glow = light * ringFade * Math.pow(u, TAIL_BEND);
         for (let side = 0; side < 2; side++) {
           const v = (k * 2 + side) * 3;
           colours[v] = tint.r;

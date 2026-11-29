@@ -43,7 +43,7 @@ material.** Opened by the person's word to pile material after the film's whole-
 and the film-wide reading that decided what to add. Out: a new node, layer, device or beat; a
 camera move or change step; a new colour or palette token; any change to the film's systems
 (`film/systems/*`) — this round the systems are stage 4's, charged there once; the HUD's stillness;
-the gates; anything the grammar proof's `Out` names. It compresses T20, T21, T22.
+the gates; anything the grammar proof's `Out` names. It compresses T20, T21, T22, T23.
 
 **Amendment, 2026-11-29.** The round is narrowed to this stage's slots 2 and 3; the clause that
 charged the systems to stage 4 is withdrawn. The admission now covers, besides the two devices'
@@ -80,7 +80,7 @@ use: what a later reader may take from them, and where the live version of it no
 | Matter and light | **sealed** · P4 | T17 | The two devices' own parts and effects, the beam's dash, the sky's depth, a depth blur inside a hold: every new object, light and material a row, each batch read to the pages after it | The grammar's camera moves and change steps; the palette's rules — one red, `amber` a failed guess's; the HUD's stillness; a new layer, node or device; anything the grammar proof's `Out` names | C102–C109; [`../runtime/log.md`](../runtime/log.md) · L43–L48 | R147 |
 | C94's code half | **sealed** · P5 | T18 | `beam.js`'s `noteLight` and `ownLight`, the glow's second pass in `beam.html`, the six comments that named C92, and the slice rendered again | A new colour or a new beat; the words' ring's timing; anything the grammar proof's `Out` names | C110; [`../runtime/log.md`](../runtime/log.md) · L49 | R148 |
 | The stray line, the one rule, the board's matter | **sealed** · P6 | T19 | The curve's dim at a dash's opening, the rule's ghosts dropped and its swing stepped, the board's pieces and squares given a finish — every changed line of the slice's own `film/`, the slice rendered again | A new layer, node or device; the grammar's camera moves and change steps; a new colour; anything the grammar proof's `Out` names | C111–C113; [`../runtime/log.md`](../runtime/log.md) · L50 | R149 |
-| The slice's matter, second pass | **open** · P7 ← P4 | T20, T21, T22 | Matter and light on the two devices' own parts and their light; the film-wide pile read that decided what to add, kept as a shelf until its batches land; amended 2026-11-29: the shared pieces the two slots wear — the dash and the comet, the sky's depth, the hold's depth blur, the arrival's pool | A new device, layer, node or beat; a camera move or change step; a new colour or token; the HUD's stillness; the gates; anything the grammar proof's `Out` names — amended 2026-11-29: the clause charging `film/systems/*` to stage 4 is withdrawn, the round being narrowed; the shared pieces add only to an existing system's own part or light | C129, C130, C131; [`scaffold.md`](scaffold.md) · E20, E21, E22 | R165, R166, R167 |
+| The slice's matter, second pass | **open** · P7 ← P4 | T20, T21, T22, T23 | Matter and light on the two devices' own parts and their light; the film-wide pile read that decided what to add, kept as a shelf until its batches land; amended 2026-11-29: the shared pieces the two slots wear — the dash and the comet, the sky's depth, the hold's depth blur, the arrival's pool | A new device, layer, node or beat; a camera move or change step; a new colour or token; the HUD's stillness; the gates; anything the grammar proof's `Out` names — amended 2026-11-29: the clause charging `film/systems/*` to stage 4 is withdrawn, the round being narrowed; the shared pieces add only to an existing system's own part or light | C129, C130, C131, C132; [`scaffold.md`](scaffold.md) · E20, E21, E22, E23 | R165, R166, R167, R168 |
 | Expression read | **open** · P1 | — | The person watches the whole and the slice; one to three expression questions | New build to satisfy the read | [`choices.md`](choices.md) · C42; [`../runtime/gate-index.md`](../runtime/gate-index.md) | R150 |
 | Later acts | **frozen** · P1 | — | Build on the slice's grammar | Widening the slice, or adding elaboration before the read | [`constraints.md`](constraints.md) · K9–K13 | R151 |
 
@@ -99,6 +99,10 @@ frozen at `P1`, one open at `P7` — and twenty-two tasks, every one with its ro
 lines: `T20` the second-pass matter on the two devices, `T22` the slice's shared pieces, and
 `T21` the pile read, which builds nothing and decides nothing. Its shelf stands until the last
 paying batch lands (`E21`).
+
+Judged today, 2026-11-30, `P7`: nine scopes as above, and twenty-three tasks, every one with its
+row. `P7` carries a fourth line, `T23`, the corrected dash trail: the rings on the head's own path,
+the taper to a point, the cold post-arrival hairline, the short run off the face.
 
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.

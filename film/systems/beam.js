@@ -14,9 +14,10 @@ const LEAN = (14 * Math.PI) / 180; // of the ellipse's long axis from the pictur
 const LIFE = 3; // frames the band is drawn for: long enough to cross the frame at a stand on the head
 const SPEED = [0.78, 0.4, 1.35]; // world units: the front's radius is the first, plus the second times the age in frames to the third
 const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse three-quarters wide
-const TRAIL = 0.2; // s of the head's path the trail covers
+const TRAIL = 0.2; // s of the head's path the trail covers through a dash
+const POST_TRAIL = 0.12; // s the short run keeps behind the parked head: it hugs the dock, it does not reach back across the board
 const SAMPLES = 40;
-const WAKE = 55; // frames the trail takes to cool once the head stops; the line stands while the device is read
+const WAKE = 32; // frames the after-image takes to cool to nothing once the head stops: a hairline, not the board's own lines
 const BAND_REST = 8; // frames after the strike that the band about the line takes to fold into it: the band is the motion, the line the light's wake
 const SPARKS = 56;
 const SPARK = { life: [4, 9], off: [4, 30], size: [2.5, 5] }; // a spark's frames alive, its reach off the line in px of the film, its px
@@ -99,20 +100,24 @@ export function makeBeam(rig) {
     return { origin, up: turn[0], depth: turn[1], radius, rings, age, flash, spokes };
   }
 
-  // The stretch of the curve the head has covered in the last TRAIL seconds, oldest first, and how
-  // much of it is still lit. Through a dash that stretch is live: the camera follows the head, so the
-  // head's own places on the film would fold into one, and the stretch is of the world, projected as
-  // it stands. Once the head has struck, the same stretch is frozen where it lay and cools there —
-  // a light's wake still standing behind the head while the board is read.
+  // The stretch of the head's own path in the last TRAIL seconds, oldest first, and how much of it
+  // is still lit. Each ring is the head where it stood at that instant — station plus its hold travel,
+  // the dock ride itself — so the trail's last ring lands on the head and bends in with it when the
+  // head parks; a point on the curve would stay behind on the ride. Through a dash that stretch is
+  // live: the camera follows the head, so the head's own places on the film would fold into one, and
+  // the stretch is of the world, projected as it stands. Once the head has struck, only a short run
+  // behind the dock remains and cools there: a light's wake, a hairline behind the head while the
+  // board is read.
   function trailAt(t) {
     const node = nodeAtFrame(frameOf(t));
     const since = changeAt(node, t).since; // frames since the arrival, negative through the dash
     const fade = since < 0 ? 1 : Math.max(0, 1 - since / WAKE);
     if (!fade) return null;
     const head = since < 0 ? t : t - since / FILM.fps; // the arrival, where the tail stops moving
+    const span = since < 0 ? TRAIL : POST_TRAIL;
     const points = Array.from({ length: SAMPLES + 1 }, (_, k) => {
-      const at = head - TRAIL * (1 - k / SAMPLES);
-      return rig.curve.pointAt(journeyAt(at).s);
+      const at = head - span * (1 - k / SAMPLES);
+      return rig.headAt(at);
     });
     return { points, fade, live: since < 0 ? 1 : Math.max(0, 1 - since / BAND_REST), since };
   }

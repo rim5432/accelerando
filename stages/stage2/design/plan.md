@@ -1,8 +1,8 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
-> ([`choices.md`](choices.md) · C8). The work T1 to T19 is finished, each with its row; `T20`,
-> `T21` and `T22` are `P7`'s open lines. The plan stays open for the person's own read
+> ([`choices.md`](choices.md) · C8). The work T1 to T22 is finished, each with its row; `T23`
+> is `P7`'s open line. The plan stays open for the person's own read
 > ([`policy.md`](policy.md) · P1; `C42`) and for `P7`'s second pass. The
 > periods after P1 are period rows in `choices.md`, not tasks.
 
@@ -436,3 +436,28 @@ and the board is matter; no other frame moved.
   seek test holds on each changed part.
 
 **Status.** Done — L65 (`C131`, `R167`).
+
+### T23 · The trail's own seat on the head
+
+- **T23.1** The shared dash trail, corrected on the two slots' own part: each ring stands where
+  the head itself stood at that instant — station plus its hold travel and the dock ride — so the
+  trail's last ring lands on the head's radius and bends in with it when the head parks; a point
+  sampled on the curve stays behind on the ride.
+- **T23.2** The stretch reads as a tail, not a stick: over the dash's trail time the ribbon narrows
+  from the head's `HEAD_PX` 2.4 half-width to a point, and the tail-end light runs to true 0 with the
+  width — no floor keeps a stub lit; neither end cuts hard.
+- **T23.3** After the strike the wake cools to a cold hairline within 8–10 frames: a faint passage
+  only, not a match for the board's grid, rings and decision line; after the hold's early frames it
+  is essentially unreadable. The sparks stay the offline scatter they were.
+- **T23.4** Once docked the trail keeps only the short run behind the parked head, outside the
+  board's face or hugging the head; the stretch that crossed the face goes. The curve stub and the
+  trail never read at one weight: the dash band folds into the line within the band's rest, the stub
+  owns its own cool-out, and the hold keeps the wake's cold tier alone.
+- Out of scope: every other device, every other slot, `timing.js`, any new node, layer, part, beat,
+  camera move, colour or token; the HUD untouched; the two gates untouched; slot 5's arrival
+  (`C26`) stands as it was; sys-09's ring-by-ring cool-out and its six-frame head-side hold stay.
+- *Comes to:* one corrected trail on the slot 2 hold, read to [`aesthetic.md`](aesthetic.md) and
+  [`space.md`](space.md); the seek test holds on the changed part; slot 5's arrival is re-verified
+  against the pre-change still.
+
+**Status.** Done — L66 (`C132`, `R168`).
