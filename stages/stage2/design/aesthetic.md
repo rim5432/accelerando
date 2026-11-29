@@ -25,6 +25,64 @@ carriers are [`constraints.md`](constraints.md) K16; the curve is
 [`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md) and
 [`tools/clock/generate.py`](../../../tools/clock/generate.py).
 
+The page's clauses are its binding lines: one setting to a row, each naming the `C` that decides
+it. A clause decides nothing by itself; it is the page's citable form of a decision already
+recorded. The prose below is the reading that explains the clauses; where a reading and a clause
+disagree, the clause wins.
+
+## The clauses
+
+### The stage
+
+| # | Clause | Decided |
+|---|---|---|
+| A1 | The act opens with two machines — one learns, one wins; the dash out of slot 2 is the arrival of slot 3. | C9–C10, K10 |
+| A2 | The stage's grammar is a burst, a dash and a crash; a hold that attends; a leave that follows the head on; a draw-back and a push; a ring that marks a move. | C49 |
+| A3 | The boom is a ring of the head's light: a thin annulus, frame-wide when it leaves, its lines reading as striations, the spokes outside it — a wall crossing the picture, not a ring that blinks. | C75 |
+| A4 | The air thins about the subject: the nearest stars carry a share of their light, a cosine bell with no rim; the field keeps its density at the frame's edges. | C76 |
+| A5 | Through the dash the trail is a comet: a band of `beam-pink` about the line, wide and bright at the head, a hair at its tail, the head's sparks scattered off it. | C107 |
+| A6 | The band folds into the line within eight frames of the strike; under the dot only the line remains. | C107 |
+| A7 | After the strike the covered stretch freezes where it landed and cools; it stands under the dot through the push and most of the glide, and thins to a hair before the win. | C89 |
+| A8 | The note's line is in the dot's own `ember`, the only colour the light has; the word reads as spoken by the lit thing, not captioned by the film. | C79 |
+| A9 | The note and the dot answer on one clock: the word takes a shadow of its own red for nine frames while the dot flares, and both settle together. | C94 |
+| A10 | The palette is `paper`, `wire`, `ember`, with `panel` and `void` as grounds; `amber` is a failed guess; `smoke` is the board's light squares and the champion's answer; one face. | C38, `frame.md` |
+| A11 | The sound is an A open fifth, a click on every pulse, a lower accent and a doubled click at each arrival; no third. | C14 |
+| A12 | The bed borrows a continuous bass-led room and a hit at each change; it adds no whoosh and no riser; the tempo is ours. | C11, `BRIEF.md` |
+
+### Slot 2 · Perceptron · 1958
+
+| # | Clause | Decided |
+|---|---|---|
+| A13 | Slot 2 is a grid slab waiting in the dark, two clusters of ring-nodes wired across it, a bright bar dividing them; the weights are a line, the rings what it sorts. | C72 |
+| A14 | A magazine of eight input chips stands in a tray along the slab's lower edge; one chip is drawn in at each trial. | C72 |
+| A15 | The slab's light has no edge: one gradient is every halo — the bar a capsule that swings with the rule, a ring a pool at 3.8 of its radius with a second spill, a pulse a bead. | C80 |
+| A16 | The face is three tiers — cell lines, a half-cell lattice, the crossings as dust; the slab is at 1.12 so the board fills the frame as the reference's does. | C80 |
+| A17 | At the sort the rule and the face take `leaf` for twelve frames; the machine says **“Got it.”** in `ember`, lit by the dot's answering flare a beat after it lands. | C79, C94 |
+| A18 | Sixty smaller rings stand about the hero rings as samples, `smoke` at rest, two crowds about the two clusters; the rule's light stands off the slab as a low ridge and keeps no place behind it. | C112 |
+| A19 | The correction is one boundary at a time and a step of two frames, not a slide; the ring it corrects takes the same curve. | C112 |
+| A20 | The strike wakes the slab: a ring of paper light runs out from the head's park; the struck edge kicks up dust that falls back on the face. | C103 |
+| A21 | The hold wears the look's depth blur: sharp from the rule back; the tray and the struck edge soften first. | C106 |
+
+### Slot 3 · Deep Blue · 1997
+
+| # | Clause | Decided |
+|---|---|---|
+| A22 | Slot 3 is a lit board in the void, the game's position on the ranks; a white ring opens on a square, a grey ring answers for the champion; a map, not a collector's table. | C77 |
+| A23 | Each ring sits on a bloom of paper light that opens with it and stays after the ring has gone; a move leaves its square lit. | C74, C104 |
+| A24 | A mark is a soft ring of light with one clean edge, not a target; each piece seats under a soft shade; the rim takes the key. | C104 |
+| A25 | A move leaves a wake — `paper` for the machine, `wire` for the champion; a taken piece is dust and a ring on its square, the queen's the largest. | C104 |
+| A26 | The camera lands on the board and goes in: magnification grows by half again over thirty frames while the aim settles on the two landing squares; the near rank leaves the bottom and the far rim rises clear of the HUD's sky. | C84 |
+| A27 | The hold is seen through a lens: the near rank soft, the play and a piece in the air over it sharp, the far rank sharp. | C106 |
+| A28 | At the rook's landing the win is a word in the film's own row — **“AI wins.”** in `ember`, whole within two frames and held until the cut; the word and the dot answer on one flare, nine frames on both. | C88, C94 |
+| A29 | The three pulses sit thirteen frames apart; the winning landing is eleven frames clear of the boundary. | C77, C78 |
+
+### The curve
+
+| # | Clause | Decided |
+|---|---|---|
+| A30 | The two windows are the film's first date-density pair: the earlier machine takes the longer window, the later one the shorter; the difference is the dates bunching, not a faster cut. | `BRIEF.md`, K16 |
+| A31 | The scale rises from the slab to the board; that rise is the camera's first step, not a cut. | K16, T5.2 |
+
 The reference speaks Chinese; ours speaks English ([`BRIEF.md`](../../../BRIEF.md) ·
 *Customizations*; [`frame.md`](../../../frame.md) · *Type*; [`choices.md`](choices.md) C24).
 The reference's HUD is not translated into ours: the copy is a different sentence. The

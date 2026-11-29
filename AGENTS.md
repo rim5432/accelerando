@@ -23,7 +23,9 @@ a code block in a reply.
 - **Comments.** Reserve them for rationale ("why"), constraints, pitfalls and non-obvious decisions.
   Do not narrate what the code plainly does. A comment that retells a stage's plan, rationale or
   aesthetic is not a comment but a stand-in of the record: it is an `E` row in the stage that owns
-  the file, and it exits at that stage's line (`stage1/K21`).
+  the file, and it exits at that stage's line (`stage1/K21`). A semantic setting the code needs
+  points at the aesthetic clause that carries it (`stageN/A<n>`); it is not restated beside the
+  line.
 - **Documentation.** Place file and module documentation at the top. Keep a local comment only where
   it is necessary, and do not relocate a critical explanation away from the code just to centralize
   it.
