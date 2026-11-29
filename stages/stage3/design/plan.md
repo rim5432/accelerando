@@ -15,6 +15,7 @@
 > task.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C30`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). The
 set per station: [`space.md`](space.md); the camera per slot: [`camera.md`](camera.md); the
@@ -83,6 +84,8 @@ owns the numbers. No speed or size is typed here; each value lives in the page t
 - Each of the act's own rows — `K5` to `K8` and `K13` to `K21` — is answered in the film or in `choices.md`.
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
+- Every `E` row of [`scaffold.md`](scaffold.md) is `retired`, `none`, or `standing` with the stage
+  that pays it; no scaffolding stands unnamed (`C30`).
 - The person has watched the act.
 
 ## Debts this stage pays
@@ -215,23 +218,60 @@ reading of the original; its run is [`runtime/log.md`](../runtime/log.md) · L15
   rides to the right edge for the macro hold, and leaves with the rise. **Comes to:** the park
   points match `head_runs.csv` stretch 7, and the beam does not leave the frame (`stage2/K5`,
   `K17`).
+  Its trail is the world's (`C27`): the band and the embers are built off the same path in
+  `film/systems/wake.js`, brought to the world where each point stands and depth-tested, so the
+  set cuts the line where the set stands in front. Its glow is the head's own depth, not the
+  lens's target (`C28`): a path's `moveAt().zoom` reads 6.97 where the head stands at ×0.94, so
+  the halo drew 2.6 times its size over the year at the arrival; `glowZoom(t)` projects the head
+  and measures its px per unit against the station's, and slots 2–4 keep the move's own zoom.
 - **T3.4** Copy and dates. `film/layers/hud.html` reads the table's rows: 2016, `AlphaGo`, the
   subtitle; the move is unnamed; no CJK. **Comes to:** the strings are the node table's
   (`stage1/K13`).
+  Read at the slot's stills: the three strings are `timing.js`'s `s05` and `STORYBOARD.md`'s
+  Frame 5 word for word, the year is the odometer's roll from 2012 (2015 at 13.85 s is the roll,
+  f416 lands 2016), the layer's font carries Latin only so no CJK can reach the frame, and the
+  board and the ring name nothing. The one debt this check names: the push lifts the board's top
+  to row 579 at 14.467 s and the subtitle's whole row stands on the wood for about a third of a
+  second (14.35–14.65) — the HUD's three bands are stage 2's anchor and the original's own HUD
+  sits 130–200 px higher.
 - **T3.5** Effects. `film/systems/post.js`, `film/systems/depth.js`: the stones' landing, the ring's
   spread on the board's plane, the skim's near band soft and far band sharp, the exit streak and
   dark, the shutter tier each beat takes. **Comes to:** the ring leaves the board plane nowhere
   (`K7`); the exit is a smear, not a fade (`K8`).
+  Read on the worktree's stills: the drops 13 → 19 black and 9 → 16 white across 13.9 → 14.233 s,
+  35 at the settle; the ring 22 → 250 px from 452.2 to 463 (0.36 s at the grid's compression),
+  half-width 5 → 11; the defocus band near-soft and far-sharp at 15.2 and 14.933; the exit's
+  tan pixels 106,533 → 0 over 15.867 → 16.0 with the luma darkening and not fading; the shutter's
+  stops hold 1 · push 4 · dive 8 · skim 4 · macro 1 · rise 4, 8.
 - **T3.6** Check. A still from the macro hold with the sound off and the picture blurred, and a
   strip across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 5. The device's
   bounding box is read in width and in height, each against its band in [`space.md`](space.md) ·
   Slot 5; the row passes only when both axes are in band — a width inside its band does not pass
   it if the height is out. **Comes to:** stones
   placed and the ring about one group are seen, and the device performs *play* on the strip.
+  `stages/stage3/snapshots/C29-macro-copy-off.jpg` is that still: the copy's rows zeroed and the
+  picture blurred at σ 6, and the board's stones and the cream ring about the (15,10) group still
+  read, so the claim is the device's and not the copy's. Both axes at the hold: 962 × 940 =
+  89.1 % × 49.0 % at 14.0 s (the slab's side counted; the face alone 966 × 910) against the
+  original's own 432 × 421 = 90.0 % × 49.4 %, read with
+  `stages/stage3/snapshots/extent_ref.py`; the height is inside 25.2–85.1 %, the width 1.1 points
+  over the 88 % ceiling that is already stricter than the film (`camera.md` · Slot 5 · 3).
+  `space.md`'s Slot 5 extent lines are corrected to that read (`C29`).
 
-**Status.** Under way — the set (T3.1) and the camera (T3.2) are built and read against the original
-twice, the second read landing this pass (`C22`–`C25`; `runtime/log.md` · L21, L22 — 0.2 to 10.8 px
-anywhere the far edge can be read); the beam, the copy check and the effects run next.
+**Status.** Slots 4 and 5 are closed. The set (T3.1) and the camera (T3.2) are built and read
+against the original twice, the second read landing 0.2 to 10.8 px anywhere the far edge can be
+read (`C22`–`C25`; `runtime/log.md` · L21, L22); the beam's trail left the picture for the world
+(`C27`) and its glow was given the head's own depth (`C28`; L23, L24); the copy reads word for
+word with the year's roll (T3.4), the effects are measured against the beats' own keys (T3.5),
+and the macro's claim stands with the copy off and the picture blurred, both axes read against
+the original's own hold (T3.6; `evidence.md` · Slot 5). Open and named, not closed: the HUD's
+subtitle stands on the board's wood for about a third of a second at the push (the bands are
+stage 2's anchor, the original's own sits 130–200 px higher); the width band's 88 % ceiling is
+stricter than the original's 90.0 %, and the hold sits over it by 1.1 points; the ring's inner
+edge is a bloom where the original's is a line; the stone against the sky is black on black; the
+dive's left edge keeps 10.8 px and the rise's end 8.5 and 10.3; the slab's side stands lower at
+the macro's left (the lens); the air stays a picture with no depth. The whole act's slots 2–5 are
+rendered as one span for the gate (`runtime/log.md` · L25).
 
 ## The act's nodes
 

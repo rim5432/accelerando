@@ -1,11 +1,6 @@
 /**
  * depth.js — depth-of-field inside one canvas: near things soft, far things sharp.
  *
- * The stack's own blur is a CSS filter on a DOM layer; it has no depth, so it cannot soften by
- * distance. This effect renders the scene once into a target that owns a depth texture, then one
- * full-screen pass linearises that depth against the camera's near/far, measures the circle of
- * confusion against a focus distance, and gathers a fixed disc of taps.
- *
  * The model is one-sided, as the film needs it: a fragment nearer than the focus plane goes soft,
  * a fragment on or beyond it stays sharp. A symmetric |d - focus| would also blur the far side,
  * which no act in this film asks for (frame.md · Motion look, Depth blur).

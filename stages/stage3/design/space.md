@@ -9,7 +9,7 @@ this stage's [`evidence.md`](evidence.md). A station not yet built is marked *de
 Read by [`plan.md`](plan.md) · T2.1 (Slot 4), T3.1 (Slot 5). Admitted as a page by
 [`choices.md`](choices.md) · C6; each station chosen by C9, C12 (Slot 4), C10 (Slot 5); bound
 by [`constraints.md`](constraints.md) · K13, K20; the reasons are
-[`rationale.md`](rationale.md) · C6, C9, C12, C10, K13, K20.
+[`rationale.md`](rationale.md) · R27, R30, R33, R31, R18, R25.
 
 Both stations float on the act's black void; neither has a floor, a room, a scale reference
 or colour carried as evidence (stage 1 · The ground). This act carries the film's only macro
@@ -72,12 +72,21 @@ shot: slot 5's skim reads the Go stones at body scale, and that scale is measure
   lies on the board's plane and spreads from the landed stone. At the hold the board is seen
   obliquely, rim and near edge in view; at the skim the camera is at stone level and the slab
   edge leaves the frame.
-- **Extent on screen.** From `frames.csv` `obj_*`:
-  - f381, 12.700 s, board hold: bbox 24,215–472,727 — 448/480 ≈ 93 % of frame width,
-    band 25.2 %–85.1 % of frame height.
-  - f399, 13.300 s, slow push: bbox 12,215–479,827 — ≈ 97 % of frame width.
-  - f427, 14.233 s, skim; f435, 14.500 s, macro hold; f438, 14.600 s, still: bbox
-    0,215/235–479,851 — the board plane fills the frame width, no rim or edge in frame.
+- **Extent on screen.** The reference's own frames, read as its board's warm hue
+  (`../snapshots/extent_ref.py`; corrected from `frames.csv`'s `obj_*` by `C29`), and the band
+  each is judged against (`C29`):
+  - f381, 12.700 s, board hold: bbox 25,307–456,727 — 432/480 = 90.0 % of the frame's width,
+    421/852 = 49.4 % of its height, the top at 36.0 % and the bottom at 85.3 %.
+  - f399, 13.300 s, slow push: bbox 0,295–465,745 — 466/480 = 97.1 % of the width, its top
+    at 34.6 % and its bottom at 87.4 %.
+  - f405, 13.500 s, dive: bbox 0,258–479,828 — the plane fills the frame's width, 571 px = 67.0 %
+    of its height.
+  - f427, 14.233 s, skim: bbox 0,396–479,851; f435, 14.500 s, macro hold: bbox 0,307–479,851
+    — the board plane fills the frame width, no rim or edge in frame.
+  - The band: the device's box must sit within 60–88 % of the frame's width, aim ≈ 69 %, and
+    25.2–85.1 % of its height, aim ≈ 60 %. The 88 % ceiling is the station's own 950 px at 1:1
+    and is stricter than the original's 90.0 % hold; the hold's ×1.03 stand puts it over by about
+    a point (`camera.md` · Slot 5 · 3).
 - **Depth band.** Board slab mid at the hold; stones near at the skim, the ring on the stone
   plane. The near band softens first under the depth blur, the far band never, so a skim
   across the board reads as a skim (`frame.md` · Motion look, Depth blur).

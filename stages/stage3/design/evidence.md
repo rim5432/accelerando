@@ -9,7 +9,7 @@ departure frames admits no camera choice (`stage1/design/constraints.md` · K16)
 
 Read by [`plan.md`](plan.md) · T2.2 (Slot 4), T3.2 (Slot 5). Admitted as a page by
 [`choices.md`](choices.md) · C8; bound by [`constraints.md`](constraints.md) · K16, K18, K20; the
-reasons are [`rationale.md`](rationale.md) · C8, K16, K18, K20.
+reasons are [`rationale.md`](rationale.md) · R29, R21, R23, R25.
 
 The capture is 480×852 at 30 fps; pixels are capture pixels, ×2.25 for the film's 1080×1920. The
 speeds in the Camera cell are the note's, quoted with its phase (`camera.md` § 2 row n, phase
@@ -140,3 +140,86 @@ the original's is a line; the move's stone against the sky is black on black, so
 only once it crosses the board's lit face, where the original's grey smudge reads throughout; the
 arrival's frame itself cannot be read; the dive's left edge and the rise's end keep 8–10 px; and
 the slab's side still stands lower at the macro's left, the lens's own limit (`C22` · 6).
+## Slot 5 · The head's glow — T3.3 · C28
+
+The glow read before and after `glowZoom(t)`, on the beam layer's own stills at 1:1, with the
+weak-red mask's box as the measure (the core and the halo together, the hairline excluded):
+
+| Beat | Before | After | The original |
+|---|---|---|---|
+| 13.850 s, the arrival's close stand | 260 × 260 px disc | a point with its hairline | f376–f378: a point and a hairline |
+| 14.000 s, the hold | 234 × 234 px at (633, 431) | 86 × 86 px at (630, 435) | f391 99 × 86 at (630, 410) |
+| 4.000 s, the burst; 11.500 s, slot 4 | as built | as built | unchanged |
+
+The lens read 6.97 where the head stood at ×0.94: the path's target is an aim point 2.2 u under
+the camera, not the head, and `moveAt()` answers for the path by its distance from that point.
+`glowZoom(t)` projects the head and the point 0.01 u to its right through the same projector the
+set is drawn with and divides their apart in px by `STATION_SCALE` = 1/`PIXEL`; at slot 5 that
+is 170 px per unit against the station's 179.9. A move that is not a path still returns
+`move.zoom`, so slots 2–4 keep the number they had, checked at 4.0 and 11.5.
+
+**Not closed, and not this change's:** every arrival draws the impact's eight rings (`C44` kept
+them), where the original's arrival shows a halo and no rings.
+
+## Slot 5 · The copy, word for word — T3.4
+
+`film/timing.js`'s `s05` against `STORYBOARD.md`'s Frame 5, read on the stills at 13.75, 13.85,
+14.0, 14.467, 15.2 and 15.867:
+
+| The field | `timing.js` | `STORYBOARD.md` | On the frame |
+|---|---|---|---|
+| Year | `2016` | `2016` | an odometer rolling from 2012 — 2015 at 13.85 s is the roll; f416 lands 2016 |
+| Title | `AlphaGo` | `"AlphaGo"` | the decoder's word, the same eight letters |
+| Subtitle | `Beats Lee Sedol four to one in Seoul.` | the same | the same, full stop included |
+
+The move is unnamed and the board carries no in-world label, as `C12` has it. The layer's font
+is a Latin-only subset, so no CJK can reach the frame. The year's 2015 at 13.85 is the reel
+turning and not a wrong string — the odometer's last digit is the one that moves last.
+
+**The one debt this check names.** At the push the board's top rises to row 579 (14.467 s, f434)
+and the subtitle's whole row stands on the wood for about a third of a second — 14.35 to 14.65,
+87 % of that band tan at 14.40 and 89 % at 14.50, clear again by 14.70. The HUD's three bands are
+stage 2's anchor and the original's own HUD sits 130–200 px higher (its year at 94–119, title
+149–168, subtitle 188–207 of 852). The anchor is a film-level value and not this stage's to move:
+**owed to stage 8**, or to the next opening of the HUD's anchors.
+
+## Slot 5 · The effects, read on the beats — T3.5
+
+`film/timing.js`'s beats after the re-key are arrive 411–415, hold 416–425, push 426–437,
+dive 438–444, skim 445–451, macro 452–459, rise 460–477; the readings below are at their frames.
+
+| Effect | The read |
+|---|---|
+| The stones' landing | 13.9 → 14.233: black components 13, 14, 15, 15, 17, 18, 19; white 9, 12, 12, 12, 14, 16, 16. At 14.233 the board carries 35 — 18 black, the move's key stone, and 16 white — as `C23` counted, from `alphago.js`'s `POSITION` (403.8–426.3, the lands' frames) |
+| The ring | open f452.2: radius 22 → 70 (f453.6) → 106 (f455.8) → 172 (f460) → 250 (f463, gone); half-width 5 → 9 → 11; gain 0 → 0.75 → 0.6 → 0.3 → 0. Total 452.2 → 463 = 10.8 frames = 0.36 s, the grid's k = 0.7059 against the original's fifteen frames. The stills at 15.133 and 15.2 show the cream ellipse on the board's plane about the (15,10) stone, and 15.433 has it gone |
+| The defocus band | 15.2, a Laplacian variance through the bands between the near edge and the far one (x 120–520), near to far: 2289, 845, 170, 24, 5.6, 5.8, 4.1, 4.8, 1.7 — the near band soft first, the far band never; 14.933 reads the same way, its first bands 420, 517, 378, 579 against the far ones' 2.7, 9.5, 1.9 |
+| The exit | tan pixels 106,533 at 15.867 → 13,428 at 15.9 → 7,658 at 15.933 → 0 at 16.0; luma 23.3, 13.0, 13.5, 15.5, 17.1 — a smear over three frames and a darkening, never a fade to black (`K8`) |
+| The shutter's tiers | `post.js` `shutterAt(rig, t)`, computed on the rig: hold 1, push 4, dive 8, skim 4, macro 1, rise 4, the rise's tail 8, the exit 8 |
+
+Time boundaries are taken by frame number, since a beat's last drawn frame and its first blank
+can be two samples of one instant: the exit's `EXIT` is 477.9 and the board's last edge still
+shows at 15.933 (f478), which is the smear the beat wants.
+
+## Slot 5 · The macro's claim with the copy off — T3.6
+
+`stages/stage3/snapshots/C29-macro-copy-off.jpg`: the 15.2 s still with the copy's three bands
+zeroed to the void and the picture blurred at σ 6 — the sound off and the picture blurred, as
+the check asks. The board's stones and the cream ring about the (15,10) group still read, so
+*stones placed and the ring about one group* is the device's and not the type's, and the
+station performs *play* with its props alone.
+
+Both axes, at the hold, against the original's own hold:
+
+| | Ours, 14.0 s | The original, f381 | Read |
+|---|---|---|---|
+| Box | 57,692–1,018,1,631 | 25,307–456,727 | |
+| Width | 962 px = 89.1 % of 1,080 (the face alone, 966 = 89.4 %) | 432 px = 90.0 % of 480 | 1.1 points over the 88 % ceiling, 0.9 under the original's own |
+| Height | 940 px = 49.0 % of 1,920 (the face alone, 910 = 47.4 %) | 421 px = 49.4 % of 852 | inside 25.2–85.1 %, 0.4 under the original's |
+
+The two widths are the same box read two ways — with the slab's side and without — and they agree
+to 0.3 points; the height's 30 px is the slab's side, which `space.md` counts as the station.
+
+The height passes. The width is over `space.md`'s ceiling by 1.1 points and inside the original's
+own hold by 0.9: the ceiling is the station's 950 px at 1:1, and the hold's ×1.03 stand puts it
+over — the same reading `camera.md` · Slot 5 · 3 already records for f424. The band is not
+widened here; the page's reference read is corrected instead (`C29`).

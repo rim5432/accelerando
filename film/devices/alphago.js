@@ -1,14 +1,11 @@
-// The AlphaGo node's device: a Go board lying level on the world's plane, stones coming down onto it one after
-// another through the hold, as the original's do, and then the one move the node makes — a black stone that
-// hangs over the board through the push, falls through the dive, seats at the macro, and the ring of light that
-// opens from it and runs out across the board (stage3/T3.1, C22; the slot's path and its records). It is written
-// in the device's frame (systems/camera.js · deviceFrame): x across the film, y the world's up, z toward the
-// viewer at the hold, the board's centre at the path's own `x` and `z`. A length is in px of the board, an
-// intersection in (file, rank), file 1 the left and rank 1 the far side.
+// The board is written in the device's frame (systems/camera.js · deviceFrame): x across the film,
+// y the world's up, z toward the viewer at the hold, the board's centre at the path's own `x` and
+// `z`. A length is in px of the board, an intersection in (file, rank), file 1 the left and rank 1
+// the far side.
 //
-// Its verb is *play*, its claim *beats Lee Sedol four to one in Seoul*. The board's arrival, the camera's
-// push, dive and rise are the path's, not the device's: the plate never moves by itself, and once the rise has
-// carried it out of the picture it is not drawn again — the rig's stand looks back over where it lies.
+// The board's arrival, the camera's push, dive and rise are the path's, not the device's: the plate never
+// moves by itself, and once the rise has carried it out of the picture it is not drawn again — the rig's
+// stand looks back over where it lies.
 //
 // Every state is a pure function of the film's frame: no clock, no chance, nothing kept between frames.
 import { PIXEL } from "/film/systems/camera.js";

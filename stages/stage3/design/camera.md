@@ -12,7 +12,7 @@ Read by [`plan.md`](plan.md) · T1.1 (the head probe), T2.2 (Slot 4), T3.2 (Slot
 a page by [`choices.md`](choices.md) · C7; the path-curve blocks admitted by C13, C14's two paths
 posed and measured; each slot's move paired by C9, C12, C19 (Slot 4), C10 (Slot 5); bound by
 [`constraints.md`](constraints.md) · K5, K14, K15, K17, K20, K21; the reasons are
-[`rationale.md`](rationale.md) · C7, C9, C10, C13, C14, C19, K14, K15, K17, K20, K21.
+[`rationale.md`](rationale.md) · R28, R30, R31, R34, R35, R40, R19, R20, R22, R25, R26.
 
 ## Slot 4 · AlexNet, 2012 · designed — T2.2 · C9, C12, C19, K14, K15
 
@@ -198,6 +198,12 @@ The reference's slot is **136 frames, f357–492, 4.500 s**; ours is **96 frames
 | rise | 442–466 | f460–477 |
 | out (void and rain only) | 467–492 | f478–495 |
 
+- **The windows, re-keyed (`C25`).** The forty keys of the row solve the reference's own frames,
+  not this uniform mapping, so the row's beats stand a little wider than the table's: the
+  storyboard's line reads arrive f411–415, hold f416–425, push f426–437, dive f438–444,
+  skim f445–451, macro f452–459, rise f460–477. The table keeps the design's compression and the
+  bullets below the first read's windows; the path, its keys and their readings are the solved
+  ones ([`../runtime/log.md`](../runtime/log.md) · L22, L25).
 - **Shot size.** Two sizes in one node: the board hold is a medium on the whole slab; the skim
   and macro are the film's only macro, stones as bodies across the plain
   ([`space.md`](space.md) · Slot 5).
@@ -451,7 +457,7 @@ ratio ≈1.00 — round, not foreshortened.
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 5. Proof: [`evidence.md`](evidence.md)
   · Slot 5. Rig: stage 1 `camera.md` · *The rig*. Decided by C10, admitted as a block by C13;
   C14's slot 5 path posed and measured; bound by K6, K14, K15, K17, K20, K21; reasons:
-  [`rationale.md`](rationale.md) · C10, C13, C14, K21.
+  [`rationale.md`](rationale.md) · R31, R34, R35, R26.
 ### The path as tracked — T3.2 · C22, K5, K14, K15, K21
 
 Decided by `C22`; this block is the measured path in the rig's items (`K21`), not a second
@@ -503,7 +509,7 @@ path (`C10`, `C14`).
   original's f410–413 (`C22` · 6). The head's park on the board at the hold is the rig's, not
   read here.
 - **Where the rest is.** Proof: [`evidence.md`](evidence.md) · Slot 5 · The camera against the
-  original. Reasons: [`rationale.md`](rationale.md) · C22.
+  original. Reasons: [`rationale.md`](rationale.md) · R42.
 
 ### The path as tracked, second read — T3.2 · C25, K5, K14, K15, K21
 
@@ -550,4 +556,4 @@ the film at this change alone and paired with the original's frames.
   the board's face; the arrival's own frame is a smear no edge can be read from; the dive's and the
   rise's ends keep 8–10 px; the slab's side still stands lower at the macro's left (the lens, `C22` · 6).
 - **Where the rest is.** Proof: [`evidence.md`](evidence.md) · Slot 5 · The camera against the original
-  (second read). Reasons: [`rationale.md`](rationale.md) · C25.
+  (second read). Reasons: [`rationale.md`](rationale.md) · R45.

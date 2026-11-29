@@ -43,6 +43,7 @@
         import { changeAt } from "/film/systems/change.js";
         import { journeyAt } from "/film/systems/journey.js";
         import { makeBeam } from "/film/systems/beam.js";
+        import { makeWake } from "/film/systems/wake.js";
         import { makeCurveTube } from "/film/systems/curve.js";
         import { makeMaterials } from "/film/systems/materials.js";
         import { makeShutter, shutterAt } from "/film/systems/post.js";
@@ -87,8 +88,16 @@
         const curveTube = makeCurveTube(THREE, rig.curve);
         scene.add(curveTube);
 
-        // The look's materials, and the devices — one to a node — in the world from the first frame,
-        // mounted on the station where the beam arrives and facing its frame (stage2/T7.1, C34).
+        // The head's wake — the trail through a dash and the embers off it — is a thing of the world,
+        // not a mark on the picture (stage3/C27): the set cuts it off where the set stands in front of
+        // it, and its thickness answers to its depth, so a stretch that leaves into depth thins.
+        const wake = makeWake(THREE, rig, beam, camera);
+        scene.add(wake.object);
+
+        // The look's materials, and the devices — one to a node — in the world from the first frame, each
+        // set so that the point its head parks on (stage2/T7.1) stands on the station where the beam
+        // arrives, facing as the station's frame does: the camera's travel is what brings each into the
+        // picture. Each plays its verb from the arrival pulse, and is knocked on it (stage2/C34).
         const KNOCK = { px: 22, turn: (5 * Math.PI) / 180, frames: 10 };
         const materials = makeMaterials(THREE);
         const devices = [
@@ -231,11 +240,13 @@
         function stand(t) {
           rig.applyPose(camera, rig.poseAt(t));
           const light = Math.max(beam.lightAt(t), 0.05);
-          // The curve's window follows the head: the ridden stretch behind shows, the stretch ahead
+          // The curve's window follows the head: the ridden stretch behind it shows, the stretch ahead
           // stays clipped until the reveal slot, when the whole tube draws as built. Once the head has
           // struck and parked on the device, the stub it rode in on is let go — the device stands off
-          // the curve, and the stub would hang in the empty frame like a scratch (C91); a dash opens
-          // with the head still on its dock, so the line comes in only once it rides it (C111).
+          // the curve, and the stub then hangs in the empty frame beside the dot like a scratch (C91).
+          // A dash opens with the head still on its dock, so the stretch behind it is a bare stroke in
+          // the void with nothing it belongs to (stage2/C111): the line comes in only once the head is
+          // off the dock and riding it, and it cools out after the strike as before.
           const frame = frameOf(t);
           if (frame >= HUD_EXIT.f0) curveTube.setWindow(journeyAt(t).s, true);
           else {
@@ -248,6 +259,9 @@
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
           head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
           head.getWorldPosition(headWorld);
+          // The trail stands where the head has just left: rewritten for the instant, so each of
+          // the shutter's instants gathers its own stretch of the wake.
+          wake.update(t);
           // The knock: on the arrival pulse the device lifts and tips, and settles — a damped swing.
           // A flat device parks its parts far from its own origin (the board hangs a `park` behind the
           // dock), so tipping it about the dock would throw the plate across the frame instead of rocking
@@ -258,12 +272,8 @@
             // carry their own entrances and exits inside `play`; the mount batch's rows are gated here
             // instead, so a slot cannot inherit its neighbour's world — before this gate, the s15 island
             // and the s14 cloud stood in s16's paper, s17's black and s18's field (stage5 · mount).
-            // The gate is the mount's own rows': a device of the act's earlier slots hides and shows
-            // itself in its play, and one that was hidden at its making must still be played.
-            if (SLOT_GATED.has(node.id)) {
-              object.visible = frame >= node.f0 && frame < node.f1;
-              if (!object.visible) continue;
-            }
+            if (SLOT_GATED.has(node.id)) object.visible = frame >= node.f0 && frame < node.f1;
+            if (!object.visible) continue;
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
@@ -326,3 +336,4 @@
     </template>
   </body>
 </html>
+

@@ -12,7 +12,7 @@ decision it names is a row of `choices.md`; C5 admits the page.
 
 Read by [`plan.md`](plan.md) · T1.1, T2.6, T3.6. Admitted by [`choices.md`](choices.md) · C5;
 bound by [`constraints.md`](constraints.md) · K12, K20; the reason is
-[`rationale.md`](rationale.md) · C5, K12, K20.
+[`rationale.md`](rationale.md) · R17, R12, R25.
 
 The reference is a measured capture, not a model: its node order, camera speeds and effect
 timings are evidence for what to borrow, recorded in `reference/11_aesthetics/` (`readings.md`,
