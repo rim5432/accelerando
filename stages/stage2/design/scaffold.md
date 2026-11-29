@@ -3,7 +3,7 @@
 A basic document, peer to [`plan.md`](plan.md), piloted at this stage (`C117`). The plan carries
 what each task builds; this sheet carries what of that process must leave, the step in the plan
 that removes it, and the state of its removal. One `E<n>` answers one `T<n>`: `E1` to `T1`, `E19`
-to `T19`, `E20` to `T20`, `E21` to `T21`. A task that built no scaffolding says `none`; a task
+to `T19`, `E20` to `T20`, `E21` to `T21`, `E22` to `T22`. A task that built no scaffolding says `none`; a task
 whose scaffolding still stands names the stage that pays its exit.
 
 It decides nothing and binds nothing. Every row's judgment is a `C` row and its reason an `R`
@@ -49,7 +49,8 @@ the scaffold. A later stage's worktree or export is that stage's, not this sheet
 | E18 | T18 | The four note variants built and thrown away at `C94`: a capsule outline, twin concentric rings, a white frame and a per-letter sine (L39) | `C94`, the change that chose the colour and the shadow | `C120` | `R156` | retired | `grep -c 'RING = 9' film/systems/hud.js` = 1; `grep -c 'RING = 9' film/systems/beam.js` = 1; `grep -c 'border' film/layers/hud.html` = 0; `grep -c 'outline' film/layers/hud.html` = 0 |
 | E19 | T19 | The Perceptron's two `wire` ghost boxes and `GHOST` (`C112`); the curve's ungated dim before `C111` | `C111`–`C112`, in the change that made the dash's own progress the gate and the rule one place (L50) | `C120` | `R156` | retired | `grep -c 'GHOST' film/devices/perceptron.js` = 0; `grep -c 'progress - 0.18' film/layers/world.html` = 1 |
 | E20 | T20 | The batch's measurement bench: the stills and strips taken under `work/stage2/` for the two proofs — the strip across a trial's feed, the residue still on the face, the strip across the board's exchange and its still — and the strip and still scripts and any measurement script left at `work/`'s root for this batch. The devices' parts and light the batch lands are the film's code and stay; the probes under `stages/stage2/probes/` are evidence (`C123`) | `stage2/T20`, the change that lands the batch; the bench's files leave with that change (`C127`), each named in the batch's log row | `C129` | `R165` | standing — stage 2 pays | `test ! -d work/stage2`; `work/`'s root carries no script this batch took the strip or still with (the bench's own list is in the batch's log row) |
-| E21 | T21 | The analysis shelf: `work/ideas/**` — the seven slice files (`games-front.md`, `games-back.md`, `field.md`, `proof-front.md`, `proof-mid.md`, `proof-back.md`, `systems.md`), `README.md`, `SPEC.md`, 183 entries. The four paying batches: this stage's (`C129`, `stage2/T20`), stage 3's slot 4/5 batch (`stage3/T2`, `stage3/T3`), stage 4's two batches (`stage4/T2`–`T6`), stage 5's mount batch (`stage5/T11`). No residue file survives: an entry not taken is named and not taken in the receiving row, after `C109`'s fashion | `stage2/T21`'s change that lands the last paying batch's `C` row — `C129`, `stage3/C37`, `stage4/C53`, `stage4/C54`, `stage5/C43`; until then the shelf stands read-only, and no row builds from it twice | `C130` | `R166` | standing — stage 2 pays, stages 3, 4 and 5 carry their own batches | `test ! -d work/ideas`; `git status --porcelain` empty at that change |
+| E21 | T21 | The analysis shelf: `work/ideas/**` — the seven slice files (`games-front.md`, `games-back.md`, `field.md`, `proof-front.md`, `proof-mid.md`, `proof-back.md`, `systems.md`), `README.md`, `SPEC.md`, 183 entries. The four paying batches: this stage's (`C129`, `stage2/T20`), stage 3's slot 4/5 batch (`stage3/T2`, `stage3/T3`), stage 4's two batches (`stage4/T2`–`T6`), stage 5's mount batch (`stage5/T11`). No residue file survives: an entry not taken is named and not taken in the receiving row, after `C109`'s fashion. **Amendment, 2026-11-29.** The shelf's payers are now stage 2's two batches only, `T20` (`C129`) and `T22` (`C131`); the other three stages' record sets were withdrawn (`7bdd77c`, and stage 4's by a three-way reversal). The shelf is deleted whole when the last of those two lands, and nothing of it is kept; untaken ids live only in the batches' *named and not taken* clauses | `stage2/T21`'s change that lands the last paying batch's `C` row — `C129`, `stage3/C37`, `stage4/C53`, `stage4/C54`, `stage5/C43`; until then the shelf stands read-only, and no row builds from it twice | `C130` | `R166` | standing — stage 2 pays (`T20`, `T22`) | `test ! -d work/ideas`; `git status --porcelain` empty at that change |
+| E22 | T22 | The batch's measurement bench: the strip of the arrival's pool on the Perceptron's slab face and the still of the hold's blur edge at `s02`, and the strip and still scripts and any measurement script left at `work/`'s root for this batch, under the bench directory `work/stage2/` (`E20`'s row names it). The shared pieces the batch lands are the film's code and stay; the probes under `stages/stage2/probes/` are evidence (`C123`) | `stage2/T22`, the change that lands the batch; the bench's files leave with that change (`C127`), each named in the batch's log row | `C131` | `R167` | standing — stage 2 pays | `test ! -d work/stage2`; `work/`'s root carries no script this batch took the strip or still with (the bench's own list is in the batch's log row) |
 
 The maker and the measurement behind `E2` stay — `tools/make_track.py` and `measure_onsets.py` are
 the proof of the means, not the track (`C123`). The two stand-in fonts under `assets/fonts/` stay —
@@ -68,13 +69,13 @@ the class (`C126`).
 A task that built no scaffolding says so, and a row is not left blank: silence reads as a task
 nobody checked.
 
-Judged today, 2026-11-29, `P7`: twenty-one rows — ten retired, eight none, three standing. `E20`
-waits on `stage2/T20`'s batch and its bench; `E21` waits on the last paying batch's `C` row, four
-stages paying, and the shelf is gone when it lands.
+Judged today, 2026-11-29, `P7`: twenty-two rows — ten retired, eight none, four standing. `E20`
+waits on `stage2/T20`'s batch and its bench; `E22` waits on `stage2/T22`'s batch and its bench;
+`E21` waits on the last of the two stage-2 batches' `C` rows, and the shelf is gone when it lands.
 
 ## The boundary
 
-This sheet answers for T1–T21 of this stage and no other. The stand-in fonts under `assets/fonts/`
+This sheet answers for T1–T22 of this stage and no other. The stand-in fonts under `assets/fonts/`
 are stage 0's pipeline proof and its probes still set them; `assets/audio/standin-bed.wav` is
 stage 0's too — its T8.2, a stand-in for the same real bed of stage 9's, its pipeline probe
 mounting a copy of it — and stage 0's to name, not this sheet's; the devices stages 3–6 mounted as

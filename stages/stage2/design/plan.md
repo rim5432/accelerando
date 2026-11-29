@@ -1,8 +1,8 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
-> ([`choices.md`](choices.md) · C8). The work T1 to T19 is finished, each with its row; `T20` and
-> `T21` are `P7`'s open lines. The plan stays open for the person's own read
+> ([`choices.md`](choices.md) · C8). The work T1 to T19 is finished, each with its row; `T20`,
+> `T21` and `T22` are `P7`'s open lines. The plan stays open for the person's own read
 > ([`policy.md`](policy.md) · P1; `C42`) and for `P7`'s second pass. The
 > periods after P1 are period rows in `choices.md`, not tasks.
 
@@ -129,7 +129,7 @@ sheets lie in its folder. Sheets are taken with
 [`snapshots/snapshot.py`](../tools/snapshot.py) and kept under `runtime/snapshots/`.
 
 The last five are the periods after the gate: `T15` to `T19` are `P2`'s to `P6`'s, each done,
-and the sheet claims each period's set in `Compresses`. `T20`, `T21` are `P7`'s, open.
+and the sheet claims each period's set in `Compresses`. `T20`, `T21`, `T22` are `P7`'s, open.
 
 ### T1 · The base, finished
 
@@ -420,3 +420,19 @@ and the board is matter; no other frame moved.
   copy.
 
 **Status.** Open — `C130`; the shelf stands, `E21`.
+
+### T22 · The slice's track and its air
+
+- **T22.1** The shared pieces the two slots wear, piled from the read: `sys-01` — the arrival's
+  pool rests on the face the head touches, reading the head's own light, the large one; `sys-14` —
+  the pool warms the face's own tone, not only adds `ember`; `sys-09` — the loaded stretch of the
+  world's ribbon cools ring by ring from the tail; `sys-16` — the CoC band's edge eases across the
+  focus plane; `sys-28` — a far star band's short trail keeps its share.
+- Out of scope: every other device (the other fifteen), every other slot, `timing.js`, any new node,
+  beat, camera move, colour or type size; the HUD untouched; the two gates untouched. Each entry's
+  gate line is the entry's own, and this row does not restate it (`C131`).
+- *Comes to:* one strip of the arrival's pool on the Perceptron's slab face and one still of the
+  hold's blur edge at `s02`, read to [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md); the
+  seek test holds on each changed part.
+
+**Status.** Open — `C131`; the batch's bench is `E22`.
