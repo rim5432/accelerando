@@ -324,17 +324,23 @@ line. The probe window is re-anchored to the film clock (`C27` paid 2026-11-28):
 - **T10.2** Each finding is paid in the same change or entered as a debt with the stage that pays
   it (`K20`); no comment survives the change that made it false.
 
-**Status.** Done — the change `C42` and the log row it carries.
+**Status.** Done — L62, the change `C42`.
 
 ### T11 · The mount batch
 
-- **T11.1** The batch that takes the eight devices into `film/` and pays every exit standing in
-  [`scaffold.md`](scaffold.md) (`C24`): the film-owned pose functions against the rig
-  (`C23`), the stand-in numbers ported to the film modules, the copy and dates, the beam, the
-  gates' full-frame proof, the effects and the seams between the eight windows.
+- **T11.1** The pre-mount audit. The eight devices' pose deltas, reconciles and reconcile stills,
+  the nine mount reports in `stages/stage5/mount/`, and the audit rows the log carries
+  (`L51`–`L58`): the act's two segments and the continuous block it plays through.
+- **T11.2** The mount into `film/`. The batch that ports the eight devices into the committed
+  stack and pays every exit standing in [`scaffold.md`](scaffold.md) (`C24`): the film-owned pose
+  functions against the rig (`C23`), the stand-in numbers, the copy and dates, the beam, the
+  gates' full-frame proof, the effects and the seams between the eight windows. This pass does not
+  write the film's modules (`C21`); the half stays owed with the exits.
 
-**Status.** Open — not started; the plan carries it so the exits have a line to name, and
-`stage_check` rule `X` reads it as the payer.
+**Status.** In part — the audit and the act's two segments ran (`L51`–`L58`); the mount into
+`film/` has not started (`C21`), and the eight standing exits in [`scaffold.md`](scaffold.md) name
+this line for it. The plan carries it so the exits have a line to name, and `stage_check` rule `X`
+reads it as the payer.
 
 ## Staging and camera
 
