@@ -6,8 +6,15 @@ admits what the plan may run, and points to the rows that decide. It is read fro
 
 ## Period
 
-**S3 · Our games** — opened 2026-11-27, in progress. **State: open — building.** The two nodes are
-in different phases: slot 4 is past the reference, and slot 5 is still polished against it.
+**P1 · S3 · Our games** — opened 2026-11-27, in progress. **State: open — building.** The two nodes were
+in different phases: slot 4 past the reference, slot 5 polished against it. The gate was read by the
+person on 2026-11-29 and the structure stands; what follows is material.
+
+**P2 · S3b · The act's material** — opened 2026-11-29, in progress. **State: open — piling material.**
+Slot 5's polish is sealed with the gate it was read at ([`../runtime/log.md`](../runtime/log.md) · L25,
+L30); both nodes now admit material of our own on the structure the gate holds, and the residuals
+`T3`'s status names are the list it is piled from ([`plan.md`](plan.md) · T3 · Status). A period row,
+not a new page.
 
 ## The line
 
@@ -16,18 +23,19 @@ outside the `In` is a period row, not a task. The plan stays open either way.
 
 | Scope | Status | Plan | In | Out | Pointer |
 |---|---|---|---|---|---|
-| The head probe | **sealed** | T1 | The dive with its roll, the skim and the blur by depth, proven and priced before the batch | A second probe before a batch | [`constraints.md`](constraints.md) · K1; [`../runtime/log.md`](../runtime/log.md) · L1 |
-| Slot 4 · AlexNet | **open** | T2 | Past the reference: material of our own, piled on the structure `C19` took — the original is read here, not matched | Matching the original further; a new node or layer; anything a `K` row refuses | [`choices.md`](choices.md) · C19, C21; [`constraints.md`](constraints.md) · K4, K5, K8, K13–K15, K17; [`../runtime/log.md`](../runtime/log.md) · L15, L18 |
-| Slot 5 · AlphaGo | **open** | T3 | The polish against the reference: the camera's open choices, the residuals `L20` carries, the beam, the copy, the check | Material of our own before the polish lands; a measured residual forced flat | [`camera.md`](camera.md) · Slot 5 · Open choices; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K6–K8, K14, K15; [`../runtime/log.md`](../runtime/log.md) · L12–L14, L16, L17, L20 |
-| The act's gate | **open** | — | The act from its entry to its exit, played at speed against the temp track; the person's read of it | The gate read as passed while `T2` or `T3` is open | [`plan.md`](plan.md) · *Done means*; [`constraints.md`](constraints.md) · K10, K12 |
-| Slots 2–3, and the acts after | **out** | — | — | Not this stage: the slice's two as stage 2's sheet holds them; slots 6–18 as stages 4 and 5 build them, and by `C18` stage 4 writes no file this stage holds | [`../../stage2/design/policy.md`](../../stage2/design/policy.md); [`choices.md`](choices.md) · C18 |
+| The head probe | **P1** | T1 | The dive with its roll, the skim and the blur by depth, proven and priced before the batch | A second probe before a batch | [`constraints.md`](constraints.md) · K1; [`../runtime/log.md`](../runtime/log.md) · L1 |
+| Slot 4 · AlexNet | **P2** | T2 | Past the reference: material of our own, piled on the structure `C19` took — the original is read here, not matched | Matching the original further; a new node or layer; anything a `K` row refuses | [`choices.md`](choices.md) · C19, C21; [`constraints.md`](constraints.md) · K4, K5, K8, K13–K15, K17; [`../runtime/log.md`](../runtime/log.md) · L15, L18 |
+| Slot 5 · AlphaGo | **P2** | T3 | The polish, closed with the gate it was read at; and from `S3b` material of our own on that structure — the residuals `T3`'s status names are the list: the ring's inner edge as a line, the stone's black-on-black hang, the slab's side at the macro's left, the air's depth, the subtitle's band | Re-cutting the act's structure or adding a beat; matching the original further where the gate did not | [`camera.md`](camera.md) · Slot 5 · Open choices; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K6–K8, K14, K15; [`../runtime/log.md`](../runtime/log.md) · L12–L14, L16, L17, L20 |
+| The act's gate | **P2** | — | The act from its entry to its exit, played at speed against the temp track; the person's read of it — read 2026-11-29, the structure right | The gate read as passed while `T2` or `T3` is open; a re-cut of the act's structure inside `S3b` | [`plan.md`](plan.md) · *Done means*; [`constraints.md`](constraints.md) · K10, K12; [`../runtime/log.md`](../runtime/log.md) · L25, L30 |
+| Slots 2–3, and the acts after | **P2** | — | — | Not this stage: the slice's two as stage 2's sheet holds them; slots 6–18 as stages 4 and 5 build them, and by `C18` stage 4 writes no file this stage holds | [`../../stage2/design/policy.md`](../../stage2/design/policy.md); [`choices.md`](choices.md) · C18 |
 
 ## Focus
 
 - Slot 4: material of our own, on the structure `C19` took. The original is read there, not
   matched.
-- Slot 5: still measured against the reference. Its polish lands before any material of its own.
-- The head probe is sealed; the plan stays open as the entry.
+- Slot 5: the polish closed with the gate; from `S3b` material of our own, the residuals its status
+  names being the list.
+- The head probe and the act's gate are sealed; the plan stays open as the entry.
 
 ## Verdicts
 
@@ -36,6 +44,7 @@ outside the `In` is a period row, not a task. The plan stays open either way.
 | V1 | The hardest move is proven and priced before the batch | [`constraints.md`](constraints.md) · K1; [`../runtime/log.md`](../runtime/log.md) · L1 |
 | V2 | The act's design: one batch, each station paired with its move | [`choices.md`](choices.md) · C1, C9, C10, C12, C15, C19 |
 | V3 | The reference's part in slot 4: its structure is taken, and it is matched no further | [`choices.md`](choices.md) · C19, C21; [`../runtime/log.md`](../runtime/log.md) · L15 |
+| V4 | The act's structure: read at the gate by the person, 2026-11-29 — what remains is material | [`../runtime/log.md`](../runtime/log.md) · L25, L30; [`choices.md`](choices.md) · C34 |
 
 A verdict is not a signature: it seals a scope, and the plan stays open. A later period may
 overturn one; it writes a new period row and its rationale.

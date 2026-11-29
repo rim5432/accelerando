@@ -10,9 +10,9 @@
 
 > **The one question.** Does each node stand?
 
-> **The plan stays open.** The policy line seals T1; T2 is open past the reference and T3 in its
-> polish; slots 2–3 and the acts after are out. A task outside the `In` is a period row, not a
-> task.
+> **The plan stays open.** The policy line seals T1; T2 and T3 are open, and from `S3b` on both
+> pile material of our own on the structure the gate read (`C34`); slots 2–3 and the acts after are
+> out. A task outside the `In` is a period row, not a task.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C30`).
@@ -271,7 +271,9 @@ stricter than the original's 90.0 %, and the hold sits over it by 1.1 points; th
 edge is a bloom where the original's is a line; the stone against the sky is black on black; the
 dive's left edge keeps 10.8 px and the rise's end 8.5 and 10.3; the slab's side stands lower at
 the macro's left (the lens); the air stays a picture with no depth. The whole act's slots 2–5 are
-rendered as one span for the gate (`runtime/log.md` · L25).
+rendered as one span for the gate (`runtime/log.md` · L25). The gate was read by the person on
+2026-11-29 — the structure stands — and the residuals above are the list `S3b` piles material from
+(`C34`; [`policy.md`](policy.md) · Period).
 
 ## The act's nodes
 
