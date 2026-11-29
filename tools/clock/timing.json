@@ -474,16 +474,36 @@
         "beats": [
           {
             "name": "climb",
-            "f0": 626,
-            "f1": 642,
+            "f0": 629,
+            "f1": 645,
+            "zoom": 1.08,
+            "aimY": 304,
+            "aimX": 115,
+            "shake": 18,
+            "elev": -24,
             "kick": true,
             "headY": 1500,
             "headX": 237
           },
           {
+            "name": "push",
+            "f0": 645,
+            "f1": 704,
+            "zoom": 1.12,
+            "aimY": 304,
+            "aimX": 115,
+            "shake": 28
+          },
+          {
             "name": "fall",
-            "f0": 694,
-            "f1": 710,
+            "f0": 704,
+            "f1": 718,
+            "zoom": 0.97,
+            "aimY": 311,
+            "aimX": 350,
+            "shake": 18,
+            "elev": -6,
+            "kick": true,
             "headY": 0,
             "headX": 0
           }

@@ -27,6 +27,7 @@ export const PIXEL = FRAME_HEIGHT / FILM.height;
 // so the peak is twice the mean; the place is that speed's integral. A device that climbs with its
 // head takes the same (devices/column.js).
 const KICK = 0.2; // of a beat: where its speed peaks
+const SHAKE = 8; // frames either side of a shaking beat's end: its tremor swells and dies over them (stage4/C54)
 export const kick = (p) => {
   const u = Math.min(Math.max(p, 0), 1);
   const whole = KICK / 2 - 0.35 * KICK ** 2 + (1 - KICK) ** 2 / 2;
@@ -175,12 +176,18 @@ export function makeCameraSystem(THREE) {
   function beatPose(node, frame) {
     const beats = node.camera?.beats;
     if (!beats) return null;
+    // A beat that shakes trembles about its end, at most its px, over SHAKE frames either side of it.
+    const shake = beats.reduce(
+      (sum, b) => sum + (b.shake ?? 0) * Math.max(0, 1 - Math.abs(frame - b.f1) / SHAKE),
+      0,
+    );
     let prev = {
       zoom: 1,
       x: 0,
       up: 0,
       drop: 0,
       boom: 0,
+      aimX: 0,
       aimY: 0,
       rollDeg: 0,
       elevDeg: STATION_ELEV_DEG,
@@ -189,7 +196,7 @@ export function makeCameraSystem(THREE) {
     };
     for (let i = 0; i < beats.length; i++) {
       const b = beats[i];
-      if (frame < b.f0) return i === 0 ? null : { name: beats[i - 1].name, ...prev };
+      if (frame < b.f0) return i === 0 ? null : { name: beats[i - 1].name, ...prev, shake };
       // A beat without a zoom token holds the previous endpoint's magnification. The beat's
       // `aimY` is its own screen-park offset below the stand (K17): the station drops into the
       // subtitle band as the camera dives and skims, so the low beats carry their own aim down.
@@ -206,6 +213,7 @@ export function makeCameraSystem(THREE) {
         up: b.up ?? BEAT_UP[b.name] ?? 0,
         drop: b.drop ?? prev.drop,
         boom: b.boom ?? prev.boom,
+        aimX: b.aimX ?? 0,
         aimY: b.aimY ?? 0,
         rollDeg: b.roll ?? prev.rollDeg,
         elevDeg: b.elev ?? prev.elevDeg,
@@ -222,17 +230,19 @@ export function makeCameraSystem(THREE) {
           up: prev.up + (end.up - prev.up) * u,
           drop: prev.drop + (end.drop - prev.drop) * u,
           boom: prev.boom + (end.boom - prev.boom) * u,
+          aimX: prev.aimX + (end.aimX - prev.aimX) * u,
           aimY: prev.aimY + (end.aimY - prev.aimY) * u,
           rollDeg: prev.rollDeg + (end.rollDeg - prev.rollDeg) * u,
           elevDeg: prev.elevDeg + (end.elevDeg - prev.elevDeg) * u,
           headX: prev.headX + (end.headX - prev.headX) * u,
           headY: prev.headY + (end.headY - prev.headY) * u,
+          shake,
         };
       }
       prev = end;
     }
     const last = beats[beats.length - 1];
-    return { name: last.name, ...prev };
+    return { name: last.name, ...prev, shake };
   }
 
   // The head's travel in a hold, px of the film at the stand (stage4/C39): the reference's Transformer
@@ -275,13 +285,14 @@ export function makeCameraSystem(THREE) {
       return {
         kind: bpEarly.name,
         zoom: bpEarly.zoom ?? stand0.zoom,
-        x: stand0.x,
+        x: stand0.x + bpEarly.aimX,
         y: stand0.y + (bpEarly.aimY ?? 0),
         up: bpEarly.up,
         drop: bpEarly.drop,
         boom: bpEarly.boom,
         rollDeg: bpEarly.rollDeg,
         elevDeg: bpEarly.elevDeg,
+        shake: bpEarly.shake,
       };
     }
     if (since < 0) {
@@ -386,13 +397,14 @@ export function makeCameraSystem(THREE) {
     return {
       kind: bp.name,
       zoom: bp.zoom ?? hold.zoom,
-      x: hold.x + bp.x,
+      x: hold.x + bp.x + bp.aimX,
       y: hold.y + (bp.aimY ?? 0),
       up: bp.up,
       drop: bp.drop,
       boom: bp.boom,
       rollDeg: bp.rollDeg,
       elevDeg: bp.elevDeg,
+      shake: bp.shake,
     };
   }
 
@@ -553,6 +565,7 @@ export function makeCameraSystem(THREE) {
       boom = 0,
       rollDeg = 0,
       elevDeg = STATION_ELEV_DEG,
+      shake = 0,
     } = moveAt(t, journey);
     const { across, along } = axesAt(journey, rollDeg);
     // The aim's offset from the head is in pixels of the film, divided by the magnification, so a
@@ -583,6 +596,14 @@ export function makeCameraSystem(THREE) {
       .clone()
       .addScaledVector(view, 1 / zoom)
       .add(new THREE.Vector3(0, -drop - boom, 0));
+    // The tremor (stage4/C54): two incommensurate sines on the clock, across and up the picture, so
+    // every instant of an exposure has its own and the shutter blurs it; a function of the instant.
+    if (shake) {
+      const s = (shake * PIXEL) / zoom;
+      position
+        .addScaledVector(across, s * Math.sin(t * 71.3) * Math.sin(t * 23.1))
+        .addScaledVector(along, s * Math.sin(t * 57.7 + 1.3) * Math.cos(t * 19.7));
+    }
     return { position, up: along, target };
   }
 
@@ -640,6 +661,8 @@ export function makeCameraSystem(THREE) {
     headAt,
     headSlideAt,
     headRideAt,
+    travelAt,
+    shakeAt: (t) => beatPose(journeyAt(t).node, t * FILM.fps)?.shake ?? 0,
     tangentAt,
     moveAt,
   };

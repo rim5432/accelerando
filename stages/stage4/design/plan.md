@@ -95,7 +95,7 @@ the numbers. No speed or size is typed here; each value lives in the page the ro
 | Slot | Set task | Camera task | The test | Pointer |
 |---|---|---|---|---|
 | 6 · Transformer | Stand the sentence as a row of word-nodes on an oval lying on the world, the attention a real Transformer gives it as arcs bowing up into a woven cap over the row — the query asks, then every word asks in its turn — the six layers' passes runs of light round the row | The crossing onto the stand with the aim following the head; the still hold; the rise past the dome, the hold's one travel, on the kick; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The still, blurred and with no copy, reads the weave as one shell; a strip across the rise shows the dome sinking and opening; the head is on the film in every frame of the crossing and the fling | [`space.md`](space.md) · Slot 6; [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
-| 7 · GPT-3 | Stand the horn — a dark tube, narrow at its mouth and turned to the viewer, its ring riding in with its head; the head rises out of it and leaves the top of the picture, the body woven behind it out of the stars about it; the tube hangs open and drops | The fling onto the stand with the aim following the head; then the still hold — the mouth rises with the head and stops under the HUD, the head climbs by its own travel out of the top of the picture and falls back to its park; no push, no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station frame fixed while the mouth rises and the head climbs; the head is in its ring on the pulse and back at its park by the window's end; the head is on the film in every frame of the fling and, in the hold, leaves only through the top | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
+| 7 · GPT-3 | Stand the spiral column — the person's design: a helix of streaks on the trail's line round the head, onto the axis on the pulse, growing after the head and closing on it; blown apart as the head is fired, the head bursting red | The fling onto the stand with the aim following the head; the hold — the camera swings under the docking and trembles at the chase's end, pushes, then fires the head to the bottom of the picture; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station frame fixed while the mouth rises and the head climbs; the head is in its ring on the pulse and back at its park by the window's end; the head is on the film in every frame of the fling and, in the hold, leaves only through the top | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | 8 · ChatGPT | Stand the panel in the station band; the typed strings live in the screen band | Frontal hold with the settled push; the panel drops out the bottom at the leave; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The panel reads one flat UI; the glyphs are crisp at each typed beat; the head parks on the caret; the push stays inside the zoom bound | [`space.md`](space.md) · Slot 8; [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
 | 9 · Aurora | Stand the ring of racks around the dust core; the wall is the only moving surface | Lock inside; the racks stream outward as the inferred treadmill; no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the opening fixed at centre and the racks radial; the core stays unresolved; the instance count is priced in T1.1 | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
 | 10 · AlphaFold | Stand the chain along the function of time: unfolded zigzag to folded bundle | Near-hold while it folds; the bundle releases and drops out lower-left on the drop handoff; no glide, no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Still at the three fold states — zigzag, mid-fold, bundle; one material and one line weight; the tangle drops lower-left at the leave | [`space.md`](space.md) · Slot 10; [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10 |
@@ -190,38 +190,35 @@ and a half frames into the hold; once the arcs stand they take the stars about t
 
 ### T3 · Slot 7 · GPT-3
 
-- **T3.1** Set. `film/devices/column.js`: the horn — the reference's pipe as its frames hold it at
-  their own size: a solid, dark tube, narrow at its mouth, turned to the viewer, widening to the
-  frame's foot; a light rim, a coil of rings inside the mouth, stars streaming up its wall. Its
-  ring rides in with its head and closes on the pulse; the head takes off and the body is woven
-  behind it out of the stars about it; it hangs and drops. Geometry, extent and depth band per
-  [`space.md`](space.md) · Slot 7 ([`choices.md`](choices.md) · C47).
-  **Comes to:** on the pulse the head stands in its ring (`K12`); the mouth's centre is on the
-  beam's line under the HUD, the tube solid where it stands (`K22`).
-- **T3.2** Camera. `film/systems/camera.js`: the fling onto the stand with the aim on the head, then
-  the still hold, in which the head climbs by its own travel out of the top of the picture and
-  falls back to its park, per [`camera.md`](camera.md) · Slot 7 and its *The path curve* block.
-  **Comes to:** the head is on the film in every frame of the fling and, in the hold, leaves only
-  through the top (`K21`); a strip across the hold reads the station frame fixed while the mouth
-  rises and the head climbs (`K13`); no roll.
-- **T3.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
-  **Comes to:** 1080 × 1920, 30 fps, every frame of f608–720; the hold still, blurred, reads
-  *scale*; the exit is a smear and then dark (`K8`).
+- **T3.1** Set. `film/devices/column.js`: the spiral column — the person's design
+  ([`choices.md`](choices.md) · C54): eighteen helical threads of streaks on the trail's line, round
+  the seated head from the window's first frames; every streak onto the axis on the pulse; the column
+  growing after the head and closing on it; streaks past the lens; blown apart as the head is fired,
+  the head bursting red. Geometry, extent and depth band per [`space.md`](space.md) · Slot 7.
+  **Comes to:** in the world from the window's first frame (`K12`); a helix, straight, never a wall,
+  its mouth closing on the head, the burst and the firing (`K22`).
+- **T3.2** Camera. The fling onto the stand with the aim on the head; the hold, in which the camera
+  swings under the docking on the climb's kick and trembles at the chase's end, pushes through the
+  stand, and fires: the head back down the trail to the bottom of the picture on the fall's kick,
+  per [`camera.md`](camera.md) · Slot 7. **Comes to:** the head is on the film in every frame of the
+  fling and of the hold, back at its seat by the window's end (`K21`); the zoom inside
+  `stage3/K11`'s bound; no roll.
+- **T3.3** The picture. The window and the dash after it rendered at `--quality draft`, the
+  stills, the seek test. **Comes to:** 1080 × 1920, 30 fps, every frame of f608–720; the hold
+  reads *scale*; the exit is the burst, then the dash (`K8`).
 
-**Status.** Built as the horn ([`choices.md`](choices.md) · C47;
-[`runtime/log.md`](../runtime/log.md) · L27) after designs that were not the reference's object —
-a column of wafers carried from slot 6 (C35–C37), a hollow shaft of lines (C39–C42), and the same
-shaft woven from stars (C46). The reference's pipe, read at its own size, is a solid tube seen
-into; every build before this had made a cage of lines, and the stage's checks could not see it,
-for they compared the build with its own design and never with the frame. Two checks now read the
-film: `snapshots/sleeve.mjs` on the rig, with the horn's own pose read back from its device, and
-`snapshots/pipe.py` on a still, against bands read from the reference's own frames — the cage of
-v10 fails it at a body 0.000 solid. **Done:** the ring closes on the pulse; the head rises in the
-mouth and is off the film from k13; the mouth stops at (649, 848) px with its rim clear under the
-HUD, 447 px across and 0.75 as high; the body's front runs k2–20 and 784 stars return to it; the
-horn falls out by k42; the head is back at its park by k86. Owed with a payer: the sound (`C20`);
-C38's second half.
-
+**Status.** Built as the person's spiral ([`choices.md`](choices.md) · C54;
+[`runtime/log.md`](../runtime/log.md) · L40) after v15, the reference's column read as a solid
+(C47), which the person answered with their own design. Two checks read the film:
+`snapshots/sleeve.mjs` on the rig, with the column's own sprites read back from its device;
+`snapshots/pipe.py` on a still of the docked column, against bands that v15's solid horn fails.
+**Done:** the column spirals in over k−16…−10; every streak onto the axis at k0–3.5; the head takes
+off at k5, the mouth 423 px behind it at its most and 64 by k17; the head held at (720, 250) through
+the docked hold, the camera 26.5° under it; 60 passes by the lens over k11–30; the column blown apart
+and the head burst at k80, its streaks carried down the axis at 30–110 px a frame and 48 of the
+storm past the lens over k80–92, the camera shaking 28 px at the launch and 18 px at the head's
+landing, the head fired to (265, 1661) by k94. Owed with a payer: the sound (`C20`); C38's
+second half.
 
 ### T4 · Slot 8 · ChatGPT
 
@@ -315,7 +312,7 @@ Slots 6–10, 20.8 s of the film's 91.3, in three batches. Its stack is line and
 | Slot | Window | Date · Title | The claim | The device and the verb | The move |
 |---|---|---|---|---|---|
 | 6 | 496–608 · 112 f | 2017 · "Transformer" | "No recurrence; words related by attention alone." | A row of words on an oval and the attention a real Transformer gives them, woven as arcs into a cap over it; the places are stars that return to them; verb *attend* | [`camera.md`](camera.md) · Slot 6 |
-| 7 | 608–720 · 112 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | The horn: a dark tube its head rises out of, woven from the stars about it, hung open and dropped; verb *scale* | [`camera.md`](camera.md) · Slot 7 |
+| 7 | 608–720 · 112 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | The spiral column: a helix of streaks on the trail's line round the head, closing on it high in the picture; blown apart as the head is fired; verb *scale* | [`camera.md`](camera.md) · Slot 7 |
 | 8 | 720–848 · 128 f | 2022.11 · "ChatGPT" | "A chat window puts the model in anyone's hands." | A typed panel; a question typed; the world's question "Why is this happening so fast?" | [`camera.md`](camera.md) · Slot 8 |
 | 9 | 848–976 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | Racks ringing a dust core, seen from inside; verb *wire* | [`camera.md`](camera.md) · Slot 9 |
 | 10 | 976–1120 · 144 f | 2024.10 · "AlphaFold" | "Chemistry Nobel for predicted protein structures." | A chain that folds; verb *fold* | [`camera.md`](camera.md) · Slot 10 |

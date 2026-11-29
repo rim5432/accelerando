@@ -86,61 +86,47 @@ C12 (8), C13 (9), C14 (10).
 ### Slot 7 · GPT-3, 2020 · built
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
-  [`choices.md`](choices.md) · C11, C42, C46, C47; [`constraints.md`](constraints.md) · K12, K16, K21, K22;
-  [`rationale.md`](rationale.md) · R28, R65, R66.
-- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): the horn — a dark
-  tube, narrow at its mouth, turned to face the viewer and widening to the frame's foot. It is the
-  reference's pipe as its frames hold it at their own size ([`choices.md`](choices.md) · C47): a
-  solid body, not a cage of lines. The wafer stack and the hollow shaft of C32–C46 are not in the
-  film ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7). It is the film's only still volume:
-  the camera holds and the horn and its head do the travelling.
+  [`choices.md`](choices.md) · C11, C42, C46, C47, C54; [`constraints.md`](constraints.md) · K12, K16, K21, K22;
+  [`rationale.md`](rationale.md) · R28, R65, R66, R76.
+- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): the spiral column — the
+  person's design ([`choices.md`](choices.md) · C54): a helix of separate streaks, never a solid. It is
+  the curve's sleeve: the trail's line runs through it, and it is the film's first upward scale with
+  the camera under it ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7).
 - **Geometry.** In the device's frame — the world's axes at the head's park, a length in px of the
-  film at that depth — the horn is a cone: 225 px across at its mouth, its foot 3.65 times that,
-  4,900 px from the mouth to the foot. Its axis is the curve's tangent at the station, as the
-  picture sees it — 8.97° to the right of the picture's up — leaned out of the picture toward the
-  viewer, 25° as it lands and 48° as it hangs, so its lean in the picture is the tangent's own and
-  its mouth opens to the camera as the reference's does. A light rim 12 px wide bands the mouth;
-  nine fine rings coil inside it; stars stream up the wall; nothing else is drawn on it. The body
-  is a dark grey lit a little where it faces the camera, a thin light at its edge
-  ([`choices.md`](choices.md) · C47; [`constraints.md`](constraints.md) · K22).
-- **Extent on screen.** The reference's hang, read at its own size: f586, the rim x 416–828 and
-  y 362–740 ours px, 412 wide and 378 high; the body 556 wide at y 1500 and about 700 at the
-  frame's bottom. Ours, read on the still of f646 and computed from the rig
-  ([`choices.md`](choices.md) · C47): the mouth's centre at (649, 848), its rim 447–452 px across
-  and 0.75–0.78 as high, its top edge at y 677–681, clear under the HUD; the body 583 px wide at
-  y 1500 and 660 at y 1910, its foot past the frame's bottom; landed, the mouth's centre at the
-  head's park, (616, 1319), 225 px across.
-- **Depth band.** The mouth in the middle band and the body down through the lower to past the
-  frame's bottom; the foot about 19 u behind the park's plane; the head in its mouth, then above
-  it and out of the film; void behind, thinned as a whole; HUD screen band above, which the rim
-  stays clear of.
-- **Support · ground · void.** Floats on the void; no ground, no plinth, no shadow-catcher. The
-  rain falls through the hold, as the reference's does, over the void and hidden behind the horn
-  ([`choices.md`](choices.md) · C41, C47).
-- **Light.** No lit faces: the body's shade is its normal's own. The rim in `paper` at about half,
-  the wall at a fiftieth and less, the inside near black, the coil a twentieth; the lights on it —
-  the stream, the comets, the flares — additive over it; the head `core`
-  ([`frame.md`](../../../frame.md) · Palette).
-- **Occlusion.** The body is solid: a star behind it is hidden, and the lights set on its wall
-  stand 6 px toward the viewer. The head rises in front of the body to the mouth's centre and out
-  through the mouth; the beam's line runs through the mouth, 41 px right of its centre, as the
-  reference's does (79 px at f588). The reference's head rides the column's top and leaves off the
-  top (`head_runs.csv` stretch 9: P f585–587 at 288,100; M f588 at 290,79, offscreen top); ours
-  does the same.
-- **Entrance · exit.** Its air hangs from the window's first frame; its ring rides in with the
-  head through the fling, drawn round by the stars that return to it, and closes on the pulse;
-  the head takes off and the mouth rises with it; the body is woven behind the head out of the
-  air — the front runs the horn's length over k2–20, each star landing as it is reached — while
-  the mouth stops under the HUD at k10; the head is off the film from k13; the horn hangs to k32
-  and falls out of the bottom by k42 ([`choices.md`](choices.md) · C47); the rain carries the hold
-  and the head falls back to its park over k70–86, handing to slot 8's dash
-  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7, joins).
-- **Rhymes.** Volume with the dome before it and the chain after it; the horn has no earlier
-  station to pair with — it is the film's first upward scale (readings § 7).
-- **What it affords.** A still frame while it performs: the horn rises along the curve's tangent,
-  8.97° off the picture's up, which is where its head travels with it. The geometry does not
-  decide the move — that is [`camera.md`](camera.md).
-
+  film at that depth — the column's axis is the trail's line through the park, the climb's own vector,
+  8.97° to the right of the picture's up, straight from foot to mouth. Eighteen threads wind round it,
+  once every 560 px; a streak to each thread and row, rows 14 px apart over 2,660 px; the radius 250 px
+  at the mouth, funnelling to half over its last 420 px, and 330 at 2,400 px below it. Toward the
+  viewer a streak is up to 4 px at half its width and fully lit; behind the axis 1.4 px and a fifth.
+  Each is the run its dot makes in a frame — along the thread when the column is still, along its
+  motion when it is quick ([`choices.md`](choices.md) · C54; [`constraints.md`](constraints.md) · K22).
+- **Extent on screen.** Seated, the mouth 150 px over the park, its threads from the head past the
+  bottom of the picture. Docked (k17–80), read on the still of f675 and from the rig: the head at
+  (720, 250), the mouth's ring about 510 px across under the year, the body widening with the
+  look-up to the frame's full width at its bottom, 848 px at its median row.
+- **Depth band.** The mouth in the middle band; the body down through the lower to past the frame's
+  bottom, its lower rows the nearer to the camera for the look-up; void behind, thinned as a whole; HUD
+  screen band above, which the ring's lower threads pass behind.
+- **Support · ground · void.** Floats on the void; no ground, no plinth, no shadow-catcher. The rain
+  falls through the hold over the void, behind the threads ([`choices.md`](choices.md) · C41, C54).
+- **Light.** No lit faces: the streaks are their own light, paper with a seventh ember, additive
+  comets and passes over them; the trail's line is drawn through the column from the top of the picture
+  to its foot, pink with a white heart; the burst and the storm's streaks past the lens — flare, ring,
+  streaks, the head's tail — ember and paper, additive; the head `core` ([`frame.md`](../../../frame.md) · Palette).
+- **Occlusion.** Nothing of it is solid: the far threads show through the near. The head rises in the
+  mouth's funnel and is held at its centre; the trail's line runs through the mouth's centre.
+- **Entrance · exit.** It spirals in round the seated head over k−16…−10 and stands; on the pulse every
+  streak runs onto the axis over the head (k0–3.5) and lets go (k5–7); the head takes off at k5 and the
+  mouth falls 423 px behind it at its most, closing to 64 by k17 at up to 225 px a frame; streaks pass
+  by the lens over k11–30; the head is held docked to k80, when the column is blown apart — its streaks
+  carried down the axis at 30–110 px a frame, 48 of the storm tearing past the lens over k80–92 — and
+  the head bursts and is fired down the trail to (265, 1661) by k94; slot 8's dash starts at k98
+  ([`choices.md`](choices.md) · C54; [`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7, joins).
+- **Rhymes.** Volume with the dome before it and the chain after it; the column has no earlier station
+  to pair with — it is the film's first upward scale (readings § 7).
+- **What it affords.** A column straight on the trail's line gives the camera a lane to swing under:
+  its look-up is the picture's, not the column's. The geometry does not decide the move — that is
+  [`camera.md`](camera.md).
 
 ### Slot 8 · ChatGPT, 2022.11 · designed
 

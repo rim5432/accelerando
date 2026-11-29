@@ -277,8 +277,12 @@
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
-            // A device that rides in with its head takes where the head is off its park (stage4/C39).
-            play(since, ride);
+            // A device that rides in with its head takes where the head is off its park (stage4/C39):
+            // its station's ride through the dash, and its own travel in the hold, px of the film.
+            // A device that places things by the camera's own place — a streak passing close to the
+            // lens — asks for it: the camera in the device's frame, in px (stage4/C54).
+            const eye = (out) => object.worldToLocal(out.copy(camera.position)).divideScalar(PIXEL);
+            play(since, ride, rig.travelAt(t), eye);
             // A device whose own entrance precedes the clock's arrival pulse carries its knock with it:
             // it declares the lead and the span, so the pulse rides its entrance and is spent by its
             // settle (stage3, slot 5: the plate cuts in at f411, the clock pulses at f416).

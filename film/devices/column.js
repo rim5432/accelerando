@@ -1,416 +1,300 @@
-// Stage 4 · slot 7 · GPT-3: the horn (stage4/T3.1–T3.3). Clauses: stage4/A13–A18. Authored in
-// the device's frame (`systems/camera.js` · deviceFrame), the origin at the head's park; a length
-// is in film px at the park's depth. Every state is a function of the instant.
+// Stage 4 · slot 7 · GPT-3: the spiral column (stage4/T3.1–T3.3). Clauses: stage4/A13–A18. Authored in
+// the device's frame (`systems/camera.js` · deviceFrame), the origin at the head's park; a length is in
+// film px at the park's depth. Every state is a function of the instant.
 import { NODES } from "/film/timing.js";
-import { PIXEL } from "/film/systems/camera.js";
-import { makeCurve, paramOf } from "/film/systems/curve.js";
-import {
-  MOTE,
-  PAPER,
-  breathOf,
-  inksOf,
-  makeSprites,
-  seeded,
-  tailOf,
-} from "/film/systems/sprites.js";
+import { PIXEL, kick } from "/film/systems/camera.js";
+import { EMBER, PAPER, RING, inksOf, makeSprites, seeded, tailOf } from "/film/systems/sprites.js";
 
-// The horn, in its own frame: y up its axis, the mouth's plane through y 0, the body below it.
-const RADIUS = 225; // px: the mouth's, once it has risen
-const FOOT = 3.65; // the foot's radius is this many mouths: the reference's tube widens to the frame's foot
-const LENGTH = 4900; // px: the mouth to the foot, the foot just past the frame's bottom where it hangs
-const LIP = 12; // px: the light band at the mouth's edge
-const INSIDE = 260; // px of the inside drawn: all that is seen through the mouth
-const COILS = 9; // fine rings inside the mouth, a pitch apart
-const COIL_PITCH = 8;
-const SIDES = 96;
-const SLOPE = ((FOOT - 1) * RADIUS) / LENGTH;
-const radius = (y) => RADIUS + SLOPE * -y;
-const wall = (th, y) => [radius(y) * Math.cos(th), y, radius(y) * Math.sin(th)];
-
-// Which way the still camera of the hold looks, in this frame, read from the rig; the horn leans
-// toward the viewer square out of the picture, so its lean in the picture is the tangent's own.
-// stages/stage4/snapshots/sleeve.mjs holds it to the rig.
-const VIEW = [0.2745, -0.1077, -0.9555];
-
-// The beats, window frames k (k0 = the arrival pulse).
-const SHOW = [-17, 44]; // `since` between which the horn is in the world: its window's first frame to after the fall
-const CROWN = [-12, -4]; // its ring is drawn round over these frames before the pulse
-const RISE = [2, 10]; // the head takes off at k2 (the table's climb, f626) and the mouth rises with it…
-const STOP = [32, 487, 0]; // px: …to here, its centre (650, 840) on the film, its rim clear under the HUD
-const SMALL = 0.5; // the mouth's size against its own as it lands
-const PITCH = [25, 48]; // degrees off the picture's up: how far the mouth is turned to the viewer as it lands and as it hangs
-const OPEN = 4; // degrees more it opens through the hang
-const HANG = [12, 32]; // the hang: mouth open, the head gone
-const DROP = [32, 42]; // and the fall
-const DROP_PITCH = 36; // degrees: it turns back as it drops, as the reference's does
-const FALL = 1900; // px the mouth falls, out of the bottom
-const BUILD = [2, 20]; // the front runs the body's length over these frames
-
-// The build's feed (stage4/C46): to a point of the horn a star returns from the air, landing as the
-// front reaches that point and flaring as it is taken. `STREAM` stars ride the wall upward.
-const FED_WALL = 640;
-const FED_RIM = 72;
-const FED_COIL = 72;
-const AIR = 110; // stars of the air the horn does not take
-const TRAVEL = [7, 12]; // frames a star takes to return, by its seed
-const FLARES = 64; // the takings drawn at once
-const FLARE_FOR = 2;
-const TAIL = 40; // px: the longest streak a star in flight draws
-const FRONT = 40; // lights round the front as it runs
-const STREAM = 1100;
-const SPAN = 0.9 * LENGTH; // px of the wall they ride
-const STREAM_SPEED = [40, 90]; // px a frame, in the horn's own frame
-const STREAM_LONG = [24, 70]; // px
-const STREAM_ALPHA = [0.7, 1];
-const NUDGE = 6; // px toward the viewer: a light set on the wall stands clear of it
-
-const degree = Math.PI / 180;
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
+const SLOT = NODES.find((n) => n.id === "s07");
+const [CLIMB, , FALL] = SLOT.camera.beats; // the head's climb, and its firing
+const ARRIVE = SLOT.change.arrive;
+const RUN = Math.hypot(CLIMB.headX, CLIMB.headY);
+const LINE = [CLIMB.headX / RUN, CLIMB.headY / RUN]; // the trail's line through the park: the column's axis, straight
+const SIDE = [LINE[1], -LINE[0]]; // across it, in the picture
+const TAU = 2 * Math.PI;
 const within = (p) => {
-  const q = clamp(p);
-  return q * q * (3 - 2 * q);
+  const u = Math.min(Math.max(p, 0), 1);
+  return u * u * (3 - 2 * u);
 };
-const mix = (a, b, u) => a + (b - a) * u;
-const fract = (v) => v - Math.floor(v);
+const clamp = (p) => Math.min(Math.max(p, 0), 1);
+const SHOW = CLIMB.f0 - ARRIVE - 21; // window frame the column swirls in round the head from: its window's first
+const LIFT = CLIMB.f0 - ARRIVE; // the head takes off
+const LAUNCH = FALL.f0 - ARRIVE; // the head is fired: the column is blown apart and the head bursts
+const SCATTER = 12; // frames the blown column takes to thin to nothing
+const STRANDS = 18; // helical threads of dots round the axis
+const PITCH = 560; // px along the axis a thread takes to wind once round it
+const STEP = 14; // px along the axis, one row of dots to the next
+const ROWS = 190;
+const DOTS = STRANDS * ROWS;
+const SPAN = ROWS * STEP;
+const MOUTH = 250; // px: the column's radius at its mouth, before its funnel
+const FOOT = 330; // px: its radius 2,400 px below the mouth
+const STAND = 150; // px above the park the mouth stands while the head is seated
+const GAP = [640, 64]; // px the mouth trails the head as the chase opens, and as it docks
+const CHASE = 12; // frames the chase takes to close them
+const FLOW = [0.022, 0.09, 0.03]; // turns a frame the threads flow up the axis: seated, chasing, docked
+const COMETS = 220; // lights that run up the threads
+const PASSES = 60; // streaks that sweep past the lens through the chase's end
+const PASS = [LIFT + 6, 16, 3]; // window frames: the first of them, the span of their starts, one's length
+const STORMS = 48; // and as the column is blown, tearing past the lens with the fired head
+const STORM = [LAUNCH, 8, 4]; // window frames: the first of them, the span of their starts, one's length
+const FLARES = 48;
+const QUICK = 24; // px a frame: past it a dot is drawn as its run, as a bead on its thread under it
+const OUT = [30, 110]; // px a frame a blown dot leaves the axis
+const DOWN = [30, 110]; // px a frame it is carried down the axis
+const TRAIL = { foot: -2600, top: 1900, light: 0.9 };
 
-// The horn's state at window frame k: how far its mouth has risen, how far it is turned to the
-// viewer, how far it has fallen, and how much of it stands. The rise keeps pace with the head and
-// eases to a stop; the fall starts from rest; the front gathers speed.
-function state(k) {
-  const rise = within((k - RISE[0]) / (RISE[1] - RISE[0]));
-  const drop = clamp((k - DROP[0]) / (DROP[1] - DROP[0]));
-  return {
-    rise,
-    fall: FALL * drop * drop, // from rest, faster every frame to the last
-    pitch:
-      (PITCH[0] +
-        (PITCH[1] - PITCH[0]) * rise +
-        OPEN * within((k - HANG[0]) / (HANG[1] - HANG[0]))) *
-        degree -
-      (PITCH[1] + OPEN - DROP_PITCH) * degree * within(drop),
-    wide: SMALL + (1 - SMALL) * rise,
-    built:
-      k < BUILD[0]
-        ? LIP
-        : Math.max(LIP, LENGTH * clamp((k - BUILD[0]) / (BUILD[1] - BUILD[0])) ** 2),
-    crown: k < CROWN[0] ? 0.001 : within((k - CROWN[0]) / (CROWN[1] - CROWN[0])),
-  };
-}
-
-const chance = seeded(200514165); // the paper's
-const between = ([low, high]) => low + (high - low) * chance();
-const seats = Array.from({ length: FED_WALL }, () => {
-  const share = chance() ** 1.5; // more near the mouth, where the picture is the larger
-  return {
-    at: wall(chance() * Math.PI * 2, -LENGTH * share),
-    arrive: mix(...BUILD, Math.sqrt(share)) + 0.5 * chance(),
-  };
-});
-for (let n = 0; n < FED_RIM; n++)
-  seats.push({
-    at: wall(((n + 0.5) / FED_RIM) * Math.PI * 2, 0),
-    arrive: mix(...CROWN, (n + 0.5) / FED_RIM),
-  });
-for (let n = 0; n < FED_COIL; n++) {
-  const th = chance() * Math.PI * 2;
-  const y = -(LIP + 12 + chance() * COILS * COIL_PITCH);
-  const r = radius(y) - LIP + 1;
-  seats.push({ at: [r * Math.cos(th), y, r * Math.sin(th)], arrive: BUILD[0] + 1 + 3 * chance() });
-}
-// A star: where it hangs in the air about the horn, how it reads, how it breathes, and — for one
-// with a seat — when it leaves and lands.
-const ROOM = [
-  [-1250, 1250],
-  [-2400, 2200],
-  [-800, 800],
-]; // px of the device's frame
-const SIZE = [1.4, 2.6];
-const ALPHA = [0.16, 0.45];
-const RATE = [0.55, 1.7];
-const star = (from) => ({
-  from,
-  size: between(SIZE),
-  alpha: between(ALPHA),
-  rate: between(RATE),
-  phase: chance(),
-});
-const feed = seats.map((seat) => {
-  const forFrames = between(TRAVEL);
-  return {
-    ...star(ROOM.map(between)),
-    seat: seat.at,
-    arrive: seat.arrive,
-    leave: seat.arrive - forFrames,
-    for: forFrames,
-  };
-});
-const air = Array.from({ length: AIR }, () => star(ROOM.map(between)));
-const streamers = Array.from({ length: STREAM }, () => ({
-  th: chance() * Math.PI * 2,
-  phase: chance(),
-  speed: between(STREAM_SPEED),
-  long: between(STREAM_LONG),
-  alpha: between(STREAM_ALPHA),
-}));
-
-const VERTEX = `
-  attribute float part;
-  varying vec3 vNormal;
-  varying vec3 vView;
-  varying vec3 vOwn;
-  varying float vPart;
-  varying float vTurn;
-  void main() {
-    vNormal = normalize(normalMatrix * normal);
-    vView = -(modelViewMatrix * vec4(position, 1.0)).xyz;
-    vOwn = position;
-    vPart = part;
-    vTurn = fract(atan(position.z, position.x) / 6.2831853 + 1.0);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }`;
-const FRAGMENT = `
-  uniform float built;
-  uniform float crown;
-  uniform float px;
-  uniform vec3 paper;
-  varying vec3 vNormal;
-  varying vec3 vView;
-  varying vec3 vOwn;
-  varying float vPart;
-  varying float vTurn;
-  void main() {
-    // The ring is drawn round once, and the body stands no farther down than the front has got.
-    if (vTurn > crown || -vOwn.y / px > built) discard;
-    float facing = abs(dot(normalize(vNormal), normalize(vView)));
-    float light;
-    // The wall is dark and a little lighter where it faces the camera, with a thin light at its edge;
-    // the mouth's edge is light; the inside is near black; the coil inside is grey.
-    if (vPart < 0.5) light = 0.005 + 0.018 * pow(facing, 1.6) + 0.006 * pow(1.0 - facing, 8.0);
-    else if (vPart < 1.5) light = 0.2 + 0.12 * facing;
-    else if (vPart < 2.5) light = 0.0012 + 0.004 * pow(facing, 3.0);
-    else light = 0.035 + 0.04 * pow(facing, 3.0);
-    gl_FragColor = vec4(paper * light, 1.0);
-    #include <colorspace_fragment>
-  }`;
-
-// The horn's surface in its own frame: rings of place, normal and part, each band two rings joined
-// round. `part` is what the shader lights: 0 the wall, 1 the mouth's edge, 2 the inside, 3 the coil;
-// a ring's normals face out of the wall, into it, or up the flat edge.
-function hornGeometry(THREE) {
-  const ring = (r, y, part, kind) => {
-    const out = [];
-    for (let i = 0; i <= SIDES; i++) {
-      const th = (i / SIDES) * Math.PI * 2;
-      const c = Math.cos(th);
-      const s = Math.sin(th);
-      const n = kind === 0 ? [0, 1, 0] : [c * kind, SLOPE * kind, s * kind];
-      const m = Math.hypot(...n);
-      out.push([r * c * PIXEL, y * PIXEL, r * s * PIXEL, ...n.map((v) => v / m), part]);
-    }
-    return out;
-  };
-  const skin = (y, part, kind = 1) => ring(radius(y), y, part, kind);
-  const joined = (...rings) => rings.slice(1).map((b, i) => [rings[i], b]);
-  const lining = (r, y, part) => ring(r, y, part, -1);
-  const bands = [
-    ...joined(skin(0, 1), skin(-LIP, 1)),
-    ...joined(
-      skin(-LIP, 0),
-      ...[0.12, 0.3, 0.55, 0.8].map((share) => skin(-LENGTH * share, 0)),
-      skin(-LENGTH, 0),
-    ),
-    [ring(RADIUS, 0, 1, 0), ring(RADIUS - LIP, 0, 1, 0)],
-    ...joined(lining(RADIUS - LIP + 1, 0, 2), lining(radius(-INSIDE) - LIP + 1, -INSIDE, 2)),
-  ];
-  for (let j = 0; j < COILS; j++) {
-    const y = -(LIP + 12 + j * COIL_PITCH);
-    bands.push([lining(radius(y) - LIP + 1, y, 3), lining(radius(y - 3) - LIP + 1, y - 3, 3)]);
-  }
-  const place = [];
-  const normal = [];
-  const part = [];
-  const index = [];
-  for (const [a, b] of bands) {
-    const v = place.length / 3;
-    for (const p of [...a, ...b]) {
-      place.push(p[0], p[1], p[2]);
-      normal.push(p[3], p[4], p[5]);
-      part.push(p[6]);
-    }
-    for (let i = 0; i < SIDES; i++) {
-      const l = v + i;
-      const r = v + SIDES + 1 + i;
-      index.push(l, r, l + 1, r, r + 1, l + 1);
-    }
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(place, 3));
-  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3));
-  geometry.setAttribute("part", new THREE.Float32BufferAttribute(part, 1));
-  geometry.setIndex(index);
-  return geometry;
-}
+// The head's place on the line, px from the park, as the table moves it: the climb's kick out, the
+// firing's back. The mouth stands round the seated head, then trails the head as the column chases it.
+const alongAt = (k) =>
+  RUN *
+  (k < LAUNCH
+    ? kick((k - LIFT) / (CLIMB.f1 - CLIMB.f0))
+    : 1 - kick((k - LAUNCH) / (FALL.f1 - FALL.f0)));
+const topAt = (k) =>
+  k < LIFT
+    ? STAND
+    : Math.max(STAND, alongAt(k) - GAP[1] - (GAP[0] - GAP[1]) * (1 - within((k - LIFT) / CHASE)));
+const swirlAt = (k) => within((k - SHOW) / 6); // the column spirals in from a wide scatter round the head
+const gatherAt = (k) => within(k / 3.5) * (1 - within((k - LIFT) / 2)); // the pulse: every dot runs onto the axis, then lets go
+const flowAt = (k) => (k < LIFT ? FLOW[0] : k < LIFT + CHASE ? FLOW[1] : FLOW[2]);
+const spreadAt = (k) => (1 + 1.6 * (1 - swirlAt(k))) * (1 - 0.94 * gatherAt(k));
+const radiusAt = (under, spread) =>
+  (MOUTH + (FOOT - MOUTH) * within(under / 2400)) * (0.5 + 0.5 * within(under / 420)) * spread;
 
 export function makeColumn(THREE) {
-  const object = new THREE.Group();
   const inks = inksOf(THREE);
-  const node = NODES.find((n) => n.id === "s07");
-  const curve = makeCurve(THREE);
-  const UP = new THREE.Vector3(0, 1, 0);
-  const outward = new THREE.Vector3(...VIEW).negate(); // toward the viewer
-  const down = new THREE.Vector3(...VIEW).cross(UP).multiplyScalar(-0.07).sub(UP).normalize(); // the fall: down the picture, a little to the left
-  const along = new THREE.Vector3();
-  const axis = new THREE.Vector3();
-  const place = new THREE.Vector3();
-  let sleeved = false;
-
-  const material = new THREE.ShaderMaterial({
-    uniforms: {
-      built: { value: LIP },
-      crown: { value: 0.001 },
-      px: { value: PIXEL },
-      paper: inks.paper,
-    },
-    vertexShader: VERTEX,
-    fragmentShader: FRAGMENT,
-    side: THREE.DoubleSide,
+  const dots = makeSprites(THREE, inks, DOTS, THREE.NormalBlending, 3);
+  const runs = makeSprites(
+    THREE,
+    inks,
+    COMETS + PASSES + STORMS + 4 + FLARES,
+    THREE.AdditiveBlending,
+    4,
+  );
+  const trail = makeSprites(THREE, inks, 2, THREE.AdditiveBlending, 2);
+  const sets = [dots, runs, trail];
+  const parts = sets.map((set) => set.mesh);
+  const object = new THREE.Group();
+  for (const part of parts) object.add(part);
+  const chance = seeded(707);
+  const thread = Array.from({ length: DOTS }, () => [chance(), chance(), chance(), chance()]); // a dot's speed out, its fall, its light
+  const comet = Array.from({ length: COMETS }, () => [chance(), chance(), chance()]);
+  const pass = Array.from({ length: PASSES }, () => Array.from({ length: 6 }, () => chance()));
+  const storm = Array.from({ length: STORMS }, () => Array.from({ length: 6 }, () => chance()));
+  const flare = Array.from({ length: FLARES }, () => {
+    const th = TAU * chance();
+    const v = [Math.cos(th), Math.sin(th), 1.2 * (chance() - 0.6)]; // off the mouth's plane, leaning down the axis
+    const n = Math.hypot(...v);
+    return { v: v.map((c) => c / n), reach: chance(), ember: chance() < 0.4 };
   });
-  const horn = new THREE.Mesh(hornGeometry(THREE), material);
-  horn.frustumCulled = false;
-  object.add(horn);
+  const STORM_AT = COMETS + PASSES; // where the storm's streaks sit in `runs`
+  const BURST = STORM_AT + STORMS; // where the burst's own four sprites sit in `runs`
+  const lens_ = new THREE.Vector3(); // the camera's place in this frame, as the mount gives it
+  const point = (s, r, th) => [
+    LINE[0] * s + SIDE[0] * r * Math.cos(th),
+    LINE[1] * s + SIDE[1] * r * Math.cos(th),
+    r * Math.sin(th),
+  ];
 
-  // Every light of the horn is read against its body: what hangs behind it is hidden, as a solid
-  // thing's is. The air hangs under all; the stream rides the wall; what returns is in flight over it;
-  // the takings' flares and the front's lights are last.
-  const THINGS = feed.length + air.length;
-  const stars = makeSprites(THREE, inks, THINGS, THREE.NormalBlending, 0, true);
-  const stream = makeSprites(THREE, inks, STREAM, THREE.AdditiveBlending, 2, true);
-  const flies = makeSprites(THREE, inks, 3 * THINGS, THREE.AdditiveBlending, 3, true);
-  const sparks = makeSprites(THREE, inks, FLARES + FRONT, THREE.AdditiveBlending, 5, true);
-  object.add(stars.mesh, stream.mesh, flies.mesh, sparks.mesh);
-  // The window is gated on the parts: the mount loop enters `play` only while the outer object is visible.
-  const parts = [horn, stars.mesh, stream.mesh, flies.mesh, sparks.mesh];
-
-  // The mouth's centre in the device's frame: risen toward its stop, fallen from it, and — through the
-  // dash before the pulse — where the head is off its park (`ride`).
-  function mouth(s, ride) {
-    const c = new THREE.Vector3(...STOP).multiplyScalar(s.rise).addScaledVector(down, s.fall);
-    if (ride)
-      c.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()).divideScalar(PIXEL));
-    return c;
-  }
-
-  // `since` is frames after the arrival pulse, continuous in the instant; the window-local frame k is
-  // `since` itself: the pulse is k0.
-  function play(since, ride) {
-    const k = since;
-    const shown = k > SHOW[0] && k < SHOW[1];
+  // `k` is a window frame; `travel` the head's own travel in the hold, px of the film, as the rig gives
+  // it; `eye(out)` the camera's place in this frame, in px, for the passes that come close to the lens.
+  function play(k, _ride, travel, eye) {
+    const blown = clamp((k - LAUNCH) / SCATTER);
+    const shown = k >= SHOW && k < LAUNCH + SCATTER;
     for (const part of parts) part.visible = shown;
+    for (const set of sets) set.clear();
     if (!shown) return;
-    if (!sleeved) {
-      // The curve's tangent at the station as the picture sees it: the horn's lean, its depth along
-      // the view left out.
-      along
-        .copy(curve.tangentAt(paramOf(node)))
-        .applyQuaternion(object.quaternion.clone().invert());
-      along.addScaledVector(new THREE.Vector3(...VIEW), -along.dot(new THREE.Vector3(...VIEW)));
-      along.normalize();
-      sleeved = true;
-    }
-    const s = state(k);
-    const c = mouth(s, ride);
-    // The mouth is turned to the viewer by its pitch: the axis leaves the picture's up, square out of
-    // the picture.
-    axis
-      .copy(along)
-      .multiplyScalar(Math.cos(s.pitch))
-      .addScaledVector(outward, Math.sin(s.pitch))
-      .normalize();
-    horn.position.copy(c).multiplyScalar(PIXEL);
-    horn.quaternion.setFromUnitVectors(UP, axis);
-    horn.scale.setScalar(s.wide);
-    horn.updateMatrix();
-    material.uniforms.built.value = s.built;
-    material.uniforms.crown.value = s.crown;
-    // A point of the horn's own frame in the device's, a little toward the viewer.
-    const on = (p) =>
-      place
-        .set(p[0] * PIXEL, p[1] * PIXEL, p[2] * PIXEL)
-        .applyMatrix4(horn.matrix)
-        .divideScalar(PIXEL)
-        .addScaledVector(outward, NUDGE)
-        .toArray();
+    const live = Math.min(k, LAUNCH);
+    const top = topAt(live);
+    const light = 0.85 + 0.45 * gatherAt(k);
+    const fade = (1 - blown) ** 2;
 
-    stars.clear();
-    stream.clear();
-    flies.clear();
-    sparks.clear();
-    const sky = 1 - within((k - (DROP[1] - 6)) / 6);
-
-    // The stream: stars ride the wall up to the mouth, each its own length of light, thinning as it
-    // arrives; none where the body does not stand yet.
-    streamers.forEach((m, i) => {
-      const y = -SPAN * (1 - fract(m.phase + (m.speed * k) / SPAN));
-      const alpha =
-        m.alpha * sky * within((k - BUILD[0]) / 3) * within(-y / 60) * within((SPAN + y) / 150);
-      if (alpha <= 0.01 || -y > s.built - m.long) return;
-      stream.streak(i, on(wall(m.th, y)), on(wall(m.th, y - m.long)), 2.6, alpha, PAPER);
-    });
-
-    // The front, while it runs: a ring of lights where the body is being laid.
-    if (s.built > LIP && s.built < LENGTH)
-      for (let n = 0; n < FRONT; n++)
-        sparks.put(
-          FLARES + n,
-          on(wall((n / FRONT) * Math.PI * 2, -s.built)),
-          3.2,
-          0.55 * sky,
-          PAPER,
+    // The threads: a dot to each thread and row, its angle turning with its height and with the frame,
+    // so the texture flows up the axis. On the pulse every dot runs onto the axis over the head; blown,
+    // each leaves it its own way and is carried down it, a comet to its last frame.
+    for (let i = 0; i < DOTS; i++) {
+      const j = thread[i];
+      const under = ((i / STRANDS) | 0) * STEP;
+      const dot = (at, u, lead = 0) => {
+        const g = gatherAt(at);
+        const rest = topAt(at) - under + lead;
+        const th = TAU * ((i % STRANDS) / STRANDS + rest / PITCH - at * flowAt(at));
+        const s =
+          rest + 0.97 * g * (120 - rest) - (DOWN[0] + (DOWN[1] - DOWN[0]) * j[1]) * u * u * SCATTER;
+        const r = radiusAt(under, spreadAt(at)) + (OUT[0] + (OUT[1] - OUT[0]) * j[0]) * u * SCATTER;
+        return { p: point(s, r, th), facing: 0.5 + 0.5 * Math.sin(th) };
+      };
+      const now = dot(k, blown);
+      const size = (1.4 + 1.4 * now.facing) * (0.8 + 0.4 * j[2]);
+      const alpha = (0.22 + 0.78 * now.facing * now.facing) * swirlAt(k) * light;
+      const ink = j[2] < 0.14 ? EMBER : PAPER;
+      if (blown > 0)
+        dots.streak(
+          i,
+          now.p,
+          dot(LAUNCH, Math.max(0, blown - 1 / SCATTER)).p,
+          size,
+          alpha * fade,
+          ink,
         );
+      else {
+        // Still, a dot is a bead on its thread, a streak along it to the next row, so the thread reads as
+        // a line; quick, it is the run it has made this frame, which holds through the shutter where a
+        // dot would smear out of sight.
+        const was = dot(k - 1, 0).p;
+        const run = Math.hypot(now.p[0] - was[0], now.p[1] - was[1], now.p[2] - was[2]);
+        const open = Math.min(1, run / 150); // how far the shutter is open on it: the quicker, the broader and brighter
+        run > QUICK
+          ? dots.streak(
+              i,
+              now.p,
+              was,
+              size * (1 + 0.5 * open),
+              Math.min(1, alpha * (1 + 0.7 * open)),
+              ink,
+            )
+          : dots.streak(i, now.p, dot(k, 0, STEP * 0.6).p, size, alpha, ink);
+      }
+    }
 
-    // The air: a star of it hangs until the build reaches its seat, returns to it — the faster the
-    // nearer it comes — and flares as it is taken. The horn comes into its window as sky, a breath at
-    // a time, and goes as it came.
-    const hung = (j, m) =>
-      stars.put(j, m.from, m.size, m.alpha * sky * (0.35 + 0.65 * breathOf(m, k)), MOTE);
-    feed.forEach((m, j) => {
-      const u = (k - m.leave) / m.for;
-      if (u < 0) {
-        hung(j, m);
-        return;
-      }
-      const seat = on(m.seat);
-      if (u < 1) {
-        const p = m.from.map((c0, i) => mix(c0, seat[i], u ** 3));
-        const back = m.from.map((c0, i) => mix(c0, seat[i], clamp(u - 0.3 / m.for) ** 3));
-        // A star in flight is a comet: the streak it has left, its head alight and a glow about it.
-        const light = mix(m.alpha, 0.95, u * u) * sky;
-        flies.streak(j, p, tailOf(p, back, TAIL), 2.4, light, PAPER);
-        flies.put(THINGS + j, p, 3.6, light, PAPER);
-        flies.put(2 * THINGS + j, p, 11, light * 0.22, PAPER);
-      } else if (k < m.arrive + FLARE_FOR) {
-        const age = (k - m.arrive) / FLARE_FOR;
-        sparks.put(j % FLARES, seat, 2 + 6 * (1 - age), 0.9 * (1 - age), PAPER);
-      }
-    });
-    air.forEach((m, a) => hung(feed.length + a, m));
-    stars.sync();
-    stream.sync();
-    flies.sync();
-    sparks.sync();
+    // The lights on the threads, running up them with a short tail; two and a half times as fast through the chase.
+    for (let i = 0; i < COMETS; i++) {
+      const c = comet[i];
+      const v = (0.006 + 0.008 * c[0]) * (k >= LIFT && k < LIFT + CHASE ? 2.5 : 1); // of the span a frame
+      const at = (frame) => {
+        const mouth = topAt(frame);
+        const s0 = mouth - SPAN * ((((c[1] - frame * v) % 1) + 1) % 1);
+        const th = TAU * ((i % STRANDS) / STRANDS + s0 / PITCH - frame * flowAt(frame));
+        return {
+          p: point(
+            s0 + 0.97 * gatherAt(frame) * (120 - s0),
+            radiusAt(mouth - s0, spreadAt(frame)),
+            th,
+          ),
+          facing: 0.5 + 0.5 * Math.sin(th),
+        };
+      };
+      runs.streak(
+        i,
+        at(live).p,
+        at(live - 0.5).p,
+        1.1 + 0.8 * c[2],
+        (0.3 + 0.35 * c[2]) * light * fade * swirlAt(k) * (0.15 + 0.85 * at(live).facing ** 2),
+        c[2] < 0.2 ? EMBER : PAPER,
+      );
+    }
+
+    // A sweep: a streak that comes from ahead, up the line, and rushes past the lens — hurried as it
+    // nears it, broadened by its nearness, gone before it crosses the lens's plane. Through the chase's
+    // end they fall down the column; as the column is blown, the storm's own tear past with the fired
+    // head, and the camera is swept down with them.
+    const sweep = (i, s, u, far, wide) => {
+      const lens = eye(lens_);
+      const from = [
+        LINE[0] * far + SIDE[0] * (2 * wide * s[2] - wide),
+        LINE[1] * far + SIDE[1] * (2 * wide * s[2] - wide),
+        1.45 * wide * s[3] - 0.73 * wide,
+      ];
+      const to = [
+        lens.x + SIDE[0] * (60 * s[4] - 30) + LINE[0] * (70 * s[5] - 35),
+        lens.y + SIDE[1] * (60 * s[4] - 30) + LINE[1] * (70 * s[5] - 35),
+        lens.z - 30,
+      ];
+      const at = (e) => from.map((f, c) => f + (to[c] - f) * e);
+      const e = u ** 1.3;
+      const head = at(e);
+      const near = Math.hypot(head[0] - lens.x, head[1] - lens.y, head[2] - lens.z);
+      runs.streak(
+        i,
+        head,
+        at(Math.max(0, e - 0.12)),
+        (3 + 3 * s[1]) * (1 + 3000 / (near + 120)), // the nearer the lens, the broader
+        0.9 * within(u * 5) * (1 - u ** 16), // up at once, held to the last
+        s[5] < 0.25 ? EMBER : PAPER,
+      );
+    };
+    if (eye) {
+      const over = (s, i, first, at, far, wide, long) => {
+        const u = (k - at) / long;
+        if (u > 0 && u < 1) sweep(first + i, s, u, far, wide);
+      };
+      if (k >= PASS[0] && k <= PASS[0] + PASS[1] + PASS[2])
+        pass.forEach((s, i) =>
+          over(s, i, COMETS, PASS[0] + PASS[1] * s[0], top + 500 + 900 * s[1], 220, PASS[2]),
+        );
+      if (k >= STORM[0] && k <= STORM[0] + STORM[1] + STORM[2])
+        storm.forEach((s, i) =>
+          over(s, i, STORM_AT, STORM[0] + STORM[1] * s[0], RUN - 400 + 900 * s[1], 350, STORM[2]),
+        );
+    }
+
+    // The firing: the head bursts where the column let go of it - a flare, a ring, streaks outward - and
+    // keeps a red tail over the first frames of its run to its seat.
+    if (k >= LAUNCH) {
+      const far = 1 - (1 - blown) ** 2;
+      const at = point(RUN, 0, 0);
+      runs.put(BURST, at, 120 + 520 * far, 0.85 * (1 - blown) ** 1.5, EMBER);
+      runs.put(BURST + 1, at, 50 + 130 * far, 0.9 * (1 - blown) ** 2, PAPER);
+      runs.put(BURST + 2, at, 220 + 760 * far, 0.35 * (1 - blown), EMBER, RING);
+      const flung = (f, d) => [
+        at[0] + (SIDE[0] * f.v[0] + LINE[0] * f.v[2]) * d,
+        at[1] + (SIDE[1] * f.v[0] + LINE[1] * f.v[2]) * d,
+        at[2] + f.v[1] * d,
+      ];
+      flare.forEach((f, i) => {
+        const reach = (420 + 520 * f.reach) * far;
+        runs.streak(
+          BURST + 4 + i,
+          flung(f, reach),
+          flung(f, Math.max(0, reach - 90 - 160 * (1 - blown))),
+          2.6 + 2 * f.reach,
+          0.85 * (1 - blown) ** 2,
+          f.ember ? EMBER : PAPER,
+        );
+      });
+      const now = travel ? [travel.x, travel.y, 0] : point(alongAt(k), 0, 0);
+      runs.streak(
+        BURST + 3,
+        now,
+        tailOf(now, point(alongAt(k - 1.5), 0, 0), 420),
+        20,
+        0.55 * (1 - blown),
+        EMBER,
+      );
+    }
+
+    // The trail's own line, drawn through the column from the top of the picture to its foot.
+    const lit = TRAIL.light * within((k - SHOW) / 6) * (1 - within((k - LAUNCH) / (SCATTER * 0.6)));
+    trail.streak(0, point(TRAIL.top, 0, 0), point(TRAIL.foot, 0, 0), 5, 0.3 * lit, EMBER);
+    trail.streak(1, point(TRAIL.top, 0, 0), point(TRAIL.foot, 0, 0), 2.2, lit, PAPER);
+    for (const set of sets) set.sync();
   }
 
-  play(-100, null);
+  play(-100, null, null, null);
   return {
     object,
     park: new THREE.Vector3(),
     play,
-    // A device that travels under a still camera names its slide in station px a frame: its mouth's.
+    sets: { dots, runs, trail }, // the check reads the dots back: threads, axis, what is alight
+    thread: { count: STRANDS, pitch: PITCH },
+    passing: { first: COMETS, count: PASSES }, // where the passes sit in `runs`
+    storm: { first: STORM_AT, count: STORMS, at: STORM }, // and the storm's
+    burst: LAUNCH, // window frame the column is blown apart and the head bursts on
+    until: LAUNCH + SCATTER, // window frame after which nothing of the column is in the world
+    passes: PASS, // its window frames, first to last
+    // A device that travels under a still camera names its slide in station px a frame: the mouth's
+    // chase, the passes by the lens, the blown dots.
     speed: (since) => {
-      if (since <= SHOW[0] || since >= SHOW[1]) return 0;
-      return mouth(state(since), null).distanceTo(mouth(state(since - 1), null));
+      if (since <= SHOW || since >= LAUNCH + SCATTER) return 0;
+      if (since >= LAUNCH)
+        return Math.max(OUT[1] + DOWN[1], since <= STORM[0] + STORM[1] + STORM[2] ? 340 : 0);
+      const slide = since < LIFT + CHASE ? topAt(since) - topAt(since - 1) : 0;
+      return Math.max(slide, since >= PASS[0] && since <= PASS[0] + PASS[1] + PASS[2] ? 340 : 0);
     },
-    sharp: new THREE.Vector3(...STOP).multiplyScalar(PIXEL),
+    sharp: new THREE.Vector3(LINE[0] * (RUN - GAP[1]), LINE[1] * (RUN - GAP[1]), 0).multiplyScalar(
+      PIXEL,
+    ),
     flat: true,
   };
 }

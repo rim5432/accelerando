@@ -195,6 +195,12 @@ def parse_camera(line: str) -> dict:
             beat["pct"] = number(m[1])
         if m := re.search(r"aim\s+([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
             beat["aimY"] = number(m[1])
+        # A beat's own across offset, px right of the stand's (stage4/C54): where the station lands.
+        if m := re.search(r"\baim\s+x\s*([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
+            beat["aimX"] = number(m[1])
+        # A beat that shakes trembles about its end, at most so many px of the film (stage4/C54).
+        if m := re.search(r"\bshake\s+([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
+            beat["shake"] = number(m[1])
         # The beat's world-space descent below the station bench, in world units: the camera lowers
         # to the board's stone level by proximity, not by magnification (stage3/K5, rule 8).
         if m := re.search(r"down\s+([−+\-]?\d+(?:\.\d+)?)\s*u", segment):

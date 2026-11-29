@@ -52,18 +52,23 @@ const FADE_IN = 8; // frames
 // The rain (stage4/C41): where the reference draws a layer of streaks while a device arrives or leaves
 // under a still camera, keyed by slot as the clearing is, in frames about the arrival pulse. A streak
 // is a thing of the seeded sky — its place, speed and length are drawn once — and its fall is the
-// instant's, so a frame sought alone draws the rain the film does.
+// instant's, so a frame sought alone draws the rain the film does. A slot names its windows and may
+// name its own count, speed, length and light; one that names none takes the film's (stage4/C54).
 const RAIN = {
-  s06: [
-    [-16, -10],
-    [68, 112],
-  ],
-  s07: [[-4, 88]],
+  s06: {
+    windows: [
+      [-16, -10],
+      [68, 112],
+    ],
+  },
+  // Slot 7's runs through the horn's life and out of its launch: a few more streaks.
+  s07: { windows: [[-4, 120]], count: 80 },
 };
 const RAIN_COUNT = 44;
 const RAIN_SPEED = [1500, 2600]; // px/s, down the film
 const RAIN_SLANT = 0.24; // of its fall, to the left: the camera climbs to the right, the rain falls from where it goes
 const RAIN_LENGTH = [40, 120];
+const RAIN_ALPHA = [0.09, 0.26];
 const RAIN_FADE = [6, 16]; // frames it comes in over, and goes
 // The exposure, in seconds. The camera's pose is continuous from frame to frame — every move leaves
 // where the last came to rest — so an exposure may cross a frame's edge.
@@ -197,23 +202,27 @@ export function makeSky(rig) {
     phase: chance(),
     keep: chance(),
   }));
-  const wet = Array.from({ length: RAIN_COUNT }, () => ({
-    x: chance() * (FILM.width + RAIN_SLANT * FILM.height),
-    phase: chance(),
-    speed: between(RAIN_SPEED),
-    length: between(RAIN_LENGTH),
-    alpha: 0.09 + 0.17 * chance(),
-  }));
+  const wet = Array.from(
+    { length: Math.max(...Object.values(RAIN).map((slot) => slot.count ?? RAIN_COUNT)) },
+    () => ({
+      x: chance() * (FILM.width + RAIN_SLANT * FILM.height),
+      phase: chance(),
+      speed: chance(), // where it stands between its slot's speeds, as its length and light below
+      length: chance(),
+      light: chance(),
+    }),
+  );
   return { rig, bands, soft, sparks, wet, sprite: disc() };
 }
 
 // How hard it rains at an instant: the openest of the node's windows.
 function rainAt(node, frame) {
-  if (!node?.change || !RAIN[node.id]) return 0;
+  const slot = node?.change && RAIN[node.id];
+  if (!slot) return 0;
   const since = frame - node.change.arrive;
   return Math.max(
     0,
-    ...RAIN[node.id].map(([from, to]) =>
+    ...slot.windows.map(([from, to]) =>
       Math.min((since - from) / RAIN_FADE[0], (to - since) / RAIN_FADE[1]),
     ),
   );
@@ -341,19 +350,29 @@ export function drawSky(ctx, sky, t) {
     ctx.restore();
   }
   // The rain: streaks of the film's own pixels, falling down it through the windows a node names.
-  const wet = rainAt(nodeAtFrame(frameOf(t)), frameOf(t));
+  const node = nodeAtFrame(frameOf(t));
+  const wet = rainAt(node, frameOf(t));
   if (wet > 0) {
+    const slot = RAIN[node.id];
+    const count = slot.count ?? RAIN_COUNT;
+    const [speed, length, light] = [
+      slot.speed ?? RAIN_SPEED,
+      slot.length ?? RAIN_LENGTH,
+      slot.alpha ?? RAIN_ALPHA,
+    ];
     ctx.globalCompositeOperation = "source-over";
     ctx.lineCap = "round";
     ctx.lineWidth = 1.4;
-    for (const drop of sky.wet) {
-      const span = FILM.height + drop.length;
-      const head = ((drop.phase * span + drop.speed * t) % span) - drop.length;
+    for (const drop of sky.wet.slice(0, count)) {
+      const run = length[0] + (length[1] - length[0]) * drop.length;
+      const span = FILM.height + run;
+      const head =
+        ((drop.phase * span + (speed[0] + (speed[1] - speed[0]) * drop.speed) * t) % span) - run;
       const x = drop.x - RAIN_SLANT * head;
-      ctx.globalAlpha = drop.alpha * wet;
+      ctx.globalAlpha = (light[0] + (light[1] - light[0]) * drop.light) * wet;
       ctx.beginPath();
       ctx.moveTo(x, head);
-      ctx.lineTo(x + RAIN_SLANT * drop.length, head - drop.length);
+      ctx.lineTo(x + RAIN_SLANT * run, head - run);
       ctx.stroke();
     }
   }

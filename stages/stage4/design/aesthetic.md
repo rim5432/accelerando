@@ -54,7 +54,7 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 
 | # | Clause | Decided |
 |---|---|---|
-| A1 | Act II stands inside five structures the film builds or enters — a dome woven by its own beam, a scale whose top is out of frame, an interface in the hand, an interior never left, a form that folds — and the act's proof is that none of them reads as a diagram. | C1, `stage1/C34` |
+| A1 | Act II stands inside five structures the film builds or enters — a dome woven by its own beam, a scale whose foot is out of frame, an interface in the hand, an interior never left, a form that folds — and the act's proof is that none of them reads as a diagram. | C1, `stage1/C34` |
 | A2 | The act is three batches — two nodes of ink and shell, two of panel and interior, one of the folding chain — and no cut separates the five slots: each leave hands to the next arrival. | C1, K15 |
 | A3 | The act's hinge is slot 8: the arc turns from looking at machines to holding one, and the panel is what the hand reaches for. | C12, `stage1/C15` |
 | A4 | The stack is the constitution of [`frame.md`](../../../frame.md) — its palette, light as meaning, one lighting model to a material family, type as files — and no lit-solid face appears before slot 9's racks. | `stage1/K10`, K5 |
@@ -76,12 +76,12 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 
 | # | Clause | Decided |
 |---|---|---|
-| A13 | Slot 7 is a tube whose foot is out of frame: its capacity is said by outrunning the picture, never by a count on screen. | C47 |
-| A14 | The horn is the reference's pipe at its own size — a solid dark body, a light rim, a coil inside its mouth — built out of returning stars rather than simply there. | C46, C47 |
-| A15 | The build is the weave: the mouth rises with the head and the body is woven behind it out of the air, a star landing at each point as the front reaches it. | C46 |
-| A16 | The head outruns the tube and leaves off the top; the mouth stops under the HUD, and the horn hangs open and falls away. | C47 |
-| A17 | The camera does not move while the tube outruns its frame, and the head then outruns the tube. | C39, C42 |
-| A18 | The date holds and the reference's walking odometer is refused; withheld also are a body at the mouth and any visible count of parameters. | K6, C47 |
+| A13 | Slot 7 is a column whose foot is out of frame: its capacity is said by outrunning the picture, never by a count on screen. | C47, C54 |
+| A14 | The column is a helix of separate streaks on the trail's line — never a solid, never bent — standing round the seated head, its texture flowing always; it is the person's design, not the reference's pipe. | C54 |
+| A15 | The build is the chase: on the pulse every streak runs onto the axis over the head, the column grows after the head and its mouth closes on it high in the picture, while streaks sweep past the lens. | C54 |
+| A16 | The docking is seen from below and the camera trembles at the chase's end; the exit is a burst that shakes the camera and sweeps it along — the column blown apart, its storm's streaks torn past the lens, the head bursting red as it is fired to the bottom of the picture, and the dash carrying it on. | C54 |
+| A17 | The camera chases, looks up and pushes; it never travels with the column, and the head is on the film throughout. | C39, C42, C54 |
+| A18 | The date holds and the reference's walking odometer is refused; withheld also are any visible count of parameters and any body at the column's mouth. | K6, C47, C54 |
 
 ### Slot 8 · ChatGPT · 2022
 
@@ -133,7 +133,7 @@ face appears before the racks of slot 9.
 
 What this act has to prove that no earlier act could: the film can stand inside
 a structure it did not build as a diagram — a dome drawn by its own beam, a
-scale it cannot see the top of, an interface the viewer is holding, an interior
+scale whose foot is out of frame, an interface the viewer is holding, an interior
 the camera never leaves, a form that folds by itself. The first act showed
 machines that learned, beat a champion, saw and played; this act shows things
 you build on.
@@ -245,48 +245,58 @@ model's weight; the query's one long-range link is still the only red.
 
 **The content.** Scale as capability. The node row (`stage1/C14`): 2020 · "GPT-3" · "175B
 parameters; few-shot skill arrives with scale." Verb *scale*. The date holds
-2020; the 175B number lives in the subtitle, not on the tube. The reference's
+2020; the 175B number lives in the subtitle, not on the column. The reference's
 copy was "175 billion parameters: bigger models, stronger abilities.", and its
 odometer walked 2018 → 2022 in five ticks
 ([`script.md`](../../../reference/06_script/script.md) § 6;
 [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7).
 
-**The imagery.** The horn: a dark tube, narrow at the mouth, turned to face the viewer and
-widening to the frame's foot — the reference's pipe as its frames hold it at their own size, a
-solid body and not a cage of lines ([`choices.md`](choices.md) · C47;
-[`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7). A light rim bands the mouth; a coil of fine
-rings shows inside it; stars stream up the wall as the rain streams over the reference's. The
-body is a dark grey that shows the head's red and the beam's line against it; the lights on it
-are the line family's `paper`. The tube reads as a thing, not a diagram: its capacity is said by
-its outrunning the frame, not read off a count. The station's geometry, band and extent are
-[`space.md`](space.md) · Slot 7. Withheld: any visible count of parameters, a
-body or face at the top, and the four-year walk.
+**The imagery.** The spiral column: a helix of separate streaks standing on the
+trail's line, straight from a foot out of the picture to a mouth high under the
+year — never a solid, never bent ([`choices.md`](choices.md) · C54;
+[`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7). It is the person's own
+design, given on 2026-11-30 in place of the reference's pipe, which two builds
+had copied as a dark solid tube (C47): “我们聚焦于自己的版本”, “桶本身不该弯曲”,
+“不建议搞成完整实体”. Toward the viewer its threads are broad and bright, behind
+the axis thin and dim, so the column reads as a thing with a far side; a seventh
+of its streaks are `ember` among the `paper`, and lights run up the threads. Its
+capacity is said by its outrunning the frame, not read off a count. The
+station's geometry, band and extent are [`space.md`](space.md) · Slot 7.
+Withheld: any visible count of parameters, a body or face at the mouth, and the
+four-year walk.
 
-**The animation language.** The verb is *scale*. A ring of returning stars closes round the
-parked head on the pulse; the head takes off, the mouth rises with it, and the body is woven
-behind it out of the air — a star lands at each point as the build's front reaches it, the front
-faster the farther it has gone — while stars stream up the wall; the head leaves off the top of
-the picture, the mouth stops under the HUD, the horn hangs open and falls away; the rain carries
-the hold until the head falls back to its park (Frame 7;
-[`choices.md`](choices.md) · C46, C47). The change steps
+**The animation language.** The verb is *scale*. The column spirals in round the
+parked head as the camera arrives; on the pulse every streak runs onto the axis
+over the head — the particle logic the person kept from the builds before — and
+lets go; the head takes off along the trail and the column grows after it, its
+mouth falling behind and closing on it high in the picture, its threads flowing
+and streaks sweeping past the lens; the head is held docked while the camera
+pushes; the column is blown apart and the head bursts red, the storm's streaks
+tearing past the lens and the camera shaken from the launch through the firing
+into the dash, and is fired down the trail to the bottom of the picture, the
+dash carrying it on to the panel
+(Frame 7; [`choices.md`](choices.md) · C54). The change steps
 ([`timing.js`](../../../film/timing.js) · s07): the clear, the clear end, the
-decode, the arrival, the focus end. The slot arrives as the dome is flung out and leaves on the
-horn's fall.
+decode, the arrival, the focus end. The slot arrives as the dome is flung out
+and leaves on the firing.
 
-**The camera language.** The crossing and the held camera are chosen in
-[`camera.md`](camera.md) · Slot 7; the reference's still reading and the capture's
-ambiguity are the ledger's row in [`evidence.md`](evidence.md). What the move makes
-visible: a tube that outruns its frame under a camera that does not move, and a head that
-outruns the tube ([`choices.md`](choices.md) · C39, C42, C47).
+**The camera language.** The crossing, the chase and the firing are chosen in
+[`camera.md`](camera.md) · Slot 7; the reference's still reading is the ledger's
+row in [`evidence.md`](evidence.md), kept as evidence and no longer the device's
+target. What the move makes visible: a camera that swings under the docking on
+the climb's kick and looks up the column, trembles as the mouth closes, pushes
+through the hold, is shaken by the burst and again as the head lands, and lets
+the dash's own pull-wide follow the fired head
+([`choices.md`](choices.md) · C39, C42, C54).
 
-**The sound.** Arrival on the arrival pulse: bed accent plus transient. Departure on the
-leave: transient. No decode event maps to this slot. The rain carries no separate event;
-the bed holds through the horn's rise and fall.
+**The sound.** Arrival on the arrival pulse: bed accent plus transient. Departure on
+the leave: transient. No decode event maps to this slot. The rain carries no separate event;
+the bed holds through the column's chase, the docking and the firing.
 
-**The expression.** What the slot carries: a tube you cannot see the foot of, and the observation
-that skill arrives with scale. What rises is generality (`K4`), not screen
-size. Withheld: any demonstration of few-shot skill — no worked example, no
-output on screen.
+**The expression.** What the slot carries: a column you cannot see the foot of, a
+head it runs after and holds, and the observation that skill arrives with scale.
+What rises is generality (`K4`), not screen size. Withheld: any demonstration
+of few-shot skill — no worked example, no output on screen.
 
 **What we borrow, what we change.**
 
@@ -294,32 +304,43 @@ output on screen.
 |---|---|---|---|
 | Copy | "175 billion parameters: bigger models, stronger abilities." | "175B parameters; few-shot skill arrives with scale." | [`script.md`](../../../reference/06_script/script.md) § 6; [`timing.js`](../../../film/timing.js) · s07; `stage1/C14` |
 | Date | Odometer walks 2018 → 2022, five ticks | Holds 2020; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; [`timing.js`](../../../film/timing.js) · s07 (`dateTo` null) |
-| Device | A dark, solid tube seen into, a light rim and a coil inside its mouth, the rain over it; on the film 21 frames | The horn: the same tube, its mouth 447 px across and 0.75 as high under our taller HUD, built out of returning stars and carrying a stream of them; on the film from its ring to its fall, k−12 to k42 | [`evidence.md`](evidence.md) · Slot 7; Frame 7; `stage1/C14`; [`space.md`](space.md) · Slot 7 |
-| Camera | Still by the star dots; the head out of the top and back into the panel | The camera travels with the head through the approach; then a held frame while the head climbs out of the top and falls back to its park (C39, C47) | [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
+| Device | A dark, solid tube seen into, a light rim and a coil inside its mouth, the rain over it; on the film 21 frames | The spiral column, the person's design: a helix of streaks on the trail's line, never solid, chasing the head and docking with it, blown apart as the head is fired, its storm tearing past the lens; on the film from the window's first frame to the firing, k−16 to k92 | Frame 7; `stage1/C14`; [`space.md`](space.md) · Slot 7; [`choices.md`](choices.md) · C54 |
+| Camera | Still by the star dots; the head out of the top and back into the panel | The camera travels with the head through the approach, swings under the docking, trembles at the chase's end, pushes, is shaken by the burst and again as the head lands, and fires the head to the bottom of the picture (C39, C54) | [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | Type | Title and subtitle in grey, low contrast | HUD type holds the design's contrast (`paper`/`smoke` on `void`) | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 7; [`frame.md`](../../../frame.md) · Palette |
 
-Borrowed: the tube — solid, dark, its mouth to the camera — the climbing head, the hang and the
-drop, and the rain. Changed: the held date against the four-year walk; the promise from "stronger
-abilities" to the few-shot observation; a tube built by stars that return, on the person's word
-(C46, C47), where the reference's is simply there. Refused: the walking odometer, and the
-reference's grey low-contrast title, which the HUD's contrast rules do not allow
-([`frame.md`](../../../frame.md) · Palette; `stage1/K10`). The cost: a window three and a half
-seconds long for a tube the reference holds for seven-tenths of one — the build is given its
-time, and the rain carries the rest where the reference's year ticks.
+Borrowed: the column on the curve's sleeve — a tube whose foot is out of frame —
+the climbing head, and the rain. Changed: the held date against the four-year
+walk; the promise from "stronger abilities" to the few-shot observation; and, on
+the person's word of 2026-11-30, the device itself — where the reference's is a
+dark solid tube, ours is a helix of particles that chases the head, docks with
+it seen from below, and is blown apart as the head is fired, its storm sweeping
+past the lens and the camera shaken through the firing (C54), where two
+builds before had copied the reference's tube (C47). Refused: the walking
+odometer, and the reference's grey low-contrast title, which the HUD's contrast
+rules do not allow ([`frame.md`](../../../frame.md) · Palette; `stage1/K10`). The
+cost: a window three and a half seconds long for a column the reference holds
+for seven-tenths of one — the chase, the docked hold and the firing are given
+their time, and the rain carries the rest where the reference's year ticks.
 
 **The curve.** The slot's place on the arc and its window are
 [`timing.js`](../../../film/timing.js) · s07. Still on the steep rise; the slot's own
-tangent is the horn's axis, as the picture sees it (`K22`).
+tangent is the column's axis, as the picture sees it (`K22`).
 
 **The failure / the check.**
 
-- The tube reads as a solid thing with the copy off and the picture blurred, and the claim
-  still stands: on a still of the hang its body is 95 % lit where it stands and its mouth is
-  as open as the reference's (`snapshots/pipe.py`; `K22`).
-- One line weight on the horn — its rim — and no line on its wall (`K5`); the rain is tilted
-  along the rise and uses the stage 3 mechanism, not a rebuilt one (`stage3/K9`).
-- The held camera: a strip across the hold shows the dots' drift under the bound
-  the camera page sets; one camera writer (`stage2/K3`).
+- The column reads as a thing with the copy off and the picture blurred, and
+  never as a wall: on a still of the docked hold its matter lies in runs across
+  each row, not one, and its threads are lit grain (`snapshots/pipe.py`; `K22`).
+- It is a helix on the trail's line, straight: read back from its device, its
+  streaks' phases agree about their threads and none stands off the line; its
+  mouth closes on the head, the camera is under the docking, trembles at the
+  chase's end, is shaken at the burst and again as the head lands, the passes
+  and the storm's streaks come within reach of the lens, and the fired head
+  lands at the bottom of the picture (`snapshots/sleeve.mjs`; `K22`).
+- The rain is tilted along the rise and uses the stage 3 mechanism, not a
+  rebuilt one (`stage3/K9`).
+- One camera writer (`stage2/K3`); a tremor is a beat's own modifier in the
+  table, not a layer's.
 - The date field holds and never rolls (`K6`).
 
 ## Slot 8 · ChatGPT · 2022
@@ -594,7 +615,7 @@ no final frame exists for any of them. What lands is the person's question at
 the gate, not a claim this design page has already seen. The debts this act's
 look carries:
 
-1. **Camera numbers for slots 6, 7, 9, 10.** The table's camera is null in each
+1. **Camera numbers for slots 6, 9, 10.** The table's camera is null in each
    ([`timing.js`](../../../film/timing.js)); only slot 8's push is settled. The
    rise, near-hold, free-fall, treadmill and drop numbers are owed to each
    node's camera line in [`camera.md`](camera.md) when the stage opens

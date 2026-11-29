@@ -54,7 +54,7 @@ export const NODES = [
   { slot: 7, id: "s07", kind: "free", f0: 608, f1: 720, u: 0.832638, at: 2020.0,
     name: "GPT-3", date: "2020", dateTo: null, dateAt: null,
     title: "GPT-3", sub: "175B parameters; few-shot skill arrives with scale.", lines: null, change: { clear: 608, clearEnd: 612, decode: 616, arrive: 624, focusEnd: 632 },
-    camera: { aim: {"x": -80, "y": 235}, arrive: {"f0": 608, "f1": 624, "ease": "in and out"}, beats: [{"name": "climb", "f0": 626, "f1": 642, "kick": true, "headY": 1500, "headX": 237}, {"name": "fall", "f0": 694, "f1": 710, "headY": 0, "headX": 0}] } },
+    camera: { aim: {"x": -80, "y": 235}, arrive: {"f0": 608, "f1": 624, "ease": "in and out"}, beats: [{"name": "climb", "f0": 629, "f1": 645, "zoom": 1.08, "aimY": 304, "aimX": 115, "shake": 18, "elev": -24, "kick": true, "headY": 1500, "headX": 237}, {"name": "push", "f0": 645, "f1": 704, "zoom": 1.12, "aimY": 304, "aimX": 115, "shake": 28}, {"name": "fall", "f0": 704, "f1": 718, "zoom": 0.97, "aimY": 311, "aimX": 350, "shake": 18, "elev": -6, "kick": true, "headY": 0, "headX": 0}] } },
   { slot: 8, id: "s08", kind: "free", f0: 720, f1: 848, u: 0.90198, at: 2022.916667,
     name: "ChatGPT", date: "2022.11", dateTo: null, dateAt: null,
     title: "ChatGPT", sub: "A chat window puts the model in anyone's hands.", lines: null, change: { clear: 720, clearEnd: 724, decode: 728, arrive: 736, focusEnd: 744 },

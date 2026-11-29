@@ -175,20 +175,23 @@ weight, and once every word asks every pair's arc is held, so the shell is whole
 ## Frame 7 — GPT-3
 
 - status: outline
-- scene: A dark tube, narrow at the mouth and turned to face the viewer, that its head rises out of; the tube hangs a moment, open, and falls away
+- scene: A spiral of particles stands out of the bottom of the picture round the seated head; on the pulse the particles run onto the axis and the head takes off; the column grows after it up the trail's line, its threads flowing and streaks sweeping past the lens, and docks with the head high in the picture, seen from below; it is blown apart as the head is fired, the head bursting red, down to the bottom of the picture, and the dash carries it on to the panel
 - window: 608–720 (112 f, 3.733 s) · 20.267–24.000 s
 - mark: changed
 - claim: 2020 · "GPT-3" · "175B parameters; few-shot skill arrives with scale."
-- device: the horn: a cone 450 px across at its mouth and 3.65 times that at its foot, its axis the curve's tangent leaned 48° out of the picture toward the viewer; a light rim and a coil of nine rings inside the mouth, stars streaming up its wall; its ring rides in with the head and closes on the pulse, and the body is woven behind the taking-off head out of the stars about it, each landing as the build's front reaches it; rain through the hold
+- device: the spiral column: eighteen helical threads of particles round the trail's line, 250 px across at its mouth and 330 at its foot, never solid and never bent; its dots larger and brighter on the side toward the viewer, and 220 lights running up the threads; its mouth trails the head by 640 px as the chase opens and by 64 as it docks; 60 streaks sweep past the lens through the chase's end; as the head is fired the dots leave the axis at 30-110 px a frame and are swept down it at 30-110, 48 streaks of the storm tearing past the lens with the fired head, and the head bursts - a red flare, a ring, 48 streaks - and keeps a red tail to its seat
 - verb: scale
-- camera: arrive f608–624, eased in and out; climb f626–642 head 1500 px, head x 237 px, kick; fall f694–710 head 0 px, head x 0 px; aim x -80, y 235
-- joins: arrives as Frame 6's dome is flung out of the bottom and the ring closes round the head; leaves as the head goes out of the top of the picture, the horn falls out of the bottom, and the rain carries the head's fall back to its park before the panel's dash
+- camera: arrive f608–624, eased in and out; climb f629–645 head 1500 px, head x 237 px, kick, aim 304 px, aim x 115 px, ×1.08, elev -24°, shake 18 px; push f645–704 aim 304 px, aim x 115 px, ×1.12, shake 28 px; fall f704–718 head 0 px, head x 0 px, kick, aim 311 px, aim x 350 px, ×0.97, elev -6°, shake 18 px; aim x -80, y 235
+- joins: arrives as Frame 6's dome is flung out of the bottom and the column swirls in round the head; leaves as the head is fired from the docked mouth to the bottom-left of the picture, the camera pulled wide onto the panel
 - source: Brown et al., arXiv:2005.14165, 28 May 2020 · https://arxiv.org/abs/2005.14165
 
 The reference walked 2018 to 2022 through one shaft. One model and one number say the same thing
-in less time, and the film does not have to pretend a walk is data. Its pipe stands 0.7 s; ours is given
-the climb's and the hang's 1.3 s, and the rain carries the rest, where the reference's year ticks
-([`stages/stage4/design/choices.md`](stages/stage4/design/choices.md) · C47).
+in less time, and the film does not have to pretend a walk is data. Its pipe rises, hangs and falls
+in 0.8 s and its trail then stands alone under the rain; ours is the person's own - a spiral of
+particles that stands round the head, runs onto it on the pulse, chases it up the trail and docks
+with it seen from below, and is blown apart as the head is fired, the storm of it tearing past the
+lens and the camera shaken into the dash
+([`stages/stage4/design/choices.md`](stages/stage4/design/choices.md) · C47, C54).
 
 ## Frame 8 — ChatGPT
 
