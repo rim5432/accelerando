@@ -12,7 +12,7 @@
 > reading, T12. A new design task is a period row, not a task.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
-Scaffold: [`scaffold.md`](scaffold.md) — one `E` row to a task; every row `none`, because this stage's tasks built the record (`C87`).
+Scaffold: [`scaffold.md`](scaffold.md) — one `E` row to a task; `E1`–`E11` are `none`, and `E12` carries the comment exits (`C87`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Aesthetic arc: [`aesthetic.md`](aesthetic.md). Content register: [`content.md`](content.md).
 Set: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Results:

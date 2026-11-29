@@ -37,11 +37,36 @@ row in the stage that owns the file. This stage writes no code (`K6`).
 | E9 | T9 | None — `BRIEF.md`, `STORYBOARD.md` and `frame.md` are the record | — | `C87` | `R110` | none | — |
 | E10 | T10 | None — the roadmap's table and stages 2 to 6's plans are the record | — | `C87` | `R110` | none | — |
 | E11 | T11 | None — the gate package is the record; there is no separate sign-off to remove | — | `C87` | `R110` | none | — |
-| E12 | T12 | None of its own — the reading produces findings, not scaffolding; a comment that retells a record is the file owner's `E` row under `K21`, first at `stage2/E15` | — (`stage2/E15` is its first application outside this sheet) | `C87`, `C86` | `R110` | none | — |
+| E12 | T12 | The comment exits — the narration comments the reading finds in `film/`; the five retired at `stage2/T15.3`, and every remaining entry in *The comment exits* below | `stage2/T15.3` (the first batch); each remaining entry names its own payer's pass | `C87`, `C86` | `R110` | standing — stage2 pays | `grep -c 'depth.js — depth-of-field inside one canvas' film/systems/depth.js` = 0 |
+
+### The comment exits
+
+The entries under `E12`, one line to a file. *What leaves* is the narration — the sentence that still
+reads in a stage page; the local why, a unit, an order or a pitfall stays. A payer is the stage that
+owns the file; its line is named when that stage opens the pass.
+
+| # | File | What leaves | Payer | State |
+|---|---|---|---|---|
+| 1 | `film/devices/perceptron.js` | The device story in the header — the rings, the magazine, the strike | `stage2/T15.3` | retired |
+| 2 | `film/systems/camera.js` | The arrival story — the two legs, the recoil, the attend | `stage2/T15.3` | retired |
+| 3 | `film/systems/journey.js` | The window/dash story in the header | `stage2/T15.3` | retired |
+| 4 | `film/notes.js` | The paragraph under each note | `stage2/T15.3` | retired |
+| 5 | `film/layers/world.html` | The mount and curve-window stories | `stage2/T15.3` | retired |
+| 6 | `film/systems/change.js` | The opening change story; keep the `STEPS` units and the no-change fallback | stage 2, next comment pass | standing |
+| 7 | `film/systems/curve.js` | The two-paragraph shape/run story; keep the eight-units-a-year and the station-leg reason | stage 2, next comment pass | standing |
+| 8 | `film/systems/beam.js` | The beam and trail story; keep `YAW`, `WAKE`, `BAND_REST` and their reasons | stage 2, next comment pass | standing |
+| 9 | `film/systems/hud.js` | The three-field reel story; keep `RING` and the note-beat reason | stage 2, next comment pass | standing |
+| 10 | `film/systems/void.js` | The sky and star story; keep the band densities and the camera-speed trail | stage 2, next comment pass | standing |
+| 11 | `film/devices/deepblue.js` | The game and position story in the header; keep the board frame, the three moves and the score | stage 2, next comment pass | standing |
+| 12 | `film/systems/depth.js` | The depth-model essay; keep the one-sided model, the seek contract and the injected `THREE` | stage 3, its gate | standing |
+| 13 | `film/devices/voxel-world.js` | The island story in the header; keep its frame and seeded places | stage 5, its gate | standing |
+| 14 | `film/devices/transformer.js` | The architecture story in the header; keep the block and attention invariants | stage 4, its gate | standing |
+| 15 | `film/devices/alphago.js` | The game story in the header; keep the board and stone invariants | stage 3, its gate | standing |
 
 ## Standing
 
-No row stands. This stage's tasks built the record, and the record stays; the reading's findings
-leave as debts or as the paying stage's `E` rows, not as this stage's scaffolding. A row that
-would stand here would mean a task of this stage built something other than what it was opened to
-write.
+Eleven rows are `none`; one stands. `E1`–`E11` say this stage's tasks built the record, and the
+record stays. `E12` stands because the reading found the one class this sheet can name without
+owning the file — the comment stand-in — and its first batch is retired while the rest are waiting
+on their stage's pass. A row that would stand beside `E12` would mean a task of this stage built
+something other than what it was opened to write.
