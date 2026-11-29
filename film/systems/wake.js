@@ -27,7 +27,7 @@ const TAIL_PX = 0.35; // the same at its tail: a hair, so the ribbon leaves rath
 const TAIL_BEND = 1.3; // the taper's shape: the tail thins faster than it runs
 const EYE = 0.45; // of the inverse depth the width answers to: 1 is a world of true thickness, 0 a picture's
 const HEAD_CORE = 0.8; // of the ribbon's length where the head's white has taken the band
-const WAKE_LIGHT = 0.45; // how much of the ribbon's light stands once the head has struck (the line)
+const WAKE_LIGHT = 0.15; // how much of the ribbon's light stands once the head has struck (the line), for the six frames it is given (C52)
 const WIDEST = 7; // px, the ribbon's half-width at its widest: a burst's tight stand must not draw a stick
 
 export function makeWake(THREE, rig, beam, camera) {

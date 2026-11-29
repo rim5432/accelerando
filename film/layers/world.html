@@ -242,8 +242,8 @@
           const light = Math.max(beam.lightAt(t), 0.05);
           // The curve's window follows the head: the ridden stretch behind it shows, the stretch ahead
           // stays clipped until the reveal slot, when the whole tube draws as built. Once the head has
-          // struck and parked on the device, the stub it rode in on is let go — the device stands off
-          // the curve, and the stub then hangs in the empty frame beside the dot like a scratch (C91).
+          // struck and parked on the device, the stub it rode in on is let go with it — three frames
+          // and out (C52), so it does not hang in the empty frame beside the dot like a scratch (C91).
           // A dash opens with the head still on its dock, so the stretch behind it is a bare stroke in
           // the void with nothing it belongs to (stage2/C111): the line comes in only once the head is
           // off the dock and riding it, and it cools out after the strike as before.
@@ -253,7 +253,7 @@
             const { s, progress } = journeyAt(t);
             const since = changeAt(nodeAtFrame(frame), t).since;
             const off = Math.min(1, Math.max(0, (progress - 0.18) / 0.12));
-            curveTube.setWindow(s, false, off * Math.max(0, 1 - Math.max(0, since) / 12));
+            curveTube.setWindow(s, false, off * Math.max(0, 1 - Math.max(0, since) / 3));
           }
           head.position.copy(rig.headAt(t));
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));

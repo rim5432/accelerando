@@ -14,10 +14,10 @@ const LEAN = (14 * Math.PI) / 180; // of the ellipse's long axis from the pictur
 const LIFE = 3; // frames the band is drawn for: long enough to cross the frame at a stand on the head
 const SPEED = [0.78, 0.4, 1.35]; // world units: the front's radius is the first, plus the second times the age in frames to the third
 const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse three-quarters wide
-const TRAIL = 0.2; // s of the head's path the trail covers
+const TRAIL = 0.12; // s of the head's path the trail covers: the reference's hair is about this long at its whip (C52)
 const SAMPLES = 40;
-const WAKE = 55; // frames the trail takes to cool once the head stops; the line stands while the device is read
-const BAND_REST = 8; // frames after the strike that the band about the line takes to fold into it: the band is the motion, the line the light's wake
+const WAKE = 6; // frames the trail takes to cool once the head stops: the line dies with the motion, as the reference's does (C52)
+const BAND_REST = 4; // frames after the strike that the band about the line takes to fold into it (C52): the band is the motion, the line the light's wake
 const SPARKS = 56;
 const SPARK = { life: [4, 9], off: [4, 30], size: [2.5, 5] }; // a spark's frames alive, its reach off the line in px of the film, its px
 
