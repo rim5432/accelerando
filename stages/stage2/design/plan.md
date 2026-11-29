@@ -407,7 +407,7 @@ and the board is matter; no other frame moved.
   frame, read to [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md); the seek test holds on
   each changed part.
 
-**Status.** Open — `C129`; the batch's bench is `E20`.
+**Status.** Done — L64 (`C129`, `R165`): `s02-04`, `s02-09`, `s03-09` landed; `s03-04` dropped, its rest tier already held by `C104`'s closed form. The batch's bench was `E20`.
 
 ### T21 · The film's pile read
 

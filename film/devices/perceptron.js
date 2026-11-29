@@ -28,6 +28,9 @@ const CORRECTIONS = [
 const LINE = [-30, -10, 8].map((d) => (d * Math.PI) / 180); // the line's lean: at the crash, after each swing
 const WIRE = [0.13, 0.24, 0.36]; // the web's even light, as each correction leaves it
 const PATH = 0.34; // the light a trial's own path carries over the web
+const INTAKE = 0.12; // one light step the web's input-side links take while a chip feeds the root
+const DUST_REST = 0.2; // the strike's grains that settle on the face instead of finishing the flight
+const RESIDUE = 0.1; // the settled grains' faint tone on the face, held to the verdict
 // The line learns when the second swing has landed: its angle is the last one, and the square it
 // leans on sorts. The beat after it is the machine's own — the line goes green for a moment and the
 // face answers with a ring (stage2/C79, C80).
@@ -306,6 +309,7 @@ export function makePerceptron(THREE, { solid, line }) {
       x: (chance() - 0.5) * 220,
       size: 2.5 + chance() * 4,
       bright: 0.35 + chance() * 0.5,
+      rest: chance() < DUST_REST,
     };
   });
   const dustGeo = new THREE.BufferGeometry();
@@ -324,25 +328,44 @@ export function makePerceptron(THREE, { solid, line }) {
       1,
     ),
   );
+  dustGeo.setAttribute(
+    "aRest",
+    new THREE.Float32BufferAttribute(
+      grains.map((g) => g.rest),
+      1,
+    ),
+  );
   const dust = new THREE.Points(
     dustGeo,
     new THREE.ShaderMaterial({
-      uniforms: { ink: { value: new THREE.Color(PALETTE.dust) }, fade: { value: 0 } },
+      uniforms: {
+        ink: { value: new THREE.Color(PALETTE.dust) },
+        fade: { value: 0 },
+        residue: { value: RESIDUE },
+        restHold: { value: 1 },
+      },
       vertexShader: `
         attribute float aSize;
         attribute float aBright;
+        attribute float aRest;
         varying float vBright;
+        varying float vRest;
         void main() {
           vBright = aBright;
+          vRest = aRest;
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
           gl_PointSize = aSize;
         }`,
       fragmentShader: `
         uniform vec3 ink;
         uniform float fade;
+        uniform float residue;
+        uniform float restHold;
         varying float vBright;
+        varying float vRest;
         void main() {
-          gl_FragColor = vec4(ink, vBright * fade);
+          float a = vRest > 0.5 ? vBright * max(fade, residue * restHold) : vBright * fade;
+          gl_FragColor = vec4(ink, a);
           #include <colorspace_fragment>
         }`,
       transparent: true,
@@ -600,6 +623,7 @@ export function makePerceptron(THREE, { solid, line }) {
     const swung = CORRECTIONS.map(({ swing }) => snap(between(since, swing, swing + SWING)));
     const contact = 1 - between(since, 0, 6); // the rings light where the head strikes
     const travel = trial >= 0 ? between(s, 4, 9) : 0; // the input runs the wires after it is drawn in
+    const feed = trial >= 0 ? within(between(s, 0, FEED)) : 0; // the chip drawing in over the feed frames
     // The verdict: the line goes green as it settles, holds a breath, and is the weights' white again
     // by the time the rings answer.
     const green =
@@ -657,17 +681,22 @@ export function makePerceptron(THREE, { solid, line }) {
       wake.rest.value = 1 - between(since, WAKE_FOR, WAKE_FOR + WAKE_REST);
     }
     const inAir = since >= 0 && since < AIR;
-    dustGeo.setDrawRange(0, inAir ? Infinity : 0);
-    if (inAir) {
+    dustGeo.setDrawRange(0, since >= 0 ? Infinity : 0);
+    if (since >= 0) {
+      // A fifth of the grains settle on the face: their age parks at where the flight landed, and the
+      // residue holds to the verdict, thinning as the green flush takes the lattice.
+      const restHold = 1 - between(since, LEARN, LEARN + GREEN);
       grains.forEach((grain, k) => {
-        const lift = Math.max(0, grain.vz * since - (FALL / 2) * since * since);
+        const age = grain.rest && since >= AIR ? AIR : since;
+        const lift = Math.max(0, grain.vz * age - (FALL / 2) * age * age);
         dustGeo.attributes.position.array.set(
-          [px(grain.x + grain.vx * since), px(-HEIGHT / 2 + grain.vy * since), px(9 + lift)],
+          [px(grain.x + grain.vx * age), px(-HEIGHT / 2 + grain.vy * age), px(9 + lift)],
           3 * k,
         );
       });
       dustGeo.attributes.position.needsUpdate = true;
-      dust.material.uniforms.fade.value = (1 - since / AIR) ** 2;
+      dust.material.uniforms.fade.value = inAir ? (1 - since / AIR) ** 2 : 0;
+      dust.material.uniforms.restHold.value = restHold;
     }
     pulses.forEach((mesh) => {
       mesh.scale.setScalar(travel > 0 && travel < 1 ? Math.sin(travel * Math.PI) : 0.001);
@@ -696,11 +725,16 @@ export function makePerceptron(THREE, { solid, line }) {
     });
     links.forEach(({ k, j, mesh }) => {
       const on = k === j && travel > 0 ? Math.sin(travel * Math.PI) : 0; // the path the trial runs
+      const intake = INTAKE * feed; // the web's input-side links answer as the chip reaches the root
       mesh.material.opacity =
-        WIRE[0] + (WIRE[1] - WIRE[0]) * swung[0] + (WIRE[2] - WIRE[1]) * swung[1] + PATH * on;
+        WIRE[0] +
+        (WIRE[1] - WIRE[0]) * swung[0] +
+        (WIRE[2] - WIRE[1]) * swung[1] +
+        PATH * on +
+        intake;
       mesh.material.color
         .copy(ink)
-        .lerp(white, on)
+        .lerp(white, Math.max(on, 0.5 * feed))
         .lerp(quiet, green * 0.7);
     });
     bar.material.color.copy(white).lerp(quiet, green);

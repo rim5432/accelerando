@@ -90,6 +90,7 @@ const RING = 3; // frames the ring takes to open before a move, and to close on 
 const LEAVE = 3; // frames into the taker's carry that a taken piece starts to go: it leaves as the taker charges
 // The board's matter and its beats (stage2/A22–A25, A34).
 const SHADE = 0.45; // the light taken under a piece's foot: it seats in the board, on the side the key leaves
+const SEAT = 0.14; // the captured square's faint contact after the piece has gone: the seat held, not a hole
 const HOP = { px: 8, delay: 1.2, frames: 14 }; // the strike's wave through the ranks: each rank hops in turn, the far rank first
 const WAKE = { wide: 16, live: 0.6, rest: 0.24 }; // a move's path: its width, its light while the piece is carried and after
 const BURST = { grains: [110, 180], air: 22, fall: 0.35 }; // a taken piece's dust: a piece's and the queen's, the frames it is up, its fall
@@ -294,6 +295,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
       way: move ? [at, ...move.path] : [at],
       on: move?.on ?? [],
       taken: TAKEN[at.join()],
+      seat: at,
     });
   };
   for (const [file, rank, kind, white] of POSITION) put([file, rank], kind, white);
@@ -508,7 +510,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   // piece a move takes leaves at the pulse — it lifts and shrinks, and is gone before the taker lands.
   function play(since) {
     const pulse = (k) => FIRST + EVERY * k;
-    for (const { token, shade, way, on, taken, wakes } of pieces) {
+    for (const { token, shade, way, on, taken, wakes, seat } of pieces) {
       // The legs done, then the one under way: a piece stands at the end of every leg before it.
       const starts = on.map((k) => pulse(k));
       const done = starts.filter((start) => since >= start + CARRY).length;
@@ -531,10 +533,19 @@ export function makeDeepBlue(THREE, { solid, line }) {
         token.scale.setScalar(1 - 0.5 * leaving);
       }
       // Its shade stays on the square, thinning as the piece rises, and goes with the piece.
+      // The captured piece's seat keeps a faint contact on its square after the leave: a place held.
       const lifted = Math.min(Math.max(token.position.z / px(LIFT), 0), 1);
-      shade.position.set(token.position.x + px(6), token.position.y - px(6), px(2.3));
-      shade.material.opacity = SHADE * (1 - 0.6 * lifted) * (1 - leaving);
-      shade.scale.setScalar(leaving < 1 ? 1 + 0.3 * lifted : 0.001);
+      const gone = taken !== undefined && leaving >= 1;
+      if (gone) {
+        const home = squareOf(seat);
+        shade.position.set(home.x + px(6), home.y - px(6), px(2.3));
+        shade.material.opacity = SEAT;
+        shade.scale.setScalar(1);
+      } else {
+        shade.position.set(token.position.x + px(6), token.position.y - px(6), px(2.3));
+        shade.material.opacity = SHADE * (1 - 0.6 * lifted) * (1 - leaving);
+        shade.scale.setScalar(leaving < 1 ? 1 + 0.3 * lifted : 0.001);
+      }
       wakes.forEach((mesh, leg) => {
         const run = between(since, starts[leg], starts[leg] + CARRY);
         const lit =
