@@ -67,7 +67,7 @@ const RAIN = {
     [-16, -10],
     [68, 112],
   ],
-  s07: [[-4, 66]],
+  s07: [[-4, 88]],
 };
 const RAIN_COUNT = 44;
 const RAIN_SPEED = [1500, 2600]; // px/s, down the film

@@ -534,16 +534,16 @@
         "beats": [
           {
             "name": "climb",
-            "f0": 636,
-            "f1": 652,
+            "f0": 626,
+            "f1": 642,
             "kick": true,
-            "headY": 1067,
-            "headX": 168
+            "headY": 1500,
+            "headX": 237
           },
           {
             "name": "fall",
-            "f0": 700,
-            "f1": 716,
+            "f0": 694,
+            "f1": 710,
             "headY": 0,
             "headX": 0
           }

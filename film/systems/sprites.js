@@ -114,8 +114,10 @@ export const tailOf = (head, back, long) => {
 
 // `total` things, `inks` from `inksOf`, drawn in one blending at one order of the assembly. `put`
 // sets a thing at a point; `streak` sets one from `back` to `head`. A length is in px of the device's
-// frame. `clear` hides every thing, and `sync` is called once a frame, after the last `put`.
-export function makeSprites(THREE, inks, total, blending, order) {
+// frame. `clear` hides every thing, and `sync` is called once a frame, after the last `put`. A set
+// that names `depthTest` is read against the world's solid things, so a light behind one is hidden
+// (devices/column.js' horn); the rest draw through everything.
+export function makeSprites(THREE, inks, total, blending, order, depthTest = false) {
   const place = new Float32Array(total * 4 * 3);
   const tail = new Float32Array(total * 4 * 3);
   const look = new Float32Array(total * 4 * 4);
@@ -147,7 +149,7 @@ export function makeSprites(THREE, inks, total, blending, order) {
       fragmentShader: FRAGMENT,
       transparent: true,
       depthWrite: false,
-      depthTest: false,
+      depthTest,
       blending,
     }),
   );
