@@ -6,12 +6,11 @@ import { changeAt } from "/film/systems/change.js";
 import { RISE, RUN, makeCurve, paramOf } from "./curve.js";
 import { journeyAt } from "./journey.js";
 
-// The camera faces the curve's plane, far enough that the curve's bend is seen (stage2/K16). It is
-// turned at the first node so the curve's tangent crosses it at one angle of the picture, and from
-// there leans with the curve — a LEAN of the tangent's further turn, between the world's up and the
-// curve's normal — so every later node crosses more steeply and a dash turns through as much; a
-// small azimuth and elevation lean the view, so a device has depth. The station's numbers were set
-// for the stills of T4.1 on the design's own curve and agreed there (stage2/C25); the lean is C29's.
+// The camera faces the curve's plane, far enough to see its bend (stage2/K16). It is turned at the
+// first node so the tangent crosses the frame at one angle, then leans with the curve — a LEAN of the
+// tangent's further turn between world up and the curve's normal — so a later node crosses more steeply
+// and a dash turns through as much; a small azimuth and elevation give a device depth. The station's
+// numbers were set on the design's curve and agreed (stage2/C25); the lean is C29's.
 const DISTANCE = 15.5; // from the station: six units of the curve's run across the frame's width
 const AZIMUTH = (16 * Math.PI) / 180; // of the camera, to the left of the station's normal
 const ELEVATION = (9 * Math.PI) / 180; // of the camera, above it
@@ -36,18 +35,12 @@ export const kick = (p) => {
   return (run + Math.max(0, (1 - KICK) ** 2 - (1 - u) ** 2) / 2) / whole;
 };
 
-// The arrival (stage2/C34, C43, C54, C59). The camera is the head's follower, never its lock. A dash
-// is two legs, each toward a pose written first: the camera draws back from the close-up it is
-// leaving as the head gets away — a boom throws it back — to the framing a dash travels in, wide
-// enough for the room between two stations; and from DIVE_FROM it dives with the head onto the
-// device, the framing gathering speed to the crash as the head does: the crash is the nearest the
-// camera comes to a device. Through the dash the head runs ahead of the frame's centre and rides
-// low; from SWEEP_FROM the aim crosses past it onto the device. On the arrival pulse the head stops
-// and the device is knocked. Over REVEAL frames the camera recoils from the crash to the station's
-// framing — the one the stills were agreed in — a recoil that settles, as the reference's own settle
-// does at about this length; it stands there for BREATH frames, the device seen whole; then it attends:
-// a close-up is pushed onto over the row's own frames and held, a push is the hold's own travel and
-// rides with the slide. Every magnification is a dolly, so perspective and parallax hold.
+// The arrival (stage2/C34, C43, C54, C59): the camera follows the head, never locks it. A dash is two
+// legs — draw back to the wide as the head gets away, then dive onto the device, fastest at the crash,
+// the nearest the camera comes. The head rides low through the lead; from SWEEP_FROM the aim crosses
+// onto the device. On the pulse the head stops and the device is knocked; the camera recoils to the
+// station over REVEAL, holds BREATH, then attends by a close-up push or the hold's own travel. Every
+// magnification is a dolly, so perspective and parallax hold.
 const TIGHT = 5; // the stand a burst opens from: the head fills the frame
 const WIDE = 0.3; // the framing a dash travels in: twenty units of the run across the frame
 const WIDE_LEAST = 0.15; // and no wider, on the longest dashes: the head keeps its glow

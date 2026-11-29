@@ -1,29 +1,12 @@
-// The Perceptron's device: a dark grid slab carrying ring-nodes of two sizes, a magazine of inputs
-// feeding it, and what it does with them (stage2/T12.1). It is authored in the station's frame
-// (systems/camera.js): x across the picture, y up it, z toward the camera, the origin at the head's
-// park — the middle of the slab's lower edge, where the beam docks — and a length is in pixels of the
-// film at the station's depth.
+// The Perceptron's device: a dark grid slab with two ring clusters, a magazine of inputs and the rule
+// that learns (stage2/T12.1). Authored in the station's frame (systems/camera.js): x across, y up,
+// z toward the camera, origin at the head's park — the middle of the slab's lower edge, where the beam
+// docks; lengths are film px at the station's depth.
 //
-// Its verb is *fire*, and the claim is *failed guesses correct its weights until it sorts*. The
-// machine is a line that divides: a bright bar across the slab is its weights, and the rings are what
-// it sorts — small ones to the left of it, large ones to the right. The head crashes into the slab
-// with the rings scattered, five of them on the wrong side, and they light at the contact. The rings
-// on their own side gather into their clusters; a magazine at the slab's lower corner is loaded with
-// eight inputs, and every pulse draws one in along the dock: a square leaves the stack, lands at the
-// wires' root and is sent along them — the pulse is the input, and its trial is the verdict it comes
-// back with (stage2/C68). A ring on the wrong side lights `amber` at the trial's verdict and stays
-// lit — a failed guess held — until, after the next trial, the line swings past it and carries it
-// over to its own side, white again: two swings, each clearing what the pulses before it lit, and
-// nothing lit while anything is held. After the second, every pulse finds nothing wrong and the
-// rings answer with a wave of white: it sorts.
-//
-// The strike wakes it, and the rule is seen to be learned (stage2/C103): a front of light runs out over
-// the grid from the park, and the impact kicks up dust that falls back on the face. The rule's light
-// stands as a ridge off the slab. A failed guess
-// returns to it: an amber bead runs from each ring the guess lit to the line, and the line, taking it,
-// swings. About the hero rings stand the samples, small rings in two crowds — the wrong side of them
-// crosses at its correction with the heroes', and the wave takes them last. Every state is a function
-// of the frames since the head arrived.
+// Verb *fire*; claim *failed guesses correct its weights until it sorts*. The bar is the weights; a
+// ring on the wrong side lights `amber` on a failed guess and stays lit until a swing carries it over,
+// white again. Two swings, each clearing what the pulses before it lit. Every state is a function of
+// the frames since the head arrived; no history.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
@@ -625,7 +608,8 @@ export function makePerceptron(THREE, { solid, line }) {
     // What a sorted thing shows — a hero ring or a sample: its place between scatter and slot, how
     // far it is lit for a failed guess, and where the wave's crest is at it.
     const sorted = ({ from, to, fix }, order) => {
-      const gathered = fix === undefined ? within(between(since, GATHER[0], GATHER[1])) : swung[fix];
+      const gathered =
+        fix === undefined ? within(between(since, GATHER[0], GATHER[1])) : swung[fix];
       const crest = s - 9 - order * 0.5;
       return {
         x: px(from[0] + (to[0] - from[0]) * gathered),
@@ -758,4 +742,3 @@ export function makePerceptron(THREE, { solid, line }) {
   const sharp = slab.localToWorld(new THREE.Vector3(0, px(-30), px(46)));
   return { object, park: new THREE.Vector3(), sharp, play };
 }
-

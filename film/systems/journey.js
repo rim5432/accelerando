@@ -1,8 +1,6 @@
-// Where the film is on the curve at an instant. A window opens on its change: the head holds for a
-// beat, leaves the node before and dashes to this node's station through the gap — up to its speed in
-// a few frames and at that speed into the arrival pulse, so that it crashes on it (stage2/C11, C34,
-// C43) — and holds there for the rest of the window. The device it crashes into is in the world
-// throughout. The change's places are the row's own (systems/change.js).
+// Where the film is on the curve at an instant. A window opens on its change: the head holds, leaves
+// the node before and dashes to this node's station — up to speed in a few frames, at speed into the
+// arrival pulse — and holds there. The device is in the world throughout; change.js holds the places.
 import { frameOf, nodeAtFrame } from "/film/timing.js";
 import { changeAt } from "/film/systems/change.js";
 import { paramOf } from "./curve.js";

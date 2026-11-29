@@ -8,7 +8,7 @@
 > **The one question.** Does the grammar hold?
 
 Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
-Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C117`).
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C117`, `C128`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
 Stations: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Measured ledger:
@@ -325,7 +325,7 @@ reading is the person's (`C42`).
 gate is a record read under the person's delegation, and the expression is theirs when they
 choose (`C42`). Stage 3 is the next container, opened when its work starts.
 
-### T15 · The code, read by `K20` — the slice's own files, once
+### T15 · The code, read by `K20` — the slice's own files
 
 - **T15.1** `stage1/K20`'s four passes over the slice's own `film/` files — `perceptron.js`,
   `deepblue.js`, `world.html`, `curve.js`, `post.js` — every line read once, and each finding
@@ -333,9 +333,13 @@ choose (`C42`). Stage 3 is the next container, opened when its work starts.
   (`C95`–`C98`). *Comes to:* the debts' rows and L40.
 - **T15.2** The two probes the passes measure, left as they were measured; nothing in them is
   rebuilt.
+- **T15.3** The comment exits: every comment in the slice's own files read against `stage1/K21` —
+  a comment that retells a stage page leaves (`E15`), and the local why, a unit, an order or a pitfall
+  stays (`C128`). *Comes to:* E15 retired and L61.
 
-**Status.** Done — L40. `C97` paid whole, `C96` and `C98` held as debts with their payers, and
-the exposure given one owner (`C95`).
+**Status.** Done — L40, L61. `C97` paid whole, `C96` and `C98` held as debts with their payers, and
+the exposure given one owner (`C95`). The comment pass cut the slice's narration and kept the local
+whys (`C128`, `E15`).
 
 ### T16 · The commands, run — every `K` row of this stage against the film
 

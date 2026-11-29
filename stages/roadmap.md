@@ -312,8 +312,9 @@ The weights, in order:
   its process must leave, the step that removes it, and the row that judges it; a task that built
   no scaffolding says so. It carries no decision and no reason.
 - **The code is written by its stage, read here.** Stage 1 owns the standard and the gate reading of
-  `film/`'s module design and comment hygiene; the stage that owns the file pays every edit
-  (`stage1/C80`, `stage1/K20`), and `stage1/K6` keeps this stage from writing it.
+  `film/`'s module design and comment hygiene; a comment that retells a record is a stand-in, an
+  `E` row in the paying stage's `scaffold.md` (`stage1/K21`); the stage that owns the file pays every
+  edit (`stage1/C80`, `stage1/K20`), and `stage1/K6` keeps this stage from writing it.
 - **Space describes.** A `space.md` says what stands and what it affords; it decides no move and
   reads no meaning. Stage 1's grammar holds the set families; a stage's page holds its own nodes.
 - **Camera composes.** A `camera.md` chooses the position and the move a set entails, at the speeds

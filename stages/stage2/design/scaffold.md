@@ -11,11 +11,11 @@ row; the row carries the schedule, not the argument. It is read from the plan's 
 plan at the gate, and checked by [`../../../tools/stage_check.py`](../../../tools/stage_check.py)
 rule `X`.
 
-**What is scaffolding.** A *stand-in* — geometry, numbers or a face that stands in the film's tree
-for the real thing; a *placeholder* — a bed, a clip or a copy the real thing replaces; a *trial* —
-a pattern, a variant or an effect built and not kept; a *copy* — a second copy of the film's files, a
-tree or a loose module; a *fixture* — a control or a span built to prove a test. Each exits at the line that makes it
-unnecessary, and that line is in the plan.
+**What is scaffolding.** A *stand-in* — geometry, numbers, a face or a comment that stands in the
+film's tree or code for the real thing (`C118`, `C128`); a *placeholder* — a bed, a clip or a copy the
+real thing replaces; a *trial* — a pattern, a variant or an effect built and not kept; a *copy* — a
+second copy of the film's files, a tree or a loose module; a *fixture* — a control or a span built to
+prove a test. Each exits at the line that makes it unnecessary, and that line is in the plan.
 
 **What is not.** A probe is evidence and stays (`C123`); the stage tried the other reading and
 reverted it (`1f027db`). An output a log row cites stays — [`../runtime/renders.md`](../runtime/renders.md)
@@ -41,7 +41,7 @@ the scaffold. A later stage's worktree or export is that stage's, not this sheet
 | E12 | T12 | None of its own — it pays `E4`'s stand-ins by landing the two performing devices; what T12 builds is the film's code | — (`E4`'s exit is this task's line) | `C124` | `R160` | none | — (`E4`'s check is its proof) |
 | E13 | T13 | None — the bar stills under [`../runtime/bar/`](../runtime/bar/) are evidence (`K12`, T13.2) and stay; the hands-on rows are constraints | — | `C123` | `R159` | none | `test -f stages/stage2/runtime/bar/perceptron-agreed.png -a -f stages/stage2/runtime/bar/deepblue-agreed.png` |
 | E14 | T14 | None — the gate package ([`../runtime/gate-index.md`](../runtime/gate-index.md), the clips, the sheets) is the record; the clips are cited outputs and stay local (`renders.md`) | — | `C123` | `R159` | none | `test -f stages/stage2/runtime/gate-index.md`; `grep -c 'stage2-slice' stages/stage2/runtime/renders.md` = 1; `grep -c 'stage2-whole' stages/stage2/runtime/renders.md` = 1 |
-| E15 | T15 | None — the two probes are left as they were measured; nothing in them is rebuilt (T15.2) | — | `C123` | `R159` | none | `git status --short stages/stage2/probes` is empty |
+| E15 | T15 | The narration comments in the slice's own files — the header story and scene retellings that stood in the code for stage 2's plan, rationale and aesthetic (`perceptron.js`, `camera.js`, `journey.js`, `notes.js`, `world.html`) — a stand-in of the record (`C128`), not a comment under K20 | T15.3, the comment pass that cuts them; the local why, units, order and pitfalls stay | `C128` | `R164` | retired | `grep -c 'Its verb is' film/devices/perceptron.js` = 0; `grep -c 'a boom throws it back' film/systems/camera.js` = 0; `grep -c 'The Perceptron at its second swing' film/notes.js` = 0; `grep -c "The change's places are the row's own" film/systems/journey.js` = 0 |
 | E16 | T16 | None — the commands are bindings, not fixtures; the three that do not hold are debts (`C98`–`C101`), not scaffolding | — | `C124` | `R160` | none | — |
 | E17 | T17 | None — the four batches are the film's matter and light; the three ideas named and not taken (`C109`) were never built | — | `C124` | `R160` | none | — |
 | E18 | T18 | The four note variants built and thrown away at `C94`: a capsule outline, twin concentric rings, a white frame and a per-letter sine (L39) | `C94`, the change that chose the colour and the shadow | `C120` | `R156` | retired | `grep -c 'RING = 9' film/systems/hud.js` = 1; `grep -c 'RING = 9' film/systems/beam.js` = 1; `grep -c 'border' film/layers/hud.html` = 0; `grep -c 'outline' film/layers/hud.html` = 0 |
@@ -53,10 +53,11 @@ stage 0's pipeline proof, which its probes still set (`C123`).
 
 ## Standing
 
-Judged at the gate: nineteen rows — nine retired, nine none, one standing. The one standing thing
+Judged at the gate: nineteen rows — ten retired, eight none, one standing. The one standing thing
 is the temp track, and stage 9 is its payer (`C4`, `stage1/C41`); the film is silent without it and
 the real bed is stage 9's. Nothing else this stage built as scaffolding stands: the stand-ins went
-at T12, the head at T7, the trials at their rows, the copies at `C20`, the fixtures at their tests.
+at T12, the head at T7, the trials at their rows, the copies at `C20`, the fixtures at their tests,
+and the narration comments at `T15.3` (`C128`).
 The copies at `C20` were read as the stage folder's only; the two at the root stood until L59,
 when `E1` was standing and the count was eight retired, nine none, two standing — the folder is not
 the class (`C126`).

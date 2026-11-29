@@ -87,10 +87,8 @@
         const curveTube = makeCurveTube(THREE, rig.curve);
         scene.add(curveTube);
 
-        // The look's materials, and the devices — one to a node — in the world from the first frame, each
-        // set so that the point its head parks on (stage2/T7.1) stands on the station where the beam
-        // arrives, facing as the station's frame does: the camera's travel is what brings each into the
-        // picture. Each plays its verb from the arrival pulse, and is knocked on it (stage2/C34).
+        // The look's materials, and the devices — one to a node — in the world from the first frame,
+        // mounted on the station where the beam arrives and facing its frame (stage2/T7.1, C34).
         const KNOCK = { px: 22, turn: (5 * Math.PI) / 180, frames: 10 };
         const materials = makeMaterials(THREE);
         const devices = [
@@ -233,13 +231,11 @@
         function stand(t) {
           rig.applyPose(camera, rig.poseAt(t));
           const light = Math.max(beam.lightAt(t), 0.05);
-          // The curve's window follows the head: the ridden stretch behind it shows, the stretch ahead
+          // The curve's window follows the head: the ridden stretch behind shows, the stretch ahead
           // stays clipped until the reveal slot, when the whole tube draws as built. Once the head has
           // struck and parked on the device, the stub it rode in on is let go — the device stands off
-          // the curve, and the stub then hangs in the empty frame beside the dot like a scratch (C91).
-          // A dash opens with the head still on its dock, so the stretch behind it is a bare stroke in
-          // the void with nothing it belongs to (stage2/C111): the line comes in only once the head is
-          // off the dock and riding it, and it cools out after the strike as before.
+          // the curve, and the stub would hang in the empty frame like a scratch (C91); a dash opens
+          // with the head still on its dock, so the line comes in only once it rides it (C111).
           const frame = frameOf(t);
           if (frame >= HUD_EXIT.f0) curveTube.setWindow(journeyAt(t).s, true);
           else {

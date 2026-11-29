@@ -31,7 +31,7 @@ and the `R` cites the `L` rows it rests on; the cell then reads `P3 ← P2` and 
 | Scope | Status | Plan | In | Out | Pointer | Reason |
 |---|---|---|---|---|---|---|
 | The design | **P1** | T1–T11 | The acts, the node table, the clock, the grammar, the look, the sound, the build order | New nodes or acts, a new page, a new layer, a new clock value | C6–C43; K7–K15 | R106 |
-| Code reading | **P2** | T12 | The four passes at each stage's gate — module, comment, state, dead — read on that stage's `film/` files, and every finding a debt in the paying stage's `choices.md` | Any edit to `film/` by this stage (K6) | C80; K20 | R107 |
+| Code reading | **P2** | T12 | The four passes at each stage's gate — module, comment, state, dead — read on that stage's `film/` files; a comment that retells a record is that stage's `E` row, and every finding a debt in the paying stage's `choices.md` | Any edit to `film/` by this stage (K6) | C80, C86; K20, K21 | R107, R109 |
 | Elaboration | **P1** | — | — | Not this stage's: the base is stage 2's to prove | C80; [`../../stage2/design/choices.md`](../../stage2/design/choices.md) · C42 | R108 |
 
 ## Standing
@@ -41,7 +41,9 @@ P2 — and twelve tasks, eleven done and one standing. The film's claims, clock 
 written here, and nothing of them is rendered here: this stage's weight is a plan, not a picture. Its
 responsibility has changed in kind, not in size — from deciding the film to keeping the standard that
 decides how a stage is recorded and read — and the direction is continuation: the design ends, the
-keeping does not.
+keeping does not. The reading's first exit is a comment that retells a record: stage 2's `E15`,
+retired at `T15.3`, is its first application; after it, each stage carries its own narration comments
+in its own `scaffold.md`.
 
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.

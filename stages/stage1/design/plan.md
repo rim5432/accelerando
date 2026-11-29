@@ -205,7 +205,7 @@ is not a row of this table: it is a register, entered from this plan's header an
 
 The film's code is written by the stage that owns it and read here. This stage owns the standard
 and the reading — the code's design and its comments — not the edit: K6 stands, and a change to a
-file is paid by the stage that owns it (C80, K20).
+file is paid by the stage that owns it (C80, K20, K21).
 
 The reading is [`AGENTS.md`](../../../AGENTS.md) · *Code*, applied to `film/`, in four passes:
 
@@ -214,14 +214,18 @@ The reading is [`AGENTS.md`](../../../AGENTS.md) · *Code*, applied to `film/`, 
    copy of another's helper.
 2. **The comment.** A comment carries a why, a constraint, a pitfall or a non-obvious decision. It
    does not narrate the line below, restate a value the clock or a page owns, or survive the change
-   that made it false.
+   that made it false. A comment that retells a stage's plan, rationale, aesthetic, a scene's story
+   or a `C`/`K` chain is not a comment but a **stand-in of the record**: it is the paying stage's
+   `E` row, and it leaves at that stage's line. The test is the referent, not the length — a sentence
+   that can be lifted out of the code and read unchanged in a stage page belongs in that page.
 3. **The state.** Every frame is a function of its time alone: no clock, no unseeded chance, no
    value carried from the frame before, and one `hf-seek` path.
 4. **The dead.** No unused export, no commented-out code, and no helper copied into a second
    module without an owner.
 
 The four passes are read at each stage's gate, on that stage's `film/` files, before its cut is
-accepted. A finding is a debt row in the paying stage's `choices.md`; a finding with no row is a
+accepted. A finding is a debt row in the paying stage's `choices.md` — and a narration comment is
+that stage's `E` row in its `scaffold.md`, with its exit and its check. A finding with no row is a
 gate finding, not a note. This stage's own commits touch no file under `film/` (K6).
 
 ## Tasks, in order
