@@ -43,7 +43,6 @@ it is the film, not the scaffold.
 | E9 | T9 | The hand-off's stand-in four state beats, orb radius, terrain profile and anchors — `film/devices/equation-flow.js`'s own stand-in line; the stand-in equation block, the copy waiting for stage 1's strings and not faked (`L27`). | `stage5/T11` | C24 | R47 | standing — stage 5 pays | `grep -c '^// Stand-in:' film/devices/equation-flow.js` = 0. |
 | E10 | T10 | The comments in the eight modules that retold the plan, the rationale or the aesthetic — a stand-in of the record (`stage2/C128`): `film/devices/voxel-world.js`, `film/devices/search-tree.js`, `film/devices/paper-figure.js`, `film/devices/groot-body.js`, `film/devices/site-dust.js`, `film/devices/prompt-typing.js`, `film/devices/black-whip.js`, `film/devices/equation-flow.js`. Cut in the change `C42`, log row `L62`; the local why — a unit, an order, a pitfall — stays in the code, and each set, material, motion and expression now cites its `stage5/A<n>` clause (`C41`). | `T10.1` — the comment pass that cut them (`C42`, `L62`). | C42 | R65 | retired | `grep -cE 'space\.md|camera\.md|aesthetic\.md|choices\.md|rationale\.md|plan\.md'` over the eight files = 0. |
 | E11 | T11 | None — the mount batch builds no scaffolding; it is the exit of E1–E9 and of the bench named below. Its audit half ran (`L51`–`L58`); the mount into `film/` has not started (`C21`). The bench this period left, every working product no log row cites (`C127`): `mount/iterations/`, `mount/poses/`, `mount/rehearsal/`, `mount/requests/`, `mount/tools/`, the five `report-s*-*.md`, `mount/ledger.md`, `mount/film-boundary.md`; `reconcile/cells/`, `reconcile/ref/`, `reconcile/refs/`, `reconcile/delta-11-14.md`, `reconcile/delta-15-18.md`, `reconcile/mount-readiness.md`, `reconcile/after/d-constant.md`, `reconcile/after/s12.md`, the eight `s5-*-reconcile.jpg`. | — (the batch's own line, `stage5/T11`, pays the standing rows and removes the bench). | C24 | R47 | none | `test -d stages/stage5/mount -a -d stages/stage5/reconcile` — holds today, the bench is still here; `test ! -e stages/stage5/mount/poses -a ! -e stages/stage5/reconcile/cells` fails today. |
-| E12 | T12 | The batch's bench — the two proof strips and any measure script the reading leaves under `work/stage5/`: `work/stage5/s18-thinning-strip.jpg` (the burst-thinning strip), `work/stage5/s17-black-hold-strip.jpg` (the black-hold strip), and the measure scripts `work/stage5/*.py` the strips were read with. | The change that lands the batch — `stage5/T12`; the bench files leave with the period that completion ends (`stage2/C127`). | C43 | R66 | retired — after the batch's land at `stage5/T12` | `test ! -e work/stage5/s18-thinning-strip.jpg -a ! -e work/stage5/s17-black-hold-strip.jpg -z "$(ls work/stage5/*.py 2>/dev/null)"` |
 
 **The copy, read as a class (`C126`).** The copy is any second copy of the film's files — a
 tree or a loose module, wherever it stands; it is not the folder it happens to sit in. Today
@@ -56,7 +55,7 @@ the rehearsal mirrors under `mount/rehearsal/`, which are this period's bench, n
 
 ## Standing
 
-Judged today, 2026-11-29: twelve rows — two retired, two `none`, eight standing. The eight
+Judged today, 2026-11-29: eleven rows — one retired, two `none`, eight standing. The eight
 standing carry one payer: the mount batch, `stage5/T11` (`C24`); the film-owned pose functions
 against the rig (`C23`), the stand-in numbers, the copy and dates, the beam, the gates'
 full-frame proof, the effects and the seams wait for it. The batch still owes two halves: the
@@ -73,7 +72,7 @@ parts — the bench those exits remove, not this sheet's to move.
 
 ## The boundary
 
-This sheet answers for T1–T12 of this stage and no other. What belongs to stages 3, 4 and 6
+This sheet answers for T1–T11 of this stage and no other. What belongs to stages 3, 4 and 6
 is theirs: the systems and layers they hold, the other halves of the seams. The payer line's
 two forms: `stage5/T11` names the batch; `stage5/T11.1` and `stage5/T11.2` name its audit
 half and its mount half. A later stage that carries a `scaffold.md` writes its own E rows; this
@@ -92,5 +91,4 @@ that already holds says nothing about the exit.
 Numbers run today, 2026-11-29: the eight standing modules each carry one `// Stand-in:` line
 (`grep -c` = 1, so the `= 0` check fails); E2's `DISTANCE` line reads 1; E3's copy still
 exists (`test ! -e` exits 1); E10's retelling and direct page cites read 0 per file and pass;
-E7's probe check holds; E11's bench check holds; E12's bench paths do not stand today, and its
-exit check reads clean until the batch's land at `stage5/T12`.
+E7's probe check holds; E11's bench check holds.
