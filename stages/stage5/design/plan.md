@@ -342,6 +342,24 @@ line. The probe window is re-anchored to the film clock (`C27` paid 2026-11-28):
 this line for it. The plan carries it so the exits have a line to name, and `stage_check` rule `X`
 reads it as the payer.
 
+### T12 · The proof's own matter
+
+- **T12.1** The adopted frames. This batch reads the ten ids below, each named by its frame from
+  the slot's own window — `s18-08`, `s18-04`, `s18-05`, `s17-11`, `s17-03`, `s12-01`,
+  `s11-01`, `s13-01`, `s14-01`, `s15-05` ([`choices.md`](choices.md) · C43). Its proof is one
+  strip of the burst's thinning (`s18`) and one of the black hold (`s17`); every other slice this
+  act takes waits its own later read (C43, the named-and-not-taken clause).
+- **T12.2** The boundary. Out of scope: every `film/systems/*` file — this round the systems are
+  stage 4's, charged there once and rebased on before this land — together with the camera, the
+  HUD, the two gates, and any new node, beat, colour or type size. The batch carries no new device
+  and no new change; its reading stands against the eight devices already mounted in the committed
+  stack ([`../runtime/log.md`](../runtime/log.md) · L51–L54; `film/layers/world.html` · L113–L120).
+  **Comes to:** the two strips stand in their own windows, the ten ids are the only frames this
+  batch adopts, and no systems file, camera, HUD, gate, node, beat, colour or size moves.
+
+**Status.** Open. The eight devices stand in the committed stack; the strips are read at the gate,
+against stage 4's systems land.
+
 ## Staging and camera
 
 The eight slots, in time order. The set task builds what [`space.md`](space.md) names; the camera
