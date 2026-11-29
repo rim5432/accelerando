@@ -19,6 +19,7 @@ set: [`space.md`](space.md). The camera: [`camera.md`](camera.md). The correspon
 [`evidence.md`](evidence.md). Results: [`log.md`](../runtime/log.md). A line is finished when it
 has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task (`C39`).
 
 ## Its object
 
