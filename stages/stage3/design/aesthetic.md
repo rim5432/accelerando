@@ -92,6 +92,8 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | A46 | The 2016 board's face and its stones catch a sheen and a grazing rim — the person's grain and polish, held well under the chessboard's caps — while every other lit solid stays matte; `A24`'s no-specular sentence narrows to those two meshes. | C47, `frame.md` · Light, Materials 1 |
 | A47 | The board raises its own dust: a kick off each seat, the key stone's fall, and a drift over the face — cream and not gold, and never outside the board's footprint. | C48 |
 | A48 | The board answers every landing with a small ring that leaves the seat and fades in a handful of frames; the chosen move's ring lets a little light past the rim; the key stone's fall gets no small ring, because the ring itself is its answer. | C49 |
+| A49 | The move's stone wears a red ember while it is in the air — an edging of the dot's red, pulsing once across the fall — and seats black; the red is light on the body, never a red stone. | C50, `frame.md` · Palette |
+| A50 | The node says what the move is in the note row's own red, in the same breath as the ember, and the copy above it does not change. | C51, `stage2/C79` |
 
 A citation to `A<n>` is a citation to the `C` or `K` named on its row, not a second authority. The
 clauses are the page's citable form; they decide nothing, and the numbers — dimensions, magnitudes,

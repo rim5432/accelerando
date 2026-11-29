@@ -226,6 +226,15 @@ Read on the seconds the rows above read, so a Δ is against `C38`'s and `C43`'s 
 | The outline | bbox at 11.5 / 12.1 / 14.5 / 15.2 s: 761 × 1,112 (Δ0 / 0), 470 × 928 (0 / 0), 1,080 × 1,240 (0 / 0), 1,080 × 1,180 (0 / 0) — the same four rows `C38` and `C43` read |
 | The signal that does not work | Raising the lattice's ink near a seat cannot glow: the line lays `panel` over the wood, so alpha only deepens it. Withdrawn whole; the shader stands byte-identical |
 
+## Slot 5 · The ember and the words — W7 · C50, C51
+
+| Material | The read |
+|---|---|
+| The ember (`C50`) | Edge ring in `ember`, band 0.66–1.0 of the sprite's radius, sprite Ø `2.8 · STONE_R · keySize(f)`, its band opening just past the rim and falling away outward; opacity `0.62 + 0.3 · pulse`, `pulse = 0.5 + 0.5 · sin(f · 0.52) · cos(f · 0.19 + 0.9)`; the body takes at most 6 % of `ember` over the panel-to-smoke hang; killed across the last three frames before f452.2. Two first passes do not stand: an additive `beam-pink` disc saturated to a flat pink circle on the wood, a 0.38 body tint read as a red stone, and a 2.15 × ring laid its band inside the stone's own disc where only a hairline survived |
+| The note (`C51`) | "Not a human move.", `from` 424, `to` 452, `in` 2; the note row (top 680) in the dot's red; craft reads it 0.49 s against a 1.27 s floor and warns, as it does on the four notes before it |
+| The outline | bbox 14.5 s 1,080 × 1,240 (Δ0 / 0), 15.2 s 1,080 × 1,180 (0 / 0) — the same rows `C43` read |
+| The switch-off | at 15.067 s (f452) the sprite is out and the stone is black on the board; the ring opens on the same frame, so the answer and the silence are one frame |
+
 ## Open debts carried out of S3b
 
 Each entry: what it is, why it is not done now, and who picks it up. None moved an outline or a
