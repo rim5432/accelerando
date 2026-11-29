@@ -1,12 +1,7 @@
-// Stage 4 · slot 6 · Transformer's device: the sentence's places, the attention drawn over them,
-// the six layers run and the stars that return.
-// Clauses: stage4/A6 (words as nodes, the model's attention as arcs), stage4/A7 (weight as thickness,
-// self-attention as the node's brightness, one ember link), stage4/A8 (the line family and its
-// colours), stage4/A9 (the entrance), stage4/A10 (the read), stage4/A11 (the leave),
-// stage4/A12 (what is withheld).
-// Authored flat, in a frame that stands on the world's horizontal (`world.html` · stand): x along
-// the picture's right, y the world's up, z across both, the origin where the query word's node is; a
-// length is in pixels of the film at the station's depth. Every state is a function of the instant.
+// Stage 4 · slot 6 · Transformer: the sentence's places, and the attention drawn over them
+// (stage4/T2.1). Clauses: stage4/A6–A12. Authored flat, in the frame `world.html` · stand sets,
+// the origin at the query word's node; a length is in film px at the station's depth.
+// Every state is a function of the instant.
 import { FILM } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";

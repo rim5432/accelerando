@@ -1,11 +1,6 @@
-// Stage 4 · slot 7 · GPT-3 · the horn: the tube its head rises out of and the fall after it.
-// Clauses: stage4/A13 (capacity said by outrunning the frame), stage4/A14 (the reference's pipe at
-// its own size, built out of returning stars), stage4/A15 (the weave), stage4/A16 (head out, mouth
-// stopping under the HUD, the fall), stage4/A17 (the camera holds), stage4/A18 (the date holds; what
-// is withheld).
-// Authored in the device's frame (`systems/camera.js` · deviceFrame): x the curve's run, y up, z
-// toward the viewer, the origin at the head's park; a length is in pixels of the film at the park's
-// depth. Every state is a function of the instant.
+// Stage 4 · slot 7 · GPT-3: the horn (stage4/T3.1–T3.3). Clauses: stage4/A13–A18. Authored in
+// the device's frame (`systems/camera.js` · deviceFrame), the origin at the head's park; a length
+// is in film px at the park's depth. Every state is a function of the instant.
 import { NODES } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { makeCurve, paramOf } from "/film/systems/curve.js";

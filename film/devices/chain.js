@@ -1,10 +1,7 @@
-// Stage 4 · slot 10 · AlphaFold, 2024.10 · the chain that folds by itself.
-// Clauses: stage4/A31 (a line contracting into a body by its own motion), stage4/A32 (one material,
-// one line weight, the tube model), stage4/A33 (the hold reads the fold; the release drops it; the
-// focus-out refused), stage4/A34 (the Nobel as proof; what is withheld).
-// Authored in the station's frame (`systems/camera.js`): x across the picture, y up it, z toward the
-// camera, the origin at the bundle's centre; a length is in pixels of the film at the station's depth.
-// Every state is a function of the frame's time alone.
+// Stage 4 · slot 10 · AlphaFold, 2024.10: the chain that folds by itself (stage4/T6.1). Clauses:
+// stage4/A31–A34. Authored in the station's frame (`systems/camera.js`), the origin at the bundle's
+// centre; a length is in film px at the station's depth. Every state is a function of the frame's
+// time alone.
 import { PIXEL } from "/film/systems/camera.js";
 import { FILM, NODES } from "/film/timing.js";
 import { PALETTE } from "/film/systems/tokens.js";
