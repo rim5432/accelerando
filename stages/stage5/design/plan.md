@@ -224,7 +224,7 @@ enlarges and flies up-left, no fade; the looks render is 144 f / 4.800 s / 1080 
 s12-construction-v7.mp4) and was sent to Feishu on the user's instruction. Seek is 0. Owed: the head
 glow to the mount (`C24` · T6.1), and the film camera's own drift to the mount batch — the probe's
 `path.js` carries the stand-in. The probe window is re-anchored to the film clock (`C27` paid
-2026-11-28): slot 12 sits on f1264–1408, 144 f / 4.8000 s. The probe clip was not the delivery the user wanted: slot 12 now renders out of the film itself, with the HUD and the s11 leave (`C49`, `L69`) — 41.8–46.9333 s, 154 f / 5.1333 s, one ember, drawing from A; the probe clips stand as the device's own record.
+2026-11-28): slot 12 sits on f1264–1408, 144 f / 4.8000 s. The probe clip was not the delivery the user wanted: slot 12 now renders out of the film itself, with the HUD and the s11 leave (`C49`, `L69`) — 41.8–46.9333 s, 154 f / 5.1333 s, one ember, drawing from A; the probe clips stand as the device's own record. The ember then had to draw and the leave had to run (`C50`, `L70`): the film's head takes the device's pen each instant, so the red dot rides Ω, Γ, the axis, the bisectors and AP instead of hovering on A, and s11 collapses into streaks over the window's last 0.36 s before the cut — the v3 clip is 5,763,467 B and is the delivered version.
 
 ### T4 · Slot 13 · GR00T N1.7
 
