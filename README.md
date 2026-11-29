@@ -41,7 +41,8 @@ changes. [`stages/roadmap.md`](stages/roadmap.md) is the order and the rules; th
   `python stages/stage2/tools/make_track.py` writes it. Stage 0's stand-ins stay where they were
   built, unmounted.
 - `film/` — the film itself: `layers/`, `systems/`, `devices/` as nodes are built, `timing.js`,
-  and `audio/` once the bed is real. A path the film ships through carries no stage number.
+  and `audio/` — the soundtrack's Csound orchestra now, and the bed once it is real. A path the film
+  ships through carries no stage number.
 - `stages/stage<N>/` — the record: its `design/` (plan, constraints, choices, rationale; the object
   pages `space.md`, `camera.md` and `evidence.md` where the stage carries them — the set, the camera
   over it, and the ledger against the original; and `aesthetic.md`, the expression reading, and

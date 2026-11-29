@@ -15,6 +15,14 @@ accent at its arrival, what the score withholds — and this stage builds that b
 A sound that changes what a page says is a row of [`choices.md`](choices.md), and the page is
 corrected where it stands.
 
+A pilot for stage 2's two holds was worked before the open, and belongs here:
+[`../work/sound-lab/README.md`](../work/sound-lab/README.md) — a cue sheet, a score generated on the
+film's Csound orchestra ([`../../../film/audio/soundtrack.csd`](../../../film/audio/soundtrack.csd),
+split by element under `film/audio/orchestra/`) and one rendered sketch, for the devices' own beats
+and the head's dash. It proposes a `beat` event and a wider `dart`; both are rows of
+[`choices.md`](choices.md) when the stage opens. It is a work bench, not a plan line: nothing in it
+is in force, and stage 2 links to it without changing its *The sound*.
+
 ## Its object
 
 Our soundtrack, on the picture the design timed and the stages built: one bed that never stops,
