@@ -26,6 +26,17 @@ const LINE = 3; // a lattice line's width
 const POINT = 3.4; // a star point's radius
 const INK = 0.75; // how much of `panel` the lattice lays over the wood (C23.5)
 const WARMTH = 0.6; // of `amber` in the board's top, the rest `dust` (aesthetic.md · Slot 5 · The imagery)
+// The slab's own contact patch: 12 % beyond the footprint, centre alpha 0.16, the 0.55 stop 0.06
+// (camera.md · choice 9; board · P6). One flat plane under the foot, no ground, no second caster.
+const PATCH_PAD = 0.12;
+const PATCH_CENTRE = 0.16;
+const PATCH_STOP = 0.06;
+// Each seated stone's seat ellipse: its radius stays inside the stone's own footprint, one tone at
+// ≈0.12 on the face (stones · P3).
+const SEAT_R = STONE_R * 0.9;
+const SEAT_ALPHA = 0.12;
+// The hang lifts one token step toward `smoke` at full height, and drops back to `panel` at the seat.
+const HANG_MIX = 0.5;
 
 // The frames are the node's own, f400–f496, each read off the original's through the uniform mapping of its
 // 136 frames onto our 96 (ours 400 + (theirs − 357) × 96/136).
@@ -191,6 +202,44 @@ export function makeAlphaGo(THREE, materials) {
   slab.position.y = px(-THICK / 2);
   plate.add(slab);
 
+  // The contact patch under the slab's foot: a soft darkening hugging the footprint, not a cast
+  // shadow on a floor. It rides the plate out the rise (board · P17), and its soft edge fades clear
+  // around the slab's outline.
+  const patchHalf = (FACE * (1 + PATCH_PAD)) / 2;
+  const patch = new THREE.Mesh(
+    new THREE.PlaneGeometry(px(2 * patchHalf), px(2 * patchHalf)),
+    new THREE.ShaderMaterial({
+      uniforms: {
+        tone: { value: new THREE.Color(PALETTE.panel) },
+        centre: { value: PATCH_CENTRE },
+        stop: { value: PATCH_STOP },
+        radius: { value: patchHalf },
+      },
+      vertexShader: BOARD_VERTEX,
+      fragmentShader: `
+        uniform vec3 tone;
+        uniform float centre;
+        uniform float stop;
+        uniform float radius;
+        varying vec2 vBoard;
+        void main() {
+          float r = length(vBoard) / radius;
+          float a = mix(centre, stop, smoothstep(0.0, 0.55, r));
+          a *= 1.0 - smoothstep(0.55, 1.0, r);
+          gl_FragColor = vec4(tone, a);
+          #include <colorspace_fragment>
+        }`,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -4,
+    }),
+  );
+  patch.rotation.x = -Math.PI / 2;
+  patch.position.y = px(-THICK - 0.3);
+  plate.add(patch);
+
   // The lattice and its nine points are drawn in one plane over the face, a set width in px of the board and
   // anti-aliased by the pixel's own footprint: at the macro's grazing view a line is a third of a px deep, and
   // a mesh that thin, a hair over the face, breaks into dots. The offset keeps it in front of the face in depth.
@@ -244,8 +293,14 @@ export function makeAlphaGo(THREE, materials) {
   const lens = lensGeometry(THREE, px);
   const black = materials.solid("panel");
   const white = materials.solid("paper");
-  const stone = (seat, isBlack) => {
-    const mesh = new THREE.Mesh(lens, isBlack ? black : white);
+  // The move's stone carries its own albedo: a panel/smoke mix while it hangs over the sky, back to
+  // panel at the seat (stones · P4). Tokens only — no rim, no specular, no second light.
+  const hang = black.clone();
+  hang.uniforms.head = black.uniforms.head;
+  const panelTone = new THREE.Color(PALETTE.panel);
+  const smokeTone = new THREE.Color(PALETTE.smoke);
+  const stone = (seat, isBlack, mat = isBlack ? black : white) => {
+    const mesh = new THREE.Mesh(lens, mat);
     mesh.position.copy(square(seat)).setY(px(STONE_H));
     plate.add(mesh);
     return mesh;
@@ -260,7 +315,55 @@ export function makeAlphaGo(THREE, materials) {
     stone([file, rank], isBlack),
   );
 
-  const keyStone = stone(KEY, true);
+  // A flat seat ellipse under each seated stone: a one-tone darker footprint on the board's own face,
+  // inside the stone's outline — an occlusion read, not a cast shadow (stones · P3). One instanced
+  // mesh, one draw; the ellipse appears only once the stone has landed, and rides the plate out.
+  const seatSpots = POSITION.map(([file, rank, , lands]) => ({ file, rank, lands })).concat([
+    { file: KEY[0], rank: KEY[1], lands: RING_OPEN },
+  ]);
+  const seatGeo = new THREE.PlaneGeometry(px(2 * SEAT_R), px(2 * SEAT_R));
+  seatGeo.rotateX(-Math.PI / 2);
+  const seats = new THREE.InstancedMesh(
+    seatGeo,
+    new THREE.ShaderMaterial({
+      uniforms: {
+        tone: { value: new THREE.Color(PALETTE.panel) },
+        alpha: { value: SEAT_ALPHA },
+        radius: { value: SEAT_R },
+      },
+      vertexShader: `
+        varying vec2 vSeat;
+        void main() {
+          vSeat = position.xz / ${PIXEL.toFixed(6)};
+          #include <begin_vertex>
+          #include <project_vertex>
+        }`,
+      fragmentShader: `
+        uniform vec3 tone;
+        uniform float alpha;
+        uniform float radius;
+        varying vec2 vSeat;
+        void main() {
+          float r = length(vSeat) / radius;
+          float a = alpha * (1.0 - smoothstep(0.0, 1.0, r));
+          gl_FragColor = vec4(tone, a);
+          #include <colorspace_fragment>
+        }`,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -4,
+    }),
+    seatSpots.length,
+  );
+  seats.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  seats.frustumCulled = false;
+  seats.renderOrder = 1;
+  plate.add(seats);
+  const seatDummy = new THREE.Object3D();
+
+  const keyStone = stone(KEY, true, hang);
   const keyHeight = line(KEY_FALL);
   const keySize = curve(KEY_GROW);
 
@@ -341,7 +444,20 @@ export function makeAlphaGo(THREE, materials) {
     if (keyStone.visible) {
       keyStone.position.y = px(STONE_H * keySize(f) + keyHeight(f));
       keyStone.scale.setScalar(keySize(f));
+      // The hang lifts toward `smoke` with its height above the face, and returns to `panel` at the seat.
+      const air = clamp01(keyHeight(f) / KEY_FALL[0][1]);
+      hang.uniforms.albedo.value.copy(panelTone).lerp(smokeTone, air * HANG_MIX);
     }
+    for (let i = 0; i < seatSpots.length; i++) {
+      const spot = seatSpots[i];
+      const seated = f >= spot.lands;
+      const p = square([spot.file, spot.rank]);
+      seatDummy.position.set(p.x, px(0.3), p.z);
+      seatDummy.scale.setScalar(seated ? 1 : 0.0001);
+      seatDummy.updateMatrix();
+      seats.setMatrixAt(i, seatDummy.matrix);
+    }
+    seats.instanceMatrix.needsUpdate = true;
     ring.visible = f >= RING_OPEN && f < RING_END;
     if (ring.visible) {
       ring.material.uniforms.radius.value = ringRadius(f);

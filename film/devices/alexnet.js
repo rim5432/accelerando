@@ -56,6 +56,13 @@ const SLICE = [0.07, 0.035, 0.1]; // of the echo's width: right, up and back eac
 const EDGE = 2; // px an outline is drawn
 const TRAIL = 3; // px of streak to a px a frame's travel
 const COMB_ROWS = 3; // rows the print's pills may streak over: a three-row comb, not a face wash (P4 · C19.5)
+// The print's ink reads in dot area, not alpha alone: a cell's dot grows with its own tone, so an
+// inked cell prints wide and a see-through one narrow. The radius is anchored at the baked mean tone
+// so the screen's mean coverage holds; the caps are guards only — a wide dot must neither meet its
+// neighbour nor leave the face. Cell centres and pitch do not move (print · P1, C19 · (2)).
+const RAD_ANCHOR = 0.785; // baked mean tone of the 54 × 60 print
+const RAD_MIN = 0.7; // share of the rest dot at the lightest cells
+const RAD_MAX = 1.25; // share of the rest dot at the densest cells, inside one pitch
 // Of its own motion the picture sinks by SINK.px and then drops DROPS.px further as the camera comes
 // back, so it is gone before the next node; the echoes sink with the first and rise out of the frame
 // by LEAVE.px, the top one first and each below it `lag` frames later. With the camera's lift
@@ -89,6 +96,7 @@ function printOf(cols, rows, w, h, grey = 0) {
   const y = new Float32Array(count);
   const ink = new Float32Array(count * 3);
   const tone = new Float32Array(count);
+  const rad = new Float32Array(count).fill(1);
   for (let j = 0; j < rows; j++)
     for (let i = 0; i < cols; i++) {
       let r = 0;
@@ -119,7 +127,7 @@ function printOf(cols, rows, w, h, grey = 0) {
       x[m] = ((i + 0.5) / cols - 0.5) * w;
       y[m] = (0.5 - (j + 0.5) / rows) * h;
     }
-  return { count, x, y, ink, tone, pitch: Math.min(w / cols, h / rows) };
+  return { count, x, y, ink, tone, rad, pitch: Math.min(w / cols, h / rows) };
 }
 
 // Where each link of the stack stands at a frame: its top above the picture's top, and how fast it
@@ -261,20 +269,26 @@ export function makeAlexNet(THREE) {
     m4.compose(at, quat, scale.set(px(thick), len, px(thick)));
     mesh.setMatrixAt(k, m4);
   };
-  // Every dot of a print as a pill: a dot wide, as tall as its streak, kept inside the face.
+  // Every dot of a print as a pill: a dot wide, as tall as its streak, kept inside the face. A cell
+  // may carry its own radius share (`rad`): darker ink runs a wider dot, lighter ink a finer one; the
+  // cell's centre and pitch stay put, and the radius is capped so the ink never leaves the face.
   const streaked = (sheet, half, face) => {
     for (let m = 0; m < sheet.count; m++) {
       const upper = Math.min(sheet.y[m] + half, face / 2);
       const lower = Math.max(sheet.y[m] - half, -face / 2);
+      const dotM = sheet.dot * (sheet.rad ? sheet.rad[m] : 1);
       at.set(px(sheet.x[m]), px((upper + lower) / 2), px(1));
-      m4.compose(at, identity, scale.set(px(sheet.dot), px(Math.max(upper - lower, sheet.dot)), 1));
+      m4.compose(at, identity, scale.set(px(dotM), px(Math.max(upper - lower, dotM)), 1));
       sheet.pixels.setMatrixAt(m, m4);
     }
     sheet.pixels.instanceMatrix.needsUpdate = true;
   };
 
-  // The photograph: its rim drawn, its print translucent over the void.
+  // The photograph: its rim drawn, its print translucent over the void. Its dots carry the tone in
+  // their area: radius ∝ √tone so the cell's printed area follows its tone, anchored at the mean.
   const shot = printOf(PICTURE.cols, PICTURE.rows, PAPER.w, PAPER.h);
+  for (let m = 0; m < shot.count; m++)
+    shot.rad[m] = clamp(Math.sqrt(shot.tone[m] / RAD_ANCHOR), RAD_MIN, RAD_MAX);
   framed(paper, PAPER.w, PAPER.h, -1, 0.5);
   Object.assign(shot, dots(shot, paper, 0.78));
   let resting = true; // whether the card holds the photograph, not the screen it opens as
