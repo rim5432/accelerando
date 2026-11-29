@@ -28,6 +28,8 @@ On the records themselves:
      task in the plan is claimed by exactly one period; no ID repeats
   N  a row of kind `change` names a K that exists
   T  every file under runtime/ but log.md is named in log.md: a run that left something is traced
+  W  a stage folder carries records only — design/, runtime/, probes/, snapshots/, tools/, README.md and
+     its films/ worktree — for every stage that carries the exit ledger (design/scaffold.md)
 On a change, the pending one or one commit:
   A  a tracked constraints.md is modified: the same stage's choices.md and rationale.md changed too
   B  a file of the film changed: some stage's runtime/log.md changed too
@@ -203,6 +205,19 @@ def check_scaffold(stage, tasks, c, r):
         note(stage.name, "X", f"scaffold.md: E{e} answers no task the plan carries")
 
 
+STAGE_FOLDERS = {"design", "runtime", "probes", "snapshots", "tools", "films", "README.md"}
+
+
+def check_workspace(stage):
+    """W: a stage folder that carries the exit ledger carries records only."""
+    if not (stage / "design" / "scaffold.md").is_file():
+        return
+    for entry in sorted(stage.iterdir()):
+        if entry.name in STAGE_FOLDERS:
+            continue
+        note(stage.name, "W", f"{entry.name} is outside the stage's folders; its bench goes to work/{stage.name}/, or a record says why it stays")
+
+
 def check_records(root):
     """S, P and N, on the documents as they stand."""
     every = {}  # stage name -> its K IDs, for a change that names another stage's constraint
@@ -215,6 +230,7 @@ def check_records(root):
         for rel in DOCS:
             if not (stage / rel).is_file():
                 note(stage.name, "S", f"{rel} is missing")
+        check_workspace(stage)
         for path in untraced(stage):
             note(stage.name, "T", f"{path} is in runtime/ and no row of log.md names it")
         for name, table in (("constraints.md", k), ("choices.md", c), ("rationale.md", r)):

@@ -167,12 +167,15 @@ its record; what it builds is written into `film/` while it is open.
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
 | `tools/` | The stage's own scripts that take a run — the temp track, the face, the snapshot, a measurement — and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
+| `films/wtN/` | The stage's code worktree — `wt1`, or `wt2` for a second line — a copy of the tree Git never carries; created before the first code edit and removed at land ([`../AGENTS.md`](../AGENTS.md) · *Worktrees*, [`../agents/worktrees.md`](../agents/worktrees.md)) |
 
 A stage folder is not a bin: it holds the records, the probe sources and the results a run names; a
 build output — `.hyperframes/`, `renders/`, `export/` or `export-*`, `node_modules/`, an mp4, a copy of the
 tree — lives under `work/` or nowhere ([`stage0/design/constraints.md`](stage0/design/constraints.md) · K22).
-A probe or sheet a tracked record cites is tracked; `python tools/stage_house.py --strict` reports what a
-fresh checkout would lack.
+No hand-named workspace sits in a stage folder: `mount/`, `reconcile/`, `slice-s12/`, `rebuild/`, a copy of the
+film's tree or a `renders/` is bench, and bench has one shelf, `work/stage<N>/`. `films/` is the exception and not
+bench: it is the stage's worktree, and it is never tracked. A probe or sheet a tracked record cites is tracked;
+`python tools/stage_house.py --strict` reports what a fresh checkout would lack.
 
 Scratch has one shelf. `work/stage<N>/` holds what a stage's runs produced and Git must not carry —
 renders, probe outputs, caches; `work/<topic>/` holds one investigation the whole tree reads, named by

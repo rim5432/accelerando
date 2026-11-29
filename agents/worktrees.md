@@ -1,7 +1,10 @@
 # Worktrees — code in the sandbox, records on trunk
 
-A stage's code may be worked in its own worktree at `stages/stage<N>/films/wtN` (`wt1` by
-default; `wt2` for a second line). Its records do not leave the main tree. The split is the one
+A stage's code is worked in its own worktree at `stages/stage<N>/films/wtN` (`wt1` by default;
+`wt2` for a second line). Its records do not leave the main tree. One rule for every stage
+(`stage3/C33`): a stage that edits `film/` on the main tree is out of it, and `python tools/wt.py
+doctor` lists the stages with no `films/wtN`; `tools/stage_check.py` rule `W` reports a stage folder
+that carries its bench beside its records. The split is the one
 the stage system already makes: `film/` is what the film is, `stages/` is what the build did. A
 worktree isolates the first; it does not duplicate the second.
 
@@ -73,6 +76,9 @@ python tools/wt.py rm 3                   # only an abandoned line; land already
 - A sandbox is disposable: its branch is reset to trunk after every land and then removed. Do not
   keep unlanded work there across a sync. An abandoned line is removed with `wt rm`, never left in
   the stage folder.
+- A stage folder holds records only — `design/`, `runtime/`, `probes/`, `snapshots/`, `tools/`, its
+  `films/` worktree — and its runs' output lives under `work/stage<N>/`; no hand-named workspace and no
+  copy of the tree sits beside the records (`../stages/roadmap.md`, *The film's tree, and the stages' folders*).
 - The rule and its runner are `stage0/C75`, `C76`; the stage-native path and the empty-after-land
   rule are `stage0/C86`. The worktree is the project's environment, not a stage's process. The
   stage boundary is not re-cut here. Stage 3 owns `film/systems`, `film/layers`, the clock and

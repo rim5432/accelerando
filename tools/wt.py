@@ -36,6 +36,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GIT = shutil.which("git") or "git"
 
+STAGE_FOLDERS = {"design", "runtime", "probes", "snapshots", "tools", "films", "README.md"}
+
 GENERATED = (
     "STORYBOARD.md",
     "frame.md",
@@ -554,6 +556,18 @@ def cmd_doctor(_args):
         print(f"{root} free {free:.1f} GB")
     except OSError:
         pass
+
+    stages = sorted((ROOT / "stages").glob("stage*"))
+    no_wt = []
+    for stage in stages:
+        plan = stage / "design" / "plan.md"
+        if not plan.is_file():
+            continue
+        films = stage / "films"
+        has = [p.name for p in films.iterdir() if p.is_dir()] if films.is_dir() else []
+        if not has and not re.search(r"^>\s*\**Not open", plan.read_text(encoding="utf-8"), re.M):
+            no_wt.append(stage.name)
+    print("no films/wtN: " + (", ".join(no_wt) or "none"))
 
     hook = common_git_dir() / "hooks" / "pre-commit"
     if hook.exists():
