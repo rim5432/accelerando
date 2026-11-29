@@ -69,9 +69,9 @@ the class (`C126`).
 A task that built no scaffolding says so, and a row is not left blank: silence reads as a task
 nobody checked.
 
-Judged today, 2026-11-29, `P7`: twenty-two rows — ten retired, eight none, four standing. `E20`
-waits on `stage2/T20`'s batch and its bench; `E22` waits on `stage2/T22`'s batch and its bench;
-`E21` waits on the last of the two stage-2 batches' `C` rows, and the shelf is gone when it lands.
+Judged today, 2026-11-29, `P7`: twenty-two rows — thirteen retired, eight none, one standing. `E2`
+waits on stage 9, whose real bed replaces the temp track (`stage9/T3.1`); `E20`, `E21` and `E22`
+retired with `ecf08cd` and `e7ab941`.
 
 ## The boundary
 
