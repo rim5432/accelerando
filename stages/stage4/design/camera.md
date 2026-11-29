@@ -20,14 +20,14 @@ gap grammar; no cut.
 **Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.2; entered through · *Design pages* and
 *Staging and camera*. Admitted by [`choices.md`](choices.md) · C8, C16, C17; bound by
 [`constraints.md`](constraints.md) · K13, K14, K16, K17, K18; answered in
-[`rationale.md`](rationale.md) · C8, C16, C17, K13, K14, K16, K17, K18, K21, K22. Per slot: C10, C39, C40,
+[`rationale.md`](rationale.md) · R19, R20, R22, R23, R25, R35, R36, R37, R63, R66. Per slot: C10, C39, C40,
 C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
 
 ## Slot 6 · Transformer, 2017 · built
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6 (T2); [`choices.md`](choices.md) ·
   C10, C23, C25, C39, C40, C46; [`constraints.md`](constraints.md) · K13, K14, K16, K17, K18, K21;
-  [`rationale.md`](rationale.md) · C10, C23, C39, C40, C46, K13. The move is C39's, on the original's
+  [`rationale.md`](rationale.md) · R19, R27, R43, R59, R60, R64. The move is C39's, on the original's
   frame-by-frame reading; the set is C40's, and what it is made of is C46's.
 - **Shot size.** Wide on the dome: a cap five times as wide as it is tall, wider than the frame,
   its row across the frame's lower third; the set's extent on screen is [`space.md`](space.md) · Slot 6.
@@ -130,7 +130,7 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7 (T3); [`choices.md`](choices.md) ·
   C11, C39, C42, C46, C47; [`constraints.md`](constraints.md) · K13, K14, K16, K17, K18, K21, K22;
-  [`rationale.md`](rationale.md) · C11, C39, C42, C47, K13, K15, K22.
+  [`rationale.md`](rationale.md) · R19, R21, R28, R59, R62, R65, R66.
 - **Shot size.** Medium on a tube that outruns the frame: the mouth under the HUD, the foot past
   the bottom; the set's extent on screen is [`space.md`](space.md) · Slot 7.
 - **Angle.** Level; the camera 6.2° above its aim. The mouth opens because the horn is leaned out
@@ -226,13 +226,13 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
   [`evidence.md`](evidence.md) · Slot 7. Rig: stage1/design/camera.md · *The rig*. Decided by
   [`choices.md`](choices.md) · C11, C39, C42, C46, C47; bound by
   [`constraints.md`](constraints.md) · K13, K14, K16, K17, K18, K21, K22; reasons:
-  [`rationale.md`](rationale.md) · C11, C39, C42, C46, C47, K22.
+  [`rationale.md`](rationale.md) · R28, R59, R62, R64, R65, R66.
 
 ## Slot 8 · ChatGPT, 2022.11 · designed
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 8;
   [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
-  [`rationale.md`](rationale.md) · C12.
+  [`rationale.md`](rationale.md) · R29.
 - **Shot size.** Frontal medium on a flat station; the station's extent on screen is
   [`space.md`](space.md) · Slot 8.
 - **Angle.** Level, the panel faces the camera; no tilt, no oblique.
@@ -321,13 +321,13 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 8. Proof:
   [`evidence.md`](evidence.md) · Slot 8. Rig: stage1/design/camera.md · *The rig*. Decided by
   [`choices.md`](choices.md) · C12; bound by [`constraints.md`](constraints.md) · K13, K14,
-  K16, K17; reasons: [`rationale.md`](rationale.md) · C12.
+  K16, K17; reasons: [`rationale.md`](rationale.md) · R29.
 
 ## Slot 9 · Aurora, 2023 · designed
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T1.1);
   [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
-  [`rationale.md`](rationale.md) · C13.
+  [`rationale.md`](rationale.md) · R30.
 - **Shot size.** Inside the interior; the ring wall at the frame's perimeter, the dust core at
   centre. The wall fills the frame, the core unresolved. The station's extent on screen is
   [`space.md`](space.md) · Slot 9.
@@ -414,13 +414,13 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 9. Proof:
   [`evidence.md`](evidence.md) · Slot 9. Rig: stage1/design/camera.md · *The rig*. Decided by
   [`choices.md`](choices.md) · C13; bound by [`constraints.md`](constraints.md) · K13, K14,
-  K16, K17; reasons: [`rationale.md`](rationale.md) · C13.
+  K16, K17; reasons: [`rationale.md`](rationale.md) · R30.
 
 ## Slot 10 · AlphaFold, 2024.10 · designed
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 10;
   [`choices.md`](choices.md) · C14, C15; [`constraints.md`](constraints.md) · K13, K14, K16, K17;
-  [`rationale.md`](rationale.md) · C14, C15.
+  [`rationale.md`](rationale.md) · R31, R34.
 - **Shot size.** Medium on a volume; the station's extent on screen is
   [`space.md`](space.md) · Slot 10.
 - **Angle.** Frontal, with a slight turn as the bundle forms; no dive, no oblique glide.
@@ -507,7 +507,7 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 10. Proof:
   [`evidence.md`](evidence.md) · Slot 10. Rig: stage1/design/camera.md · *The rig*. Decided by
   [`choices.md`](choices.md) · C14, C15; bound by [`constraints.md`](constraints.md) · K13, K14,
-  K16, K17; reasons: [`rationale.md`](rationale.md) · C14, C15.
+  K16, K17; reasons: [`rationale.md`](rationale.md) · R31, R34.
 
 ## The eight rules, applied or bent in this act
 

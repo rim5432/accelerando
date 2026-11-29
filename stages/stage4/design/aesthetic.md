@@ -19,7 +19,7 @@ dimension and no camera magnitude (stage 1 · K15).
 **Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.2; entered through · *Design pages* and
 *Staging and camera*.
 Admitted by [`choices.md`](choices.md) · C6; bound by [`constraints.md`](constraints.md) ·
-K11; answered in [`rationale.md`](rationale.md) · C6, K11. The per-slot pairings are
+K11; answered in [`rationale.md`](rationale.md) · R11, R17. The per-slot pairings are
 `choices.md` · C10 to C14.
 
 The reference is evidence, not a model. The evidence behind these readings, recorded on

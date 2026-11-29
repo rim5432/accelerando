@@ -18,7 +18,7 @@ camera row (stage 1 · K16).
 **Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.4; entered through · *Design pages* and
 *Staging and camera*.
 Admitted by [`choices.md`](choices.md) · C9; bound by [`constraints.md`](constraints.md) ·
-K17; answered in [`rationale.md`](rationale.md) · C9, K17. The status `designed` is a build
+K17; answered in [`rationale.md`](rationale.md) · R23, R26. The status `designed` is a build
 state — nothing has been built — not a measurement claim. The status `built · draft` says the node stands in `film/` and has been read on a draft
 render ([`../runtime/log.md`](../runtime/log.md) · L22); the person has not judged it.
 

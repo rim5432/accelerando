@@ -16,7 +16,7 @@ station, read from the front.
 **Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.2; entered through · *Design pages* and
 *Staging and camera*.
 Admitted by [`choices.md`](choices.md) · C7; bound by [`constraints.md`](constraints.md) ·
-K12, K16, K22; answered in [`rationale.md`](rationale.md) · C7, K12, K22. Per slot: C10, C40, C46 (6),
+K12, K16, K22; answered in [`rationale.md`](rationale.md) · R18, R24, R66. Per slot: C10, C40, C46 (6),
 C11, C42, C46, C47 (7),
 C12 (8), C13 (9), C14 (10).
 
@@ -26,7 +26,7 @@ C12 (8), C13 (9), C14 (10).
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6; [`choices.md`](choices.md) · C10,
   C23, C25, C40, C46; [`constraints.md`](constraints.md) · K12, K16; [`rationale.md`](rationale.md) ·
-  C10, C23, C40, C46. The set is C40's, on C23's attention, and what it is made of is C46's; the wafer stack of C31–C36 is not in the film.
+  R27, R43, R60, R64. The set is C40's, on C23's attention, and what it is made of is C46's; the wafer stack of C31–C36 is not in the film.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a sentence of eleven
   words as a row of nodes on an oval lying on the world, the attention a real Transformer gives it
   drawn between them as arcs, and the arcs of every pair together a woven cap over the row. The
@@ -87,7 +87,7 @@ C12 (8), C13 (9), C14 (10).
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
   [`choices.md`](choices.md) · C11, C42, C46, C47; [`constraints.md`](constraints.md) · K12, K16, K21, K22;
-  [`rationale.md`](rationale.md) · C11, C47, K22.
+  [`rationale.md`](rationale.md) · R28, R65, R66.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): the horn — a dark
   tube, narrow at its mouth, turned to face the viewer and widening to the frame's foot. It is the
   reference's pipe as its frames hold it at their own size ([`choices.md`](choices.md) · C47): a
@@ -146,7 +146,7 @@ C12 (8), C13 (9), C14 (10).
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 8;
   [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · C12.
+  [`rationale.md`](rationale.md) · R29.
 - **Station.** The slot's own set, in the family *Flat station* (stage 1 · Space): one dark
   rounded panel floating in the void, with an input field across its lower edge and a send
   place at the field's end. The panel is screen content that lives in the station band; its
@@ -186,7 +186,7 @@ C12 (8), C13 (9), C14 (10).
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T1.1, the treadmill probe);
   [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · C13.
+  [`rationale.md`](rationale.md) · R30.
 - **Station.** The slot's own set, in the family *Interior* (stage 1 · Space): a circular
   wall of rack slabs around an unresolved dust core, seen from inside. The ring and the core
   are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9). This act's only
@@ -230,7 +230,7 @@ C12 (8), C13 (9), C14 (10).
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 10;
   [`choices.md`](choices.md) · C14, C15; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · C14, C15.
+  [`rationale.md`](rationale.md) · R31, R34.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a smooth tube
   chain drawn as a zigzag, then folded into a bundle; two free ends. The chain and its bundle
   are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10).
