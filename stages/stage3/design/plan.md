@@ -275,6 +275,36 @@ rendered as one span for the gate (`runtime/log.md` · L25). The gate was read b
 2026-11-29 — the structure stands — and the residuals above are the list `S3b` piles material from
 (`C34`; [`policy.md`](policy.md) · Period).
 
+### T4 · The act's own material, first pass
+
+The first material batch under `S3b` (`C34`): the two devices' own parts take the pile the gate's
+residuals and the reference's structure left. It is one batch on the act's two nodes; the systems,
+the camera, the HUD and the gates are not this batch's.
+
+- **T4.1** Slot 5's device material, in
+  [`film/devices/alphago.js`](../../../film/devices/alphago.js) — the residuals `T3`'s status names,
+  on the device side only: the wood under the subtitle band steps one `dust` shade down through the
+  push (`s05-01`, residual 1); an incoming drop reads one `smoke` step until it seats (`s05-03`); the
+  far-rank cohort holds one dark step by rank on the face (`s05-04`, residual 7's device side); each
+  drop's last pixel arrests on its seat for one frame (`s05-05`).
+- **T4.2** Slot 4's device material, in
+  [`film/devices/alexnet.js`](../../../film/devices/alexnet.js) and the print
+  [`film/devices/alexnet-picture.js`](../../../film/devices/alexnet-picture.js), on the structure
+  `C19` read: the print's top row dims as the first echo leaves (`s04-01`); the strands hold thicker
+  while their echo rises (`s04-02`); the long bar's head holds its core gain a beat after the pop
+  (`s04-06`); strands, pressed dots and deck tones tie the copies so the column bears on the print
+  (`s04-09`).
+- **Out.** No `film/systems/*` file this round — the systems are stage 4's, charged there once.
+  No camera move, no HUD or gate change; no new node, beat, colour or type size. Residuals the
+  camera, the lens or the depth pass own are not touched here; residuals 3 and 4 were closed by the
+  earlier harvest and are not re-proposed.
+- **Comes to.** A strip across one stone's seating, f418 → f426 across the second burst: the
+  falling stone one step greyer, its last frame arrested on the seat. And a strip across the cat's
+  echo rising, in the slot 4 window f304–400: the print's top row dims as the first echo leaves, the
+  strands holding thicker over its rise.
+- **Status.** Open — the batch is recorded under `S3b`; its strips and stills are the proof when it
+  lands.
+
 ## The act's nodes
 
 Slots 2–5, 12.8 s of the film's 91.3. Slots 2–3 are the slice's; this stage builds slots 4–5 in
