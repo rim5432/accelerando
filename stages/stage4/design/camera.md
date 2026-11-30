@@ -337,60 +337,83 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
 ## Slot 9 · Aurora, 2023 · designed
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T5.2);
-  [`choices.md`](choices.md) · C13, C56, C57; [`constraints.md`](constraints.md) · K13, K14, K16,
-  K17, K23; [`rationale.md`](rationale.md) · R30, R78, R79.
-- **Shot size.** Inside the interior; the tunnel wall at the frame's perimeter, the dust core at
-  the far end's centre. The station's extent on screen is [`space.md`](space.md) · Slot 9.
-- **Angle.** Level on the axis through the dash and the hold; the glide looks 3° up the tunnel;
-  no oblique.
-- **Height.** On the tunnel's axis as the hold opens; the glide drifts to 231 px right and 138 px
-  below the axis (270 px off it at k60) and back.
+  [`choices.md`](choices.md) · C13, C56, C57, C61, C62; [`constraints.md`](constraints.md) · K13, K14, K16,
+  K17, K21, K23; [`rationale.md`](rationale.md) · R30, R78, R79, R83, R84.
+- **Shot size.** Inside the interior, from under the curve: the tunnel running up the picture,
+  the wall at the frame's perimeter, the dust core at the far end's centre, the head at the
+  upper left from the glide on. The station's extent on screen is [`space.md`](space.md) · Slot 9.
+- **Angle.** The stand's own: `stand elev -50°` — the camera under the curve looking up the
+  tunnel, its depth going upward; the elevation reads 9/5/−50/−50/−50/−50° at
+  k−16/−12/−6/0/12/60, the dive taking the next stand's elevation over its draw-back; no
+  oblique.
+- **Height.** The camera 2,318–2,536 px under the head's dock along the picture's up through
+  the hold; (0.0, −51.1) px from the axis as the hold opens — the frame taken one frame into
+  the recoil — 882 px from the staves' faces at its nearest and 418 px off the axis at the
+  glide's end.
 - **Lens · distance.** One lens, the rig's; the poses' distances from their targets are the
   block's below.
 - **Path and states.**
-  - *Arrive.* The rig's own dash: from slot 8's rest pose the camera draws back to the wide
-    ×0.301 at f858 (51.10 u from its target; in the tunnel's frame 9,393 px from the dock and
-    867 px off the axis, near the upper-left wall), dives 8,145 px down the axis in six frames
-    to the crash ×2.200 at f864 (7.00 u), and recoils to the stand ×1.000 by f876. The far end
-    opens and the courses wipe in from the vanishing point under the dive.
-  - *Hold.* The glide f876–924: ×1.08, aim x 260 px, head x 260 px, elev 6° — the camera drifts
-    across the tunnel and back while the courses stream, its head on its park; then the hold
-    f924–954: ×1.00, aim x 0 px, head x 0 px, elev 9°, f954 back on the hold pose. The glide is
-    K13's second named hold's travel (C57).
-  - *Leave.* Leave f954–970, shake 26 px: the tunnel tears at k104 (f968), the tremor 19.5 px at
-    k104 and 26.0 at k106, and the conveyor at 1,700 px a frame carries the flung mass past the
-    lens.
+  - *Arrive.* The rig's own dash: from slot 8's rest pose the camera draws back to the wide at
+    f858 and dives down the tunnel's axis — the stand's ray — onto the crash ×2.200 at f864,
+    taking the −50° stand over its draw-back, and recoils to the stand ×1.000 by f876. The
+    vapour off the window before's face climbs from k−33 and the camera goes in after it (C62);
+    the far end opens and the wall wipes in by each thing's own ring, from the tunnel's far end
+    outward, under the dive.
+  - *Hold.* The glide f876–936: ×1.08, aim −330 px, aim x 300 px — the aim carried to the
+    upper left under the curve, the head travelling the picture with it, from the centre line
+    (540.0, 1043.3) to (272, 787) at k72 and kept there; then the hold f936–952: ×1.00, aim
+    −330 px, aim x 300 px. The glide is K13's named hold travel (C57, C61).
+  - *Leave.* Leave f952–970, aim −330 px, aim x 300 px, shake 26 px: the tunnel tears at k104
+    (f968), the tremor 26.0 px at its most, and the conveyor at 1,700 px a frame carries the
+    flung mass past the lens.
 - **Speed.** Reference, measured in the ledger row ([`evidence.md`](evidence.md) · Slot 9;
   `camera.md` § 2 row 8): the arrival phase's fit fails; the locked-hold fit and the note's
   contested compound are recorded there; and the reference's wall is still through its hold —
-  0 px of radial flow a frame, f797–f875 — so no speed is set to match. Ours, designed: the
-  dash's dolly (the block below) and the conveyor's steps, whose place is the table's
+  0 px of radial flow a frame, f797–f875 — so no speed is set to match. The original's tunnel,
+  read frame by frame this round: on the film f760–f882 (122 frames, 4.07 s), still from f766
+  to f878 (112 frames, 3.73 s). Ours: on the film from about f856 to f972 (116 frames, 3.87 s),
+  whole from the crash f864 to the tear f968 (104 frames, 3.47 s) — the pure time capped by the
+  window's 128 frames, 19 frames shorter than the reference's, with a dash and recoil of 28
+  frames against the reference's 19 to its settled tunnel. Ours, designed: the dash's dolly
+  (the block below) and the conveyor's steps, whose place is the table's
   ([`choices.md`](choices.md) · C56).
-- **Zoom.** The dash ×1.070 → ×0.301 → ×2.200 → ×1.000; the glide to ×1.08 and back to ×1.00.
+- **Zoom.** The dash ×1.070 → ×0.301 → ×2.200 → ×1.000; the glide ×1.08, the hold ×1.00.
   The dash's swing is the rig's own arrival, written in the node's line (`stage3/K11`'s
   exception); the glide's push is inside the bound.
-- **Roll.** None: the generator refuses a roll off the dive (K15); the ledger's fit roll is
-  recorded in the evidence row.
+- **Roll.** None: the generator refuses a roll off the dive (K15), and the reference's
+  direction — its line running up-left from the head — would need a roll of about 120° or the
+  stretch ahead; ours withholds the stretch ahead until the reveal, so the visible stretch
+  behind plunges toward the camera in the low stand. The ledger's fit roll is recorded in the
+  evidence row.
 - **Focus.** The core stays unresolved by design; the far end reads soft with dust, the wall
   crisp at the perimeter.
-- **Motion blur.** The conveyor's fast frames and the tear take the smear — a fast mote the
-  streak of its run in the exposure; the hold at cruise is crisp; the HUD never
+- **Motion blur.** The vapour climbs under the shutter — 98 % of its streaks at 50–84 px — the
+  conveyor's fast frames and the tear take the smear, a fast mote the streak of its run in the
+  exposure; the hold at cruise is crisp; the HUD never
   ([`frame.md`](../../../frame.md) · Motion look, Shutter).
-- **Anchors.** The HUD holds its fixed slots above the tunnel. The head parks at (540, 1094),
-  134 px below the axis, and holds there through the glide — within 20 px of its park while the
-  camera crosses and returns; the next dash leaves from the park (K16, K21). The reference's own
-  park readings are the ledger's ([`evidence.md`](evidence.md) · Slot 9).
-- **Occlusions.** The wall surrounds the tunnel and the camera never enters it — 1,030 px from
-  the staves' faces at its nearest through the hold, 270 px off the axis at the glide's end
-  (K23); the far end's disc stands 7,916 px from the camera at its nearest.
+- **Anchors.** The HUD holds its fixed slots above the tunnel. The head's world park is
+  unchanged — the dock 134 px below the axis; on the film it reads (540.0, 1043.3) as the hold
+  opens, the dock's 134 px foreshortened by the low ray, and the glide's aim carries it to
+  (272, 787), the upper left, where it is kept to the tear; the next dash leaves from the park
+  (K16, K21). The reference's head sits at (177–207, 430) of 480 × 852, its line running from
+  the head's left edge at y ≈ 300 up-left into it; ours runs down the picture toward the lens —
+  the ledger row carries the difference.
+- **Occlusions.** The wall surrounds the tunnel and the camera never enters it — 882 px from
+  the staves' faces at its nearest through the hold, 418 px off the axis at the glide's end
+  (K23); the far end's disc stands 8,174 px from the camera at its nearest and reads 438–443 px
+  in radius on the film.
 - **Transition out.** The tunnel tears at k104: the staves flung outward, the core burst, the
-  conveyor carrying the mass past the lens; gone by k112 — two frames before the head bolts at
-  k114 — and slot 10's window opens clean.
-- **Why this move.** The person's spatial follow (“这里非常考验运镜理解，和空间跟随感”): a camera that
-  flies inside a tunnel of racks and holds its place while the tunnel streams. The dash is the
-  film's own arrival flown down the axis the tunnel lies on; the conveyor is the flight, moving
-  every drawn thing by its depth while the head keeps its park; the glide is the hold's travel,
-  because the ask is camera work (C56, C57).
+  conveyor carrying the mass past the lens; every stave gone by the next window's first frame
+  (f976) — the most the 128-frame window allows — and slot 10's window opens clean; after the
+  tear the frames carry the stars, the head and its line, and nothing of slot 10.
+- **Why this move.** The person's direction of 2026-11-30: the original's tunnel is a pronounced
+  low-angle, the red head and its trail at the upper left, the curve above the camera, and the
+  scene needs that depth — the curve never disappearing, the trail's curve never lost, or the
+  spatial depth and the continuity of the scenes' climbing go with them (C61). The stand carries
+  the elevation so the camera flies the tunnel from under the curve; the conveyor is the
+  flight, moving every drawn thing by its depth; the glide is the hold's travel because the ask
+  is camera work (C56, C57); and the entry is the window before evaporating upward, the camera
+  following it in (C62).
 
 ### The path curve
 
@@ -398,37 +421,55 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
   frame at the head's point, its up `along` rotated by the roll (rig:
   [`stage1/design/camera.md`](../../stage1/design/camera.md) · *The rig, and the camera's own
   path*). The tunnel stands in the station's frame, its origin on the tunnel's axis at the
-  head's dock, z toward the camera.
+  head's dock; the axis is the stand's ray — the station frame at the pulse + 1 — so with the
+  stand at −50° the tunnel runs up the picture and the camera under the curve looks along it.
 - **Station.** P(s = 0.9511) = (152.182, 133.528, 0); tangent 84.3°; roll +1.09°
   (*computed*). Slot 8's station (152.009, 131.800, 0) and this one stand 1.73 u apart.
 - **Poses** (*computed on the rig* at this build; the beats themselves are
   *designed*, in the table the generator reads):
-  - **Start, f848.** slot 8's rest: position (148.023, 133.992, 13.753), target (151.996,
-    132.498, 0.000), up (−0.019, 1.000, 0.000), zoom 1.070, d 14.39 u.
-  - **The wide, f858.** position (135.752, 143.410, 48.833), target (149.857, 138.107, 0.000),
-    zoom 0.301, d 51.10 u.
-  - **The crash, f864.** position (150.694, 134.844, 6.689), target (152.626, 134.118, 0.000),
-    zoom 2.200, d 7.00 u.
-  - **The hold, f876.** position (147.917, 135.872, 14.716), target (152.168, 134.276, 0.000),
-    zoom 1.000, d 15.40 u.
-  - **The glide's end, f924.** position (149.558, 134.979, 13.720), target (153.507, 134.246,
-    0.000), zoom 1.080, d 14.30 u, elev 6.0°; f954 back on the hold pose.
-- **Rule.** position = target + view/zoom; a beat's `aim x` and `head x` hold their offsets in
-  screen px; `shake` is a tremor about a beat's end over the eight frames either side of it,
-  two incommensurate sines on the clock; the hold keeps the camera facing along the tunnel while
+  - **Start, f848 (k−16).** position (148.023, 133.992, 13.753), target (151.996, 132.498,
+    0), d 14.39 u, ×1.070, elev 9° — slot 8's rest; the elevation on its way down through 5°
+    at k−12.
+  - **The wide, f858 (k−6).** position (141.534, 96.064, 31.780), target (149.857, 138.107, 0),
+    d 53.36 u, ×0.301, elev −50° — the draw-back taken on the next stand's elevation, the
+    camera 38 u under the curve; the dive runs in on the ray the −50° stand looks along.
+  - **The crash, f864 (k0).** position (151.487, 128.359, 4.353), target (152.626, 134.118, 0),
+    d 7.31 u, ×2.200; the vapour gone by the strike.
+  - **The stand, f876 (k12).** position (149.663, 121.605, 9.577), target (152.168, 134.276, 0),
+    d 16.08 u, ×1.000, elev −50°; the camera (0.0, −51.1) px from the axis, 2,536 px under the
+    head's dock along the picture's up; the head at (540.0, 1043.3) on the film.
+  - **The glide's end, f936 (k72).** position (151.426, 120.819, 8.868), target (153.746,
+    132.551, 0), d 14.89 u, ×1.080, aim −330 px, aim x 300 px; the head at (272, 787), the upper
+    left, kept within 0.5 px of it at k80/100/110; the camera 418 px off the axis.
+  - **The hold, f936–952.** ×1.00 (d 16.02 u at f950), aim −330 px, aim x 300 px.
+  - **The leave, f952–970.** aim −330 px, aim x 300 px, shake 26 px about its end; the tear at
+    k104 (f968); the stand's pose kept to f975 (d 16.11 u), from which slot 10's dash takes the
+    elevation back to 9° over its own draw-back.
+- **Rule.** position = target + view/zoom; a stand may carry `stand elev`, which `framing()`
+  carries, `beatPose` starts from, the recoil and the pose stand on, and a dash takes over its
+  draw-back (PULL_FROM → DIVE_FROM), so the crossing leaves where the window before came to
+  rest and dives in on the ray the stand looks along; a beat's `aim` and `aim x` hold their
+  offsets in screen px through glide, hold and leave — the stand's offset rides the beats, not
+  a node-level aim, which would be added at once at the pulse and jump the camera there;
+  `shake` is a tremor about a beat's end over the eight frames either side of it, two
+  incommensurate sines on the clock; the hold keeps the camera facing along the tunnel while
   the conveyor streams the wall.
-- **d(t), v(t).** d = 15.4008/zoom: 14.39 u at the start, 51.10 u at the wide, 7.00 u at the
-  crash, 15.40 u at the hold, 14.30 u at the glide's end. Dolly: +36.7 u over f851–858
-  (157.3 u/s), −44.1 u over f858–864 (−220.5 u/s), +8.4 u over f864–876 (21.0 u/s), 1.1 u over
-  the glide; the station's slide on the film is 0 through the hold — the head at (540, 1094).
-- **Curvature.** κ_c(s) = 0.0007 u⁻¹; the dash flies the dolly line, the hold stands on it, the
-  glide drifts across and back.
-- **Length.** The dash's dolly runs +36.7, −44.1 and +8.4 u across f851–876 and the glide adds
-  1.1 u; the rest of the window stands still (*computed*).
-- **Screen.** The head on the film at (540, 1094) through the glide, within 20 px of its park;
-  the camera (−0.0, −0.8) px from the axis as the hold opens, 270 px off it at the glide's end,
-  1,030 px from the staves' faces at its nearest; the far end's disc 443–458 px in radius on
-  the film through the hold (*computed*, read from the rig and the checks).
+- **d(t), v(t).** d = 16.08/zoom at this stand — the ray is longer than the station's 15.40 u,
+  the aim's rise taken on the low sine: 16.08 u at the stand (×1.000), 14.89 u at the glide's end
+  (×1.080), 16.0 u in the hold. The dash's dive and recoil fly the stand's ray; the glide
+  carries the aim to the upper left; in the world the head's park does not move — the travel
+  is the picture's.
+- **Curvature.** κ_c(s) = 0.0007 u⁻¹; the dash flies the stand's ray, the stand holds it, the
+  glide carries the aim up under the curve.
+- **Length.** The dash's dive and recoil, then the glide's carry to the upper left; the hold
+  and the leave stand on their pose, the leave's tremor aside (*computed*).
+- **Screen.** The head (540.0, 1043.3) as the hold opens — the dock's 134 px below the axis
+  foreshortened by the low ray — carried to (272, 787) at k72 and kept within 0.5 px at
+  k80/100/110; the camera 882 px from the staves' faces at its nearest, 418 px off the axis at
+  the glide's end; the far end's disc 438–443 px in radius on the film through the hold; the
+  curve behind the head: slot 8's dock on the film at (205, 973), 186 px under the head, then
+  (44, 1424), (−202, 2105), (−1483, 5606) down the stretch, each lower and nearer — the last
+  at 72 % less depth than the head (*computed*, read from the rig and the checks).
 - **Smooth / broken.** Smooth through the dash and the glide; the derivative breaks at the
   beats' cuts — the wide, the crash, the stand, the glide's ends, the leave — and the tremor
   rides the leave (position continuous, speed not). Frame receipts in
@@ -436,16 +477,18 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
 - **Measured / computed / designed.** The reference side is screen-only and thin (`camera.csv`
   f759–768, ok 0/10; f765–882, ok 10/118, thin fit; ledger row · Slot 9): a 3-D reference
   path is not recoverable, and its wall is still through the hold, so no speed is read from it.
-  Our poses are computed on the rig; the glide, the hold's beats
-  and the leave's shake are *designed*, in the table (`choices.md` · C56, C57).
-- **What the set pays for.** The tunnel lies along the rig's dolly axis, so the dash flies it
-  without a new move; the conveyor carries the flight, so the head's size — the rig's
-  magnification — never swells; the wall's 1,300 px radius is the room the glide crosses and
-  returns from ([`space.md`](space.md) · Slot 9).
+  Our poses are computed on the rig; the −50° stand, the glide and its aim offsets, the hold
+  and the leave's shake are *designed*, in the table (`choices.md` · C56, C57, C61).
+- **What the set pays for.** The tunnel's axis is the stand's ray, so the low stand aims the
+  tunnel up the picture without a roll and the dash flies it without a new move; the wipe by
+  each thing's own ring lays the wall from its far end outward wherever the camera stands —
+  the dash swings the camera under the curve, off the axis, while the tunnel appears; the
+  conveyor carries the flight, so the head's size — the rig's magnification — never swells
+  ([`space.md`](space.md) · Slot 9).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 9. Proof:
   [`evidence.md`](evidence.md) · Slot 9. Rig: stage1/design/camera.md · *The rig*. Decided by
-  [`choices.md`](choices.md) · C56, C57; bound by [`constraints.md`](constraints.md) · K13, K14,
-  K16, K17, K23; reasons: [`rationale.md`](rationale.md) · R78, R79.
+  [`choices.md`](choices.md) · C56, C57, C61, C62; bound by [`constraints.md`](constraints.md) · K13, K14,
+  K16, K17, K21, K23; reasons: [`rationale.md`](rationale.md) · R78, R79, R83, R84.
 
 ## Slot 10 · AlphaFold, 2024.10 · designed
 

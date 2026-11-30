@@ -561,29 +561,30 @@
       "slot": 9,
       "name": "Aurora",
       "camera": {
+        "elev": -50,
         "beats": [
           {
             "name": "glide",
             "f0": 876,
-            "f1": 924,
+            "f1": 936,
             "zoom": 1.08,
-            "aimX": 260,
-            "elev": 6,
-            "headX": 260
+            "aimY": -330,
+            "aimX": 300
           },
           {
             "name": "hold",
-            "f0": 924,
-            "f1": 954,
+            "f0": 936,
+            "f1": 952,
             "zoom": 1,
-            "aimX": 0,
-            "elev": 9,
-            "headX": 0
+            "aimY": -330,
+            "aimX": 300
           },
           {
             "name": "leave",
-            "f0": 954,
+            "f0": 952,
             "f1": 970,
+            "aimY": -330,
+            "aimX": 300,
             "shake": 26
           }
         ]

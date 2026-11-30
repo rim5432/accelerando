@@ -5,8 +5,11 @@ names its region; the reference's own figures are computed the same way from a f
   wallMean   mean luma of the band y 1560-1900: below the opening at the hold, wall only
   faceLuma   median luma of that band's lit, unsaturated px (luma > 20)
   lineShare  of that band: the px brighter than 110, the lit wires
-  dots       the px brighter than 60 in a 360 x 400 window at the head's upper right, where the core
-             hangs: the dust of the opening
+  dots       the px brighter than 60 in a 360 x 440 window to the head's right, from 280 px above it
+             to 160 px under: where the comet of dust hangs (the reference's core is under its head's right)
+  trail      the px brighter than 100 in a 320 x 500 box under the head's left, 60 px under it: the curve's
+             tube running down toward the lens — this slot keeps it through the hold, where every other
+             hold lets its stub go; bound on its own (from 240 px), the reference's line runs another way
   opening    the black's (luma < 14, dots of 10 px closed over) run along y = 1260 and along x = 800 —
              read for the composition, bound by nothing: where the wall turns dark the run cannot tell
              the rim from a face the key never reaches
@@ -25,6 +28,7 @@ argv = sys.argv[1:]
 at = argv.index("--ref") if "--ref" in argv else len(argv)
 paths, ref = [Path(p) for p in argv[:at]], (Path(argv[at + 1]) if at < len(argv) else None)
 BAND = slice(1560, 1900)
+TRAIL = 240
 
 
 def run(line, at):
@@ -55,7 +59,8 @@ def measure(path):
         "wallMean": float(band.mean()),
         "faceLuma": float(np.median(band[(band > 20) & (sat[BAND] < 40)])),
         "lineShare": float((band > 110).mean()),
-        "dots": int((lum[hy - 280 : hy + 80, hx + 90 : hx + 490] > 60).sum()),
+        "dots": int((lum[hy - 280 : hy + 160, hx + 90 : hx + 490] > 60).sum()),
+        "trail": int((lum[hy + 60 : hy + 560, max(hx - 280, 0) : hx + 40] > 100).sum()),
         "opening": (run(black[1260], 540), run(black[:, 800], 960)),
     }
 
@@ -63,7 +68,7 @@ def measure(path):
 def show(m):
     print(
         f"{m['still']}: wallMean {m['wallMean']:5.1f}  faceLuma {m['faceLuma']:5.1f}  lineShare {m['lineShare']:.3f}"
-        f"  dots {m['dots']:>5}  opening {m['opening'][0]}x{m['opening'][1]}"
+        f"  dots {m['dots']:>5}  trail {m['trail']:>5}  opening {m['opening'][0]}x{m['opening'][1]}"
     )
 
 
@@ -86,6 +91,8 @@ for p in paths:
         verdict.append(f"lineShare {m['lineShare']:.3f} over three times the reference's {r['lineShare']:.3f}")
     if m["dots"] < r["dots"] / 2:
         verdict.append(f"dots {m['dots']} under half the reference's {r['dots']}")
+    if m["trail"] < TRAIL:
+        verdict.append(f"trail {m['trail']} px of the curve's tube under the head (from {TRAIL})")
     if verdict:
         failed.append(f"{p}: " + "; ".join(verdict))
     else:

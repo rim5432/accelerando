@@ -97,7 +97,7 @@ the numbers. No speed or size is typed here; each value lives in the page the ro
 | 6 · Transformer | Stand the sentence as a row of word-nodes on an oval lying on the world, the attention a real Transformer gives it as arcs bowing up into a woven cap over the row — the query asks, then every word asks in its turn — the six layers' passes runs of light round the row | The crossing onto the stand with the aim following the head; the still hold; the rise past the dome, the hold's one travel, on the kick; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The still, blurred and with no copy, reads the weave as one shell; a strip across the rise shows the dome sinking and opening; the head is on the film in every frame of the crossing and the fling | [`space.md`](space.md) · Slot 6; [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
 | 7 · GPT-3 | Stand the spiral column — the person's design: a helix of streaks on the trail's line round the head, onto the axis on the pulse, growing after the head and closing on it; blown apart as the head is fired, the head bursting red | The fling onto the stand with the aim following the head; the hold — the camera swings under the docking and trembles at the chase's end, pushes, then fires the head to the bottom of the picture; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station frame fixed while the mouth rises and the head climbs; the head is in its ring on the pulse and back at its park by the window's end; the head is on the film in every frame of the fling and, in the hold, leaves only through the top | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
 | 8 · ChatGPT | Stand the panel in the station band; the typed strings live in the screen band | Frontal hold with the settled push; the panel drops out the bottom at the leave; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The panel reads one flat UI; the glyphs are crisp at each typed beat; the head parks on the caret; the push stays inside the zoom bound | [`space.md`](space.md) · Slot 8; [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
-| 9 · Aurora | Stand the tunnel: courses of rack staves round the axis, a dust core at the dark far end, motes in the tunnel; the wall wipes in from the vanishing point as the camera dives | The rig's dash down the tunnel's axis onto the crash and back to the stand; the glide across the tunnel and back, the head on its park; the leave shakes as the wall tears; no roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows every drawn stave running down the tunnel at the conveyor's pace while the head holds its park; the camera never enters the wall and the far end is never reached (`K23`); the core stays unresolved | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
+| 9 · Aurora | Stand the tunnel: courses of rack staves round the axis, a comet of dust at the head's lower right, motes in the tunnel, the window before it turning to vapour; the wall wipes in from its far end by each thing's own ring as the camera dives | The rig's dash dropping under the curve (−50°) onto the crash and back to the low stand; the glide carries the head and the curve behind it to the upper left; the leave shakes as the wall tears; no roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows every drawn stave running down the tunnel at the conveyor's pace while the head keeps the place the glide carried it to; the camera never enters the wall and the far end is never reached (`K23`); the curve's tube stays drawn under the head to the tear (`snapshots/measure.py`) | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
 | 10 · AlphaFold | Stand the chain along the function of time: unfolded zigzag to folded bundle | Near-hold while it folds; the bundle releases and drops out lower-left on the drop handoff; no glide, no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Still at the three fold states — zigzag, mid-fold, bundle; one material and one line weight; the tangle drops lower-left at the leave | [`space.md`](space.md) · Slot 10; [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10 |
 
 ## Tasks, in order
@@ -247,19 +247,21 @@ built in this round.
 
 ### T5 · Slot 9 · Aurora
 
-- **T5.1** Set. `film/devices/racks.js`: the tunnel — courses of rack staves round the axis the
-  camera flies down, a dust core hanging at its dark far end, motes filling the tunnel; geometry,
-  extent and depth band per [`space.md`](space.md) · Slot 9 ([`choices.md`](choices.md) · C56).
-  **Comes to:** the tunnel stands round the camera from the window's first frame, wiped in from
-  the vanishing point (`K12`); the camera never enters its wall and the far end is never reached
-  (`K23`); the core stays unresolved; the wall reads beside the reference's own frame
-  (`snapshots/measure.py`).
-- **T5.2** Camera. `STORYBOARD.md` · Frame 9's camera line, into the table; `film/systems/camera.js` · `STATION_AIM`: the rig's dash down the tunnel's axis onto the crash
-  and back to the stand; the glide across the tunnel and back with its head on its park; the leave
-  shaken as the wall tears, per [`camera.md`](camera.md) · Slot 9 and its *The path curve* block;
-  no roll. **Comes to:** every frame posed from its time alone (`stage0/K2`); the glide is a
-  hold's travel and the head stays on its park (`K13`); the tunnel is flung, gone before the next
-  window (`K15`, `K23`).
+- **T5.1** Set. `film/devices/racks.js`: the tunnel — courses of rack staves round the stand's
+  ray, a comet of dust at the head's lower right, motes filling the tunnel, the window before it
+  turning to vapour that climbs; geometry, extent and depth band per [`space.md`](space.md) ·
+  Slot 9 ([`choices.md`](choices.md) · C56, C62). **Comes to:** the tunnel stands round the
+  camera from its window's first frame, wiped in from its far end by each thing's own ring
+  (`K12`, `K23`); the camera never enters its wall and the far end is never reached (`K23`); the
+  comet stays at the reference's offset from the head; the wall reads beside the reference's own
+  frame (`snapshots/measure.py`).
+- **T5.2** Camera. `STORYBOARD.md` · Frame 9's camera line, into the table; `film/systems/camera.js` · `framing`: a stand's elevation (`camera.elev`, `stand elev -50°`),
+  the rig's dash dropping under the curve onto the crash and back to the low stand; the glide
+  carrying the head to the upper left with the curve kept under it; the leave shaken as the wall
+  tears, per [`camera.md`](camera.md) · Slot 9 and its *The path curve* block; no roll
+  ([`choices.md`](choices.md) · C61). **Comes to:** every frame posed from its time alone
+  (`stage0/K2`); the glide is a hold's travel and the head keeps the place it was carried to
+  (`K13`); the tunnel is flung, gone before the next window (`K15`, `K23`).
 - **T5.3** The picture. The window and the dash around it rendered at `--quality draft`, the
   stills, the seek test. **Comes to:** 1080 × 1920, 30 fps, every frame of f848–976; the hold,
   blurred and with no copy, reads *wire*; the exit is the tunnel flung off as a streaked mass,
@@ -267,14 +269,22 @@ built in this round.
 
 **Status.** Built as the tunnel ([`choices.md`](choices.md) · C56;
 [`runtime/log.md`](../runtime/log.md) · L42), on the person's direction of 2026-11-30, in place of
-v0's ring (L24). In the window f848–976 (k = f − 864): the far end opens over k−16…−12 and the
-courses wipe in from the vanishing point; the crash lands ×2.200 at f864; the conveyor runs 120 px
-a frame from k24 and 200 at k104; the tear at k104 (f968) flings the staves, gone by k112 (f976),
-the camera trembling 26.0 px; nothing of the tunnel on the next window's first frame. The wall
-reads beside the reference's own frame at f900/f924/f954 — wall 35.1–35.8, face 36.3–36.7, lit
-wires 0.041–0.043, dust 3,629–4,654 — where v0's f957 fails three of the four. Two checks:
-`snapshots/tunnel.mjs` (17 lines, `K12, K13, the tunnel · PASS`) and `snapshots/measure.py`. The
-sound is `C20`'s; the delivery price is not measured.
+v0's ring (L24), and re-stood the same day on their second and third directions (C61, C62;
+[`runtime/log.md`](../runtime/log.md) · L45): the stand lowered to `stand elev -50°` — the camera
+under the curve looking up the tunnel, the elevation the stand's, taken by a dash over its
+draw-back — the glide carrying the head to the upper left, (272, 787), and keeping it to the
+tear; the curve's tube kept drawn under the head; the entry the window before's evaporation —
+1,100 streaks of vapour off the panel's face from k−33, read through the mount's `reads` hook;
+the comet at the head's lower right. In the window f848–976 (k = f − 864): the crash lands
+×2.200 at f864; the tear stays at k104 (f968), flinging the staves, gone by k112 (f976), the
+camera trembling 26.0 px; nothing of the tunnel on the next window's first frame. The wall
+reads beside the reference's own frame at f936/f950/f962 — wall 32.1–35.1, face 38.0–39.0, lit
+wires 0.035–0.043, dots 7,045–7,152 — each inside its band, where v0's f957 fails three of the
+four. Two checks: `snapshots/tunnel.mjs` (25 lines, `K12, K13, the tunnel · PASS`) and
+`snapshots/measure.py`. The window's draft — 150 frames, f826–f975, node 9's window and the
+drop before it, not one frame of slot 10 — is read in
+[`../runtime/log.md`](../runtime/log.md) · L45. The sound is `C20`'s; the delivery price is not
+measured.
 
 ### T6 · Slot 10 · AlphaFold
 

@@ -171,12 +171,14 @@ C12 (8), C13 (9), C14 (10).
 ### Slot 9 · Aurora, 2023 · designed
 
 - **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T5.1);
-  [`choices.md`](choices.md) · C13, C56, C57; [`constraints.md`](constraints.md) · K12, K16, K23;
-  [`rationale.md`](rationale.md) · R30, R78.
+  [`choices.md`](choices.md) · C13, C56, C57, C61, C62; [`constraints.md`](constraints.md) · K12, K16, K23;
+  [`rationale.md`](rationale.md) · R30, R78, R83, R84.
 - **Station.** The slot's own set, in the family *Interior* (stage 1 · Space): a tunnel of
   rack staves round an axis the camera flies down, a dust core hanging at its dark far end.
   The tunnel stands in the station's frame, its origin on the tunnel's axis at the head's dock,
-  z toward the camera; the head parks 134 px (`STATION_AIM`) below the axis. This act's only
+  z toward the camera; the axis is the stand's ray — the station frame at the pulse + 1 — so
+  with the stand at −50° the tunnel runs up the picture and the camera under the curve looks
+  along it (C61); the head parks 134 px (`STATION_AIM`) below the axis. This act's only
   enclosed space, and the film's first interior
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9).
 - **Geometry.** Sixteen courses of 40 rack staves each — 640 instances of one box — course
@@ -187,10 +189,22 @@ C12 (8), C13 (9), C14 (10).
   wandering and broken to the rack's own seed; 8 % of the racks amber. The far end, −5,400 px
   from the dock, is a disc and a wall of the void's own colour; the core is 2,200 dust sprites
   before it at (300, 60, −3,200) in the tunnel's frame, 800 px to its edge, dense at its heart,
-  and 1,600 motes fill the tunnel.
-- **Extent on screen.** The far end's disc reads 443–458 px in radius on the film through the
-  hold — 87 % of the frame's half-width — and is never reached; the wall fills the frame's
-  perimeter, and the opening reads as the tunnel's depth.
+  and 1,600 motes fill the tunnel. The wall wipes in by each thing's own ring on the film — its
+  radius from the axis in px at its depth — so it grows from its far end outward wherever the
+  camera stands. The entry's vapour is 1,100 streaks born over the window's face from k−33 (two
+  frames before the panel's LEAVE drops its slab), rising up the window's own up at 120–190 px
+  a frame, thinning, gone by the strike; the window's place, right and up are read each instant
+  from the panel's own object through the mount's `reads` hook (C62). The comet is 1,500 fine
+  specks with a dense heart and 16 soft discs, kept at the head's lower right through the
+  flight — (96, 66) px from the head from the hold's first frame, the reference's core (97, 74)
+  from its head — flung past the lens at the tear; the dust (comet, discs, motes) stands only
+  once its own ring is inside the wipe. The curve's tube is not let go in this slot: its stub
+  keeps its full dim where every other hold lets it go over 12 frames, the ridden stretch drawn
+  under the head to the tear (C61).
+- **Extent on screen.** The far end's disc reads 438–443 px in radius on the film through the
+  hold and is never reached; the wall fills the frame's perimeter, and the opening reads as the
+  tunnel's depth; the head, at the frame's centre line as the hold opens, is carried by the
+  glide to (272, 787) — the upper left — and kept there to the tear.
 - **Depth band.** Interior: staves ride from the near perimeter down the tunnel to the far
   end; beyond the far end's dark there is no far band in this station. The HUD's three slots
   hold the screen band above the tunnel (stage 1 · The depth bands).
@@ -202,16 +216,21 @@ C12 (8), C13 (9), C14 (10).
   a face; the core and the motes additive
   ([`frame.md`](../../../frame.md) · Light, The lit solid / The instanced field).
 - **Occlusion.** The head parks 134 px below the axis, inside the tunnel's mouth, clear of the
-  staves' faces; the camera holds on the axis and never enters the wall (K23). The reference's
-  own head readings are the ledger's ([`evidence.md`](evidence.md) · Slot 9).
-- **Entrance · exit.** The far end opens from nothing over k−16…−12 and the courses wipe in
-  from the vanishing point as the camera dives; at the tear the staves are flung outward and
-  the conveyor carries the mass past the lens, the tunnel gone before the next window
+  staves' faces; the camera stands on the stand's ray under the curve and never enters the wall
+  (K23). The curve's tube stays drawn under the head through the hold — the ridden stretch is
+  the slot's depth (C61). The reference's own head readings are the ledger's
+  ([`evidence.md`](evidence.md) · Slot 9).
+- **Entrance · exit.** The window before evaporates upward — the vapour climbing off the
+  panel's face from k−33, the camera going in after it — and the far end opens from nothing
+  over k−16…−12, the courses wiping in by each thing's own ring from the tunnel's far end
+  outward as the camera dives; at the tear the staves are flung outward and the conveyor
+  carries the mass past the lens, the tunnel gone before the next window
   ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9, joins).
 - **Rhymes.** Dome against tunnel: slot 6's shell seen from outside and above, this tunnel
   from inside (stage 1 · Set rhymes) — the film moving in.
-- **What it affords.** A dolly axis with depth on every side: the dash can fly the axis because
-  the tunnel lies along the rig's dolly line; the flight can be the wall's own streaming — the
+- **What it affords.** A dolly axis with depth on every side: the tunnel lies along the stand's
+  ray, so the stand's elevation aims it up the picture — the depth the climb reads through —
+  and the dash flies it from under the curve; the flight can be the wall's own streaming — the
   conveyor — while the camera holds; the wall's radius is the room a drift across the frame can
   cross and return from. The geometry does not decide the move — that is
   [`camera.md`](camera.md).

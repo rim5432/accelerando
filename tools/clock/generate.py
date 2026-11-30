@@ -145,6 +145,11 @@ def parse_camera(line: str) -> dict:
     # framing that clears the HUD band (K17); a static offset, not a move.
     if m := re.search(r"aim\s+x\s*([−+-]?\d+(?:\.\d+)?)\s*,?\s*y\s*([−+-]?\d+(?:\.\d+)?)", line):
         camera["aim"] = {"x": number(m[1]), "y": number(m[2])}
+    # The stand's own elevation in degrees from the station's plane, where a slot stands under its
+    # station and looks up along it (stage4/C61): the dash takes it over its draw-back, and the recoil,
+    # the hold and the station's frame stand on it. A stance, not a move.
+    if m := re.search(r"\bstand elev\s*([−+-]?\d+(?:\.\d+)?)\s*°", line):
+        camera["elev"] = number(m[1])
 
     # A slot's own path (stage3/C22): where the device's centre stands from the station's point, and the
     # camera's key poses in the device's frame, in px of the board — its place, the point it looks at on

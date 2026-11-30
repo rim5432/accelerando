@@ -154,6 +154,9 @@ export function makeCameraSystem(THREE) {
     const cam = node.camera ?? {};
     const aim = cam.aim ?? { x: 0, y: 0 };
     const zoom = cam.close ?? cam.push;
+    // A slot may name its stand's elevation (table `camera.elev`): one that stands under its station
+    // and looks up along it (stage4/C61).
+    const elev = cam.elev ?? STATION_ELEV_DEG;
     if (zoom) {
       // The aim's offset keeps the head at one place on the film whatever the magnification, so a
       // device's centre, which is magnified with it, is brought to CLOSE_AT through the head.
@@ -162,12 +165,13 @@ export function makeCameraSystem(THREE) {
         zoom,
         x: focus?.[0] ?? aim.x,
         y: focus ? focus[1] * zoom + CLOSE_AT - FILM.height / 2 : STATION_AIM + aim.y,
+        elev,
       };
     }
     const next = NODES.find((n) => n.slot === node.slot + 1);
     return next?.camera?.burst
-      ? { zoom: TIGHT, x: 0, y: 0 }
-      : { zoom: 1, x: aim.x, y: STATION_AIM + aim.y };
+      ? { zoom: TIGHT, x: 0, y: 0, elev }
+      : { zoom: 1, x: aim.x, y: STATION_AIM + aim.y, elev };
   }
 
   // The slot's own beat path: each beat an endpoint pose the rig interpolates to, zoom and offsets
@@ -190,7 +194,7 @@ export function makeCameraSystem(THREE) {
       aimX: 0,
       aimY: 0,
       rollDeg: 0,
-      elevDeg: STATION_ELEV_DEG,
+      elevDeg: framing(node).elev,
       headX: 0,
       headY: 0,
     };
@@ -275,7 +279,13 @@ export function makeCameraSystem(THREE) {
     // its pose is the crossing's, and its magnification is that pose's own.
     if (cam.arrive && since < 0) {
       const { position, target } = crossing(node, t);
-      return { kind: "arrive", zoom: DISTANCE / position.distanceTo(target), x: 0, y: 0 };
+      return {
+        kind: "arrive",
+        zoom: DISTANCE / position.distanceTo(target),
+        x: 0,
+        y: 0,
+        elevDeg: framing(node).elev,
+      };
     }
     // An explicit beat that covers the arrive window pins its own framing; it overrides the dash
     // law so the camera does not ride wide against the device's own contraction.
@@ -318,6 +328,11 @@ export function makeCameraSystem(THREE) {
       // The head bolts to LEAD ahead of the frame; the camera, up to speed, draws back to LOOK, looking
       // past the head to what it nears, before it swings on past it.
       const lead = LEAD - (LEAD - LOOK) * within((p - LEAD_FOR) / (DIVE_FROM - LEAD_FOR));
+      // Where a slot or the window before it names a stand's elevation, the dash takes the next one over
+      // its draw-back: it leaves exactly where the window before came to rest, and its dive runs in on the
+      // ray this stand looks along (stage4/C61). Every other dash keeps the station's own.
+      const fromElev = from.elevDeg ?? from.elev ?? STATION_ELEV_DEG;
+      const named = cam.elev !== undefined || before.camera?.elev !== undefined;
       return {
         kind: "dash",
         // A dolly's even steps are ratios, so both legs are even in the logarithm of the magnification:
@@ -329,6 +344,10 @@ export function makeCameraSystem(THREE) {
             : wide * (Z_CRASH / wide) ** (dive * dive),
         x: (from.x + (-lead - from.x) * within(p / LEAD_FOR)) * (1 - past) + SWEEP * past,
         y: from.y + (LOW - from.y) * within(p / 0.3) + (CRASH_AIM - LOW) * within((p - 0.5) / 0.5),
+        elevDeg: named
+          ? fromElev +
+            (framing(node).elev - fromElev) * within((p - PULL_FROM) / (DIVE_FROM - PULL_FROM))
+          : STATION_ELEV_DEG,
       };
     }
     return holdAt(node, t);
@@ -370,6 +389,7 @@ export function makeCameraSystem(THREE) {
     const aimY = cam.aim?.y ?? 0;
     const hold = {
       kind: "hold",
+      elevDeg: stand.elev,
       zoom:
         (Z_CRASH + (1 - Z_CRASH) * drawn) *
         (1 + (stand.zoom - 1) * pushed) *
@@ -564,7 +584,7 @@ export function makeCameraSystem(THREE) {
       drop = 0,
       boom = 0,
       rollDeg = 0,
-      elevDeg = STATION_ELEV_DEG,
+      elevDeg,
       shake = 0,
     } = moveAt(t, journey);
     const { across, along } = axesAt(journey, rollDeg);
@@ -582,7 +602,7 @@ export function makeCameraSystem(THREE) {
     // The beat's elevation above the board's plane: the ray's angle off the station's x-z tabletop,
     // opening the descent from the overhead hold to the grazing macro. The ray rotates on the
     // station's own arc, so its length (the dolly distance) holds whatever the obliquity opens.
-    const theta = (elevDeg * Math.PI) / 180;
+    const theta = ((elevDeg ?? framing(node).elev) * Math.PI) / 180;
     const view = across
       .clone()
       .multiplyScalar(-DISTANCE * Math.sin(AZIMUTH) * Math.cos(theta))

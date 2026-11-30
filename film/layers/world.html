@@ -120,7 +120,7 @@
           ["s18", makeEquationFlow],
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
-          const { object, park, play, sharp, flat, soft, speed, knock, follow } = make(
+          const { object, park, play, sharp, flat, soft, speed, knock, follow, reads } = make(
             THREE,
             materials,
           );
@@ -161,8 +161,14 @@
             follow,
             // A device that travels under a still camera names its slide in station px a frame.
             speed,
+            // The node whose device this one reads, where it names one.
+            reads,
           };
         });
+        // A device that rises from the window before it reads that window where it stands (stage4/A35).
+        for (const device of devices)
+          device.read =
+            device.reads && devices.find((other) => other.node.id === device.reads)?.object;
 
         // The head: a capsule along the beam, its glow the beam layer's, drawn where the head projects.
         // Its light lengthens it — at a boom it is a streak (stage2/C43).
@@ -253,7 +259,13 @@
             const { s, progress } = journeyAt(t);
             const since = changeAt(nodeAtFrame(frame), t).since;
             const off = Math.min(1, Math.max(0, (progress - 0.18) / 0.12));
-            curveTube.setWindow(s, false, off * Math.max(0, 1 - Math.max(0, since) / 12));
+            // Slot 9's tunnel is the one hold where the curve itself is the depth: the ridden stretch stays
+            // drawn under the head to the tear, instead of letting go of the stub (stage4/A37).
+            curveTube.setWindow(
+              s,
+              false,
+              nodeAtFrame(frame).id === "s09" ? 1 : off * Math.max(0, 1 - Math.max(0, since) / 12),
+            );
           }
           head.position.copy(rig.headAt(t));
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
@@ -267,7 +279,18 @@
           // dock), so tipping it about the dock would throw the plate across the frame instead of rocking
           // it: those devices tip about the point they name, and the dock swings instead (stage3, slot 5).
           const ride = rig.headRideAt(t);
-          for (const { node, object, play, rest, facing, up, flat, focus, knock } of devices) {
+          for (const {
+            node,
+            object,
+            play,
+            rest,
+            facing,
+            up,
+            flat,
+            focus,
+            knock,
+            read,
+          } of devices) {
             // A slot's device stands only inside its own window. The act's earlier devices (s02–s10)
             // carry their own entrances and exits inside `play`; the mount batch's rows are gated here
             // instead, so a slot cannot inherit its neighbour's world — before this gate, the s15 island
@@ -282,7 +305,7 @@
             // A device that places things by the camera's own place — a streak passing close to the
             // lens — asks for it: the camera in the device's frame, in px (stage4/C54).
             const eye = (out) => object.worldToLocal(out.copy(camera.position)).divideScalar(PIXEL);
-            play(since, ride, rig.travelAt(t), eye);
+            play(since, ride, rig.travelAt(t), eye, read);
             // A device whose own entrance precedes the clock's arrival pulse carries its knock with it:
             // it declares the lead and the span, so the pulse rides its entrance and is spent by its
             // settle (stage3, slot 5: the plate cuts in at f411, the clock pulses at f416).
