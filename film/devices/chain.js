@@ -5,10 +5,11 @@
 import { PIXEL } from "/film/systems/camera.js";
 import { FILM, NODES } from "/film/timing.js";
 import { PALETTE } from "/film/systems/tokens.js";
+import { S10_TRACE } from "/film/devices/chain-trace.js";
 
 const N = 840; // rings along the chain — ~20 rings a loop, so the fold reads as curved tube, not chords
-const SIDES = 12; // vertices to a ring of the tube
-const RADIUS = 10; // screen px at 1080P: the tube's radius (20 px diameter, the original's ≈20.3)
+const SIDES = 24; // vertices to a ring of the tube
+const RADIUS = 14; // px at 1080P: the tube's radius; the reference's strands measure 16 px across at 480, i.e. 34 px here
 
 // The node's own window, frames since the arrival pulse: f0 − arrive … f1 − arrive. The mount
 // skips a device whose outer object is hidden before `play` runs, and a seek jumps straight to the
@@ -19,13 +20,13 @@ const WINDOW_IN = NODE.f0 - NODE.change.arrive;
 const WINDOW_OUT = NODE.f1 - NODE.change.arrive;
 
 // Fold anchors in local frames k = f − 976 (the window's own clock). The zigzag stands on k0; the
-// arrival pulse is k16; the fold runs through nearly the whole window and reads as a bundle at k112,
-// the way the original's chain folds by itself from 31.0 s to its release, not in the first third;
-// the hold lasts to the leave; the leave opens with 18 frames (0.6 s) left to the window's end,
-// gone at f1120 rather than before it.
+// arrival pulse is k16; the fold is quick — the reference goes from the standing S to the bundle
+// inside a second, around k43 — and the bundle then holds for three quarters of the window; the
+// leave opens 15 frames (half a second, the reference's own beat) before the window's end and runs
+// out exactly at f1120, so the frame is empty by the time the next node draws.
 const K_ARRIVE = 16;
-const K_BUNDLE = 112;
-const K_LEAVE_FOR = 18;
+const K_BUNDLE = 50;
+const K_LEAVE_FOR = 15;
 // k = since + K_ARRIVE, so the window's last frame is k = WINDOW_OUT + K_ARRIVE; the leave opens
 // K_LEAVE_FOR frames before it and finishes at the window's end, not earlier.
 const K_LEAVE = WINDOW_OUT + K_ARRIVE - K_LEAVE_FOR;
@@ -57,20 +58,17 @@ function avgPass(pts, iters) {
   return out;
 }
 
-// Seeded layout: the jitter and weave are a closed form of the seed, never a clock read.
-let seed = 2024;
-const lcg = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
 // The unfolded strand: one continuous serpentine top to lower-left, a single tube the eye follows
-// end to end, crossing the mid band wide. Runs alternate sides on a smooth S; the rounded corners
-// connect the runs so no strip reads detached.
+// end to end, crossing the wide band. Read off the reference's standing frames (30.2 s): the top
+// run is the longest, the hook at the right falls close under it, then three shorter runs tighten
+// toward the lower edge, and the two ends (amber first, pale last) sit at the left and lower right.
 const A_CTRL = [
-  [360, 600, 10],
-  [-360, 380, -10],
-  [360, 160, 10],
-  [-360, -60, -10],
-  [330, -300, 10],
-  [-330, -620, -10],
+  [-330, 600, -14],
+  [380, 350, 12],
+  [-350, 40, -10],
+  [425, -170, 14],
+  [-330, -400, -12],
+  [330, -730, 10],
 ];
 
 // Catmull-Rom through the controls, resampled to n rings by arc length: rounded corners, one line.
@@ -129,15 +127,15 @@ function resample(ctrl, n) {
   return out;
 }
 
-// Lengthwise ramp: the body is blue (`water`) lightening to cyan (`sky`) toward one end; the two
-// free ends carry the warm and green tips (`amber`, `leaf`) the original shows. Stops are fractions
-// of the strand's length, top end → lower-left end. Hex strings here; the THREE.Colours are built
-// inside the factory, where THREE is in scope.
+// Lengthwise ramp: the body is a deep cobalt (`water` held dark), its lit top edge the only bright
+// blue the strand shows; the two free ends carry the warm and green tips (`amber`, `leaf`). Stops are
+// fractions of the strand's length, top end → lower-left end. Hex strings here; the THREE.Colours are
+// built inside the factory, where THREE is in scope.
 const RAMP = [
   [0, PALETTE.amber],
-  [0.012, "#6E9BC4"], // the amber end is a tip, not a ribbon: 1.2 % of the strand, as the original
-  [0.86, "#6E9BC4"],
-  [0.975, "#7398B7"], // water tinted 35 % toward sky; never a pale strand
+  [0.012, "#3B5A9B"], // the amber end is a tip, not a ribbon: 1.2 % of the strand, as the original
+  [0.86, "#3B5A9B"],
+  [0.975, "#4A6DA8"], // water lifted a little toward sky at the pale end; never a pale strand
   [0.99, PALETTE.leaf],
   [1, PALETTE.leaf],
 ];
@@ -148,78 +146,71 @@ const RAMP = [
 // footprint instead of swapping ends through the centre.
 function buildAnchors() {
   const zig = resample(A_CTRL, N);
-  const A = zig.map((p) => [
-    p[0] + (lcg() - 0.5) * 24,
-    p[1] + (lcg() - 0.5) * 24,
-    p[2] + (lcg() - 0.5) * 40,
-  ]);
-
-  // The folded bundle: an irregular crumple of overlapping curls, not a corrugated sheet. Seeded
-  // loop centers scatter through the box; each loop winds a different-radius curl, so the strand
-  // crosses its own loops at many angles. The last few loops are tight short curls in the lower
-  // third. A moving-average pass rounds the control polygon before the Catmull resample so the
-  // tube axis carries no sharp chord-to-chord corner. Both free ends trail off the lower left.
-  const BW = 300; // local px: box half-width
-  const BH = 340; // local px: box half-height
-  const BZ = 60; // local px: box depth
-  const TW = 0.555 * FILM.width; // target bundle width: the tube's own 22 px makes the measured bbox 66 %W, the reference's 65.8
-  const TH = 0.52 * FILM.height; // target bundle height, station px
-  const LOOPS = 42;
-  const PER = 12; // control points per loop
-  const raw = [];
-  let prev = null;
-  for (let l = 0; l < LOOPS; l++) {
-    const lower = l >= LOOPS - 6; // tight curls in the lower third
-    const broad = lcg() < 0.16; // a few wide loops against the tight ones
-    const cx = (lcg() * 2 - 1) * BW * 0.9;
-    const cy = lower ? -BH * 0.45 - lcg() * BH * 0.4 : (lcg() * 2 - 1) * BH * 0.85;
-    const base = lower ? 0.22 + 0.3 * lcg() : broad ? 0.9 + 0.25 * lcg() : 0.25 + 0.55 * lcg();
-    // One tweak over pass 5: shrink every loop to 0.52–0.74 of its pass-5 radius; the centre
-    // spread stays wide so the curls still fill the box, and the tighter radius is what lifts the
-    // crossings toward the original's lace without thickening the strand.
-    const shrink = 0.52 + 0.22 * lcg();
-    const r = base * 95 * shrink;
-    const turns = 0.75 + lcg() * 0.55;
-    const startA = prev === null ? lcg() * Math.PI * 2 : Math.atan2(prev.y - cy, prev.x - cx);
-    for (let j = 0; j < PER; j++) {
-      const u = PER === 1 ? 0 : j / (PER - 1);
-      const a = startA + u * turns * Math.PI * 2;
-      const rr = r * (0.8 + 0.4 * lcg());
-      raw.push([
-        cx + rr * Math.cos(a) + (lcg() - 0.5) * 12,
-        cy + rr * Math.sin(a) + (lcg() - 0.5) * 12,
-        (lcg() - 0.5) * BZ * 2,
-      ]);
-    }
-    prev = {
-      x: cx + r * Math.cos(startA + turns * Math.PI * 2),
-      y: cy + r * Math.sin(startA + turns * Math.PI * 2),
-    };
+  // The standing S is the reference's own size, not the generator's: at 30.2 s its zigzag measures
+  // 400 x 665 of that 480 x 852 picture — 83 %W by 78 %H — and sits on the frame's centre line.
+  // No per-ring scatter: the strand is a tube lying in the picture plane, so a scatter in z is a
+  // tilt of every ring and reads as a caterpillar outline. Three corner passes round the spline.
+  const aCx = 37;
+  const aCy = -65;
+  const aSx = 1.16;
+  const aSy = 1.13;
+  const A = avgPass(
+    // Flat: the zigzag is a 2D drawing, and a z on its controls tilts each ring into a visible wave.
+    zig.map((p) => [aCx + (p[0] - aCx) * aSx, aCy + (p[1] - aCy) * aSy, 0]),
+    3,
+  );
+  // The reference's S is a freehand stroke, not a polyline: its five runs carry a small, steady
+  // wander, about 3 px at 480 with a 90 px beat and a 1.4 px one at 35 px. Two fixed sines normal to
+  // each point's tangent keep it deterministic frame to frame.
+  for (let i = 0; i < A.length; i++) {
+    const p0 = A[Math.max(0, i - 1)];
+    const p1 = A[Math.min(A.length - 1, i + 1)];
+    const tx = p1[0] - p0[0];
+    const ty = p1[1] - p0[1];
+    const tl = Math.hypot(tx, ty) || 1;
+    const wx = -ty / tl;
+    const wy = tx / tl;
+    const s = i / (A.length - 1);
+    const off =
+      (Math.sin(s * 5 * Math.PI * 2) * 6 + Math.sin(s * 13 * Math.PI * 2) * 2.4) *
+      (FILM.width / 480) *
+      PIXEL;
+    A[i][0] += wx * off;
+    A[i][1] += wy * off;
   }
-  const resampled = avgPass(resample(avgPass(raw, 5), N), 12);
-  // Normalise the projected curve onto the target box: one scale + translate per axis restores the
-  // footprint after corner removal, without changing the loop count or the crossing count.
+
+  // The bundle is the reference's own tangle, not a procedural approximation: the centreline was
+  // traced off the reference frame at 32.50 s (film/devices/chain-trace.js — threshold, thin,
+  // one depth-first walk of the skeleton) and is mapped here from that picture's pixels into the
+  // station's frame. Its silhouette, its crossing count and its two tips are the original's; the
+  // tube's own radius and shading are the film's. The z weave is shallow: the pile is a plate of
+  // tubes seen from the front, not a ball.
+  const refW = 480;
+  const refH = 852;
+  const TH = 0.525 * FILM.height; // target bundle height: the reference's tangle is 447 of 852, 23 px under the centre
+  const LIFT = -0.028 * FILM.height; // px from the park: the reference's bundle sits just under the frame's centre
+  const zoom = FILM.width / refW;
+  const mapped = S10_TRACE.map(([x, y]) => [(x - refW / 2) * zoom, (refH / 2 - y) * zoom, 0]);
   let x0 = Infinity;
   let x1 = -Infinity;
   let y0 = Infinity;
   let y1 = -Infinity;
-  for (const p of resampled) {
+  for (const p of mapped) {
     x0 = Math.min(x0, p[0]);
     x1 = Math.max(x1, p[0]);
     y0 = Math.min(y0, p[1]);
     y1 = Math.max(y1, p[1]);
   }
-  const nsx = TW / (x1 - x0);
-  const nsy = TH / (y1 - y0);
+  const nsx = TH / (y1 - y0);
+  const nsy = nsx; // one uniform zoom
+  const nsxw = nsx * 1.08; // +8 % across: the traced skeleton runs a shade narrower than the tube's outer edge
   const ncx = (x0 + x1) / 2;
   const ncy = (y0 + y1) / 2;
-  const smooth = resampled.map((p) => [(p[0] - ncx) * nsx, (p[1] - ncy) * nsy, p[2]]);
-  const C = smooth.map((p, i) => {
-    const endF = Math.max(within((16 - i) / 16), within((16 - (N - 1 - i)) / 16));
-    // The amber/leaf ends tuck into the pile near the bundle's lower edge: the anchor sits inside
-    // the normalized box, so the tips read as the strand's last bit, not a trailing ribbon.
-    return [p[0] + (-160 - p[0]) * endF, p[1] + (-280 - p[1]) * endF, p[2] + (-10 - p[2]) * endF];
-  });
+  const ctrl = mapped.map((p) => [(p[0] - ncx) * nsxw, (p[1] - ncy) * nsy + LIFT, p[2]]);
+  // The traced skeleton is a staircase: its corners are pixel steps, far tighter than the
+  // reference's loops, and a thick tube would read them as elbows. Cut the corners on the control
+  // polygon first (its spacing is about 9 px of the reference picture), then spline and ease.
+  const C = avgPass(resample(ctrl, N), 3);
 
   return { A, C };
 }
@@ -236,9 +227,8 @@ export function makeChain(THREE) {
   const body = new THREE.Group();
   object.add(body);
 
-  // One tube mesh: a ring strip round the centreline. The vertex shader pulls every ring out to
-  // `radius` px round its centre on screen (the film's curve-tube model), wherever the camera stands;
-  // the fragment shades the lit solid's key/fill law over the lengthwise ramp.
+  // One tube mesh: a ring strip round the centreline, laid out on the CPU at RADIUS px and projected
+  // as it stands; the fragment shades the lit solid's key/fill law over the lengthwise ramp.
   const geo = new THREE.BufferGeometry();
   const count = N * SIDES;
   const position = new Float32Array(count * 3);
@@ -264,23 +254,18 @@ export function makeChain(THREE) {
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     uniforms: {
-      radius: { value: RADIUS },
-      frame: { value: [FILM.width, FILM.height] },
       opacity: { value: 1 },
     },
     vertexShader: `
       attribute vec3 centre;
       attribute vec3 shade;
-      uniform float radius;
-      uniform vec2 frame;
       varying vec3 vNormal;
       varying vec3 vShade;
       void main() {
-        vec4 c = projectionMatrix * modelViewMatrix * vec4(centre, 1.0);
-        vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        vec2 toPx = 0.5 * frame;
-        vec2 dir = normalize((p.xy / p.w - c.xy / c.w) * toPx);
-        c.xy += dir * radius / toPx * c.w;
+        // The ring's vertices already sit on a 3D circle square to the centreline — radius laid out on
+        // the CPU — so the shader only has to project it. (Drawing the ring as a screen-space disc
+        // instead folded the strip over on every bend and read as a row of knuckles down the strand.)
+        vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         vNormal = normalMatrix * normal;
         vShade = shade;
         gl_Position = c;
@@ -290,13 +275,23 @@ export function makeChain(THREE) {
       varying vec3 vNormal;
       varying vec3 vShade;
       // The lit solid's law (systems/materials.js): key from above-left, a third of it from the
-      // right, no rim, no specular gloss.
+      // right, no rim, no specular gloss. The chain is a deep cobalt tube, so its ambient floor
+      // sits low and the key carries further, the way the reference's tube goes near-black on the
+      // underside and bright pale blue along its lit top edge.
       const vec3 KEY = vec3(-0.447, 0.744, 0.496);
       const vec3 FILL = vec3(0.937, 0.141, 0.328);
       void main() {
         vec3 n = normalize(vNormal);
-        float tone = 0.85 + 0.5 * max(dot(n, KEY), 0.0) + max(dot(n, FILL), 0.0) / 3.0;
-        gl_FragColor = vec4(vShade * tone, opacity);
+        // The reference's tube spans a wide range — p10 is near-black, p97 a pale blue — so the key
+        // carries further than the general law's solid: still a plain lambert term, no gloss added.
+        float key = max(dot(n, KEY), 0.0);
+        float tone = 0.72 + 2.8 * key + 2.0 * pow(key, 5.0);
+        // The reference's tube carries a pale blue edge along its whole lit side — an edge light, not a
+        // gloss hotspot: it follows the top of every ring and never blooms, so it is mixed in flat.
+        vec3 edge = vec3(0.62, 0.74, 0.93);
+        float hi = 0.85 * pow(min(key / 0.78, 1.0), 3.0);
+        vec3 lit = mix(vShade * tone, edge, hi);
+        gl_FragColor = vec4(lit, opacity);
         #include <colorspace_fragment>
       }`,
   });
@@ -304,13 +299,25 @@ export function makeChain(THREE) {
   mesh.frustumCulled = false;
   body.add(mesh);
 
+  // The exit's wake. The reference does not dissolve the bundle: it draws it out into a streak, and a
+  // streak is the thing plus its own recent past. So two ghosts of the same tube stand a couple of
+  // instants behind the mass — narrower and dimmer than it — and ride the outer object, where the
+  // window gate cannot cut them.
+  const wake = [3].map((lag, i) => {
+    const wakeMat = mat.clone();
+    wakeMat.uniforms.opacity = { value: 0 };
+    const ghost = new THREE.Mesh(geo, wakeMat);
+    ghost.frustumCulled = false;
+    ghost.visible = false;
+    object.add(ghost);
+    return { lag, mesh: ghost, mat: wakeMat, alpha: [0.22, 0.16][i] };
+  });
+
   // Current chain centres in station px, reused every frame.
   const P = Array.from({ length: N }, () => V(0, 0, 0));
   const T = Array.from({ length: N }, () => V(0, 0, 0));
   const Nrm = Array.from({ length: N }, () => V(0, 0, 0));
   const Bin = Array.from({ length: N }, () => V(0, 0, 0));
-  const refY = V(0, 1, 0);
-  const refX = V(1, 0, 0);
   const col = new THREE.Color();
   const rampColors = RAMP.map(([t, hex]) => [t, new THREE.Color(hex)]);
   const rampAt = (t, out) => {
@@ -337,15 +344,32 @@ export function makeChain(THREE) {
   }
 
   // The chain's centres at frame k, in local station px. One continuous contraction A→C; the
-  // mid-fold is a point along the same blend, not a second anchor. Exposed for measurement.
+  // mid-fold is a point along the same blend, not a second anchor. The collapse runs down the strand
+  // rather than happening everywhere at once: the reference's S folds from its top end, and a uniform
+  // blend reads as a dissolve — the whole S is half-tangled at once instead of curling in. Exposed for
+  // measurement.
+  const FOLD_AFTER = 14; // frames the S stands once the crash has cleared, before the collapse
+  const FOLD_STAGGER = 10; // frames between the top ring reaching C and the last one
+  const FOLD_START = K_ARRIVE + FOLD_AFTER;
+  const FOLD_SPAN = K_BUNDLE - FOLD_START - FOLD_STAGGER;
   function pointsAt(k) {
-    const g = within(between(k, K_ARRIVE, K_BUNDLE));
     for (let i = 0; i < N; i++) {
+      const g = within(
+        between(
+          k,
+          FOLD_START + (i / (N - 1)) * FOLD_STAGGER,
+          FOLD_START + FOLD_SPAN + (i / (N - 1)) * FOLD_STAGGER,
+        ),
+      );
       P[i].set(
         A[i][0] + (C[i][0] - A[i][0]) * g,
         A[i][1] + (C[i][1] - A[i][1]) * g,
         A[i][2] + (C[i][2] - A[i][2]) * g,
       );
+      // A hair of depth along the strand's order: every self-crossing of the bundle is otherwise
+      // coplanar, and two coplanar surfaces fight for the pixel, which is what the little hard flaps
+      // at the overlaps were. 24 px over the whole strand is invisible in a perspective camera.
+      P[i].z += (i / (N - 1)) * 24;
     }
     return P;
   }
@@ -354,10 +378,36 @@ export function makeChain(THREE) {
     const pos = geo.attributes.position.array;
     const cen = geo.attributes.centre.array;
     const nrm = geo.attributes.normal.array;
+    // The ring widths, from the centreline's local radius of turn: on a 5 px hairpin the tube comes
+    // out thinner, which is what keeps the strip from folding over itself there. The raw series is
+    // noisy — a ring's circumradius jumps from point to point — and a jump in width is a sawtooth
+    // along the tube's edge, so the series is run through two smoothing passes before it is used.
+    let ww = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const a = P[Math.max(0, i - 1)];
+      const b = P[i];
+      const c = P[Math.min(N - 1, i + 1)];
+      const la = Math.hypot(a.x - b.x, a.y - b.y);
+      const lc = Math.hypot(c.x - b.x, c.y - b.y);
+      const lb = Math.hypot(c.x - a.x, c.y - a.y);
+      const area2 = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+      const rc = area2 > 1e-3 ? (la * lc * lb) / (2 * area2) : 1e9;
+      ww[i] = Math.max(0.88, Math.min(1, rc / (RADIUS * 1.6)));
+    }
+    for (let pass = 0; pass < 2; pass++) {
+      const next = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        const l = ww[Math.max(0, i - 1)];
+        const r = ww[Math.min(N - 1, i + 1)];
+        next[i] = 0.25 * l + 0.5 * ww[i] + 0.25 * r;
+      }
+      ww = next;
+    }
     for (let i = 0; i < N; i++) {
       const cx = px(P[i].x);
       const cy = px(P[i].y);
       const cz = px(P[i].z);
+      const w = ww[i];
       for (let j = 0; j < SIDES; j++) {
         const o = i * SIDES + j;
         const th = (j / SIDES) * Math.PI * 2;
@@ -365,9 +415,9 @@ export function makeChain(THREE) {
           .clone()
           .multiplyScalar(Math.cos(th))
           .addScaledVector(Bin[i], Math.sin(th));
-        pos[o * 3] = cx + off.x * PIXEL;
-        pos[o * 3 + 1] = cy + off.y * PIXEL;
-        pos[o * 3 + 2] = cz + off.z * PIXEL;
+        pos[o * 3] = cx + off.x * PIXEL * RADIUS * w;
+        pos[o * 3 + 1] = cy + off.y * PIXEL * RADIUS * w;
+        pos[o * 3 + 2] = cz + off.z * PIXEL * RADIUS * w;
         cen[o * 3] = cx;
         cen[o * 3 + 1] = cy;
         cen[o * 3 + 2] = cz;
@@ -392,14 +442,16 @@ export function makeChain(THREE) {
     const k = Math.round(since + K_ARRIVE);
     pointsAt(k);
 
-    // Tangents and stable ring frames along the chain.
+    // The strand is a tube lying in the picture plane: its ring is the tangent's perpendicular in
+    // x/y plus the plate's own z. Frames therefore never twist — a 3D frame carried down a traced
+    // path flips at the hairpins and shows as facets and fins — and the shading of every ring is the
+    // lit cylinder's law, which is what the reference's tube is.
     for (let i = 0; i < N; i++) {
       const p0 = P[Math.max(0, i - 1)];
       const p1 = P[Math.min(N - 1, i + 1)];
       T[i].subVectors(p1, p0).normalize();
-      const ref = Math.abs(T[i].y) > 0.95 ? refX : refY;
-      Nrm[i].crossVectors(T[i], ref).normalize();
-      Bin[i].crossVectors(T[i], Nrm[i]);
+      Nrm[i].set(-T[i].y, T[i].x, 0).normalize();
+      Bin[i].set(0, 0, 1);
     }
 
     fillTube();
@@ -408,19 +460,50 @@ export function makeChain(THREE) {
     const turn = between(k, K_BUNDLE, K_HOLD_END) * 0.12;
     body.rotation.y = turn;
 
-    // The leave: the bundle releases and drops out lower-left, stretching into a smear, then dark.
-    const leave = within(between(k, K_LEAVE, K_LEAVE + K_LEAVE_FOR));
-    body.position.set(px(-260 * leave), px(-1150 * leave), 0);
+    // The leave is not a dissolve. In the reference the bundle never dims: it lets go, is drawn out
+    // into a long vertical trail as it rushes the lens, and leaves the frame by geometry — its own
+    // last beat (33.8 s) is a smear that fills the lower left, and a tenth of a second later the
+    // frame is empty. So the mass lengthens down the frame and falls out of it; opacity stays 1
+    // throughout, and the strand's own stretch is the tail it leaves behind.
+    const lv = within(between(k, K_LEAVE, K_LEAVE + K_LEAVE_FOR));
+    const pose = (v) => ({
+      x: px(-260 * v * v),
+      y: px(-4200 * v * v),
+      sx: 1 + 0.9 * v,
+      sy: 1 + 3.6 * v,
+    });
+    const now = pose(lv);
+    body.position.set(now.x, now.y, 0);
     // Through the dash the strand rides in with its head off its park, instead of waiting at the
     // off-frame station; ride is zero from the pulse on. The probe passes a number here, so only a
     // real vector rides.
     if (ride && typeof ride.clone === "function") {
       body.position.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()));
     }
-    body.scale.set(1, 1 + 1.8 * leave, 1);
-    const opacity = 1 - leave;
-    mat.uniforms.opacity.value = opacity;
-    mesh.visible = opacity > 0.02;
+    body.scale.set(now.sx, now.sy, 1);
+    mat.uniforms.opacity.value = 1;
+    mesh.visible = lv < 1;
+
+    // The wake, readable only once the mass is moving fast enough to leave one.
+    const wakeOn = within((lv - 0.12) / 0.25);
+    for (const t of wake) {
+      const back = within(lv - t.lag / K_LEAVE_FOR);
+      const was = pose(back);
+      t.mesh.position.set(was.x, was.y, 0);
+      t.mesh.scale.set(was.sx * 0.55, was.sy, 1);
+      t.mesh.rotation.y = turn;
+      t.mat.uniforms.opacity.value = t.alpha * wakeOn;
+      t.mesh.visible = wakeOn > 0.01;
+    }
+  }
+
+  // The leave's slide in station px a frame, named for the shutter (stage4/C39): the fall runs
+  // 1500 px at speed, so the world's slide is under the smear threshold and the device's own is not —
+  // without this the exit is a clean silhouette sliding down, not the reference's streaked mass.
+  function speed(since) {
+    const k = since + K_ARRIVE;
+    const lv = within(between(k, K_LEAVE, K_LEAVE + K_LEAVE_FOR));
+    return 900 * lv;
   }
 
   // Park hidden before the first seek, mirroring the other self-gated devices.
@@ -428,5 +511,5 @@ export function makeChain(THREE) {
 
   // The park: the bundle's centre, the station's origin.
   const park = V(0, 0, 0);
-  return { object, park, play, pointsAt, geometry: { N, SIDES, RADIUS } };
+  return { object, park, play, pointsAt, speed, geometry: { N, SIDES, RADIUS } };
 }
