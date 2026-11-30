@@ -15,6 +15,7 @@ assets/audio/temp/*.wav
 
 # Local scratch (nothing here is evidence; README · Where things are)
 work/
+_scratch/
 
 # Python caches (project tools/)
 __pycache__/
