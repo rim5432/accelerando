@@ -32,6 +32,8 @@ A record this stage writes — a page, a ledger row, a log row, a still under
 [`../snapshots/`](../snapshots/), a render the log names — is what the stage was opened for and
 stays. A finding is a debt or an `E` row in the stage that owns the file, not scaffolding here.
 
+**The act's own copy.** The branch `stage/3-s3b` and its worktree `stages/stage3/films/wt1` are a copy of the film — and a period's copy, not a task's: this ledger is one `E` to one `T`, and the copy answers the act rather than one of its tasks, so it is booked where periods are booked, [`choices.md`](choices.md) · C54 and [`policy.md`](policy.md) · Period. It retires with the gate: the act itself lives on the trunk.
+
 ## The exits
 
 | E | Answers | The scaffolding, and where it was built | Exits at | Decision | Reason | State | Check |
