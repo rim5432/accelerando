@@ -16,8 +16,9 @@ const EXIT_TAIL = 3;
 
 // The instants of a frame, the last the frame itself, and how many there are. `travel` is a device's
 // own slide in px a frame when it moves faster than the world does under a still camera (stage4/C39);
-// the head's own travel in a hold is read from the rig.
-export function shutterAt(rig, t, travel = 0) {
+// the head's own travel in a hold is read from the rig. `radius` is the depth law's blur in px for the
+// frame (world.html · `dofAt`): its softness is the gather's, not a second smear on the shutter.
+export function shutterAt(rig, t, travel = 0, radius = 0) {
   const frame = frameOf(t);
   const node = nodeAtFrame(frame);
   const station = rig.curve.pointAt(paramOf(node));
@@ -29,6 +30,9 @@ export function shutterAt(rig, t, travel = 0) {
     rig.headSlideAt(t),
   );
   let samples = slide < TIERS[0] ? 1 : slide < TIERS[1] ? 4 : MOST;
+  // A blurred frame caps at the middle tier: the gather already carries the softness, and the top
+  // smear would compound it (frame.md · Motion look).
+  if (radius > 0) samples = Math.min(samples, 4);
   const beats = node?.camera?.beats;
   if (beats && beats.length) {
     const last = beats[beats.length - 1];

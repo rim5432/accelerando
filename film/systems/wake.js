@@ -27,8 +27,8 @@ const TAIL_PX = 0; // the same at its tail: the ribbon narrows to a point, it le
 const TAIL_BEND = 1.3; // the taper's shape: the tail thins faster than it runs
 const EYE = 0.45; // of the inverse depth the width answers to: 1 is a world of true thickness, 0 a picture's
 const HEAD_CORE = 0.8; // of the ribbon's length where the head's white has taken the band
-const WAKE_LIGHT = 0.12; // how much light stands once the head has struck: a cold hairline, not a match for the board's grid, rings and decision line
-const WAKE = 32; // frames the after-image takes to cool once the head stops (mirrors beam.js · WAKE)
+const WAKE_LIGHT = 0.15; // how much of the ribbon's light stands once the head has struck (the line), for the six frames it is given (C52)
+const WAKE = 6; // frames the trail takes to cool once the head stops (mirrors beam.js · WAKE)
 const RING_HOLD = 6; // frames the head-side rings hold past the tail's cool-out: the stretch cools end to end, not as one dimming pass (stage2/C131 · sys-09)
 const WIDEST = 7; // px, the ribbon's half-width at its widest: a burst's tight stand must not draw a stick
 
@@ -44,7 +44,10 @@ export function makeWake(THREE, rig, beam, camera) {
   const positions = new Float32Array(RINGS * 2 * 3);
   const colours = new Float32Array(RINGS * 2 * 3);
   const lights = new Float32Array(RINGS * 2);
-  const shades = [new THREE.Color(PALETTE.beamPink), new THREE.Color(PALETTE.core)];
+  // The streak the head lays is red and the road it leaves is pale (C53): ember at its tail, the head
+  // hot toward core, so the seam between the two is where the red has already gone out.
+  const ember = new THREE.Color(PALETTE.ember);
+  const shades = [ember.clone(), ember.clone().lerp(new THREE.Color(PALETTE.core), 0.3)];
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   geometry.setAttribute("colour", new THREE.BufferAttribute(colours, 3));
@@ -113,7 +116,7 @@ export function makeWake(THREE, rig, beam, camera) {
           vec2 c = gl_PointCoord - vec2(0.5);
           float r = dot(c, c);
           if (r > 0.25) discard;
-          gl_FragColor = vec4(vec3(0.91, 0.28, 0.25), vAlpha * (1.0 - 2.0 * r));
+          gl_FragColor = vec4(vec3(0.95, 0.86, 0.84), vAlpha * (1.0 - 2.0 * r)); // pale beads on the thread, as the reference has them (C53)
           #include <colorspace_fragment>
         }`,
       transparent: true,
@@ -174,9 +177,10 @@ export function makeWake(THREE, rig, beam, camera) {
         // The tail lets go first: the head-side rings hold a short band past it, so the stretch
         // loses its heat end to end rather than as one scalar dimming (sys-09). WAKE mirrors beam.js.
         // The tail's own light runs to true 0 with the width: no floor keeps a stub lit at the end.
+        // Its shape is a light's, not a rule's: hot under the head and out into the road (C53).
         const ringAge = Math.max(0, since + RING_HOLD * (1 - u));
         const ringFade = Math.max(0, 1 - ringAge / WAKE);
-        const glow = light * ringFade * Math.pow(u, TAIL_BEND);
+        const glow = light * ringFade * Math.min(1, 1.3 * Math.pow(u, 1.1));
         for (let side = 0; side < 2; side++) {
           const v = (k * 2 + side) * 3;
           colours[v] = tint.r;
@@ -211,7 +215,7 @@ export function makeWake(THREE, rig, beam, camera) {
       slit[v + 1] = at.y + left.y * offset;
       slit[v + 2] = at.z + left.z * offset;
       sizes[i] = pxAt(depth) * spark.size;
-      alphas[i] = 0.8 * spark.left;
+      alphas[i] = 0.3 * spark.left; // a shimmer on the thread, not beads beside it (C53)
     }
     sparks.attributes.position.needsUpdate = true;
     sparks.attributes.size.needsUpdate = true;

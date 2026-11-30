@@ -74,6 +74,7 @@ export function makeCurveTube(THREE, curve, segments = 320) {
           cut: { value: 1 },
           reveal: { value: 1 },
           dim: { value: 1 },
+          ember: { value: new THREE.Color(PALETTE.ember) },
         },
         vertexShader: `
           attribute vec3 centre;
@@ -84,6 +85,7 @@ export function makeCurveTube(THREE, curve, segments = 320) {
           uniform float cut;
           uniform float reveal;
           varying vec3 vShade;
+          varying float vPlace;
           void main() {
             vec4 c = projectionMatrix * modelViewMatrix * vec4(centre, 1.0);
             vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
@@ -91,6 +93,7 @@ export function makeCurveTube(THREE, curve, segments = 320) {
             vec2 dir = normalize((p.xy / p.w - c.xy / c.w) * toPx);
             c.xy += dir * radius / toPx * c.w;
             vShade = shade;
+            vPlace = place.x;
             // Rings past the head's clock place are moved out of the clip until the reveal opens
             // the whole tube; the place is the ring's own clock parameter, not its spline index.
             if (reveal < 0.5 && place.x > cut) {
@@ -101,9 +104,20 @@ export function makeCurveTube(THREE, curve, segments = 320) {
           }`,
         fragmentShader: `
           varying vec3 vShade;
+          varying float vPlace;
+          uniform float cut;
+          uniform float reveal;
           uniform float dim;
+          uniform vec3 ember;
           void main() {
-            gl_FragColor = vec4(vShade, dim);
+            // The road behind the head keeps the head's heat for a moment and gives it up: the red
+            // the dot has just laid, then the pale thread it leaves (C53).
+            vec3 colour = vShade;
+            if (reveal < 0.5) {
+              float heat = 1.0 - smoothstep(0.0, 0.0045, max(cut - vPlace, 0.0));
+              colour = mix(vShade, ember, heat * 0.9);
+            }
+            gl_FragColor = vec4(colour, dim);
             #include <colorspace_fragment>
           }`,
         transparent: true,
@@ -113,10 +127,14 @@ export function makeCurveTube(THREE, curve, segments = 320) {
     tubes.push(mesh);
     return mesh;
   };
-  const pink = new THREE.Color(PALETTE.beamPink);
+  // The road is a pale thread, not a pink rule (C53): at the reference's 2017 dash the stretch
+  // behind the dot is a near-white hair with a warm cast (206/183/180 at 480), and the red belongs to
+  // the streak the head has just laid, not to the road. The pink stays in the cast.
+  const core = new THREE.Color(PALETTE.core);
+  const pink = new THREE.Color(PALETTE.beamPink).lerp(core, 0.6);
   const group = new THREE.Group();
   group.add(tube(TUBE_RADIUS, pink, 0));
-  group.add(tube(TUBE_RADIUS - 0.5, pink.clone().lerp(new THREE.Color(PALETTE.core), 0.6), 0.15));
+  group.add(tube(TUBE_RADIUS - 0.5, pink.clone().lerp(core, 0.7), 0.15));
   // The window: `cut` the head's place on the clock, `reveal` true from the reveal slot on, and
   // `dim` how much of the ridden stretch still shows — the head parks off the curve on a device, so
   // a stub left at the cut hangs in the empty frame beside the dot and reads as a scratch.

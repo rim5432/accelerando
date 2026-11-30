@@ -489,8 +489,25 @@ export function makeCameraSystem(THREE) {
     );
   }
 
+  // Slot 5 hold (K14 — the camera holds while the device works; camera-motion · P12). Stillness is a
+  // property of the curve, not a slowed stand push: the hold's own middle pose is repeated as three
+  // byte-identical keys across the still interior (f417, f420, f423). Equal neighbours force the
+  // cubic's slope to zero at each key, so the interpolator cannot invent motion between equal poses.
+  // This is a deterministic expansion of the generated table's poses inside the camera's own mapping;
+  // timing.js / timing.json stay read-only, and no beat, board, aim or zoom is moved.
+  function holdExpandedKeys(node, poses) {
+    if (node?.id !== "s05") return poses;
+    const middle = poses.find((k) => k.f === 420) ?? poses.find((k) => k.f === 416);
+    if (!middle) return poses;
+    const framed = new Set(poses.map((k) => k.f));
+    const copies = [417, 420, 423]
+      .filter((f) => !framed.has(f))
+      .map((f) => ({ f, p: middle.p, t: middle.t, r: middle.r }));
+    return copies.length ? [...poses, ...copies].sort((a, b) => a.f - b.f) : poses;
+  }
+
   function pathPose(node, path, at) {
-    const keys = path.poses;
+    const keys = holdExpandedKeys(node, path.poses);
     const frames = keys.map((k) => k.f);
     const p = keyed(
       keys.map((k) => k.p),

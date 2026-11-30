@@ -14,4 +14,8 @@ export const NOTES = {
     to: 404,
     in: 2,
   },
+  // s05: the stone comes down out of the sky burning; the words say what that move is, in the note's
+  // own red, and leave as the seat takes it — the ring is the board's answer, the words the device's
+  // (C50). No word of the window's copy changes.
+  s05: { text: "Not a human move.", from: 424, to: 452, in: 2 },
 };

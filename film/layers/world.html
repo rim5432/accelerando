@@ -248,8 +248,8 @@
           const light = Math.max(beam.lightAt(t), 0.05);
           // The curve's window follows the head: the ridden stretch behind it shows, the stretch ahead
           // stays clipped until the reveal slot, when the whole tube draws as built. Once the head has
-          // struck and parked on the device, the stub it rode in on is let go — the device stands off
-          // the curve, and the stub then hangs in the empty frame beside the dot like a scratch (C91).
+          // struck and parked on the device, the stub it rode in on is let go with it — three frames
+          // and out (C52), so it does not hang in the empty frame beside the dot like a scratch (C91).
           // A dash opens with the head still on its dock, so the stretch behind it is a bare stroke in
           // the void with nothing it belongs to (stage2/C111): the line comes in only once the head is
           // off the dock and riding it, and it cools out after the strike as before.
@@ -260,11 +260,12 @@
             const since = changeAt(nodeAtFrame(frame), t).since;
             const off = Math.min(1, Math.max(0, (progress - 0.18) / 0.12));
             // Slot 9's tunnel is the one hold where the curve itself is the depth: the ridden stretch stays
-            // drawn under the head to the tear, instead of letting go of the stub (stage4/A37).
+            // drawn under the head to the tear, instead of letting go of the stub (stage4/A37). Elsewhere
+            // the tube cools with the wake, three frames: the line dies with the motion (stage3/C52).
             curveTube.setWindow(
               s,
               false,
-              nodeAtFrame(frame).id === "s09" ? 1 : off * Math.max(0, 1 - Math.max(0, since) / 12),
+              nodeAtFrame(frame).id === "s09" ? 1 : off * Math.max(0, 1 - Math.max(0, since) / 3),
             );
           }
           head.position.copy(rig.headAt(t));
@@ -350,7 +351,12 @@
           const travel = device?.speed
             ? device.speed(changeAt(device.node, t).since) * rig.moveAt(t).zoom
             : 0;
-          shutter.draw(shutterAt(rig, t, travel).instants, (at, target) => {
+          // The frame's own blur caps the shutter's tier: the gather already carries the softness, so a
+          // blurred frame never also compounds the top smear (post.js · shutterAt; post-depth.md · P10).
+          // The radius is this device's own, from the one depth law (`dofAt`) at the frame time — the
+          // same number the gather consumes, not a second derivation.
+          const { radius: frameRadius } = dofAt(t, device?.focus, device?.soft);
+          shutter.draw(shutterAt(rig, t, travel, frameRadius).instants, (at, target) => {
             stand(at);
             const entry = devices.find((d) => d.node.id === nodeAtFrame(frameOf(at))?.id);
             // A travelling sharp point — the board's stone while it falls — is set in the world here, per instant.
