@@ -100,17 +100,27 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   △ACD; the line AP meets Ω again at E and Γ again at F; H is the orthocentre of △PMN. Every
   point is where its construction puts it — rΩ 2.0, rΓ 2.6, MN 2.5 (raw), solved by
   [`../../../work/geometry_p2.py`](../../../work/geometry_p2.py). The beam is the pen;
-  the ink is `wire` at two weights (the given lines 0.86, the construction that puts the
-  derived points 0.52); points A–H, M, N, P as staging, one letter a point. There is no
-  surface, no solid, no token but the line and the head.
+  the ink is `wire` at two weights, each stroke a ribbon whose width is the world's own —
+  given 0.042 u and 0.031 u for the construction that puts the derived points, tapered 0.84 —
+  so the ink keeps a body when the plane leans away; the last mark is the circumcircle of
+  △ACD, drawn as a dashed ring (centre P, one turn closing on A). Points A–H, M, N, P as
+  staging, one letter a point. There is no surface, no solid, no token but the line and the
+  head.
 - **Support · ground · void.** The figure floats in the star field; no ground. The labels sit
   with the figure on the plane, not in the screen band.
 - **Extent at the hold** (t = 3.0 s, still 44.90 s): bbox (72, 593)–(896, 1812) — 75.8 %
   width, 63.5 % height; centroid 44.8 % ×, 62.6 % y. Band: 74.4 % width, 70.3 % height,
   centroid 45.3 % / 62.6 %. The 6.8 pp height gap is real: the band's height counts the
-  reference's dashed halo, which this slot does not carry (A14).
-- **Light / material.** Flat ink on nothing: `wire` lines, one face for the point labels. No
-  glow, no shadow, no outline on the type ([`frame.md`](../../../frame.md) · *Light*, *Type*).
+  reference's dashed halo, which this slot does not carry (A14) — the ring this slot draws
+  is the figure's own circumcircle, not a halo.
+- **Light / material.** Flat ink on nothing: `wire` lines, one face for the point labels,
+  the given lines at 0.90 alpha and the construction at 0.60. Three things read as light and
+  are not: the ink the pen has just written keeps the ember's own colour for 0.42 s behind
+  the head and cools back to `wire` (`C56`, `C57`), the travelling pen throws a deterministic
+  spray of ember points, flashed toward white at birth (`C57`, denser at `C58`), and once the
+  last stroke closes the whole page rings twice in that same colour and is `wire` again
+  before the exit (`C58`). No glow, no shadow, no outline on the type, no pass over the frame
+  ([`frame.md`](../../../frame.md) · *Light*, *Type*).
 - **Entrance · exit.** The window's first frame lands the pen on A, and the drawing is the
   entrance — the transition node is the drawing node; the ink arrives in the construction's
   own order. The figure leaves as it enlarges and flies off up-left (gap 46.8–47.5,
