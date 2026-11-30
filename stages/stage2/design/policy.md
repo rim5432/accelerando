@@ -52,6 +52,16 @@ matter and light, the slice's own shared pieces — the beam's dash and the come
 the hold's depth blur, and the arrival's pool — each an addition to an existing system's own part
 or light, no new system, node, layer, device or beat.
 
+**P8 · The shelf's exit** — 2026-12-01 → 2026-12-01. **State: open.** Opened by the person's word
+of 2026-12-01 — the shelf `L68` kept by a Check cell's wording is to be retired by a row of its
+own, deleted to a plan. In: the eight composed artifacts the review read, moved to
+`renders/stage2-review/` and indexed in `renders.md`; the working product around them — the raw
+frames, the crops, the five ablation arms, the three read-out scripts and the three uncited
+scripts at the shelf's root — deleted; `L64`–`L67`'s citations read as the day's record they are;
+the sheet's two dead `work/aes*` paths dropped to prose. Out: any `film/` file, any number, the
+two probes, the tools, the worktree's own residue (the `stage/2` branch and the empty `films/`),
+and the film's grammar. It compresses `T25`.
+
 The periods were numbered `S2` to `S2f` until the record system moved to `P` ([`choices.md`](choices.md) ·
 C115): `S2` is P1, and each later letter keeps its place — `S2b` P2, `S2c` P3, `S2d` P4, `S2e` P5,
 `S2f` P6. The index is the sheet's own: `P<n>` numbers this stage's periods, and a status or a
@@ -70,7 +80,7 @@ decides it. Each status names the period that set it. A later period that moves 
 move as `P<n> ← P<m>` and adds its reason to the chain, so the row belongs to both periods and
 neither link is dropped.
 
-Eight scopes: six sealed, one open, one frozen. What separates the sealed ones is not status but
+Nine scopes: six sealed, two open at `P1` and `P8`, one frozen. What separates the sealed ones is not status but
 use: what a later reader may take from them, and where the live version of it now sits.
 
 | Scope | Status | Plan | In | Out | Pointer | Reason |
@@ -82,6 +92,7 @@ use: what a later reader may take from them, and where the live version of it no
 | C94's code half | **sealed** · P5 | T18 | `beam.js`'s `noteLight` and `ownLight`, the glow's second pass in `beam.html`, the six comments that named C92, and the slice rendered again | A new colour or a new beat; the words' ring's timing; anything the grammar proof's `Out` names | C110; [`../runtime/log.md`](../runtime/log.md) · L49 | R148 |
 | The stray line, the one rule, the board's matter | **sealed** · P6 | T19 | The curve's dim at a dash's opening, the rule's ghosts dropped and its swing stepped, the board's pieces and squares given a finish — every changed line of the slice's own `film/`, the slice rendered again | A new layer, node or device; the grammar's camera moves and change steps; a new colour; anything the grammar proof's `Out` names | C111–C113; [`../runtime/log.md`](../runtime/log.md) · L50 | R149 |
 | The slice's matter, second pass | **sealed** · P7 ← P4 | T20, T21, T22, T23, T24 | Matter and light on the two devices' own parts and their light; the film-wide pile read that decided what to add, kept as a shelf until its batches land; amended 2026-11-29: the shared pieces the two slots wear — the dash and the comet, the sky's depth, the hold's depth blur, the arrival's pool | A new device, layer, node or beat; a camera move or change step; a new colour or token; the HUD's stillness; the gates; anything the grammar proof's `Out` names — amended 2026-11-29: the clause charging `film/systems/*` to stage 4 is withdrawn, the round being narrowed; the shared pieces add only to an existing system's own part or light | C129, C130, C131, C132, C133; [`scaffold.md`](scaffold.md) · E20, E21, E22, E23, E24 | R165, R166, R167, R168, R169 |
+| The shelf's exit | **open** · P8 | T25 | The eight composed artifacts moved to `renders/stage2-review/` and indexed by bytes and hash, the shelf's working files, its six directories and `work/stage2/` deleted, the sheet's two `work/aes*` paths dropped | Any `film/` file, `timing.js`, any number, device or beat; the two probes; the tools; the worktree's own residue | C135; [`scaffold.md`](scaffold.md) · E25 | R171 |
 | Expression read | **open** · P1 | — | The person watches the whole and the slice; one to three expression questions | New build to satisfy the read | [`choices.md`](choices.md) · C42; [`../runtime/gate-index.md`](../runtime/gate-index.md) | R150 |
 | Later acts | **frozen** · P1 | — | Build on the slice's grammar | Widening the slice, or adding elaboration before the read | [`constraints.md`](constraints.md) · K9–K13 | R151 |
 
@@ -131,6 +142,9 @@ this stage wrote its first row (`C115`) and its second (`C117`, the exit ledger)
 convention is `stage1/C83`'s. Its own keeping is a duty, not a scope: the five documents, the
 exit ledger and this sheet stay true by `tools/stage_check.py` and
 `tools/docs_links.py`, and a change is logged the day it lands.
+- `P8` retires the shelf `L68` kept: `E25` moves the eight composed artifacts to
+  `renders/stage2-review/` and deletes the rest, so no `work/stage2/` stands and the tree's rule
+  keeps no exception.
 
 ## Verdicts
 

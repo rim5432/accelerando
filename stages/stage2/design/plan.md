@@ -2,9 +2,9 @@
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
 > ([`choices.md`](choices.md) · C8). The work T1 to T24 is finished, each with its row; `P7`
-> has no open line. The plan stays open for the person's own read
-> ([`policy.md`](policy.md) · P1; `C42`). The
-> periods after P1 are period rows in `choices.md`, not tasks.
+> has no open line, and `P8` is open on `T25`. The plan stays open for the person's
+> own read ([`policy.md`](policy.md) · P1; `C42`).
+> The periods after P1 are period rows in `choices.md`, not tasks.
 
 > **The one question.** Does the grammar hold?
 
@@ -129,7 +129,7 @@ sheets lie in its folder. Sheets are taken with
 [`snapshots/snapshot.py`](../tools/snapshot.py) and kept under `runtime/snapshots/`.
 
 The last five are the periods after the gate: `T15` to `T19` are `P2`'s to `P6`'s, each done,
-and the sheet claims each period's set in `Compresses`. `T20` to `T24` are `P7`'s, done.
+and the sheet claims each period's set in `Compresses`. `T20` to `T24` are `P7`'s, done, and `T25` is `P8`'s.
 
 ### T1 · The base, finished
 
@@ -478,3 +478,29 @@ and the board is matter; no other frame moved.
   re-verified byte-identical against the same-encoder still.
 
 **Status.** Done — L67 (`C133`, `R169`).
+
+### T25 · The shelf's exit, once
+
+- **T25.1** The shelf read and the keep-set: 97 files and 31.8 MB under `work/stage2/`, sorted
+  into the eight artifacts built to be read — the four pair strips and the four rule sheets —
+  and the 89 working products around them: the raw frames, the 1:1 crops, the five ablation
+  arms, the three read-out scripts and the three scripts at the shelf's root (`dbg.mjs`,
+  `probe-trail.mjs`, `smoke.mjs`), none of them cited by a row. The keep-set named by path, byte
+  and hash (`C135`).
+- **T25.2** The move and the index: the eight to `renders/stage2-review/`; `runtime/renders.md`
+  gains its eight rows — bytes, SHA-256 and path — and its shelf line re-read; `L64`–`L67` read
+  as the day's record and their shelf named as retired here; the sheet's two dead `work/aes*`
+  paths dropped to prose.
+- **T25.3** The deletion: `before/`, `after/`, `attr/`, `rule/` (minus its four sheets),
+  `iso-a/`, the three root scripts, the six directories and `work/stage2/`; 89 files and 29.0 MB
+  gone; every `test ! -e` the sheet carries runs.
+- **T25.4** The record: `L69`, this Status, `E25` retired and `P8` sealed, the sheet's Standing
+  re-judged.
+- Out of scope: every `film/` file, `timing.js`, the two probes, the tools, the film's grammar;
+  the worktree's own residue — the `stage/2` branch and the empty `films/` folder — is a land
+  chore and carries no row here.
+- *Comes to:* `test ! -d work/stage2`; the eight exist under `renders/stage2-review/` with the
+  hashes `renders.md` carries; `python tools/docs_links.py` 0 unresolved; `python
+  tools/stage_check.py` zero for this stage.
+
+**Status.** Open — `C135`; the shelf stands, `E25`.
