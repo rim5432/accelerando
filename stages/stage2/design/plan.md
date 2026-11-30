@@ -1,9 +1,9 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
-> ([`choices.md`](choices.md) · C8). The work T1 to T23 is finished, each with its row; `T24`
-> is `P7`'s open line. The plan stays open for the person's own read
-> ([`policy.md`](policy.md) · P1; `C42`) and for `P7`'s second pass. The
+> ([`choices.md`](choices.md) · C8). The work T1 to T24 is finished, each with its row; `P7`
+> has no open line. The plan stays open for the person's own read
+> ([`policy.md`](policy.md) · P1; `C42`). The
 > periods after P1 are period rows in `choices.md`, not tasks.
 
 > **The one question.** Does the grammar hold?
@@ -129,7 +129,7 @@ sheets lie in its folder. Sheets are taken with
 [`snapshots/snapshot.py`](../tools/snapshot.py) and kept under `runtime/snapshots/`.
 
 The last five are the periods after the gate: `T15` to `T19` are `P2`'s to `P6`'s, each done,
-and the sheet claims each period's set in `Compresses`. `T20`, `T21`, `T22` are `P7`'s, open.
+and the sheet claims each period's set in `Compresses`. `T20` to `T24` are `P7`'s, done.
 
 ### T1 · The base, finished
 
