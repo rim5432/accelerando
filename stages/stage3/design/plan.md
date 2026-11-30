@@ -1,6 +1,6 @@
 # Stage 3 · The first act — Our games, complete across every layer
 
-> Open — on the person's instruction of 2026-11-27, "开始推 stage3", given in the conversation
+> Open — on the person's instruction of 2026-11-27, "start on stage 3", given in the conversation
 > ([`choices.md`](choices.md) · C15). Its design-time files are written: its object, its gate, its
 > order, what it builds under, what its design rests on, and why. Its tasks are now cut to lines
 > (below): each line names the file it produces and what it comes to, and each task carries its
