@@ -107,6 +107,8 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 | A35 | The entry is the window before evaporating: the panel's face turns to vapour that climbs, and the camera goes in after it. | C62 |
 | A36 | The stand is a low angle under the curve: the camera looks up the tunnel, the head sits at the upper left, and the tunnel stays whole to the window's last frames. | C61 |
 | A37 | The curve and its trail are the slot's depth: the ridden stretch stays drawn under the head to the tear, and the comet of dust keeps to the head's lower right. | C61 |
+| A38 | Slot 9 reads the road ahead, not the scar behind: a pale thread from the frame's top down onto the head, the stand turned so the road comes down the tunnel's rim and the head drifts left. | C64 |
+| A39 | Slot 9's road is drawn as light, not as a rule: the tube at 0.55 of its radius (2 px at 1080), its far end giving up all of its alpha over the last 14 % of its place, none of it drawn before the tunnel's mouth and six frames of arriving when it opens, and its near end stopping inside the dot's halo rather than at a cap. | C64, C65 |
 
 ### Slot 10 · AlphaFold · 2024.10
 
