@@ -19,7 +19,7 @@ const SAMPLES = 40;
 const WAKE = 6; // frames the trail takes to cool once the head stops: the line dies with the motion, as the reference's does (C52)
 const BAND_REST = 4; // frames after the strike that the band about the line takes to fold into it (C52): the band is the motion, the line the light's wake
 const SPARKS = 56;
-const SPARK = { life: [4, 9], off: [4, 30], size: [2.5, 5] }; // a spark's frames alive, its reach off the line in px of the film, its px
+const SPARK = { life: [4, 9], off: [1, 6], size: [1.4, 2.8] }; // a spark's frames alive, its reach off the line in px of the film, its px
 
 export function makeBeam(rig) {
   const burst = NODES.find((node) => node.camera?.burst);
@@ -158,4 +158,3 @@ export function makeBeam(rig) {
 
   return { lightAt, noteLight, ownLight, burstAt, impactAt, trailAt, sparksAt };
 }
-

@@ -42,7 +42,10 @@ export function makeWake(THREE, rig, beam, camera) {
   const positions = new Float32Array(RINGS * 2 * 3);
   const colours = new Float32Array(RINGS * 2 * 3);
   const lights = new Float32Array(RINGS * 2);
-  const shades = [new THREE.Color(PALETTE.beamPink), new THREE.Color(PALETTE.core)];
+  // The streak the head lays is red and the road it leaves is pale (C53): ember at its tail, the head
+  // hot toward core, so the seam between the two is where the red has already gone out.
+  const ember = new THREE.Color(PALETTE.ember);
+  const shades = [ember.clone(), ember.clone().lerp(new THREE.Color(PALETTE.core), 0.3)];
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   geometry.setAttribute("colour", new THREE.BufferAttribute(colours, 3));
@@ -111,7 +114,7 @@ export function makeWake(THREE, rig, beam, camera) {
           vec2 c = gl_PointCoord - vec2(0.5);
           float r = dot(c, c);
           if (r > 0.25) discard;
-          gl_FragColor = vec4(vec3(0.91, 0.28, 0.25), vAlpha * (1.0 - 2.0 * r));
+          gl_FragColor = vec4(vec3(0.95, 0.86, 0.84), vAlpha * (1.0 - 2.0 * r)); // pale beads on the thread, as the reference has them (C53)
           #include <colorspace_fragment>
         }`,
       transparent: true,
@@ -166,8 +169,10 @@ export function makeWake(THREE, rig, beam, camera) {
           positions[v + 2] = at.z + left.z * half * (side ? -1 : 1);
         }
         // The tail leaves in nothing; the head burns core; a light that stopped would read as a stick.
-        tint.copy(shades[0]).lerp(shades[1], Math.min(1, Math.max(0, (u - (1 - HEAD_CORE)) / HEAD_CORE)));
-        const glow = light * (0.3 + 0.7 * Math.pow(u, 1.2));
+        tint
+          .copy(shades[0])
+          .lerp(shades[1], Math.min(1, Math.max(0, (u - (1 - HEAD_CORE)) / HEAD_CORE)));
+        const glow = light * Math.min(1, 1.3 * Math.pow(u, 1.1)); // hot under the head, out into the road (C53)
         for (let side = 0; side < 2; side++) {
           const v = (k * 2 + side) * 3;
           colours[v] = tint.r;
@@ -202,7 +207,7 @@ export function makeWake(THREE, rig, beam, camera) {
       slit[v + 1] = at.y + left.y * offset;
       slit[v + 2] = at.z + left.z * offset;
       sizes[i] = pxAt(depth) * spark.size;
-      alphas[i] = 0.8 * spark.left;
+      alphas[i] = 0.3 * spark.left; // a shimmer on the thread, not beads beside it (C53)
     }
     sparks.attributes.position.needsUpdate = true;
     sparks.attributes.size.needsUpdate = true;
@@ -211,4 +216,3 @@ export function makeWake(THREE, rig, beam, camera) {
 
   return { object: group, update };
 }
-
