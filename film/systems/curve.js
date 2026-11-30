@@ -149,3 +149,218 @@ export function makeCurveTube(THREE, curve, segments = 320) {
   };
   return group;
 }
+
+// The trail behind a dock (stage4/C68): the stretch of the curve the head has ridden, drawn as light rather
+// than as the tube's thread — a filament with a hot root: a bright core inside a soft warm glow that gathers
+// at the head and thins toward the frame's edge, and pulses of light that stream back along it. A ribbon
+// that faces the film: each ring is the curve's own point at a clock place, a twenty-thousandth of the clock
+// apart where the head docks, so the ring past the cut slides back onto it and the trail leaves the head
+// itself.
+//   trail.set(cut, since, off): `cut` the head's place; `since` the frames since the arrival pulse, negative
+//   through the dash; `off` how far the head is off its dock and riding. The trail is lit back to the frame's
+//   edge from the moment the head rides and through the slot; the pulses stream from the pulse. The law's
+//   `flow` and `stream` are still zero through the dash, so a pulse is pinned to the line instead: each
+//   stands a third of a life behind the dock, lights as the fresh trail reaches it, and the ride slides the
+//   line back across it until the phase takes over at the hold — the pulses already run in the dash.
+export function makeCurveTrail(THREE, curve, at) {
+  const NEAR = 0.0065; // of the clock behind the dock at the fine step: as far as the frame sees
+  const FAR = 0.03; // of the clock: where the ribbon ends, well past the frame's edge
+  const LIT = FAR + 0.002; // of the clock: how far back the light reaches once the head rides
+  const STREAM = 8; // frames after the pulse the beads take to come up to their light
+  const TAPER = 0.013; // of the clock: the profiles' reach, about the mid-line
+  const SPAN = 0.019; // of the clock: a pulse's life, about the visible stretch, three to a cycle
+  const SIGMA = 0.00095; // of the clock: a pulse's length, a comet some 50 px long at the dock
+  const places = [];
+  for (let d = FAR; d > NEAR; d -= 0.0005) places.push(at - d);
+  for (let d = NEAR; d >= 0; d -= 0.00002) places.push(at - d);
+  const points = [...places.map((s) => curve.pointAt(s)), curve.pointAt(at + 0.0001)];
+  const n = places.length;
+  const centre = new Float32Array(n * 2 * 3);
+  const behind = new Float32Array(n * 2 * 4);
+  const ahead = new Float32Array(n * 2 * 4);
+  const place = new Float32Array(n * 2);
+  const across = new Float32Array(n * 2);
+  const index = [];
+  points.slice(0, n).forEach((point, i) => {
+    const was = points[i - 1] ?? point;
+    const next = points[i + 1];
+    for (let side = 0; side < 2; side++) {
+      const v = i * 2 + side;
+      centre.set([point.x, point.y, point.z], v * 3);
+      behind.set([was.x, was.y, was.z, places[i - 1] ?? places[i]], v * 4);
+      ahead.set([next.x, next.y, next.z, places[i + 1] ?? at + 0.0001], v * 4);
+      place[v] = places[i];
+      across[v] = side ? 1 : -1;
+    }
+    if (i < n - 1) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+  });
+  const ribbon = ({ radius, sigN, sigF, strength, knotSig, beads, tint, lift }) => {
+    const geometry = new THREE.BufferGeometry();
+    for (const [name, array, size] of [
+      ["centre", centre, 3],
+      ["behind", behind, 4],
+      ["ahead", ahead, 4],
+      ["place", place, 1],
+      ["across", across, 1],
+    ])
+      geometry.setAttribute(name, new THREE.BufferAttribute(array, size));
+    geometry.setIndex(index);
+    const mesh = new THREE.Mesh(
+      geometry,
+      new THREE.ShaderMaterial({
+        uniforms: {
+          frame: { value: [FILM.width, FILM.height] },
+          cut: { value: 1 },
+          lit: { value: 0 },
+          flow: { value: 0 },
+          stream: { value: 0 },
+          dock: { value: at }, // of the clock: the place the head parks on, the pulses' anchor
+          radius: { value: radius },
+          sigN: { value: sigN }, // px of the cross profile's spread at the head
+          sigF: { value: sigF }, // px of the spread at the frame's edge
+          taperD: { value: TAPER },
+          span: { value: SPAN },
+          sigma: { value: SIGMA },
+          strength: { value: strength },
+          knotSig: { value: knotSig }, // px of a pulse's own spread across the line
+          beads: { value: beads },
+          tint: { value: new THREE.Color(...tint) },
+          lift: { value: lift }, // how far past the tint the head's own heat drives the colour
+        },
+        vertexShader: `
+          attribute vec3 centre;
+          attribute vec4 behind;
+          attribute vec4 ahead;
+          attribute float place;
+          attribute float across;
+          uniform vec2 frame;
+          uniform float cut;
+          uniform float radius;
+          varying float vD;
+          varying float vAcross;
+          void main() {
+            float p = place;
+            vec3 at = centre;
+            // A ring past the head is gone; the first before it slides forward onto the cut, so the trail
+            // leaves the head itself and not a ring's step short of it.
+            if (p > cut) {
+              gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+              return;
+            }
+            if (ahead.w > cut) {
+              at = mix(centre, ahead.xyz, (cut - p) / (ahead.w - p));
+              p = cut;
+            }
+            vec4 c = projectionMatrix * modelViewMatrix * vec4(at, 1.0);
+            vec4 b = projectionMatrix * modelViewMatrix * vec4(behind.xyz, 1.0);
+            vec4 n = projectionMatrix * modelViewMatrix * vec4(ahead.xyz, 1.0);
+            vec2 toPx = 0.5 * frame;
+            vec2 along = n.xy / n.w * toPx - b.xy / b.w * toPx;
+            along = dot(along, along) > 1e-6 ? normalize(along) : vec2(0.0, 1.0);
+            c.xy += vec2(-along.y, along.x) * across * radius / toPx * c.w;
+            vD = cut - p;
+            vAcross = across;
+            gl_Position = c;
+          }`,
+        fragmentShader: `
+          uniform float cut;
+          uniform float lit;
+          uniform float flow;
+          uniform float stream;
+          uniform float dock;
+          uniform float taperD;
+          uniform float span;
+          uniform float sigma;
+          uniform float radius;
+          uniform float sigN;
+          uniform float sigF;
+          uniform float strength;
+          uniform float knotSig;
+          uniform float beads;
+          uniform vec3 tint;
+          uniform float lift;
+          varying float vD;
+          varying float vAcross;
+          void main() {
+            // The light reaches back along the trail from the head: what the head has laid, and no further.
+            float on = 1.0 - smoothstep(lit - 0.0006, lit, vD);
+            // A gaussian cross profile, gathered at the head and thinned to the edge: the strip's own rim
+            // sits where the profile is already zero, so the ribbon reads as light, not as a band.
+            float sig = mix(sigN, sigF, smoothstep(0.0, taperD, vD));
+            float body = exp(-0.5 * vAcross * vAcross * radius * radius / (sig * sig));
+            // A hot root under the head, then a gentle fall to the frame's edge: a filament, not a rule.
+            float amp = mix(1.0, 0.82, smoothstep(0.0, 0.02, vD));
+            float heat = exp(-vD * 450.0);
+            // The stream: three pulses a life apart in phase, born at the head and spent as they go; each
+            // carries a soft coat of its own on the wide ribbon. Through the dash the phase is frozen at
+            // zero and the pulses stand where they were laid, gated by how far the head is short of the
+            // dock; from the pulse on, flow drives them.
+            float behind = max(0.0, dock - cut);
+            float gate = max(stream, smoothstep(0.0, 0.0006, behind));
+            float knot = 0.0;
+            for (int i = 0; i < 3; i++) {
+              float u = fract(flow / 0.42 + float(i) / 3.0) * span;
+              float d = (vD - u + behind) / sigma;
+              float env = smoothstep(0.0, 0.08, u / span) * (1.0 - smoothstep(0.62, 1.0, u / span));
+              knot += exp(-d * d) * env;
+            }
+            knot *= gate;
+            float a = min(1.25, strength * on * body * amp * (1.0 + beads * knot));
+            // The ribbon composites over the tunnel's dark through a shutter that averages and
+            // un-premultiplies, so the tint carries the colour the eye sees and the hot zone lives only
+            // where the head has just been (C53): ember-leaning white at the head, the pale thread along
+            // the run, a pulse its own whiter light.
+            float h = min(1.0, heat * 1.35);
+            vec3 hot = mix(vec3(1.0, 0.62, 0.5), vec3(1.0, 0.94, 0.9), h);
+            vec3 colour = mix(tint, hot * lift, h) * (1.0 + 1.2 * knot);
+            gl_FragColor = vec4(mix(colour, vec3(1.0, 0.97, 0.93), min(1.0, knot)), a);
+            #include <colorspace_fragment>
+          }`,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        // The strip's perpendicular is a fixed quarter-turn off its run, so with the ring's two
+        // sides taken in index order every triangle winds back-facing — one sidedness culls the
+        // whole ribbon (stage4/C68).
+        side: THREE.DoubleSide,
+      }),
+    );
+    mesh.frustumCulled = false;
+    return mesh;
+  };
+  const group = new THREE.Group();
+  const glow = ribbon({
+    radius: 26,
+    sigN: 6.5,
+    sigF: 3.6,
+    strength: 0.12,
+    knotSig: 11,
+    beads: 1.1,
+    tint: [0.55, 0.36, 0.26],
+    lift: 1.1,
+  });
+  const hair = ribbon({
+    radius: 8,
+    sigN: 1.05,
+    sigF: 0.85,
+    strength: 0.35,
+    knotSig: 3,
+    beads: 1.6,
+    tint: [0.72, 0.69, 0.66],
+    lift: 1.6,
+  });
+  group.add(glow, hair);
+  group.visible = false;
+  group.set = (cut, since, off) => {
+    const lit = off * LIT;
+    group.visible = lit > 0;
+    for (const mesh of [glow, hair]) {
+      const { uniforms } = mesh.material;
+      uniforms.cut.value = cut;
+      uniforms.lit.value = lit;
+      uniforms.flow.value = Math.max(0, since) / FILM.fps;
+      uniforms.stream.value = THREE.MathUtils.smoothstep(since, 0, STREAM);
+    }
+  };
+  return group;
+}

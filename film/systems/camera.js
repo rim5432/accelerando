@@ -22,6 +22,17 @@ const FRAME_HEIGHT = 2 * DISTANCE * Math.tan((LENS.fov * Math.PI) / 360); // wor
 const AIM_ABOVE = (STATION_AT - 0.5) * FRAME_HEIGHT; // the camera aims this far above the station
 // A pixel of the film at a station's depth, in world units: a device is sized in the picture's terms.
 export const PIXEL = FRAME_HEIGHT / FILM.height;
+
+// s13 guide line: a film-space upright drifting right through the head window (elements-spec §2.2).
+// Single source for the beam 2D stroke and every device pen, so the head rides the same pixel law.
+export const GUIDE_LINE = { a: 47.37, b: 51.37, x0: 648, x1: 1048, top: 300 };
+export function guideXAt(t) {
+  const g = GUIDE_LINE;
+  if (t <= g.a) return g.x0;
+  if (t >= g.b) return g.x1;
+  const u = (t - g.a) / (g.b - g.a);
+  return g.x0 + (g.x1 - g.x0) * u;
+}
 // A kick (stage4/C39): the reference's rise past a device is up to its speed in a few frames and
 // then a long decay. The speed ramps over the first KICK of a beat and falls off linearly after it,
 // so the peak is twice the mean; the place is that speed's integral. A device that climbs with its
@@ -265,9 +276,9 @@ export function makeCameraSystem(THREE) {
   function moveAt(t, journey = journeyAt(t)) {
     const node = journey.node;
     const cam = node.camera ?? {};
-    const path = onPath(node, t);
-    if (path) {
-      const pose = pathPose(node, path, t * FILM.fps);
+    const own = pathAt(t, journey);
+    if (own) {
+      const pose = pathPose(own.node, own.path, t * FILM.fps);
       return { kind: "path", zoom: DISTANCE / pose.position.distanceTo(pose.target), x: 0, y: 0 };
     }
     const change = changeAt(node, t);
@@ -361,8 +372,10 @@ export function makeCameraSystem(THREE) {
     const since = change.since;
     const stand = framing(node);
     // A node that crossed lands already on the hold: there was no crash to draw back from, so the
-    // reveal recoil is held at one from the pulse.
-    const drawn = cam.arrive ? 1 : out(Math.min(Math.max(since / REVEAL, 0), 1));
+    // reveal recoil is held at one from the pulse. So does a path that runs to the pulse (stage4/C68):
+    // its last pose is the stand's, and the hold takes over from it.
+    const landed = cam.arrive || cam.path?.poses.at(-1).f + 0.5 >= node.change.arrive;
+    const drawn = landed ? 1 : out(Math.min(Math.max(since / REVEAL, 0), 1));
     // What the camera does from the breath's end: a close-up is pushed onto over the row's frames and
     // held; a push is the hold's own travel, and a slot with no second change lets the slide ride it.
     // A slot the grammar gives a second change takes it after the push has landed: the push is the
@@ -451,14 +464,17 @@ export function makeCameraSystem(THREE) {
   // part follows one cubic of the instant's frame: its slope at a key runs from the neighbour before
   // to the neighbour after, and is zero where the key ends a hold — so a hold is still, a move leaves
   // it from rest, and no boundary of a beat stops the camera. The path runs from its first key to its
-  // last; outside them the rig's own law stands.
-  function onPath(node, t) {
-    const path = node.camera?.path;
-    if (!path?.poses?.length) return null;
+  // last; outside them the rig's own law stands. A path may open in the window before its node's
+  // (stage4/C68): slot 9's entry follows the window's vapour out of slot 8's hold, a still by then,
+  // so where the window's own node has no path the next node's is read.
+  function pathAt(t, journey) {
     const at = t * FILM.fps;
-    const first = path.poses[0].f;
-    const last = path.poses[path.poses.length - 1].f;
-    return at >= first - 0.5 && at <= last + 0.5 ? path : null;
+    for (const node of [journey.node, NODES[journey.node.slot + 1]]) {
+      const path = node?.camera?.path;
+      if (!path?.poses?.length) continue;
+      if (at >= path.poses[0].f - 0.5 && at <= path.poses.at(-1).f + 0.5) return { node, path };
+    }
+    return null;
   }
 
   function keyed(values, frames, at) {
@@ -589,8 +605,8 @@ export function makeCameraSystem(THREE) {
   function poseAt(t) {
     const journey = journeyAt(t);
     const node = journey.node;
-    const path = onPath(journey.node, t);
-    if (path) return pathPose(journey.node, path, t * FILM.fps);
+    const own = pathAt(t, journey);
+    if (own) return pathPose(own.node, own.path, t * FILM.fps);
     if (node.change && node.camera?.arrive && changeAt(node, t).since < 0) return crossing(node, t);
     const foot = curve.pointAt(journey.s);
     const {
@@ -620,11 +636,15 @@ export function makeCameraSystem(THREE) {
     // opening the descent from the overhead hold to the grazing macro. The ray rotates on the
     // station's own arc, so its length (the dolly distance) holds whatever the obliquity opens.
     const theta = ((elevDeg ?? framing(node).elev) * Math.PI) / 180;
+    // A slot may stand on the other side of its own arc (stage4/A38): `azim` turns the stand about
+    // the station's normal, which is how a hold can read the road from the side the reference
+    // reads it from. The base azimuth is the design's; a slot's is its own.
+    const azim = AZIMUTH + ((node.camera?.azim ?? 0) * Math.PI) / 180;
     const view = across
       .clone()
-      .multiplyScalar(-DISTANCE * Math.sin(AZIMUTH) * Math.cos(theta))
+      .multiplyScalar(-DISTANCE * Math.sin(azim) * Math.cos(theta))
       .addScaledVector(along, DISTANCE * Math.sin(theta) - AIM_ABOVE)
-      .add(new THREE.Vector3(0, 0, DISTANCE * Math.cos(AZIMUTH) * Math.cos(theta)));
+      .add(new THREE.Vector3(0, 0, DISTANCE * Math.cos(azim) * Math.cos(theta)));
     // The drop carries the whole stand down the world's vertical to the slab's stone level, the
     // same rigid translation the rig's picture-up boom uses; the aim still parks the board. The
     // boom lowers the camera only, leaving the target where it is, so the view axis drops off
@@ -641,7 +661,16 @@ export function makeCameraSystem(THREE) {
         .addScaledVector(across, s * Math.sin(t * 71.3) * Math.sin(t * 23.1))
         .addScaledVector(along, s * Math.sin(t * 57.7 + 1.3) * Math.cos(t * 19.7));
     }
-    return { position, up: along, target };
+    // A slot may name its stand's roll (table `camera.roll`, stage4/C68): the picture's up turned about
+    // the ray the stand looks along, as a path's key turns it — the camera stays where the stand put it,
+    // and what it sees of the curve turns in the picture.
+    const roll = node.camera?.roll ?? 0;
+    if (!roll) return { position, up: along, target };
+    return {
+      position,
+      up: along.applyAxisAngle(target.clone().sub(position).normalize(), (roll * Math.PI) / 180),
+      target,
+    };
   }
 
   function applyPose(camera, pose) {

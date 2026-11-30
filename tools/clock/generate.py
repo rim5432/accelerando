@@ -150,6 +150,14 @@ def parse_camera(line: str) -> dict:
     # the hold and the station's frame stand on it. A stance, not a move.
     if m := re.search(r"\bstand elev\s*([−+-]?\d+(?:\.\d+)?)\s*°", line):
         camera["elev"] = number(m[1])
+    # The stand's own azimuth about the station's normal (stage4/A38): a slot may stand on the other
+    # side of its arc, where the road it draws reads from the side the reference reads it from.
+    if m := re.search(r"\bstand azim\s*([−+-]?\d+(?:\.\d+)?)\s*°", line):
+        camera["azim"] = number(m[1])
+    # The stand's own roll about the ray it looks along, in degrees (stage4/C68): the camera stays on its
+    # ray and the picture turns on it, so the road a stand reads can cross the frame as the reference's does.
+    if m := re.search(r"\bstand roll\s*([−+-]?\d+(?:\.\d+)?)\s*°", line):
+        camera["roll"] = number(m[1])
 
     # A slot's own path (stage3/C22): where the device's centre stands from the station's point, and the
     # camera's key poses in the device's frame, in px of the board — its place, the point it looks at on
@@ -346,10 +354,25 @@ def table() -> dict:
         if poses and any(len(p["t"]) != len(poses[0]["t"]) for p in poses):
             raise SystemExit(f"slot {node['slot']}: its poses look at different kinds of point (on the plane, or in the air)")
         last_pose = node["f0"] - 1
+        # A path may open in the window before its own (stage4/C68) once that window has arrived and none of
+        # its beats is running: it carries no path or crossing of its own. The rig reads the path from its
+        # first key, so the line's first pose is the pose the window before stands in there.
+        before = nodes[node["slot"] - 1] if node["slot"] else None
+        rested = (
+            before
+            and before.get("change")
+            and before.get("camera")
+            and not (before["camera"].get("path") or before["camera"].get("arrive"))
+        )
+        if rested:
+            last_pose = min(
+                last_pose,
+                max([before["change"]["arrive"]] + [beat["f1"] for beat in before["camera"].get("beats", [])]),
+            )
         for pose in poses:
             if not last_pose < pose["f"] <= node["f1"]:
                 raise SystemExit(
-                    f"slot {node['slot']}: pose f{pose['f']} is outside f{node['f0']}–f{node['f1']} or not in order"
+                    f"slot {node['slot']}: pose f{pose['f']} is outside f{last_pose + 1}–f{node['f1']} or not in order"
                 )
             last_pose = pose["f"]
 

@@ -47,6 +47,10 @@ const CLEAR_OUT = 4; // frames it closes over, into the dash that leaves
 const FADE = {
   s06: { keep: 0.2, light: 0.6 },
   s07: { keep: 0.15, light: 0.5 },
+  // A tunnel has no sky behind it: slot 9's empties as its camera leaves the window before's hold after the
+  // vapour (`from`, a film frame in that window) and comes back over its tear (`till`) — else its stars show
+  // between the near courses and fill the film once the tunnel is flung (stage4/C68).
+  s09: { keep: 0, light: 0, from: 834, till: 968 },
 };
 const FADE_IN = 8; // frames
 // The rain (stage4/C41): where the reference draws a layer of streaks while a device arrives or leaves
@@ -229,18 +233,26 @@ function rainAt(node, frame) {
 }
 
 const WHOLE = { keep: 1, light: 1 };
+const mix = (a, b, u) => ({
+  keep: a.keep + (b.keep - a.keep) * u,
+  light: a.light + (b.light - a.light) * u,
+});
+const over = (frame, from) => Math.min(1, Math.max(0, (frame - from) / FADE_IN));
 // What the sky keeps at an instant: a slot that fades takes its share from FADE_IN frames into its
-// window, from whatever the slot before kept, and every other slot keeps all of it.
+// window, from whatever the slot before kept, and every other slot keeps all of it. A fade that opens
+// in the window before its slot (`from`) starts from the whole sky there.
 function fadingOf(frame) {
   const node = nodeAtFrame(frame);
   const own = FADE[node?.id];
-  if (!own) return WHOLE;
-  const was = FADE[NODES[node.slot - 1]?.id] ?? WHOLE;
-  const u = Math.min(1, Math.max(0, (frame - node.f0) / FADE_IN));
-  return {
-    keep: was.keep + (own.keep - was.keep) * u,
-    light: was.light + (own.light - was.light) * u,
-  };
+  if (own) {
+    const was = own.from === undefined ? (FADE[NODES[node.slot - 1]?.id] ?? WHOLE) : WHOLE;
+    const kept = mix(was, own, over(frame, own.from ?? node.f0));
+    return own.till === undefined ? kept : mix(kept, WHOLE, over(frame, own.till));
+  }
+  const next = FADE[NODES[node.slot + 1]?.id];
+  return next?.from === undefined || frame < next.from
+    ? WHOLE
+    : mix(WHOLE, next, over(frame, next.from));
 }
 
 export function drawSky(ctx, sky, t) {

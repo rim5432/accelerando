@@ -44,7 +44,7 @@
         import { journeyAt } from "/film/systems/journey.js";
         import { makeBeam } from "/film/systems/beam.js";
         import { makeWake } from "/film/systems/wake.js";
-        import { makeCurveTube } from "/film/systems/curve.js";
+        import { makeCurveTrail, makeCurveTube, paramOf } from "/film/systems/curve.js";
         import { makeMaterials } from "/film/systems/materials.js";
         import { makeShutter, shutterAt } from "/film/systems/post.js";
         import {
@@ -87,6 +87,10 @@
         // behind the head, so the line runs off-screen to it and the world curve stays withheld.
         const curveTube = makeCurveTube(THREE, rig.curve);
         scene.add(curveTube);
+        // Slot 9's trail (stage4/C68): the ridden stretch as light — laid behind the head as it races in, then
+        // running back along the curve to the frame's edge once it has struck — in place of the tube's thread.
+        const trail = makeCurveTrail(THREE, rig.curve, paramOf(NODES.find((n) => n.id === "s09")));
+        scene.add(trail);
 
         // The head's wake — the trail through a dash and the embers off it — is a thing of the world,
         // not a mark on the picture (stage3/C27): the set cuts it off where the set stands in front of
@@ -257,16 +261,18 @@
           if (frame >= HUD_EXIT.f0) curveTube.setWindow(journeyAt(t).s, true);
           else {
             const { s, progress } = journeyAt(t);
-            const since = changeAt(nodeAtFrame(frame), t).since;
+            const node = nodeAtFrame(frame);
+            const since = changeAt(node, t).since;
             const off = Math.min(1, Math.max(0, (progress - 0.18) / 0.12));
-            // Slot 9's tunnel is the one hold where the curve itself is the depth: the ridden stretch stays
-            // drawn under the head to the tear, instead of letting go of the stub (stage4/A37). Elsewhere
-            // the tube cools with the wake, three frames: the line dies with the motion (stage3/C52).
+            // Slot 9 keeps its curve through the tunnel (stage4/A37): its trail is the ribbon's, not the
+            // tube's (systems/curve.js · makeCurveTrail) — the ridden stretch as light, behind the head.
+            const tunnel = node.id === "s09";
             curveTube.setWindow(
               s,
               false,
-              nodeAtFrame(frame).id === "s09" ? 1 : off * Math.max(0, 1 - Math.max(0, since) / 3),
+              tunnel ? 0 : off * Math.max(0, 1 - Math.max(0, since) / 3),
             );
+            trail.set(s, since, tunnel ? off : 0);
           }
           head.position.copy(rig.headAt(t));
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));

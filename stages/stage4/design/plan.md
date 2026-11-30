@@ -284,7 +284,13 @@ four. Two checks: `snapshots/tunnel.mjs` (25 lines, `K12, K13, the tunnel · PAS
 `snapshots/measure.py`. The window's draft — 150 frames, f826–f975, node 9's window and the
 drop before it, not one frame of slot 10 — is read in
 [`../runtime/log.md`](../runtime/log.md) · L45. The sound is `C20`'s; the delivery price is not
-measured.
+measured. Rebuilt again the same day on the person's hand-over (C68;
+[`../runtime/log.md`](../runtime/log.md) · L50): the entry one continuous camera path
+(`camera.path`, seven poses f836–f864, the stand at −50° rolled −128°) landing on the hold
+without the dash's crash and recoil, the trail the ridden stretch laid behind the head, the
+sparks and the streaming light added, the entry's particles clean dashes gone before the
+tunnel's dust, the ring lit all round and the sky empty inside — `snapshots/tunnel.mjs`
+rewritten to it (18 lines, PASS).
 
 ### T6 · Slot 10 · AlphaFold
 

@@ -105,11 +105,12 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 | A29 | The machine's claim is its settled counts in the subtitle, not an atmosphere of dread; emptiness carries no reading of its own. | `stage1/C16`, C13 |
 | A30 | The slot refuses the reference's month walk and its radial-warp exit, and leaves as the tunnel is flung off, gone before the next window. | `stage1/C16`, C56 |
 | A35 | The entry is the window before evaporating: the panel's face turns to vapour that climbs, and the camera goes in after it. | C62 |
-| A36 | The stand is a low angle under the curve: the camera looks up the tunnel, the head sits at the upper left, and the tunnel stays whole to the window's last frames. | C61 |
-| A37 | The curve and its trail are the slot's depth: the ridden stretch stays drawn under the head to the tear, and the comet of dust keeps to the head's lower right. | C61 |
-| A38 | Slot 9 reads the road ahead, not the scar behind: a pale thread from the frame's top down onto the head, the stand turned so the road comes down the tunnel's rim and the head drifts left. | C64 |
-| A39 | Slot 9's road is drawn as light, not as a rule: the tube at 0.55 of its radius (2 px at 1080), its far end giving up all of its alpha over the last 14 % of its place, none of it drawn before the tunnel's mouth and six frames of arriving when it opens, and its near end stopping inside the dot's halo rather than at a cap. | C64, C65 |
-| A40 | Slot 9's vapour is a cloud, not a comb: dots whose spread widens, whose size grows and whose light falls with their age, rising and gathering into the mouth — no streak stands for steam. | C67 |
+| A36 | The stand is a low angle under the curve, and it is rolled: `stand elev -50°, stand roll -128°` turns the picture's up about the view ray without moving the camera, so the head races in from the upper left with its trail behind it, sits at the upper left through the hold, and the tunnel stays whole to the window's last frames. | C61, C68, C69 |
+| A37 | The curve and its trail are the slot's depth: the ridden stretch stays drawn behind the head to the tear, and the comet of dust keeps to the head's lower right. | C61, C68 |
+| A38 | Superseded by C68: slot 9 reads the road behind — the trail the head has ridden, laid behind it as it races in from the upper left. The road-ahead reading and the stand's 180° turn (C64) are withdrawn. | C64, superseded by C68 |
+| A39 | Superseded by C68: the road is the trail ribbon — a warm glow and a bright core over the curve's own points, laid behind the head, with pulses of light streaming along it — not the tube's thinned thread; the hair of C65 is gone with the road ahead. | C64, C65, superseded by C68 |
+| A40 | Slot 9's entry particles are clean dashes, not a vapour bank: they rise first, turn once for the axis and run into the throat ahead of the head, each at its light to the middle of its flight and fading as it fans in, gone before the tunnel's own dust stands; any mist is a hint — a few faint discs, never a bank. | C67, C68 |
+| A41 | The arrival is a struck match and the climb carries its light: the head races in with its trail laid behind it and pulses of light streaming up it, bursts its sparks on the pulse — a corona and long jets, white cooling to ember — then throws a thin stream of sparks along the trail through the hold, while the camera and the courses climb on toward the tear; the sparks and the streaming light are ours by direction, the original has neither. | C68 |
 
 ### Slot 10 · AlphaFold · 2024.10
 
@@ -478,25 +479,28 @@ Withheld: the core's internals, any person, and a map of where the racks stand.
 
 **The animation language.** The verb is *wire*. The courses stream out of the dark far end and past
 the camera on the conveyor while the head keeps its park — the flight moves the
-racks, not the station; the wall wipes in from the vanishing point as the
-camera dives, a course born unseen at the far end, and the tunnel is flung off
+racks, not the station; the wall wipes in from its far end by each thing's own
+ring while the camera swings up into it, a course born unseen at the far end, and the tunnel is flung off
 at the tear, the camera trembling, the dust riding with it
-(Frame 9; [`choices.md`](choices.md) · C56). The reference's wall is still
+(Frame 9; [`choices.md`](choices.md) · C56, C68). The reference's wall is still
 through its hold — 0 px of radial flow a frame, f797–f875 — so the streaming is
 ours, on the person's word. The change steps
 ([`timing.js`](../../../film/timing.js) · s09): the clear, the clear end, the
 decode, the arrival, the focus end. The slot arrives as Frame 8's panel
-drops, and leaves as the tunnel is flung off as a streaked mass (Frame 9).
+drops — its clean dashes rising off the face, the head racing in from the upper
+left behind them — and leaves as the tunnel is flung off as a streaked mass (Frame 9).
 
-**The camera language.** The dash, the glide and the leave are chosen in
+**The camera language.** The path, the glide and the leave are chosen in
 [`camera.md`](camera.md) · Slot 9; the reference's still reading is the ledger's
 row in [`evidence.md`](evidence.md), kept as evidence and no longer the device's
-target. The rig's own dash is kept and takes the stand's elevation over its
-draw-back: the camera draws back as the head bolts, dropping under the curve,
-dives up the tunnel's axis onto the crash and recoils to a low stand — the
-camera under the curve, looking up the tunnel (C61); the glide then carries the
-head to the upper left, the curve behind it running down toward the lens, and
-holds it there (C56, C57, C61); the leave shakes as the wall tears. What the
+target. The entry is one continuous camera path that opens in the window before
+its own (C69): slot 8's stand held while its face gives off its particles, a
+swing up after them, the picture rolled 128° about the stand's view ray onto
+the low stand — the camera under the curve, looking up the tunnel (C61) — and
+the path lands on the hold at the pulse without a crash or recoil (C68); the
+head races in from the upper left with its trail laid behind it, and the glide
+then carries the head to the upper left and holds it there (C56, C57, C61, C68);
+the leave shakes as the wall tears. What the
 interior makes visible: a tunnel receding upward past a held eye, a dark end
 never reached, the curve overhead, the head holding its place on the film.
 
@@ -515,8 +519,8 @@ benchmarks, the name of any race, and the core's purpose.
 |---|---|---|---|
 | Copy | "Tens of thousands of GPUs wired into one supercomputer." | "63,744 accelerators in 166 racks, 10,624 nodes." | [`script.md`](../../../reference/06_script/script.md) § 8; [`timing.js`](../../../film/timing.js) · s09; `stage1/C16` |
 | Date | Month-a-step walk, 2022.12 → 2024.09, 22 ticks | Holds 2023; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; [`tracks.md`](../../../reference/07_timeline/tracks.md) row 136 |
-| Device | A tunnel of blocks the camera rides through, born out of its opening's rim, its wall still through the hold, streaking radially at its exit; the core a dense heart with a wide halo of points | A tunnel of rack staves on a conveyor, born unseen at the far end and wiped in from its far end by each thing's own ring as the camera dives; the window before it turning to vapour that climbs; a comet of dust at the head's lower right and motes in the tunnel; the courses stream through the hold, on the person's word; the curve kept | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; Frame 9; [`space.md`](space.md) · Slot 9; [`choices.md`](choices.md) · C56, C61, C62 |
-| Camera | The entry's fit fails; the hold reads locked with the wall still; the exit streaks radially, the head fires left, a blurred mass sweeps the lens, then black | The rig's dash dropping under the curve onto the crash and back to a low stand (−50°); the glide carrying the head and the curve behind it to the upper left; the tear's tremor; no roll | [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9; [`choices.md`](choices.md) · C56, C57, C61 |
+| Device | A tunnel of blocks the camera rides through, born out of its opening's rim, its wall still through the hold, streaking radially at its exit; the core a dense heart with a wide halo of points | A tunnel of rack staves on a conveyor, born unseen at the far end and wiped in from its far end by each thing's own ring (k−23…−11); the window before it giving off clean dashes that climb and reach the tunnel first, fading before the tunnel's own dust stands; a comet of dust at the head's lower right and motes in the tunnel; the courses stream and rise through the hold, on the person's word; the head's sparks and the trail's pulses ours by direction; the sky empty inside | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; Frame 9; [`space.md`](space.md) · Slot 9; [`choices.md`](choices.md) · C56, C61, C62, C68, C70 |
+| Camera | The entry's fit fails; the hold reads locked with the wall still; the exit streaks radially, the head fires left, a blurred mass sweeps the lens, then black | One continuous path in on the low stand rolled (−50°, −128°), landing on the hold without a crash; the glide carrying the head to the upper left with its trail behind it; the tear's tremor | [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9; [`choices.md`](choices.md) · C56, C57, C61, C68, C69 |
 | Effects | Dust core as soft discs; month ticks; radial warp at the exit | Dust and motes ride the conveyor, a fast one the streak of its run in the exposure; the exit is the flung tunnel with the tremor, not the reference's radial warp | [`effects.md`](../../../reference/08_notes/effects.md) E14 (dust core), E9 (month ticks), E3 (radial warp); Frame 9 |
 
 Borrowed: the tunnel ride, the unresolved core, and the flung-tunnel leave.

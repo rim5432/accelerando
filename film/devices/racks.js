@@ -1,11 +1,11 @@
 // Stage 4 · slot 9 · Aurora, 2023: the tunnel of racks the camera looks up from below (stage4/T5.1). Clauses:
-// stage4/A26–A30, A35–A37. Authored in the station's frame (`systems/camera.js`): the origin on the tunnel's
+// stage4/A26–A30, A35–A41. Authored in the station's frame (`systems/camera.js`): the origin on the tunnel's
 // axis where the stand looks, z toward the camera along its ray; a length is in film px at the station's depth.
 // Every state is a function of the instant.
 import { LENS, PIXEL, STATION_AIM } from "/film/systems/camera.js";
 import { FILM, NODES } from "/film/timing.js";
+import { EMBER, MOTE, PAPER, inksOf, makeSprites, seeded, tailOf } from "/film/systems/sprites.js";
 import { OPEN, PALETTE } from "/film/systems/tokens.js";
-import { MOTE, PAPER, inksOf, makeSprites, seeded } from "/film/systems/sprites.js";
 
 // The tunnel: courses of racks — a stave whose face is turned to the axis, lit wires along its length —
 // set apart by dark channels and laid one course behind another up the axis, the seams staggered. The
@@ -28,27 +28,27 @@ const FOCAL = FILM.height / 2 / Math.tan((LENS.fov * Math.PI) / 360); // the len
 const CORNER = Math.hypot(FILM.width, FILM.height) / 2 + 150; // the wipe is whole once it passes the frame's corners
 const WARM = 0.08; // of the staves: an amber rack
 const LIT = 1.45; // of the panel's albedo: a face lands where the reference's does where the key reaches it
+const EVEN = [0.84, 0.04]; // of the solid's tone: what a face keeps without the key, and of the key's own — the ring is lit all round, the key's off-side included (stage4/C68)
 
 const NODE = NODES.find((node) => node.id === "s09");
 const DOCK = NODE.change.arrive;
-// The window before this one turns to vapour from the frame its slab begins to drop (devices/panel.js ·
+// The window before this one turns to vapour from the frame before its slab begins to drop (devices/panel.js ·
 // LEAVE, f833): the device is on the film from there (A35).
 const SEND = 833 - DOCK - 2;
-const SHOW = NODE.f0 - DOCK; // the window's first frame
-const BORN = -12; // from here the tunnel wipes in from its far end over the dive
-const WIPE_FOR = 10;
+const BORN = -23; // from here the tunnel wipes in from its far end over the camera's swing up into it
+const WIPE_FOR = 12;
 const TEAR = 104; // the tunnel is flung off from here, every stave gone by the next window's first frame; the head bolts twelve frames later
 const GONE = TEAR + 10;
 
 // The conveyor's speed, station px a frame: a step of speed eased in over its span, and held — the courses
-// stream from the moment the far end is in, fastest through the dive and the recoil, settling to the
-// cruise, rising through the hold, and flung at the tear. Its place is the steps' run: each a ramp and
-// then the speed it has reached, carried on.
+// stream from the moment the camera swings up after the vapour, settle to the cruise as it lands, rise
+// through the hold as the camera climbs, rise gently on toward the tear, and are flung at it. Its place is
+// the steps' run: each a ramp and then the speed it has reached, carried on.
 const SPEED = [
-  [-12, 4, 120],
-  [-12, 6, 400],
-  [0, 24, -400],
-  [40, 70, 80],
+  [-25, 4, 420],
+  [-14, 26, -250],
+  [10, 60, 70],
+  [78, 26, 35],
   [TEAR, 3, 1500],
 ];
 const within = (p) => {
@@ -140,9 +140,10 @@ function rackMaterial(THREE, materials, wipe, eyeZ) {
     varying vec2 vUv;
     varying vec3 vTint;`,
     ],
-    // The end a stave turns to the camera is an edge of the wall, not a face the key is turned to.
-    ["float tone = 0.12 +", "float tone = (0.12 +"],
-    ["/ 3.0;", "/ 3.0) * (vFace > 0.5 ? 0.5 : 1.0);"],
+    // A face is lit much the same all round the ring, as the reference's are, and the key only models it;
+    // the end a stave turns to the camera is an edge of the wall, not a face the key is turned to.
+    ["float tone = 0.12 +", `float tone = (${EVEN[0]} + ${EVEN[1]} * (`],
+    ["/ 3.0;", "/ 3.0)) * (vFace > 0.5 ? 0.5 : 1.0);"],
     [
       "gl_FragColor = vec4(warmed * tone + ember * pool + vec3(lobe) + warmed * edge, 1.0);",
       `float wires = 0.0;
@@ -321,25 +322,117 @@ export function makeRacks(THREE, materials) {
       tw: 1.5 + 2.5 * chance(),
     };
   });
-  // The vapour (A35): the window's substance leaving it as streaks — born over the window's whole face
-  // from the frame before its slab drops, rising up the window's own up faster than the slab falls,
-  // thinning as they climb and gone by the head's strike; the camera drops under the curve and goes in
-  // after them.
-  const VAPOUR = { count: 1100, for: 17, rise: [120, 190], life: [10, 16] };
-  const vapour = Array.from({ length: VAPOUR.count }, () => ({
-    at: [chance(), chance()],
-    born: SEND + chance() * VAPOUR.for,
-    rise: between(VAPOUR.rise),
-    side: between([-9, 9]),
-    life: between(VAPOUR.life),
-    size: 1.1 + 1.4 * chance(),
-    alpha: 0.45 + 0.55 * chance(),
-    ink: chance() < 0.35 ? PAPER : MOTE,
-  }));
+  // The window's particles (A35, C68): what its face gives off as it goes — a few clean dots and no cloud —
+  // faster than the head and into the tunnel ahead of it. Each lifts off the face where the window stood,
+  // climbs its own up, bends once for the axis and gathers with the rest toward the tunnel's throat, and
+  // is gone as it reaches it: nothing of it stays inside to stand against the tunnel's own dust. A dot's
+  // tail is capped short — a hint of its run, never a line (C67, A40).
+  const VAPOUR = {
+    count: 260,
+    for: 6, // frames births are spread over, while the slab has hardly begun to drop
+    bend: [340, 760], // px up its own up before it turns for the axis
+    run: [2000, 3400], // px along the axis when it is spent, short of the far end
+    take: [11, 16], // frames to get there
+    sway: [4, 24], // px a particle wanders either side of its birth place, at its most as it nears the throat
+    mist: 0.04, // of them: a larger, fainter dot — the least hint of vapour about the rest
+    tail: 220, // px: the most of its run a dot is drawn with — its true travel under the shutter, so it holds through the eight samples and reads as a dash that rises
+  };
+  const vapour = Array.from({ length: VAPOUR.count }, (_, i) => {
+    const u = chance();
+    const mist = i < VAPOUR.count * VAPOUR.mist;
+    return {
+      at: [0.05 + 0.9 * chance(), 0.04 + 0.9 * chance()],
+      born: SEND + chance() * VAPOUR.for,
+      bend: between(VAPOUR.bend),
+      run: between(VAPOUR.run),
+      take: between(VAPOUR.take),
+      lift: between([4, 16]), // px off the face toward its viewer as it lets go
+      sway: between(VAPOUR.sway),
+      drift: between([-0.6, 0.6]), // of its sway: a settled lean, so the field spreads and does not jitter
+      phase: chance() * Math.PI * 2,
+      aside: between([-110, 110]), // px either side of the axis it makes for, so the stream keeps a width
+      size: mist ? between([5, 8]) : 4.2 + 3.0 * chance() ** 2,
+      alpha: mist ? between([0.05, 0.09]) : 0.8 + 0.2 * chance(),
+      ink: u < 0.86 ? PAPER : MOTE,
+    };
+  });
+  // The head's sparks (C68): a burst on the pulse — born over the dash's last frame so it stands on the
+  // pulse frame itself, a star of streaks about the dot, brightest a frame or two in, decelerating hard
+  // and cooling white → amber → ember, gone by about k16 — then a stream through the hold, thrown along
+  // the trail up the picture's upper left, each a short streak of its own run, white near the head and
+  // cooling as it goes, carried a little toward the lens with the tunnel's air. Part of the burst flies
+  // as jets: long, fast spikes that clear the arrival ring while that ring is still tight about the dot.
+  const SPARK = {
+    burst: 140,
+    jets: 0.3, // of the burst
+    stream: 470,
+    life: [
+      [9, 15], // the corona's: spent by about k16
+      [6, 10], // the jets': spent soon after their flight
+      [12, 20], // the stream's
+    ],
+    reach: [
+      [26, 96], // px from the head a throw spends itself over, at the head's depth
+      [180, 320],
+      [40, 180],
+    ],
+    drag: [
+      [1.4, 3.2], // frames a throw takes to die out: the corona brakes hard, the stream runs on
+      [0.9, 1.4],
+      [2.5, 5],
+    ],
+    back: [(124 * Math.PI) / 180, (154 * Math.PI) / 180], // where the stream is thrown: along the trail, up the picture's upper left
+    bend: [
+      [-0.3, 0.3], // rad a throw's line turns while it spends itself, so streaks bend as they slow
+      [-0.12, 0.12],
+      [-0.16, 0.16],
+    ],
+    drift: 0.4, // of the conveyor's run the tunnel's air carries a stream spark by; a burst's, a tenth of that
+    deep: [
+      [-110, 80], // px off the head along the axis at the throw's end: most toward the far end
+      [-60, 60],
+      [-380, 130],
+    ],
+    run: [2.0, 2.0, 1.3], // frames of its own run a streak is drawn over, past the shutter, so it holds under the samples
+    cap: [40, 40, 26], // px at the head's depth: the most a streak stands at — the burst's long, the stream's short
+    size: [
+      [2.4, 2.4],
+      [2.8, 2.6],
+      [1.7, 2.3],
+    ],
+    alpha: [
+      [0.7, 0.3],
+      [0.85, 0.15],
+      [0.35, 0.5],
+    ],
+  };
+  const sparks = Array.from({ length: SPARK.burst + SPARK.stream }, (_, i) => {
+    const burst = i < SPARK.burst;
+    const kind = burst ? (i < SPARK.burst * SPARK.jets ? 1 : 0) : 2; // 0 the corona, 1 its jets, 2 the stream
+    const [w0, w1] = SPARK.size[kind];
+    const [a0, a1] = SPARK.alpha[kind];
+    return {
+      born: burst ? chance() - 1 : 3 + ((i - SPARK.burst) / SPARK.stream) * (TEAR - 8),
+      burst,
+      ramp: burst ? 0.55 : 1.2, // frames to full light: the burst pops on the pulse, a stream spark eases in
+      angle: burst ? chance() * Math.PI * 2 : between(SPARK.back),
+      bend: between(SPARK.bend[kind]),
+      reach: between(SPARK.reach[kind]),
+      drag: between(SPARK.drag[kind]),
+      carried: SPARK.drift * (burst ? 0.1 : 1),
+      deep: between(SPARK.deep[kind]),
+      run: SPARK.run[kind],
+      cap: SPARK.cap[kind],
+      white: burst ? 1.6 : 2.2, // frames it stays white-hot before the amber takes it
+      size: w0 + w1 * chance() ** 2,
+      alpha: a0 + a1 * chance(),
+      life: between(SPARK.life[kind]),
+    };
+  });
   const dust = makeSprites(
     THREE,
     inksOf(THREE),
-    comet.length + discs.length + motes.length + vapour.length,
+    comet.length + discs.length + motes.length + vapour.length + sparks.length,
     THREE.AdditiveBlending,
     4,
   );
@@ -354,15 +447,15 @@ export function makeRacks(THREE, materials) {
   const AY = new THREE.Vector3(0, 1, 0);
   const AZ = new THREE.Vector3(0, 0, 1);
   const eyeAt = new THREE.Vector3();
+  const ride = new THREE.Vector3();
+  const head = new THREE.Vector3();
 
   // The window the vapour rises from (world.html · reads): where the window's device is placed and the
-  // extent of its faces, read each instant — not where that device's own exit has carried its slab, so the
-  // vapour leaves the window's place as the slab drops from under it — with the window's own right and up
-  // in this frame.
+  // extent of its face, in this frame — its resting place, not where its own exit has carried its slab —
+  // with the window's own right and up.
   const face = new THREE.Box3();
   const turn = new THREE.Matrix4();
   const placed = new THREE.Vector3();
-  const here = new THREE.Vector3();
   function windowOf(panel) {
     if (!panel) throw new Error("racks: no window to rise from (world.html · reads)");
     panel.updateMatrixWorld();
@@ -378,14 +471,17 @@ export function makeRacks(THREE, materials) {
       at: placed.setFromMatrixPosition(turn).divideScalar(PIXEL).clone(),
       right: new THREE.Vector3(1, 0, 0).transformDirection(turn),
       up: new THREE.Vector3(0, 1, 0).transformDirection(turn),
+      out: new THREE.Vector3(0, 0, 1).transformDirection(turn),
       w: (face.max.x - face.min.x) / PIXEL,
       h: (face.max.y - face.min.y) / PIXEL,
     };
   }
+  const spot = new THREE.Vector3();
+  const facing = new THREE.Quaternion();
 
-  // `eye` is the camera's place in this frame, px; `travel`, the head's own in the hold; `panel`, the
-  // window's device (world.html · the mount loop).
-  function play(k, _ride, travel, eye, panel) {
+  // `eye` is the camera's place in this frame, px; `travel`, the head's own in the hold; `ride`, where the
+  // head's station is off its dock through the dash; `panel`, the window's device (world.html · the mount loop).
+  function play(k, dash, travel, eye, panel) {
     const shown = k >= SEND && k < GONE;
     world.visible = shown;
     if (!shown) return;
@@ -393,9 +489,11 @@ export function makeRacks(THREE, materials) {
     object.updateMatrixWorld();
     frame.value.copy(object.matrixWorld).invert();
     eyeZ.value = eyeAt.z;
-    // The tunnel wipes in from its far end over the dive and all of it goes at the tear (A36).
-    wipe.value = CORNER * within((k - BORN) / WIPE_FOR);
-    fade.value = within((k - SHOW) / 4) * (1 - within((k - TEAR) / 4));
+    // The tunnel wipes in from its far end over the camera's swing into it, its dark arriving with the
+    // courses so nothing floats over the sky (A36), and all of it goes at the tear.
+    // The far half of the tunnel is in by a third of the wipe: the throat is there to receive the vapour.
+    wipe.value = CORNER * within((k - BORN) / WIPE_FOR) ** 0.5;
+    fade.value = within((k - BORN) / WIPE_FOR) * (1 - within((k - TEAR) / 4));
     const phi = flow(k);
     const run = speed(k) * OPEN;
 
@@ -434,45 +532,48 @@ export function makeRacks(THREE, materials) {
     // Dust shows with the tunnel: a thing stands only once its own ring on the film is inside the wipe, as a
     // course is; `hidden` writes it out.
     const hidden = (i) => dust.put(i, [0, 0, 0], 0, 0, MOTE);
-    const outside = (head) =>
-      (Math.hypot(head[0], head[1]) * FOCAL) / near(head[2]) > wipe.value - 120;
+    const outside = (seat) =>
+      (Math.hypot(seat[0], seat[1]) * FOCAL) / near(seat[2]) > wipe.value - 120;
+    // Where the head is: its dock below the axis, off it through the dash, and by its own travel in the hold.
+    ride.copy(dash).applyQuaternion(facing.copy(object.quaternion).invert()).divideScalar(PIXEL);
+    head.set(ride.x + travel.x, ride.y - STATION_AIM + travel.y, ride.z);
     comet.forEach((p, i) => {
       const turn = p.phase + t * p.rate;
       const z = COMET.at[2] + p.lift;
-      const head = [
-        COMET.at[0] + travel.x + Math.cos(turn) * p.r,
-        COMET.at[1] + travel.y + Math.sin(turn) * p.r * 0.8,
+      const seat = [
+        COMET.at[0] + head.x + Math.cos(turn) * p.r,
+        COMET.at[1] + head.y + STATION_AIM + Math.sin(turn) * p.r * 0.8,
         flung(z, lunge),
       ];
-      if (outside(head)) return hidden(i);
-      const depth = near(head[2]);
+      if (outside(seat)) return hidden(i);
+      const depth = near(seat[2]);
       const light =
         p.alpha * (0.65 + 0.35 * Math.sin(t * p.tw + p.phase)) * (6000 / depth) ** 0.5 * fade.value;
       const size = Math.min(90, p.size * (6000 / depth) ** 0.7);
-      if (lunge) dust.streak(i, head, [head[0], head[1], flung(z, was)], size, light, p.ink);
-      else dust.put(i, head, size, light, p.ink);
+      if (lunge) dust.streak(i, seat, [seat[0], seat[1], flung(z, was)], size, light, p.ink);
+      else dust.put(i, seat, size, light, p.ink);
     });
     discs.forEach((p, i) => {
-      const head = [
+      const seat = [
         p.at[0] + Math.sin(t * p.drift + p.phase) * p.sway,
         p.at[1] + Math.cos(t * p.drift * 0.8 + p.phase) * p.sway * 0.6,
         flung(p.at[2], lunge),
       ];
-      if (outside(head)) return hidden(comet.length + i);
-      const depth = near(head[2]);
+      if (outside(seat)) return hidden(comet.length + i);
+      const depth = near(seat[2]);
       const light =
         p.alpha * (0.7 + 0.3 * Math.sin(t * 1.3 + p.phase)) * (6000 / depth) ** 0.5 * fade.value;
       const size = Math.min(140, p.size * (6000 / depth) ** 0.7);
       if (lunge)
         dust.streak(
           comet.length + i,
-          head,
-          [head[0], head[1], flung(p.at[2], was)],
+          seat,
+          [seat[0], seat[1], flung(p.at[2], was)],
           size,
           light,
           MOTE,
         );
-      else dust.put(comet.length + i, head, size, light, MOTE);
+      else dust.put(comet.length + i, seat, size, light, MOTE);
     });
     motes.forEach((p, i) => {
       const z = FAR + ((p.at + phi) % SPAN);
@@ -493,26 +594,99 @@ export function makeRacks(THREE, materials) {
         MOTE,
       );
     });
-    // The vapour: a streak as long as its run under the shutter, thinning as it climbs.
-    const pane = k < SEND + VAPOUR.for + VAPOUR.life[1] ? windowOf(panel) : null;
+    // The vapour: each particle at its age along its quadratic, off its birth place by its wander — a dot
+    // that gives its light up as it nears the throat and is gone inside it.
+    const pane = k >= SEND && k < SEND + VAPOUR.for + VAPOUR.take[1] ? windowOf(panel) : null;
+    if (pane) {
+      for (const p of vapour) {
+        spot
+          .copy(pane.at)
+          .addScaledVector(pane.right, (p.at[0] - 0.5) * pane.w)
+          .addScaledVector(pane.up, (p.at[1] - 0.5) * pane.h);
+        p.from = [spot.x, spot.y, spot.z];
+        p.turn = [
+          spot.x + pane.up.x * p.bend,
+          spot.y + pane.up.y * p.bend,
+          spot.z + pane.up.z * p.bend,
+        ];
+        p.to = [p.aside, p.aside * 0.6, -p.run];
+      }
+    }
+    const along = (p, a) => {
+      const x = Math.min(Math.max(a / p.take, 0), 1);
+      const u = x ** 1.8; // slow as it lets go, quickly clear of the face and at its fastest into the throat
+      const v = 1 - u;
+      const stray = p.sway * (p.drift * x + Math.sin(p.phase + a * 0.5) * x * x);
+      const off = p.lift * Math.min(1, a / 3);
+      return [0, 1, 2].map(
+        (c) =>
+          v * v * p.from[c] +
+          2 * v * u * p.turn[c] +
+          u * u * p.to[c] +
+          pane.right.toArray()[c] * stray +
+          pane.out.toArray()[c] * off,
+      );
+    };
     vapour.forEach((p, i) => {
       const a = k - p.born;
       const index = comet.length + discs.length + motes.length + i;
-      if (!pane || a < 0 || a >= p.life) return hidden(index);
-      // A streak does not run back past its birth.
-      const spot = (u) =>
-        here
-          .copy(pane.at)
-          .addScaledVector(pane.right, (p.at[0] - 0.5) * pane.w + p.side * u)
-          .addScaledVector(pane.up, (p.at[1] - 0.5) * pane.h + p.rise * u)
-          .toArray();
+      const x = a / p.take;
+      if (!pane || a < 0 || x >= 1) return hidden(index);
+      const seat = along(p, a);
+      const depth = near(seat[2]);
       dust.streak(
         index,
-        spot(a),
-        spot(Math.max(0, a - OPEN)),
-        p.size * (6000 / near(pane.at.z)) ** 0.7,
-        p.alpha * Math.min(1, a / 2) * (1 - within((a - 0.5 * p.life) / (0.5 * p.life))),
+        seat,
+        tailOf(seat, along(p, Math.max(0, a - OPEN / 2)), VAPOUR.tail),
+        p.size * (1 + 0.3 * x) * (6000 / depth) ** 0.7,
+        p.alpha * Math.min(1, a / 2) * (1 - within((x - 0.5) / 0.5)), // at its light to the middle of its flight, then fading into the throat
         p.ink,
+      );
+    });
+    // The sparks: where a throw with its drag has carried each — its line bending while it spends itself —
+    // and the tunnel's air with it. The streak runs back over `run` frames of the spark's own path, capped
+    // at `cap` px, so it holds whole under the shutter's samples; the light peaks a frame or two after
+    // birth, and cools white → amber → ember as the spark ages. The HUD's year and title band keeps only
+    // a third of a spark's light, so it stays legible.
+    const filmPx = (seat) => {
+      const d = Math.max(eyeAt.z - seat[2], 1);
+      return [
+        FILM.width / 2 + ((seat[0] - eyeAt.x) * FOCAL) / d,
+        FILM.height / 2 - ((seat[1] - eyeAt.y) * FOCAL) / d,
+      ];
+    };
+    const banded = (seat) => {
+      const [x, y] = filmPx(seat);
+      return x >= 300 && x <= 780 && y >= 300 && y <= 720;
+    };
+    sparks.forEach((p, i) => {
+      const a = k - p.born;
+      const index = comet.length + discs.length + motes.length + vapour.length + i;
+      if (a < 0 || a >= p.life || k >= TEAR) return hidden(index);
+      const fling = (age) => {
+        const s = 1 - Math.exp(-Math.max(age, 0) / p.drag);
+        const line = p.angle + p.bend * s;
+        return [
+          head.x + Math.cos(line) * p.reach * s,
+          head.y + Math.sin(line) * p.reach * s,
+          flung(head.z + p.deep * s + p.carried * (flow(k) - flow(p.born)), lunge),
+        ];
+      };
+      const seat = fling(a);
+      const depth = near(seat[2]);
+      const hot = 1 - (a / p.life) ** 1.6;
+      dust.streak(
+        index,
+        seat,
+        tailOf(seat, fling(a - p.run), p.cap),
+        p.size * (6000 / depth) ** 0.7,
+        p.alpha *
+          Math.min(1, a / p.ramp) *
+          hot *
+          within((depth - 260) / 520) *
+          fade.value *
+          (banded(seat) ? 0.35 : 1),
+        a < p.white ? PAPER : a < p.life * 0.45 ? MOTE : EMBER,
       );
     });
     dust.sync();
@@ -523,7 +697,7 @@ export function makeRacks(THREE, materials) {
   const park = new THREE.Vector3(0, -STATION_AIM, 0);
   park.multiplyScalar(PIXEL);
 
-  play(-100, 0, { x: 0, y: 0 }, (out) => out.set(0, 0, 0), null);
+  play(-100, new THREE.Vector3(), { x: 0, y: 0 }, (out) => out.set(0, 0, 0), null);
 
   return {
     object,
@@ -541,6 +715,8 @@ export function makeRacks(THREE, materials) {
       far: FAR,
       length: LENGTH,
       send: SEND,
+      born: BORN,
+      wipeFor: WIPE_FOR,
       tear: TEAR,
     },
     count: {
@@ -549,6 +725,7 @@ export function makeRacks(THREE, materials) {
       discs: discs.length,
       motes: motes.length,
       vapour: vapour.length,
+      sparks: sparks.length,
     },
     // What a check reads back (snapshots/tunnel.mjs): the instances, the dust, the shared uniforms and the
     // window as the device reads it.
