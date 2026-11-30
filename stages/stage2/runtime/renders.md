@@ -1,7 +1,9 @@
 # Stage 2 outputs
 
-Historical outputs stay under `renders/` because the log cites them there. New runs go to
-`work/stage2/renders/<run>/` and are cited here by manifest; binaries never enter Git. The table is
+Historical outputs stay under `renders/` because the log cites them there. The shelf
+`work/stage2/` is gone (`C135`): the eight artifacts the `P7` review read — four pair strips and
+four rule sheets, 2.82 MB — are filed under `renders/stage2-review/` and indexed below, and a
+later run of this slice belongs to a later stage's bench. Binaries never enter Git. The table is
 append-only; it records every historical version, not only the current slice.
 
 | Run | Bytes | SHA-256 (12) | Where |
@@ -32,3 +34,11 @@ append-only; it records every historical version, not only the current slice.
 | `stage2-t5-stars.mp4` | 719,843 | `560a98a55591` | `renders/stage2-t5-stars.mp4` |
 | `stage2-t5.mp4` | 5,098,235 | `a2d764ab8455` | `renders/stage2-t5.mp4` |
 | `stage2-whole.mp4` | 58,033,308 | `2736db0ee5d9` | `renders/stage2-whole.mp4` |
+| `stage2-review/strips/f144-pair.png` | 454,431 | `0673b6aa4757` | `renders/stage2-review/strips/f144-pair.png` |
+| `stage2-review/strips/f150-pair.png` | 735,934 | `04f41306e88f` | `renders/stage2-review/strips/f150-pair.png` |
+| `stage2-review/strips/f156-pair.png` | 666,923 | `32511c8e7a4d` | `renders/stage2-review/strips/f156-pair.png` |
+| `stage2-review/strips/f162-pair.png` | 672,931 | `e56999c0e4f8` | `renders/stage2-review/strips/f162-pair.png` |
+| `stage2-review/rule/sheet-1-f150-outer.png` | 53,880 | `16186ad36926` | `renders/stage2-review/rule/sheet-1-f150-outer.png` |
+| `stage2-review/rule/sheet-2-f162-outer.png` | 53,459 | `8334ccee2353` | `renders/stage2-review/rule/sheet-2-f162-outer.png` |
+| `stage2-review/rule/sheet-3-f150-inner.png` | 76,185 | `a2a0286146a1` | `renders/stage2-review/rule/sheet-3-f150-inner.png` |
+| `stage2-review/rule/sheet-4-slot5.png` | 244,043 | `cf8eddb78e4c` | `renders/stage2-review/rule/sheet-4-slot5.png` |

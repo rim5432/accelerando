@@ -492,8 +492,8 @@ and the board is matter; no other frame moved.
   as the day's record and their shelf named as retired here; the sheet's two dead `work/aes*`
   paths dropped to prose.
 - **T25.3** The deletion: `before/`, `after/`, `attr/`, `rule/` (minus its four sheets),
-  `iso-a/`, the three root scripts, the six directories and `work/stage2/`; 89 files and 29.0 MB
-  gone; every `test ! -e` the sheet carries runs.
+  `iso-a/`, the three root scripts and the six directories — the shelf `T25.1` read (97 files,
+  31.8 MB); 89 files and 29.0 MB gone; every `test ! -d` in the sheet's history now holds.
 - **T25.4** The record: `L69`, this Status, `E25` retired and `P8` sealed, the sheet's Standing
   re-judged.
 - Out of scope: every `film/` file, `timing.js`, the two probes, the tools, the film's grammar;
@@ -503,4 +503,4 @@ and the board is matter; no other frame moved.
   hashes `renders.md` carries; `python tools/docs_links.py` 0 unresolved; `python
   tools/stage_check.py` zero for this stage.
 
-**Status.** Open — `C135`; the shelf stands, `E25`.
+**Status.** Done — L69 (`C135`, `R171`).
