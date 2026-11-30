@@ -53,18 +53,35 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 - **Family.** Volume: a tree of links with depth in its branches, read by the order its
   layers cross the frame ([`stage1/design/space.md`](../../stage1/design/space.md) · *Seven set
   families*, Volume).
-- **What stands.** A search tree of `wire` links; one path lit from root to its end, the beam's
-  head at the path's front. Unlit branches are the candidates not taken. No surface, no solid,
-  no world token.
+- **What stands.** IMO 2025 P2's construction, solved and set on a vertical line of centres:
+  Ω (centre M, the smaller, lower) and Γ (centre N, the larger, upper) meet at A and B; the
+  line MN cuts Ω at C and Γ at D, with C, M, N, D in that order; P is the circumcentre of
+  △ACD; the line AP meets Ω again at E and Γ again at F; H is the orthocentre of △PMN. Every
+  point is where its construction puts it — rΩ 2.0, rΓ 2.6, MN 2.5 (raw), solved by
+  [`../../../work/geometry_p2.py`](../../../work/geometry_p2.py). The beam is the pen; the ink is
+  `wire` at two weights, each stroke a ribbon 0.042 u (the given lines) and 0.031 u (the
+  construction that puts the derived points) wide (`C57`); the last mark of the page is the
+  circumcircle of △ACD, drawn as a dashed ring after the altitude that puts H (`C55`). Points
+  A–H, M, N, P as staging, one letter a point. There is no surface, no solid, no token but the
+  line and the head.
 - **Support · ground · void.** The tree floats; no plinth, no floor, no shadow-catcher. Its
   root sits in the lower frame, the crown rises into the upper frame. The bottom of the frame is
   black.
-- **Extent at the hold** (`frames.csv` f1116, still 37.20 s): object bbox (0, 222)–(433, 842)
-  on the 480 × 852 capture — 90.2 % of the width, 72.8 % of the height; centroid at 40.7 % ×,
-  57.2 % y; `obj_n` 5,623. The hold band (±12 frames) holds a median 91.5 % width, 73.5 %
-  height.
-- **Light / material.** Links are `wire`; the lit path is the beam's own line; the head carries
-  the `ember`. The lit-solid model does not apply: this is line, not face.
+- **Extent at the hold** (probe plate, t = 3.0 s, still 44.90 s): bbox (72, 593)–(896, 1812) — 75.8 %
+  width, 63.5 % height; centroid 44.8 % ×, 62.6 % y. Band: 74.4 % width, 70.3 % height,
+  centroid 45.3 % / 62.6 %. The 6.8 pp height gap is real: the band's height counts the
+  reference's dashed halo, which this slot does not carry (A14) — the page carries its own
+  dashed ring instead, the circumcircle of △ACD (`C55`), and no halo. Filmed under ×1.05 and
+  `aim x 110 px` (`C55`), A sits on the plate's left edge and the ring closes inside 1080: the
+  same proportion, and no new percentage is claimed for the film.
+- **Light / material.** Flat ink on nothing: `wire` lines, one face for the point labels,
+  brighter on the given lines than on the construction that puts the derived points (0.90 /
+  0.60 alpha). Two things read as light and are not: the ink the pen has just written keeps
+  the ember's own colour for 0.42 s behind the head (`C56`), the travelling head throws a
+  spray of ember points (`C56`, denser since `C58`), and once the last stroke closes the whole
+  page rings twice in that same colour and is `wire` again before the exit (`C58`). No glow,
+  no shadow, no outline on the type, no pass over the frame
+  ([`frame.md`](../../../frame.md) · *Light*, *Type*).
 - **Entrance · exit.** Arrives out of slot 10's tangle as the root is found; leaves as the
   tree's own lines collapse into vertical streaks (gap 40.2–41.0, `camera.md` § 3).
 - **What it affords.** Near-hold while it grows; pull-back to show the canopy whole; a lateral

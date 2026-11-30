@@ -16,6 +16,8 @@ L30); both nodes now admit material of our own on the structure the gate holds, 
 `T3`'s status names are the list it is piled from ([`plan.md`](plan.md) · T3 · Status). A period row,
 not a new page.
 
+The act's branch landed on the trunk on 2026-11-30 (`C54`): the act now lives on the one tree, and the worktree and its branch retire with the gate.
+
 ## The line
 
 The `Plan` column is the admission. A task inside a sealed range is not reopened; a new task

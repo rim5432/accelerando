@@ -13,6 +13,8 @@
 > **The plan stays open.** The policy line seals T1; T2 and T3 are open, and from `S3b` on both
 > pile material of our own on the structure the gate read (`C34`); slots 2–3 and the acts after are
 > out. A task outside the `In` is a period row, not a task.
+>
+> The act's branch landed on the trunk on 2026-11-30 (`C54`); the one law it was measured to is `constraints.md` · K22.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C30`).
