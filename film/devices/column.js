@@ -59,13 +59,14 @@ const QUICK = 24; // px a frame: past it a dot is drawn as its run, as a bead on
 const OUT = [30, 110]; // px a frame a blown dot leaves the axis
 const DOWN = [30, 110]; // px a frame it is carried down the axis
 const TRAIL = { foot: -2600, top: 1900, light: 0.9 };
-const SURGE = 64; // sparks that ride the bands' leading edges — stage4/A59
+const SURGE = 96; // sparks that ride the bands' leading edges — stage4/A59
 const BANDS = 2; // currents in flight at once, half a climb apart, so the red never leaves the weave
 const RIBS = STRANDS * 3 * BANDS; // ribbons: three runs of a strand, per band
-const ARCS = 20; // strokes that jump thread to thread inside the bands
-const SURGE_W = [20, 29, 78]; // window frames: the first climb's, one climb's length, its last
+const HOT = STRANDS * BANDS; // pale filaments at the crest of each band, so the current runs white-hot
+const ARCS = 34; // strokes that jump thread to thread inside the bands
+const SURGE_W = [20, 22, 78]; // window frames: the first climb's, one climb's length, its last
 const SURGE_H = 620; // px of the axis a band is deep
-const GLOW = 16; // soft discs that carry the bands' bloom across their fronts
+const GLOW = 24; // soft discs that carry the bands' bloom across their fronts
 const WORD = "Scaling Law"; // the storm's one piece of lettering — stage4/A60
 const WORD_SIZE = 50; // px, in the film's own face
 const WORD_W = [40, 8, 74]; // window frames: its first, its reveal, its last
@@ -96,7 +97,7 @@ export function makeColumn(THREE) {
   const runs = makeSprites(
     THREE,
     inks,
-    COMETS + PASSES + STORMS + 4 + FLARES + RIBS + ARCS + SURGE + GLOW,
+    COMETS + PASSES + STORMS + 4 + FLARES + RIBS + HOT + ARCS + SURGE + GLOW,
     THREE.AdditiveBlending,
     4,
   );
@@ -118,12 +119,14 @@ export function makeColumn(THREE) {
     return { v: v.map((c) => c / n), reach: chance(), ember: chance() < 0.4 };
   });
   const surge = Array.from({ length: SURGE }, () => [chance(), chance(), chance()]); // a spark's offset, tail, size
+  const hot = Array.from({ length: HOT }, () => [chance(), chance(), chance()]); // a filament's crest, width, light
   const arc = Array.from({ length: ARCS }, () => [chance(), chance(), chance()]); // a jump's height, reach, width
   const glow = Array.from({ length: GLOW }, () => [chance(), chance(), chance()]); // a bloom disc's place, size, flash
   const STORM_AT = COMETS + PASSES; // where the storm's streaks sit in `runs`
   const BURST = STORM_AT + STORMS;
   const SURGE_AT = BURST + 4 + FLARES; // where the bands' runs sit in `runs`
-  const ARC_AT = SURGE_AT + RIBS; // the jumps', and the sparks', and the bloom's
+  const HOT_AT = SURGE_AT + RIBS; // the filaments', the jumps', the sparks', and the bloom's
+  const ARC_AT = HOT_AT + HOT;
   const SPARK_AT = ARC_AT + ARCS;
   const GLOW_AT = SPARK_AT + SURGE;
   const lens_ = new THREE.Vector3(); // the camera's place in this frame, as the mount gives it
@@ -164,11 +167,11 @@ export function makeColumn(THREE) {
     let x = 16;
     for (const c of chars) {
       const w = ctx.measureText(c).width;
-      ctx.strokeStyle = "rgba(236,64,42,0.26)";
-      ctx.lineWidth = 2 * size * 0.34;
+      ctx.strokeStyle = "rgba(236,64,42,0.18)";
+      ctx.lineWidth = 2 * size * 0.18;
       ctx.strokeText(c, x, canvas.height / 2);
-      ctx.strokeStyle = "rgba(0,0,0,0.5)";
-      ctx.lineWidth = 2 * size * 0.1;
+      ctx.strokeStyle = "rgba(0,0,0,0.6)";
+      ctx.lineWidth = 2 * size * 0.14;
       ctx.strokeText(c, x, canvas.height / 2);
       ctx.fillStyle = tint;
       ctx.fillText(c, x, canvas.height / 2);
@@ -341,7 +344,11 @@ export function makeColumn(THREE) {
       };
       for (let d = 0; d < BANDS; d++) {
         const pass = (climb + d / BANDS) % 1;
-        const band = top - SPAN - SURGE_H * 0.5 + pass * (SPAN + SURGE_H);
+        // The band does not climb smoothly: it stutters and wobbles up the weave, so the current reads
+        // as a discharge fighting its way along the threads rather than as a painted stripe.
+        const band =
+          top - SPAN - SURGE_H * 0.5 + pass * (SPAN + SURGE_H) +
+          26 * Math.sin(k * 1.9 + d * 2.4) + 13 * Math.sin(k * 3.7 + d * 1.1);
         const fade =
           within((k - SURGE_W[0]) / 4) *
           within((SURGE_W[2] - k) / 5) *
@@ -351,30 +358,45 @@ export function makeColumn(THREE) {
           for (let j = 0; j < 3; j++) {
             const sHi = band + SURGE_H * 0.5 - j * rib;
             const mid = Math.max(0, 1 - Math.abs(sHi - band) / (SURGE_H * 0.62));
-            const shimmer = 0.7 + 0.3 * Math.sin(k * 3.2 + b * 1.9 + j * 0.8 + d * 2.1);
+            const shimmer = 0.55 + 0.45 * Math.sin(k * 3.2 + b * 1.9 + j * 0.8 + d * 2.1);
             runs.streak(
               SURGE_AT + (d * STRANDS + b) * 3 + j,
               at(k, b, sHi),
               at(k, b, sHi - rib * 1.06),
-              6.2 + (2.6 * ((b + j) % 3)) / 2,
-              0.95 * mid ** 0.55 * shimmer * fade * light,
+              9.4 + 2.8 * ((b + j) % 3),
+              Math.min(1, 1.2 * mid ** 0.4 * shimmer) * fade * light,
               EMBER,
             );
           }
+        }
+        // The hot heart: a pale filament down each thread's crest, laid inside the red, so the band runs
+        // white where it is strongest and the eye reads current, not pigment.
+        for (let b = 0; b < STRANDS; b++) {
+          const h = hot[d * STRANDS + b];
+          const flick = 0.55 + 0.45 * Math.sin(k * 4.1 + b * 1.3 + d * 2.7);
+          runs.streak(
+            HOT_AT + d * STRANDS + b,
+            at(k, b, band + SURGE_H * 0.5 - 4 + 8 * h[0]),
+            at(k, b, band + SURGE_H * 0.5 - rib * 0.92),
+            2.8 + 1.4 * h[1],
+            (0.24 + 0.16 * h[2]) * flick * fade * light,
+            PAPER,
+          );
         }
         // The jump: a stroke across the weave, from one thread to another, lit for a frame or two.
         for (let i = 0; i < ARCS / BANDS; i++) {
           const a = (i * 3 + d) % STRANDS;
           const c = (a + 5 + (i % 3)) % STRANDS;
-          const sa = band + (0.7 - 1.4 * arc[i][0]) * SURGE_H * 0.5;
-          const sb = sa + (arc[i][1] - 0.5) * 180;
-          const flash = Math.max(0, Math.sin(k * 0.62 + i * 2.3 + d * 1.7)) ** 10;
+          const s = arc[d * (ARCS / BANDS) + i];
+          const sa = band + (0.7 - 1.4 * s[0]) * SURGE_H * 0.5;
+          const sb = sa + (s[1] - 0.5) * 180;
+          const flash = Math.max(0, Math.sin(k * 0.62 + i * 2.3 + d * 1.7)) ** 8;
           runs.streak(
             ARC_AT + d * (ARCS / BANDS) + i,
             at(k, a, sa),
             at(k, c, sb),
-            2.4 + 1.8 * arc[i][2],
-            0.78 * flash * fade * light,
+            3.4 + 2.8 * s[2],
+            Math.min(1, 1.15 * flash) * fade * light,
             EMBER,
           );
         }
@@ -386,8 +408,8 @@ export function makeColumn(THREE) {
             SPARK_AT + d * (SURGE / BANDS) + i,
             at(k, i % STRANDS, sv),
             at(k, i % STRANDS, sv - 30 - 34 * w[1]),
-            3.4 + 3 * w[2],
-            (0.3 + 0.66 * flash) * fade * light,
+            4.2 + 3.4 * w[2],
+            (0.4 + 0.6 * flash) * fade * light,
             EMBER,
           );
         }
@@ -399,8 +421,8 @@ export function makeColumn(THREE) {
           runs.put(
             GLOW_AT + d * (GLOW / BANDS) + i,
             point(rest, radiusAt(top - rest, spreadAt(k)) * 0.92, th),
-            70 + 80 * g[1],
-            (0.14 + 0.18 * flash) * (0.5 + 0.5 * g[2]) * fade * light,
+            90 + 110 * g[1],
+            (0.2 + 0.26 * flash) * (0.5 + 0.5 * g[2]) * fade * light,
             EMBER,
             DISC,
           );
