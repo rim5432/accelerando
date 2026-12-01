@@ -92,6 +92,10 @@ def env_for_render():
         env["TEMP"] = env["TMP"] = TMP_ROOT
     if os.path.exists(EDGE):
         env["HYPERFRAMES_BROWSER_PATH"] = EDGE
+    # The CLI's slot is per user account, so a render in another tree (or its stale
+    # lock) parks this one for minutes. This tool already refuses when the same tree
+    # is rendering, so the account-wide slot is turned off here.
+    env["HYPERFRAMES_RENDER_LOCK"] = "off"
     try:
         s = socket.create_connection(("127.0.0.1", 7890), timeout=0.5)
         s.close()
@@ -135,10 +139,28 @@ def live_render_lock():
                 return pid
 
 
+def other_render_pid():
+    """Two CLIs in one tree share Edge's profile and wedge; the tree renders one at a time."""
+    if os.name != "nt":
+        return None
+    query = ("Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | "
+             "Where-Object { $_.CommandLine -like '*hyperframes.mjs*render*' } | "
+             "ForEach-Object { $_.ProcessId }")
+    p = subprocess.run(["powershell", "-NoProfile", "-Command", query],
+                       capture_output=True, text=True, errors="replace")
+    for line in p.stdout.split():
+        if line.strip().isdigit():
+            return int(line)
+    return None
+
+
 def render_patch(frames_from, frames_to, fps, out, workers, quality, wait):
     owner = live_render_lock()
     if owner and not wait:
         raise SystemExit("another render holds this tree (pid %d); pass --wait to queue behind it" % owner)
+    busy = other_render_pid()
+    if busy:
+        raise SystemExit("a render is already running in this tree (pid %d); one at a time" % busy)
     start = frames_from / fps
     end = frames_to / fps
     npx = None
