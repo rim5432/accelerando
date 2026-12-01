@@ -93,6 +93,12 @@ def env_for_render():
         env["TEMP"] = env["TMP"] = TMP_ROOT
     if os.path.exists(EDGE):
         env["HYPERFRAMES_BROWSER_PATH"] = EDGE
+    # The CLI asks HYPERFRAMES_FFMPEG_PATH before it walks PATH, and the npx
+    # wrapper's child does not see the PATH we prepend: name both binaries.
+    for name, key in (("ffmpeg", "HYPERFRAMES_FFMPEG_PATH"), ("ffprobe", "HYPERFRAMES_FFPROBE_PATH")):
+        cand = os.path.join(FFBIN, name + ".exe")
+        if os.path.exists(cand):
+            env[key] = cand
     # The CLI's slot is per user account: a render in another tree parks this one.
     # The queue is kept, and the tool says so before it happens.
     try:
@@ -127,6 +133,16 @@ def run_stream(cmd, cwd=None, env=None):
 
 def slot_note():
     """The CLI's slot is per user account; say whether this render will wait."""
+    path = slot_lock_path()
+    holder = None
+    if os.path.exists(path):
+        try:
+            holder = json.load(open(path, encoding="utf-8")).get("pid")
+        except (OSError, ValueError):
+            holder = None
+    if isinstance(holder, int) and holder > 0 and not pid_alive(holder):
+        print("render slot: stale lock from pid %d, which is gone - the render clears it first" % holder)
+        return
     owner = live_render_lock()
     busy = other_render_pid()
     pid = owner or busy
@@ -185,7 +201,34 @@ def other_render_pid():
     return None
 
 
+def slot_lock_path():
+    shared = os.environ.get("HYPERFRAMES_RENDER_LOCK_DIR")
+    if shared:
+        return os.path.join(shared, "render.lock")
+    return os.path.join(os.path.expanduser("~"), ".cache", "hyperframes", "locks", "render.lock")
+
+
+def clear_stale_slot():
+    """A killed render leaves its pid in the slot; waiting on it costs the next render minutes."""
+    path = slot_lock_path()
+    if not os.path.exists(path):
+        return
+    try:
+        holder = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    pid = holder.get("pid")
+    if not isinstance(pid, int) or pid <= 0 or pid_alive(pid):
+        return
+    try:
+        os.remove(path)
+        print("render slot: stale lock from pid %d, which is gone - cleared" % pid)
+    except OSError:
+        pass
+
+
 def render_patch(frames_from, frames_to, fps, out, workers, quality, no_wait):
+    clear_stale_slot()
     if no_wait:
         print("render slot: --no-wait, the render starts only if the slot is free")
     start = frames_from / fps
