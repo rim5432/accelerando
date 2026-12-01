@@ -156,7 +156,7 @@ last, where the law leaves room only inside what the device already is.
 | A55 | Each free end closes with a 2–3 px `paper` cap; the amber-to-pale ends stay as they are. | `chain.js`; C73 |
 | A56 | The film's only things in front of the arcs are its near air — motes on curves of their own, each at a depth of its own, and the lens's dust — and nothing else may pass the lens. | `transformer.js`, `sprites.js`; C74 |
 | A57 | A read is a pulse, not a breath: light answers the frame a question is asked, 15% for three frames, with the ember's halo swelling for six; no arc brightens on a rhythm of its own. | `transformer.js`; C74 |
-| A58 | An arc's wash is a second draw under it — 2.2× its half width at 0.18 — and never a post bloom; the shot's one added lettering is the nine-frame `it → animal` at the arc's crown, and it makes no claim. | `transformer.js`; C74 |
+| A58 | An arc's wash is a second draw under it — 2.2× its half width at 0.18 — and never a post bloom; the shot's one added lettering is the twelve-frame `it means animal` at the arc's crown, set in `ember`, and it makes no claim beyond the resolution the sentence shows. | `transformer.js`; C74 |
 
 No clause here widens a station's meaning: the withheld lists stand (`A12`,
 `A18`, `A25`, `A29`, `A34`), no particle carries a claim the subtitles do not,
@@ -226,8 +226,8 @@ the weighted sum, from k16, a value's flight sixteen frames; then every word ask
 no recurrence, k48–64. Once the ember has landed, the words it reads most each give a stream of
 small motes that run their own arc home to it, so the read is an intake and only what carries weight
 feeds it; every ask answers in a pulse, the arcs 15% brighter for three frames and the ember's halo
-swelling for six; and the arc the answer lands on wears nine frames of small type at its crown,
-`it → animal`, the one piece of lettering the shot adds. The wash under an arc is a second draw,
+swelling for six; and the arc the answer lands on wears twelve frames of small type at its crown,
+`it means animal` in the ember's red, the one piece of lettering the shot adds. The wash under an arc is a second draw,
 2.2× its half width at 0.18, and not a post bloom. The arcs and their weights are the model's, not the probe's, and what the
 beam draws stays on the object in the 3D scene ([`constraints.md`](constraints.md) · K7). The
 entrance is the sentence condensing: dust gathers onto the eleven places from the window's first
