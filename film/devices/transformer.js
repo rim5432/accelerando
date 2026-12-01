@@ -587,17 +587,18 @@ export function makeTransformer(THREE) {
     mesh.userData.inkW = ink.w;
     return mesh;
   });
-  // The shot adds one piece of lettering and only one: the ember reads a word, so nine frames of small
-  // type at the crown of that arc name the read — `it → animal`. It states the link the arc is, enters
-  // no subtitle band and makes no claim (A56).
+  // The shot adds one piece of lettering and only one: the ember reads a word, so twelve frames of small
+  // type at the crown of that arc name the read — `it means animal`, in the ember's own red, the way the
+  // act's earlier notes speak. It states the link the arc is, enters no subtitle band and makes no claim
+  // beyond the resolution the sentence shows (A56, A58).
   const KEY = words.findIndex((w) => w === "animal");
   const keyArc = arcs.find((a) => a.q === query && a.k === KEY);
-  const noteInk = KEY >= 0 && keyArc ? bake("it → animal", 15) : null;
+  const noteInk = KEY >= 0 && keyArc ? bake("it means animal", 19) : null;
   let notePlane = null;
   if (noteInk) {
-    noteInk.draw("it → animal");
+    noteInk.draw("it means animal");
     notePlane = sheet(noteInk);
-    notePlane.material.uniforms.color.value.copy(inks.paper.value);
+    notePlane.material.uniforms.color.value.copy(inks.ember.value);
     notePlane.material.uniforms.opacity.value = 0;
   }
 
@@ -883,12 +884,12 @@ export function makeTransformer(THREE) {
 
     if (notePlane) {
       const show =
-        ramp(s, [ANSWER[1] + 1, ANSWER[1] + 3]) * (1 - ramp(s, [ANSWER[1] + 10, ANSWER[1] + 12]));
+        ramp(s, [ANSWER[1] + 1, ANSWER[1] + 3]) * (1 - ramp(s, [ANSWER[1] + 11, ANSWER[1] + 13]));
       notePlane.visible = show > 0.01;
       if (notePlane.visible) {
         const crown = crownOf(keyArc);
-        notePlane.material.uniforms.opacity.value = 0.8 * show;
-        notePlane.position.set(px(crown[0]), px(crown[1] + 34), px(crown[2]));
+        notePlane.material.uniforms.opacity.value = 0.92 * show;
+        notePlane.position.set(px(crown[0]), px(crown[1] + 30), px(crown[2]));
       }
     }
 
