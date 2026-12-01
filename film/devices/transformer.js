@@ -6,6 +6,7 @@ import { FILM } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import {
+  DISC,
   EMBER,
   MOTE,
   PAPER,
@@ -71,6 +72,18 @@ const CROSS_HEAD = 3; // px: the comet's lit head (A47)
 const CROSS_TAIL = 18; // px: the streak the comet leaves behind (A47)
 const CROWN = 0.5; // the crown on the arc's quadratic, its halfway point
 
+// A56: as the query lands, three motes of the air cross the lens. Each is given a path across the
+// frame and a depth of its own — `k` is the plane's distance against the mote's, so two is half the
+// way to the lens and six is a sixth of it. Its px and its offset from the camera's axis both grow by
+// k, and its place is solved back from the path, so the crossing is composed and not left to a
+// straight line in depth. The near air parts round the read and never read as one sheet.
+const NEAR_AIM = [-80, 134]; // the camera's axis, in the device's px, at the station's stand
+const NEAR_MOTES = [
+  { from: [20, 790], to: [1060, 900], k: [2.2, 6.5], leave: -1, for: 16, size: 1.6, alpha: 1.0 },
+  { from: [1150, 1480], to: [-30, 1210], k: [3.0, 11.0], leave: 3, for: 11, size: 2.4, alpha: 0.95 },
+  { from: [260, 560], to: [120, 1300], k: [2.0, 5.5], leave: 7, for: 15, size: 1.7, alpha: 0.9 },
+];
+
 // The read, `since` frames: RUN is when each of the model's six layers is passed while the query asks,
 // the bottom layer first, and again as the weave goes round.
 const RUN = [1, 3.6, 6.2, 8.8, 11.4, 14];
@@ -87,8 +100,7 @@ const weaveOf = (w) => 0.24 + 0.76 * clamp(w / 1.1) ** 0.7;
 // thickness (A48, A7); the heaviest crown carries a BLOOM px wash of the arc's own ink, no second colour.
 const HALF = [1, 6]; // px half-width at 1080, floor to crown by weight (A48, A7)
 const BLOOM = [1, 2]; // px: extra ink at the heaviest crown, same ink (A48)
-const widthOf = (a) =>
-  a === HERO ? 5 : mix(HALF[0], HALF[1], (Math.min(a.w, 2) / 2) ** 0.7);
+const widthOf = (a) => (a === HERO ? 5 : mix(HALF[0], HALF[1], (Math.min(a.w, 2) / 2) ** 0.7));
 const ribOf = (w) => mix(HALF[0], HALF[1], clamp(w / 2) ** 0.7);
 const paperOf = (w) => 0.5 * clamp((w - 0.4) / 1.2);
 
@@ -488,7 +500,16 @@ export function makeTransformer(THREE) {
   const flies = makeSprites(THREE, inks, 3 * (THINGS + CROWD), THREE.AdditiveBlending, 5);
   const flat = makeSprites(THREE, inks, words.length * 2, THREE.NormalBlending, 3);
   const lit = makeSprites(THREE, inks, values.length + FLARES + 1, THREE.AdditiveBlending, 6);
-  assembly.add(stars.mesh, flies.mesh, flat.mesh, lit.mesh);
+  const near = makeSprites(
+    THREE,
+    inks,
+    NEAR_MOTES.length * 2,
+    THREE.AdditiveBlending,
+    7,
+    false,
+    true,
+  );
+  assembly.add(stars.mesh, flies.mesh, flat.mesh, lit.mesh, near.mesh);
 
   // The frame a word's node blooms: the query's key as the weight lands, the query as its value lands,
   // every other word as its question goes out.
@@ -527,6 +548,7 @@ export function makeTransformer(THREE) {
     stars.clear();
     flies.clear();
     lit.clear();
+    near.clear();
     const sky = ramp(s, [SHOW[0], SHOW[0] + 1]) * (1 - ramp(s, [SHOW[1] - 6, SHOW[1]]));
     const hung = (j, m) =>
       stars.put(j, m.from, m.size, m.alpha * sky * (0.35 + 0.65 * breathOf(m, s)), MOTE);
@@ -592,7 +614,14 @@ export function makeTransformer(THREE) {
         const was = crownAt(m, Math.max(u - 0.06, 0));
         const alpha = mix(m.alpha, 0.95, within(Math.min(u, 1)));
         if (u < 1) {
-          flies.streak(3 * THINGS + j, head, tailOf(head, was, CROSS_TAIL), CROSS_HEAD, alpha * sky, PAPER);
+          flies.streak(
+            3 * THINGS + j,
+            head,
+            tailOf(head, was, CROSS_TAIL),
+            CROSS_HEAD,
+            alpha * sky,
+            PAPER,
+          );
           flies.put(3 * THINGS + CROWD + j, head, CROSS_HEAD, alpha * sky, PAPER);
           flies.put(3 * THINGS + 2 * CROWD + j, head, 9, alpha * sky * 0.22, PAPER);
         } else {
@@ -600,6 +629,31 @@ export function makeTransformer(THREE) {
         }
       }
     });
+    // The near air (A56): three motes cross the lens as the query lands, each on a path of its own
+    // and at a depth of its own — the film's only things in front of the arcs. Their place is solved
+    // back from the path, so the px they take and the way they part from the axis are the same law.
+    const nearAt = (m, v) => {
+      const w = clamp(v);
+      const k = mix(m.k[0], m.k[1], w ** 1.4);
+      const e = w * w * (3 - 2 * w);
+      const sx = mix(m.from[0], m.to[0], e);
+      const sy = mix(m.from[1], m.to[1], e);
+      return {
+        k,
+        f: 1 / k,
+        p: [NEAR_AIM[0] + (sx - FILM.width / 2) / k, NEAR_AIM[1] - (sy - FILM.height / 2) / k, 0],
+      };
+    };
+    NEAR_MOTES.forEach((m, j) => {
+      const u = (s - m.leave) / m.for;
+      if (u <= 0 || u >= 1) return;
+      const head = nearAt(m, u);
+      const was = nearAt(m, u - 0.5 / m.for);
+      const fade = Math.min(1, u * 6, (1 - u) * 9) * sky;
+      near.streak(2 * j, head.p, was.p, m.size, m.alpha * fade, PAPER, head.f);
+      near.put(2 * j + 1, head.p, m.size * 4.6, m.alpha * 0.22 * fade, PAPER, DISC, head.f);
+    });
+    near.sync();
     stars.sync();
     flies.sync();
 
