@@ -8,6 +8,8 @@
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). The ground's aesthetic: [`aesthetic.md`](aesthetic.md).
+The machine's shelves: [`shelves.md`](shelves.md) — the bench parked outside the tree, read
+before it is deleted.
 Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log; each task carries one **Status** line naming those rows, and that
 line is where its state is read. Each line is worked as
