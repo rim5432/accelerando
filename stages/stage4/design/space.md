@@ -101,8 +101,9 @@ C12 (8), C13 (9), C14 (10).
   Each is the run its dot makes in a frame — along the thread when the column is still, along its
   motion when it is quick ([`choices.md`](choices.md) · C54; [`constraints.md`](constraints.md) · K22).
   Its charge is drawn on the same threads: two currents half a climb apart, three `ember` runs on each
-  of the eighteen per band, 620 px of the axis deep, with 20 jumps between threads, 64 sparks on the
-  leading edges and 16 soft discs, 70–150 px, at 0.14–0.32 in front of the weave; the station's one
+  of the eighteen per band, 620 px of the axis deep, with 36 white-hot filaments at the bands' crests,
+  34 jumps between threads, 96 sparks on the leading edges and 24 soft discs, 90–200 px, at 0.2–0.46
+  in front of the weave; the station's one
   plane, `Scaling Law` at 50 px, hangs 840 px below the mouth and 170 px off the axis, 120 px nearer
   than the threads ([`aesthetic.md`](aesthetic.md) · A60–A61).
 - **Extent on screen.** Seated, the mouth 150 px over the park, its threads from the head past the
