@@ -120,6 +120,7 @@ export function makeColumn(THREE) {
   });
   const surge = Array.from({ length: SURGE }, () => [chance(), chance(), chance()]); // a spark's offset, tail, size
   const hot = Array.from({ length: HOT }, () => [chance(), chance(), chance()]); // a filament's crest, width, light
+  const slat = Array.from({ length: RIBS }, () => [chance(), chance(), chance()]); // a run's strength, height, reach
   const arc = Array.from({ length: ARCS }, () => [chance(), chance(), chance()]); // a jump's height, reach, width
   const glow = Array.from({ length: GLOW }, () => [chance(), chance(), chance()]); // a bloom disc's place, size, flash
   const STORM_AT = COMETS + PASSES; // where the storm's streaks sit in `runs`
@@ -338,9 +339,9 @@ export function makeColumn(THREE) {
     if (k >= SURGE_W[0] && k <= SURGE_W[2]) {
       const climb = (k - SURGE_W[0]) / SURGE_W[1]; // climbs past the foot
       const rib = SURGE_H / 3; // a run of a thread is a third of a band
-      const at = (frame, strand, sv) => {
+      const at = (frame, strand, sv, shell = 1.04) => {
         const th = TAU * (strand / STRANDS + sv / PITCH - frame * flowAt(frame));
-        return point(sv, radiusAt(top - sv, spreadAt(frame)) * 1.04, th);
+        return point(sv, radiusAt(top - sv, spreadAt(frame)) * shell, th);
       };
       for (let d = 0; d < BANDS; d++) {
         const pass = (climb + d / BANDS) % 1;
@@ -355,16 +356,21 @@ export function makeColumn(THREE) {
           within(pass * 6) *
           within((1 - pass) * 6);
         for (let b = 0; b < STRANDS; b++) {
+          // Each thread sits a little off the same shell and each run keeps its own strength and reach:
+          // the band is a ragged tongue of discharge, bright in patches, never a painted stripe.
+          const shell = 1.04 + 0.08 * Math.sin(b * 1.7 + d * 2.1);
           for (let j = 0; j < 3; j++) {
-            const sHi = band + SURGE_H * 0.5 - j * rib;
+            const q = slat[d * STRANDS * 3 + b * 3 + j];
+            const sHi = band + SURGE_H * 0.5 - j * rib + (q[1] - 0.5) * 54;
             const mid = Math.max(0, 1 - Math.abs(sHi - band) / (SURGE_H * 0.62));
-            const shimmer = 0.55 + 0.45 * Math.sin(k * 3.2 + b * 1.9 + j * 0.8 + d * 2.1);
+            const shimmer = 0.5 + 0.5 * Math.sin(k * 3.2 + b * 1.9 + j * 0.8 + d * 2.1);
+            const wave = 0.64 + 0.36 * Math.sin(b * 1.9 - k * 2.6 + j * 0.7 + d * 2.2);
             runs.streak(
               SURGE_AT + (d * STRANDS + b) * 3 + j,
-              at(k, b, sHi),
-              at(k, b, sHi - rib * 1.06),
-              9.4 + 2.8 * ((b + j) % 3),
-              Math.min(1, 1.2 * mid ** 0.4 * shimmer) * fade * light,
+              at(k, b, sHi, shell),
+              at(k, b, sHi - rib * (0.66 + 0.72 * q[2]), shell),
+              7.6 + 3.6 * ((b + j) % 3) * (0.7 + 0.6 * q[1]),
+              Math.min(1, 2.1 * mid ** 0.4 * shimmer * wave * (0.5 + 0.85 * q[0])) * fade * light,
               EMBER,
             );
           }
@@ -373,7 +379,10 @@ export function makeColumn(THREE) {
         // white where it is strongest and the eye reads current, not pigment.
         for (let b = 0; b < STRANDS; b++) {
           const h = hot[d * STRANDS + b];
-          const flick = 0.55 + 0.45 * Math.sin(k * 4.1 + b * 1.3 + d * 2.7);
+          const flick =
+            0.28 +
+            0.34 * Math.max(0, Math.sin(k * 4.1 + b * 1.3 + d * 2.7)) +
+            0.26 * Math.max(0, Math.sin(b * 1.6 + d * 2.4));
           runs.streak(
             HOT_AT + d * STRANDS + b,
             at(k, b, band + SURGE_H * 0.5 - 4 + 8 * h[0]),
@@ -388,9 +397,11 @@ export function makeColumn(THREE) {
           const a = (i * 3 + d) % STRANDS;
           const c = (a + 5 + (i % 3)) % STRANDS;
           const s = arc[d * (ARCS / BANDS) + i];
-          const sa = band + (0.7 - 1.4 * s[0]) * SURGE_H * 0.5;
-          const sb = sa + (s[1] - 0.5) * 180;
-          const flash = Math.max(0, Math.sin(k * 0.62 + i * 2.3 + d * 1.7)) ** 8;
+          const sa = band + clamp(0.7 - 1.4 * s[0], -0.62, 0.62) * SURGE_H * 0.5;
+          const sb =
+            band +
+            clamp((sa - band) / (SURGE_H * 0.5) + (s[1] - 0.5) * 0.5, -0.7, 0.7) * SURGE_H * 0.5;
+          const flash = Math.max(0, Math.sin(k * (0.45 + 0.5 * s[1]) + i * 2.3 + d * 1.7)) ** 8;
           runs.streak(
             ARC_AT + d * (ARCS / BANDS) + i,
             at(k, a, sa),
