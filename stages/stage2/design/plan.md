@@ -1,9 +1,9 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
-> ([`choices.md`](choices.md) · C8). The work T1 to T24 is finished, each with its row; `P7`
-> has no open line, and `P8` is open on `T25`. The plan stays open for the person's
-> own read ([`policy.md`](policy.md) · P1; `C42`).
+> ([`choices.md`](choices.md) · C8). The work T1 to T25 is finished, each with its row; `P7`
+> and `P8` have no open line, and `P9` is open on `T26` — the bench this stage left beside its
+> folder. The plan stays open for the person's own read ([`policy.md`](policy.md) · P1; `C42`).
 > The periods after P1 are period rows in `choices.md`, not tasks.
 
 > **The one question.** Does the grammar hold?
@@ -504,3 +504,33 @@ and the board is matter; no other frame moved.
   tools/stage_check.py` zero for this stage.
 
 **Status.** Done — L69 (`C135`, `R171`).
+
+### T26 · The bench beside the folder
+
+- **T26.1** The reading: what this stage's four batches left outside `stages/stage2/` — the `C94`
+  look bench at `tmp/s2-c94/` (2,312 files, 643.9 MB: `beam-flare.js`, `beam-head.html` and the
+  twelve experiment folders around them), the comparison and contact sheets of the closed lines
+  at `tmp/cmp/`, `ref/`, `record2/`, `rigprobe/`, `p7-crops/`, `feishu-s2e/` and `s3b-*/`
+  (124 files, 33.8 MB), and the attribution bench at `_scratch/attr/` (1,635 files, 217.8 MB:
+  `analyze.py`, `analyze2.py`, `endpoints.py`, `masks.py`, `evidence/asis*`) — each read against
+  the record: `git grep` returns nothing for every name, so no row cites a file there (`C136`).
+- **T26.2** The deletion: the two folders and their files, the `C94` variant among them — `git
+  ls-files` has no `beam-flare.js` and no `beam-head.html`, so what the tree keeps of the rejected
+  pair is the row that rejected them; the sheets' clips are in `renders/`; every name `git grep`
+  found empty stays empty (`C127`, `C136`).
+- **T26.3** The worktree: `_scratch/attr/wt` (HEAD `6a6a592`, `film/devices/perceptron.js` and
+  `film/layers/world.html` dirty) blocks the attribution folder, and its hunks are the person's
+  word — committed on their branch and landed through `wt.py`, or dropped with `git worktree
+  remove --force`; the folder goes after it (`C86`).
+- **T26.4** The record: `L73`, this Status, `E26` retired and `P9` sealed, the sheet's Standing
+  re-judged.
+- Out of scope: the shelves beside the tree that are not this stage's — the later stages'
+  benches (`_scratch/n5/`, `node9/`, `node7-*`, `node6-*`, `look*`, `n4*`, `s1315/`, `s15-*`,
+  `s14-*`, `s13-rebuild/`, `pytest/`), the machine's caches (`*.tmp`, the 31 puppeteer profiles,
+  `node-compile-cache/`, `edge-probe9/`), the downloaded `tmp/shell/` and a render's span; each is
+  named by its owner's sheet or by the log row that runs it (`C86`, `C127`).
+- *Comes to:* `test ! -d tmp/s2-c94` and `test ! -d _scratch/attr`; `git grep` for `p7-crops`,
+  `feishu-s2e` and `s3b` empty; `python tools/docs_links.py` 0 unresolved; `python
+  tools/stage_check.py` zero for this stage.
+
+**Status.** Open — `T26.1` read, `T26.2` to run, `T26.3` waits on the worktree.

@@ -3,8 +3,9 @@
 A basic document, peer to [`plan.md`](plan.md), piloted at this stage (`C117`). The plan carries
 what each task builds; this sheet carries what of that process must leave, the step in the plan
 that removes it, and the state of its removal. One `E<n>` answers one `T<n>`: `E1` to `T1`, `E19`
-to `T19`, `E20` to `T20`, `E21` to `T21`, `E22` to `T22`, `E25` to `T25`. A task that built no scaffolding says `none`; a task
-whose scaffolding still stands names the stage that pays its exit.
+to `T19`, `E20` to `T20`, `E21` to `T21`, `E22` to `T22`, `E25` to `T25`, `E26` to `T26`. A task
+that built no scaffolding says `none`; a task whose scaffolding still stands names the stage that
+pays its exit.
 
 It decides nothing and binds nothing. Every row's judgment is a `C` row and its reason an `R`
 row; the row carries the schedule, not the argument. It is read from the plan's header, with the
@@ -54,6 +55,7 @@ the scaffold. An artifact composed to be read — a before/after strip, a captio
 | E23 | T23 | The batch's measurement bench: the before/after crop strips of the head and the trail at f144/f150/f156/f162, the two full frames (slot 2 hold, slot 5 arrival), the f136–f168 comparison clips, and the headless geometry probe under `stages/stage2/probes/` that reads the engine's own trail functions, under the bench directory `work/stage2/` (`E20`'s row names it). The wake's own code the batch lands is the film's code and stay; the probes are evidence (`C123`) | `stage2/T23`, the change that lands the batch; the bench's files leave with that change (`C127`), each named in the batch's log row | `C132` | `R168` | retired | The bench this row built — probe copies, read-out scripts, log tables, cost json and intermediate sheets — leaves with the batch; the probe under `stages/stage2/probes/` stays as evidence (`C123`). The review record the shelf kept is `E25`'s: `C135` moves its eight artifacts to `renders/stage2-review/` at `stage2/T25`, and `L68`'s retained-stills clause is withdrawn. The Check cell is record wording: `tools/stage_check.py` parses it for presence only and never executes the shell command (audit: `L68`) |
 | E24 | T24 | The batch's measurement bench: the before/after 1:1 crops of the rule's outer and inner ends at f150 and f162, the one full after frame, the swing stills at f156/f170/f185/f210, the f416 slot 5 stills and their MD5 check, the crop and measurement scripts, and the headless projection probe under `stages/stage2/probes/` that reads the engine's own station, basis and pose, under the bench directory `work/stage2/rule/` (`E20`'s row names it). The rule's own material the batch lands is the film's code and stays; the probe is evidence (`C123`) | `stage2/T24`, the change that lands the batch; the bench's files leave with that change (`C127`), each named in the batch's log row | `C133` | `R169` | retired | The bench this row built — probe copies, read-out scripts, log tables, cost json and intermediate sheets — leaves with the batch; the probe under `stages/stage2/probes/` stays as evidence (`C123`). The review record the shelf kept is `E25`'s: `C135` moves its eight artifacts to `renders/stage2-review/` at `stage2/T25`, and `L68`'s retained-stills clause is withdrawn. The Check cell is record wording: `tools/stage_check.py` parses it for presence only and never executes the shell command (audit: `L68`) |
 | E25 | T25 | The shelf the four `P7` batches left at `work/stage2/` — 97 files, 31.8 MB: the eight composed artifacts the review read — the four pair strips (`strips/f144-pair.png`, `f150-pair.png`, `f156-pair.png`, `f162-pair.png`) and the four rule sheets (`rule/sheet-1-f150-outer.png`, `sheet-2-f162-outer.png`, `sheet-3-f150-inner.png`, `sheet-4-slot5.png`), 2.82 MB — and the working product around them: `before/` 9, `after/` 11, `attr/` 20 (the five ablation arms and four diff plates), `rule/` 44 (the 1:1 crops, the baseline/after/extreme arms and the three read-out scripts), `iso-a/` 2, and the three scripts at the shelf's root (`dbg.mjs`, `probe-trail.mjs`, a copy of `probes/probe-trail.mjs`, `smoke.mjs`), no row citing any of them, 89 files, 29.0 MB. `L68` kept all six directories by a Check cell's wording; `C135` reads that as an exception the tree does not carry | `stage2/T25` — the change that moves the eight to `renders/stage2-review/`, indexes them in [`../runtime/renders.md`](../runtime/renders.md) by bytes and hash, and deletes the rest and the shelf | C135 | R171 | retired | `test ! -d work/stage2`; the eight exist under `renders/stage2-review/` with the hashes `renders.md` carries; `grep -c '| `stage2-review/' stages/stage2/runtime/renders.md` = 8; `python tools/docs_links.py` 0 unresolved |
+| E26 | T26 | The bench this stage's four batches left outside its folder: the `C94` look bench under `tmp/s2-c94/` — `beam-flare.js` and `beam-head.html`, the two variants `C94` rejected and no tree carries, and the twelve experiment folders around them, 2,312 files and 643.9 MB; the comparison and contact sheets of the closed lines under `tmp/cmp/`, `ref/`, `record2/`, `rigprobe/`, `p7-crops/`, `feishu-s2e/`, `s3b-*/`, 124 files and 33.8 MB, whose clips are in `renders/`; the attribution bench under `_scratch/attr/` — `analyze.py`, `analyze2.py`, `endpoints.py`, `masks.py`, `evidence/asis*` and its worktree `wt/`, 1,635 files and 217.8 MB. No row cites a file in any of them: `git grep` returns empty for every name (`C86`, `C135`) | `stage2/T26.1`–`T26.3`, the reading's lines that delete the two folders; `T26.3` after the attribution bench's worktree is committed and landed, or dropped | `C135`, `C136` | `R171`, `R172` | standing — stage 2 pays | `test ! -d tmp/s2-c94`; `test ! -d tmp/p7-crops`; `test ! -d _scratch/attr` — each fails today |
 
 The maker and the measurement behind `E2` stay — `tools/make_track.py` and `measure_onsets.py` are
 the proof of the means, not the track (`C123`). The two stand-in fonts under `assets/fonts/` stay —
@@ -80,9 +82,14 @@ Judged today, 2026-12-01, `P8`: twenty-five rows — sixteen retired, eight none
 `E25` retired with the change that moved its eight artifacts to `renders/stage2-review/` and deleted
 the shelf; `E2` still waits on stage 9, whose real bed replaces the temp track (`stage9/T3.1`).
 
+Judged today, 2026-12-01, `P9`: twenty-six rows — sixteen retired, eight none, two standing.
+`E26` stands with `T26` open on the bench this stage left beside its folder — `tmp/s2-c94/`, the
+comparison sheets, `_scratch/attr/`; `E2` still waits on stage 9, whose real bed replaces the
+temp track (`stage9/T3.1`).
+
 ## The boundary
 
-This sheet answers for T1–T25 of this stage and no other. The stand-in fonts under `assets/fonts/`
+This sheet answers for T1–T26 of this stage and no other. The stand-in fonts under `assets/fonts/`
 are stage 0's pipeline proof and its probes still set them; `assets/audio/standin-bed.wav` is
 stage 0's too — its T8.2, a stand-in for the same real bed of stage 9's, its pipeline probe
 mounting a copy of it — and stage 0's to name, not this sheet's; the devices stages 3–6 mounted as
