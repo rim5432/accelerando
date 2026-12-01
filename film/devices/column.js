@@ -33,12 +33,19 @@ const STAND = 150; // px above the park the mouth stands while the head is seate
 const GAP = [640, 64]; // px the mouth trails the head as the chase opens, and as it docks
 const CHASE = 12; // frames the chase takes to close them
 const FLOW = [0.022, 0.09, 0.03]; // turns a frame the threads flow up the axis: seated, chasing, docked
-const COMETS = 220; // lights that run up the threads
+const COMETS = 480; // lights that run up the threads, staggered across the eighteen — stage4/A49
+const COMET_PX = [90, 160]; // px a frame a light rises along its thread, standing — stage4/A49
+const COMET_W = [3, 5]; // px a light is across — stage4/A49
+const PAPER_SHARE = 0.3; // of the lights that read paper; the rest the ember core — stage4/A49
+const LIGHT_PHASE = 1.35; // the lights' thread phase offset, grown 35 % so the texture's 0.022 revolution a frame reads as flow — stage4/A50
 const PASSES = 60; // streaks that sweep past the lens through the chase's end
 const PASS = [LIFT + 6, 16, 3]; // window frames: the first of them, the span of their starts, one's length
 const STORMS = 48; // and as the column is blown, tearing past the lens with the fired head
 const STORM = [LAUNCH, 8, 4]; // window frames: the first of them, the span of their starts, one's length
 const FLARES = 48;
+const COLLAR = 180; // short streaks the mouth's collar adds to the weave — stage4/A51
+const COLLAR_PITCH = 10; // px apart along the collar's threads, against the field's STEP of 14 — stage4/A51
+const COLLAR_DEPTH = 420; // px of weave toward the mouth the collar wraps — stage4/A51
 const QUICK = 24; // px a frame: past it a dot is drawn as its run, as a bead on its thread under it
 const OUT = [30, 110]; // px a frame a blown dot leaves the axis
 const DOWN = [30, 110]; // px a frame it is carried down the axis
@@ -64,7 +71,7 @@ const radiusAt = (under, spread) =>
 
 export function makeColumn(THREE) {
   const inks = inksOf(THREE);
-  const dots = makeSprites(THREE, inks, DOTS, THREE.NormalBlending, 3);
+  const dots = makeSprites(THREE, inks, DOTS + COLLAR, THREE.NormalBlending, 3);
   const runs = makeSprites(
     THREE,
     inks,
@@ -80,6 +87,7 @@ export function makeColumn(THREE) {
   const chance = seeded(707);
   const thread = Array.from({ length: DOTS }, () => [chance(), chance(), chance(), chance()]); // a dot's speed out, its fall, its light
   const comet = Array.from({ length: COMETS }, () => [chance(), chance(), chance()]);
+  const collar = Array.from({ length: COLLAR }, () => [chance(), chance(), chance()]); // a collar streak's speed out, its fall, its light
   const pass = Array.from({ length: PASSES }, () => Array.from({ length: 6 }, () => chance()));
   const storm = Array.from({ length: STORMS }, () => Array.from({ length: 6 }, () => chance()));
   const flare = Array.from({ length: FLARES }, () => {
@@ -158,14 +166,59 @@ export function makeColumn(THREE) {
       }
     }
 
+    // The collar: the last COLLAR_DEPTH px of the weave toward the mouth carries COLLAR short streaks on a
+    // COLLAR_PITCH px pitch, denser than the field's STEP of 14, so the lip reads as an edge — stage4/A51.
+    for (let j = 0; j < COLLAR; j++) {
+      const m = collar[j];
+      const t = j % STRANDS;
+      const under = Math.min(((j / STRANDS) | 0) * COLLAR_PITCH, COLLAR_DEPTH - COLLAR_PITCH);
+      const dot = (at, u, lead = 0) => {
+        const g = gatherAt(at);
+        const rest = topAt(at) - under + lead;
+        const th = TAU * (t / STRANDS + rest / PITCH - at * flowAt(at));
+        const s =
+          rest + 0.97 * g * (120 - rest) - (DOWN[0] + (DOWN[1] - DOWN[0]) * m[1]) * u * u * SCATTER;
+        const r = radiusAt(under, spreadAt(at)) + (OUT[0] + (OUT[1] - OUT[0]) * m[0]) * u * SCATTER;
+        return { p: point(s, r, th), facing: 0.5 + 0.5 * Math.sin(th) };
+      };
+      const now = dot(k, blown);
+      const size = (1.4 + 1.4 * now.facing) * (0.8 + 0.4 * m[2]);
+      const alpha = (0.22 + 0.78 * now.facing * now.facing) * swirlAt(k) * light;
+      const ink = m[2] < 0.14 ? EMBER : PAPER;
+      if (blown > 0)
+        dots.streak(
+          DOTS + j,
+          now.p,
+          dot(LAUNCH, Math.max(0, blown - 1 / SCATTER)).p,
+          size,
+          alpha * fade,
+          ink,
+        );
+      else {
+        const was = dot(k - 1, 0).p;
+        const run = Math.hypot(now.p[0] - was[0], now.p[1] - was[1], now.p[2] - was[2]);
+        run > QUICK
+          ? dots.streak(
+              DOTS + j,
+              now.p,
+              was,
+              size,
+              Math.min(1, alpha * (1 + 0.7 * (run / 150))),
+              ink,
+            )
+          : dots.streak(DOTS + j, now.p, dot(k, 0, COLLAR_PITCH * 0.6).p, size, alpha, ink);
+      }
+    }
+
     // The lights on the threads, running up them with a short tail; two and a half times as fast through the chase.
     for (let i = 0; i < COMETS; i++) {
       const c = comet[i];
-      const v = (0.006 + 0.008 * c[0]) * (k >= LIFT && k < LIFT + CHASE ? 2.5 : 1); // of the span a frame
+      const px = COMET_PX[0] + (COMET_PX[1] - COMET_PX[0]) * c[0]; // px a frame up the thread, standing
+      const v = (px / SPAN) * (k >= LIFT && k < LIFT + CHASE ? 2.5 : 1); // of the span a frame
       const at = (frame) => {
         const mouth = topAt(frame);
         const s0 = mouth - SPAN * ((((c[1] - frame * v) % 1) + 1) % 1);
-        const th = TAU * ((i % STRANDS) / STRANDS + s0 / PITCH - frame * flowAt(frame));
+        const th = TAU * (LIGHT_PHASE * ((i % STRANDS) / STRANDS) + s0 / PITCH - frame * flowAt(frame));
         return {
           p: point(
             s0 + 0.97 * gatherAt(frame) * (120 - s0),
@@ -179,9 +232,9 @@ export function makeColumn(THREE) {
         i,
         at(live).p,
         at(live - 0.5).p,
-        1.1 + 0.8 * c[2],
+        COMET_W[0] + (COMET_W[1] - COMET_W[0]) * c[2],
         (0.3 + 0.35 * c[2]) * light * fade * swirlAt(k) * (0.15 + 0.85 * at(live).facing ** 2),
-        c[2] < 0.2 ? EMBER : PAPER,
+        c[2] < PAPER_SHARE ? PAPER : EMBER,
       );
     }
 
@@ -280,6 +333,7 @@ export function makeColumn(THREE) {
     thread: { count: STRANDS, pitch: PITCH },
     passing: { first: COMETS, count: PASSES }, // where the passes sit in `runs`
     storm: { first: STORM_AT, count: STORMS, at: STORM }, // and the storm's
+    collar: { first: DOTS, count: COLLAR, pitch: COLLAR_PITCH, depth: COLLAR_DEPTH }, // the mouth's collar in `dots`
     burst: LAUNCH, // window frame the column is blown apart and the head bursts on
     until: LAUNCH + SCATTER, // window frame after which nothing of the column is in the world
     passes: PASS, // its window frames, first to last
