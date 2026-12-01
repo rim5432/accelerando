@@ -142,8 +142,8 @@ last, where the law leaves room only inside what the device already is.
 |---|---|---|
 | A42 | A stave's face carries a 2 px border 6–8 % below its fill, and its end face keeps the half tone; the rack reads as a box with an edge, not a lit slab. | `racks.js`; C73 |
 | A43 | A face's four wires wander ±3–6 px along their run and break once to three times for 6–18 px, phased by the rack's own seed; one wire stands at full `paper`, the other three at 0.7 — broken wire, not a scratch. | `racks.js`; C73 |
-| A44 | The tunnel has air in front of its wall: 180 `mote` discs, 30–60 px, 0.04–0.08, riding the conveyor between the lens and the near staves at 8–14 px a frame, never resolving. | `racks.js`, `space.md`; C73 |
-| A45 | The core thickens: 2,600 dust sprites, and 120 soft discs of 40–90 px at 0.05 in front of the heart; dense toward its centre and still never resolved (`A27`). | `racks.js`, `space.md`; C73 |
+| A44 | The tunnel has air in front of its wall: 80 `mote` discs, 22–40 px, 0.02–0.04, riding the conveyor between the lens and the near staves at 8–14 px a frame, never resolving. | `racks.js`, `space.md`; C73 |
+| A45 | The core thickens: 2,600 dust sprites, and 24 soft discs of 28–56 px at 0.03 in front of the heart; dense toward its centre and still never resolved (`A27`). | `racks.js`, `space.md`; C73 |
 | A46 | An amber rack is a powered one: a 2 px `ember` line along its top edge and its wires at 60 %, on the 8 % of the wall that is warm. | `racks.js`; C73 |
 | A47 | When a word asks, the stars it takes cross to the arc instead of vanishing: 24 a query, a 3 px head with an 18 px tail over 14 frames in `paper`, landing at the arc's crown — compute travels. | `transformer.js`; C73 |
 | A48 | An arc's half-width spans 1–6 px by its weight, and the heaviest crown carries a 1–2 px ink bloom; the weight is read as thickness at 1080 (`A7`). | `transformer.js`; C73 |
@@ -567,7 +567,7 @@ the month walk, the radial-warp exit, and any reading carried by emptiness
 alone — the reference notes its dread may be the viewer's rather than the
 author's ([`readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
 § 9); our slot carries the counts, not an atmosphere. The cost: a wall of
-instanced staves on the system's one solid, and 4,500 sprites of dust and
+instanced staves on the system's one solid, and 4,300 sprites of dust and
 motes — the checks price what a still cannot
 (`tunnel.mjs`, `measure.py`; C56).
 

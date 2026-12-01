@@ -190,7 +190,7 @@ C12 (8), C13 (9), C14 (10).
   wandering and broken to the rack's own seed; 8 % of the racks amber. The far end, −5,400 px
   from the dock, is a disc and a wall of the void's own colour; the core is 2,600 dust sprites
   before it at (300, 60, −3,200) in the tunnel's frame, 800 px to its edge, dense at its heart,
-  120 soft discs of 40–90 px at 0.05 in front of it, 180 air discs of 30–60 px riding the
+  24 soft discs of 28–56 px at 0.03 in front of it, 80 air discs of 22–40 px riding the
   conveyor between the lens and the near wall, and 1,600 motes fill the tunnel. The wall wipes in by each thing's own ring on the film — its
   radius from the axis in px at its depth — from k−23 to k−11, eased by the square root so the
   far half is in by a third of it (the throat is there to receive the particles), and grows
