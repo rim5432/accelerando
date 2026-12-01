@@ -192,10 +192,21 @@ export function makeCameraSystem(THREE) {
     const beats = node.camera?.beats;
     if (!beats) return null;
     // A beat that shakes trembles about its end, at most its px, over SHAKE frames either side of it.
-    const shake = beats.reduce(
-      (sum, b) => sum + (b.shake ?? 0) * Math.max(0, 1 - Math.abs(frame - b.f1) / SHAKE),
-      0,
-    );
+    // A beat that shakes trembles about its end, at most its px, over SHAKE frames either side of it;
+    // a beat that also names a `tremble` keeps that tremor through its whole span, eased in and out over
+    // its first and last frames — the storm’s steady seconds are shaken, not only its endpoints (A59).
+    const shake =
+      beats.reduce(
+        (sum, b) => sum + (b.shake ?? 0) * Math.max(0, 1 - Math.abs(frame - b.f1) / SHAKE),
+        0,
+      ) +
+      beats.reduce((sum, b) => {
+        const amp = b.tremble ?? 0;
+        if (!amp) return sum;
+        const u = (frame - b.f0) / (b.f1 - b.f0);
+        if (u <= 0 || u >= 1) return sum;
+        return sum + amp * Math.min(1, Math.min(u, 1 - u) * 5);
+      }, 0);
     let prev = {
       zoom: 1,
       x: 0,

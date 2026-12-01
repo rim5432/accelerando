@@ -593,7 +593,7 @@ export function makeTransformer(THREE) {
   // beyond the resolution the sentence shows (A56, A58).
   const KEY = words.findIndex((w) => w === "animal");
   const keyArc = arcs.find((a) => a.q === query && a.k === KEY);
-  const noteInk = KEY >= 0 && keyArc ? bake("it means animal", 19) : null;
+  const noteInk = KEY >= 0 && keyArc ? bake("it means animal", 32) : null;
   let notePlane = null;
   if (noteInk) {
     noteInk.draw("it means animal");
