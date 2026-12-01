@@ -7,6 +7,9 @@ if the span is rendered alone and spliced into the master.
 
     python tools/patch.py patch --master tmp/acc.mp4 --from-frame 848 --to-frame 976
 
+`--master latest` reads `film/masters/CURRENT`, so the master the tree calls current never has to
+be typed from memory.
+
 The chain:
   1. render [from, to) at the master's size and rate into a patch mp4;
   2. trim the master's head and tail by frame number and concat head + patch + tail
@@ -318,7 +321,9 @@ def newest_source():
     """The youngest file the frame is drawn from, so a stale patch can be called stale."""
     newest = 0.0
     for base in (os.path.join(ROOT, "film"),):
-        for dirpath, _, names in os.walk(base):
+        for dirpath, dirs, names in os.walk(base):
+            # a master in film/masters is an output, not a source: its mtime would read as fresh
+            dirs[:] = [d for d in dirs if d != "masters"]
             for name in names:
                 p = os.path.join(dirpath, name)
                 newest = max(newest, os.path.getmtime(p))
@@ -329,13 +334,27 @@ def newest_source():
     return newest
 
 
+def resolve_master(path):
+    """`latest` is the file film/masters/CURRENT names, resolved into one absolute path."""
+    if path not in ("latest", "current"):
+        return path
+    cur = os.path.join(ROOT, "film", "masters", "CURRENT")
+    if not os.path.exists(cur):
+        raise SystemExit("no film/masters/CURRENT: write the current master's file name there")
+    with open(cur, encoding="utf-8") as f:
+        name = f.read().strip()
+    master = os.path.join(ROOT, "film", "masters", name)
+    print("master: " + master)
+    return master
+
+
 def main():
     ap = argparse.ArgumentParser(description="Render a span and splice it into a master film.")
     ap.add_argument("command", choices=["patch", "render", "splice", "check"])
-    ap.add_argument("--master", required=True, help="the film to patch")
+    ap.add_argument("--master", required=True, help="the film to patch; `latest` reads film/masters/CURRENT")
     ap.add_argument("--from-frame", type=int, required=True, help="first frame of the new span")
     ap.add_argument("--to-frame", type=int, required=True, help="first frame after the new span")
-    ap.add_argument("--out", help="output mp4 (default: <master>_patch<from>-<to>.mp4)")
+    ap.add_argument("--out", help="output mp4 (default: <tmp>/<master>_patch<from>-<to>.mp4)")
     ap.add_argument("--patch", help="use an already rendered patch instead of rendering")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--quality", default="looks")
@@ -348,6 +367,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
+    args.master = resolve_master(args.master)
     if not os.path.exists(args.master):
         raise SystemExit("no such master: " + args.master)
     info = probe(args.master)
@@ -355,7 +375,8 @@ def main():
     if not (0 <= args.from_frame < args.to_frame <= total):
         raise SystemExit("range %d-%d does not sit inside 0-%d" % (args.from_frame, args.to_frame, total))
 
-    out = args.out or os.path.splitext(args.master)[0] + "_patch%d-%d.mp4" % (args.from_frame, args.to_frame)
+    stem = os.path.splitext(os.path.basename(args.master))[0]
+    out = args.out or os.path.join(TMP_ROOT, "%s_patch%d-%d.mp4" % (stem, args.from_frame, args.to_frame))
     work = os.path.splitext(out)[0] + ".work"
     patch = args.patch or os.path.join(work, "patch.mp4")
 

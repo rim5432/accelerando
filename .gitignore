@@ -10,6 +10,9 @@ node_modules/
 out.mp4
 renders/
 
+# Master films (60 MB each; the registry is film/masters/README.md)
+film/masters/*.mp4
+
 # The temp track (regenerate with `python stages/stage2/tools/make_track.py`)
 assets/audio/temp/*.wav
 
