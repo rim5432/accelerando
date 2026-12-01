@@ -126,6 +126,40 @@ clauses are the page's citable form; they decide nothing, and the numbers — di
 frame counts, parameter counts — stay in `space.md`, `camera.md`, `evidence.md` and the `C`/`K` that
 decide them.
 
+## The pile · 2026-12-01
+
+The act is built and the master carries it (0–1119, `1a6f596`). The person's
+direction of 2026-12-01: each station reads, but the layer its own parameters
+already wrote is not read at the delivery frame — “你看就是对现在的stage4的
+各个场景有没有啥细节要素可以堆料的地方”. This section adds no argument to
+the five devices: it raises what the recorded numbers already imply to 1080,
+and it states each count so a check can read it. The order is the cost's —
+slot 9 then slot 6 (both inside one window), slot 7 next, slot 8 and slot 10
+last, where the law leaves room only inside what the device already is.
+`C73` decides; the numbers live in `space.md` and in each device.
+
+| # | Clause | Where |
+|---|---|---|
+| A42 | A stave's face carries a 2 px border 6–8 % below its fill, and its end face keeps the half tone; the rack reads as a box with an edge, not a lit slab. | `racks.js`; C73 |
+| A43 | A face's four wires wander ±3–6 px along their run and break once to three times for 6–18 px, phased by the rack's own seed; one wire stands at full `paper`, the other three at 0.7 — broken wire, not a scratch. | `racks.js`; C73 |
+| A44 | The tunnel has air in front of its wall: 180 `mote` discs, 30–60 px, 0.04–0.08, riding the conveyor between the lens and the near staves at 8–14 px a frame, never resolving. | `racks.js`, `space.md`; C73 |
+| A45 | The core thickens: 2,600 dust sprites, and 120 soft discs of 40–90 px at 0.05 in front of the heart; dense toward its centre and still never resolved (`A27`). | `racks.js`, `space.md`; C73 |
+| A46 | An amber rack is a powered one: a 2 px `ember` line along its top edge and its wires at 60 %, on the 8 % of the wall that is warm. | `racks.js`; C73 |
+| A47 | When a word asks, the stars it takes cross to the arc instead of vanishing: 24 a query, a 3 px head with an 18 px tail over 14 frames in `paper`, landing at the arc's crown — compute travels. | `transformer.js`; C73 |
+| A48 | An arc's half-width spans 1–6 px by its weight, and the heaviest crown carries a 1–2 px ink bloom; the weight is read as thickness at 1080 (`A7`). | `transformer.js`; C73 |
+| A49 | The column computes upward: 480 running lights, was 220, 3–5 px, 90–160 px a frame, staggered across its eighteen threads, `ember` core with 30 % `paper`. | `column.js`, `space.md`; C73 |
+| A50 | The streaks' phase offset grows by 35 %, so the texture's 0.022 revolution a frame reads as flow on the delivered frame. | `column.js`; C73 |
+| A51 | The mouth takes a collar: the last 420 px of the weave adds 180 short streaks on a 10 px pitch against the field's 14, and the lip reads as an edge. | `column.js`, `space.md`; C73 |
+| A52 | The send is a gesture: on the question's lift the arrow opens a 30→38 px `ember` ring, gone in three frames; no word of capability joins it (`A25`). | `panel.js`; C73 |
+| A53 | A glyph is laid, not switched on: each lands with a two-frame 1.0→0.85 opacity settle and stays crisp throughout (`A23`). | `panel.js`; C73 |
+| A54 | The chain's material carries its fold: segments at high curvature gain 20–30 % luminance and a 1.5 px rim, and the compression takes a six-frame `ember` edge — the tube's own light, no second colour (`A32`). | `chain.js`; C73 |
+| A55 | Each free end closes with a 2–3 px `paper` cap; the amber-to-pale ends stay as they are. | `chain.js`; C73 |
+
+No clause here widens a station's meaning: the withheld lists stand (`A12`,
+`A18`, `A25`, `A29`, `A34`), no particle carries a claim the subtitles do not,
+and the tunnel's counts are what its check reads, so `tunnel.mjs` moves with
+`A44`–`A45` in the same change (`K23`).
+
 ## The stage
 
 Act II, *The field*, slots 6–10
@@ -533,7 +567,7 @@ the month walk, the radial-warp exit, and any reading carried by emptiness
 alone — the reference notes its dread may be the viewer's rather than the
 author's ([`readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
 § 9); our slot carries the counts, not an atmosphere. The cost: a wall of
-instanced staves on the system's one solid, and 3,800 sprites of dust and
+instanced staves on the system's one solid, and 4,500 sprites of dust and
 motes — the checks price what a still cannot
 (`tunnel.mjs`, `measure.py`; C56).
 
