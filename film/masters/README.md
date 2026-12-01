@@ -9,7 +9,12 @@ keeps: which file, over which frames, off which tree.
 
 | Master | Frames | Time | Rendered | Tree | State |
 |---|---|---|---|---|---|
-| `acc_s02-s09_looks_1120f_2026-12-01T0446.mp4` | 0–1119 | 37.333 s | 2026-12-01 04:46 · looks · 1080 × 1920 · 59,654,221 B | `cb871e5` | **stale** — `71448c1` (10:30) changed the s09 seams; frames 848+ no longer match the tree |
+| `acc_s00-s10_looks_1120f_2026-12-01T1303.mp4` | 0–1119 | 37.333 s | 2026-12-01 13:03–13:35 · looks · 1080 × 1920 · 59,395,491 B | `4499c76`, plus the favicon line in the working copy | **current** — the stage4 dash carry and date handoff, the whole span in one encode |
+| `acc_s02-s09_looks_1120f_2026-12-01T0446.mp4` | 0–1119 | 37.333 s | 2026-12-01 04:46 · looks · 59,654,221 B | `cb871e5` | superseded by the row above — it predates `71448c1`, so frames 848+ carry the old dash and date |
+
+A frame diff of the two masters: exact at 100, 108, 500 and 1100; mean ≤ 1 at 200, 220, 300, 700,
+740, 900 and 1000; 9.79 at 848 — the s09 seam stage4 was about. The change is the seam and the date
+handoff, not a different film.
 
 `CURRENT` names the file a patch starts from, so a call never has to type a path:
 
