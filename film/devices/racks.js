@@ -39,7 +39,7 @@ const WIRE_GAP = [6, 18]; // px a broken gap runs for (stage4/A43)
 const EMBER_LINE = 2; // px: the warm rack's powered edge along its top (stage4/A46)
 const WARM_WIRE = 0.6; // of a warm rack's wires (stage4/A46)
 const MOTES = 1600; // dust motes filling the tunnel, on the conveyor (space.md · Slot 9)
-const AIR = { count: 180, size: [30, 60], alpha: [0.04, 0.08], pace: [8, 14] }; // faint discs between the lens and the near staves, on the conveyor, never resolving (stage4/A44)
+const AIR = { count: 80, size: [22, 40], alpha: [0.02, 0.04], pace: [8, 14] }; // faint discs between the lens and the near staves, on the conveyor, never resolving (stage4/A44)
 
 const NODE = NODES.find((node) => node.id === "s09");
 const DOCK = NODE.change.arrive;
@@ -176,18 +176,18 @@ function rackMaterial(THREE, materials, wipe, eyeZ) {
       for (int w = 0; w < ${WIRES}; w++) {
         float wf = float(w);
         float lane = (wf + 0.5) / ${WIRES}.0;
-        float amp = (${WIRE_WANDER[0]}.0 + (${WIRE_WANDER[1]} - ${WIRE_WANDER[0]}).0 * fract(vSeed * 13.7 + wf * 0.618)) / ${WIDTH.toFixed(1)};
+        float amp = (${WIRE_WANDER[0]}.0 + float(${WIRE_WANDER[1]} - ${WIRE_WANDER[0]}) * fract(vSeed * 13.7 + wf * 0.618)) / ${WIDTH.toFixed(1)};
         float off = amp * sin(vUv.y * (24.0 + 17.0 * fract(vSeed * 3.1 + wf * 0.41)) + vSeed * 6.28 + wf * 2.1);
-        float breaks = floor(${WIRE_BREAKS[0]}.0 + (${WIRE_BREAKS[1]} - ${WIRE_BREAKS[0]} + 0.001) * fract(vSeed * 7.3 + wf * 0.377));
+        float breaks = floor(${WIRE_BREAKS[0]}.0 + (float(${WIRE_BREAKS[1]} - ${WIRE_BREAKS[0]}) + 0.001) * fract(vSeed * 7.3 + wf * 0.377));
         float gap = 0.0;
         for (int b = 0; b < 3; b++) {
           if (float(b) >= breaks) continue;
           float c = 0.15 + 0.7 * fract(vSeed * (3.7 + float(b) * 1.3) + wf * 0.23 + float(b) * 0.11);
-          float half = (${WIRE_GAP[0]}.0 + (${WIRE_GAP[1]} - ${WIRE_GAP[0]}).0 * fract(vSeed * (5.1 + float(b) * 1.7) + wf * 0.31)) / 2.0 / ${LENGTH.toFixed(1)};
-          gap = max(gap, 1.0 - smoothstep(0.0, half, abs(vUv.y - c)));
+          float gapHalf = (${WIRE_GAP[0]}.0 + float(${WIRE_GAP[1]} - ${WIRE_GAP[0]}) * fract(vSeed * (5.1 + float(b) * 1.7) + wf * 0.31)) / 2.0 / ${LENGTH.toFixed(1)};
+          gap = max(gap, 1.0 - smoothstep(0.0, gapHalf, abs(vUv.y - c)));
         }
-        float wire = smoothstep(0.085, 0.03, abs(fract(lane + off) - 0.5)) * (1.0 - gap) * step(0.06, vUv.y) * step(vUv.y, 0.94);
-        float level = (wf < 0.5 ? ${WIRE_FULL} : ${WIRE_DIM}) * mix(1.0, ${WARM_WIRE}, vWarm);
+        float wire = smoothstep(0.016, 0.006, abs(vUv.x - lane - off)) * (1.0 - gap) * step(0.06, vUv.y) * step(vUv.y, 0.94);
+        float level = (wf < 0.5 ? 1.0 : ${WIRE_DIM}) * mix(1.0, ${WARM_WIRE}, vWarm);
         wireInk += wire * level;
       }
     }
@@ -329,7 +329,7 @@ export function makeRacks(THREE, materials) {
   // there through the flight: fine specks, dense at the heart and loose to its edge, turning slowly on
   // itself, and soft discs adrift about it; at the tear it flies past the lens. And the motes that fill
   // the tunnel and ride the conveyor: a far one a point, a near one a soft disc, a fast one a streak.
-  const COMET = { at: [64, -180, -515], reach: 66, specks: 2600, discs: 120 }; // tuned to the reference's offset from the head once the glide has carried the camera (stage4/A45)
+  const COMET = { at: [64, -180, -515], reach: 66, specks: 2600, discs: 24 }; // tuned to the reference's offset from the head once the glide has carried the camera (stage4/A45)
   const comet = Array.from({ length: COMET.specks }, () => {
     const u = chance();
     return {
@@ -352,8 +352,8 @@ export function makeRacks(THREE, materials) {
     sway: 10 + 30 * chance(),
     drift: between([0.4, 1.1]),
     phase: chance() * Math.PI * 2,
-    size: between([40, 90]),
-    alpha: 0.05,
+    size: between([28, 56]),
+    alpha: 0.03,
   }));
   const motes = Array.from({ length: MOTES }, () => {
     const u = chance();
