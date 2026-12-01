@@ -4,6 +4,7 @@
 // Every state is a function of the frames since the head arrived; nothing reads a clock.
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
+import { EMBER, RING as HOOP, inksOf, makeSprites } from "/film/systems/sprites.js";
 
 // Layout, px of the station frame. The hold projects to 76.5 %W × 56.3 %H at the settled ×1.07
 // push (reference · panel 367×480 px @480P, ×2.25 = 826×1080 @1080P); station size is that screen
@@ -34,8 +35,14 @@ const RAMP_FOR = 4; // frames the standing card settles its opacity after the pu
 const Q_START = 4; // the first question glyph lands
 const Q_EVERY = 2; // frames a question glyph holds before the next (E11 ≈70 ms/glyph)
 const LIFT_START = Q_START + (QUESTION.length - 1) * Q_EVERY + 2; // the question lifts to its bubble
+const RING_FOR = 3; // frames the send ring lives after the lift, then it is gone (A52)
+const RING_FROM = 30; // px across the hoop opens at, about the send arrow (A52)
+const RING_TO = 38; // px across the hoop opens to over those three frames (A52)
+const RING_ALPHA = 0.9; // ember alpha while the ring lives; no capability word joins it (A52, A25)
 const R_START = LIFT_START + 4; // the reply starts beside the avatar dot
 const R_EVERY = 0.5; // the reply runs two glyphs a frame, so the full line lands before the leave
+const SETTLE_FOR = 2; // frames a glyph settles from full opacity to its held shade (A53)
+const SETTLE_TO = 0.85; // held glyph opacity after the settle; the edge itself stays unfiltered (A53)
 const LEAVE = 833 - 736; // drop begins f833; 14 frames, fully out at the station's last frame
 const LEAVE_FOR = 14;
 
@@ -48,6 +55,7 @@ const barLeft = -PANEL.w / 2 + BAR.inset;
 const barRight = PANEL.w / 2 - BAR.inset;
 const barY = -PANEL.h / 2 + BAR.bottom + BAR.h / 2;
 const CARET = [barLeft + BAR.pad, barY, 0];
+const SEND = [barRight - BAR.h / 2, barY, 0]; // the send arrow's centre, where the ring opens (A52)
 
 function roundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -59,21 +67,31 @@ function roundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-// Greedy word wrap: returns lines that fit `width` at the reply's face size.
-function wrapLines(ctx, text, width) {
+// Greedy word wrap: each line comes back as the indices of its glyphs in `text`, so a glyph keeps its
+// own landing frame through the break.
+function wrapGlyphs(ctx, text, width) {
   const words = text.split(" ");
   const lines = [];
-  let line = "";
+  let line = [];
+  let lineText = "";
+  let at = 0;
   for (const word of words) {
-    const trial = line ? `${line} ${word}` : word;
-    if (ctx.measureText(trial).width <= width || !line) {
-      line = trial;
+    const start = at;
+    const end = at + word.length;
+    const trial = lineText ? `${lineText} ${word}` : word;
+    if (ctx.measureText(trial).width <= width || !lineText) {
+      if (lineText) line.push(at - 1); // the space before this word
+      for (let k = start; k < end; k++) line.push(k);
+      lineText = trial;
     } else {
       lines.push(line);
-      line = word;
+      line = [];
+      for (let k = start; k < end; k++) line.push(k);
+      lineText = word;
     }
+    at = end + 1;
   }
-  if (line) lines.push(line);
+  if (line.length) lines.push(line);
   return lines;
 }
 
@@ -106,8 +124,21 @@ export function makePanel(THREE) {
   mesh.frustumCulled = false;
   body.add(mesh);
 
-  function draw(qGlyphs, rGlyphs, lifted) {
+  // The send gesture's one ring: an ember hoop about the arrow, alive only through the lift's beat.
+  const ring = makeSprites(THREE, inksOf(THREE), 1, THREE.AdditiveBlending, 4);
+  body.add(ring.mesh);
+
+  function draw(qGlyphs, rGlyphs, lifted, since) {
     ctx.clearRect(0, 0, PANEL.w, PANEL.h);
+
+    // A glyph lands at full opacity and settles to the held shade over SETTLE_FOR frames, then holds
+    // flat; no ramp touches its edge after that (A53).
+    const glyphAlpha = (land) => {
+      const age = since - land;
+      if (age < 0) return 0;
+      if (age >= SETTLE_FOR) return SETTLE_TO;
+      return 1 + (SETTLE_TO - 1) * (age / SETTLE_FOR);
+    };
 
     // The face: a dark translucent panel tone, so the sky's stars read through the card, a faint
     // smoke wash and one flat inner band along the top edge — no blur, no gradient fill, no glass.
@@ -191,9 +222,11 @@ export function makePanel(THREE) {
         ctx.font = `${barTextSize}px "Film Latin"`;
       }
       const textW = ctx.measureText(text).width;
-      if (qGlyphs > 0) {
-        ctx.fillStyle = PALETTE.paper;
-        ctx.fillText(text, barCanvasX + BAR.pad, barCanvasY);
+      let cursor = barCanvasX + BAR.pad;
+      for (let i = 0; i < text.length; i++) {
+        ctx.fillStyle = rgba(PALETTE.paper, glyphAlpha(Q_START + i * Q_EVERY));
+        ctx.fillText(text[i], cursor, barCanvasY);
+        cursor += ctx.measureText(text[i]).width;
       }
       if (qGlyphs > 0) {
         ctx.fillStyle = PALETTE.ember;
@@ -215,14 +248,14 @@ export function makePanel(THREE) {
       roundedRect(ctx, bubbleX, BUBBLE.top, bubbleW, bubbleH, 26);
       ctx.fillStyle = rgba(PALETTE.smoke, 0.16);
       ctx.fill();
-      ctx.fillStyle = PALETTE.paper;
+      ctx.fillStyle = rgba(PALETTE.paper, SETTLE_TO);
       ctx.fillText(qText, bubbleX + BUBBLE.pad, BUBBLE.top + bubbleH / 2);
 
       // Second beat: the reply types beside the round avatar dot, left-aligned under the bubble.
       const rText = REPLY_TEXT.slice(0, rGlyphs);
       ctx.font = `${REPLY.text}px "Film Latin"`;
       const rWidth = PANEL.w - BAR.inset * 2 - REPLY.dot * 2 - REPLY.gap;
-      const lines = wrapLines(ctx, rText, rWidth);
+      const lines = wrapGlyphs(ctx, rText, rWidth);
       const avatarX = BAR.inset + REPLY.dot;
       const avatarY = REPLY.top + REPLY.line / 2;
       ctx.beginPath();
@@ -232,12 +265,17 @@ export function makePanel(THREE) {
 
       const textX = avatarX + REPLY.dot + REPLY.gap;
       lines.forEach((line, i) => {
-        ctx.fillStyle = PALETTE.paper;
-        ctx.fillText(line, textX, REPLY.top + i * REPLY.line + REPLY.line / 2);
+        let x = textX;
+        const y = REPLY.top + i * REPLY.line + REPLY.line / 2;
+        for (const gi of line) {
+          ctx.fillStyle = rgba(PALETTE.paper, glyphAlpha(R_START + gi * R_EVERY));
+          ctx.fillText(rText[gi], x, y);
+          x += ctx.measureText(rText[gi]).width;
+        }
       });
       // The reply caret follows the last glyph of the last lined row.
       if (rGlyphs > 0 && rGlyphs < REPLY_TEXT.length) {
-        const last = lines[lines.length - 1];
+        const last = lines[lines.length - 1].map((gi) => rText[gi]).join("");
         const lastW = ctx.measureText(last).width;
         const caretY = REPLY.top + (lines.length - 1) * REPLY.line + REPLY.line / 2;
         ctx.fillStyle = PALETTE.ember;
@@ -270,10 +308,29 @@ export function makePanel(THREE) {
     body.position.set(0, px(-drop), 0);
     if (ride) body.position.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()));
     mesh.material.opacity = 0.85 + 0.15 * born;
+
+    // The send ring opens with the question's own lift frame, grows RING_FROM → RING_TO over its
+    // three frames, and is put away after them; it carries no capability copy (A52, A25).
+    ring.clear();
+    const ringAge = since - LIFT_START;
+    if (ringAge >= 0 && ringAge < RING_FOR) {
+      const u = ringAge / RING_FOR;
+      ring.put(
+        0,
+        SEND,
+        // The row states the hoop across; the sprite's width is half of it (A52).
+        (RING_FROM + (RING_TO - RING_FROM) * u) / 2,
+        RING_ALPHA,
+        EMBER,
+        HOOP,
+      );
+    }
+    ring.sync();
+
     object.glyphs = qGlyphs;
     object.text = QUESTION.slice(0, qGlyphs);
     object.reply = REPLY_TEXT.slice(0, rGlyphs);
-    draw(qGlyphs, rGlyphs, lifted);
+    draw(qGlyphs, rGlyphs, lifted, since);
   }
 
   // Start hidden before the first seek, mirroring the other self-gated devices.
