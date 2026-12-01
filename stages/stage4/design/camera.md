@@ -153,7 +153,8 @@ C46 (6), C11, C39, C42, C46, C47 (7), C12 (8), C13 (9), C14 / C15 (10).
     the mouth falls 423 px behind it at its most and closes to 64 by k17 at up to 225 px a frame,
     while the camera takes `aim 304 px, aim x 115 px, ×1.08, elev -24°` on the same kick — its eye
     2,149 px below the head, the view axis up 26.5° — and trembles 18 px about k21. Streaks sweep
-    past the lens over k11–30. The camera pushes to ×1.12 over k21–80, shaking 28 px about k80,
+    past the lens over k11–30. The camera pushes to ×1.12 over k21–80, holding an 8 px tremor through the span
+    (`A59`) and shaking 28 px about k80,
     when the column is blown apart and the head bursts, 48 of the storm's streaks tearing past the
     lens over k80–92 as the blown streaks are carried down the axis at 30–110 px a frame;
     `fall f704–718 head 0 px, head x 0 px, kick,

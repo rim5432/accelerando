@@ -156,7 +156,10 @@ last, where the law leaves room only inside what the device already is.
 | A55 | Each free end closes with a 2–3 px `paper` cap; the amber-to-pale ends stay as they are. | `chain.js`; C73 |
 | A56 | The film's only things in front of the arcs are its near air — motes on curves of their own, each at a depth of its own, and the lens's dust — and nothing else may pass the lens. | `transformer.js`, `sprites.js`; C74 |
 | A57 | A read is a pulse, not a breath: light answers the frame a question is asked, 15% for three frames, with the ember's halo swelling for six; no arc brightens on a rhythm of its own. | `transformer.js`; C74 |
-| A58 | An arc's wash is a second draw under it — 2.2× its half width at 0.18 — and never a post bloom; the shot's one added lettering is the twelve-frame `it means animal` at the arc's crown, set in `ember`, and it makes no claim beyond the resolution the sentence shows. | `transformer.js`; C74 |
+| A58 | An arc's wash is a second draw under it — 2.2× its half width at 0.18 — and never a post bloom; the shot's one added lettering is the twelve-frame `it means animal` at the arc's crown, set in `ember`, thirty-two px, and it makes no claim beyond the resolution the sentence shows. | `transformer.js`; C74 |
+| A59 | A storm's steady seconds shake: a beat that names `tremble` keeps that tremor, in px, through its whole span, eased in over its first frames and out over its last, so the hold is shaken and not only its two ends. | `camera.js`, `timing.js`; C75 |
+| A60 | While the column stands, its charge climbs the threads: eighteen strands carry three `ember` runs each, 480 px of the axis in all, and the band's height runs the foot to the mouth twice across the steady seconds, fading at each end so the second pass is a pulse and not a jump; forty-eight sparks ride its leading edge and twelve soft discs at 0.12–0.28 bloom its front. | `column.js`; C75 |
+| A61 | The storm's one lettering is `Scaling Law`: fifty px in the film's own face, `ember` with a dark edge and an ember glow, rising thirty px through an eight-frame reveal at k40, held to k74 on a six-frame pulse of the whole weave, gone before the head is fired; it states the law the column is and adds no second claim (`A25`). | `column.js`; C75 |
 
 No clause here widens a station's meaning: the withheld lists stand (`A12`,
 `A18`, `A25`, `A29`, `A34`), no particle carries a claim the subtitles do not,
@@ -320,7 +323,10 @@ over the head — the particle logic the person kept from the builds before — 
 lets go; the head takes off along the trail and the column grows after it, its
 mouth falling behind and closing on it high in the picture, its threads flowing
 and streaks sweeping past the lens; the head is held docked while the camera
-pushes; the column is blown apart and the head bursts red, the storm's streaks
+pushes, and while it stands a band of `ember` runs climbs its threads twice, its
+leading edge throwing sparks under a soft bloom, `Scaling Law` comes up on the
+weave in the ember's red as the whole column brightens once, and the camera
+carries an 8 px tremor through the push (`A59`–`A61`); the column is blown apart and the head bursts red, the storm's streaks
 tearing past the lens and the camera shaken from the launch through the firing
 into the dash, and is fired down the trail to the bottom of the picture, the
 dash carrying it on to the panel

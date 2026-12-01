@@ -100,6 +100,10 @@ C12 (8), C13 (9), C14 (10).
   viewer a streak is up to 4 px at half its width and fully lit; behind the axis 1.4 px and a fifth.
   Each is the run its dot makes in a frame — along the thread when the column is still, along its
   motion when it is quick ([`choices.md`](choices.md) · C54; [`constraints.md`](constraints.md) · K22).
+  Its charge is drawn on the same threads: three `ember` runs on each of the eighteen, 480 px of the
+  axis deep, with 48 sparks on the band's leading edge and 12 soft discs, 60–130 px, at 0.12–0.28 in
+  front of the weave; the station's one plane, `Scaling Law` at 50 px, hangs 840 px below the mouth and
+  170 px off the axis, 120 px nearer than the threads ([`aesthetic.md`](aesthetic.md) · A60–A61).
 - **Extent on screen.** Seated, the mouth 150 px over the park, its threads from the head past the
   bottom of the picture. Docked (k17–80), read on the still of f675 and from the rig: the head at
   (720, 250), the mouth's ring about 510 px across under the year, the body widening with the
