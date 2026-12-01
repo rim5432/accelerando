@@ -26,6 +26,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FFBIN = os.path.join(os.environ.get("LOCALAPPDATA", ""), "ffbin")
@@ -92,10 +93,8 @@ def env_for_render():
         env["TEMP"] = env["TMP"] = TMP_ROOT
     if os.path.exists(EDGE):
         env["HYPERFRAMES_BROWSER_PATH"] = EDGE
-    # The CLI's slot is per user account, so a render in another tree (or its stale
-    # lock) parks this one for minutes. This tool already refuses when the same tree
-    # is rendering, so the account-wide slot is turned off here.
-    env["HYPERFRAMES_RENDER_LOCK"] = "off"
+    # The CLI's slot is per user account: a render in another tree parks this one.
+    # The queue is kept, and the tool says so before it happens.
     try:
         s = socket.create_connection(("127.0.0.1", 7890), timeout=0.5)
         s.close()
@@ -104,6 +103,38 @@ def env_for_render():
     except OSError:
         pass
     return env
+
+
+def run_stream(cmd, cwd=None, env=None):
+    """A render says why it is parked only on its own output; echo it as it comes."""
+    print("  $ " + " ".join('"%s"' % c if " " in c else c for c in cmd))
+    p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                         errors="replace", bufsize=1)
+    tail = []
+    for line in p.stdout:
+        line = line.rstrip()
+        if not line:
+            continue
+        print("    " + line)
+        tail.append(line)
+        del tail[:-60]
+    rc = p.wait()
+    if rc != 0:
+        print("\n".join(tail[-25:]))
+        raise SystemExit("render failed (%d)" % rc)
+
+
+def slot_note():
+    """The CLI's slot is per user account; say whether this render will wait."""
+    owner = live_render_lock()
+    busy = other_render_pid()
+    pid = owner or busy
+    if pid:
+        print("render slot: busy (pid %d) - this render queues behind it; "
+              "--no-wait fails instead of waiting" % pid)
+    else:
+        print("render slot: free")
 
 
 def pid_alive(pid):
@@ -154,13 +185,9 @@ def other_render_pid():
     return None
 
 
-def render_patch(frames_from, frames_to, fps, out, workers, quality, wait):
-    owner = live_render_lock()
-    if owner and not wait:
-        raise SystemExit("another render holds this tree (pid %d); pass --wait to queue behind it" % owner)
-    busy = other_render_pid()
-    if busy:
-        raise SystemExit("a render is already running in this tree (pid %d); one at a time" % busy)
+def render_patch(frames_from, frames_to, fps, out, workers, quality, no_wait):
+    if no_wait:
+        print("render slot: --no-wait, the render starts only if the slot is free")
     start = frames_from / fps
     end = frames_to / fps
     npx = None
@@ -176,12 +203,14 @@ def render_patch(frames_from, frames_to, fps, out, workers, quality, wait):
     cmd = head + ["--yes", "hyperframes@0.9.94", "render", "-o", out,
                   "--start", "%.6f" % start, "--end", "%.6f" % end,
                   "-w", str(workers), "--quality", quality]
-    if wait:
-        cmd.append("--wait")
+    if no_wait:
+        cmd.append("--no-wait")
     print("render %d frames (%.3f-%.3f s)" % (frames_to - frames_from, start, end))
-    run(cmd, cwd=ROOT, env=env_for_render())
+    began = time.time()
+    run_stream(cmd, cwd=ROOT, env=env_for_render())
     if not os.path.exists(out):
         raise SystemExit("render wrote no file: " + out)
+    print("render took %d s" % round(time.time() - began))
     info = probe(out)
     want = frames_to - frames_from
     if abs(info["frames"] - want) > 1:
@@ -267,7 +296,8 @@ def main():
     ap.add_argument("--patch", help="use an already rendered patch instead of rendering")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--quality", default="looks")
-    ap.add_argument("--wait", action="store_true", help="queue behind another render in this tree")
+    ap.add_argument("--no-wait", dest="no_wait", action="store_true",
+                    help="fail fast when another render holds the account's slot")
     ap.add_argument("--crf", type=int, default=14, help="the splice pass; 14 keeps a second generation quiet")
     ap.add_argument("--no-check", action="store_true")
     ap.add_argument("--keep-work", action="store_true")
@@ -297,6 +327,8 @@ def main():
             "frames": args.to_frame - args.from_frame, "fps": fps, "size": [info["width"], info["height"]],
             "patch": patch, "crf": args.crf, "render": args.patch is None}
     print(json.dumps(plan, indent=2))
+    if plan["render"]:
+        slot_note()
     if args.dry_run:
         return 0
 
@@ -312,7 +344,7 @@ def main():
             if args.command == "render":
                 return 0
         else:
-            render_patch(args.from_frame, args.to_frame, fps, patch, args.workers, args.quality, args.wait)
+            render_patch(args.from_frame, args.to_frame, fps, patch, args.workers, args.quality, args.no_wait)
     if args.command == "render":
         print("patch: " + patch)
         return 0
