@@ -601,6 +601,14 @@ export function makeCameraSystem(THREE) {
     };
   }
 
+  // The pose the window before a node came to rest in: an instant that frame owns — frameOf rounds an
+  // instant up to its frame — and the same through the node's dash.
+  const rests = new Map();
+  const restBefore = (node) => {
+    if (!rests.has(node)) rests.set(node, poseAt((node.f0 - 0.002) / FILM.fps));
+    return rests.get(node);
+  };
+
   // A pose: where the camera stands, which way is up, and what it looks at — a function of the instant.
   function poseAt(t) {
     const journey = journeyAt(t);
@@ -608,6 +616,31 @@ export function makeCameraSystem(THREE) {
     const own = pathAt(t, journey);
     if (own) return pathPose(own.node, own.path, t * FILM.fps);
     if (node.change && node.camera?.arrive && changeAt(node, t).since < 0) return crossing(node, t);
+    const law = standPose(t, journey);
+    if (!node.change || moveAt(t, journey).kind !== "dash") return law;
+    // A dash leaves exactly where the window before came to rest (stage4/C73). Its law carries that
+    // window's zoom and aim; what it does not carry — a stand's elevation, its roll, a tremor not yet
+    // dead — is the offset between the rest and the law's own first pose, paid out over the draw-back.
+    const left = 1 - within((journey.progress - PULL_FROM) / (DIVE_FROM - PULL_FROM));
+    if (!left) return law;
+    const rest = restBefore(node);
+    const first = standPose(node.f0 / FILM.fps);
+    const ray = first.target.clone().sub(first.position).normalize();
+    const a = first.up.clone().projectOnPlane(ray).normalize();
+    const b = rest.up.clone().projectOnPlane(ray).normalize();
+    const turn = a.angleTo(b) * Math.sign(a.clone().cross(b).dot(ray));
+    return {
+      position: law.position
+        .clone()
+        .add(rest.position.clone().sub(first.position).multiplyScalar(left)),
+      up: law.up.applyAxisAngle(law.target.clone().sub(law.position).normalize(), turn * left),
+      target: law.target,
+    };
+  }
+
+  // The stand's pose by the rig's law, before the dash's carry.
+  function standPose(t, journey = journeyAt(t)) {
+    const node = journey.node;
     const foot = curve.pointAt(journey.s);
     const {
       zoom,

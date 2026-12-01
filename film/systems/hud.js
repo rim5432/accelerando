@@ -41,7 +41,9 @@ function places(value, count) {
 }
 
 // What the year shows at a frame: held; or rolled to the date its claim types or rolls it to, across
-// its window; or, at the standard change, rolled from the date before it where the two are one shape.
+// its window; or, at the standard change, rolled from the date before it where the two are one shape,
+// and where they are not — a year against a month — the old one leaving with the old copy and the new
+// one coming in after it, so no frame pairs a year with the title before it (stage4/C74).
 function dateLines(node, before, frame, step) {
   if (!node.date) return [];
   const opacity = node.dateAt === null ? 1 : clamp((frame - node.dateAt + 1) / STEPS.showFor);
@@ -60,7 +62,17 @@ function dateLines(node, before, frame, step) {
     return [
       { key: "date", text: node.date, from: digitsOf(endOf(before)), roll: step.roll, opacity },
     ];
-  return [{ key: "date", text: node.date, opacity }];
+  if (!node.change || !before) return [{ key: "date", text: node.date, opacity }];
+  const { clearEnd } = node.change;
+  if (frame >= clearEnd)
+    return [
+      {
+        key: "date",
+        text: node.date,
+        opacity: clamp((frame - clearEnd + 1) / STEPS.showFor),
+      },
+    ];
+  return endOf(before) ? [{ key: "old", text: endOf(before), opacity: 1 - step.clear }] : [];
 }
 
 // The HUD at an instant, as data: each field's lines — a string held; a title part-way through its
