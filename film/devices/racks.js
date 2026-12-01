@@ -29,6 +29,17 @@ const CORNER = Math.hypot(FILM.width, FILM.height) / 2 + 150; // the wipe is who
 const WARM = 0.08; // of the staves: an amber rack
 const LIT = 1.45; // of the panel's albedo: a face lands where the reference's does where the key reaches it
 const EVEN = [0.84, 0.04]; // of the solid's tone: what a face keeps without the key, and of the key's own — the ring is lit all round, the key's off-side included (stage4/C68)
+const BORDER = 2; // px in from a face's edge: its rim (stage4/A42)
+const BORDER_TONE = 0.07; // of the fill the rim drops to, 6–8 % under it: the box reads with an edge, not a lit slab (stage4/A42)
+const WIRE_FULL = 1.0; // of the first wire's ink: full paper (stage4/A43)
+const WIRE_DIM = 0.7; // of the other three wires' ink (stage4/A43)
+const WIRE_WANDER = [3, 6]; // px a wire swings either side of its lane along the run (stage4/A43)
+const WIRE_BREAKS = [1, 3]; // times a wire breaks along its run, to the rack's own seed (stage4/A43)
+const WIRE_GAP = [6, 18]; // px a broken gap runs for (stage4/A43)
+const EMBER_LINE = 2; // px: the warm rack's powered edge along its top (stage4/A46)
+const WARM_WIRE = 0.6; // of a warm rack's wires (stage4/A46)
+const MOTES = 1600; // dust motes filling the tunnel, on the conveyor (space.md · Slot 9)
+const AIR = { count: 180, size: [30, 60], alpha: [0.04, 0.08], pace: [8, 14] }; // faint discs between the lens and the near staves, on the conveyor, never resolving (stage4/A44)
 
 const NODE = NODES.find((node) => node.id === "s09");
 const DOCK = NODE.change.arrive;
@@ -87,7 +98,7 @@ function rackMaterial(THREE, materials, wipe, eyeZ) {
   mat.uniforms.wipe = wipe;
   mat.uniforms.eyeZ = eyeZ;
   mat.uniforms.px = { value: PIXEL };
-  mat.uniforms.wire = { value: new THREE.Color(PALETTE.wire) };
+  mat.uniforms.paper = { value: new THREE.Color(PALETTE.paper) };
   mat.uniforms.amber = { value: new THREE.Color(PALETTE.amber) };
   mat.vertexShader = patched(shared.vertexShader, [
     [
@@ -96,11 +107,13 @@ function rackMaterial(THREE, materials, wipe, eyeZ) {
     attribute float fade;
     attribute float warm;
     attribute float seed;
+    attribute float side;
     uniform float eyeZ;
     uniform float px;
     varying float vFade;
     varying float vWarm;
     varying float vSeed;
+    varying float vSide;
     varying float vFace;
     varying float vMouth;
     varying vec2 vUv;
@@ -112,6 +125,7 @@ function rackMaterial(THREE, materials, wipe, eyeZ) {
     vFade = fade;
     vWarm = warm;
     vSeed = seed;
+    vSide = side;
     vFace = normal.y < -0.5 ? -1.0 : normal.z > 0.5 ? 1.0 : 0.0;
     vUv = uv;
     vTint = vec3(1.0);
@@ -130,11 +144,12 @@ function rackMaterial(THREE, materials, wipe, eyeZ) {
       "uniform vec3 albedo;",
       `uniform vec3 albedo;
     uniform float wipe;
-    uniform vec3 wire;
+    uniform vec3 paper;
     uniform vec3 amber;
     varying float vFade;
     varying float vWarm;
     varying float vSeed;
+    varying float vSide;
     varying float vFace;
     varying float vMouth;
     varying vec2 vUv;
@@ -146,18 +161,45 @@ function rackMaterial(THREE, materials, wipe, eyeZ) {
     ["/ 3.0;", "/ 3.0)) * (vFace > 0.5 ? 0.5 : 1.0);"],
     [
       "gl_FragColor = vec4(warmed * tone + ember * pool + vec3(lobe) + warmed * edge, 1.0);",
-      `float wires = 0.0;
+      `float wireInk = 0.0;
+    float rim = 0.0;
+    float top = 0.0;
     if (vFace < -0.5) {
-      // A wire wanders a little and runs in broken lengths, each rack to its own seed.
-      float lane = vUv.x * ${WIRES}.0 + 0.04 * sin(vUv.y * 37.0 + vSeed * 6.28) + 0.025 * sin(vUv.y * 91.0 + vSeed * 31.4);
-      float run = step(0.3, fract(vUv.y * (2.0 + 2.0 * vSeed) + vSeed * 7.0));
-      wires = smoothstep(0.085, 0.03, abs(fract(lane) - 0.5)) * run * step(0.06, vUv.y) * step(vUv.y, 0.94);
+      // A42: the face's own rim, BORDER px in from its edges, a tone under the fill.
+      float ex = min(vUv.x * ${WIDTH.toFixed(1)}, (1.0 - vUv.x) * ${WIDTH.toFixed(1)});
+      float ey = min(vUv.y * ${LENGTH.toFixed(1)}, (1.0 - vUv.y) * ${LENGTH.toFixed(1)});
+      rim = 1.0 - smoothstep(0.0, ${BORDER}.0, min(ex, ey));
+      // A46: the warm rack's powered edge along its top, EMBER_LINE px wide.
+      float topDist = mix(vUv.x, 1.0 - vUv.x, vSide) * ${WIDTH.toFixed(1)};
+      top = vWarm * (1.0 - smoothstep(0.0, ${EMBER_LINE}.0, topDist));
+      // A43: four wires, each swinging its own sine and running in broken lengths, phased to the seed.
+      for (int w = 0; w < ${WIRES}; w++) {
+        float wf = float(w);
+        float lane = (wf + 0.5) / ${WIRES}.0;
+        float amp = (${WIRE_WANDER[0]}.0 + (${WIRE_WANDER[1]} - ${WIRE_WANDER[0]}).0 * fract(vSeed * 13.7 + wf * 0.618)) / ${WIDTH.toFixed(1)};
+        float off = amp * sin(vUv.y * (24.0 + 17.0 * fract(vSeed * 3.1 + wf * 0.41)) + vSeed * 6.28 + wf * 2.1);
+        float breaks = floor(${WIRE_BREAKS[0]}.0 + (${WIRE_BREAKS[1]} - ${WIRE_BREAKS[0]} + 0.001) * fract(vSeed * 7.3 + wf * 0.377));
+        float gap = 0.0;
+        for (int b = 0; b < 3; b++) {
+          if (float(b) >= breaks) continue;
+          float c = 0.15 + 0.7 * fract(vSeed * (3.7 + float(b) * 1.3) + wf * 0.23 + float(b) * 0.11);
+          float half = (${WIRE_GAP[0]}.0 + (${WIRE_GAP[1]} - ${WIRE_GAP[0]}).0 * fract(vSeed * (5.1 + float(b) * 1.7) + wf * 0.31)) / 2.0 / ${LENGTH.toFixed(1)};
+          gap = max(gap, 1.0 - smoothstep(0.0, half, abs(vUv.y - c)));
+        }
+        float wire = smoothstep(0.085, 0.03, abs(fract(lane + off) - 0.5)) * (1.0 - gap) * step(0.06, vUv.y) * step(vUv.y, 0.94);
+        float level = (wf < 0.5 ? ${WIRE_FULL} : ${WIRE_DIM}) * mix(1.0, ${WARM_WIRE}, vWarm);
+        wireInk += wire * level;
+      }
     }
     float show = vFade * smoothstep(0.0, 150.0, wipe - vMouth);
     if (show < 0.004) discard;
     gl_FragColor = vec4(
-      (warmed * vTint * tone + ember * pool + vec3(lobe) + warmed * edge
-        + mix(wire, amber, vWarm) * wires * 0.5 * clamp(1.5 + vView.z / 7000.0, 0.35, 1.0)) * show,
+      (warmed * vTint * tone * (1.0 - ${BORDER_TONE} * rim)
+        + ember * pool
+        + vec3(lobe)
+        + warmed * edge
+        + mix(paper, amber, vWarm) * wireInk * 0.5 * clamp(1.5 + vView.z / 7000.0, 0.35, 1.0)
+        + ember * top) * show,
       1.0
     );`,
     ],
@@ -215,21 +257,25 @@ export function makeRacks(THREE, materials) {
   const frame = { value: new THREE.Matrix4() }; // the world in this device's frame
   // Each rack is set a little off its neighbours' line — turned, and in and out of the wall — so the
   // course is a row of machines and not a printed ring.
-  const staves = Array.from({ length: COURSES * STAVES }, (_, n) => ({
-    course: Math.floor(n / STAVES),
-    theta: (((n % STAVES) + 0.5 * Math.floor(n / STAVES)) / STAVES) * Math.PI * 2,
-    seed: chance(),
-    warm: chance() < WARM ? 1 : 0,
-    set: [(chance() - 0.5) * 0.07, (chance() - 0.5) * 0.07, (chance() - 0.5) * 30],
-    tear: [chance(), chance(), chance()],
-  }));
+  const staves = Array.from({ length: COURSES * STAVES }, (_, n) => {
+    const theta = (((n % STAVES) + 0.5 * Math.floor(n / STAVES)) / STAVES) * Math.PI * 2;
+    return {
+      course: Math.floor(n / STAVES),
+      theta,
+      seed: chance(),
+      side: Math.cos(theta) < 0 ? 1 : 0, // which uv edge of the face looks up the device's own up
+      warm: chance() < WARM ? 1 : 0,
+      set: [(chance() - 0.5) * 0.07, (chance() - 0.5) * 0.07, (chance() - 0.5) * 30],
+      tear: [chance(), chance(), chance()],
+    };
+  });
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   const fades = new Float32Array(staves.length);
   geometry.setAttribute(
     "fade",
     new THREE.InstancedBufferAttribute(fades, 1).setUsage(THREE.DynamicDrawUsage),
   );
-  for (const name of ["warm", "seed"])
+  for (const name of ["warm", "seed", "side"])
     geometry.setAttribute(
       name,
       new THREE.InstancedBufferAttribute(
@@ -283,7 +329,7 @@ export function makeRacks(THREE, materials) {
   // there through the flight: fine specks, dense at the heart and loose to its edge, turning slowly on
   // itself, and soft discs adrift about it; at the tear it flies past the lens. And the motes that fill
   // the tunnel and ride the conveyor: a far one a point, a near one a soft disc, a fast one a streak.
-  const COMET = { at: [64, -180, -515], reach: 66, specks: 1500, discs: 16 }; // tuned to the reference's offset from the head once the glide has carried the camera
+  const COMET = { at: [64, -180, -515], reach: 66, specks: 2600, discs: 120 }; // tuned to the reference's offset from the head once the glide has carried the camera (stage4/A45)
   const comet = Array.from({ length: COMET.specks }, () => {
     const u = chance();
     return {
@@ -301,15 +347,15 @@ export function makeRacks(THREE, materials) {
     at: [
       COMET.at[0] + (chance() - 0.3) * 700,
       COMET.at[1] + (chance() - 0.5) * 560,
-      COMET.at[2] + between([-1300, 1300]),
+      COMET.at[2] + between([-300, 900]),
     ],
     sway: 10 + 30 * chance(),
     drift: between([0.4, 1.1]),
     phase: chance() * Math.PI * 2,
-    size: 2.2 + 4.8 * chance(),
-    alpha: 0.1 + 0.16 * chance(),
+    size: between([40, 90]),
+    alpha: 0.05,
   }));
-  const motes = Array.from({ length: 1200 }, () => {
+  const motes = Array.from({ length: MOTES }, () => {
     const u = chance();
     const r = (RADIUS - 80) * Math.sqrt(chance());
     const a = chance() * Math.PI * 2;
@@ -319,6 +365,21 @@ export function makeRacks(THREE, materials) {
       at: chance() * SPAN,
       size: 2 + 3 * u + 14 * u ** 6,
       alpha: 0.3 + 0.6 * chance(),
+      tw: 1.5 + 2.5 * chance(),
+    };
+  });
+  // A44: the tunnel's own air, in front of the wall — faint discs riding the conveyor between the lens
+  // and the near staves, never resolving into anything.
+  const air = Array.from({ length: AIR.count }, () => {
+    const r = RADIUS * 0.55 * Math.sqrt(chance());
+    const a = chance() * Math.PI * 2;
+    return {
+      x: r * Math.cos(a),
+      y: r * Math.sin(a),
+      at: chance() * SPAN,
+      size: between(AIR.size),
+      alpha: between(AIR.alpha),
+      pace: between(AIR.pace),
       tw: 1.5 + 2.5 * chance(),
     };
   });
@@ -432,7 +493,7 @@ export function makeRacks(THREE, materials) {
   const dust = makeSprites(
     THREE,
     inksOf(THREE),
-    comet.length + discs.length + motes.length + vapour.length + sparks.length,
+    comet.length + discs.length + motes.length + air.length + vapour.length + sparks.length,
     THREE.AdditiveBlending,
     4,
   );
@@ -563,7 +624,7 @@ export function makeRacks(THREE, materials) {
       const depth = near(seat[2]);
       const light =
         p.alpha * (0.7 + 0.3 * Math.sin(t * 1.3 + p.phase)) * (6000 / depth) ** 0.5 * fade.value;
-      const size = Math.min(140, p.size * (6000 / depth) ** 0.7);
+      const size = Math.min(90, p.size * (6000 / depth) ** 0.7);
       if (lunge)
         dust.streak(
           comet.length + i,
@@ -591,6 +652,21 @@ export function makeRacks(THREE, materials) {
           Math.min(1, Math.max(0.25, 1.5 - depth / 8000)) *
           Math.min(1, Math.max(0.14, 16 / size)) *
           fade.value,
+        MOTE,
+      );
+    });
+    air.forEach((p, i) => {
+      const z = FAR + ((p.at + phi) % SPAN);
+      const depth = eyeAt.z - z;
+      const index = comet.length + discs.length + motes.length + i;
+      if (depth < 140 || outside([p.x, p.y, z])) return hidden(index);
+      const size = Math.min(AIR.size[1], Math.max(AIR.size[0] * 0.5, p.size * (6000 / depth) ** 0.7));
+      dust.streak(
+        index,
+        [p.x, p.y, z],
+        [p.x, p.y, z - p.pace * OPEN],
+        size,
+        p.alpha * (0.6 + 0.4 * Math.sin(t * p.tw + p.at)) * fade.value,
         MOTE,
       );
     });
@@ -629,7 +705,7 @@ export function makeRacks(THREE, materials) {
     };
     vapour.forEach((p, i) => {
       const a = k - p.born;
-      const index = comet.length + discs.length + motes.length + i;
+      const index = comet.length + discs.length + motes.length + air.length + i;
       const x = a / p.take;
       if (!pane || a < 0 || x >= 1) return hidden(index);
       const seat = along(p, a);
@@ -661,7 +737,7 @@ export function makeRacks(THREE, materials) {
     };
     sparks.forEach((p, i) => {
       const a = k - p.born;
-      const index = comet.length + discs.length + motes.length + vapour.length + i;
+      const index = comet.length + discs.length + motes.length + air.length + vapour.length + i;
       if (a < 0 || a >= p.life || k >= TEAR) return hidden(index);
       const fling = (age) => {
         const s = 1 - Math.exp(-Math.max(age, 0) / p.drag);
@@ -724,6 +800,7 @@ export function makeRacks(THREE, materials) {
       comet: comet.length,
       discs: discs.length,
       motes: motes.length,
+      air: air.length,
       vapour: vapour.length,
       sparks: sparks.length,
     },

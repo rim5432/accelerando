@@ -90,8 +90,9 @@ const first = {
   comet: 0,
   discs: count.comet,
   motes: count.comet + count.discs,
-  vapour: count.comet + count.discs + count.motes,
-  sparks: count.comet + count.discs + count.motes + count.vapour,
+  air: count.comet + count.discs + count.motes,
+  vapour: count.comet + count.discs + count.motes + count.air,
+  sparks: count.comet + count.discs + count.motes + count.air + count.vapour,
 };
 const frame = rig.stationFrameAt((PULSE + 1) / FILM.fps);
 const e = frame.basis.elements;
@@ -492,12 +493,12 @@ say(
         ([x, y]) =>
           x >= COMET_AT[0][0] && x <= COMET_AT[0][1] && y >= COMET_AT[1][0] && y <= COMET_AT[1][1],
       ) &&
-    ["comet", "discs", "motes"].every((kind) => of(stand(born), kind).length === 0),
+    ["comet", "discs", "motes", "air"].every((kind) => of(stand(born), kind).length === 0),
   `A37 · the comet keeps to the head's lower right through the flight and stands where the reference's core does once the glide has carried the camera: ${fromHead
     .map(([x, y]) => `(${x.toFixed(0)}, ${y.toFixed(0)})`)
     .join(
       ", ",
-    )} px right and below it at k12/40/72/100 (within ${COMET_AT[0].join("–")}, ${COMET_AT[1].join("–")} from k72); nothing of comet, discs or motes before the tunnel wipes in (k${born})`,
+    )} px right and below it at k12/40/72/100 (within ${COMET_AT[0].join("–")}, ${COMET_AT[1].join("–")} from k72); nothing of comet, discs, motes or air before the tunnel wipes in (k${born})`,
 );
 
 // 15 · the trail: the ridden stretch as light, from the head to the frame's left edge.
@@ -576,7 +577,8 @@ say(
     racks.material.fragmentShader.includes("max(dot(n,") &&
     racks.material.vertexShader.includes("instanceMatrix * vec4(position") &&
     within >= 300 &&
-    mid.things.length <= count.comet + count.discs + count.motes + count.vapour + count.sparks,
+    mid.things.length <=
+      count.comet + count.discs + count.motes + count.air + count.vapour + count.sparks,
   `the racks are lit by the system's solid — the clone shares its head's light and takes each instance's matrix — and the motes ride inside the tunnel (${within} of ${count.motes} drawn before the camera at k50, from 300; the dust's ${mid.things.length} within the device's whole count)`,
 );
 
