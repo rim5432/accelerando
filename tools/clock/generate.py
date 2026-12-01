@@ -214,6 +214,9 @@ def parse_camera(line: str) -> dict:
         # A beat that shakes trembles about its end, at most so many px of the film (stage4/C54).
         if m := re.search(r"\bshake\s+([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
             beat["shake"] = number(m[1])
+        # A beat that trembles keeps that tremor through its whole span, not only about its end (stage4/A59).
+        if m := re.search(r"\btremble\s+([−+\-]?\d+(?:\.\d+)?)\s*px", segment):
+            beat["tremble"] = number(m[1])
         # The beat's world-space descent below the station bench, in world units: the camera lowers
         # to the board's stone level by proximity, not by magnification (stage3/K5, rule 8).
         if m := re.search(r"down\s+([−+\-]?\d+(?:\.\d+)?)\s*u", segment):
