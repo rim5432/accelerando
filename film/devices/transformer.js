@@ -62,6 +62,14 @@ const FEED_FOR = 70;
 const FEED_TRAVEL = [6, 11];
 const FLARES = 64; // the swallowings drawn at once, beside the values' own places
 const FLARE_FOR = 2;
+// A47: when a word asks it takes STARS_A_WORD of the air's own stars to its strongest link; each
+// crosses to that arc's crown over CROSS frames as a CROSS_HEAD px paper comet with a CROSS_TAIL px
+// streak, and sits there while the arc stands — the compute travels, it does not vanish.
+const STARS_A_WORD = 24; // stars one querying word takes from the air (A47)
+const CROSS = 14; // frames the crossing to the crown takes (A47)
+const CROSS_HEAD = 3; // px: the comet's lit head (A47)
+const CROSS_TAIL = 18; // px: the streak the comet leaves behind (A47)
+const CROWN = 0.5; // the crown on the arc's quadratic, its halfway point
 
 // The read, `since` frames: RUN is when each of the model's six layers is passed while the query asks,
 // the bottom layer first, and again as the weave goes round.
@@ -75,8 +83,13 @@ const SHOWN = 0.25;
 const alphaOf = (w) => clamp((w - SHOWN) / 0.45);
 const weaveOf = (w) => 0.24 + 0.76 * clamp(w / 1.1) ** 0.7;
 // The ember is held at five px whatever its weight: the node's one accent is the long-range link itself.
-const widthOf = (a) => Math.max(a === HERO ? 5 : 0, 1.2 + 4.8 * (Math.min(a.w, 2) / 2) ** 0.7);
-const ribOf = (w) => 1.1 + 2.3 * clamp(w / 2) ** 0.7;
+// An arc's half-width at the 1080 frame runs HALF by its weight, floor to crown, the weight read as
+// thickness (A48, A7); the heaviest crown carries a BLOOM px wash of the arc's own ink, no second colour.
+const HALF = [1, 6]; // px half-width at 1080, floor to crown by weight (A48, A7)
+const BLOOM = [1, 2]; // px: extra ink at the heaviest crown, same ink (A48)
+const widthOf = (a) =>
+  a === HERO ? 5 : mix(HALF[0], HALF[1], (Math.min(a.w, 2) / 2) ** 0.7);
+const ribOf = (w) => mix(HALF[0], HALF[1], clamp(w / 2) ** 0.7);
 const paperOf = (w) => 0.5 * clamp((w - 0.4) / 1.2);
 
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
@@ -126,6 +139,8 @@ const HERO = arcs
   .filter((a) => a.q === query && Math.abs(a.k - query) >= FAR)
   .reduce((best, a) => (a.top > best.top ? a : best));
 const inkOf = (a) => (a === HERO ? EMBER : a.w >= 0.6 ? PAPER : WIRE);
+// The heaviest pair is the crown that carries the bloom; its weight is the held weight of the pair.
+const HEAVY = arcs.reduce((best, a) => (a.held > best.held ? a : best));
 
 // An arc is a bow in the upright plane on its chord, a quadratic from each node over a control twice
 // the shell's height above the chord's middle — so its crown lies on the shell: the longest arcs are
@@ -225,6 +240,25 @@ const homing = (m, seat, p) => {
 // A star's way into its arc: it hangs, then falls the faster the nearer it comes.
 const falling = (m, u) =>
   mixAt(m.from, quad(PATHS[m.arc.index], m.part), u ** 3).map((c, k) =>
+    k === 1 ? c + m.bow * Math.sin(Math.PI * u) : c,
+  );
+// The cohort: each querying word's stars, the air's own places, carried to its strongest link's crown.
+const crownOf = (a) => quad(PATHS[a.index], CROWN);
+const cross = [];
+for (let q = 0; q < words.length; q++) {
+  const link = arcs.filter((a) => a.q === q).reduce((b, a) => (a.w > b.w ? a : b));
+  for (let n = 0; n < STARS_A_WORD; n++) {
+    cross.push({
+      ...star(aloft(at(q), 240)),
+      arc: link,
+      bow: (chance() - 0.5) * 160,
+      leave: asks[q] + between([0, 2]),
+      for: CROSS,
+    });
+  }
+}
+const crownAt = (m, u) =>
+  mixAt(m.from, crownOf(m.arc), u ** 3).map((c, k) =>
     k === 1 ? c + m.bow * Math.sin(Math.PI * u) : c,
   );
 
@@ -449,10 +483,11 @@ export function makeTransformer(THREE) {
   // The stars hang under everything, on the sky's side of the dome; what returns or falls is in flight
   // over it; the nodes over the row; light last.
   const THINGS = nodes.length + dots.length + feed.length;
-  const stars = makeSprites(THREE, inks, THINGS, THREE.NormalBlending, 0);
-  const flies = makeSprites(THREE, inks, 3 * THINGS, THREE.AdditiveBlending, 5);
+  const CROWD = cross.length;
+  const stars = makeSprites(THREE, inks, THINGS + CROWD, THREE.NormalBlending, 0);
+  const flies = makeSprites(THREE, inks, 3 * (THINGS + CROWD), THREE.AdditiveBlending, 5);
   const flat = makeSprites(THREE, inks, words.length * 2, THREE.NormalBlending, 3);
-  const lit = makeSprites(THREE, inks, values.length + FLARES, THREE.AdditiveBlending, 6);
+  const lit = makeSprites(THREE, inks, values.length + FLARES + 1, THREE.AdditiveBlending, 6);
   assembly.add(stars.mesh, flies.mesh, flat.mesh, lit.mesh);
 
   // The frame a word's node blooms: the query's key as the weight lands, the query as its value lands,
@@ -546,6 +581,25 @@ export function makeTransformer(THREE) {
         );
       }
     });
+    // The cohort's stars: hang in the air, cross to their crown over CROSS frames, then stay there
+    // while the arc stands. Their flight slots sit after the feed's own three tiers.
+    cross.forEach((m, j) => {
+      const v = nodes.length + dots.length + feed.length + j;
+      const u = (s - m.leave) / m.for;
+      if (u < 0) hung(v, m);
+      else {
+        const head = crownAt(m, Math.min(u, 1));
+        const was = crownAt(m, Math.max(u - 0.06, 0));
+        const alpha = mix(m.alpha, 0.95, within(Math.min(u, 1)));
+        if (u < 1) {
+          flies.streak(3 * THINGS + j, head, tailOf(head, was, CROSS_TAIL), CROSS_HEAD, alpha * sky, PAPER);
+          flies.put(3 * THINGS + CROWD + j, head, CROSS_HEAD, alpha * sky, PAPER);
+          flies.put(3 * THINGS + 2 * CROWD + j, head, 9, alpha * sky * 0.22, PAPER);
+        } else {
+          flies.put(3 * THINGS + CROWD + j, head, CROSS_HEAD, 0.85 * sky, PAPER);
+        }
+      }
+    });
     stars.sync();
     flies.sync();
 
@@ -635,6 +689,18 @@ export function makeTransformer(THREE) {
       const edge = Math.min(1, u / 0.12, (1 - u) / 0.12);
       lit.put(i, quad(PATHS[a.index], 1 - u), 10 + 14 * clamp(a.w / 1.2), edge, inkOf(a));
     });
+    // The heaviest crown carries the bloom: BLOOM px of the arc's own ink, where that pair's answer
+    // stands — a wash on the crown, no second colour (A48).
+    const heavyAnswer =
+      HEAVY.q === query ? ramp(s, ANSWER) : ramp(s, [asks[HEAVY.q] + 4, asks[HEAVY.q] + RESOLVE]);
+    if (heavyAnswer > 0)
+      lit.put(
+        values.length + FLARES,
+        crownOf(HEAVY),
+        mix(BLOOM[0], BLOOM[1], clamp(HEAVY.held / 2)),
+        0.5 * heavyAnswer,
+        inkOf(HEAVY),
+      );
     lit.sync();
   }
 
