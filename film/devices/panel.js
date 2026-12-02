@@ -277,19 +277,25 @@ export function makePanel(THREE) {
     const micY = barCanvasY;
     const micR = 29;
     const land = clamp((since - 46) / 3) * clamp((LEAVE + 6 - since) / 6);
+    // The resonance: once the red run has landed, the socket and the red letters beat together —
+    // three equal pulses of six frames, ending on a zero before the card goes (A66).
+    const grip = since - (R_START + (REPLY_TEXT.length - 1) * R_EVERY);
+    const beat = grip > 0 && grip < 18 ? Math.max(0, Math.sin((grip / 6) * Math.PI * 2)) : 0;
     ctx.beginPath();
     ctx.arc(micX, micY, micR, 0, 2 * Math.PI);
     ctx.fillStyle = rgba(PALETTE.smoke, 0.16);
     ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = rgba(PALETTE.ember, 0.26 + 0.42 * land);
+    // On the beat the socket's hoop thickens and comes up, so the dot inside it swells with the same
+    // breath the red letters take — one light, two places (A66).
+    ctx.lineWidth = 2 + 1.2 * beat;
+    ctx.strokeStyle = rgba(PALETTE.ember, 0.26 + 0.42 * land + 0.3 * beat);
     ctx.stroke();
     for (let i = 0; i < 3; i++) {
       const a = ((since * 0.55 + i * 120) * Math.PI) / 180;
       ctx.beginPath();
       ctx.arc(micX, micY, micR + 7, a, a + 0.28);
       ctx.lineWidth = 2;
-      ctx.strokeStyle = rgba(PALETTE.wire, 0.16 + 0.2 * land);
+      ctx.strokeStyle = rgba(PALETTE.wire, 0.16 + 0.2 * land + 0.15 * beat);
       ctx.stroke();
     }
     if (since >= 46 && since < 56) {
@@ -434,7 +440,7 @@ export function makePanel(THREE) {
         return { y: REPLY.top + lines.indexOf(line) * REPLY.line + REPLY.line / 2, cells };
       });
       if (rGlyphs > REPLY_EMBER_AT) {
-        ctx.fillStyle = rgba(PALETTE.ember, 0.05);
+        ctx.fillStyle = rgba(PALETTE.ember, 0.05 + 0.04 * beat);
         for (const row of rows) {
           let run = null;
           for (const cell of row.cells) {
@@ -453,6 +459,10 @@ export function makePanel(THREE) {
             ? rgba(PALETTE.ember, Math.min(1, glyphAlpha(R_START + cell.gi * R_EVERY) * 1.18))
             : rgba(PALETTE.paper, glyphAlpha(R_START + cell.gi * R_EVERY));
           ctx.fillText(rText[cell.gi], cell.x, row.y);
+          if (hot && beat > 0.01) {
+            ctx.fillStyle = rgba(PALETTE.core, 0.38 * beat);
+            ctx.fillText(rText[cell.gi], cell.x, row.y);
+          }
         }
       });
       // The reply caret follows the last glyph of the last lined row.
