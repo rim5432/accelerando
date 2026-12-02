@@ -165,6 +165,7 @@ last, where the law leaves room only inside what the device already is.
 | A63 | The head's fall is a swoop, not a slide: a leg's across leads its along, and sixteen ember dots stand at the head's own past over 0.38 s, their light falling by age and by speed, so the dot arrives on a comet — shown only where a slot names `camera.head`. | `camera.js`, `world.html`; C76 |
 | A64 | The field's left end holds a voice button before the head comes: a 29 px socket ring in ember, three ticks turning slowly, a mic glyph in `paper`; on the landing the ring locks bright and one pulse opens forty px over ten frames — the dot is seated where a seat already stood, not pasted onto the bar. | `panel.js`; C77 |
 | A65 | The reply ends in red: the run `anyone's hands.` types in `ember` at full light over a 0.05 warm wash rounded at 8 px, and no other line of the panel changes colour — the claim the shot was built for lands as the one emphasis. | `panel.js`; C78 |
+| A66 | The run and the dot beat as one light: from the frame the last red glyph lands, the letters mix 0.38 toward `core`, the wash lifts 0.04, and the socket hoop thickens 1.2 px and lifts 0.3 in alpha while its ticks rise 0.15 — three six-frame pulses inside eighteen frames, gone before the card does. It is the panel's one motion that the dot and the words share; nothing else in the frame moves with it. | `panel.js`; C79 |
 
 No clause here widens a station's meaning: the withheld lists stand (`A12`,
 `A18`, `A25`, `A29`, `A34`), no particle carries a claim the subtitles do not,
