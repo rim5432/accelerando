@@ -20,5 +20,5 @@
   holds its last frames (`g02`, `film/timing.js` · GATES).
 - **Entrance · exit.** Arrives out of the white; leaves as slot 18's equation begins to type.
 - **What it affords.** A whip with roll through empty space, then a hold: with nothing to
-  measure against, only the rate of change reads (`reference/grammar/space.md`](../../../grammar/space.md)
+  measure against, only the rate of change reads ([`reference/grammar/space.md`](../../../grammar/space.md)
   · Void). The fall is a dive, not a fade ([`constraints.md`](../../../../stages/stage5/design/constraints.md) · K7).

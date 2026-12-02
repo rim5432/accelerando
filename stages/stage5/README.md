@@ -82,6 +82,6 @@ opinion.
 
 ## Order of work
 
-s11 → s12 delivered; s13 → s14 → s15 built and sealed at P4, landed on the trunk (`L90`);
+s11 built; s12 delivered and accepted (`L78`); s13 → s14 → s15 built and sealed at P4, landed on the trunk (`L90`);
 s16 → s17 → s18 next, one at a time — the owner has spoken of s16. One scene is done only when its
 record reads clean; until then the record keeps saying it is open.

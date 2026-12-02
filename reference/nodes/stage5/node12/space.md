@@ -14,7 +14,7 @@
   line MN cuts Ω at C and Γ at D, with C, M, N, D in that order; P is the circumcentre of
   △ACD; the line AP meets Ω again at E and Γ again at F; H is the orthocentre of △PMN. Every
   point is where its construction puts it — rΩ 2.0, rΓ 2.6, MN 2.5 (raw), solved by
-  [the construction script](../../../../work/geometry_p2.py). The beam is the pen;
+  the construction script [`geometry_p2.py`](../../../../work/geometry_p2.py). The beam is the pen;
   the ink is `wire` at two weights, each stroke a ribbon whose width is the world's own —
   given 0.042 u and 0.031 u for the construction that puts the derived points, tapered 0.84 —
   so the ink keeps a body when the plane leans away; the last mark is the circumcircle of
