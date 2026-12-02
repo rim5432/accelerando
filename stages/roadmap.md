@@ -253,7 +253,7 @@ orphan, and no pointer runs one way. Stage 1 carries the
 grammar — every set family and every move, [`space`](stage1/design/space.md) and
 [`camera`](stage1/design/camera.md) — and no evidence page, because its nodes are the reproduction
 stages' (stage1 · C62); each reproduction stage carries its own nodes' three pages
-beside its aesthetic page: [`stage2`](../reference/nodes/stage2/README.md), [`stage3`](stage3/design/space.md),
+beside its aesthetic page: [`stage2`](../reference/nodes/stage2/README.md), [`stage3`](../reference/nodes/stage3/README.md),
 [`stage4`](stage4/design/space.md), [`stage5`](stage5/design/space.md),
 [`stage6`](stage6/design/space.md). Stage 0 is ground, not a reproduction stage, and carries none of
 the three: the probe it sets is the ground the grammar stands on. Stages 7 to 10 are passes and

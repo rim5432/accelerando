@@ -188,7 +188,7 @@ surrounds the camera, so no travel reads. A world affords a fly-through along it
 affords a long hold at one scale. A void affords a pull-back to the whole and a dive to one point,
 because it has no surface to hold.
 
-**Per node.** Each reproduction stage's [`camera.md`](../../stage3/design/camera.md) carries, for its
+**Per node.** Each reproduction stage's [`node pages`](../../../reference/nodes/stage3/README.md) carries, for its
 own nodes, the *Camera path curve* block this section defines (K19): the station's point and its s,
 the poses at the start, the arrival and the hold, d(t), the roll, κ_c at the station, the path's
 length as the track's arc plus the dolly, the frames where the derivative breaks, the screen reading,

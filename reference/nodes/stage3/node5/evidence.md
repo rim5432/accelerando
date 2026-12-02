@@ -1,4 +1,5 @@
-# Stage 3 · Evidence
+# Slot 5 · Evidence
+
 
 The proof of correspondence for the act's two nodes, one ledger row per slot. The measured
 rows trace to `reference/03_motion/camera.csv`, `frames.csv`, `head_runs.csv`, `hud.csv` and
@@ -7,9 +8,9 @@ rows trace to `reference/03_motion/camera.csv`, `frames.csv`, `head_runs.csv`, `
 `work/evidence/` (gitignored, committed nowhere). A slot whose row lacks arrival, hold and
 departure frames admits no camera choice (`stage1/design/constraints.md` · K16).
 
-Read by [`plan.md`](plan.md) · T2.2 (Slot 4), T3.2 (Slot 5). Admitted as a page by
-[`choices.md`](choices.md) · C8; bound by [`constraints.md`](constraints.md) · K16, K18, K20; the
-reasons are [`rationale.md`](rationale.md) · R29, R21, R23, R25.
+Read by [`plan.md`](../../../../stages/stage3/design/plan.md) · T2.2 (Slot 4), T3.2 (Slot 5). Admitted as a page by
+[`choices.md`](../../../../stages/stage3/design/choices.md) · C8; bound by [`constraints.md`](../../../../stages/stage3/design/constraints.md) · K16, K18, K20; the
+reasons are [`rationale.md`](../../../../stages/stage3/design/rationale.md) · R29, R21, R23, R25.
 
 The capture is 480×852 at 30 fps; pixels are capture pixels, ×2.25 for the film's 1080×1920. The
 speeds in the Camera cell are the note's, quoted with its phase (`camera.md` § 2 row n, phase
@@ -23,14 +24,35 @@ outright the phase row is cited and the failure is marked. Set extents — the b
 reference measures — live in [`space.md`](space.md); this ledger's own rows record our measured
 readings against them (below, *Device extent at the hold*). The fifth change step, `focusEnd`, is
 read off the
-clock as committed in [`film/timing.js`](../../../film/timing.js); a change to the clock's focus
+clock as committed in [`film/timing.js`](../../../../film/timing.js); a change to the clock's focus
 phase moves it, so the ledger is regenerated in that commit. The working tree's +3 is another
 session's `film/`, not chased here.
 
 | Slot · node · our window · reference window | Arrival (f, s) | Hold (f, s) | Departure (f, s) | Still (f, s) | Set observed (frames) | Camera measured (`[note]` = `camera.md` § 2 row, its phase value; ours = `camera.csv` f range, ok n/N; `[recomputed: …]` where the range does not reproduce the note) | RE source | Our side | Difference | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Slot 4 · AlexNet, 2012 · ours f304–400, 10.133–13.333 s · reference f291–357, 9.700–11.900 s | f309, 10.300 s — blurred halftone cat enters mid-frame | f345, 11.500 s — still in the lift's easing; second hold f351, 11.700 s | f355, 11.833 s — reverse underway; next slot first f357, 11.900 s | f345, 11.500 s (`stills.csv` f345) | f290, 9.667 s: slot 3's chessboard still leaving; f309: cat plane, head below-left; f345: three labelled bars upper right, two dotted cube stacks below; f351: long bar grown to the bright head; f355: assembly reversing, blurred streaks; f357: stack leaving upward. Sheet `work/evidence/s3-4.jpg` | [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 · row 3. Incoming: `reference/03_motion/camera.csv` f291–301, ok 0/11, fit fails. Lift — note row 3 (lift 10.4–11.8): dx −7, dy +384 px/s (peak 1,053), zoom +3 %/s, roll +1 °/s `[note]`; `reference/03_motion/camera.csv` f312–354, ok 32/43 `[recomputed: dx −0.5 px/frame ≈ −15 px/s, dy +10.8 px/frame ≈ +324 px/s; zoom +3.4 %/s, roll +0.5 °/s]`. Leave — note row 3 (reverse at 11.8): dx −195, dy −470 px/s, zoom +3 %/s, roll +1 °/s `[note]`; `reference/03_motion/camera.csv` f355–357, ok 1/3 `[recomputed: dx −10.2 px/frame ≈ −307 px/s, dy −21.8 px/frame ≈ −654 px/s; zoom +14.0 %/s, roll +0.2 °/s]` | Krizhevsky, Sutskever, Hinton, NeurIPS 2012; ILSVRC-2012 index (`STORYBOARD.md` · Frame 4) | *Designed.* `timing.js` s04 `camera` null; change 304 / 308 / 312 / 320 / 325; `u` 0.663359. No camera row written · owner C9, C12, K18 | The lift-and-leave shape is kept; speed, peak, zoom and roll are ours to settle inside the grammar's band. Our copy pairs 15.3 % against 26.2 %; no in-world CJK label on frame | designed |
-| Slot 5 · AlphaGo, 2016 · ours f400–496, 13.333–16.533 s · reference f357–492, 11.900–16.400 s | f372, 12.400 s — board pops in blurred | Board hold f381, 12.700 s; macro hold f435, 14.500 s | f448, 14.933 s — rise begun, board tilting away; next slot first f492, 16.400 s | f438, 14.600 s (`stills.csv` f438) | f356, 11.867 s: slot 4's stack leaving in rain; f372: blurred board entering; f381: whole board oblique, two corner stone groups; f399: slow push; f405: dive, board tilted; f427: skim, stones as bodies, no rim; f435 / f438: ring around the black stone, near stones soft; f448: board receding; f492: empty dotted arc, slot 6 beginning. Sheet `work/evidence/s3-5.jpg` | [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 · row 4. Drop — note row 4 (drop 11.9–12.6): dx +86, dy −284 px/s, zoom −77 %/s, roll −2 °/s `[note]`; `reference/03_motion/camera.csv` f357–378, ok 4/22 (recomputed +86.5, −284.2 px/s; −76.7 %/s; −1.8 °/s, matches). Hold — note row 4 (hold 12.7–13.1): dx −3, dy +1 px/s, zoom +2 %/s, roll 0 `[note]`; `reference/03_motion/camera.csv` f379–392, ok 14/14 (hold noise: fit −1.1, −0.6 px/s; +0.1 %/s; 0.0 °/s). Push — note row 4 (slow push 13.1–13.4): dx −42, dy +21 px/s, zoom +50 %/s, roll 0 `[note]`; `reference/03_motion/camera.csv` f393–401, ok 9/9 `[recomputed: dx −1.1 px/frame ≈ −34 px/s, dy +0.6 px/frame ≈ +17 px/s; zoom +35.8 %/s, roll −0.2 °/s]`. Dive — note row 4 (dive 13.4–13.6): dx +302, dy −114 px/s (peak 1,077), zoom +144 %/s, roll −24 °/s `[note]`; `reference/03_motion/camera.csv` f402–407, ok 6/6 (recomputed +302.4, −114.0 px/s; +144.1 %/s; −24.1 °/s, matches). Skim — note row 4 (skim 13.6–14.4; the speed is the 14.2–14.4 slice): dx +20, dy −607 px/s, zoom +1 %/s, roll −1 °/s `[note]`; `reference/03_motion/camera.csv` f408–431, ok 3/24 — under a third pass, the note's phase value is the only speed `[recomputed over f408–431: dx −0.2 px/frame ≈ −5 px/s, dy −26.3 px/frame ≈ −790 px/s; zoom +3.2 %/s, roll +0.7 °/s]`; `reference/03_motion/camera.csv` f408–441, ok 13/34 (skim + macro hold). Macro hold — note row 4 (hold 14.4–14.7): dx +9, dy −2 px/s, zoom 0 %/s, roll −1 °/s `[note]`; `reference/03_motion/camera.csv` f432–441, ok 10/10 (recomputed +8.8, −2.0 px/s; −0.5 %/s; −0.6 °/s, matches). Rise — note row 4 (rise 14.7–16.0): dx −209, dy +506 px/s (`stars`), zoom −6 %/s, roll +4 °/s `[note]`; `reference/03_motion/camera.csv` f442–480, ok 7/39 — under a third pass; the `stars` value is the only speed, the fit does not reproduce it | Google, 2016-03-08; DeepMind (`STORYBOARD.md` · Frame 5) | *Built.* `timing.js` s05 carries a `camera` row: nine beats (arrive 411–415, hold 416–423, push 424–431, dive 432–435, skim 436–448, macro 449–459, rise 460–477, out to 496); change 400 / 404 / 408 / 416 / 424; `u` 0.744354. The reference's 136 frames are compressed into our 96 at k = 96/136 (`design/camera.md` · Compression) · owner C10, K18 | The five-beat path is kept as shape; speeds, zoom and roll are ours to settle. The dive's roll is the look's one named dive roll. The ring is staging; the move is unnamed; board and stones are matte lit solids, no gloss | designed |
+| Slot 5 · AlphaGo, 2016 · ours f400–496, 13.333–16.533 s · reference f357–492, 11.900–16.400 s | f372, 12.400 s — board pops in blurred | Board hold f381, 12.700 s; macro hold f435, 14.500 s | f448, 14.933 s — rise begun, board tilting away; next slot first f492, 16.400 s | f438, 14.600 s (`stills.csv` f438) | f356, 11.867 s: slot 4's stack leaving in rain; f372: blurred board entering; f381: whole board oblique, two corner stone groups; f399: slow push; f405: dive, board tilted; f427: skim, stones as bodies, no rim; f435 / f438: ring around the black stone, near stones soft; f448: board receding; f492: empty dotted arc, slot 6 beginning. Sheet `work/evidence/s3-5.jpg` | [`reference/08_notes/camera.md`](../../../08_notes/camera.md) § 2 · row 4. Drop — note row 4 (drop 11.9–12.6): dx +86, dy −284 px/s, zoom −77 %/s, roll −2 °/s `[note]`; `reference/03_motion/camera.csv` f357–378, ok 4/22 (recomputed +86.5, −284.2 px/s; −76.7 %/s; −1.8 °/s, matches). Hold — note row 4 (hold 12.7–13.1): dx −3, dy +1 px/s, zoom +2 %/s, roll 0 `[note]`; `reference/03_motion/camera.csv` f379–392, ok 14/14 (hold noise: fit −1.1, −0.6 px/s; +0.1 %/s; 0.0 °/s). Push — note row 4 (slow push 13.1–13.4): dx −42, dy +21 px/s, zoom +50 %/s, roll 0 `[note]`; `reference/03_motion/camera.csv` f393–401, ok 9/9 `[recomputed: dx −1.1 px/frame ≈ −34 px/s, dy +0.6 px/frame ≈ +17 px/s; zoom +35.8 %/s, roll −0.2 °/s]`. Dive — note row 4 (dive 13.4–13.6): dx +302, dy −114 px/s (peak 1,077), zoom +144 %/s, roll −24 °/s `[note]`; `reference/03_motion/camera.csv` f402–407, ok 6/6 (recomputed +302.4, −114.0 px/s; +144.1 %/s; −24.1 °/s, matches). Skim — note row 4 (skim 13.6–14.4; the speed is the 14.2–14.4 slice): dx +20, dy −607 px/s, zoom +1 %/s, roll −1 °/s `[note]`; `reference/03_motion/camera.csv` f408–431, ok 3/24 — under a third pass, the note's phase value is the only speed `[recomputed over f408–431: dx −0.2 px/frame ≈ −5 px/s, dy −26.3 px/frame ≈ −790 px/s; zoom +3.2 %/s, roll +0.7 °/s]`; `reference/03_motion/camera.csv` f408–441, ok 13/34 (skim + macro hold). Macro hold — note row 4 (hold 14.4–14.7): dx +9, dy −2 px/s, zoom 0 %/s, roll −1 °/s `[note]`; `reference/03_motion/camera.csv` f432–441, ok 10/10 (recomputed +8.8, −2.0 px/s; −0.5 %/s; −0.6 °/s, matches). Rise — note row 4 (rise 14.7–16.0): dx −209, dy +506 px/s (`stars`), zoom −6 %/s, roll +4 °/s `[note]`; `reference/03_motion/camera.csv` f442–480, ok 7/39 — under a third pass; the `stars` value is the only speed, the fit does not reproduce it | Google, 2016-03-08; DeepMind (`STORYBOARD.md` · Frame 5) | *Built.* `timing.js` s05 carries a `camera` row: nine beats (arrive 411–415, hold 416–423, push 424–431, dive 432–435, skim 436–448, macro 449–459, rise 460–477, out to 496); change 400 / 404 / 408 / 416 / 424; `u` 0.744354. The reference's 136 frames are compressed into our 96 at k = 96/136 (`design/camera.md` · Compression) · owner C10, K18 | The five-beat path is kept as shape; speeds, zoom and roll are ours to settle. The dive's roll is the look's one named dive roll. The ring is staging; the move is unnamed; board and stones are matte lit solids, no gloss | designed |
+
+## Device extent at the hold — T2.6 · T3.6 · C9, C12, C10 · K20
+
+The two gates read the station's bounding box in both axes, against the two bands in
+[`space.md`](space.md) · Slot 4 / Slot 5. The earlier read kept width only; these rows carry the
+height as a measured number too, and a pass needs both axes.
+
+| Slot · node | Beat (frame · s) | Width band (`space.md`) | Height band (`space.md`, aim middle) | Width measured | Height measured | Status |
+|---|---|---|---|---|---|---|
+| Slot 4 · AlexNet | f345 · 11.500 s, the climb | aim ≈ 69 % | 39.5–99.6 %, aim ≈ 60 % | 761 px = 70.5 % of 1,080 | 1,112 px = 57.9 % of 1,920 | **passes**, on the rebuilt device ([`choices.md`](../../../../stages/stage3/design/choices.md) · C19; [`../runtime/log.md`](../../../../stages/stage3/runtime/log.md) · L15): width 1.5 points over its aim, height 2.1 under its middle and inside the band. Before the rebuild 739 px = 68.4 % wide and 422 px = 22.0 % high, failing height |
+| Slot 5 · AlphaGo | f424 · 14.133 s, the settled hold (reference f380 12.667 s / f399 13.300 s) | 60–88 %, aim ≈ 69 % | 25.2–85.1 %, aim ≈ 60 % | 966 px = 89.4 % of 1,080 (edges 55 → 1,020) | 910 px = 47.4 % of 1,920 (edges 667 → 1,576) | **passes on both axes, with the width ceiling re-priced**; the top is 22 px above the reference's 689 — 48.5 % inside 25.2–85.1 %, and 99.4 % of the reference hold's own 972 px width, 0.6 points under it and 1.2 inside the device's ceiling at its ×1.03 stand (978 px = 90.6 %, [`space.md`](space.md) · Slot 5 · Extent); the reference's own hold measures 972 × 949 px: this is 99.4 % of its width and 96 % of its height, and the mid-row pitch is 48–49 px against the reference's 46–50; the box is the board's own warm hue (`work/stage3/s05/plate.py`), not `bbox.py`'s void threshold, which counts the sky's stars (1,035 px wide on the same frame). The hold's frames 14.0 and 14.133 read 966 × 910 and 964 × 911 (tops 667, 662) — one still after the knock's scope and the stand push were closed; 13.867 is the settle, 976 × 929 at 632 The clock row it replaces read `f381 · 14.700 s`: f381 in the reference is 12.700 s, and our 14.700 s is f441, so the frame and the clock named different instants. The plate now sits below the frame's centre (centre (533, 1,164) against the reference's (540, 1,164)) |
+
+**Method.** The extent is read on the device's own probe frame at the film's own pose and depth
+for that beat (`probes/set4`, `probes/set5`): threshold the frame against the void `#06070B`, and
+take the non-void mask's horizontal and vertical span as the box. Two things are kept out of the
+extent, or the box is the frame: the HUD's three bands (year, title, subtitle), whose top strip is
+zeroed before thresholding; and the star field, whose sparse dots are dropped by the dense-row and
+-column cut the extent reads through. Width and height are read separately, in pixels and as a
+share of the 1,080 width and the 1,920 height. The repeatable run is
+[`stages/stage3/snapshots/bbox.py`](../../../../stages/stage3/snapshots/bbox.py) `measure`;
+the bands and the height's middle aim are [`space.md`](space.md) · Slot 4 / Slot 5. A row passes
+only when both axes are in band: a width inside its band does not pass it if the height is out.
 
 ## Slot 5 state boundaries — T3.2 · C10, K17
 
@@ -51,35 +73,6 @@ boundaries, not described generically (`reference/08_notes/camera.md` § 2 · ro
 The per-state means, zoom, roll and inlier counts are the ledger row's *Camera measured* cell,
 not repeated here.
 
-## Device extent at the hold — T2.6 · T3.6 · C9, C12, C10 · K20
-
-The two gates read the station's bounding box in both axes, against the two bands in
-[`space.md`](space.md) · Slot 4 / Slot 5. The earlier read kept width only; these rows carry the
-height as a measured number too, and a pass needs both axes.
-
-| Slot · node | Beat (frame · s) | Width band (`space.md`) | Height band (`space.md`, aim middle) | Width measured | Height measured | Status |
-|---|---|---|---|---|---|---|
-| Slot 4 · AlexNet | f345 · 11.500 s, the climb | aim ≈ 69 % | 39.5–99.6 %, aim ≈ 60 % | 761 px = 70.5 % of 1,080 | 1,112 px = 57.9 % of 1,920 | **passes**, on the rebuilt device ([`choices.md`](choices.md) · C19; [`../runtime/log.md`](../runtime/log.md) · L15): width 1.5 points over its aim, height 2.1 under its middle and inside the band. Before the rebuild 739 px = 68.4 % wide and 422 px = 22.0 % high, failing height |
-| Slot 5 · AlphaGo | f424 · 14.133 s, the settled hold (reference f380 12.667 s / f399 13.300 s) | 60–88 %, aim ≈ 69 % | 25.2–85.1 %, aim ≈ 60 % | 966 px = 89.4 % of 1,080 (edges 55 → 1,020) | 910 px = 47.4 % of 1,920 (edges 667 → 1,576) | **passes on both axes, with the width ceiling re-priced**; the top is 22 px above the reference's 689 — 48.5 % inside 25.2–85.1 %, and 99.4 % of the reference hold's own 972 px width, 0.6 points under it and 1.2 inside the device's ceiling at its ×1.03 stand (978 px = 90.6 %, [`space.md`](space.md) · Slot 5 · Extent); the reference's own hold measures 972 × 949 px: this is 99.4 % of its width and 96 % of its height, and the mid-row pitch is 48–49 px against the reference's 46–50; the box is the board's own warm hue (`work/stage3/s05/plate.py`), not `bbox.py`'s void threshold, which counts the sky's stars (1,035 px wide on the same frame). The hold's frames 14.0 and 14.133 read 966 × 910 and 964 × 911 (tops 667, 662) — one still after the knock's scope and the stand push were closed; 13.867 is the settle, 976 × 929 at 632 The clock row it replaces read `f381 · 14.700 s`: f381 in the reference is 12.700 s, and our 14.700 s is f441, so the frame and the clock named different instants. The plate now sits below the frame's centre (centre (533, 1,164) against the reference's (540, 1,164)) |
-
-**Method.** The extent is read on the device's own probe frame at the film's own pose and depth
-for that beat (`probes/set4`, `probes/set5`): threshold the frame against the void `#06070B`, and
-take the non-void mask's horizontal and vertical span as the box. Two things are kept out of the
-extent, or the box is the frame: the HUD's three bands (year, title, subtitle), whose top strip is
-zeroed before thresholding; and the star field, whose sparse dots are dropped by the dense-row and
--column cut the extent reads through. Width and height are read separately, in pixels and as a
-share of the 1,080 width and the 1,920 height. The repeatable run is
-[`../snapshots/bbox.py`](../snapshots/bbox.py) `measure`;
-the bands and the height's middle aim are [`space.md`](space.md) · Slot 4 / Slot 5. A row passes
-only when both axes are in band: a width inside its band does not pass it if the height is out.
-
-## Notes
-
-- Both slots are `designed`: the reference frames above are evidence of the original's
-  correspondence, not a build of ours. The `camera` field in `timing.js` is null for s04 and
-  s05; the slots have not been rendered.
-- The reference's in-world labels and its move-37 narrative are recorded here as evidence of
-  how the original arranged the node; they are not our copy (`correspondence.md` rows 4–5).
 ## Slot 5 · The camera against the original — T3.2 · C22, K18
 
 Ours beside the original at the instants the uniform mapping puts on ours (k = 96/136): stills of
@@ -293,3 +286,10 @@ The height passes. The width is over `space.md`'s ceiling by 1.1 points and insi
 own hold by 0.9: the ceiling is the station's 950 px at 1:1, and the hold's ×1.03 stand puts it
 over — the same reading `camera.md` · Slot 5 · 3 already records for f424. The band is not
 widened here; the page's reference read is corrected instead (`C29`).
+## Notes
+
+- Both slots are `designed`: the reference frames above are evidence of the original's
+  correspondence, not a build of ours. The `camera` field in `timing.js` is null for s04 and
+  s05; the slots have not been rendered.
+- The reference's in-world labels and its move-37 narrative are recorded here as evidence of
+  how the original arranged the node; they are not our copy (`correspondence.md` rows 4–5).

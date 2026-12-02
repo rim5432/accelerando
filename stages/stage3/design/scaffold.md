@@ -61,7 +61,7 @@ behind it, and a tree that still carries it says that change did not happen.
 
 The bench is where the act was read; the exits above are the reads that outlived their day. On
 2026-11-29 the day's copies, dumps and drafts went, 80 items and 91.2 MB: `s05/live/film` and
-`s05/sweep/film` with `sweep/lib` — the stale mirror [`camera.md`](camera.md) names — the 95
+`s05/sweep/film` with `sweep/lib` — the stale mirror [the node pages](../../../reference/nodes/stage3/README.md) names — the 95
 frame dumps in `s05/rendered/all`, the 17 debug masks and quads in `s05/debug`, the seven
 `shots*` working stills, `world.bak.html`, `s05/slot5-new.md` and `renders-draft.md`, the sealed
 probe set, and the `s4_*`, `s5_*` and `aes*` scripts and stills at `work/`'s root.
@@ -76,7 +76,7 @@ and whose tables and reports `camera.md` and the log cite.
 
 The second period's twelve lens notes (in the period's `notes` folder) and its harvest sheet, read
 out before the gate. Each candidate settled to built (`C38`–`C45`), recorded in
-[`evidence.md`](evidence.md) · Open debts, or refused; the notes were scratch for the pile, not
+[the node pages](../../../reference/nodes/stage3/README.md) · Open debts, or refused; the notes were scratch for the pile, not
 the film, and leave with the period. The harvest sheet was deleted last.
 
 | Bench file | Lens | Settled to |

@@ -20,8 +20,8 @@ Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C30`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). The
-set per station: [`space.md`](space.md); the camera per slot: [`camera.md`](camera.md); the
-frames each rests on: [`evidence.md`](evidence.md).
+set, the camera and the frames each rests on: [`reference/nodes/stage3/`](../../../reference/nodes/stage3/README.md),
+one folder per slot.
 Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
@@ -36,9 +36,11 @@ act playing from its entry to its exit. The slice has built the systems; an act 
 **Hands on** the act's nodes and the mechanisms first built in it:
 `K9`, `K10` of [`constraints.md`](constraints.md).
 
-The set each station carries is written in [`space.md`](space.md), the camera that serves it in
-[`camera.md`](camera.md), the expression each slot reads in [`aesthetic.md`](aesthetic.md), and
-the reference frames both rest on in [`evidence.md`](evidence.md).
+The set each station carries is in its node folder's `space.md` ([node4](../../../reference/nodes/stage3/node4/space.md),
+[node5](../../../reference/nodes/stage3/node5/space.md)), the camera that serves it in its `camera.md`
+([node4](../../../reference/nodes/stage3/node4/camera.md), [node5](../../../reference/nodes/stage3/node5/camera.md)), the expression each slot reads in [`aesthetic.md`](aesthetic.md), and
+the reference frames both rest on in its `evidence.md` ([node4](../../../reference/nodes/stage3/node4/evidence.md),
+[node5](../../../reference/nodes/stage3/node5/evidence.md)).
 The plan names the work each slot does; it carries no set dimension and no camera magnitude, and
 cites the page that owns each value rather than restating it
 (`stage1/design/constraints.md` · K15; [`constraints.md`](constraints.md) · K19).
@@ -51,9 +53,7 @@ table; no line below restates a value the page owns
 
 | Page | What it explains | Tasks that read it | Records that admit and bind it |
 |---|---|---|---|
-| [`space.md`](space.md) | The two stations: set family, geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the geometry affords | T2.1, T3.1 | C6, C9, C12, C10; K13, K20 |
-| [`camera.md`](camera.md) | Each slot's shot list and path states, the speed, zoom and roll bands, focus, motion blur, anchors, transition out, why the set entails the move, and the camera's own world path (the path-curve block) | T1.1, T2.2, T3.2 | C7, C13, C14, C9, C10; K5, K14, K15, K17, K20, K21 |
-| [`evidence.md`](evidence.md) | The two ledger rows and slot 5's state boundaries: arrival, hold, departure, still, set observed, measured row, our side, difference, status | T2.2, T3.2 | C8; K16, K18, K20 |
+| [`reference/nodes/stage3/`](../../../reference/nodes/stage3/README.md) | One folder per slot, each with `space.md`, `camera.md`, `evidence.md`, `numbers.csv`: the station, the shot and its path, the ledger row and the state boundaries | T1.1, T2.1–T2.2, T3.1–T3.2 | C6–C8, C13–C14; K13–K21 |
 | [`aesthetic.md`](aesthetic.md) | The expression each slot reads as: imagery, materials, animation language, camera motive, sound, curve, the check | T1.1, T2.6, T3.6 | C5; K12, K20 |
 
 ## Staging and camera
@@ -63,8 +63,8 @@ owns the numbers. No speed or size is typed here; each value lives in the page t
 
 | Slot | Set task | Camera task | The test | Pointer |
 |---|---|---|---|---|
-| 4 · AlexNet | Build the halftone cat, the two cube stacks and the three class bars on the lit-solid stack, placed and lit as the station's set | Arrive on the arrival pulse; lift the assembly through the stay; the leave counter-state at the node's end; hold the head on its park and the HUD fixed | A still off sound shows the cat sliced to the bars; a strip across the window shows the lift and the leave; the ledger row carries arrival, hold and departure frames | [`space.md`](space.md) · Slot 4; [`camera.md`](camera.md) · Slot 4; [`evidence.md`](evidence.md) · slot 4 |
-| 5 · AlphaGo | Build the board slab, the stones played one after another, and the ring on the board plane; the stones' scale at the skim is the station's own | Drop onto the board; hold; slow push; dive with the one named roll; skim between the stones; macro hold on the ring; rise as the board drops away | A still shows stones placed and the ring about one group; a strip shows the five beats and the banded depth blur; the ledger row shows each state's boundary frames | [`space.md`](space.md) · Slot 5; [`camera.md`](camera.md) · Slot 5; [`evidence.md`](evidence.md) · slot 5 |
+| 4 · AlexNet | Build the halftone cat, the two cube stacks and the three class bars on the lit-solid stack, placed and lit as the station's set | Arrive on the arrival pulse; lift the assembly through the stay; the leave counter-state at the node's end; hold the head on its park and the HUD fixed | A still off sound shows the cat sliced to the bars; a strip across the window shows the lift and the leave; the ledger row carries arrival, hold and departure frames | [`space.md`](../../../reference/nodes/stage3/node4/space.md) · Slot 4; [`camera.md`](../../../reference/nodes/stage3/node4/camera.md) · Slot 4; [`evidence.md`](../../../reference/nodes/stage3/node4/evidence.md) · slot 4 |
+| 5 · AlphaGo | Build the board slab, the stones played one after another, and the ring on the board plane; the stones' scale at the skim is the station's own | Drop onto the board; hold; slow push; dive with the one named roll; skim between the stones; macro hold on the ring; rise as the board drops away | A still shows stones placed and the ring about one group; a strip shows the five beats and the banded depth blur; the ledger row shows each state's boundary frames | [`space.md`](../../../reference/nodes/stage3/node5/space.md) · Slot 5; [`camera.md`](../../../reference/nodes/stage3/node5/camera.md) · Slot 5; [`evidence.md`](../../../reference/nodes/stage3/node5/evidence.md) · slot 5 |
 
 ## Done means
 
@@ -72,11 +72,12 @@ owns the numbers. No speed or size is typed here; each value lives in the page t
 - The act plays at speed from its entry to its exit, against the temp track.
 - Each node makes its claim with the copy off and the picture blurred, and its device performs its
   verb on a strip across it.
-- Each slot's ledger row in [`evidence.md`](evidence.md) carries its arrival, hold and departure
+- Each slot's ledger row in its node folder ([node4](../../../reference/nodes/stage3/node4/evidence.md),
+  [node5](../../../reference/nodes/stage3/node5/evidence.md)) carries its arrival, hold and departure
   frames and its still; no camera row is admitted before the row is complete
   (`stage1/design/constraints.md` · K16; [`constraints.md`](constraints.md) · K18).
-- Each set dimension stands in [`space.md`](space.md) and each camera magnitude in
-  [`camera.md`](camera.md); [`aesthetic.md`](aesthetic.md) and this plan carry neither
+- Each set dimension stands in the node's `space.md` and each camera magnitude in its `camera.md`
+  ([node4](../../../reference/nodes/stage3/node4/README.md), [node5](../../../reference/nodes/stage3/node5/README.md)); [`aesthetic.md`](aesthetic.md) and this plan carry neither
   (`stage1/design/constraints.md` · K15; [`constraints.md`](constraints.md) · K19).
 - The *Design pages* table above names every page; each page names back the tasks, the `C` rows,
   the `K` rows and the rationale rows it answers to (`stage1/design/constraints.md` · K17, K18;
@@ -144,7 +145,7 @@ and kept under `runtime/snapshots/`.
   and macro hold (`tools/clock/generate.py` reading the tokens from the storyboard's line). On
   stand-in content, at delivery quality: a camera dives to a surface with a roll, then travels low
   across it, and what is near is soft while what is far is sharp, the camera still. The move is the
-  slot 5 camera: its shot list and states are [`camera.md`](camera.md) · Slot 5, its expression in
+  slot 5 camera: its shot list and states are [`camera.md`](../../../reference/nodes/stage3/node5/camera.md) · Slot 5, its expression in
   [`aesthetic.md`](aesthetic.md) · *Slot 5 · AlphaGo*, *The camera language*. **Comes to:** a strip
   across the probe reads the dive committing without a cut, the skim low over the surface, and a
   still at the skim with the near band soft and the far band sharp; `K1`'s check is that the log's
@@ -162,7 +163,7 @@ test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway
 - **T2.1** Set. `film/devices/alexnet.js`, mounted in `film/layers/world.html`: a real photograph
   printed as a translucent screen of dots, the copies it sends upward with their decks, and the
   readout's three class bars ([`choices.md`](choices.md) · C19), placed to
-  [`space.md`](space.md) · Slot 4; the two mechanisms first built here — the image drawn through
+  [`space.md`](../../../reference/nodes/stage3/node4/space.md) · Slot 4; the two mechanisms first built here — the image drawn through
   layers, a photograph printed on the palette by `tools/picture.py`, and the bars that grow to a
   head (`K9`). **Comes to:** the assembly stands in the
   world from the window's first frame, sized in pixels of the film at the station's depth
@@ -170,9 +171,9 @@ test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway
 - **T2.2** Camera. `film/systems/camera.js`, the generator and `STORYBOARD.md`'s slot 4 camera line:
   the arrival on the arrival pulse, the lift through the stay, the leave counter-state at the node's
   end, the head on its park and the HUD fixed; the path and its magnitudes are
-  [`camera.md`](camera.md) · Slot 4, its world poses, curvature and length in
-  [`camera.md`](camera.md) · Slot 4 · The path curve, checked against the
-  [`evidence.md`](evidence.md) ledger row. **Comes to:** a strip across f304–400 reads the arrival,
+  [`camera.md`](../../../reference/nodes/stage3/node4/camera.md) · Slot 4, its world poses, curvature and length in
+  [`camera.md`](../../../reference/nodes/stage3/node4/camera.md) · Slot 4 · The path curve, checked against the
+  [the node pages](../../../reference/nodes/stage3/README.md) ledger row. **Comes to:** a strip across f304–400 reads the arrival,
   the lift past the stack and the leave; no move outside the grammar's band, no roll (`K5`, `K14`,
   `K15`).
 - **T2.3** Beam. `film/systems/beam.js`: the head parks on the photograph's eye
@@ -189,7 +190,7 @@ test are L1's. L2 and L3 record the two nodes' own probes, taken from its runway
   (`K8`); the near band softens first (`frame.md` · Motion look, Depth blur).
 - **T2.6** Check. A still from the hold with the sound off and the picture blurred, and a strip
   across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 4. The device's bounding
-  box is read in width and in height, each against its band in [`space.md`](space.md) · Slot 4;
+  box is read in width and in height, each against its band in [`space.md`](../../../reference/nodes/stage3/node4/space.md) · Slot 4;
   the row passes only when both axes are in band — a width inside its band does not pass it if the
   height is out. **Comes to:** the cat is
   seen through its copies to the bars, and the device performs *classify* on the strip.
@@ -206,14 +207,14 @@ reading of the original; its run is [`runtime/log.md`](../runtime/log.md) · L15
 
 - **T3.1** Set. `film/devices/alphago.js`, mounted in `film/layers/world.html`: the board slab with
   its grid, the two corner stone groups, the stones played one after another, the ring blooming on
-  the board's plane; the stones' scale at the skim is [`space.md`](space.md) · Slot 5. **Comes to:**
+  the board's plane; the stones' scale at the skim is [`space.md`](../../../reference/nodes/stage3/node5/space.md) · Slot 5. **Comes to:**
   the board stands from the window's first frame, its median brightness reads apart from the void
   (`K6`), and the ring spreads from the landed stone in about half a second (`K7`).
 - **T3.2** Camera. `film/systems/camera.js`, the generator and `STORYBOARD.md`'s slot 5 camera line:
   the drop, the hold, the slow push, the dive with the one named roll, the skim, the macro hold on
-  the ring, the rise; the path, state boundaries and magnitudes are [`camera.md`](camera.md) ·
-  Slot 5, its world poses, curvature and length in [`camera.md`](camera.md) · Slot 5 · The path
-  curve, checked against the [`evidence.md`](evidence.md) ledger row and its state-boundary table.
+  the ring, the rise; the path, state boundaries and magnitudes are [`node5/camera.md`](../../../reference/nodes/stage3/node5/camera.md) ·
+  Slot 5, its world poses, curvature and length in the same page · The path
+  curve, checked against [`node5/evidence.md`](../../../reference/nodes/stage3/node5/evidence.md) and its state-boundary table.
   **Comes to:** a strip across f400–496 reads the five beats and the banded depth blur; the roll
   appears on the dive only (`K5`, `K14`, `K15`).
 - **T3.3** Beam. `film/systems/beam.js`: the head parks clear above the far rim at the board hold,
@@ -247,7 +248,7 @@ reading of the original; its run is [`runtime/log.md`](../runtime/log.md) · L15
   stops hold 1 · push 4 · dive 8 · skim 4 · macro 1 · rise 4, 8.
 - **T3.6** Check. A still from the macro hold with the sound off and the picture blurred, and a
   strip across the window, set beside [`aesthetic.md`](aesthetic.md) · Slot 5. The device's
-  bounding box is read in width and in height, each against its band in [`space.md`](space.md) ·
+  bounding box is read in width and in height, each against its band in [the node pages](../../../reference/nodes/stage3/README.md) ·
   Slot 5; the row passes only when both axes are in band — a width inside its band does not pass
   it if the height is out. **Comes to:** stones
   placed and the ring about one group are seen, and the device performs *play* on the strip.
@@ -293,9 +294,9 @@ This stage builds the act in one batch, slots 4–5, on the lit-solid stack; slo
 carried over as they stand. The look each slot builds to is [`aesthetic.md`](aesthetic.md): slot 4
 reads *Slot 4 · AlexNet* — *The imagery*, *The animation language*, *The camera language*; slot 5
 reads *Slot 5 · AlphaGo*, the same sections, with *The sound* and *The curve*. The station's
-geometry and extent are [`space.md`](space.md) · Slots 4–5, the camera path and its magnitudes
-[`camera.md`](camera.md) · Slots 4–5, and the reference frames both were checked against
-[`evidence.md`](evidence.md).
+geometry and extent are [the node pages](../../../reference/nodes/stage3/README.md) · Slots 4–5, the camera path and its magnitudes
+[the node pages](../../../reference/nodes/stage3/README.md) · Slots 4–5, and the reference frames both were checked against
+[the node pages](../../../reference/nodes/stage3/README.md).
 
 The head probe is T1: the dive-and-roll into a board with a depth blur inside one scene, slot 5,
 on stand-in content at delivery quality, before the batch.

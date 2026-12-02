@@ -9,5 +9,6 @@ shared notes are in its `README.md` here.
 | Stage | Slots | Index |
 |---|---|---|
 | 2 | 2, 3 | [stage2/README.md](stage2/README.md) |
+| 3 | 4, 5 | [stage3/README.md](stage3/README.md) |
 
-Stages 3–6 are still to be moved.
+Stages 4–6 are still to be moved.

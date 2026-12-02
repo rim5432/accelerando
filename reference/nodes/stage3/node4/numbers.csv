@@ -1,0 +1,13 @@
+metric,value,unit,frames,source,note
+reference_idx,4,,f291,reference/07_timeline/nodes.csv,
+reference_t0,9.7,s,f291,reference/07_timeline/nodes.csv,
+reference_t1,11.9,s,f357,reference/07_timeline/nodes.csv,
+ours_t0,10.133,s,f304,film/timing.js s04,
+ours_t1,13.333,s,f400,film/timing.js s04,exclusive
+change_clear,304,frame,f304,film/timing.js s04,
+change_clear_end,308,frame,f308,film/timing.js s04,
+change_decode,312,frame,f312,film/timing.js s04,
+change_arrive,320,frame,f320,film/timing.js s04,
+change_focus_end,325,frame,f325,film/timing.js s04,
+extent_width,761,px,f345,reference/nodes/stage3/node4/evidence.md,"70.5 % of 1,080"
+extent_height,1112,px,f345,reference/nodes/stage3/node4/evidence.md,"57.9 % of 1,920"

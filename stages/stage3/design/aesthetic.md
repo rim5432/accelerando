@@ -5,9 +5,13 @@ AlphaGo (2016). The act's clock, and these two slots' share of it, are the clock
 ([`film/timing.js`](../../../film/timing.js), slots 4 and 5; [`plan.md`](plan.md) · *The act's
 nodes*). It stands beside [`plan.md`](plan.md) (what
 is built), [`choices.md`](choices.md) (what was decided), [`rationale.md`](rationale.md) (why)
-and [`constraints.md`](constraints.md) (how it is checked). The set each station carries is
-[`space.md`](space.md), the camera that serves it is [`camera.md`](camera.md), and the frames
-the two rest on are [`evidence.md`](evidence.md). This page decides nothing by itself: a
+and [`constraints.md`](constraints.md) (how it is checked). The set each station carries is in
+its node folder's `space.md` ([node4](../../../reference/nodes/stage3/node4/space.md),
+[node5](../../../reference/nodes/stage3/node5/space.md)), the camera that serves it in its
+`camera.md` ([node4](../../../reference/nodes/stage3/node4/camera.md),
+[node5](../../../reference/nodes/stage3/node5/camera.md)), and the frames the two rest on in its
+`evidence.md` ([node4](../../../reference/nodes/stage3/node4/evidence.md),
+[node5](../../../reference/nodes/stage3/node5/evidence.md)). This page decides nothing by itself: a
 decision it names is a row of `choices.md`; C5 admits the page.
 
 Read by [`plan.md`](plan.md) · T1.1, T2.6, T3.6. Admitted by [`choices.md`](choices.md) · C5, C36;
@@ -27,7 +31,7 @@ it. A clause decides nothing by itself; it is the page's citable form of a decis
 recorded. The prose below is the reading that explains the clauses; where a reading and a clause
 disagree, the clause wins.
 
-This page is the code-facing layer. [`space.md`](space.md) and [`camera.md`](camera.md) carry the
+This page is the code-facing layer. The node pages carry the
 project-facing detail — dimensions, magnitudes, paths — and the clauses below cite them; a code
 comment cites a clause, never the object page directly (`stage1/C89`). A clause carries no binding
 number — no dimension, magnitude, count or frame count; the number lives in the `C`/`K` that
@@ -99,7 +103,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 A citation to `A<n>` is a citation to the `C` or `K` named on its row, not a second authority. The
 clauses are the page's citable form; they decide nothing, and the numbers — dimensions, magnitudes,
-frame counts, counts — stay in `space.md`, `camera.md`, `evidence.md` and the `C`/`K` that decide
+frame counts, counts — stay in each node's `space.md`, `camera.md`, `evidence.md` and the `C`/`K` that decide
 them.
 
 ## The stage
@@ -154,7 +158,7 @@ warm organic image in the film, warm orange and brown with blue eyes (`readings.
 carries that warmth in the paper, dust and amber tokens, unlit — a print, not a lit solid
 ([`frame.md`](../../../frame.md) · Palette). The copies above it are the same print at fewer
 cells and in grey, each on a pane of the panel's tone and fronting a deck of outlined slices in
-the wire token; their placing and the bars' are in [`space.md`](space.md) · Slot 4 (`readings.md`
+the wire token; their placing and the bars' are in [`space.md`](../../../reference/nodes/stage3/node4/space.md) · Slot 4 (`readings.md`
 § 4; `frame.md` · Materials). The three bars stand in three grey steps — wire, smoke, dust; the
 long bar grows to a bright head in the core token, the beam's own (`frame.md` · Palette;
 [`choices.md`](choices.md) · C19). The background is the void token the palette names, with star
@@ -183,12 +187,12 @@ move, and C33 leaves one tier for every move.
 **The camera language.** The slot's move is a lift, then the leave counter-state at the node's
 end; the star
 dots fall with the content (STORYBOARD.md · Frame 4). The measured reference row, the frames it
-rests on and our proposed path are in [`camera.md`](camera.md) · Slot 4 and
-[`evidence.md`](evidence.md); the lift-and-leave shape is kept, and the speeds, zoom and roll
+rests on and our proposed path are in [`camera.md`](../../../reference/nodes/stage3/node4/camera.md) · Slot 4 and
+[`evidence.md`](../../../reference/nodes/stage3/node4/evidence.md); the lift-and-leave shape is kept, and the speeds, zoom and roll
 are the open's camera task to settle inside the grammar's band
 ([`constraints.md`](constraints.md) · K5, K11). This slot takes no named roll; the reference's
 small lift roll is evidence only in the ledger. The one dive roll belongs to slot 5
-(`frame.md` · Motion look, Roll; [`camera.md`](camera.md) · Slot 4). The slot's camera row in `timing.js` is null;
+(`frame.md` · Motion look, Roll; [`camera.md`](../../../reference/nodes/stage3/node4/camera.md) · Slot 4). The slot's camera row in `timing.js` is null;
 the head parks on the kitten's left eye, where the reference's head waits on the cat's, and
 re-aims between nodes ([`BRIEF.md`](../../../BRIEF.md) · Notes;
 [`stage2/design/constraints.md`](../../stage2/design/constraints.md)
@@ -206,7 +210,7 @@ offbeat half a pulse before the arrival, the arrival on the pulse (`frame.md` ·
 [`stage2/design/choices.md`](../../stage2/design/choices.md) · C11). The reference's own sync,
 evidence only: the arrival, leave, title and device offsets are its ledger's reference-side sync
 ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) § 3;
-[`evidence.md`](evidence.md) · Slot 4). There is no
+[`evidence.md`](../../../reference/nodes/stage3/node4/evidence.md) · Slot 4). There is no
 whoosh and no riser; every sound event is a line of the map (`BRIEF.md` · Customizations).
 
 **The expression.** Read without sound, from a still in the hold: a cat's photograph under the
@@ -227,7 +231,7 @@ row 4).
 | Warm/cold opposition | Soft warm halftone cat against a cold cube grid (`readings.md` § 4) | The warm print against grey copies and wire decks, all in palette tokens | [`frame.md`](../../../frame.md) · Palette, Materials; `stage0/K5` |
 | In-world labels | The reference's labels beside the bars — tabby cat / Egyptian cat / lynx (`script.md` § 3) | English HUD copy only; no in-world labels in our frame | [`frame.md`](../../../frame.md) · Type; `stage1/C11` |
 | Copy | Subtitle `Neural networks learn to see — the deep learning era begins.` (`nodes.csv` idx 4; `script.md` § 3) | Our subtitle `15.3% top-5 error against 26.2% for classical.` | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 4; `stage1/C11`; `stage1/K13` |
-| Camera | Lift then reverse; star dots fall with the content (`camera.md` § 2 row 3; measured row in [`evidence.md`](evidence.md)) | Lift then the leave counter-state; the path, speeds and zoom settled at the open, inside K11's band | [`camera.md`](camera.md) · Slot 4; [`evidence.md`](evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T2.6 |
+| Camera | Lift then reverse; star dots fall with the content (`camera.md` § 2 row 3; measured row in [`evidence.md`](../../../reference/nodes/stage3/node4/evidence.md)) | Lift then the leave counter-state; the path, speeds and zoom settled at the open, inside K11's band | [`camera.md`](../../../reference/nodes/stage3/node4/camera.md) · Slot 4; [`evidence.md`](../../../reference/nodes/stage3/node4/evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T2.6 |
 | Leave | Photo breaks into upward streaks; cubes rise above (`effects.md` § 4 scene row 3) | Leave streams vertically; the copies and bars ride the leave, the top first | [`frame.md`](../../../frame.md) · Motion look, Rain; `constraints.md` · K8 |
 
 Borrowed: the device chain, the warm/cold opposition, the lift-and-leave, the vertical leave.
@@ -241,7 +245,7 @@ windows of the two slots beside it, are the clock's rows ([`film/timing.js`](../
 slot 4; [`plan.md`](plan.md) · *The act's nodes*). The ride's turn at 2012 follows the grammar's
 lean; this slot takes no named roll
 ([`frame.md`](../../../frame.md) · Motion look, Roll;
-[`camera.md`](camera.md) · Slot 4). The window is the clock's output, not typed (`stage1/K1`;
+[`camera.md`](../../../reference/nodes/stage3/node4/camera.md) · Slot 4). The window is the clock's output, not typed (`stage1/K1`;
 [`stage1/design/constraints.md`](../../stage1/design/constraints.md) · K8).
 
 **The failure / the check.**
@@ -251,7 +255,7 @@ lean; this slot takes no named roll
   event. Checked on a still off sound and on a strip across the window
   ([`roadmap.md`](../../roadmap.md) · *The claim reads*, *The device performs*).
 - The station's bounding box reads out of its band on either axis — width or height; the extent
-  passes only when both axes are in band ([`space.md`](space.md) · Slot 4).
+  passes only when both axes are in band ([`space.md`](../../../reference/nodes/stage3/node4/space.md) · Slot 4).
 - Scale drops below slot 3's device; a colour, material or light the page does not name appears;
   a camera move outside K11's band or the roll limits; a sound event with no line in the map.
   Checked against K4, K5, K11, this page and `frame.md`.
@@ -280,7 +284,7 @@ median brightness stands apart from the void, as a held constraint (`constraints
 ring is a thin white line on the board's plane, blooming from the chosen stone
 (`effects.md` E15b; `constraints.md` · K7). The background stays void with star particles; the
 only red is the beam's head (`frame.md` · Palette; `BRIEF.md`). The board's geometry, its extent
-and the stones' scale at the skim are in [`space.md`](space.md) · Slot 5.
+and the stones' scale at the skim are in [`space.md`](../../../reference/nodes/stage3/node5/space.md) · Slot 5.
 
 **The animation language.** The change's grammar: clear, clearEnd, decode, arrive, focusEnd
 (`film/timing.js`, slot 5 `change`). The device stands in the world from the
@@ -298,8 +302,8 @@ look; which tier each move takes is owed to the camera/post task at the open (`s
 **The camera language.** The slot's beats are written in the storyboard: a drop, the board
 rising; a hold, then a slow push; a dive with the one roll the look names; a skim between the
 stones; a rise as the board drops away (STORYBOARD.md · Frame 5). The measured reference row, the
-state boundaries in frames and our proposed path are in [`camera.md`](camera.md) · Slot 5 and
-[`evidence.md`](evidence.md); the beats are kept, and the speed, zoom and roll of each are the
+state boundaries in frames and our proposed path are in [`camera.md`](../../../reference/nodes/stage3/node5/camera.md) · Slot 5 and
+[`evidence.md`](../../../reference/nodes/stage3/node5/evidence.md); the beats are kept, and the speed, zoom and roll of each are the
 open's camera task to settle inside the grammar's band (`constraints.md` · K5, K11). The dive's
 roll is the one dive roll the look permits this side of the film (`frame.md` · Motion look,
 Roll). The slot's camera row in `timing.js` is null; the head parks on a point of the device and
@@ -316,7 +320,7 @@ accent (STORYBOARD.md · front matter, `sound_map`; `stage1/K11`). The arrival l
 on our pulse grid (`frame.md` · Motion look; `stage2/C11`). The reference's own sync,
 evidence only: its arrival, leave, title and device offsets and its bass-fill thumps are the
 ledger's reference-side sync ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md)
-§ 2, § 3; [`evidence.md`](evidence.md) · Slot 5). No whoosh, no riser; every event a line of the
+§ 2, § 3; [`evidence.md`](../../../reference/nodes/stage3/node5/evidence.md) · Slot 5). No whoosh, no riser; every event a line of the
 map (`BRIEF.md`).
 
 **The expression.** Read without sound, from a still in the hold: a board at the stones' level,
@@ -334,10 +338,10 @@ claim on screen (STORYBOARD.md · Frame 5 note).
 | Element | Reference (node 5) | Ours (slot 5) | Where |
 |---|---|---|---|
 | Device chain | Board rises from below; stones played one after another; ring at the marked move (`script.md` § 4; `scenes.md` row 5; `readings.md` § 5) | The same chain: board, stones, ring at the chosen stone | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 5; `stage1/C12`; `constraints.md` · K6, K7, K9 |
-| Material and altitude | Warm tan board, glossy black and white stones, thick slab edge, wood grain, camera at stone level (`readings.md` § 5; `scenes.md` row 5) | Board and stones matte lit solids, in our palette; no specular; grain per our material family; the altitude is [`camera.md`](camera.md) · Slot 5 | [`frame.md`](../../../frame.md) · Materials 1, Palette; `stage0/K5` |
+| Material and altitude | Warm tan board, glossy black and white stones, thick slab edge, wood grain, camera at stone level (`readings.md` § 5; `scenes.md` row 5) | Board and stones matte lit solids, in our palette; no specular; grain per our material family; the altitude is [`camera.md`](../../../reference/nodes/stage3/node5/camera.md) · Slot 5 | [`frame.md`](../../../frame.md) · Materials 1, Palette; `stage0/K5` |
 | Copy | Subtitle `Beats Lee Sedol 4:1; move 37 stuns the Go world.` (`nodes.csv` idx 5; `script.md` § 4) | Our subtitle `Beats Lee Sedol four to one in Seoul.`; the move is unnamed | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 5; `stage1/C12`; `stage1/K13` |
 | Ring | Ring circles a group, white on the board plane (`effects.md` E15b; `scenes.md` row 5) | Ring blooms from the landed stone and spreads on the constraint's timing | `constraints.md` · K7; `effects.md` E15b; the reference spread is the ledger's reference-side timing |
-| Camera | Drop; hold then slow push; dive with roll; skim; rise (`camera.md` § 2 row 4; measured row and state boundaries in [`evidence.md`](evidence.md)) | The five beats; the path, speeds, zoom and roll settled at the open, inside K11's band | [`camera.md`](camera.md) · Slot 5; [`evidence.md`](evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T3.6 |
+| Camera | Drop; hold then slow push; dive with roll; skim; rise (`camera.md` § 2 row 4; measured row and state boundaries in [`evidence.md`](../../../reference/nodes/stage3/node5/evidence.md)) | The five beats; the path, speeds, zoom and roll settled at the open, inside K11's band | [`camera.md`](../../../reference/nodes/stage3/node5/camera.md) · Slot 5; [`evidence.md`](../../../reference/nodes/stage3/node5/evidence.md); `constraints.md` · K5, K11; [`plan.md`](plan.md) · T3.6 |
 | Leave | Rain after the rise, tilted along the motion (`camera.md` § 3; `effects.md` E2) | Leave upward through a rise, rain leaning with the motion | [`frame.md`](../../../frame.md) · Motion look, Rain; STORYBOARD.md · Frame 5 joins |
 
 Borrowed: the five-beat camera, the board's warmth and the low altitude, the ring on the board
@@ -352,7 +356,7 @@ void at the gate (K6).
 windows of the two slots beside it, are the clock's rows ([`film/timing.js`](../../../film/timing.js),
 slot 5; [`plan.md`](plan.md) · *The act's nodes*). The ride's turn after 2012 stays under the
 grammar's lean; the dive's roll is the one exception the look names (`frame.md` · Motion look,
-Roll; [`camera.md`](camera.md) · Slot 5). The window is the clock's output, not typed (`stage1/K1`;
+Roll; [`camera.md`](../../../reference/nodes/stage3/node5/camera.md) · Slot 5). The window is the clock's output, not typed (`stage1/K1`;
 `stage1/K8`).
 
 **The failure / the check.**
@@ -362,7 +366,7 @@ Roll; [`camera.md`](camera.md) · Slot 5). The window is the clock's output, not
   dropping away not as events. Checked on a still off sound and on a strip
   ([`roadmap.md`](../../roadmap.md) · *The claim reads*, *The device performs*).
 - The station's bounding box reads out of its band on either axis — width or height; the extent
-  passes only when both axes are in band ([`space.md`](space.md) · Slot 5).
+  passes only when both axes are in band ([`space.md`](../../../reference/nodes/stage3/node5/space.md) · Slot 5).
 - The camera's motive does not hold: the drop, skim or rise reads as wandering rather than
   following the board; the board does not stand apart in brightness, the ring leaves the board
   plane, a zoom passes outside K11's band, or the dive's roll exceeds the one permitted dive.
@@ -379,10 +383,10 @@ carries, with the row that owns each:
 
 | Debt | Owning row | Payer |
 |---|---|---|
-| The board's warm median brightness stands apart from the void, as the reference's materials do from its dark field (`readings.md` § 5; [`evidence.md`](evidence.md) · Slot 5) | `constraints.md` · K6 | Stage 3, when slot 5's board is lit at the gate |
+| The board's warm median brightness stands apart from the void, as the reference's materials do from its dark field (`readings.md` § 5; [`node5/evidence.md`](../../../reference/nodes/stage3/node5/evidence.md) · Slot 5) | `constraints.md` · K6 | Stage 3, when slot 5's board is lit at the gate |
 | The ring spreads from the chosen move on the board plane, on the constraint's timing | `constraints.md` · K7 | Stage 3, when the ring is built and timed |
 | The mechanisms first built here: image drawn through layers; bars grow to a head; dive with roll and skim; blur by depth inside one scene; rain tilted along a rise | `constraints.md` · K9 | Stage 3's open tasks, proven first at T1 |
-| The camera speeds, zooms and roll for both slots, and the two paths' poses and arrival derivatives; the reference's measured speeds and zoom are evidence only | `constraints.md` · K5, K11; [`choices.md`](choices.md) · C14; `frame.md` · Motion look, Roll | Stage 3's camera task at the open, recorded in [`camera.md`](camera.md) |
+| The camera speeds, zooms and roll for both slots, and the two paths' poses and arrival derivatives; the reference's measured speeds and zoom are evidence only | `constraints.md` · K5, K11; [`choices.md`](choices.md) · C14; `frame.md` · Motion look, Roll | Stage 3's camera task at the open, recorded in [`node4/camera.md`](../../../reference/nodes/stage3/node4/camera.md) and [`node5/camera.md`](../../../reference/nodes/stage3/node5/camera.md) |
 | Which shutter tier each move takes; `frame.md` sets the shutter tiers, the per-move assignment is not yet owned | `stage2/C31`, `stage2/C33`; `frame.md` · Motion look, Shutter | Stage 3's camera/post task at the open |
 | The decode transient and sparse accent on the decode; the arrival and departure transients; the boundary dart | `stage1/K11` | Stage 3 places the events; stage 9 mixes them |
 | The head probe: a dive into the board with roll, low travel across it, near soft far sharp, the camera still | `plan.md` · T1 | Stage 3, before the batch |
@@ -402,7 +406,7 @@ reference's readers were promised.
 | The clock's windows, change frames and HUD strings | [`film/timing.js`](../../../film/timing.js) · slots 4 and 5: windows, `change` frames, `title`, `sub` strings, camera rows |
 | The film-wide look | [`frame.md`](../../../frame.md) · Palette, Light, Materials, Type, Motion look (Shutter, Depth blur, Rain, Roll) |
 | The film's argument and its notes | [`BRIEF.md`](../../../BRIEF.md) · Customizations, Notes |
-| This stage's own records | [`plan.md`](plan.md) · *Its object*, *Done means*, *Design pages*, *The act's nodes*, T1; [`choices.md`](choices.md) · C1, C2, C5–C14; [`constraints.md`](constraints.md) · K1, K4, K5, K6, K7, K8, K9, K11, K13–K21; [`space.md`](space.md); [`camera.md`](camera.md); [`evidence.md`](evidence.md) |
+| This stage's own records | [`plan.md`](plan.md) · *Its object*, *Done means*, *Design pages*, *The act's nodes*, T1; [`choices.md`](choices.md) · C1, C2, C5–C14; [`constraints.md`](constraints.md) · K1, K4, K5, K6, K7, K8, K9, K11, K13–K21; [`node4`](../../../reference/nodes/stage3/node4/README.md), [`node5`](../../../reference/nodes/stage3/node5/README.md) |
 | The node table and the copy rows | [`stage1/design/choices.md`](../../stage1/design/choices.md) · C11, C12, C41; [`stage1/design/constraints.md`](../../stage1/design/constraints.md) · K1, K8, K10, K11, K13, K15, K16 |
 | Nothing captured from the reference ships | `stage0/K5` |
 | The slice's systems and the precedent brief | [`stage2/design/aesthetic.md`](../../stage2/design/aesthetic.md) · the node-brief precedent; [`stage2/design/choices.md`](../../stage2/design/choices.md) · C11, C14, C26, C31, C33, C35; [`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K5 |
