@@ -1,14 +1,13 @@
 # Node analyses
 
-One page per slot, under each stage's folder. A node page carries the
-reference anchor, the set, the camera, the measured correspondence and the expression
-together. The stage's act-level reading and its cross-slot clauses stay in the stage
-folder; this tree is the node-level half.
+One folder per slot, keyed to `reference/07_timeline/nodes.csv`. A folder carries the
+set (`space.md`), the camera (`camera.md`), the measured correspondence (`evidence.md`)
+and the numbers (`numbers.csv`), plus a `README.md` anchor. The expression reading and
+the A clauses stay in the stage's one `aesthetic.md`; the stage's act-level index and
+shared notes are in its `README.md` here.
 
-| Stage | Slot | Node | Reference | Ours | Analysis |
-|---|---|---|---|---|---|
-| 2 | 2 | Perceptron, 1958 | idx 2 · 3.5–6.3 s | f112–224 s | [`stage2/node2/analysis.md`](stage2/node2/analysis.md) |
-| 2 | 3 | Deep Blue, 1997 | idx 3 · 6.3–9.7 s | f224–304 s | [`stage2/node3/analysis.md`](stage2/node3/analysis.md) |
-
+| Stage | Slots | Index |
+|---|---|---|
+| 2 | 2, 3 | [stage2/README.md](stage2/README.md) |
 
 Stages 3–6 are still to be moved.

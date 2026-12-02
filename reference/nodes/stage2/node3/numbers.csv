@@ -1,0 +1,29 @@
+metric,value,unit,frames,source,note
+reference_idx,3,,,reference/07_timeline/nodes.csv,
+reference_t0,6.300,s,f189,reference/07_timeline/nodes.csv,
+reference_t1,9.700,s,f291,reference/07_timeline/nodes.csv,
+ours_f0,224,frame,f224,film/timing.js s03,
+ours_f1,304,frame,f304,film/timing.js s03,exclusive
+ours_t0,7.467,s,f224,film/timing.js s03,
+ours_t1,10.133,s,f304,film/timing.js s03,exclusive
+change_clear,224,frame,f224,film/timing.js s03,
+change_clear_end,228,frame,f228,film/timing.js s03,
+change_decode,232,frame,f232,film/timing.js s03,
+change_arrive,240,frame,f240,film/timing.js s03,
+change_focus_end,248,frame,f248,film/timing.js s03,
+set_bbox_x0,0,capture_px,hold,reference/03_motion/frames.csv,read at the hold
+set_bbox_y0,224,capture_px,hold,reference/03_motion/frames.csv,read at the hold
+set_bbox_x1,479,capture_px,hold,reference/03_motion/frames.csv,read at the hold
+set_bbox_y1,847,capture_px,hold,reference/03_motion/frames.csv,read at the hold
+set_bbox_width,479,capture_px,hold,reference/03_motion/frames.csv,read at the hold
+set_bbox_height,623,capture_px,hold,reference/03_motion/frames.csv,read at the hold
+camera_leave_dx,-75.8,px/s,f189–194,reference/03_motion/camera.csv,
+camera_leave_dy,-35.1,px/s,f189–194,reference/03_motion/camera.csv,
+camera_leave_zoom_frac,0.0056,frac/frame,f189–194,reference/03_motion/camera.csv,
+camera_leave_zoom_pct,16.7,%/s,f189–194,reference/03_motion/camera.csv,
+camera_leave_roll,-0.17,deg/s,f189–194,reference/03_motion/camera.csv,
+camera_push_dx,72.2,px/s,f228–290,reference/03_motion/camera.csv,
+camera_push_dy,-40.8,px/s,f228–290,reference/03_motion/camera.csv,
+camera_push_zoom_frac,0.0055,frac/frame,f228–290,reference/03_motion/camera.csv,
+camera_push_zoom_pct,16.4,%/s,f228–290,reference/03_motion/camera.csv,
+camera_push_roll,-2.07,deg/s,f228–290,reference/03_motion/camera.csv,

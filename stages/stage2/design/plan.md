@@ -12,8 +12,8 @@ Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
 Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C117`, `C128`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
-Stations: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Measured ledger:
-[`evidence.md`](evidence.md). Content register: [`content.md`](content.md). Results:
+Stations, cameras and measured ledgers: [`reference/nodes/stage2/`](../../../reference/nodes/stage2/README.md), one
+folder per node. Content register: [`content.md`](content.md). Results:
 [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log; each task carries one **Status** line naming those rows, and that line
 is where its state is read. Each line is worked as
@@ -33,9 +33,12 @@ to `stage1/K10`), and the stack as stage 0 proved it (`stage0/K1` to `stage0/K5`
 are one batch. **Hands on** the six systems, the node change, the HUD's places, the bar, and the
 hardest move proven: `K9` to `K13` of [`constraints.md`](constraints.md).
 
-The stations' geometry and what each affords are [`space.md`](space.md); the move each station
-serves is [`camera.md`](camera.md); the measured correspondence to the reference, with each
-element's placed/designed status, is [`evidence.md`](evidence.md); the look and expression are
+The stations' geometry and what each affords are in each node's `space.md`
+([node2](../../../reference/nodes/stage2/node2/space.md), [node3](../../../reference/nodes/stage2/node3/space.md));
+the move each station serves is in its `camera.md` ([node2](../../../reference/nodes/stage2/node2/camera.md),
+[node3](../../../reference/nodes/stage2/node3/camera.md)); the measured correspondence to the reference, with each
+element's placed/designed status, is in its `evidence.md` ([node2](../../../reference/nodes/stage2/node2/evidence.md),
+[node3](../../../reference/nodes/stage2/node3/evidence.md)); the look and expression are
 [`aesthetic.md`](aesthetic.md). This plan cites those pages and does not restate their values:
 a set dimension, a camera magnitude or a measured number lives on the page that owns it.
 
@@ -69,8 +72,8 @@ one named move per slot, no cut; the measured side is the ledger.
 
 | Slot | Set task | Camera task | The test | Pointer |
 |---|---|---|---|---|
-| Slot 2 · Perceptron, 1958 | The slab, the two ring clusters, the wires and the dividing bar stand at the station in their depth bands from the first frame (T12.1) | Head-led ride, crash, draw-back, then the hold attended through the operation; one named move, no roll (T5.5) | A strip across the hold shows the device firing, not simply present; the ledger row holds arrival, hold and departure frames before the camera choice | [`space.md`](space.md) · Slot 2; [`camera.md`](camera.md) · Slot 2; [`evidence.md`](evidence.md) · Slot 2 row |
-| Slot 3 · Deep Blue, 1997 | The board, the tokens and the two rings stand at the station; the near band softens first under the depth blur (T12.2) | Head-led ride, crash, draw-back, then the push and the slide, the head carried right and up; one named move, no roll (T6.2) | A strip across the hold shows the three moves; the ledger row holds arrival, hold and departure frames before the camera choice | [`space.md`](space.md) · Slot 3; [`camera.md`](camera.md) · Slot 3; [`evidence.md`](evidence.md) · Slot 3 row |
+| Slot 2 · Perceptron, 1958 | The slab, the two ring clusters, the wires and the dividing bar stand at the station in their depth bands from the first frame (T12.1) | Head-led ride, crash, draw-back, then the hold attended through the operation; one named move, no roll (T5.5) | A strip across the hold shows the device firing, not simply present; the ledger row holds arrival, hold and departure frames before the camera choice | [`space.md`](../../../reference/nodes/stage2/node2/space.md) · Slot 2; [`camera.md`](../../../reference/nodes/stage2/node2/camera.md) · Slot 2; [`evidence.md`](../../../reference/nodes/stage2/node2/evidence.md) · Slot 2 row |
+| Slot 3 · Deep Blue, 1997 | The board, the tokens and the two rings stand at the station; the near band softens first under the depth blur (T12.2) | Head-led ride, crash, draw-back, then the push and the slide, the head carried right and up; one named move, no roll (T6.2) | A strip across the hold shows the three moves; the ledger row holds arrival, hold and departure frames before the camera choice | [`space.md`](../../../reference/nodes/stage2/node3/space.md) · Slot 3; [`camera.md`](../../../reference/nodes/stage2/node3/camera.md) · Slot 3; [`evidence.md`](../../../reference/nodes/stage2/node3/evidence.md) · Slot 3 row |
 
 ## Design pages
 
@@ -80,18 +83,17 @@ pages and restates none of their values.
 
 | Page | What it explains | Tasks that read it (T-IDs) | Records that admit and bind it (C/K rows) |
 |---|---|---|---|
-| [`space.md`](space.md) | The station inventory per slot: station, geometry, extent, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the station affords | T6.1, T12.1, T12.2 | Admits `C59`; pairings `C62`, `C63`; binds `K18`, `K4`, `K22` |
-| [`camera.md`](camera.md) | The shot per slot: size, angle, height, lens feel, path and states, speed, zoom, roll, focus, blur, anchors, transition out; and each slot's *The path curve* block, the camera as an object in the world | T5.2, T5.5, T6.2, T12.1, T12.2 | Admits `C60`; block section `C67`; moves `C27`, `C35`, `C43`, `C50`; pairings `C62`, `C63`; binds `K3`, `K19`, `K20`, `K21`, `K22`, `K26` |
-| [`evidence.md`](evidence.md) | The measured ledger, one row per slot: arrival, hold and departure frames, still, camera row with its csv range and ok count, RE source, placed/designed status | T3.2, T4.1, T12.1, T12.2 | Admits `C61`; binds `K23` |
+| [`reference/nodes/stage2/`](../../../reference/nodes/stage2/README.md) | The set, the camera and the measured correspondence per node: node2 and node3, each with `space.md`, `camera.md`, `evidence.md`, `numbers.csv`, and the slot's *The path curve* block in its `camera.md` | T3.2, T4.1, T5.2, T5.5, T6.1, T6.2, T12.1, T12.2 | Admits `C59`, `C60`, `C61`; block section `C67`; pairings `C62`, `C63`; binds `K18`, `K19`, `K20`, `K21`, `K22`, `K23`, `K26` |
 | [`aesthetic.md`](aesthetic.md) | The look and expression of the two nodes: *The look*, *The expression*, *What is withheld*, *What the viewer brings*, *Where it fails*, *The sound* | T4.1, T4.2, T12.1, T12.2 | Admits `C38`, read to the build `C55`; binds `K17`, `K16`, `K8` |
 
 ## Done means
 
 - Each row of *In force* in [`constraints.md`](constraints.md) holds, and its check has run.
-- Each slot's set and camera are written in [`space.md`](space.md) and [`camera.md`](camera.md),
-  entailed by the station's affordance; the [`evidence.md`](evidence.md) ledger row for each holds
+- Each slot's set and camera are written in its node folder's `space.md` and `camera.md`
+  ([node2](../../../reference/nodes/stage2/node2/README.md), [node3](../../../reference/nodes/stage2/node3/README.md)),
+  entailed by the station's affordance; its `evidence.md` ledger row for each holds
   arrival, hold and departure frames before any camera choice; the look and expression are in
-  [`aesthetic.md`](aesthetic.md). The plan cites these four pages and restates none of their
+  [`aesthetic.md`](aesthetic.md). The plan cites these pages and restates none of their
   values.
 - [`aesthetic.md`](aesthetic.md) carries no set dimension, no camera magnitude and no clock frame
   number; those live in the object pages, and the ledger carries the measured numbers.
@@ -191,7 +193,7 @@ and the sheet claims each period's set in `Compresses`. `T20` to `T24` are `P7`'
   by time from one state
   (`film/systems/camera.js`, `film/systems/curve.js`): a station per node at its date on the design's curve,
   the dash between stations ([`choices.md`](choices.md) · C35), slot 2's still frame and slot 3's
-  push-slide move ([`camera.md`](camera.md) · Slot 3). *Comes to:* `K3` holds; the camera's
+  push-slide move ([`camera.md`](../../../reference/nodes/stage2/node3/camera.md) · Slot 3). *Comes to:* `K3` holds; the camera's
   numbers are rows.
 - **T5.3** A frame sought on its own equals the same frame after its neighbours.
 - **T5.4** The curve's shape (`film/systems/curve.js`; [`choices.md`](choices.md) · C34): a straight,
@@ -200,9 +202,9 @@ and the sheet claims each period's set in `Compresses`. `T20` to `T24` are `P7`'
 - **T5.5** The arrival at the first node (`film/systems/camera.js`, `film/systems/journey.js`;
   [`choices.md`](choices.md) · C35): the head bursts at the stand close on it, dashes, and crashes
   on the arrival pulse; the camera follows it through the slot's draw-back and close-up, whose
-  states and frames are [`camera.md`](camera.md) · Slot 2 · *Path and states* ([`choices.md`](choices.md) · C43: the head runs ahead of the frame's
+  states and frames are [`camera.md`](../../../reference/nodes/stage2/node2/camera.md) · Slot 2 · *Path and states* ([`choices.md`](choices.md) · C43: the head runs ahead of the frame's
   centre and the camera swings past it at the crash). The camera's own world path is read from
-  [`camera.md`](camera.md) · Slot 2 · *The path curve*; the plan restates none of its figures.
+  [`camera.md`](../../../reference/nodes/stage2/node2/camera.md) · Slot 2 · *The path curve*; the plan restates none of its figures.
   *Comes to:* a strip across f104–f141 shows the
   burst, the dash, the crash, the draw-back and the close-up; the seek test at each.
 
@@ -217,7 +219,7 @@ L18 (T5.5 revised — `C43`, `C44`); L24 (the world's units and the two legs —
 - **T6.2** The second node's arrival and the first node's leave, on the one grammar: the head dashes
   from the Perceptron and the camera follows it into the board; the slab is left behind on the
   line. The camera's own world path is read from
-  [`camera.md`](camera.md) · Slot 3 · *The path curve*; the plan restates none of its figures.
+  [`camera.md`](../../../reference/nodes/stage2/node3/camera.md) · Slot 3 · *The path curve*; the plan restates none of its figures.
   *Comes to:* a strip across f222–f302.
 
 **Status.** Done — L16 (T6.1, T6.2). The lines this replaces — a device on stage inside its window,
@@ -359,7 +361,7 @@ note (`C98`), `K28` owes `beam.js`'s half (`C94`'s code), and `K4`'s is narrowed
 ### T17 · The matter and the light — the two devices, the dash, the blur
 
 - **T17.1** The Perceptron's own parts and its error lights, rebuilt as a batch and read to
-  [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md) (`C103`).
+  [the node pages](../../../reference/nodes/stage2/README.md) and [`aesthetic.md`](aesthetic.md) (`C103`).
 - **T17.2** The board's tokens and their rank, `C105`'s correction, and the depth blur inside the
   two holds (`C104`, `C106`).
 - **T17.3** The dash made a comet — one ribbon, its sparks and the head's light — and the slice
@@ -404,7 +406,7 @@ and the board is matter; no other frame moved.
   family, token, beat or colour. Each entry's gate line is the entry's own, and this row does not
   restate it (`C129`).
 - *Comes to:* one strip across a trial's intake and one across the board's exchange, named by
-  frame, read to [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md); the seek test holds on
+  frame, read to [the node pages](../../../reference/nodes/stage2/README.md) and [`aesthetic.md`](aesthetic.md); the seek test holds on
   each changed part.
 
 **Status.** Done — L64 (`C129`, `R165`): `s02-04`, `s02-09`, `s03-09` landed; `s03-04` dropped, its rest tier already held by `C104`'s closed form. The batch's bench was `E20`.
@@ -432,7 +434,7 @@ and the board is matter; no other frame moved.
   beat, camera move, colour or type size; the HUD untouched; the two gates untouched. Each entry's
   gate line is the entry's own, and this row does not restate it (`C131`).
 - *Comes to:* one strip of the arrival's pool on the Perceptron's slab face and one still of the
-  hold's blur edge at `s02`, read to [`space.md`](space.md) and [`aesthetic.md`](aesthetic.md); the
+  hold's blur edge at `s02`, read to [`node2/space.md`](../../../reference/nodes/stage2/node2/space.md) and [`aesthetic.md`](aesthetic.md); the
   seek test holds on each changed part.
 
 **Status.** Done — L65 (`C131`, `R167`).
@@ -457,7 +459,7 @@ and the board is matter; no other frame moved.
   camera move, colour or token; the HUD untouched; the two gates untouched; slot 5's arrival
   (`C26`) stands as it was; sys-09's ring-by-ring cool-out and its six-frame head-side hold stay.
 - *Comes to:* one corrected trail on the slot 2 hold, read to [`aesthetic.md`](aesthetic.md) and
-  [`space.md`](space.md); the seek test holds on the changed part; slot 5's arrival is re-verified
+  [`node2/space.md`](../../../reference/nodes/stage2/node2/space.md); the seek test holds on the changed part; slot 5's arrival is re-verified
   against the pre-change still.
 
 **Status.** Done — L66 (`C132`, `R168`).
@@ -474,7 +476,7 @@ and the board is matter; no other frame moved.
   measured values; the web links, the wake and the curve stub stand as they were; the HUD and the two
   gates untouched; slot 5's arrival (`C26`) stands as it was.
 - *Comes to:* two inked ends on the slot 2 rule, read to [`aesthetic.md`](aesthetic.md) A13/A15/A18
-  and [`space.md`](space.md) · Slot 2; the seek test holds on the changed part; slot 5's arrival is
+  and [`space.md`](../../../reference/nodes/stage2/node2/space.md) · Slot 2; the seek test holds on the changed part; slot 5's arrival is
   re-verified byte-identical against the same-encoder still.
 
 **Status.** Done — L67 (`C133`, `R169`).

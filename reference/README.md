@@ -40,7 +40,7 @@ Numbered in the order the evidence was derived, and sorted into tiers by who rea
 | Model | [`11_aesthetics/`](11_aesthetics/README.md) | Who made it, who was it made for, and was what was arranged what was felt? | its `README.md`, the two dossiers, then [`correspondence.md`](11_aesthetics/correspondence.md) |
 | Method | [`09_scripts/`](09_scripts/) | How was each artifact made? | [What made each artifact](#what-made-each-artifact) |
 | Ours | [`10_verify/`](10_verify/) | How close is a rebuild to the original? | `diff/<sec>.png` overlays, our render against the original |
-| Ours | [`nodes/`](nodes/README.md) | What did we make of each slot — set, camera, correspondence, expression? | `nodes/README.md`; one analysis per slot |
+| Ours | [`nodes/`](nodes/README.md) | What did we make of each slot — set, camera, correspondence, numbers? | `nodes/README.md`; one folder per slot with `space.md`, `camera.md`, `evidence.md`, `numbers.csv` |
 
 - **Evidence** is the reference track's working material: what was captured, and what was measured
   from it.
@@ -48,10 +48,11 @@ Numbered in the order the evidence was derived, and sorted into tiers by who rea
 - **Method** is how each artifact was made — the instrument's manual.
 - `10_verify/` is not the reference's at all. It holds our output, kept here so that each pair of
   frames stays together.
-- `nodes/` is ours too: one analysis per slot, keyed to the reference's own node index. It keeps
-  the set, the camera, the measured correspondence and the expression beside the raw frame and
-  the measured row they answer to. It is a reading, never evidence of the original's intent; the
-  reference's own pages remain the stronger source wherever they disagree.
+- `nodes/` is ours too: one folder per slot, keyed to the reference's own node index. It keeps
+  the set (`space.md`), the camera (`camera.md`), the measured correspondence (`evidence.md`) and
+  the numbers (`numbers.csv`) beside the raw frame and the measured row they answer to; the
+  expression stays in the stage's one `aesthetic.md`. It is a reading, never evidence of the
+  original's intent; the reference's own pages remain the stronger source wherever they disagree.
 
 ## How much to trust each kind of source
 
