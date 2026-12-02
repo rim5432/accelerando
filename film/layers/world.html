@@ -184,7 +184,7 @@
         scene.add(head);
         head.renderOrder = 1;
 
-        // s10's hair (stage4 · A70, C83): the bulb stands off the tangle's right flank on a thread of
+        // s10's hair (stage4 · A70, C83, C85): the bulb stands off the tangle's right flank, and the thread of
         // light that hangs out of the frame's bottom, the reference's filament. The head barely moves
         // along it, so a comet of dots would draw nothing (A63 needs speed); the thread itself is the
         // trail — it leaves the bulb down the picture's own vertical, leans back against the head's
@@ -378,24 +378,29 @@
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
           head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
           head.getWorldPosition(headWorld);
-          // s10's hair: from the bulb down the picture's own vertical, leaned a touch back against the
-          // head's drift (stage4 · A70). Only slot 10 wears one, and it leaves the frame with the head,
-          // so the window ends on the tangle alone.
+          // s10's hair is a wake, not a fixture (stage4 · C85): the bulb stands bare on the flank, and
+          // the thread only grows once the head is actually climbing — its opacity and its length both
+          // read the head's own rise in px a frame, so the stand has none and the climb draws it out.
           {
             const on = standNode.id === "s10";
-            thread.visible = on;
             if (on) {
               const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
               const dist = camera.position.distanceTo(headWorld);
               const px = (2 * Math.tan((camera.fov * Math.PI) / 360) * dist) / FILM.height;
-              const back = rig.headAt(t - 6 / FILM.fps);
-              const drift = rig.headAt(t).sub(back).dot(right) / px; // px a frame, across
+              const back = rig.headHere(t - 8 / FILM.fps);
+              const here = rig.headHere(t);
+              const rise = (back.y - here.y) / px; // px a frame, up
+              const drift = here.sub(back).dot(right) / px; // px a frame, across
+              const drawn = smooth((rise - 12) / 40);
+              thread.visible = drawn > 0.002;
               const lean = Math.max(-0.05, Math.min(0.05, -drift * 0.02));
               thread.position.copy(headWorld);
               thread.quaternion.copy(camera.quaternion);
               thread.rotateZ(lean);
-              thread.scale.set(HAIR_PX * px, HAIR_LONG * FILM.height * px, 1);
-              thread.material.opacity = smooth((frame - 1026) / 10);
+              thread.scale.set(HAIR_PX * px, HAIR_LONG * FILM.height * px * (0.22 + 0.78 * drawn), 1);
+              thread.material.opacity = drawn;
+            } else {
+              thread.visible = false;
             }
           }
           // The hold's comet: sixteen dots at the head's own past instants, their light falling
