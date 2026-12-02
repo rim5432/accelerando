@@ -87,8 +87,8 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 
 | # | Clause | Decided |
 |---|---|---|
-| A19 | Slot 8 is the film's first flat UI: a panel floating in the void, held as what the hand reaches for, with the interface itself the news. | C12, `stage1/C15` |
-| A20 | The panel is the DOM family's: flat fills, one inner shadow at its top edge, no gradient, no blur; type `paper` on it, and the caret `ember`. | `stage1/K10`, C12 |
+| A19 | Slot 8 is the film's first flat UI: a panel of glass floating in the void, held as what the hand reaches for, with the interface itself the news. | C12, `stage1/C15` |
+| A20 | The panel is glass, still of the DOM family: a dark fill thin enough for the stars to read through, one diagonal specular sheet, a cold 1 px bevel inside its 2 px wire, and a bounded wash of low-alpha colour that runs only with the voice; no blur and no post bloom, type `paper` at full contrast, the caret `ember`. | `stage1/K10`, C12, C76 |
 | A21 | The head free-falls to the input field and parks as the caret, carried by the rig's own `head` legs (f772–786, f830–844) and not by a camera move. | `camera.js`, `panel.js`; C12 |
 | A22 | The verb is type: the question types glyph by glyph under a slow push; at the leave its copy clears and the plane dims where it stands, and the camera takes the panel out. | `panel.js`; C12 |
 | A23 | Every typed glyph stays crisp, and the typewriter's rhythm is the panel's, not the pulse's. | K8 |
@@ -160,6 +160,8 @@ last, where the law leaves room only inside what the device already is.
 | A59 | A storm's steady seconds shake: a beat that names `tremble` keeps that tremor, in px, through its whole span, eased in over its first frames and out over its last, so the hold is shaken and not only its two ends. | `camera.js`, `timing.js`; C75 |
 | A60 | While the column stands, its charge is two currents, half a climb apart, so the red is never long off the weave: eighteen strands carry three `ember` runs each per band, 620 px of the axis deep, and each band stutters up the weave rather than sliding — a sine of the frame is added to its height, each run keeping its own strength, height and reach so the band frays and brightens in patches; at each band's crest a pale filament runs white-hot inside the red; thirty-four strokes jump thread to thread inside them, ninety-six sparks ride the leading edges, and twenty-four soft discs at 90–200 px bloom their fronts. | `column.js`; C75 |
 | A61 | The storm's one lettering is `Scaling Law`: fifty px in the film's own face, `ember` with a dark edge and an ember glow, rising thirty px through an eight-frame reveal at k40, held to k74 on a six-frame pulse of the whole weave, gone before the head is fired; it states the law the column is and adds no second claim (`A25`). | `column.js`; C75 |
+| A62 | The panel speaks before it thinks: while the question types, three rings leave the insertion point and run out through the field 8→104 px, clipped to the bar, and nine thin bars breathe over the caret, all in the pass's own hue; five wide bands of low-alpha colour drift across the glass with them, gone as the question lifts — a voice meter, never a claim. | `panel.js`; C76 |
+| A63 | The head's fall is a swoop, not a slide: a leg's across leads its along, and sixteen ember dots stand at the head's own past over 0.38 s, their light falling by age and by speed, so the dot arrives on a comet — shown only where a slot names `camera.head`. | `camera.js`, `world.html`; C76 |
 
 No clause here widens a station's meaning: the withheld lists stand (`A12`,
 `A18`, `A25`, `A29`, `A34`), no particle carries a claim the subtitles do not,
