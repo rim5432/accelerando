@@ -202,9 +202,9 @@ lens and the camera shaken into the dash
 - claim: 2022.11 · "ChatGPT" · "A chat window puts the model in anyone's hands."
 - device: typed panel; in the world the question "Why is this happening so fast?", then a reply row beside the avatar dot
 - verb: type
-- camera: the panel scales in; the head free-falls to the input field and parks; a hold with a push of ×1.07; then the panel drops out the bottom
-- joins: arrives out of Frame 7's rain, leaves with the panel's fall
-- measured: f800 hold — box 11.7–88.2 %W (REF 11.2–83.8), centre 53.3 %H, face median luma 37.9 (REF 36.9); reply 47/47 chars beside the avatar dot fully landed by f827; leave begins f833, panel gone f847/848 with the window tail. Debts: the face is an alpha canvas plane, not a half-transparent solid (the material system carries none); ground luma 7.1 vs REF 1.0, held on the shared read-only void layer
+- camera: the panel scales in; the head free-falls to the input field and parks (f772–786, x -296 y -350 px), rising back to its park as the card goes (f830–844); a hold with a push of ×1.07; at f830 the copy clears and the plane dims where it stands while the camera takes it out
+- joins: arrives out of Frame 7's rain, leaves as the camera takes the panel out
+- measured: f800 hold — box 11.7–88.2 %W (REF 11.2–83.8), centre 53.3 %H, face median luma 37.9 (REF 36.9); reply 47/47 chars beside the avatar dot fully landed by f811; leave f830, panel gone f840, the camera taking it out. Debts: the face is an alpha canvas plane, not a half-transparent solid (the material system carries none); ground luma 7.1 vs REF 1.0, held on the shared read-only void layer
 - source: OpenAI, 2022-11-30 · https://openai.com/blog/chatgpt · the Guardian, 2 Feb 2023 (UBS and Similarweb's estimate of unique visitors)
 
 The reference put "100 million in two months" on screen as fact. It is an estimate of unique

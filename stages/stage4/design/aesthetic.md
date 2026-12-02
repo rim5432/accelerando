@@ -89,8 +89,8 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 |---|---|---|
 | A19 | Slot 8 is the film's first flat UI: a panel floating in the void, held as what the hand reaches for, with the interface itself the news. | C12, `stage1/C15` |
 | A20 | The panel is the DOM family's: flat fills, one inner shadow at its top edge, no gradient, no blur; type `paper` on it, and the caret `ember`. | `stage1/K10`, C12 |
-| A21 | The head free-falls to the input field and parks as the caret. | C12 |
-| A22 | The verb is type: the question types glyph by glyph under a slow push, and the panel then drops out the bottom. | C12 |
+| A21 | The head free-falls to the input field and parks as the caret, carried by the rig's own `head` legs (f772–786, f830–844) and not by a camera move. | `camera.js`, `panel.js`; C12 |
+| A22 | The verb is type: the question types glyph by glyph under a slow push; at the leave its copy clears and the plane dims where it stands, and the camera takes the panel out. | `panel.js`; C12 |
 | A23 | Every typed glyph stays crisp, and the typewriter's rhythm is the panel's, not the pulse's. | K8 |
 | A24 | The adoption figure stays an attributed world string; it never becomes the subtitle's claim. | `stage1/C15` |
 | A25 | Withheld: any model capability beyond the window, and a settled adoption fact. | `stage1/C15` |
@@ -150,7 +150,7 @@ last, where the law leaves room only inside what the device already is.
 | A49 | The column computes upward: 480 running lights, was 220, 3–5 px, 90–160 px a frame, staggered across its eighteen threads, `ember` core with 30 % `paper`. | `column.js`, `space.md`; C73 |
 | A50 | The streaks' phase offset grows by 35 %, so the texture's 0.022 revolution a frame reads as flow on the delivered frame. | `column.js`; C73 |
 | A51 | The mouth takes a collar: the last 420 px of the weave adds 180 short streaks on a 10 px pitch against the field's 14, and the lip reads as an edge. | `column.js`, `space.md`; C73 |
-| A52 | The send is a gesture: on the question's lift the arrow opens a 30→38 px `ember` ring, gone in three frames; no word of capability joins it (`A25`). | `panel.js`; C73 |
+| A52 | The send is a gesture: on the question's lift the arrow opens a 46→62 px `ember` ring, gone in four frames; no word of capability joins it (`A25`). | `panel.js`; C73 |
 | A53 | A glyph is laid, not switched on: each lands with a two-frame 1.0→0.85 opacity settle and stays crisp throughout (`A23`). | `panel.js`; C73 |
 | A54 | The chain's material carries its fold: segments at high curvature gain 20–30 % luminance and a 1.5 px rim, and the compression takes a six-frame `ember` edge — the tube's own light, no second colour (`A32`). | `chain.js`; C73 |
 | A55 | Each free end closes with a 2–3 px `paper` cap; the amber-to-pale ends stay as they are. | `chain.js`; C73 |
