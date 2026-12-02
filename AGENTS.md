@@ -116,9 +116,11 @@ an open scope may gain a task, and a sealed scope needs a new period row and its
 build finishing is not a plan close — *done means* holds, the constraints pass, and no separate
 sign-off is required. Its `plan.md` says what is in progress, and its `design/constraints.md` what
 it is under; where it carries one, `design/scaffold.md` says what each task's process must leave.
-Its object pages say the rest: `design/space.md` what its nodes stand in,
-`design/camera.md` how the camera moves over them and why the set affords it, and
-`design/evidence.md` whether each node matches the original, frame by frame. For one
+Its object pages say the rest: each node's folder under
+[`reference/nodes/`](reference/nodes/README.md) holds `space.md` (what it stands in),
+`camera.md` (how the camera moves over it and why the set affords the move) and `evidence.md`
+(whether it matches the original, frame by frame); stage 1's set/camera grammar stays in
+`stages/stage1/design/` because it has no nodes. For one
 task, [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) is the must-read: where
 the task comes from, how it is worked and checked, where each record goes, and how it is
 committed. Nothing is frozen but a policy line, and a change is recorded; `python
