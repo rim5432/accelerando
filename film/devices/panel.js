@@ -163,10 +163,16 @@ export function makePanel(THREE) {
       return 1 + (SETTLE_TO - 1) * (age / SETTLE_FOR);
     };
 
-    // The face: a dark translucent panel tone, so the sky's stars read through the card, a faint
-    // smoke wash and one flat inner band along the top edge — no blur, no gradient fill, no glass.
+    // The voice pass: while the question is being spoken the sheet breathes colour, and it lets go
+    // as the question lifts (A62, A63).
+    const voice =
+      clamp((since - Q_START + 2) / 6) * clamp((LIFT_START + 6 - since) / 8);
+
+    // The face: a dark glass, thin enough for the stars to read through it, with one diagonal
+    // specular sheet, a cold inner bevel and a wash of colour that drifts while the voice runs
+    // (A19, A20, A62).
     roundedRect(ctx, 0, 0, PANEL.w, PANEL.h, PANEL.radius);
-    ctx.fillStyle = rgba(PALETTE.panel, 0.86);
+    ctx.fillStyle = rgba(PALETTE.panel, 0.72);
     ctx.fill();
     ctx.save();
     roundedRect(ctx, 0, 0, PANEL.w, PANEL.h, PANEL.radius);
@@ -190,6 +196,30 @@ export function makePanel(THREE) {
       ctx.fillStyle = g;
       ctx.fillRect(cx - glow, cy - glow, glow * 2, glow * 2);
     }
+    // The sheet's own light: a wide diagonal specular from the top-left corner and a cooler return
+    // at the bottom right — the two readings of one glass face (A19, A20).
+    const sheen = ctx.createLinearGradient(0, 0, PANEL.w, PANEL.h);
+    sheen.addColorStop(0, "rgba(206, 228, 255, 0.11)");
+    sheen.addColorStop(0.16, "rgba(206, 228, 255, 0.03)");
+    sheen.addColorStop(0.4, "rgba(255, 255, 255, 0)");
+    sheen.addColorStop(0.66, "rgba(255, 255, 255, 0.025)");
+    sheen.addColorStop(0.88, "rgba(150, 200, 255, 0.02)");
+    sheen.addColorStop(1, "rgba(226, 238, 255, 0.055)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, PANEL.w, PANEL.h);
+    // The colour the voice puts in the glass: four wide bands crossing the sheet, each on its own
+    // hue and its own speed, at a low alpha so the type keeps its edge (A62).
+    const hue = (since * 3.4) % 360;
+    for (let i = 0; i < 5; i++) {
+      const x = ((since * 7 + i * (PANEL.w / 2.4)) % (PANEL.w + 340)) - 170;
+      const g = ctx.createLinearGradient(x - 170, 0, x + 170, 0);
+      const h = (hue + i * 46) % 360;
+      g.addColorStop(0, `hsla(${h}, 86%, 62%, 0)`);
+      g.addColorStop(0.5, `hsla(${h}, 88%, 64%, ${0.095 * voice})`);
+      g.addColorStop(1, `hsla(${h}, 86%, 62%, 0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, PANEL.w, PANEL.h);
+    }
     ctx.restore();
 
     // The rim: a faint soft edge, then a thin dim wire on the round — no even bright outline.
@@ -199,7 +229,12 @@ export function makePanel(THREE) {
     ctx.stroke();
     roundedRect(ctx, 2, 2, PANEL.w - 4, PANEL.h - 4, PANEL.radius - 2);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = rgba(PALETTE.wire, 0.14);
+    ctx.strokeStyle = rgba(PALETTE.wire, 0.14 + 0.05 * voice * (0.5 + 0.5 * Math.sin(since * 0.4)));
+    ctx.stroke();
+    // A cold bevel just inside the wire: the glass has an edge, not only a line (A20).
+    roundedRect(ctx, 5, 5, PANEL.w - 10, PANEL.h - 10, PANEL.radius - 5);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(210, 232, 255, 0.10)";
     ctx.stroke();
 
     // The head's own light on the card: 1.5 px of ember along the top and left edges, in five flat
@@ -270,11 +305,44 @@ export function makePanel(THREE) {
         ctx.font = `${barTextSize}px "Film Latin"`;
       }
       const textW = ctx.measureText(text).width;
+      const caretX = barCanvasX + BAR.pad + textW;
+      // The voice pass: three rings leave the insertion point and run out through the field while
+      // the question is spoken, clipped to the bar so they read as the field's own breath (A62).
+      if (voice > 0.02 && qGlyphs > 0) {
+        ctx.save();
+        ctx.beginPath();
+        roundedRect(ctx, barCanvasX, barCanvasY - BAR.h / 2, barRight - barLeft, BAR.h, 26);
+        ctx.clip();
+        for (let k = 0; k < 3; k++) {
+          const age = since - Q_START - k * 4;
+          if (age < 0) continue;
+          const u = (age % 14) / 14;
+          ctx.beginPath();
+          ctx.arc(caretX, barCanvasY, 8 + u * 96, 0, 2 * Math.PI);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = `hsla(${(since * 9 + k * 52) % 360}, 90%, 68%, ${0.38 * (1 - u) * voice})`;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
       let cursor = barCanvasX + BAR.pad;
       for (let i = 0; i < text.length; i++) {
         ctx.fillStyle = rgba(PALETTE.paper, glyphAlpha(Q_START + i * Q_EVERY));
         ctx.fillText(text[i], cursor, barCanvasY);
         cursor += ctx.measureText(text[i]).width;
+      }
+      // The voice's own meter: nine thin bars over the insertion point, breathing with the pass (A62).
+      if (voice > 0.02 && qGlyphs > 0) {
+        const baseY = barCanvasY - BAR.h / 2 - 30;
+        for (let i = 0; i < 9; i++) {
+          const d = i - 4;
+          const amp =
+            (1 - Math.abs(d) / 5) *
+            (8 + 20 * (0.5 + 0.5 * Math.sin(since * 0.55 + i * 1.1))) *
+            voice;
+          ctx.fillStyle = `hsla(${(since * 12 + i * 24) % 360}, 92%, 72%, ${0.75 * voice})`;
+          ctx.fillRect(caretX + d * 10 - 2.5, baseY - amp, 5, amp * 2);
+        }
       }
       if (qGlyphs > 0 && since < CARET_FROM) {
         ctx.fillStyle = PALETTE.ember;

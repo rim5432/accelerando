@@ -295,9 +295,11 @@ export function makeCameraSystem(THREE) {
         continue;
       }
       if (frame > leg.f0) {
-        const u = within((frame - leg.f0) / (leg.f1 - leg.f0));
-        x += (leg.x - x) * u;
-        y += (leg.y - y) * u;
+        // Across leads and along falls: one ease for each axis, so a leg is a swoop into its point
+        // and not a straight slide (stage4/A63).
+        const p = (frame - leg.f0) / (leg.f1 - leg.f0);
+        x += (leg.x - x) * within(p);
+        y += (leg.y - y) * p * p;
       }
       break;
     }
