@@ -8,4 +8,4 @@
 - **Depth band.** Station: terrain; Void: stars and sky behind; Screen: the year alone
 - **Support · ground · void.** Ground: the terrain plane, the one ground in this slot. Support: none under the disc — it floats on the line. Void: black and stars around
 - **Light.** Daylight tokens on the lit solid; flat faces, no specular; the sky still through the glide. The world's material fogs to `sky` between its near and far distances, and the disc stand sits near the far end — the probe re-homes that fog toward `void` for the stand, and the mount pays ([`choices.md`](../../../../stages/stage6/design/choices.md) · C26)
-- **What it affords.** **Fly-through at ground level** over the plane; **drop back** until the island reads as a whole disc on the line; the leave that hands to the rewind. Cited grammar: *World* (`stage1/design/space.md` · World)
+- **What it affords.** **Fly-through at ground level** over the plane; **drop back** until the island reads as a whole disc on the line; the leave that hands to the rewind. Cited grammar: *World* (`reference/grammar/space.md` · World)

@@ -66,7 +66,7 @@
 
 - **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station
   frame at the head's point, its up `along` rotated by the roll (the rig:
-  [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own
+  [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own
   path*).
 - **Station.** P(s = 0.8078) = (129.251, 23.912, 0); the tangent at 60.9°, roll −4.77°
   (computed). The slot's track runs s 0.6124 → 0.8078.

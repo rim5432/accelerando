@@ -1,7 +1,8 @@
 # Stage 1 · The aesthetic arc — from the island to the island
 
-This is one of stage 1's design pages, beside [`space.md`](space.md) and [`camera.md`](camera.md).
-It is not
+This is stage 1's look page, beside the film's grammar in
+[`reference/grammar/`](../../../reference/grammar/README.md) ([`space.md`](../../../reference/grammar/space.md) and
+[`camera.md`](../../../reference/grammar/camera.md)). It is not
 [`frame.md`](../../../frame.md); `frame.md` is the constitution. This page is the arc: how the look
 moves across the film's length, act by act, and where the stages after this one take it. It decides nothing by
 itself: a decision it names is a row in `choices.md`.
@@ -140,7 +141,7 @@ they are steps that remove the picture, and the film's argument is what survives
 ### The panel — slot 8
 
 The first flat UI; the only screen; the head becomes a cursor; the question "Why is this happening
-so fast?" is typed; the panel scales in; the hold is the slow push [`camera.md` · Slot 8](camera.md)
+so fast?" is typed; the panel scales in; the hold is the slow push [`camera.md` · Slot 8](../../../reference/grammar/camera.md)
 names; the panel drops out. The look becomes
 the object the audience owns; the red head is inside the interface, not over it. The arc's first
 hinge: from looking to using.
@@ -157,7 +158,7 @@ blank.
 ### The line — slot 20
 
 The curve edge-on, turning face-on; the pull-back to the whole curve
-([`camera.md` · *The arc*](camera.md)); the labels 1950 · 1970 · 1990 · 2010 · 2026; the HUD leaves in
+([`camera.md` · *The arc*](../../../reference/grammar/camera.md)); the labels 1950 · 1970 · 1990 · 2010 · 2026; the HUD leaves in
 the node's opening frames; the dead hold `film/timing.js` · s21 defines; no head. The line is the
 only object
 without a device; the film's thesis is the shape of the journey; the island returns. The arc's

@@ -66,7 +66,7 @@
 
 - **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station frame at
   the head's park, its up `along` rotated by the roll (rig:
-  [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own
+  [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own
   path*).
 - **Station.** P(s = 0.8730) = (139.674, 52.258, 0); tangent 75.7°; roll −1.06° at the hold
   (*computed*).
@@ -103,4 +103,4 @@
   rise that passes it; the row along its foot is what the head can park on
   ([`space.md`](space.md) · Slot 6).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 6. Proof: [`evidence.md`](evidence.md)
-  · Slot 6. Rig: stage1/design/camera.md · *The rig*.
+  · Slot 6. Rig: reference/grammar/camera.md · *The rig*.

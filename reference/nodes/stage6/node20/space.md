@@ -8,4 +8,4 @@
 - **Depth band.** Station: the curve; Void: the empty black around it — here the void is a place; Screen: the five date labels
 - **Support · ground · void.** Ground: none. Support: the curve stands in the void on its own; no plinth. Void: the black the curve opens against
 - **Light.** The tube is emissive along its length, brighter where the curve is steep; no shadow, no reflection; one tube radius, a 2 px core ([`frame.md`](../../../../frame.md) · *Materials* 4; *Light*, the curve's tube)
-- **What it affords.** **Pull-back to show it whole**; the **turn** from edge-on to face-on; the **dead hold** on the whole argument; the **dive out** at its last node. Cited grammar: the World's last node and the Void's surround (`stage1/design/space.md` · World, Void)
+- **What it affords.** **Pull-back to show it whole**; the **turn** from edge-on to face-on; the **dead hold** on the whole argument; the **dive out** at its last node. Cited grammar: the World's last node and the Void's surround (`reference/grammar/space.md` · World, Void)

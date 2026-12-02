@@ -13,5 +13,5 @@ shared notes are in its `README.md` here.
 | 4 | 6–10 | [stage4/README.md](stage4/README.md) |
 | 6 | 0, 1, 19, 20, 21 | [stage6/README.md](stage6/README.md) |
 
-Stage 5 is still to be moved; stage 1 has no nodes and its set/camera grammar stays in
-`stages/stage1/design/`.
+Stage 5 is still to be moved; stage 1 has no nodes and its set/camera grammar now stands in
+[`../grammar/`](../grammar/README.md), outside the stage system.

@@ -80,7 +80,7 @@
 
 - **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station
   frame at the head's point, its up `along` rotated by the roll (the rig,
-  [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own
+  [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own
   path*). This is the camera's trajectory P(t), not the clock curve
   (`reference/07_timeline/axis.md`) and not the narrative arc.
 - **Station.** P(s = 0.1042) = (16.678, 0.004, 0) [`computed`]; the tangent is near flat,
@@ -125,5 +125,5 @@
   ([`space.md`](space.md) · Slot 2; stage 1 · camera families).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 2. Proof:
   [`evidence.md`](evidence.md) · Slot 2. Rig:
-  [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig*. Decided by `C60`,
+  [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig*. Decided by `C60`,
   `C62`, `C67`; bound by `K19`, `K20`, `K26`; reasons: [`rationale.md`](../../../../stages/stage2/design/rationale.md) · R77, R79, R92, R83, R84, R93.

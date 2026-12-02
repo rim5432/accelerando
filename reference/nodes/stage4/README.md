@@ -19,7 +19,7 @@ The five stations of act *The field* — slot 6, Transformer (2017), slot 7, GPT
 slot 8, ChatGPT (2022.11), slot 9, Aurora (2023), slot 10, AlphaFold (2024.10) — what stands
 in each and what the geometry affords. The grammar of set families, extent bands and depth
 bands is stage 1's, cited not restated
-([`stage1/design/space.md`](../../../stages/stage1/design/space.md)); the frame-by-frame evidence is this
+([`reference/grammar/space.md`](../../grammar/space.md)); the frame-by-frame evidence is this
 stage's [the act's evidence notes](#the-acts-evidence-notes). A station not yet built is marked *designed*.
 
 All five stations float on the act's black void; none has a floor, a room, a scale reference

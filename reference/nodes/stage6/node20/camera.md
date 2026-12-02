@@ -33,7 +33,7 @@ would never show it as a curve.
 
 ### The path curve
 
-- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../07_timeline/axis.md)).
+- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../07_timeline/axis.md)).
 - **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent 86.8° at the s = 1 end; roll +1.72°.
 - **Poses.** The module as it stands holds one point (*computed*): start f2528, arrive f2544, mid f2608, end f2687 — the same held pose as slot 0. The pull-back to the whole, the warp across and the dead hold are *posed in the probe* — `stages/stage6/probes/s20/modules/pose.js` — while the film's module still holds the point above; the film's pose is owed to the mount (`C25`). The dive start is booked to slot 21. Move, direction and order are named, and the block invents no dolly number.
 - **Rule.** Pull-back dolly along the station's ray, the rig's cubic-out draw-back from the crash; the warp is the track between stations; the aim's offset held in screen pixels.

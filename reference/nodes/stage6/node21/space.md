@@ -8,4 +8,4 @@
 - **Depth band.** Station: terrain; Void: sky behind; Screen: none
 - **Support · ground · void.** Ground: the terrain plane, same stand as slot 0. Support: none on arrival. Void: the dive comes out of the black
 - **Light.** Daylight tokens, lit solid, flat faces; the sky switches on under the dive (`reference/08_notes/effects.md` · E16)
-- **What it affords.** **Dive back into the canopy**; **level-out** into the opening's own glide; the seam lands on slot 0's stand — a landing, not a cut. Cited grammar: *World* (`stage1/design/space.md` · World)
+- **What it affords.** **Dive back into the canopy**; **level-out** into the opening's own glide; the seam lands on slot 0's stand — a landing, not a cut. Cited grammar: *World* (`reference/grammar/space.md` · World)

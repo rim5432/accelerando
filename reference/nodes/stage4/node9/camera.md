@@ -102,7 +102,7 @@
 
 - **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station
   frame at the head's point, its up `along` rotated by the roll (rig:
-  [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own
+  [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own
   path*). The tunnel stands in the station's frame, its origin on the tunnel's axis at the
   head's dock; the axis is the stand's ray — the station frame at the pulse + 1 — so with the
   stand at −50° the tunnel runs up the picture and the camera under the curve looks along it.
@@ -173,6 +173,6 @@
   the conveyor carries the flight, so the head's size — the rig's magnification — never swells
   ([`space.md`](space.md) · Slot 9).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 9. Proof:
-  [`evidence.md`](evidence.md) · Slot 9. Rig: stage1/design/camera.md · *The rig*. Decided by
+  [`evidence.md`](evidence.md) · Slot 9. Rig: reference/grammar/camera.md · *The rig*. Decided by
   [`choices.md`](../../../../stages/stage4/design/choices.md) · C56, C57, C61, C62, C68, C69; bound by [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K13, K14,
   K16, K17, K21, K23; reasons: [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R78, R79, R83, R84, R86, R90, R91, R93.

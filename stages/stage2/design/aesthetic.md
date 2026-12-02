@@ -53,7 +53,7 @@ it or the object page that carries it. Its job is the meaning the code cites.
 | A12 | The bed borrows a continuous bass-led room and a hit at each change; it adds no whoosh and no riser; the tempo is ours. | C11, `BRIEF.md` |
 
 **Object pages.** [`node2`](../../../reference/nodes/stage2/node2/README.md) and [`node3`](../../../reference/nodes/stage2/node3/README.md); the film-wide look is [`frame.md`](../../../frame.md);
-the camera's grammar is [`stage1/design/camera.md`](../../stage1/design/camera.md).
+the camera's grammar is [`reference/grammar/camera.md`](../../../reference/grammar/camera.md).
 
 ### Slot 2 · Perceptron · 1958
 
@@ -95,7 +95,7 @@ the camera's grammar is [`stage1/design/camera.md`](../../stage1/design/camera.m
 
 ### The camera
 
-**Object pages.** [`node2/camera.md`](../../../reference/nodes/stage2/node2/camera.md), [`node3/camera.md`](../../../reference/nodes/stage2/node3/camera.md); the grammar is [`stage1/design/camera.md`](../../stage1/design/camera.md).
+**Object pages.** [`node2/camera.md`](../../../reference/nodes/stage2/node2/camera.md), [`node3/camera.md`](../../../reference/nodes/stage2/node3/camera.md); the grammar is [`reference/grammar/camera.md`](../../../reference/grammar/camera.md).
 
 | # | Clause | Decided |
 |---|---|---|

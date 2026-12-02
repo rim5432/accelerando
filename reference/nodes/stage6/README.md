@@ -19,7 +19,7 @@
 > (slots 1 and 19), and the curve (slot 20), the only place the void is a place. This page says
 > what stands in each slot, at what extent, in which depth band, on what support and over what
 > void. It decides nothing: a row is admitted in [`choices.md`](../../../stages/stage6/design/choices.md); the move the set
-> affords is named in `camera.md`. Grammar: [`stage1/design/space.md`](../../../stages/stage1/design/space.md),
+> affords is named in `camera.md`. Grammar: [`reference/grammar/space.md`](../../grammar/space.md),
 > cited and not restated.
 >
 > **Reads.** Plan: [`plan.md`](../../../stages/stage6/design/plan.md) · T1.5, T2.4, T3.4, T4.6, T5.4. Admitted:
@@ -39,7 +39,7 @@ curve is the film's own object, `film/systems/curve.js` (`K11`, corrected by
 
 ## The island, once (slots 0 and 21)
 
-The island is the film's given World set (`stage1/design/space.md` · *World*): voxel terrain —
+The island is the film's given World set (`reference/grammar/space.md` · *World*): voxel terrain —
 green block hills, block trees, sandy cliffs, blue water — with a cone of strata columns below
 the surface. Its tokens are the four world tokens `leaf`, `loam`, `water`, `sky`
 ([`frame.md`](../../../frame.md) · *Palette*); the history nodes are built things in space,
@@ -59,7 +59,7 @@ The two stands differ in three things, and the rows below say where:
 
 The rhyme is the loop: the film's first and last frames are one place
 ([`reference/03_motion/stars.csv`](../../03_motion/stars.csv) · seam row;
-[`stage1/design/space.md`](../../../stages/stage1/design/space.md) · *Set rhymes*, *The island twice*).
+[`reference/grammar/space.md`](../../grammar/space.md) · *Set rhymes*, *The island twice*).
 
 ## The stations
 
@@ -70,11 +70,11 @@ and the frame's own dimensions are [`frame.md`](../../../frame.md). *Measured* o
 
 | Slot | Set | Geometry | Extent on screen | Depth band | Support · ground · void | Light | What it affords |
 |---|---|---|---|---|---|---|---|
-| 0 | World · the opening island · 2026 · T1.5 | The island above, shared paragraph; block hills and trees, cliffs to one side, water, the strata cone below; no horizon line (*designed* on the world tokens) | Ground-level hold: `obj_x0=0`, `obj_x1=479` — 100.0 % of width, `obj_y0=215`, `obj_y1=851` (*measured*, f18 0.600 s; f30 1.000 s same). Pull-back disc: `obj_x0=0`, `obj_x1=253` — 52.7 % width, `obj_y0=311`, `obj_y1=711` (*measured*, f63 2.100 s; f62 62.3 %) | Station: terrain; Void: stars and sky behind; Screen: the year alone | Ground: the terrain plane, the one ground in this slot. Support: none under the disc — it floats on the line. Void: black and stars around | Daylight tokens on the lit solid; flat faces, no specular; the sky still through the glide. The world's material fogs to `sky` between its near and far distances, and the disc stand sits near the far end — the probe re-homes that fog toward `void` for the stand, and the mount pays ([`choices.md`](../../../stages/stage6/design/choices.md) · C26) | **Fly-through at ground level** over the plane; **drop back** until the island reads as a whole disc on the line; the leave that hands to the rewind. Cited grammar: *World* (`stage1/design/space.md` · World) |
-| 1 | Void · the rewind · 2026 → 1950 · T2.4 | No set. The odometer's year reel (2026 → 1950) in the screen band; the beam's red head swelling near centre-left; one reversed Perceptron grid slab as a single object out of time; backward star streaks (*designed*; the slab is the only later device, `stage1/design/choices.md` · C8) | No station bbox. At the hold f93 (3.100 s) the measured `obj_*` tracks the head and the year only: `obj_x0=0`, `obj_y0=294`, `obj_x1=455`, `obj_y1=694` (obj_n 1419) — the head, the year and the beam inside the frame, not a set; the head's tip sits at (154, 452) and the beam at (138, 436) (*measured*, [`reference/03_motion/frames.csv`](../../03_motion/frames.csv) f93) | Void: stars, streaks, head; Screen: the odometer reel | Ground: none. Support: none. Void: the black field the head and streaks ride in | The only warm is the head (`ember` at rest, `core` at the head); the rest is `void`; streaks are segments of the star field | **Hold** on black with the odometer and the head; the **pull-back** that flings the island out precedes the hold; the leave launches the first node with the ring burst. Cited grammar: *Void* (`stage1/design/space.md` · Void) |
-| 19 | Void · the credit · the date is `stage1/C26`'s, not the reference's 09.27 · T3.4 | No set. The beam's head with its own label; the two credit lines typed in the screen band; sparse stars; the terrain has dropped out below (*designed*; the copy is ours, `K8`) | No station bbox. At the hold f2445 (81.500 s) the measured `obj_*` tracks head and label only (*measured*, f2440 `obj_x0=0`, `obj_x1=411` includes the beam line; the head parks at (101, 443) from 81.233 s, `camera.md` · Slot 19) | Void: stars, beam, head; Screen: the two credit lines | Ground: none. Support: the beam line the head sits on. Void: black around | Flat ink on the HUD's face, no glow on the type; the head is the beam's `core`, the line `beam-pink` | **Climb up the line** the film has ridden; **hold** while the lines type; the **pull-back** that hands to the reveal. Cited grammar: *Void* (`stage1/design/space.md` · Void) |
-| 20 | The curve · the reveal · T4.6 | One 3D exponential tube, no flat backdrop; the island disc its last node; the axis labelled 1950 · 1970 · 1990 · 2010 · 2026; the parked places sit on the curve at the nodes' places (`K6`). The film's own module, `film/systems/curve.js`, read as the probe's copy (`K11`, corrected by [`choices.md`](../../../stages/stage6/design/choices.md) · C23) (*designed*) | Hold: `obj_x0=83`, `obj_x1=399` — 65.8 % width; `obj_y0=220`, `obj_y1=650` — 50.5 % height (*measured*, f2610 87.000 s; f2650 88.333 s same). Edge-on arrival f2484: `obj_x0=2`, `obj_x1=384`; f2550 5.6 % width as the line opens | Station: the curve; Void: the empty black around it — here the void is a place; Screen: the five date labels | Ground: none. Support: the curve stands in the void on its own; no plinth. Void: the black the curve opens against | The tube is emissive along its length, brighter where the curve is steep; no shadow, no reflection; one tube radius, a 2 px core ([`frame.md`](../../../frame.md) · *Materials* 4; *Light*, the curve's tube) | **Pull-back to show it whole**; the **turn** from edge-on to face-on; the **dead hold** on the whole argument; the **dive out** at its last node. Cited grammar: the World's last node and the Void's surround (`stage1/design/space.md` · World, Void) |
-| 21 | World · the loop · no date · T5.4 | The island above, shared paragraph, re-entered through the canopy; the four world tokens again; no second world, no new device (*designed*) | Arrival disc f2682 (89.400 s): `obj_x0=314`, `obj_x1=378` — 13.3 % width. Canopy pass f2700: `obj_x0=236`, `obj_x1=479` — 50.6 %. Level-out and last frame: `obj_x0=0`, `obj_x1=479` — 100.0 % width, `obj_y0=215`, `obj_y1=851` (*measured*, f2712 90.400 s; f2738 91.267 s — the bbox matches f0 exactly) | Station: terrain; Void: sky behind; Screen: none | Ground: the terrain plane, same stand as slot 0. Support: none on arrival. Void: the dive comes out of the black | Daylight tokens, lit solid, flat faces; the sky switches on under the dive (`reference/08_notes/effects.md` · E16) | **Dive back into the canopy**; **level-out** into the opening's own glide; the seam lands on slot 0's stand — a landing, not a cut. Cited grammar: *World* (`stage1/design/space.md` · World) |
+| 0 | World · the opening island · 2026 · T1.5 | The island above, shared paragraph; block hills and trees, cliffs to one side, water, the strata cone below; no horizon line (*designed* on the world tokens) | Ground-level hold: `obj_x0=0`, `obj_x1=479` — 100.0 % of width, `obj_y0=215`, `obj_y1=851` (*measured*, f18 0.600 s; f30 1.000 s same). Pull-back disc: `obj_x0=0`, `obj_x1=253` — 52.7 % width, `obj_y0=311`, `obj_y1=711` (*measured*, f63 2.100 s; f62 62.3 %) | Station: terrain; Void: stars and sky behind; Screen: the year alone | Ground: the terrain plane, the one ground in this slot. Support: none under the disc — it floats on the line. Void: black and stars around | Daylight tokens on the lit solid; flat faces, no specular; the sky still through the glide. The world's material fogs to `sky` between its near and far distances, and the disc stand sits near the far end — the probe re-homes that fog toward `void` for the stand, and the mount pays ([`choices.md`](../../../stages/stage6/design/choices.md) · C26) | **Fly-through at ground level** over the plane; **drop back** until the island reads as a whole disc on the line; the leave that hands to the rewind. Cited grammar: *World* (`reference/grammar/space.md` · World) |
+| 1 | Void · the rewind · 2026 → 1950 · T2.4 | No set. The odometer's year reel (2026 → 1950) in the screen band; the beam's red head swelling near centre-left; one reversed Perceptron grid slab as a single object out of time; backward star streaks (*designed*; the slab is the only later device, `stage1/design/choices.md` · C8) | No station bbox. At the hold f93 (3.100 s) the measured `obj_*` tracks the head and the year only: `obj_x0=0`, `obj_y0=294`, `obj_x1=455`, `obj_y1=694` (obj_n 1419) — the head, the year and the beam inside the frame, not a set; the head's tip sits at (154, 452) and the beam at (138, 436) (*measured*, [`reference/03_motion/frames.csv`](../../03_motion/frames.csv) f93) | Void: stars, streaks, head; Screen: the odometer reel | Ground: none. Support: none. Void: the black field the head and streaks ride in | The only warm is the head (`ember` at rest, `core` at the head); the rest is `void`; streaks are segments of the star field | **Hold** on black with the odometer and the head; the **pull-back** that flings the island out precedes the hold; the leave launches the first node with the ring burst. Cited grammar: *Void* (`reference/grammar/space.md` · Void) |
+| 19 | Void · the credit · the date is `stage1/C26`'s, not the reference's 09.27 · T3.4 | No set. The beam's head with its own label; the two credit lines typed in the screen band; sparse stars; the terrain has dropped out below (*designed*; the copy is ours, `K8`) | No station bbox. At the hold f2445 (81.500 s) the measured `obj_*` tracks head and label only (*measured*, f2440 `obj_x0=0`, `obj_x1=411` includes the beam line; the head parks at (101, 443) from 81.233 s, `camera.md` · Slot 19) | Void: stars, beam, head; Screen: the two credit lines | Ground: none. Support: the beam line the head sits on. Void: black around | Flat ink on the HUD's face, no glow on the type; the head is the beam's `core`, the line `beam-pink` | **Climb up the line** the film has ridden; **hold** while the lines type; the **pull-back** that hands to the reveal. Cited grammar: *Void* (`reference/grammar/space.md` · Void) |
+| 20 | The curve · the reveal · T4.6 | One 3D exponential tube, no flat backdrop; the island disc its last node; the axis labelled 1950 · 1970 · 1990 · 2010 · 2026; the parked places sit on the curve at the nodes' places (`K6`). The film's own module, `film/systems/curve.js`, read as the probe's copy (`K11`, corrected by [`choices.md`](../../../stages/stage6/design/choices.md) · C23) (*designed*) | Hold: `obj_x0=83`, `obj_x1=399` — 65.8 % width; `obj_y0=220`, `obj_y1=650` — 50.5 % height (*measured*, f2610 87.000 s; f2650 88.333 s same). Edge-on arrival f2484: `obj_x0=2`, `obj_x1=384`; f2550 5.6 % width as the line opens | Station: the curve; Void: the empty black around it — here the void is a place; Screen: the five date labels | Ground: none. Support: the curve stands in the void on its own; no plinth. Void: the black the curve opens against | The tube is emissive along its length, brighter where the curve is steep; no shadow, no reflection; one tube radius, a 2 px core ([`frame.md`](../../../frame.md) · *Materials* 4; *Light*, the curve's tube) | **Pull-back to show it whole**; the **turn** from edge-on to face-on; the **dead hold** on the whole argument; the **dive out** at its last node. Cited grammar: the World's last node and the Void's surround (`reference/grammar/space.md` · World, Void) |
+| 21 | World · the loop · no date · T5.4 | The island above, shared paragraph, re-entered through the canopy; the four world tokens again; no second world, no new device (*designed*) | Arrival disc f2682 (89.400 s): `obj_x0=314`, `obj_x1=378` — 13.3 % width. Canopy pass f2700: `obj_x0=236`, `obj_x1=479` — 50.6 %. Level-out and last frame: `obj_x0=0`, `obj_x1=479` — 100.0 % width, `obj_y0=215`, `obj_y1=851` (*measured*, f2712 90.400 s; f2738 91.267 s — the bbox matches f0 exactly) | Station: terrain; Void: sky behind; Screen: none | Ground: the terrain plane, same stand as slot 0. Support: none on arrival. Void: the dive comes out of the black | Daylight tokens, lit solid, flat faces; the sky switches on under the dive (`reference/08_notes/effects.md` · E16) | **Dive back into the canopy**; **level-out** into the opening's own glide; the seam lands on slot 0's stand — a landing, not a cut. Cited grammar: *World* (`reference/grammar/space.md` · World) |
 
 ### Why the two island extents differ
 
@@ -84,12 +84,12 @@ against. The disc reading (slot 0 pull-back 52.7 % width; slot 21 arrival 13.3 %
 camera **outside** it: the whole floating island is a station against the void, so its extent
 is the disc against black. The two are one set at two positions in depth, not two scales of
 the same picture. The other pull-back disc on record, 62.5–63.2 s, is the world scene's rise
-(`stage1/design/camera.md` · *crane up, then pull-back to a disc*); it belongs to stage 5, not
+(`reference/grammar/camera.md` · *crane up, then pull-back to a disc*); it belongs to stage 5, not
 this act.
 
 ## The depth bands
 
-Per the grammar's three bands plus overlay (`stage1/design/space.md` · *Depth bands*):
+Per the grammar's three bands plus overlay (`reference/grammar/space.md` · *Depth bands*):
 
 - **Screen.** The year in slot 0; the odometer reel in slot 1; the two credit lines in slot 19;
   the five date labels in slot 20. Fixed boxes, never transformed, never smeared but for the
@@ -98,7 +98,7 @@ Per the grammar's three bands plus overlay (`stage1/design/space.md` · *Depth b
 - **Void.** Stars, streaks, the beam line, the dust. It drifts under 1 px/frame in the holds
   and never parallaxes with a station's travel.
 - **Overlay.** The beam's line, the streaks, the head's glow: drawn above the world, below the
-  HUD (`stage1/design/space.md` · *Depth bands* · Overlay).
+  HUD (`reference/grammar/space.md` · *Depth bands* · Overlay).
 
 ## Entrance and exit
 
@@ -118,7 +118,7 @@ Per the grammar's three bands plus overlay (`stage1/design/space.md` · *Depth b
 ## Set rhymes
 
 - **The island twice.** Opening and loop are one world, entered from inside and reached from
-  outside; the rhyme is the loop (`stage1/design/space.md` · *Set rhymes* · *The island twice*).
+  outside; the rhyme is the loop (`reference/grammar/space.md` · *Set rhymes* · *The island twice*).
 - **The line under the disc and the curve.** The thin line under the opening's disc is revealed
   in slot 20 as the curve, and the island is its last node (*inferred* identification,
   [`reference/08_notes/camera.md`](../../08_notes/camera.md) § 5).
@@ -142,7 +142,7 @@ Per the grammar's three bands plus overlay (`stage1/design/space.md` · *Depth b
 
 | What | Where |
 |---|---|
-| The set families, the bands, the rhymes, the world's affordances | [`stage1/design/space.md`](../../../stages/stage1/design/space.md) |
+| The set families, the bands, the rhymes, the world's affordances | [`reference/grammar/space.md`](../../grammar/space.md) |
 | Station extents on screen, per hold | [`reference/03_motion/frames.csv`](../../03_motion/frames.csv) `obj_*` |
 | The head's parks and rides | [`reference/03_motion/head_runs.csv`](../../03_motion/head_runs.csv) |
 | The seam's measured frame against the first | [`reference/03_motion/stars.csv`](../../03_motion/stars.csv) · seam row |

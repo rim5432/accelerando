@@ -9,9 +9,11 @@ this sheet restates none of them. It is read from [`plan.md`](plan.md)'s header.
 
 **P1 · Design** (S1) — 2026-11-26 → 2026-11-28. **State: open — permanent.** The build is finished
 and its files are written (T1–T11); the plan is not closed. This stage answers for what our film is
-and in what order it is built — the claims, the clock, the grammar, the look and the sound — never
-for a frame of it (K6). It stays open because the grammar, the look and the rows it hands on
-outlive the build, and keeping them is this stage's. It compresses T1–T11.
+and in what order it is built — the claims, the clock, the grammar it decided, the look and the
+sound — never for a frame of it (K6). It stays open because the look, the standard and the rows it
+hands on outlive the build, and keeping them is this stage's; the set and camera grammar now stands
+in [`reference/grammar/`](../../../reference/grammar/README.md), admitted here by C60/C61 but no
+longer kept in this stage's design folder. It compresses T1–T11.
 
 **P2 · The standard, kept** (S1b) — opened 2026-11-29, in progress. **State: open — building.**
 Opened by the person's word of 2026-11-29, which gives this stage the stage system itself — the

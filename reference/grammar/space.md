@@ -1,15 +1,16 @@
-# Stage 1 · Space — the film's set grammar, and what each set affords
+# The film's set grammar — what each set affords
 
 > The film has one camera and twenty-two sets. This page says what a set is made of, where it sits
 > in depth, what holds it up and what it hangs over, and which moves its geometry makes available.
-> It decides nothing: a set that stands in a node is chosen in that node's `space.md` and admitted in
-> its `choices.md`; a move is chosen in its `camera.md`. Grammar: [`space.md`](space.md) (this page)
+> It is reference, not a stage's design page: stage 1's plan and choices admit it, and no
+> reproduction stage re-decides it. A set that stands in a node is chosen in that node's `space.md`
+> and admitted in its `choices.md`; a move is chosen in its `camera.md`. Grammar: [`space.md`](space.md) (this page)
 > and [`camera.md`](camera.md). Per-node readings: the reproduction stages' own pages.
 >
-> **Reached from** [`plan.md`](plan.md) · *Design pages*, by T3 and T10. **Decided by**
-> [`choices.md`](choices.md) · C60. **Bound by** [`constraints.md`](constraints.md) · K15.
-> **Answers to** [`rationale.md`](rationale.md) · R74, R77. It is an explanatory page: the
-> plan reads it and it decides nothing by itself.
+> **Reached from** [`plan.md`](../../stages/stage1/design/plan.md) · *Design pages*, by T3 and T10. **Decided by**
+> [`choices.md`](../../stages/stage1/design/choices.md) · C60. **Bound by** [`constraints.md`](../../stages/stage1/design/constraints.md) · K15.
+> **Answers to** [`rationale.md`](../../stages/stage1/design/rationale.md) · R74, R77. It is reference: stage 1's
+> plan reads it, and it decides nothing by itself.
 
 ## The one rule the film keeps
 
@@ -38,7 +39,7 @@ Each family is a shape of geometry, and each geometry decides which moves are no
 The families are not ranks: the film meets them in order — flat stations to 13.6, the board's rim and
 its macro skim to 16.0, volumes from 16.1 to 34.4, the tree and the paper figure from 34.5 to 46.7,
 solids, sphere and world from 46.7 to 63.2, and the void with the curve from 64.8 to 91.3. *Still*
-read on [`reference/05_sheets/`](../../../reference/05_sheets/); times from `07_timeline/nodes.csv`.
+read on [`reference/05_sheets/`](../05_sheets); times from `07_timeline/nodes.csv`.
 
 ## Depth bands
 
@@ -71,7 +72,7 @@ holds); *inferred* for the void's parallax rule (`stars.csv` plus camera.md § 3
 
 A set arrives from an edge and leaves by one, under blur, inside a gap; nothing cuts. The gap's
 duration and its four parts are the camera's transition (`camera.md` · *Transitions*), measured
-per gap in [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 3. The directions are set by the head's dart,
+per gap in [`reference/08_notes/camera.md`](../08_notes/camera.md) § 3. The directions are set by the head's dart,
 not by the set: the head leads to where the next set will stand, the old set is flung another way.
 Ours keeps the rule and drops the theatre: the new set slides in along the head's line, the old one
 leaves along a different edge, and the gap lasts the `change.clear → change.arrive` interval the
@@ -112,14 +113,14 @@ What pairs across the film, and why the pairing is not decoration:
 
 | What | Where |
 |---|---|
-| The eight moves, per scene, with measured speeds | [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 1–§ 2 |
+| The eight moves, per scene, with measured speeds | [`reference/08_notes/camera.md`](../08_notes/camera.md) § 1–§ 2 |
 | The gaps: what arrives, what leaves, how the head leads | same, § 3 |
 | The fixed anchors: HUD, parked head | same, § 4 |
 | The arc: opening as miniature of the ending, the station's distance | same, § 5 |
-| Station extents on screen, per hold | [`reference/03_motion/frames.csv`](../../../reference/03_motion/frames.csv) `obj_*` |
-| HUD boxes and their fixed centre | [`reference/03_motion/hud.csv`](../../../reference/03_motion/hud.csv) |
-| Star drift per gap | [`reference/03_motion/stars.csv`](../../../reference/03_motion/stars.csv) |
-| Node windows, devices, verbs | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) |
-| One still per node | [`reference/11_aesthetics/imagery/stills.csv`](../../../reference/11_aesthetics/imagery/stills.csv) |
-| Contact sheets, the whole film at a glance | [`reference/05_sheets/`](../../../reference/05_sheets/) |
-| How each set is most plausibly made | [`reference/08_notes/tech-stack.md`](../../../reference/08_notes/tech-stack.md) § 8 |
+| Station extents on screen, per hold | [`reference/03_motion/frames.csv`](../03_motion/frames.csv) `obj_*` |
+| HUD boxes and their fixed centre | [`reference/03_motion/hud.csv`](../03_motion/hud.csv) |
+| Star drift per gap | [`reference/03_motion/stars.csv`](../03_motion/stars.csv) |
+| Node windows, devices, verbs | [`reference/07_timeline/nodes.csv`](../07_timeline/nodes.csv) |
+| One still per node | [`reference/11_aesthetics/imagery/stills.csv`](../11_aesthetics/imagery/stills.csv) |
+| Contact sheets, the whole film at a glance | [`reference/05_sheets/`](../05_sheets) |
+| How each set is most plausibly made | [`reference/08_notes/tech-stack.md`](../08_notes/tech-stack.md) § 8 |

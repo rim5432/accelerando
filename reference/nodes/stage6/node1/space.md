@@ -8,4 +8,4 @@
 - **Depth band.** Void: stars, streaks, head; Screen: the odometer reel
 - **Support · ground · void.** Ground: none. Support: none. Void: the black field the head and streaks ride in
 - **Light.** The only warm is the head (`ember` at rest, `core` at the head); the rest is `void`; streaks are segments of the star field
-- **What it affords.** **Hold** on black with the odometer and the head; the **pull-back** that flings the island out precedes the hold; the leave launches the first node with the ring burst. Cited grammar: *Void* (`stage1/design/space.md` · Void)
+- **What it affords.** **Hold** on black with the odometer and the head; the **pull-back** that flings the island out precedes the hold; the leave launches the first node with the ring burst. Cited grammar: *Void* (`reference/grammar/space.md` · Void)

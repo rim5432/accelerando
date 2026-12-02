@@ -100,7 +100,7 @@ The reference's slot is **136 frames, f357–492, 4.500 s**; ours is **96 frames
 
 - **Frame.** The film's world: x the curve's run, y its rise, z toward the viewer; the station
   frame at the head's point, its up `along` rotated by the roll (the rig:
-  [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own
+  [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own
   path*).
 - **Station.** P(s = 0.8599) = (137.590, 44.694, 0); the tangent at 73.4°, roll −1.64°
   (computed). The slot's track runs s 0.8078 → 0.8599.

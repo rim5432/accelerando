@@ -28,7 +28,7 @@ capture's own defect, and ours is taken continuous in position and in speed (`C3
 
 ### The path curve
 
-- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../07_timeline/axis.md)).
+- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../07_timeline/axis.md)).
 - **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent 86.8° at the s = 1 end; roll +1.72°.
 - **Poses.** The module as it stands holds one point (*computed*): start f2688, arrive f2704, mid f2713, end f2738 — the same held pose as slot 0. The dive and the level-out are *posed in the probe* — `stages/stage6/probes/s21/modules/pose.js`, on the seam's one function (`C24`) — while the film's module still holds the point above; the film's pose is owed to the mount (`C25`). The dive's dolly law is the rig's squared log-space dolly — it leaves the wide at rest and is fastest on the crash frame. Move, direction and order are named, and the block invents no track or dolly number.
 - **Rule.** Track to the last node; log-space dolly; the aim's offset held in screen pixels; the level-out decelerates into the opening glide.

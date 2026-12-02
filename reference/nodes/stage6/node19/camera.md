@@ -26,7 +26,7 @@ HUD's own face.
 
 ### The path curve
 
-- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../07_timeline/axis.md)).
+- **Frame.** World: x the curve's run, y its rise, z toward the viewer; the station frame at the head's point, its up `along` rotated by the roll (rig, [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own path*). This is the camera's trajectory P(t), not the clock curve ([`reference/07_timeline/axis.md`](../../../07_timeline/axis.md)).
 - **Station.** P(s = 1.0000) = (160.0, 240.0, 0); tangent 86.8° at the s = 1 end; roll +1.72°.
 - **Poses.** The module as it stands holds one point (*computed*): start f2432, arrive f2448, mid f2480, end f2527 — position (155.7093, 242.2969, 14.7161), target (159.9776, 240.7469, 0.0), up (−0.03, 0.9995, 0), zoom 1, d 15.4008 u. The climb up the line, the hold and the pull-back are *posed in the probe* — `stages/stage6/probes/s19/modules/pose.js` — while the film's module still holds the point above; the film's pose is owed to the mount (`C25`). Direction and order are named, and the block invents no track or dolly number.
 - **Rule.** Track along the line the head rides; dolly on the station's ray; the aim's offset held in screen pixels; the climb rides the head's station point.

@@ -76,7 +76,7 @@
 
 - **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the device's frame,
   the world's own axes at the head's park (rig:
-  [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own
+  [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own
   path*).
 - **Station.** P(s = 0.9121) = (145.928, 83.534, 0); tangent 80.9°; roll +0.25° (*computed*).
 - **Poses** (*computed* from the rig on the table of this build):
@@ -111,7 +111,7 @@
   *computed* from the rig; the head's travel, the beats and their tremors are *designed* in [`choices.md`](../../../../stages/stage4/design/choices.md) · C39, C47, C54.
 - **What the set pays for.** A column straight on the trail's line gives the camera a lane to swing under: it performs its verb along the picture's up, where its head travels, and the camera looks up that lane ([`space.md`](space.md) · Slot 7).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 7. Proof:
-  [`evidence.md`](evidence.md) · Slot 7. Rig: stage1/design/camera.md · *The rig*. Decided by
+  [`evidence.md`](evidence.md) · Slot 7. Rig: reference/grammar/camera.md · *The rig*. Decided by
   [`choices.md`](../../../../stages/stage4/design/choices.md) · C11, C39, C42, C46, C47, C54; bound by
   [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K13, K14, K16, K17, K18, K21, K22; reasons:
   [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R28, R59, R62, R64, R65, R66, R76.

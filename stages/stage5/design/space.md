@@ -4,7 +4,7 @@
 > depth, what holds it up, what it hangs over, and which moves its geometry makes available.
 > It decides nothing: a set is admitted in [`choices.md`](choices.md), a move in
 > [`camera.md`](camera.md), and every row rests on its ledger row in
-> [`evidence.md`](evidence.md). Grammar: [`stage1/design/space.md`](../../stage1/design/space.md).
+> [`evidence.md`](evidence.md). Grammar: [`reference/grammar/space.md`](../../../reference/grammar/space.md).
 >
 **Reached from** [`plan.md`](plan.md) · *Design pages*, and T1.1, T2.1–T9.1. **Decided by**
 [`choices.md`](choices.md) · C7. **Bound by** [`constraints.md`](constraints.md) · K13, K20.
@@ -30,7 +30,7 @@ in `dust` and `wire` tones; it carries no world token.
 
 ## Depth bands
 
-Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`](../../stage1/design/space.md)
+Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.md`](../../../reference/grammar/space.md)
 · *Depth bands*). Measured here from `frames.csv` `obj_*` at each hold frame; the capture is
 480 × 852, fractions are of that frame.
 
@@ -51,7 +51,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 - **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 11; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C10, K13, K20.
 
 - **Family.** Volume: a tree of links with depth in its branches, read by the order its
-  layers cross the frame ([`stage1/design/space.md`](../../stage1/design/space.md) · *Seven set
+  layers cross the frame ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · *Seven set
   families*, Volume).
 - **What stands.** A search tree of `wire` links; one path lit from root to its end, the beam's
   head at the path's front. Unlit branches are the candidates not taken. No surface, no solid,
@@ -75,7 +75,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 - **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 12; [`choices.md`](choices.md) · C11; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C11, K13, K20.
 
 - **Family.** **Paper**: a drawn figure on a plane — lines and labels, nothing lit
-  ([`stage1/design/space.md`](../../stage1/design/space.md) · *Seven set families*, Paper; the
+  ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · *Seven set families*, Paper; the
   reference member is the plane figure 41.3–46.7 s).
 - **What stands.** IMO 2025 P2's construction, solved and set on a vertical line of centres:
   Ω (centre M, the smaller, lower) and Γ (centre N, the larger, upper) meet at A and B; the
@@ -110,7 +110,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   `camera.md` § 3).
 - **What it affords.** The draw itself, then one move: a long hold with a very slow push and
   one monotonic drift (+x, 0.14 world unit over the window). A labelled diagram is read at
-  one distance; no roll, no second direction ([`stage1/design/camera.md`](../../stage1/design/camera.md)
+  one distance; no roll, no second direction ([`reference/grammar/camera.md`](../../../reference/grammar/camera.md)
   · *The grammar: set → move → why*, Paper). The reference's flare at point E and its
   circle-name labels are not carried (A14). The defence — that the affordance, not the
   pacing, carries the read — is [`aesthetic.md`](aesthetic.md) · Slot 12.
@@ -119,7 +119,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 - **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C12, K13, K20.
 
 - **Family.** Volume: a body with depth, its parts landing along a frame
-  ([`stage1/design/space.md`](../../stage1/design/space.md) · Volume).
+  ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · Volume).
 - **What stands.** Parts assembling into one body, in steps: a `strand` frame, parts joining
   along it, flat faces, no surface gloss. The reference's tagged rival-model solids are not
   ours; the model's name sits in the HUD, not on the solid.
@@ -142,7 +142,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 
 - **Family.** Volume / instanced field: a cloud of candidates in depth, condensing onto one
   site. The reference member is the world-seed's mesh sphere
-  ([`stage1/design/space.md`](../../stage1/design/space.md) · Volume); our object replaces the
+  ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · Volume); our object replaces the
   sphere with a particle field ([`choices.md`](choices.md) · C13).
 - **What stands.** Square `dust` sprites, additive, clamped so a thick cloud saturates to
   `dust` and never to white ([`frame.md`](../../../frame.md) · *Light*, *Materials* 3). The
@@ -164,7 +164,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 - **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C14; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C14, K13, K20.
 
 - **Family.** **World**: terrain with a ground plane, a horizon of sorts, the camera at player
-  height ([`stage1/design/space.md`](../../stage1/design/space.md) · World; members: the island
+  height ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · World; members: the island
   0.0–1.5, the generated world 56.9–63.2).
 - **What stands.** The voxel world: block hills, block trees, sandy cliffs, a pond — the four
   world tokens `leaf`, `loam`, `water`, `sky`, which appear here and nowhere else in the
@@ -183,7 +183,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   blows out.
 - **What it affords.** Fly-through at ground level; crane up; pull-back to a disc. The ground
   plane is the only set with a distance to travel *over*, so parallax is free
-  ([`stage1/design/space.md`](../../stage1/design/space.md) · World).
+  ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · World).
 
 ### Slot 16 · The white gate · reference f1899–1908 · ours f1888–2048
 - **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 16; [`choices.md`](choices.md) · C15; [`constraints.md`](constraints.md) · K13; [`rationale.md`](rationale.md) · C15, K13.
@@ -220,7 +220,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
   holds its last frames (`g02`, `film/timing.js` · GATES).
 - **Entrance · exit.** Arrives out of the white; leaves as slot 18's equation begins to type.
 - **What it affords.** A whip with roll through empty space, then a hold: with nothing to
-  measure against, only the rate of change reads (`stage1/design/space.md`](../../stage1/design/space.md)
+  measure against, only the rate of change reads (`reference/grammar/space.md`](../../../reference/grammar/space.md)
   · Void). The fall is a dive, not a fade ([`constraints.md`](constraints.md) · K7).
 
 ### Slot 18 · Navier–Stokes · reference f1944–2370 · ours f2208–2432
@@ -267,7 +267,7 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 ## Set rhymes held in this act
 
 - **Line against line.** Slot 11's search tree and slot 12's paper figure are both flat line on
-  `void` (`stage1/design/space.md` · *Set rhymes*, *Plane against plane*); what the pair reads
+  `void` (`reference/grammar/space.md` · *Set rhymes*, *Plane against plane*); what the pair reads
   as is [`aesthetic.md`](aesthetic.md) · Slot 11 and Slot 12.
 - **The world's two births.** Slot 14's cloud condensing onto a site and slot 15's prompt
   building a world keep the reference's pairing; our slot 14 settles on a target rather than
@@ -282,14 +282,14 @@ Ours keeps the grammar's three bands and the overlay ([`stage1/design/space.md`]
 - No room, no enclosure; no set encloses the camera in this act.
 - No scale reference: no hands, no desks, no people. Every size is relative to the station
   beside it; the station's fraction of frame width is the only ruler
-  (`stage1/design/space.md` · *What the space refuses*).
+  (`reference/grammar/space.md` · *What the space refuses*).
 - No colour read off the capture: our palette is `frame.md`'s.
 
 ## Sources
 
 | What | Where |
 |---|---|
-| The families, bands, support/ground/void, rhymes and refusals | [`stage1/design/space.md`](../../stage1/design/space.md) |
+| The families, bands, support/ground/void, rhymes and refusals | [`reference/grammar/space.md`](../../../reference/grammar/space.md) |
 | Station extents at each hold | [`reference/03_motion/frames.csv`](../../../reference/03_motion/frames.csv) `obj_*` |
 | One still per node | [`reference/11_aesthetics/imagery/stills.csv`](../../../reference/11_aesthetics/imagery/stills.csv) |
 | Node windows, devices, verbs | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) |

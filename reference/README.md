@@ -41,6 +41,7 @@ Numbered in the order the evidence was derived, and sorted into tiers by who rea
 | Method | [`09_scripts/`](09_scripts/) | How was each artifact made? | [What made each artifact](#what-made-each-artifact) |
 | Ours | [`10_verify/`](10_verify/) | How close is a rebuild to the original? | `diff/<sec>.png` overlays, our render against the original |
 | Ours | [`nodes/`](nodes/README.md) | What did we make of each slot — set, camera, correspondence, numbers? | `nodes/README.md`; one folder per slot with `space.md`, `camera.md`, `evidence.md`, `numbers.csv` |
+| Ours | [`grammar/`](grammar/README.md) | What does every node's set and camera obey? | `grammar/README.md`, then `space.md` and `camera.md` |
 
 - **Evidence** is the reference track's working material: what was captured, and what was measured
   from it.
@@ -53,6 +54,9 @@ Numbered in the order the evidence was derived, and sorted into tiers by who rea
   the numbers (`numbers.csv`) beside the raw frame and the measured row they answer to; the
   expression stays in the stage's one `aesthetic.md`. It is a reading, never evidence of the
   original's intent; the reference's own pages remain the stronger source wherever they disagree.
+- `grammar/` is the film-wide layer those node folders apply: the seven set families and eight
+  moves, the rig and the scale bound. It moved out of stage 1's design folder; stage 1's plan and
+  `choices.md` still admit it, and no reproduction stage re-decides it.
 
 ## How much to trust each kind of source
 

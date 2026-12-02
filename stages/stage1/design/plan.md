@@ -15,7 +15,7 @@ Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
 Scaffold: [`scaffold.md`](scaffold.md) — one `E` row to a task; `E1`–`E11` are `none`, and `E12` carries the comment exits (`C87`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Aesthetic arc: [`aesthetic.md`](aesthetic.md). Content register: [`content.md`](content.md).
-Set: [`space.md`](space.md). Camera: [`camera.md`](camera.md). Results:
+Set: [`space.md`](../../../reference/grammar/space.md). Camera: [`camera.md`](../../../reference/grammar/camera.md). Results:
 [`log.md`](../runtime/log.md).
 
 ## Its object
@@ -31,9 +31,11 @@ Two things that everything after it stands on:
    slice; the hardest move of each stage after this one.
 
 Both are decided here, row by row. The root files that carry them are written now (T9), and the
-roadmap's table and the later stages' plans with them (T10), under `stage0/C59`. The three
-explanatory pages this stage owns — [`space.md`](space.md), [`camera.md`](camera.md),
-[`aesthetic.md`](aesthetic.md) — are written by the same tasks and read through *Design pages* below.
+roadmap's table and the later stages' plans with them (T10), under `stage0/C59`. The two grammar
+pages this stage admits, now kept in [`reference/grammar/`](../../../reference/grammar/README.md) —
+[`space.md`](../../../reference/grammar/space.md), [`camera.md`](../../../reference/grammar/camera.md) —
+and this stage's look page [`aesthetic.md`](aesthetic.md) are written by the same tasks and read
+through *Design pages* below.
 
 ## What it has in hand
 
@@ -151,7 +153,7 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
   stage that proves it.
 - The *hands on* rows of `constraints.md` are confirmed, corrected or added to.
 - The grammar stands and is used: every reproduction stage's `space.md`, `camera.md` and
-  `evidence.md` cite [`space.md`](space.md) and [`camera.md`](camera.md) for a move's band, and no
+  `evidence.md` cite [`space.md`](../../../reference/grammar/space.md) and [`camera.md`](../../../reference/grammar/camera.md) for a move's band, and no
   set dimension or camera magnitude appears in that stage's `aesthetic.md` or `plan.md`
   ([`constraints.md`](constraints.md) · K15, K16).
 - Every explanatory page is read from its stage's plan: each reproduction stage's plan carries a
@@ -167,10 +169,10 @@ lands in this stage's [`choices.md`](choices.md) as its own row when it binds.
 The arc has no per-node ledger of its own: its nodes are the reproduction stages'. What it owns is
 the grammar every stage's pages are written to, and the arc-level claims those pages are held to.
 
-- **The set grammar** — [`space.md`](space.md): seven families (flat station, board with a rim,
+- **The set grammar** — [`space.md`](../../../reference/grammar/space.md): seven families (flat station, board with a rim,
   volume, interior, world, paper, void), what each is made of, the three depth bands and the overlay,
   support · ground · void, entrance and exit, the set rhymes, and what the space refuses.
-- **The camera grammar** — [`camera.md`](camera.md): the set → move → why table, the eight moves as
+- **The camera grammar** — [`camera.md`](../../../reference/grammar/camera.md): the set → move → why table, the eight moves as
   our bands, the in-node scale bound and the reference's ceiling and the bend they leave open
   (C67), the eight rules applied or bent, the anchors (HUD fixed, head parked), the transition
   kinds, and the film's arc of shot sizes.
@@ -178,7 +180,7 @@ the grammar every stage's pages are written to, and the arc-level claims those p
   `camera.md` and `evidence.md`, in that order, and its `aesthetic.md` reads what the three make
   visible. Stage 2 for slots 2–3, stage 3 for 4–5, stage 4 for 6–10, stage 5 for 11–18, stage 6 for
   0, 1, 19–21 — the twenty-two nodes no page of this stage may speak for.
-- **The rig, and a path per node** — [`camera.md`](camera.md) · *The rig, and the camera's own path*
+- **The rig, and a path per node** — [`camera.md`](../../../reference/grammar/camera.md) · *The rig, and the camera's own path*
   gives the camera as an object in the world: the frame, the pose, the dolly law, d(t), the curve's
   own curvature, the easing and where it breaks. Each reproduction stage's `camera.md` carries its
   nodes' `Camera path curve` blocks under that rig ([`constraints.md`](constraints.md) · K19).
@@ -192,8 +194,8 @@ table; no line below restates a value the page owns ([`constraints.md`](constrai
 
 | Page | What it explains | Tasks that read it | Records that admit and bind it |
 |---|---|---|---|
-| [`space.md`](space.md) | The seven set families, the three depth bands and the overlay, support · ground · void, entrance and exit, the set rhymes, what the space refuses | T3, T10 | C60; K15 |
-| [`camera.md`](camera.md) | The set → move → why table, the eight moves as our bands, the in-node scale band and its one ceiling (C67), the eight rules applied or bent, the anchors, the four transition kinds, the arc of shot sizes, and the rig with a path block per node | T3, T10 | C61, C67, C69; K17, K19 |
+| [`reference/grammar/space.md`](../../../reference/grammar/space.md) | The seven set families, the three depth bands and the overlay, support · ground · void, entrance and exit, the set rhymes, what the space refuses | T3, T10 | C60; K15 |
+| [`reference/grammar/camera.md`](../../../reference/grammar/camera.md) | The set → move → why table, the eight moves as our bands, the in-node scale band and its one ceiling (C67), the eight rules applied or bent, the anchors, the four transition kinds, the arc of shot sizes, and the rig with a path block per node | T3, T10 | C61, C67, C69; K17, K19 |
 | [`aesthetic.md`](aesthetic.md) | The constitution of the look: the act sections and the 22-slot index, read as expression only | T4, T10 | C50; K14 |
 
 No evidence page here: the ledger is per reproduction stage, because a node is the only unit with

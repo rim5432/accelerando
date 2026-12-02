@@ -8,4 +8,4 @@
 - **Depth band.** Void: stars, beam, head; Screen: the two credit lines
 - **Support · ground · void.** Ground: none. Support: the beam line the head sits on. Void: black around
 - **Light.** Flat ink on the HUD's face, no glow on the type; the head is the beam's `core`, the line `beam-pink`
-- **What it affords.** **Climb up the line** the film has ridden; **hold** while the lines type; the **pull-back** that hands to the reveal. Cited grammar: *Void* (`stage1/design/space.md` · Void)
+- **What it affords.** **Climb up the line** the film has ridden; **hold** while the lines type; the **pull-back** that hands to the reveal. Cited grammar: *Void* (`reference/grammar/space.md` · Void)

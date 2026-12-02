@@ -1,16 +1,17 @@
-# Stage 1 · Camera — one camera, eight moves, and the set that chooses them
+# The film's camera grammar — one camera, eight moves, and the set that chooses them
 
 > One camera, no cuts, twenty-two stations. This page says which move a set makes available, at what
 > speed, with which anchors, and where the eight rules of the reference's own reading are applied and
-> where they are bent. It decides nothing: a node's camera is chosen in its stage's `camera.md` and
+> where they are bent. It is reference, not a stage's design page: stage 1's plan and choices admit it,
+> and no reproduction stage re-decides it. A node's camera is chosen in its stage's `camera.md` and
 > admitted in its `choices.md`. Sets: [`space.md`](space.md). Per-node shot lists: the reproduction
 > stages' pages. Measured evidence for every number here:
-> [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md).
+> [`reference/08_notes/camera.md`](../08_notes/camera.md).
 >
-> **Reached from** [`plan.md`](plan.md) · *Design pages*, by T3 and T10. **Decided by**
-> [`choices.md`](choices.md) · C61, C67, C69. **Bound by** [`constraints.md`](constraints.md) ·
-> K17, K19. **Answers to** [`rationale.md`](rationale.md) · R75, R83, R87, R85, R88. It is an
-> explanatory page: the plan reads it and it decides nothing by itself.
+> **Reached from** [`plan.md`](../../stages/stage1/design/plan.md) · *Design pages*, by T3 and T10. **Decided by**
+> [`choices.md`](../../stages/stage1/design/choices.md) · C61, C67, C69. **Bound by** [`constraints.md`](../../stages/stage1/design/constraints.md) ·
+> K17, K19. **Answers to** [`rationale.md`](../../stages/stage1/design/rationale.md) · R75, R83, R87, R85, R88. It is
+> reference: stage 1's plan reads it, and it decides nothing by itself.
 
 ## The camera in one paragraph
 
@@ -100,7 +101,7 @@ of its own `choices.md` (C67). No node exceeds ×1.42: a frame that does is a de
 
 A gap lasts 0.3–1.0 s and has four parts: the head darts to the next park, the old set is flung off
 under blur, a streak layer flickers redrawn every frame, the new set arrives from an edge
-(*measured* per gap, [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 3). The streak direction is the head's line, not the old set's.
+(*measured* per gap, [`reference/08_notes/camera.md`](../08_notes/camera.md) § 3). The streak direction is the head's line, not the old set's.
 Ours names, per node, which of the four kinds it uses — **warp** (a station change), **rise** and
 **drop** (a vertical hand-off between volumes), **fall** (the erasures) — and the gap is the
 `change.clear → change.arrive` interval of the timing table, never a cut.
@@ -108,7 +109,7 @@ Ours names, per node, which of the four kinds it uses — **warp** (a station ch
 ## The film's camera arc, shot by shot
 
 These are the camera's own states across the twenty-two nodes — where it stands, how much of the
-frame the subject fills, how far it travels. What the sequence means is [`aesthetic.md`](aesthetic.md)'s
+frame the subject fills, how far it travels. What the sequence means is [`aesthetic.md`](../../stages/stage1/design/aesthetic.md)'s
 to read.
 
 - **The opening is the ending's miniature** (*still*; the line's identity is *inferred*): ground
@@ -129,7 +130,7 @@ to read.
 Everything above is the camera read on the screen — speeds, zoom, roll, what holds still. This
 section gives the camera as an object in the film's world: where it stands, what it looks at, how
 far, which way is up, and what its own path through space is. It is **not** the film's clock curve
-([`reference/07_timeline/axis.md`](../../../reference/07_timeline/axis.md) — the exponential the dates
+([`reference/07_timeline/axis.md`](../07_timeline/axis.md) — the exponential the dates
 sit on) and **not** the film's arc of shot sizes told above; it is the camera's trajectory P(t), which the set's
 geometry pays for (C69).
 
@@ -188,7 +189,7 @@ surrounds the camera, so no travel reads. A world affords a fly-through along it
 affords a long hold at one scale. A void affords a pull-back to the whole and a dive to one point,
 because it has no surface to hold.
 
-**Per node.** Each reproduction stage's [`node pages`](../../../reference/nodes/stage3/README.md) carries, for its
+**Per node.** Each reproduction stage's [`node pages`](../nodes/stage3/README.md) carries, for its
 own nodes, the *Camera path curve* block this section defines (K19): the station's point and its s,
 the poses at the start, the arrival and the hold, d(t), the roll, κ_c at the station, the path's
 length as the track's arc plus the dolly, the frames where the derivative breaks, the screen reading,
@@ -206,10 +207,10 @@ a node's declared focus move. A node that wants one of these is not a node of th
 
 | What | Where |
 |---|---|
-| The eight moves and their bands | [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 1 |
+| The eight moves and their bands | [`reference/08_notes/camera.md`](../08_notes/camera.md) § 1 |
 | Per-scene speeds, zoom, roll, and what holds still | same, § 2 |
 | Gaps: streaks, star drift, old device, head | same, § 3 |
 | The HUD's fixity, the park table, the head's rides | same, § 4 |
 | The arc, the ×1.42 limit, ×1/75 and ×57 | same, § 5 |
 | The eight rules | same, *For our rebuild* |
-| Measured per-frame rows | [`reference/03_motion/camera.csv`](../../../reference/03_motion/camera.csv), [`frames.csv`](../../../reference/03_motion/frames.csv), [`head_runs.csv`](../../../reference/03_motion/head_runs.csv), [`hud.csv`](../../../reference/03_motion/hud.csv) |
+| Measured per-frame rows | [`reference/03_motion/camera.csv`](../03_motion/camera.csv), [`frames.csv`](../03_motion/frames.csv), [`head_runs.csv`](../03_motion/head_runs.csv), [`hud.csv`](../03_motion/hud.csv) |

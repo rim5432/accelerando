@@ -176,7 +176,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 ### The camera
 
-**Object pages.** [`camera.md`](camera.md) · Slots 11–18; the grammar is [`stage1/design/camera.md`](../../stage1/design/camera.md).
+**Object pages.** [`camera.md`](camera.md) · Slots 11–18; the grammar is [`reference/grammar/camera.md`](../../../reference/grammar/camera.md).
 
 | # | Clause | Decided |
 |---|---|---|
@@ -322,7 +322,7 @@ ink draws.
 The hold and the slow push are named and measured in [`camera.md`](camera.md) · Slot 12. The push
 is the film's plainest close attention: no glide, no roll, the figure held frontally. The hold is
 the Paper affordance — a labelled diagram is read at one distance — not a slow shot for its own
-sake ([`stage1/design/camera.md`](../../stage1/design/camera.md) · Paper).
+sake ([`reference/grammar/camera.md`](../../../reference/grammar/camera.md) · Paper).
 
 **The sound.** The arrival carries the accent and the transient; the decode event lands as the
 figure resolves. The drawing strokes have no sound of their own. The reference's scene holds the

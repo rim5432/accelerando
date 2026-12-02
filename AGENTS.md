@@ -61,7 +61,7 @@ file names. The reference's own on-screen strings are quoted data.
 
 | Path | What it is |
 |---|---|
-| [`reference/`](reference/README.md) | The reference film: capture, measurements, shot script, timeline facts, notes. Evidence — and `nodes/`, our per-slot set/camera/evidence readings, which are ours and never evidence. Nothing captured from it ships. |
+| [`reference/`](reference/README.md) | The reference film: capture, measurements, shot script, timeline facts, notes. Evidence — and `nodes/`, our per-slot set/camera/evidence readings, which are ours and never evidence, plus `grammar/`, the film-wide set and camera grammar those node pages apply. Nothing captured from it ships. |
 | [`agents/guides/`](agents/guides/README.md) | A reading guide per kind of task. Open one when the task matches. |
 | [`agents/seats/`](agents/seats/) | A handbook per area of work. Optional: open one only when about to work in its area. |
 | [`film/`](film/) | The film itself: what the root mounts and what ships — `layers/` (the five compositions), `systems/` (the modules a layer draws from), `devices/` (one module to a node), `timing.js` (the one table), `audio/` — the soundtrack's Csound orchestra now, the bed once it is real. A path the film ships through never carries a stage number. |
@@ -119,8 +119,8 @@ it is under; where it carries one, `design/scaffold.md` says what each task's pr
 Its object pages say the rest: each node's folder under
 [`reference/nodes/`](reference/nodes/README.md) holds `space.md` (what it stands in),
 `camera.md` (how the camera moves over it and why the set affords the move) and `evidence.md`
-(whether it matches the original, frame by frame); stage 1's set/camera grammar stays in
-`stages/stage1/design/` because it has no nodes. For one
+(whether it matches the original, frame by frame); stage 1's set/camera grammar stands in
+[`reference/grammar/`](reference/grammar/README.md) because this stage has no nodes. For one
 task, [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) is the must-read: where
 the task comes from, how it is worked and checked, where each record goes, and how it is
 committed. Nothing is frozen but a policy line, and a change is recorded; `python

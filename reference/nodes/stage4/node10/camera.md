@@ -53,7 +53,7 @@
 
 - **Frame.** Film world: x the curve's run, y its rise, z toward the viewer; the station
   frame at the head's point, its up `along` rotated by the roll (rig:
-  [`stage1/design/camera.md`](../../../../stages/stage1/design/camera.md) · *The rig, and the camera's own
+  [`reference/grammar/camera.md`](../../../grammar/camera.md) · *The rig, and the camera's own
   path*).
 - **Station.** P(s = 0.9750) = (156.000, 177.796, 0); tangent 85.7°; roll +1.44°
   (*computed*).
@@ -91,6 +91,6 @@
   vertical drop hand-off; stacked layers are separated only by vertical travel, so the leave
   drops lower-left with the bundle, not across frame ([`space.md`](space.md) · Slot 10).
 - **Where the rest is.** Set: [`space.md`](space.md) · Slot 10. Proof:
-  [`evidence.md`](evidence.md) · Slot 10. Rig: stage1/design/camera.md · *The rig*. Decided by
+  [`evidence.md`](evidence.md) · Slot 10. Rig: reference/grammar/camera.md · *The rig*. Decided by
   [`choices.md`](../../../../stages/stage4/design/choices.md) · C14, C15; bound by [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K13, K14,
   K16, K17; reasons: [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R31, R34.
