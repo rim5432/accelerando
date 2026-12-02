@@ -383,6 +383,24 @@ export function makeRacks(THREE, materials) {
       tw: 1.5 + 2.5 * chance(),
     };
   });
+  // The core (A27, A67): the tunnel's heart hangs at its dark far end — a kernel of fine dust, dense at the
+  // centre and loose to its edge, turning slowly on itself, never resolving. It stands still while the
+  // courses are carried out of the dark past it, so the end the staves run out of carries a depth.
+  const HEART = { count: 6200, z: [FAR + 60, FAR + 2200], reach: 1450, size: [0.5, 2.0], alpha: [0.05, 0.22] };
+  const heart = Array.from({ length: HEART.count }, () => {
+    const r = HEART.reach * chance() ** 2.4;
+    const a = chance() * Math.PI * 2;
+    return {
+      x: r * Math.cos(a),
+      y: r * Math.sin(a),
+      z: between(HEART.z),
+      size: between(HEART.size),
+      alpha: between(HEART.alpha),
+      tw: 0.5 + 1.5 * chance(),
+      phase: chance() * Math.PI * 2,
+      spin: 0.04 + 0.12 * chance(),
+    };
+  });
   // The window's particles (A35, C68): what its face gives off as it goes — a few clean dots and no cloud —
   // faster than the head and into the tunnel ahead of it. Each lifts off the face where the window stood,
   // climbs its own up, bends once for the axis and gathers with the rest toward the tunnel's throat, and
@@ -467,33 +485,47 @@ export function makeRacks(THREE, materials) {
       [0.35, 0.5],
     ],
   };
-  const sparks = Array.from({ length: SPARK.burst + SPARK.stream }, (_, i) => {
-    const burst = i < SPARK.burst;
-    const kind = burst ? (i < SPARK.burst * SPARK.jets ? 1 : 0) : 2; // 0 the corona, 1 its jets, 2 the stream
+  // A second burst on the way down the tunnel (stage4/A68): the dot flares again where the glide has
+  // carried it, so the flight is one pulse, a long carry, and a second flare - not one pulse and then
+  // nothing. Its throws run further than the arrival's and cool in the same three tones, and it is
+  // spent well before the tear.
+  const AGAIN = { count: 84, at: 46, reach: 0.6, life: [6, 9], light: 1.0, white: 2.4, cap: 0.62, run: 1.2 };
+  const ARRIVE_JETS = Math.round(SPARK.burst * SPARK.jets);
+  const AGAIN_JETS = Math.round(AGAIN.count * SPARK.jets);
+  const sparks = Array.from({ length: SPARK.burst + SPARK.stream + AGAIN.count }, (_, i) => {
+    const stream = i >= SPARK.burst && i < SPARK.burst + SPARK.stream;
+    const again = i >= SPARK.burst + SPARK.stream;
+    const j = stream ? i - SPARK.burst : again ? i - SPARK.burst - SPARK.stream : i;
+    const kind = stream ? 2 : again ? (j < AGAIN_JETS ? 1 : 0) : i < ARRIVE_JETS ? 1 : 0;
     const [w0, w1] = SPARK.size[kind];
     const [a0, a1] = SPARK.alpha[kind];
     return {
-      born: burst ? chance() - 1 : 3 + ((i - SPARK.burst) / SPARK.stream) * (TEAR - 8),
-      burst,
-      ramp: burst ? 0.55 : 1.2, // frames to full light: the burst pops on the pulse, a stream spark eases in
-      angle: burst ? chance() * Math.PI * 2 : between(SPARK.back),
+      born: stream
+        ? 3 + (j / SPARK.stream) * (TEAR - 8)
+        : again
+          ? AGAIN.at + chance() - 1
+          : chance() - 1,
+      kind,
+      burst: kind !== 2,
+      ramp: kind !== 2 ? 0.55 : 1.2, // frames to full light: a burst pops, a stream spark eases in
+      angle: kind !== 2 ? chance() * Math.PI * 2 : between(SPARK.back),
       bend: between(SPARK.bend[kind]),
-      reach: between(SPARK.reach[kind]),
+      reach: between(SPARK.reach[kind]) * (again ? AGAIN.reach : 1),
       drag: between(SPARK.drag[kind]),
-      carried: SPARK.drift * (burst ? 0.1 : 1),
+      carried: SPARK.drift * (kind !== 2 ? 0.1 : 1),
       deep: between(SPARK.deep[kind]),
-      run: SPARK.run[kind],
-      cap: SPARK.cap[kind],
-      white: burst ? 1.6 : 2.2, // frames it stays white-hot before the amber takes it
+      run: SPARK.run[kind] * (again ? AGAIN.run : 1),
+      cap: SPARK.cap[kind] * (again ? AGAIN.cap : 1),
+      white: again ? AGAIN.white : kind !== 2 ? 1.6 : 2.2, // frames it stays white-hot before the amber takes it
       size: w0 + w1 * chance() ** 2,
-      alpha: a0 + a1 * chance(),
-      life: between(SPARK.life[kind]),
+      alpha: (a0 + a1 * chance()) * (again ? AGAIN.light : 1),
+      life: again ? between(AGAIN.life) : between(SPARK.life[kind]),
     };
   });
   const dust = makeSprites(
     THREE,
     inksOf(THREE),
-    comet.length + discs.length + motes.length + air.length + vapour.length + sparks.length,
+    comet.length + discs.length + motes.length + air.length + vapour.length + sparks.length + heart.length,
     THREE.AdditiveBlending,
     4,
   );
@@ -670,6 +702,25 @@ export function makeRacks(THREE, materials) {
         MOTE,
       );
     });
+    // The core at the far end: it does not ride the conveyor — it holds where it stands and turns on
+    // itself, its light uneven so it never settles into a shape (A27).
+    heart.forEach((p, i) => {
+      const index =
+        comet.length + discs.length + motes.length + air.length + vapour.length + sparks.length + i;
+      if (k >= TEAR + 6) return hidden(index);
+      const a = p.phase + t * p.spin;
+      const seat = [
+        p.x * Math.cos(a) - p.y * Math.sin(a),
+        p.x * Math.sin(a) + p.y * Math.cos(a),
+        flung(p.z, lunge),
+      ];
+      if (outside(seat)) return hidden(index);
+      const depth = near(seat[2]);
+      const size = Math.max(0.55, p.size * (6000 / depth) ** 0.7);
+      const light = p.alpha * (0.5 + 0.5 * Math.sin(t * p.tw + p.phase)) * fade.value;
+      if (lunge) dust.streak(index, seat, [seat[0], seat[1], flung(p.z, was)], size, light, MOTE);
+      else dust.put(index, seat, size, light, MOTE);
+    });
     // The vapour: each particle at its age along its quadratic, off its birth place by its wander — a dot
     // that gives its light up as it nears the throat and is gone inside it.
     const pane = k >= SEND && k < SEND + VAPOUR.for + VAPOUR.take[1] ? windowOf(panel) : null;
@@ -803,6 +854,7 @@ export function makeRacks(THREE, materials) {
       air: air.length,
       vapour: vapour.length,
       sparks: sparks.length,
+      heart: heart.length,
     },
     // What a check reads back (snapshots/tunnel.mjs): the instances, the dust, the shared uniforms and the
     // window as the device reads it.
