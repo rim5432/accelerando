@@ -232,7 +232,205 @@
         thread.renderOrder = 2;
         scene.add(thread);
         const HAIR_PX = 5.2; // its width, px of the film
-        const HAIR_LONG = 0.45; // its length, of the frame's height
+        const HAIR_LONG = 0.26; // its length at full draw: half the frame on screen, and only on the climb
+
+        // s10's medal (stage4 · C86): the chemistry Nobel, small, in the picture's lower-right. Real
+        // geometry — a thin cylinder, so the edge exists and a turn reads as a turn rather than a card
+        // slid across the frame; the relief is struck once into a canvas, because this film's light is
+        // baked. Nothing lights it: it is engraved gold, and at ninety pixels a lit metal would boil.
+        const medalFaceTex = (() => {
+          // A struck coin at eighty pixels: the rim, one dark profile, a branch, a chain of hexagons
+          // and a ring of letters. Anything finer is noise at this size, so the relief is built from
+          // value, not from line work — dark metal sitting in a bright field, with one bright fringe
+          // where the light would fall into the cut.
+          const W = 1024;
+          const R = W / 2;
+          const cv = document.createElement("canvas");
+          cv.width = cv.height = W;
+          const g = cv.getContext("2d");
+          g.translate(R, R);
+          const HI = "#fff0be";
+          const CUT = "#8a611e";
+          const DEEP = "#4a2f0a";
+
+          const field = g.createRadialGradient(-R * 0.34, -R * 0.38, R * 0.04, -R * 0.10, -R * 0.12, R * 1.10);
+          field.addColorStop(0.0, "#f9e6b2");
+          field.addColorStop(0.26, "#efd093");
+          field.addColorStop(0.58, "#d6ab5c");
+          field.addColorStop(0.86, "#a87830");
+          field.addColorStop(1.0, "#6b4512");
+          g.fillStyle = field;
+          g.beginPath();
+          g.arc(0, 0, R, 0, Math.PI * 2);
+          g.fill();
+
+          // the rim: a fillet of light, the step down into the field, the shadow that step casts
+          g.lineWidth = R * 0.034;
+          g.strokeStyle = HI;
+          g.beginPath(); g.arc(0, 0, R * 0.962, 0, Math.PI * 2); g.stroke();
+          g.lineWidth = R * 0.020;
+          g.strokeStyle = DEEP;
+          g.beginPath(); g.arc(0, 0, R * 0.932, 0, Math.PI * 2); g.stroke();
+          g.lineWidth = R * 0.006;
+          g.strokeStyle = "rgba(255,238,192,0.7)";
+          g.beginPath(); g.arc(0, 0, R * 0.905, 0, Math.PI * 2); g.stroke();
+
+          // every cut: the light fringe first, offset into the cut, then the dark metal over it
+          const struck = (draw, alpha) => {
+            g.save(); g.translate(R * 0.010, R * 0.012); g.globalAlpha = alpha * 0.55; draw(HI); g.restore();
+            g.save(); g.globalAlpha = alpha; draw(CUT); g.restore();
+          };
+
+          const branch = (color) => {
+            g.strokeStyle = color;
+            g.fillStyle = color;
+            g.lineWidth = R * 0.014;
+            g.beginPath();
+            g.moveTo(-R * 0.58, R * 0.62);
+            g.quadraticCurveTo(-R * 0.78, R * 0.04, -R * 0.52, -R * 0.38);
+            g.stroke();
+            const at = (u) => [
+              ((1 - u) * (1 - u) * -0.58 + 2 * u * (1 - u) * -0.78 + u * u * -0.52) * R,
+              ((1 - u) * (1 - u) * 0.62 + 2 * u * (1 - u) * 0.04 + u * u * -0.38) * R,
+            ];
+            for (let i = 0; i < 6; i++) {
+              const u = 0.12 + i * 0.145;
+              const p = at(u);
+              const q = at(Math.min(1, u + 0.04));
+              const ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+              g.save();
+              g.translate(p[0], p[1]);
+              g.rotate(ang - 0.60);
+              g.beginPath();
+              g.ellipse(R * 0.052, 0, R * 0.058, R * 0.026, 0, 0, Math.PI * 2);
+              g.fill();
+              g.restore();
+            }
+          };
+
+          const bust = (color) => {
+            // A silhouette, not a portrait: at eighty pixels the coin has to say "a head, left, over
+            // shoulders" and nothing more. Overlapping primitives, because a hand-built outline of
+            // twenty-six points closed itself across the face.
+            g.fillStyle = color;
+            const blob = (cx, cy, rx2, ry2, rot) => {
+              g.beginPath();
+              g.ellipse(cx * R, cy * R, rx2 * R, ry2 * R, rot, 0, Math.PI * 2);
+              g.fill();
+            };
+            blob(-0.10, -0.20, 0.215, 0.255, 0.1); // skull
+            blob(-0.15, 0.02, 0.145, 0.170, 0.0); // jaw and beard
+            g.beginPath(); // nose
+            g.moveTo(-0.285 * R, -0.135 * R);
+            g.lineTo(-0.360 * R, -0.030 * R);
+            g.lineTo(-0.268 * R, 0.010 * R);
+            g.closePath();
+            g.fill();
+            g.beginPath(); // shoulders, cut by the ring of letters
+            g.moveTo(-0.44 * R, 0.640 * R);
+            g.lineTo(-0.34 * R, 0.380 * R);
+            g.lineTo(-0.16 * R, 0.290 * R);
+            g.lineTo(0.10 * R, 0.320 * R);
+            g.lineTo(0.38 * R, 0.430 * R);
+            g.lineTo(0.48 * R, 0.640 * R);
+            g.closePath();
+            g.fill();
+            blob(-0.06, 0.245, 0.130, 0.070, 0.0); // neck
+          };
+
+          const hexes = (color) => {
+            g.strokeStyle = color;
+            g.fillStyle = color;
+            g.lineWidth = R * 0.013;
+            const hex = (x, y, r) => {
+              g.beginPath();
+              for (let i = 0; i < 6; i++) {
+                const a = Math.PI / 6 + (i * Math.PI) / 3;
+                const px = x + Math.cos(a) * r;
+                const py = y + Math.sin(a) * r;
+                if (i) g.lineTo(px, py); else g.moveTo(px, py);
+              }
+              g.closePath();
+              g.stroke();
+            };
+            const nodes = [[-0.30, -0.60], [-0.10, -0.63], [0.10, -0.63], [0.30, -0.60]];
+            for (const [x, y] of nodes) hex(x * R, y * R, R * 0.050);
+            for (let i = 1; i < nodes.length; i++) {
+              const a = nodes[i - 1], b = nodes[i];
+              g.beginPath();
+              g.moveTo(a[0] * R + R * 0.050, a[1] * R);
+              g.lineTo(b[0] * R - R * 0.050, b[1] * R);
+              g.stroke();
+            }
+          };
+
+          const flasks = (color) => {
+            g.strokeStyle = color;
+            g.lineWidth = R * 0.009;
+            for (let i = 0; i < 3; i++) {
+              const x = (0.315 + i * 0.075) * R;
+              const y = (0.30 + (i === 1 ? -0.03 : 0)) * R;
+              g.beginPath();
+              g.moveTo(x - R * 0.022, y - R * 0.075);
+              g.lineTo(x - R * 0.007, y - R * 0.075);
+              g.lineTo(x - R * 0.007, y - R * 0.028);
+              g.lineTo(x + R * 0.030, y + R * 0.052);
+              g.lineTo(x - R * 0.044, y + R * 0.052);
+              g.lineTo(x - R * 0.022, y - R * 0.028);
+              g.closePath();
+              g.stroke();
+            }
+          };
+
+          const letters = (color, txt, radius, a0, a1, size) => {
+            g.fillStyle = color;
+            g.font = '600 ' + size + 'px Georgia, "Times New Roman", serif';
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            for (let i = 0; i < txt.length; i++) {
+              const a = a0 + (a1 - a0) * (i / (txt.length - 1));
+              g.save();
+              g.rotate(a);
+              g.translate(0, radius);
+              g.fillText(txt[i], 0, 0);
+              g.restore();
+            }
+          };
+
+          struck(branch, 0.90);
+          struck(bust, 0.95);
+          struck(hexes, 0.80);
+          struck(flasks, 0.78);
+          struck((c) => letters(c, "NOBEL PRIZE IN CHEMISTRY", R * 0.800, 0.70, -0.70, R * 0.072), 0.90);
+
+          const map = new THREE.CanvasTexture(cv);
+          map.colorSpace = THREE.SRGBColorSpace;
+          map.anisotropy = 4;
+          return map;
+        })();
+        const medalEdgeMat = new THREE.MeshBasicMaterial({ color: "#6f4a14", transparent: true, opacity: 0 });
+        const medalCapMat = new THREE.MeshBasicMaterial({ map: medalFaceTex, transparent: true, opacity: 0 });
+        const medalBackMat = new THREE.MeshBasicMaterial({ color: "#5b3c10", transparent: true, opacity: 0 });
+        // A coin, not a card: two struck faces and the struck band between them, so the turn shows an
+        // edge. The faces are circles \u2014 their uv is the plain one, upright in the lens's own frame \u2014
+        // where a cylinder's cap maps the texture onto the far side of an axis and came out mirrored.
+        const medalFaceGeo = new THREE.CircleGeometry(1, 64);
+        const medalBandGeo = new THREE.CylinderGeometry(1, 1, 0.105, 64, 1, true);
+        medalBandGeo.rotateX(Math.PI / 2);
+        const medal = new THREE.Group();
+        const medalFaceMesh = new THREE.Mesh(medalFaceGeo, medalCapMat);
+        medalFaceMesh.position.z = 0.0525;
+        const medalBackMesh = new THREE.Mesh(medalFaceGeo, medalBackMat);
+        medalBackMesh.position.z = -0.0525;
+        medalBackMesh.rotation.y = Math.PI;
+        const medalBandMesh = new THREE.Mesh(medalBandGeo, medalEdgeMat);
+        medal.add(medalFaceMesh, medalBackMesh, medalBandMesh);
+        medal.visible = false;
+        medal.renderOrder = 1;
+        scene.add(camera);
+        camera.add(medal);
+        const MEDAL_R = 40; // its radius, px of the film: a coin, not a graphic
+        const MEDAL_AT = { x: 0.752, y: -0.725, z: 0.62 }; // bottom-right, in the lens's own ndc
 
         // The head's own wake in a hold (stage4/A63): a leg is not a translation, so the dot carries
         // a short comet of ember behind it \u2014 the world's, like the dash's wake, built once and posed
@@ -387,21 +585,46 @@
               const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
               const dist = camera.position.distanceTo(headWorld);
               const px = (2 * Math.tan((camera.fov * Math.PI) / 360) * dist) / FILM.height;
-              const back = rig.headHere(t - 8 / FILM.fps);
-              const here = rig.headHere(t);
-              const rise = (back.y - here.y) / px; // px a frame, up
-              const drift = here.sub(back).dot(right) / px; // px a frame, across
-              const drawn = smooth((rise - 12) / 40);
+              const back = rig.headHere(t - 6 / FILM.fps);
+              const drift = rig.headHere(t).sub(back).dot(right) / px; // px a frame, across
+              // Keyed to the leave's own clock, not to a speed estimate: the bulb stands, is thrown and
+              // drifts bare, and only once the climb is under it does the tail draw out behind it (C85).
+              const drawn = smooth((frame - 1094) / 6) * smooth((1114 - frame) / 8);
               thread.visible = drawn > 0.002;
               const lean = Math.max(-0.05, Math.min(0.05, -drift * 0.02));
               thread.position.copy(headWorld);
               thread.quaternion.copy(camera.quaternion);
               thread.rotateZ(lean);
-              thread.scale.set(HAIR_PX * px, HAIR_LONG * FILM.height * px * (0.22 + 0.78 * drawn), 1);
+              thread.scale.set(HAIR_PX * px, HAIR_LONG * FILM.height * px * (0.3 + 0.7 * drawn), 1);
               thread.material.opacity = drawn;
             } else {
               thread.visible = false;
             }
+          }
+          // s10's medal (stage4 · C86): struck, not lit. Small, in the picture's lower-right corner,
+          // its face turned a little off the lens so the edge exists, swinging a few degrees across the
+          // slot. It hangs in the lens's own frame — a corner is a place in the picture, not in the
+          // world — because unprojecting the camera while it was still settling into the stand put the
+          // coin half a frame high, twice.
+          if (standNode.id === "s10") {
+            const age = frame - 1004;
+            const fade = smooth(age / 14) * smooth((1108 - frame) / 12);
+            medal.visible = fade > 0.003;
+            const deep = MEDAL_AT.z;
+            const half = Math.tan((camera.fov * Math.PI) / 360) * deep;
+            medal.position.set(MEDAL_AT.x * half * camera.aspect, MEDAL_AT.y * half, 0);
+            medal.position.y += Math.sin(age * 0.017) * 0.0012;
+            medal.scale.setScalar((MEDAL_R * 2 * half) / FILM.height);
+            const swing = -0.42 + 0.22 * Math.sin(age * 0.011);
+            medal.quaternion.copy(camera.quaternion);
+            medal.rotateX(0.20);
+            medal.rotateY(swing);
+            medal.position.z = -deep;
+            medalEdgeMat.opacity = 0.88 * fade;
+            medalCapMat.opacity = 0.95 * fade;
+            medalBackMat.opacity = 0.88 * fade;
+          } else {
+            medal.visible = false;
           }
           // The hold's comet: sixteen dots at the head's own past instants, their light falling
           // with age and with speed, so the swoop is drawn behind the dot and not as a smear (A63).
