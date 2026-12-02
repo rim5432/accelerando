@@ -10,7 +10,7 @@ import { EMBER, RING as HOOP, inksOf, makeSprites } from "/film/systems/sprites.
 // push (reference · panel 367×480 px @480P, ×2.25 = 826×1080 @1080P); station size is that screen
 // extent divided by the push, so the plane floats clear of all four edges.
 const PANEL = { w: 797, h: 1045, radius: 20 };
-const BAR = { inset: 52, h: 88, bottom: 82, pad: 46, sendR: 30 };
+const BAR = { inset: 52, h: 88, bottom: 82, pad: 92, sendR: 30 };
 const BUBBLE = { top: 224, pad: 28, text: 38 };
 const REPLY = { top: 372, dot: 18, gap: 26, text: 34, line: 54 };
 // The panel's centre sits this many px above the head dock. Calibrated to the reference hold:
@@ -267,6 +267,46 @@ export function makePanel(THREE) {
     ctx.strokeStyle = rgba(PALETTE.wire, 0.35);
     ctx.stroke();
 
+    // The voice button: a socket at the field's left end, standing there before the head comes —
+    // a ring, three ticks and a mic. The seat reads as built for the dot that later takes it (A64).
+    const micX = barCanvasX + BAR.h / 2;
+    const micY = barCanvasY;
+    const micR = 29;
+    const land = clamp((since - 46) / 3) * clamp((LEAVE + 6 - since) / 6);
+    ctx.beginPath();
+    ctx.arc(micX, micY, micR, 0, 2 * Math.PI);
+    ctx.fillStyle = rgba(PALETTE.smoke, 0.16);
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = rgba(PALETTE.ember, 0.26 + 0.42 * land);
+    ctx.stroke();
+    for (let i = 0; i < 3; i++) {
+      const a = ((since * 0.55 + i * 120) * Math.PI) / 180;
+      ctx.beginPath();
+      ctx.arc(micX, micY, micR + 7, a, a + 0.28);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = rgba(PALETTE.wire, 0.16 + 0.2 * land);
+      ctx.stroke();
+    }
+    if (since >= 46 && since < 56) {
+      const u = (since - 46) / 10;
+      ctx.beginPath();
+      ctx.arc(micX, micY, micR + u * 40, 0, 2 * Math.PI);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = rgba(PALETTE.ember, 0.42 * (1 - u));
+      ctx.stroke();
+    }
+    ctx.strokeStyle = rgba(PALETTE.paper, 0.5 + 0.25 * land);
+    ctx.lineWidth = 2.5;
+    roundedRect(ctx, micX - 8, micY - 17, 16, 24, 8);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(micX, micY + 6);
+    ctx.lineTo(micX, micY + 12);
+    ctx.moveTo(micX - 10, micY + 15);
+    ctx.lineTo(micX + 10, micY + 15);
+    ctx.stroke();
+
     const sendX = barRight - BAR.h / 2 + PANEL.w / 2;
     ctx.beginPath();
     ctx.arc(sendX, barCanvasY, BAR.sendR, 0, 2 * Math.PI);
@@ -299,7 +339,7 @@ export function makePanel(THREE) {
       const text = QUESTION.slice(0, qGlyphs);
       let barTextSize = BUBBLE.text;
       ctx.font = `${barTextSize}px "Film Latin"`;
-      const barInner = barRight - barLeft - BAR.pad * 2;
+      const barInner = barRight - barLeft - BAR.pad - 58;
       while (ctx.measureText(text).width > barInner && barTextSize > 24) {
         barTextSize -= 2;
         ctx.font = `${barTextSize}px "Film Latin"`;
@@ -309,21 +349,16 @@ export function makePanel(THREE) {
       // The voice pass: three rings leave the insertion point and run out through the field while
       // the question is spoken, clipped to the bar so they read as the field's own breath (A62).
       if (voice > 0.02 && qGlyphs > 0) {
-        ctx.save();
-        ctx.beginPath();
-        roundedRect(ctx, barCanvasX, barCanvasY - BAR.h / 2, barRight - barLeft, BAR.h, 26);
-        ctx.clip();
         for (let k = 0; k < 3; k++) {
           const age = since - Q_START - k * 4;
           if (age < 0) continue;
           const u = (age % 14) / 14;
           ctx.beginPath();
-          ctx.arc(caretX, barCanvasY, 8 + u * 96, 0, 2 * Math.PI);
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = `hsla(${(since * 9 + k * 52) % 360}, 90%, 68%, ${0.38 * (1 - u) * voice})`;
+          ctx.arc(micX, micY, 8 + u * 118, 0, 2 * Math.PI);
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = `hsla(${(since * 9 + k * 52) % 360}, 90%, 68%, ${0.26 * (1 - u) * voice})`;
           ctx.stroke();
         }
-        ctx.restore();
       }
       let cursor = barCanvasX + BAR.pad;
       for (let i = 0; i < text.length; i++) {
@@ -333,7 +368,7 @@ export function makePanel(THREE) {
       }
       // The voice's own meter: nine thin bars over the insertion point, breathing with the pass (A62).
       if (voice > 0.02 && qGlyphs > 0) {
-        const baseY = barCanvasY - BAR.h / 2 - 30;
+        const baseY = barCanvasY - BAR.h / 2 - 26;
         for (let i = 0; i < 9; i++) {
           const d = i - 4;
           const amp =
@@ -341,7 +376,7 @@ export function makePanel(THREE) {
             (8 + 20 * (0.5 + 0.5 * Math.sin(since * 0.55 + i * 1.1))) *
             voice;
           ctx.fillStyle = `hsla(${(since * 12 + i * 24) % 360}, 92%, 72%, ${0.75 * voice})`;
-          ctx.fillRect(caretX + d * 10 - 2.5, baseY - amp, 5, amp * 2);
+          ctx.fillRect(micX + d * 9 - 2, baseY - amp, 4, amp * 2);
         }
       }
       if (qGlyphs > 0 && since < CARET_FROM) {
