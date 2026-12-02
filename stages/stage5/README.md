@@ -11,8 +11,7 @@ devices (`self-build.js`, `world-seed.js`, `one-world.js` with the island module
 `film/devices/` and are mounted in the trunk's `film/`; the stage branch committed them (`bfcbcce`)
 and the land carries them (`L90`). The node analyses and the stage's own records stand in
 [`reference/nodes/stage5/README.md`](../../reference/nodes/stage5/README.md); `design/space.md`,
-`design/camera.md`, `design/evidence.md`, `design/content.md` and `design/sequence-13-15.md` are
-redirects. Slot 12 is delivered and accepted (`L78`);
+`design/camera.md` and `design/evidence.md` are redirects. Slot 12 is delivered and accepted (`L78`);
 slot 16 is not built and the owner has spoken of it; the stage's range is open with the owner.
 
 ## Layers
