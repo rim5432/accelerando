@@ -5,22 +5,35 @@ where the open items are. The mount batch's audit ran (`L51`–`L58`); its bench
 reports, rehearsal mirrors and the reconciles — left with the period (`C45`), and the numbers it
 produced stay in the log.
 
+**Now (2026-12-02).** The middle run — slots 13–15 — was rebuilt by the lead session and sealed at
+the owner's word of 2026-12-02 ([`design/policy.md`](design/policy.md) · P4, `C72`): the three
+devices (`self-build.js`, `world-seed.js`, `one-world.js` with the island modules) stand in
+`film/devices/` and are mounted in the trunk's `film/`; the stage branch committed them (`bfcbcce`)
+and the land carries them (`L90`). Slot 12 is delivered and accepted (`L78`); slot 16 is not built and the owner
+has spoken of it; the stage's range is open with the owner.
+
 ## Layers
 
 | layer | where | state |
 |---|---|---|
 | probes | `probes/` | complete and committed; the design record for the eight devices |
-| slice | `slice-s12/` | one 144-frame vertical slice for s12; evidence, not the accepted shot |
+| slice | `snapshots/slice-s12/` | one 144-frame vertical slice for s12; evidence, not the accepted shot (`C47`) |
+| worktree | `films/wt1/` (branch `stage/5`) | the rebuilt middle run's code — `film/`, `STORYBOARD.md`, the probe copies — committed `bfcbcce`, landed on the trunk (`C46`, `C72`; `L90`) |
 
 No slot is accepted. The log's audit rows are the acceptance record, not a baseline and not a freeze.
 
 ## What exists now
 
 - The eight devices are in the film stack, each with a `camera.path` row and a device row in
-  `film/layers/world.html` (commits `fe0496c`, `9e940ab`, `abe2e50`).
+  `film/layers/world.html` (commits `fe0496c`, `9e940ab`, `abe2e50`); the worktree's `film/`
+  carries the rebuilt middle run — `world.html` mounts `makeSelfBuild`, `makeWorldSeed` and
+  `makeOneWorld` for s13–s15 — landed on the trunk (`L88`, `L90`).
 - Two continuous drafts tile the whole block with no seam at f1728 — 608 f / 20.266667 s /
   27,044,580 B (segA, s11–s14) and 704 f / 23.466667 s / 25,237,917 B (segB, s15–s18); both
   readings stand in the log (`L57`–`L58`).
+- The rebuilt middle run's clips stand on the shelf: `work/stage5/s13-15-mine/` — `s13-15-clip.mp4`
+  (480 f / 16.0000 s), `s14-15-clip.mp4` (320 f / 10.6667 s) and their side-by-side, hashes in
+  `L88`.
 - Every slot still carries an open row in the audit: s11 fan, s12 16 stations, s13 exposure, s14
   band silhouette, s15 detail scale, s16 island beat missing by design, s17 missing green disc,
   s18 terrain stand-in.
@@ -64,5 +77,6 @@ opinion.
 
 ## Order of work
 
-s11 → s12 → s13 → s14 → s15 → s16 → s17 → s18, one at a time. One scene is done only when its
-audit row reads clean; until then the record keeps saying it is open.
+s11 → s12 delivered; s13 → s14 → s15 built and sealed at P4, landed on the trunk (`L90`);
+s16 → s17 → s18 next, one at a time — the owner has spoken of s16. One scene is done only when its
+record reads clean; until then the record keeps saying it is open.

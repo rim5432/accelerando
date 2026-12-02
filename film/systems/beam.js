@@ -15,7 +15,6 @@ const LIFE = 3; // frames the band is drawn for: long enough to cross the frame 
 const SPEED = [0.78, 0.4, 1.35]; // world units: the front's radius is the first, plus the second times the age in frames to the third
 const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse three-quarters wide
 const TRAIL = 0.12; // s of the head's path the trail covers: the reference's hair is about this long at its whip (C52)
-const POST_TRAIL = 0.12; // s the short run keeps behind the parked head: it hugs the dock, it does not reach back across the board
 const SAMPLES = 40;
 const WAKE = 6; // frames the trail takes to cool once the head stops: the line dies with the motion, as the reference's does (C52)
 const BAND_REST = 4; // frames after the strike that the band about the line takes to fold into it (C52): the band is the motion, the line the light's wake
@@ -111,15 +110,28 @@ export function makeBeam(rig) {
   function trailAt(t) {
     const node = nodeAtFrame(frameOf(t));
     const since = changeAt(node, t).since; // frames since the arrival, negative through the dash
-    const fade = since < 0 ? 1 : Math.max(0, 1 - since / WAKE);
+    // A slot may name its own cooling (the clock's `trail`): the frames its wake takes to cool and
+    // the frames its motion's band folds into the line over, with the line's standing light passed
+    // through to the wake. The film's own are WAKE and BAND_REST; a slot that names none uses them.
+    const wake = node.trail?.wake ?? WAKE;
+    const band = node.trail?.band ?? BAND_REST;
+    const cover = node.trail?.cover ?? TRAIL;
+    const fade = since < 0 ? 1 : Math.max(0, 1 - since / wake);
     if (!fade) return null;
     const head = since < 0 ? t : t - since / FILM.fps; // the arrival, where the tail stops moving
-    const span = since < 0 ? TRAIL : POST_TRAIL;
     const points = Array.from({ length: SAMPLES + 1 }, (_, k) => {
-      const at = head - span * (1 - k / SAMPLES);
-      return rig.headAt(at);
+      const at = head - cover * (1 - k / SAMPLES);
+      return rig.curve.pointAt(journeyAt(at).s);
     });
-    return { points, fade, live: since < 0 ? 1 : Math.max(0, 1 - since / BAND_REST), since };
+    return {
+      points,
+      fade,
+      live: since < 0 ? 1 : Math.max(0, 1 - since / band),
+      since,
+      cool: wake,
+      hold: node.trail?.hold,
+      light: node.trail?.light,
+    };
   }
 
   // The comet's dust through a dash: a spark is born where the head is and stays there, as the

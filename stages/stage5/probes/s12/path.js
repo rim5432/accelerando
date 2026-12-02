@@ -1,10 +1,13 @@
 // Slot 12 · IMO 2025 — the Paper figure's closed-form camera path (T3.2, C23 stand-in).
 //
 // One frontal read at one distance, the grammar's Paper affordance (camera.md · Slot 12):
-//   A · punch through the shatter: the camera punches in to the station framing; the head
-//       returns to the first point. Heavy shutter on the punch; roll 0, no glide.
-//   B · hold with the very slow push: frontal, one reading distance; the dolly along the
-//       normal creeps zoom 1 → ×1.13. No track, no roll, no slide across the labels.
+//   A · punch through the shatter: the camera punches in to the station framing; the pen
+//       lands on the first point A and the drawing begins. Heavy shutter on the punch;
+//       roll 0.
+//   B · hold with the very slow push and one slow drift: frontal, one reading distance; the
+//       dolly along the normal creeps zoom 1 → ×1.13 while the aim tracks one way (+x) by
+//       0.14 of a world unit over the window. The drift is monotonic and never crosses
+//       the label band; it gives the star field its parallax (space against the plane).
 //   C · exit: the camera holds; the figure itself enlarges and flies off up-left (the
 //       device's own transform), not a fade.
 //
@@ -22,6 +25,12 @@ const T_A = 0.7758; // 0.7758 s: punch through the shatter
 const T_B = 4.1697; // 4.1697 s: hold and slow push; exit begins on the tail
 const DURATION = 144 / 30; // 4.8000 s
 
+// The aim at the window's first frame, and the one-way drift across the window. The hold's
+// still (t ≈ 2.9 s) reads the figure's centroid at 45.3 % x / 62.6 % y (space.md · Slot 12).
+const TARGET_X0 = -0.015;
+const TARGET_Y = 1.24;
+const DRIFT = 0.14;
+
 const clamp01 = (p) => Math.min(Math.max(p, 0), 1);
 const smooth = (p) => {
   const q = clamp01(p);
@@ -35,10 +44,13 @@ export function makePath(THREE) {
     { from: T_B, to: DURATION, beat: "C", name: "figure enlarges and flies off up-left" },
   ];
 
-  // Aim right and above the figure's centre so the station reads low-left in the frame,
-  // at the Slot 12 centroid (45.3 % x, 62.6 % y): the figure sits below and left of aim.
-  const target = new THREE.Vector3(0.12, 1.23, 0);
+  // Aim above the figure's centre so the station reads low in the frame, at the Slot 12
+  // centroid (45.3 % x, 62.6 % y); the x aim drifts one way across the window.
   const worldUp = new THREE.Vector3(0, 1, 0);
+
+  function targetAt(t) {
+    return new THREE.Vector3(TARGET_X0 + DRIFT * (t / DURATION), TARGET_Y, 0);
+  }
 
   function segmentAt(t) {
     let i = 0;
@@ -69,11 +81,13 @@ export function makePath(THREE) {
     const seg = segmentAt(tc);
     const zoom = zoomAt(tc, seg.beat);
     const d = DOLLY_AT_1 / zoom;
-    // Frontal on the normal: no azimuth lean, no elevation, the Paper read at eye level.
-    const position = target.clone().add(new THREE.Vector3(0, 0, d));
+    const aim = targetAt(tc);
+    // Frontal on the normal: no azimuth lean, no elevation, the Paper read at eye level,
+    // the one-way drift the only track.
+    const position = aim.clone().add(new THREE.Vector3(0, 0, d));
     return {
       position,
-      target: target.clone(),
+      target: aim,
       up: worldUp.clone(),
       zoom,
       rollDeg: 0,

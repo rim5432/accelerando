@@ -13,6 +13,8 @@ export const RISE = 240; // world units
 const TUBE_RADIUS = 1.5; // px of the film, at every depth: a 3 px line with a 2 px core inside it (frame.md · Materials)
 
 export const heightAt = (s) => (Math.exp(STEEPNESS * s) - 1) / (Math.exp(STEEPNESS) - 1);
+export const paramAtHeight = (y) =>
+  Math.log(1 + (y / RISE) * (Math.exp(STEEPNESS) - 1)) / STEEPNESS; // heightAt, read the other way
 export const paramOf = (node) => (node.at - CLOCK.base) / CLOCK.span;
 
 export function makeCurve(THREE) {

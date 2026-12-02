@@ -58,7 +58,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 | # | Clause | Decided |
 |---|---|---|
-| A1 | The act holds eight nodes in four batches: the two line devices, the wireframe body, the cloud and the voxel world, the two gates, and the particle finale. | C1 |
+| A1 | The act holds eight nodes in four batches: the two line devices, the self-building lineage, the world-seed and its island, the two gates, and the particle finale. | C1, C65, C66 |
 | A2 | The look inherits the film's constitution whole — the palette tokens and the one red, one light model per family, the material families, the one face and the HUD slots, the two hard colour gates, the shutter, the depth blur and the rare roll; nothing in this act re-litigates it. | C6, `frame.md` |
 | A3 | What the act adds is scale: the devices climb in generality, the windows hold their density, and the only made landscape of the history sits here. | C14, K4 |
 | A4 | The nodes before this act are machines, structures and a molecule you can place on a table; these eight are reasoning, a medal, a body, a design, a world and a proof under review, and the last node is the loudest picture in the film for the least certain claim. | C17 |
@@ -89,43 +89,43 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | A15 | The stance is a reader at a blackboard, not a solver inside the problem: a frontal hold at one reading distance, the slow push the plainest close attention, and one monotonic drift (+x, 0.14 world unit over the window) the only track; no roll, no second direction. | C11, C48 |
 | A16 | The line is the beauty; the score is the claim: the problem itself, the marks' names beyond A–P and the verdict on the solution stay withheld. | C11 |
 
-### Slot 13 · GR00T N1.7 · 2026.04
+### Slot 13 · Self-build · 2026.02 → 04
 
-**Object pages.** [`space.md`](space.md) · Slot 13; [`camera.md`](camera.md) · Slot 13.
+**Object pages.** [`space.md`](space.md) · Slot 13; [`camera.md`](camera.md) · Slot 13; [`sequence-13-15.md`](sequence-13-15.md) · Frame 13.
 
 | # | Clause | Decided |
 |---|---|---|
-| A17 | The body is one frame of parts: a `strand` frame, parts joining along it in steps; the body floats over `void`, and no second solid stands beside it. | C12 |
-| A18 | The faces are lit-solid: flat, one tone per plane, no gloss and no specular; the dense reference mesh's moiré is not rebuilt. | C12 |
-| A19 | The verb is build: each part lands and joins the frame, the parts are still until they join, the glide reads the body whole, and the leave is the parts becoming spheres — a shape change, not a fade — handing off to slot 14's cloud. | C12 |
-| A20 | The recursion is refused: no part builds the next part, no model label tags a solid, and the model's name sits in the HUD. | C12 |
-| A21 | The viewer stands beside the frame as a mechanic, not inside the machine; the head parks where the last part joins. | C12 |
+| A17 | The object is a self-building lineage, not a body and not a shell pair: one polyhedron family on a working position — the crown throws its lattice pieces and code tokens upward, the cloud knits into an upright bowl above, the leftovers fall back, the wall closes into the next denser self. Growth is subdividing and re-closing larger, and the small spheres under the large one are earlier selves, not companions. | C65 |
+| A18 | The line is the only material: thin bright edges and vertex dots; the smear is the device's own motion drawn as an exposure, its copies screened in linear light before the film's transfer — the window's light is the world's own. No fill, no lit faces, no moiré. | C65, C60 |
+| A19 | The verb is *build*: the weave, the emit, the knit, the pour, the seal, the yarn swell; two bell pulses step the column down-right and the older self leaves through the bottom edge. The hand-off is a shape change, not a fade. | C65 |
+| A20 | The recursion is refused as a claim: no part builds a named next part and no model name tags a solid — no model label ships (`facts.labels` exports anchors, the wording not the module's to choose), and the tokens in the spill are ours and generic. | C65 |
+| A21 | The frame is a working position, and the viewer stands beside it: the camera holds still after the crossing — the motion is the world's own — and the red head is out of the shot, not forced in. | C65 |
 
-### Slot 14 · Mythos 5 · 2026.06
+### Slot 14 · World-seed · 2026.05 → 06
 
 **Object pages.** [`space.md`](space.md) · Slot 14; [`camera.md`](camera.md) · Slot 14.
 
 | # | Clause | Decided |
 |---|---|---|
-| A22 | The field is a cloud of candidates: square `dust` sprites, additive, clamped so a thick cloud saturates to `dust` and never to white; it hangs over `void`, with no island and no world token. | C13 |
-| A23 | Candidates draw in from a wide shell and settle onto one site; a suspended cohort trails overhead so the cloud reads as a volume converging to one site, not a flat ring; a ring marks where it lands. | C13 |
-| A24 | The verb is precipitate: the cloud fills, drifts toward the site, and dives onto the committed site; the site's ground streams in below, handing slot 15 its world. | C13 |
-| A25 | The ring returns the film's ring motif as the mark of a resolved target; the molecule, the assay and the comparison to aided work stay withheld. | C13 |
-| A26 | The viewer is above the field, brought down to the target; the reference's dawn mauve and its island belong to slot 15 and the frame, not here. | C13 |
+| A22 | The object is the world-seed: the lineage's last two cycles — bowl closing into ball, pulse, bowl closing into the seed, pulse landing it, the core lighting — then the seed swelling, drawing in and imploding on its core to two bright dots stacked on the line. No companions, no candidate cloud, no drawn annulus. | C66 |
+| A23 | The halo is a band of wire, not a drawn mark: the shell's lattice folds onto a ring round the dot — the original's halo rebuilt in the film's own material. | C66 |
+| A24 | The verb is *hatch*: the implosion is the promise and the island's paving-in from its corner is the delivery — the ground born from nothing under the overlook, not a second terrain, and the same island slot 15's camera descends onto. | C66, C67 |
+| A25 | The prompt is staged as a bare caret: the reference's in-world string is its author's and is not reproduced; our wording is not chosen yet, and the caret is what stands while it is not. | C66 |
+| A26 | The viewer is placed before the world exists: the camera cranes to the overlook off the island's corner — the dot at the frame's lower left, the ground empty toward the upper right — and holds while the birth reads; the head returns as the beam's own head, one unit above its station, never pulled down onto the dot. | C66, C69 |
 
-### Slot 15 · One Prompt · 2026.06
+### Slot 15 · One sentence, one world · 2026.06
 
 **Object pages.** [`space.md`](space.md) · Slot 15; [`camera.md`](camera.md) · Slot 15.
 
 | # | Clause | Decided |
 |---|---|---|
-| A27 | The world is the act's only made landscape: block hills, block trees, a pond, and the four world tokens `leaf`, `loam`, `water`, `sky`, which appear here and nowhere else in the history; the sky token sits on the sky canvas behind the field. | C14 |
-| A28 | The terrain is an instanced field: cubes at one size, untextured, tone by the key's normal angle and the distance depth tone, never a texture; the strata shades stay inside the loam family — a shade, not a fifth token. | C14 |
-| A29 | The prompt is typed at the head over the island: one billboarded line in the world band, not the screen band; the caret stands for the beam's red head. | C14 |
-| A30 | The verb is generate: the world is present from the arrival and the camera discovers it; the fly-through is the closed-form path the head probe proves on the island it builds. | C14, C3 |
-| A31 | The voxel world is one system: the frame's opening, its island and its landing use it and build none; the film-owned module owns the lattice, the sky and the dawn. | C4, C26 |
-| A32 | The daylight reads on the brightest sky, and our HUD carries its own contrast; white is spent only at the gates, never before them. | C14, K5, K6 |
-| A33 | The demo status is in the copy; the image does not grade the world: the model behind the demo, the line count and whether the world holds up stay withheld. | C14 |
+| A27 | The world is the act's only made landscape: a floating island built once from a seed — plains round the start, woods of oak, birch and spruce, a river out of a pond, a snowy mountain, small caves — born column by column; its blocks, its water and its sky carry the act's palette. | C67 |
+| A28 | The birth is the show: blocks rise out of step with their neighbours, the far half quicker and from deeper, the white spreading light on the start block and newborn blocks only — generation seen in progress, not a finished continent uncovered. | C68 |
+| A29 | There is no in-world prompt in this slot: the card `One sentence, one world.` / `A single prompt builds a playable block world.` is HUD copy at 59.0, stage 1's, owed to the mount. | C67, C24 |
+| A30 | The verb is *generate*: the camera is the event — the descent onto the plain, the low glide toward the pond, the lift turning right, the beat of all sky with the sun's pass, the pull-back to the island whole, broadside from its start's side, the head above it and the trail hanging under it, shown at the lift. | C70, C69 |
+| A31 | The look is built in linear light: a tile atlas read in its own colour space, sun and sky ambient in the mesh's own frame, shadows baked per block, water its own translucent pass, a dark edge line at the faces — clear block gloss, no fog, no depth blur, no veil. | C71 |
+| A32 | The daylight reads on the brightest sky, and our HUD carries its own contrast; white is spent only at the gates, never before them — the island's end is its own light swelling toward the gate, not a white. | C71, K5, K6 |
+| A33 | The demo status is in the card; the image does not grade the world: the model behind the demo, the line count and whether the world holds up stay withheld. | C67 |
 
 ### Slot 16 · The white gate · 2026.06
 
@@ -170,7 +170,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | # | Clause | Decided |
 |---|---|---|
 | A51 | Each window's length is the date's density on the clock, not a faster or slower cut; the density bunching, not the cut, is what the curve shows. | C10, C11 |
-| A52 | The scale rises line to line, body, field and world: a tree, a figure, then a body in volume, a field, a made landscape; no device is less general than the one before. | C12, C13, C14, K4 |
+| A52 | The scale rises line to line, body, field and world: a tree, a figure, then the lineage in volume, the seed, the island; no device is less general than the one before. | C65, C66, C67, K4 |
 | A53 | The last three nodes hold equal windows: the world, the white and the black run the same length, and slot 18's window is the film's reserve for the last node. | C14, C15, C16, C17 |
 | A54 | The act's broadest frame sits before the erasure; after the world the two gates remove the picture. | C15, C16 |
 
@@ -362,229 +362,107 @@ shows the figure, the points and the head at the first point; a strip across the
 punch, the draw-on and the push; the copy is the node's own; the decode and arrival are on the
 grid; the still is set beside *The imagery* and *The camera language* at the gate (K12).
 
-## Slot 13 · GR00T N1.7 · 2026.04
+## Slot 13 · Self-build · 2026.02 → 04
 
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C12, K12.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C65; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C65, K12.
 
-**The content.** "GR00T N1.7" · "A 3B model turns video and words into motion." The source and its
-hours of egocentric video are the node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md)
-· C20; [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 13). The claim is a body that moves from
-video and words; it is not machines building machines. The reference's recursive claim was
-unverifiable in the window and is replaced, not kept.
+**The content.** 2026.02 → 03 → 04. `AI begins building itself` · `A new model helps debug its own training and deployment.` The reference's card is Chinese; ours is the English equivalent. The claim is a model participating in its own construction, not a model that builds another model. No model label ships; the dates tick inside the window.
 
-**The imagery.** Parts assemble into a body, in steps: a frame in `strand`, parts that join along
-it, no surface gloss. The body is a wireframe solid whose topology changes as parts land; the light
-is the lit-solid model, one key above-left, a third fill from the right, flat faces
-([`frame.md`](../../../frame.md) · *Light*, *Materials* 1). The ground is `void`. The set's geometry
-is [`space.md`](space.md) · Slot 13. The reference's model-name labels are not on our body; the
-model's name sits in the HUD. What is withheld: the parts' count, the motion the body will perform,
-any second solid beside it.
+**The imagery.** One polyhedron family on a working position: the current self's crown throws lattice pieces and code tokens (ours, generic) upward, the cloud condenses into an upright bowl above, the leftovers fall back, the wall closes into the next denser self; the finished self's strands swell to yarn, two bell pulses step the column down-right, and the older self leaves through the bottom edge. There is no snowman — the stacked balls are one polyhedron approximating a sphere whose shell opens and blooms; growth is subdividing and re-closing larger; the small spheres under the large one are earlier selves, not companions. The motion is drawn as the device's own exposure — four quarter-frame copies screened in linear light before the film's transfer — so the slide reads as the smear the original carries. Wire only: thin bright edges and vertex dots; no fill, no lit face, no moiré. The set is [`space.md`](space.md) · Slot 13.
 
-**The animation language.** The verb is *build*. The scene is a stack that sinks in steps: the fling
-out of Frame 12's figure; the date lands; the title decodes; the device arrives; the parts assemble
-in steps, each part landing and joining the frame; a glide right and back, the solids sliding with
-the frame; the assembly hands off to slot 14's cloud. The grammar is fling → assemble-in-steps →
-glide → hand-off. The assembly is the verb; the glide reads the body whole. The parts are still
-until they join; the camera carries the view.
+**The frame and the head.** The camera crosses onto the rig's stand (f1408–1424) and holds still — the motion is the world's own; the red head darts out the top edge (f1408–1420) and is carried out of the shot (`headAway`). No guide stroke, no label rows, no head in the frame.
 
-**The camera language.** A fling; then a hold while the stack sinks in steps; then a glide right
-and back, the solids and labels sliding with the frame. The phases are named and measured in
-[`camera.md`](camera.md) · Slot 13. The hold lets each step land; the glide is the read of the
-assembled body. The viewer is a mechanic beside the frame, not inside the machine. The reference's
-head is absent from the later part of the scene; ours keeps the head on the body's frame, parked
-where the last part joins.
+**The animation language.** The verb is *build*. The grammar is weave → emit → knit bowl → pour → seal → yarn swell → sink pulses → hand-out. The hand-off to slot 14 is the open bowl over the third ball with the entering tip below — the seed's core ignites there. The hand-off is a shape change, not a fade.
 
-**The sound.** The arrival carries the accent and the transient; the assembly steps are not sounded
-one by one. The reference sits in the breakdown: ticks gone, bass on every pulse
-([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) § 2, E); our bed is
-the placeholder open fifth, and no breakdown is written into it. The departure transient is on the
-last frame.
+**The camera language.** A crossing, then a still frame: the viewer is a mechanic beside the working position, not inside the machine. The phases are in [`camera.md`](camera.md) · Slot 13. No glide, no push: the working position is one station.
 
-**The expression.** The imagery makes the body a frame of parts, the animation makes the build the
-event, the camera holds a reader beside it, the sound keeps the room low. Together they carry the
-copy: a 3B model turns video and words into motion. The recursion is refused: no part builds the
-next part, no model labels tag a solid. What is withheld: the dataset's hours in the picture, the
-body's task, the comparison to any other model. The viewer must bring robotics; the picture shows
-assembly, the copy names the input and the output.
+**The sound.** The arrival carries the accent and the transient; the fragments and the opening have no one-to-one sounds. The reference sits in the breakdown: ticks gone, bass on every pulse ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) § 2, E); our bed is the placeholder open fifth. The departure transient is on the last frame.
+
+**The expression.** The imagery makes the sphere a thing that builds itself, the animation makes the building the event, the camera's stillness hands the window to the device, the sound keeps the room low. Together they carry the copy: a model helps debug its own training and deployment. The recursion is refused as a claim: no part builds a named next part, no model name tags a solid, and the tokens in the spill are ours and generic. What is withheld: the dataset, the task, the comparison to another model. The viewer must bring the idea of self-build; the picture shows a sphere building itself, the copy names the claim.
 
 **What we borrow, what we change.**
 
 | Element | Reference (node 13) | Ours (slot 13) | Where |
 |---|---|---|---|
-| Copy | "New models help debug their own training and deployment."; labels for two other models | "A 3B model turns video and words into motion."; no world labels | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 13; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C20 |
-| Device | wireframe solids build one another: icosahedron, particle bowl, sphere, tagged | parts assembling into one body, in steps; `strand` frame | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 13; [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 12 |
-| Camera | fling; hold while the stack sinks in steps; glide right then back | the same three phases; solids slide with the frame | [`camera.md`](camera.md) · Slot 13; [`evidence.md`](evidence.md) · row 13 |
-| Material | grey mesh, moiré, no surface | lit solid parts on a `strand` frame; flat faces, no moiré | [`frame.md`](../../../frame.md) · *Materials* 1; [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) § 5, *Do not build* |
-| Window | nodes.csv idx 13 | timing.js s13 | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 13; [`film/timing.js`](../../../film/timing.js) · s13 |
+| Copy | Chinese card `开始参与创造自己` / subtitle; two model-label rows | English equivalent `AI begins building itself` / `A new model helps debug its own training and deployment.`; no model label ships | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 13; [`choices.md`](choices.md) · C65 |
+| Device | wireframe solids building one another: icosahedron, bowl, sphere, tagged | the lineage: one polyhedron family, weave → knit bowl → pour → seal → hand-out | [`choices.md`](choices.md) · C65; [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 12 |
+| Camera | fling; hold while the shells change; glide right then back | a crossing onto the stand, then the frame holds still — the motion the world's own | [`camera.md`](camera.md) · Slot 13 |
+| Material | grey mesh, moiré, no surface | wire edges and vertex dots; the smear an exposure in linear light | [`frame.md`](../../../frame.md) · *Materials* 3; [`choices.md`](choices.md) · C60 |
+| Window | nodes.csv idx 13 (46.7–54.2) | timing.js s13 (46.933–52.267, 160 f) | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 13; [`film/timing.js`](../../../film/timing.js) · s13 |
 
-We borrow the wireframe build, the stepwise assembly and the glide across the solids. We change the
-claim from models building models to one model producing motion, drop the rival model labels, and
-refuse the moiré the dense reference mesh shows. The cost: one body without a task can read as an
-anatomy study; the parts can assemble too neatly and lose the stepwise read; the glide can slide past
-the frame before it is read.
+We borrow the self-build, the pulse-and-hand-out grammar and the still frame. We change the object from a body and from a shell pair to the lineage, drop the labels and the guide stroke, and give the smear to the device's own exposure. The cost: a wire sphere can read as a generic ball; the pulses can read as a drop if the hand-out is not sharp; the exposure can read as blur if the still frame does not hold.
 
-**The curve.** The window sits between the two windows before it and the equal-length windows that
-follow on the clock ([`film/timing.js`](../../../film/timing.js) · s12–s15;
-[`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). The date 2026.04 is
-four months before the act's 2026.06 run; the longer window is the density's. The body is the act's
-first lit-solid after two line devices, and the scale rises: a tree, a figure, then a body in volume
-([`constraints.md`](constraints.md) · K4).
+**The curve.** The window sits between s12 and the longer s14–s15 pair on the clock ([`film/timing.js`](../../../film/timing.js) · s12–s15; [`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). 2026.04 is two months before the 2026.06 run; the dates 02 → 03 → 04 tick inside the window. The scale rises from s12's paper figure to a volume, then to s14's world-seed.
 
-**The failure / the check.** The failure is a pile of grey parts with no body at the end; the
-assembly reads as a dissolve; the glide hides the frame. The check: a hold still shows the
-assembled body and the head on its frame; a strip across the window shows the fling, the steps and
-the glide; the copy is the node's own; the arrival is on the grid; the still is set beside *The
-imagery* and *The camera language* at the gate (K12).
+**The failure / the check.** The failure is a body again, or a shell pair again, or a red dot forced into the frame; the smear saturating in display space; the pulses reading as a drop. The check: a strip across the window shows the weave, the bowl, the seal and the two sink pulses; the head never enters the frame; the copy is the node's own; the still is set beside *The imagery* and *The camera language* at the gate (K12).
 
-## Slot 14 · Mythos 5 · 2026.06
+## Slot 14 · World-seed · 2026.05 → 06
 
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C13, K12.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C66, C69; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C66, C69, K12.
 
-**The content.** "Mythos 5" · "Unaided, candidates for 9 of 14 drug targets." The source is the
-node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C21;
-[`STORYBOARD.md`](../../../STORYBOARD.md) Frame 14). The claim is a design that condenses onto a
-target: nine of fourteen, unaided. The reference's sphere-into-island promised a world a model
-generates; nothing verifiable did, and the device is replaced by a cloud of candidates settling on
-one site.
+**The content.** No HUD title, no HUD subtitle. Dates 2026.05 → 2026.06; the change is at f1654 (55.13 s), not 54.2 s. In the world the prompt is a bare caret — the reference's in-world string is its author's and is not reproduced, and our wording is not chosen yet.
 
-**The imagery.** A cloud of candidates fills the field: square sprites in `dust`, additive, clamped
-so a thick cloud saturates to `dust` and never to white ([`frame.md`](../../../frame.md) · *Light*,
-*Materials* 3). The cloud condenses onto one site; a ring marks where it lands. The ground stays
-`void`; the reference's dawn mauve and its island are not here — the world's four tokens belong to
-slot 15 and the frame. The set's geometry is [`space.md`](space.md) · Slot 14. What is withheld:
-the targets' names, the candidates' count, the site's chemistry.
+**The imagery.** The lineage's last two cycles out of s13's bowl: bowl 3 closes into ball 4, pulse 3 steps the column, bowl 4 closes into the seed, pulse 4 lands it, the core lighting f1619; the seed swells alone, draws in, and implodes on its core to two bright dots stacked on the line; the shell's lattice folds onto a ring round the dot — a band of wire, the original's halo rebuilt in the film's own material (the drawn annulus refused: “太贴图了”). No companions, no candidate cloud, no shatter. The set is [`space.md`](space.md) · Slot 14.
 
-**The animation language.** The verb is *precipitate*. The scene is a cloud that settles: the body's
-parts give way to the cloud; the cloud fills the field; the date lands; the title decodes; the device
-arrives; a glide left with roll; the candidates drift toward the site; the dive onto the site; the
-ring where the cloud lands; the site's ground streams in below, handed to slot 15's world. The
-grammar is fill → glide/roll → dive → ring → hand-off. The cloud is the unresolved; the site is
-what resolves. The roll here is the glide roll, inside the band the grammar names; the two exception rolls
-are the dive at slot 5 and the fall at slot 17 ([`frame.md`](../../../frame.md) · *Motion look*,
-*Roll*).
+**The caret and the head.** The bare caret types mid-right (f1678–1726) and fades. The head returns from f1652 as the beam's own head, fed a point on the film's curve one unit above its station — the line stands through the island's centre with the head over it, out of the stand's frame, never pulled down onto the dot.
 
-**The camera language.** The cloud fills the field; a glide left with roll; then a dive onto the
-site. The phases are named and measured in [`camera.md`](camera.md) · Slot 14. The glide keeps the
-cloud broad; the dive commits to the one site. The viewer is above the field, brought down to the
-target. The reference's dive is onto the island; ours is onto the site, at a throw the build owes
-to its own line.
+**The animation language.** The verb is *hatch*. The grammar is the lineage's close → pulse → seed → swell → draw in → implode → wire ring → paving-in: the promise (two dots) and the delivery (the ground born from nothing under the overlook). The opening is a collapse onto the core, not a shatter; the island is born from its corner, not at the dot.
 
-**The sound.** The arrival carries the accent and the transient; the cloud's drift and the dive have
-no sound of their own. The reference's node opens the full section: the backbeat returns, sixteenths
-filled ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) § 2, F); our
-bed stays the placeholder, and the section's lift is not promised here. The departure transient is on
-the last frame.
+**The camera language.** The stand held to f1674; the crane up and back to the overlook off the island's corner — the dot at the frame's lower left, the ground empty toward the upper right; the hold while the paving reads; the leave from rest into the descent. The phases and the measured peaks are in [`camera.md`](camera.md) · Slot 14. The camera is in place before the ground exists — the owner's correction of 2026-12-01.
 
-**The expression.** The imagery makes the candidates a field of dust, the animation makes the
-condensation the event, the camera brings the field down to one target, the sound holds the room.
-Together they carry the copy: nine of fourteen targets, unaided. The ring marks where the cloud
-lands, the film's ring motif returned as the mark of a resolved target. What is withheld: the
-molecule, the assay, the comparison to aided work. The viewer must bring drug discovery; the picture
-shows a settling, the copy gives the score.
+**The sound.** The arrival carries the accent and the transient; the shell's opening and the island's growth have no one-to-one sounds. The reference's node opens the full section: backbeat returns, sixteenths filled ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) § 2, F); our bed stays the placeholder. The departure transient is on the last frame.
+
+**The expression.** The imagery makes the seed a promise, the implosion the asking, the paving-in the answer, the camera's overlook the witness. Together they carry the beat: the world arrives because the sentence was said — and the sentence itself is withheld, the caret standing for it. What is withheld: the model behind the world, the island's size, the wording of the prompt. The viewer must bring the idea of a generated world; the picture shows a seed collapsing into one.
 
 **What we borrow, what we change.**
 
 | Element | Reference (node 14) | Ours (slot 14) | Where |
 |---|---|---|---|
-| Copy | no title; prompt "做一个我的世界" typed beside the sphere | "Unaided, candidates for 9 of 14 drug targets."; no prompt in the world | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 14; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C21 |
-| Device | mesh sphere → ring → voxel island, strata first; dawn warms the sky | cloud of candidates condensing onto one site; a ring where it lands; `dust` particles on `void` | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 14; [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) E16 |
-| Camera | sphere fills frame; glide left roll; dive onto the island | cloud fills field; glide left roll; dive onto the site | [`camera.md`](camera.md) · Slot 14; [`evidence.md`](evidence.md) · row 14 |
-| Material | sphere shell, strata columns, green blocks | additive particle cloud, clamped to `dust`; no island, no world token | [`frame.md`](../../../frame.md) · *Materials* 2–3 |
-| Window | nodes.csv idx 14 | timing.js s14 | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 14; [`film/timing.js`](../../../film/timing.js) · s14 |
+| Copy | no HUD title; in-world prompt `做一个我的世界` | no HUD title; a bare caret; dates 05 → 06 | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 14; [`choices.md`](choices.md) · C66 |
+| Device | dense mesh sphere → shell opening → voxel island | the lineage's last two cycles → the seed's implosion → the wire ring → the island paving in from its corner | [`choices.md`](choices.md) · C66, C67 |
+| Camera | sphere fills frame; glide left with roll; dive onto the island | the stand held; the crane to the overlook off the corner; the hold while the ground paves; the leave into the descent | [`camera.md`](camera.md) · Slot 14 |
+| Material | fine grey mesh, bright core, dawn sky | wire edges and dots, emissive core, the sky quad's dawn stops | [`frame.md`](../../../frame.md) · *Materials* 3 |
+| Window | nodes.csv idx 14 (54.2–57.5) | timing.js s14 (52.267–57.600, 160 f; the extra time is the seed's formation) | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 14; [`film/timing.js`](../../../film/timing.js) · s14 |
 
-We borrow the condensation, the ring at the landing, the glide left with roll and the dive. We change
-the object from a world-seeding island to a cloud settling on a drug target, drop the typed prompt
-and the dawn, and keep the cloud in particles rather than blocks. The cost: a dust cloud can read as
-smoke or a nebula without the site; the dive can miss the ring if the site is small; the roll can
-tilt the field off its reading.
+We borrow the seed's mechanics frame by frame, the ring in the air and the dawn. We change the halo to wire, the destination from a slab to the island born from its corner, and the prompt to a caret. The cost: two dots can read as an ending if the paving-in does not start soon enough; the overlook can read as empty if the paving front is not legible; the caret can read as a defect if it never becomes a word (owed to the mount).
 
-**The curve.** The last three nodes of the act hold equal windows on the clock
-([`film/timing.js`](../../../film/timing.js) · s14–s17;
-[`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). 2026.06 sits with slot
-15 and the two gates; the density has flattened on the steep part, and the windows hold equal. The
-cloud is the act's particle family before the finale's larger cloud; the scale rises in material,
-not in length ([`constraints.md`](constraints.md) · K4).
+**The curve.** The window is 160 f; the reference is 3.3 s, ours 5.333 s, because s14 absorbs the 1.933 s s13 does not use. The extra time is the seed's formation, not new content. 2026.05 → 06 is the act's last date change before the 2026.06 run; the scale rises from s13's lineage to a world.
 
-**The failure / the check.** The failure is a generic dust cloud with a copy about drug targets; the
-site has no shape to land on; the ring floats free. The check: a hold still shows the cloud, the
-site and the landing ring; a strip across the window shows the glide, the roll and the dive; the
-copy is the node's own; the arrival is on the grid; the still is set beside *The imagery* and *The
-camera language* at the gate (K12).
+**The failure / the check.** The failure is a drawn halo, a slab as destination, a dot pulled toward the camera, a terrain that starts from the centre. The check: a strip across the window shows the lineage's close, the implosion, the wire ring and the paving-in from the corner; the head stays above the line; the date 06 reads at 55.13; the still is set beside *The imagery* and *The camera language* at the gate (K12).
 
-## Slot 15 · One Prompt · 2026.06
+## Slot 15 · One sentence, one world · 2026.06
 
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C14; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C14, K12.
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C67, C68, C71; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C67, C68, C71, K12.
 
-**The content.** "One Prompt" · "A builder's demo; a playable world in minutes." The source and the
-line count are the node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C22;
-[`STORYBOARD.md`](../../../STORYBOARD.md) Frame 15). In the world the typed prompt "Make me a
-Minecraft clone." The claim is a builder's demo on a released model; the copy says so, and does not
-call it a lab's.
+**The content.** 2026.06 · `One sentence, one world.` · `A single prompt builds a playable block world.` The reference card is Chinese; ours is the English equivalent. There is no in-world prompt in this slot; the card is the only copy here, and it is owed to the mount batch (stage 1's strings).
 
-**The imagery.** The voxel world: block hills, block trees, sandy cliffs, a pond — the four world
-tokens `leaf`, `loam`, `water`, `sky`, which appear here and nowhere else in the history
-([`frame.md`](../../../frame.md) · *Palette*). The terrain is instanced cubes at one size,
-untextured, tone by depth. The prompt sits at the head, typed in the one face; the world it made
-fills the fly-through. This is the film's only made landscape; the opening island in slot 0 is the
-given one. The set's geometry is [`space.md`](space.md) · Slot 15. What is withheld: the demo's
-scope, the minutes the copy names, any second biome.
+**The imagery.** The floating island from seed 1728: plains round the start, woods of oak, birch and spruce, a river out of a pond, a snowy mountain, small caves — born column by column, whole before the camera lifts. Drawn in linear light: the atlas read in its own colour space, sun and cool sky ambient in the mesh's own frame, shadows baked per block, a broad sun sheen and a grazing sky sheen, a dark edge line at the faces; water its own translucent pass with wave trains and a sky reflection; the birth's rings of light on the start block and newborn blocks only (“尽量用涟漪纹理这种”). The set is [`space.md`](space.md) · Slot 15.
 
-**The animation language.** The verb is *generate*. The scene is a world made and flown through:
-the prompt is typed at the head; the date lands; the title decodes; the world arrives; a low
-fly-through over the terrain; a crane up, a pull-back to bare sky; the disc is revealed; the world
-blows out into slot 16's gate. The grammar is type → fly-through → climb/pull-back → reveal disc →
-blow-out. The fly-through is the closed-form path the head probe proves on the island it builds
-([`plan.md`](plan.md) · T1.2; [`choices.md`](choices.md) · C2, C3). The world is present from the
-arrival; the camera discovers it.
+**The sky and the light.** The sky quad paints the day: a dark brown dawn, a dusk held over the paving, a clear blue by the landing, pale as the sun crosses, dark slate as the island recedes, near-black at the end; the sun disc's pass over the all-sky beat. The island takes no depth blur and no fog; the bloom is the island's own light swelling toward the gate — flood and aura, not a veil and not a white (K6).
 
-**The camera language.** The prompt typed at the head, then a low fly-through; then a crane up, a
-pull-back to bare sky; the disc revealed. The states are named and measured in
-[`camera.md`](camera.md) · Slot 15. The low glide grounds the viewer in the world; the climb takes
-it back to the disc. The reference's sun and its white sky are not our daylight: our HUD reads on
-the brightest sky, and white is spent only at the gates ([`constraints.md`](constraints.md) · K5,
-K6).
+**The animation language.** The verb is *generate*. The grammar is descent → glide → lift → sky beat → pull-back: the camera is the event, and the generation it shows is the island's own paving-in, read in progress. The reveal of the head and the hanging trail is the lift's (`C69`).
 
-**The sound.** The arrival carries the accent and the transient; the typed prompt's glyphs are free
-of the grid, as typewriting is elsewhere in the film. The reference's full section carries the
-daylight world ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) § 2, F);
-our bed is the placeholder, and the prompt's typing has no key event in the map. The departure
-transient leads into the white gate's step.
+**The camera language.** One generated curve across s14–s15 (`C70`): the descent onto the plain, the low glide toward the pond, the lift off the plain turning right, the beat of all sky, the pull-back to the island whole, broadside from its start's side. The states and the measured peaks are in [`camera.md`](camera.md) · Slot 15. The showing is the camera's own smooth motion — the owner's ask (“就全靠镜头的丝滑移动搞定展现”).
 
-**The expression.** The imagery gives the world its only colours, the animation gives generation a
-trajectory (type, fly, climb, reveal), the camera walks the viewer through it then above it, the
-sound keeps the bed under the daylight. Together they carry the copy: a builder's demo, a playable
-world in minutes. The demo status is in the copy; the image does not grade the world. What is
-withheld: the model behind the demo, the line count, whether the world holds up. The viewer must
-bring the game; the picture shows the made landscape, the copy names the demo.
+**The sound.** The arrival carries the accent and the transient; the card's decode is free of the grid. The reference's full section carries the daylight world ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) § 2, F); our bed is the placeholder. The departure transient leads into the white gate's step.
+
+**The expression.** The imagery gives the world its colours and its birth, the animation gives generation a witness, the camera walks the viewer through it then hands them the whole island from its start's side, the sound keeps the bed under the daylight. Together they carry the card: one sentence, one world; a single prompt builds a playable block world. The demo status is in the card; the image does not grade the world. What is withheld: the model behind the demo, the line count, whether the world holds up. The viewer must bring the game; the picture shows a world being born and then whole.
 
 **What we borrow, what we change.**
 
 | Element | Reference (node 15) | Ours (slot 15) | Where |
 |---|---|---|---|
-| Copy | "One prompt generates a playable block world." | "A builder's demo; a playable world in minutes." | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 15; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C22 |
-| World text | "Make me a Minecraft" typed with a red caret | "Make me a Minecraft clone." typed at the head | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 15; [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 12b |
-| Device | voxel terrain in daylight; low glide, climb, all sky, disc top-down | voxel world; prompt typed, low fly-through, crane up, pull-back to bare sky, disc | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 15; [`camera.md`](camera.md) · Slot 15 |
-| Light | sun glow; HUD washes out on white, no scrim | daylight on the instanced field; HUD reads on the brightest sky; no white before the gate | [`frame.md`](../../../frame.md) · *Light*; [`constraints.md`](constraints.md) · K5, K6; [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) § 5, *Readability note* |
-| Window | nodes.csv idx 15 | timing.js s15 | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 15; [`film/timing.js`](../../../film/timing.js) · s15 |
+| Copy | Chinese card `一句话，一个世界` / `一句提示词，生成一个能玩的方块世界` | English equivalent `One sentence, one world.` / `A single prompt builds a playable block world.` | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 15 |
+| World text | in-world prompt `做一个我的世界` at the opening (the reference's) | no in-world prompt anywhere in our film; s14's caret is a placeholder | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 14; [`choices.md`](choices.md) · C66 |
+| Device | voxel terrain in daylight; low glide, climb, all sky, disc top-down | the floating island born column by column; descent, glide, lift, sky beat, pull-back broadside | [`choices.md`](choices.md) · C67, C68, C70 |
+| Light | sun glow; HUD washes out on white, no scrim | daylight in linear light; the HUD reads on the brightest sky (the small line currently low — open); no white before the gate | [`frame.md`](../../../frame.md) · *Light*; [`choices.md`](choices.md) · C71 |
+| Window | nodes.csv idx 15 (57.5–63.3) | timing.js s15 (57.600–62.933, 160 f) | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 15; [`film/timing.js`](../../../film/timing.js) · s15 |
 
-We borrow the voxel world, the low fly-through, the climb to top-down and the disc. We change the
-claim from a lab's one-sentence world to a builder's demo on a released model, keep the world's
-daylight but refuse the reference's washed-out HUD and its white sky. The cost: the world can read
-as a generic voxel demo without the prompt's line; the climb can empty the frame before the disc
-arrives; the daylight can overwhelm the HUD if K5's contrast pass is not held.
+We borrow the made landscape, the ground-level read and the climb to a whole-world view. We change the island to one built from a seed and seen in birth, the look to linear light with water its own pass, and the reveal from a top-down disc to the broadside pull-back. The cost: the world can read as a generic voxel demo without the card; the pull-back can read as a departure if the trail and head are not read at the lift; the daylight can overwhelm the HUD if K5's contrast pass is not held (the small line is open).
 
-**The curve.** The window holds equal with the nodes around it on the clock
-([`film/timing.js`](../../../film/timing.js) · s14–s17;
-[`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). 2026.06 holds through
-this node and the two erasures; the density has flattened, and the equal windows hold the world, the
-white and the black at the same length. This is the act's broadest frame before the erasure; the
-scale peaks here, then the gates remove the picture.
+**The curve.** The window holds equal with the nodes around it on the clock ([`film/timing.js`](../../../film/timing.js) · s14–s17; [`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). 2026.06 holds through this node and the two erasures; the density has flattened, and the equal windows hold the world, the white and the black at the same length. This is the act's broadest frame before the erasure; the scale peaks here, then the gates remove the picture.
 
-**The failure / the check.** The failure is a bright terrain strip with no world to stand in; the
-prompt never reads; the climb loses the disc; the HUD fails on the sky. The check: a hold still
-shows the world, the prompt at the head and the HUD's three bands; a strip across the window shows
-the fly-through, the climb and the reveal; the copy is the node's own; the contrast pass is clean
-(K5); the still is set beside *The imagery* and *The camera language* at the gate (K12).
+**The failure / the check.** The failure is a finished continent uncovered, a fog over the blocks, a veil at the end, a dot pulled into the glide's frame. The check: a hold still shows the lit island and its water; a strip across the window shows the descent, the glide, the lift, the sky beat and the pull-back; the head and trail appear at the lift; the contrast pass read on the brightest sky (K5, the small line open); the still is set beside *The imagery* and *The camera language* at the gate (K12).
 
 ## Slot 16 · The white gate · 2026.06
 
@@ -809,9 +687,10 @@ beside *The imagery* and *The camera language* at the gate (K12).
   searching, the machine proving. The tree branches toward an answer that comes last; the
   figure closes one that stands already. The geometry is [`space.md`](space.md) · Slot 11,
   Slot 12.
-- **The world's two births.** Slots 14 and 15 keep the reference's pairing — matter, then a
-  sentence: the cloud condenses (matter), the prompt builds the world (the sentence). Our
-  slot 14 settles on a target rather than seeding a world. The sets are [`space.md`](space.md)
+- **The world's two births.** Slots 14 and 15 keep the reference's pairing — matter promised,
+  then matter delivered: the seed implodes to its dots (the promise), the island paves in from
+  its corner (the delivery); the sentence itself is withheld in both windows, s14's caret
+  standing for it. The sets are [`space.md`](space.md)
   · Slot 14, Slot 15.
 
 ## The limit
@@ -819,8 +698,8 @@ beside *The imagery* and *The camera language* at the gate (K12).
 Every node above is `status: outline` in [`STORYBOARD.md`](../../../STORYBOARD.md); no final frame
 of this act is rendered. The page reads what the design says the look is; whether the look lands is
 the person's question at the gate, not a design claim. The act's tasks are cut when the stage opens
-([`choices.md`](choices.md) · C5), and the stills and strips named in each *failure / the check* do
-not exist yet.
+([`choices.md`](choices.md) · C5), and the stills and strips named in each *failure / the check* are
+read on the work-tree clips where the window is built (slots 12–15) and do not exist yet for the rest.
 
 What this act's look still owes, with the row that owns each:
 

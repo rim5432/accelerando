@@ -5,6 +5,10 @@ message: "Our film is AI's acceleration told as a ledger of dated claims, ending
 arc: The island → the rewind → Our games → The field → The proof → the credit → the curve → the island again
 audience: people who argue about how fast AI is moving
 mode: collaborative
+head: >-
+  The red head is away only where a window's camera line says "the head is away": its first
+  beat darts it out by an edge, its travel is carried into the window, and the first later
+  window that does not say so brings it back to the frame.
 
 acts:
   - Our games · slots 2–5 · frames 112–496 · 12.800 s
@@ -254,7 +258,7 @@ not. The fold is the picture doing the work the copy does not describe.
 - claim: 2025.01 · "DeepSeek-R1" · "A long chain of reasoning before it answers."
 - device: search tree, one bright path
 - verb: search
-- camera: pull-back ×0.83 while the tree grows, then a punch and a glide right, then a hold
+- camera: pull-back ×0.83 while the tree grows, then a punch and a glide right, then a hold; the leave f1247–1261 head 1500 px: the head runs out of the frame's top before the clear
 - joins: arrives as the root is found, leaves as the tree's own lines collapse into vertical streaks
 - source: DeepSeek-R1, arXiv:2501.12948, 22 Jan 2025 · https://arxiv.org/abs/2501.12948
 
@@ -268,65 +272,70 @@ one line, and the tree is the picture of the line: a path taken, not a room expl
 - window: 1264–1408 (144 f, 4.800 s) · 42.133–46.933 s
 - mark: changed
 - claim: 2025.07 · "IMO 2025" · "IMO graders: 35 of 42 points, gold-medal level."
-- device: beam-drawn plane figure, points A–P as staging
+- device: beam-drawn plane figure, points A–P as staging; ribbon ink at two weights, the circumcircle of △ACD as a dashed ring, and the whole page ringing once it closes
 - verb: prove
-- camera: a punch as the tree shatters, then a hold with a very slow push of ×1.13, the head creeping from the first point
+- camera: a punch as the tree shatters, then a hold with a very slow push of ×1.05, the head creeping from the first point; the dash enter 1200 px: it takes the head back out of the sky; aim x 110, y 0
 - joins: arrives out of Frame 11's streaks, leaves as the figure enlarges and flies off up-left
 - source: Google DeepMind, 21 Jul 2025 · https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
 
 The reference reported the model's own claim. The graders' score is the number that survived being
 opened, so it is the number in the copy. The page carries no date; the HUD claims the month only.
 
-## Frame 13 — GR00T N1.7
+## Frame 13 — AI begins building itself
 
 - status: outline
-- scene: Parts assembling into a body, in steps, then a glide across it
+- scene: An icosahedron weaves in low and densifies; its crown emits line shards and small code tokens upward, the cloud knits into an open bowl above, and the bowl pours its tokens back down while it closes onto the ball as the next, denser self; the finished self's strands swell to yarn, and the whole column steps down-right in two bell pulses, the older self leaving by the bottom edge; at the seam the third bowl is open, pouring into the third ball, with an earlier-self tip entering below
 - window: 1408–1568 (160 f, 5.333 s) · 46.933–52.267 s
-- mark: replaced
-- claim: 2026.04 · "GR00T N1.7" · "A 3B model turns video and words into motion."
-- device: parts assembling into a body
+- mark: kept
+- claim: 2026.04 · "AI begins building itself" · "A new model helps debug its own training and deployment." · dates 2026.02@1423, 2026.03@1447, 2026.04@1502
+- device: one self-building icosphere lineage on a working position — weave, emit, knit bowl, pour, seal, yarn swell, two sink pulses, a crown bowl open through the seam; thin bright edges and vertex dots; no core, no head, no line
 - verb: build
-- camera: a fling; then a hold while the stack sinks in steps; then a glide right and back, the solids and labels sliding with the frame
-- joins: arrives out of Frame 12's fling, leaves as the frame's objects become spheres
-- source: NVIDIA, Hugging Face blog, 17 Apr 2026 · https://huggingface.co/blog/nvidia/gr00t-n1-7
+- camera: arrive f1408–1424, eased in and out; the head is away: leave f1408–1420 head x 190 px, head 1500 px, a dart out the top edge while the crossing runs, and it stays out through the window; the frame itself holds still after the crossing — the scene's motion is the world's own, the device's two sink pulses, not the camera's
+- joins: arrives out of Frame 12's fling, leaves with the exit sphere and its core standing for Frame 14's smash
+- source: reference\00_source\original.mp4 · 48.0–51.4s 卡片原文
 
-The reference's claim was machines building machines, which no page in the window could confirm.
-This node keeps the shape of that promise and states the thing that exists: a small model that
-turns video and words into motion, on 20,854 hours of it.
+The reference's claim was models building models: wireframe solids, bowls, rival model labels, a
+guide stroke with the head riding it. The person's correction of 2026-11-30 governs what ours
+shows: there is no snowman — one polyhedron approximating a sphere repeatedly splits open,
+spills its own lines and re-closes bigger; growing is subdividing and re-closing at a larger
+radius; the small spheres are earlier selves. The fine read of the same day (three rounds, not
+one) sets the mechanism: each self's crown emits its lines upward, the cloud knits into a bowl
+above, the bowl pours down and seals as the next self, the whole column stepping down-right in
+two bell pulses while the camera holds still — the measured frame never zooms, rolls or pans.
+The red head is not in the shot: its beat darts it out of the top edge and the window says the
+head is away. No model label ships (each self exports a label anchor for whoever names them);
+the tokens in the spill are ours and generic; the exit is the open bowl, the third ball and the
+entering tip — the core belongs to slot 14 and ignites there.
 
-## Frame 14 — Mythos 5
+## Frame 14 — World-seed
 
 - status: outline
-- scene: A cloud of candidates, condensing onto one site, the sky turning dusky
+- scene: A mesh sphere with a bright core hangs over void; three companion spheres and a guide line with a red head; the shell opens and the voxel world rises inside it
 - window: 1568–1728 (160 f, 5.333 s) · 52.267–57.600 s
 - mark: replaced
-- claim: 2026.06 · "Mythos 5" · "Unaided, candidates for 9 of 14 drug targets."
-- device: a cloud of candidates condensing onto one site, then a ring where it lands
-- verb: precipitate
-- camera: the cloud fills the frame; a glide left with roll at +10 °/s; then a dive onto the site
-- joins: arrives as the body's parts become spheres, leaves as the world's terrain streams in below
-- source: Anthropic, 9 Jun 2026 · https://www.anthropic.com/news/claude-fable-5-mythos-5
+- claim: 2026.06 · "" · "" · dates 2026.05@1568, 2026.06@1654
+- device: the world-seed mesh sphere, its shell opening onto the voxel world; three companions; a guide line
+- verb: hatch
+- camera: the head is away, carried from Frame 13; path x 0 z 0; pose f1568 stand; pose f1674 stand f1568; lift f1650–1656 head −1500 px head x −190 px; pose f1677 p -823.3,-578.6,2694.7 t 160.6,-1004.4,-739.3 r 0 u 0,1,0; pose f1680 p -767.9,-213.6,2920.2 t 179,-808.3,-499.1 r 0 u 0,1,0; pose f1683 p -687.5,310.3,3238.4 t 203.1,-525,-145.5 r 0 u 0,1,0; pose f1686 p -604.6,841,3552.1 t 216.6,-271.6,231.1 r 0 u 0,1,0; pose f1689 p -516.6,1380.8,3848.6 t 229.5,-12,616.6 r 0 u 0,1,0; pose f1692 p -420.2,1933.7,4116.4 t 254.3,289.5,988.6 r 0 u 0,1,0; pose f1695 p -325.2,2465.9,4360.3 t 291.2,625.7,1331.4 r 0 u 0,1,0; pose f1698 p -274.5,2746.4,4485.3 t 306,788.3,1523.9 r 0 u 0,1,0; pose f1701 p -269.8,2772.4,4496.8 t 863.4,-1148.8,-1331.1 r 0 u 0,1,0; pose f1704 p -269.8,2772.4,4496.8 t 863.4,-1148.8,-1331.1 r 0 u 0,1,0; pose f1707 p -269.8,2772.4,4496.8 t 863.4,-1148.8,-1331.1 r 0 u 0,1,0; pose f1710 p -269.8,2772.4,4496.8 t 863.4,-1148.8,-1331.1 r 0 u 0,1,0; pose f1713 p -269.8,2772.4,4496.8 t 863.4,-1148.8,-1331.1 r 0 u 0,1,0; pose f1716 p -269.8,2772.4,4496.8 t 863.4,-1148.8,-1331.1 r 0 u 0,1,0; pose f1719 p -269.8,2772.4,4496.8 t 863.4,-1148.8,-1331.1 r 0 u 0,1,0; pose f1722 p -267.8,2768,4486.2 t 306,790.8,1536.1 r 0 u 0,1,0; pose f1725 p -243.5,2710.9,4355.6 t 334.9,761.1,1388.3 r 0 u 0,1,0; pose f1728 p -179.9,2560.6,4022.7 t 406.2,657.3,1026.7 r 0 u 0,1,0; the frame keeps Frame 13's stand through the lineage's last two cycles and the seed's implosion (to f1674), then cranes up and back to an overlook off the island's corner (f1674–1700), rest to rest on one eased speed — the dot at the frame's lower left, the ground empty toward its upper right — and holds there, still, while the island paves itself in from nothing at the dot, column by column toward the upper right, each at its own time — the front a line across the island that reaches its middle by f1716 and its far rim by f1726 — every block lifting into place out of step with its neighbours, forty frames near and forty-four far, the far ones from deeper; it leaves the overlook from rest at f1720 and is mid-descent at the frame's end; the prompt is a bare caret
+- joins: arrives as the self-build's last shell; leaves as the world's terrain rises inside it, handing Frame 15 the world
+- source: reference/00_source/original.mp4 · 52.267–57.5 s; no model name in the capture
 
-The reference's sphere-into-island promised a model that generates a world, which nothing
-verifiable did. A design condensing out of a cloud of candidates is the same shape and is
-reported: nine of fourteen targets, unaided.
+The reference's object is a world-seed sphere: a mesh shell with a bright core, three companion spheres and a guide line whose red head sits at the top. Its shell opens and the world grows inside it; the date reads 2026.05 then 2026.06, the change measured at f1654 (55.13 s). The invented `Mythos 5` model, the candidate cloud, the landing ring and the "9 of 14 drug targets" claim are withdrawn (C53).
 
-## Frame 15 — One Prompt
+## Frame 15 — One sentence, one world
 
 - status: outline
-- scene: A prompt typed at the head, then a low fly-through of the world it made
+- scene: The world fills in from its start edge under the overlook; a glide over it; the island whole from the side on the film's curve, its trail hanging under it; the HUD card decodes at 59.0; no in-world prompt
 - window: 1728–1888 (160 f, 5.333 s) · 57.600–62.933 s
 - mark: changed
-- claim: 2026.06 · "One Prompt" · "A builder's demo; a playable world in minutes."
-- device: voxel world; in the world the typed prompt "Make me a Minecraft clone."
+- claim: 2026.06 · "One sentence, one world." · "A single prompt builds a playable block world."
+- device: voxel world; the HUD card at 59.0; no in-world prompt
 - verb: generate
-- camera: the prompt is typed at the head, then a low fly-through; then a crane up, a pull-back to bare sky, a roll, and a rush forward; the disc is revealed at ×0.67
+- camera: the head is away; path x 0 z 0; pose f1728 p -179.9,2560.6,4022.7 t 406.2,657.3,1026.7 r 0 u 0,1,0; pose f1731 p -82,2324.9,3536 t 513.9,484.5,502.7 r 0 u 0,1,0; pose f1734 p 31.7,2044.5,3032.7 t 639.1,279.9,-43 r 0 u 0,1,0; pose f1737 p 155.8,1746.6,2541.8 t 775.6,67,-578.5 r 0 u 0,1,0; pose f1740 p 282.9,1439.9,2057.4 t 915.4,-149.6,-1107.3 r 0 u 0,1,0; pose f1743 p 409.8,1124.3,1578.8 t 1054.4,-373.9,-1627.9 r 0 u 0,1,0; pose f1746 p 531.7,799.2,1110 t 1187.7,-610.4,-2134.2 r 0 u 0,1,0; pose f1749 p 634.1,483.7,690.4 t 1299.9,-845,-2585.7 r 0 u 0,1,0; pose f1752 p 690.5,178.3,383.1 t 1364.5,-1081.7,-2918.5 r 0 u 0,1,0; pose f1755 p 714.3,-78.5,184.7 t 1394,-1286.4,-3135 r 0 u 0,1,0; pose f1758 p 742.3,-239,25.4 t 1425.7,-1416.4,-3304.5 r 0 u 0,1,0; pose f1761 p 790.5,-320.1,-143.5 t 1474.8,-1491.6,-3475.3 r 0 u 0,1,0; pose f1764 p 849.2,-337.2,-306.9 t 1537.7,-1512.5,-3636.5 r 0 u 0,1,0; pose f1767 p 912.1,-322.6,-465 t 1609.2,-1505.5,-3790.1 r 0 u 0,1,0; pose f1770 p 974.9,-292.6,-613.9 t 1683.6,-1486.2,-3932.8 r 0 u 0,1,0; pose f1773 p 1035.5,-257.7,-753.5 t 1758.3,-1464.1,-4064.6 r 0 u 0,1,0; pose f1776 p 1092.9,-224.8,-884.3 t 1831.1,-1445.4,-4186.7 r 0 u 0,1,0; pose f1779 p 1146,-201,-1007.5 t 1900.2,-1436.2,-4301 r 0 u 0,1,0; pose f1782 p 1193.5,-186.5,-1123.1 t 1963.5,-1436.2,-4407.4 r 0 u 0,1,0; pose f1785 p 1237.5,-172.6,-1229.8 t 2021.8,-1435.7,-4505.7 r 0 u 0,1,0; pose f1788 p 1279.4,-153.9,-1326.7 t 2076.1,-1428.3,-4595.2 r 0 u 0,1,0; pose f1791 p 1320.8,-123.9,-1412.7 t 2126.6,-1407.1,-4675.6 r 0 u 0,1,0; pose f1794 p 1361.8,-74.6,-1482.5 t 2173.2,-1362.8,-4742 r 0 u 0,1,0; pose f1797 p 1396.9,-6.8,-1521.6 t 2206.5,-1295.9,-4781 r 0 u 0,1,0; pose f1800 p 1429.3,98.6,-1533.6 t 2197,-1190.5,-4803.3 r 0 u 0,1,0; pose f1803 p 1460.2,260.2,-1509.3 t 2140.1,-1029,-4798.3 r 0 u 0,1,0; pose f1806 p 1492.6,492.5,-1437.2 t 2044.1,-796.8,-4750.1 r 0 u 0,1,0; pose f1809 p 1537.2,798.5,-1315.4 t 1924.5,-490.6,-4651.5 r 0 u 0,1,0; pose f1812 p 1624.1,1170.1,-1162.7 t 1817.1,-119,-4515.7 r 0 u 0,1,0; pose f1815 p 1761.1,1584.2,-997.2 t 1735.8,301.3,-4358.2 r 0 u 0,1,0; pose f1818 p 1919.8,2007.1,-812.7 t 1658.3,742,-4170.2 r 0 u 0,1,0; pose f1821 p 2117.8,2446.5,-593 t 1608.3,1208.3,-3931.9 r 0 u 0,1,0; pose f1824 p 2397.7,2911.7,-300.6 t 1635.2,1706.7,-3603.4 r 0 u 0,1,0; pose f1827 p 2823.8,3340,105.9 t 1810.6,2172.2,-3142.6 r 0 u 0,1,0; pose f1830 p 3383.4,3714.1,617.7 t 2129,2585.7,-2559.4 r 0 u 0,1,0; pose f1833 p 3994.6,4125.6,1207.9 t 2515,3035.8,-1884.7 r 0 u 0,1,0; pose f1836 p 4611.8,4574.6,1859 t 2928.9,3520.2,-1140.6 r 0 u 0,1,0; pose f1839 p 5219.4,5023.2,2521.5 t 3360.4,3998.5,-383 r 0 u 0,1,0; pose f1842 p 5799.7,5455.3,3149.2 t 3795.9,4452.1,334.7 r 0 u 0,1,0; pose f1845 p 6334.8,5863.9,3737.8 t 4221.3,4871.6,1001 r 0 u 0,1,0; pose f1848 p 6821.9,6268.3,4301.1 t 4635.7,5276.7,1621.7 r 0 u 0,1,0; pose f1851 p 7274.3,6686.3,4857.7 t 5058.8,5667.5,2212.6 r 0 u 0,1,0; pose f1854 p 7688.3,7097.3,5389.6 t 5496.4,5951.7,2777.1 r 0 u 0,1,0; pose f1857 p 8059.2,7479.6,5879.7 t 5914.8,6137.2,3322.1 r 0 u 0,1,0; pose f1860 p 8388.2,7822.9,6322 t 6310.3,6251,3841.4 r 0 u 0,1,0; pose f1863 p 8682.9,8129.4,6722.1 t 6683.9,6330.5,4332.3 r 0 u 0,1,0; pose f1866 p 8953.4,8414,7097.1 t 7033.2,6421.9,4798 r 0 u 0,1,0; pose f1869 p 9215.1,8692.6,7465.8 t 7356.5,6567.2,5236.3 r 0 u 0,1,0; pose f1872 p 9463.5,8959,7818.9 t 7630.6,6784,5616.4 r 0 u 0,1,0; pose f1875 p 9691.2,9204.6,8144.7 t 7860.1,7029.5,5940.7 r 0 u 0,1,0; pose f1878 p 9894.3,9424.2,8436.6 t 8064.8,7249.1,6231 r 0 u 0,1,0; pose f1881 p 10072.4,9617.4,8693.5 t 8244.3,7442.3,6486.8 r 0 u 0,1,0; pose f1884 p 10228.9,9787.3,8919.6 t 8401.7,7612.3,6712.2 r 0 u 0,1,0; pose f1887 p 10370.4,9941.7,9125 t 8543.8,7766.6,6917 r 0 u 0,1,0; pose f1888 p 10416.1,9991.5,9191.2 t 8589.5,7816.5,6983.2 r 0 u 0,1,0; the frame takes Frame 14's descent mid-move (f1728–1760), comes onto the plain beside the corner and glides over it toward the pond while the far side's last columns come into place, each at its own time — the island whole by f1786 (f1760–1796), lifts off it, turning right, as the last crowns leave the frame's foot (f1796–1832), holds a beat of sky as the sun crosses while it draws back over the void (f1832–1846), the island's peak rising into the frame from f1832, then the pull-back to the island seen whole, broadside from its start's side (f1852–1888): the start corner with the curve, the head above it and the trail hanging under it at the left; the place runs under one eased speed a phase at a time and the view is a yaw and a pitch eased between their beats; no roll anywhere
 - joins: arrives on Frame 14's descent, leaves into the white gate with the disc blowing out
-- source: Anthropic, 9 Jun 2026 · the builder's write-up, 11 Jun 2026 · https://www.saify.me/blog/claude-fable-5-minecraft-clone-one-shot
+- source: reference/00_source/original.mp4 · 57.5–63.3 s
 
-The reference presented this world as a lab's result. It is a builder's demo on a released model,
-about 3,000 lines, and the copy says so. The film does not need it to be a lab's to be worth
-showing.
+The reference's card reads “一句话，一个世界” / “一句提示词，生成一个能玩的方块世界”. The image shows the world; the line is the reference's own card, not a lab's or a builder's claim. The in-world prompt is Frame 14's and is gone here; this frame carries only the HUD card at 59.0.
 
 ## Frame 16 — The white gate
 

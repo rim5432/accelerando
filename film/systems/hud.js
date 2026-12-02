@@ -44,10 +44,34 @@ function places(value, count) {
 // its window; or, at the standard change, rolled from the date before it where the two are one shape,
 // and where they are not — a year against a month — the old one leaving with the old copy and the new
 // one coming in after it, so no frame pairs a year with the title before it (stage4/C74).
+//
+// A slot may book a display date sequence (`dateSegments`: absolute frame → month), when the
+// reference's card swaps month inside one window. The active segment is the last one due by the
+// frame; the reel rolls from the segment before it where the two shapes match. One slot carries it.
+function segmentOf(node, frame) {
+  if (!node.dateSegments?.length) return null;
+  let cur = node.dateSegments[0];
+  let prev = null;
+  for (const seg of node.dateSegments) {
+    if (frame >= seg.f) {
+      prev = cur;
+      cur = seg;
+    } else break;
+  }
+  return { cur, prev };
+}
 function dateLines(node, before, frame, step) {
   if (!node.date) return [];
   const opacity = node.dateAt === null ? 1 : clamp((frame - node.dateAt + 1) / STEPS.showFor);
   const first = node.dateAt ?? node.f0;
+  const seg = segmentOf(node, frame);
+  if (seg) {
+    const from =
+      seg.prev && shapeOf(seg.prev.date) === shapeOf(seg.cur.date)
+        ? digitsOf(seg.prev.date)
+        : undefined;
+    return [{ key: "date", text: seg.cur.date, from, roll: 1, opacity }];
+  }
   if (node.dateTo && shapeOf(node.dateTo) === shapeOf(node.date))
     return [
       {

@@ -3,16 +3,25 @@
   Stage 5 probe · slot 12 (IMO 2025) · the beam-drawn plane figure (T3.1 / T3.2 / T3.3).
 
   One composition, 1080 × 1920, 30 fps, 144 frames (film f1264–1407, 4.800 s). Composition
-  time t maps to film frame 1264 + round(30t). The Paper figure — circles, a diameter,
-  chords, secants, points A–P as staging — stands on the void plane; the ink is `wire`,
-  one face for the point labels. The hold at f1347 (t = 2.767 s) is sized to the Slot 12
-  band: 74.4 % width × 70.3 % height, centroid 45.3 % ×, 62.6 % y (space.md · Slot 12).
+  time t maps to film frame 1264 + round(30t). The Paper figure is IMO 2025 P2's own
+  construction, solved and set on a vertical line of centres: Omega (centre M, lower) and
+  Gamma (centre N, upper) meet at A and B; the line MN cuts Omega at C and Gamma at D;
+  P is the circumcentre of ACD; the line AP meets Omega again at E and Gamma again at F;
+  H is the orthocentre of PMN. Every point is where its construction puts it, not drawn
+  by eye (space.md · Slot 12 · What stands).
+
+  The transition node is the drawing node: the head starts on A at the window's first
+  frame and the ink arrives in the construction's own order — Omega, Gamma, the axis CD,
+  AC, AD, the two bisectors that put P, the line AP with E and F, PM and PN, the altitude
+  that puts H — then the head returns to A and holds. The hold at f1347 (t = 2.767 s) is
+  sized to the Slot 12 band: the figure reads 75.8 % width × 63.5 % height, centroid
+  44.8 % ×, 62.6 % y (space.md · Slot 12).
 
   Camera seam: `path.js` · `makePath(THREE)` is the single writer of the camera transform.
-  Beat A punches through the shatter and the head returns to point A; beat B holds
-  frontally at one reading distance with the very slow push to ×1.13; beat C leaves as the
-  figure enlarges and flies off up-left — not a fade. No roll, no glide (camera.md ·
-  Slot 12 and its *The path curve* block).
+  Beat A punches through the shatter and the head lands on point A; beat B holds frontally
+  at one reading distance with the very slow push to ×1.13 and one monotonic drift (+x,
+  0.14 world unit over the window); beat C leaves as the figure enlarges and flies off
+  up-left — not a fade. No roll (camera.md · Slot 12 and its *The path curve* block).
 
   The head glow is this probe's own stand-in: the beam's real head waits for the mount
   (C24, T6.1). Every frame is drawn from its time alone through the hf-seek path; the

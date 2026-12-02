@@ -144,11 +144,17 @@ export function makeWake(THREE, rig, beam, camera) {
     if (!group.visible) return;
     ribbon.visible = Boolean(trail);
     if (trail) {
-      const { points, fade, live, since } = trail;
+      const { points, fade, live, since, cool, hold, light: lightOf } = trail;
+      // A slot may name its own cooling (the clock's `trail`): the frames its wake takes to cool,
+      // the frames its head-side rings hold past the tail, and the line's standing light. The film's
+      // own are WAKE, RING_HOLD and WAKE_LIGHT.
+      const coolFor = cool ?? WAKE;
+      const holdFor = hold ?? RING_HOLD;
+      const standFor = lightOf ?? WAKE_LIGHT;
       const last = points.length - 1;
       // The band is the motion and the line the wake (C107): while the dash lasts the band burns at
       // its own light, and once the head has struck only the line's faint light stands and cools.
-      const light = fade * (WAKE_LIGHT + (1 - WAKE_LIGHT) * live);
+      const light = fade * (standFor + (1 - standFor) * live);
       for (let k = 0; k <= last; k++) {
         at.copy(points[k]);
         ahead.copy(points[Math.min(k + 1, last)]);
@@ -175,11 +181,13 @@ export function makeWake(THREE, rig, beam, camera) {
           .copy(shades[0])
           .lerp(shades[1], Math.min(1, Math.max(0, (u - (1 - HEAD_CORE)) / HEAD_CORE)));
         // The tail lets go first: the head-side rings hold a short band past it, so the stretch
-        // loses its heat end to end rather than as one scalar dimming (sys-09). WAKE mirrors beam.js.
-        // The tail's own light runs to true 0 with the width: no floor keeps a stub lit at the end.
-        // Its shape is a light's, not a rule's: hot under the head and out into the road (C53).
-        const ringAge = Math.max(0, since + RING_HOLD * (1 - u));
-        const ringFade = Math.max(0, 1 - ringAge / WAKE);
+        // The ring is the head-side of the wake (C107): its beads stand past the tail and cool with it,
+        // a window long the line, and a quarter of it the ring — while the band is the motion, and at
+        // the hold the line alone (stage4/C46). The ring's light carries the line's own, so the wake's
+        // brightest moment is its shortest, at the strike, and every frame of the cool has its own.
+        // The hold and the cool scale the window's cooling (stage5 · s13).
+        const ringAge = Math.max(0, since + holdFor * (1 - u));
+        const ringFade = Math.max(0, 1 - ringAge / coolFor);
         const glow = light * ringFade * Math.min(1, 1.3 * Math.pow(u, 1.1));
         for (let side = 0; side < 2; side++) {
           const v = (k * 2 + side) * 3;

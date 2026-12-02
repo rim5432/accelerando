@@ -81,6 +81,42 @@ const SLIDE = { right: 160, up: 90 }; // px the head is carried, right and up, b
 // under the camera through the travel and the second change is a move and not a pause
 // (stage2/C68, C81). A slot's numbers are this module's, as its path is.
 const GLIDE = { s03: { right: 115, up: 172, after: 8, frames: 30, zoom: 0.5 } };
+// Slot 11's own beat path (stage5/design/camera.md · Slot 11; evidence.md · row 11): the tree
+// grows while the camera gives it room, then a punch, a glide right and the hold. Frames are
+// since the arrival pulse; the reference's phases (a 1.1 s pull-back that uncovers the root star,
+// a 0.3 s punch ×1.28, a 0.9 s glide ×0.77 + 93 px right) are fit into the 4.8 s window.
+// The reference's hold (038): head at 55 % of the frame's height and 40.5 % of its width, root star
+// at 97.7 %, crown at 26 %, the wire 90 % wide. Our 0.789 magnification gives a 13.47 u frame, and
+// the hold measured 40.6 % / 54.5 % for the head, 96.6 % for the root and 26 % for the crown, so the
+// head's aim is 80 px below centre and the end aim 105 px right of the stand.
+const S11 = {
+  open: 0.86, // the root star just under the frame's bottom edge when the pulse lands
+  pull: [0, 26], // 0.86 → 0.80: the draw-back that uncovers the root, 0.87 s
+  grow: [26, 44], // 0.80 while the constellation connects itself
+  punch: [44, 52], // 0.80 → 1.024 (×1.28)
+  settle: [52, 62], // 1.024
+  glide: [62, 81], // 1.024 → 0.789 (×0.77), aim 0 → 105 px
+  aim: 105, // px of the film right the stand aims at the hold
+  head: 80, // px below the frame's centre: 55 % of the height
+};
+// The slot's stand at an instant: the wide open, the pull-back, the punch, the glide, the hold.
+function s11Move(since) {
+  const z = (a, b) => ease(Math.min(Math.max((since - a) / (b - a), 0), 1));
+  let zoom;
+  if (since < S11.pull[1]) zoom = S11.open + (0.8 - S11.open) * z(S11.pull[0], S11.pull[1]);
+  else if (since < S11.punch[0]) zoom = 0.8;
+  else if (since < S11.punch[1]) zoom = 0.8 + (1.024 - 0.8) * z(S11.punch[0], S11.punch[1]);
+  else if (since < S11.glide[0]) zoom = 1.024;
+  else if (since < S11.glide[1]) zoom = 1.024 + (0.789 - 1.024) * z(S11.glide[0], S11.glide[1]);
+  else zoom = 0.789;
+  const x =
+    since < S11.glide[0]
+      ? 0
+      : since < S11.glide[1]
+        ? S11.aim * z(S11.glide[0], S11.glide[1])
+        : S11.aim;
+  return { kind: "hold", zoom, x, y: S11.head };
+}
 const ease = (p) => p * p * (3 - 2 * p);
 const within = (p) => ease(Math.min(Math.max(p, 0), 1));
 const out = (p) => 1 - (1 - p) ** 3; // a draw-back: quick out of the crash, settling
@@ -121,6 +157,16 @@ export function skyBox(depth) {
   };
 }
 
+// A device may lend the head its pen for the instant (slot 12's figure, C50): the layer that draws
+// the thing sets the point, and every layer that paints at the head reads it, so the ember rides
+// the strokes instead of waiting on its park. The path, the pose and the trail keep `headAt` — only
+// what is painted follows. Held on the module, not a rig: each layer builds its own rig, and the
+// painting layers must read the one pen.
+const PEN = { point: null };
+export function setPen(point) {
+  PEN.point = point ? point.clone() : null;
+}
+
 export function makeCameraSystem(THREE) {
   const curve = makeCurve(THREE);
   const lens = new THREE.PerspectiveCamera(LENS.fov, FILM.width / FILM.height, LENS.near, LENS.far);
@@ -136,6 +182,7 @@ export function makeCameraSystem(THREE) {
     }
     return head;
   };
+  const headHere = (t) => (PEN.point ? PEN.point.clone() : headAt(t));
   // The head's own slide, px of the film a frame: what the shutter takes when the camera stands still.
   const headSlideAt = (t) => {
     const a = travelAt(t);
@@ -228,7 +275,7 @@ export function makeCameraSystem(THREE) {
         up: b.up ?? BEAT_UP[b.name] ?? 0,
         drop: b.drop ?? prev.drop,
         boom: b.boom ?? prev.boom,
-        aimX: b.aimX ?? 0,
+        aimX: b.aimX ?? prev.aimX,
         aimY: b.aimY ?? 0,
         rollDeg: b.roll ?? prev.rollDeg,
         elevDeg: b.elev ?? prev.elevDeg,
@@ -263,20 +310,46 @@ export function makeCameraSystem(THREE) {
   // The head's travel in a hold, px of the film at the stand (stage4/C39): the reference's Transformer
   // glides its head along its row of nodes, and its GPT-3 carries its head up with the column while the
   // star dots stand still. The camera keeps its stand — it is the head that leaves its park — and the
-  // next dash still leaves from the park.
+  // next dash still leaves from the park. A window whose row says the head is away (stage5 · s13)
+  // opens with the head where the window before left it — its travel carried, not reset — and holds
+  // it there until one of its own beats carries it. The window that closes an away run — the first
+  // later one without the token, the table's `headBack` — takes the head back as a move: the carried
+  // travel is spent across its dash, at rest on the run's last frame and parked by the pulse.
+  function carriedAt(node) {
+    const before = nodeAtFrame(node.f0 - 1);
+    if (!before) return { x: 0, y: 0 };
+    const beat = beatPose(before, before.f1 - 1);
+    const own = { x: beat?.headX ?? 0, y: beat?.headY ?? 0 };
+    if (!before.camera?.headAway) return own;
+    const carried = carriedAt(before);
+    return { x: carried.x + own.x, y: carried.y + own.y };
+  }
   function travelAt(t) {
     const journey = journeyAt(t);
-    const beat = beatPose(journey.node, t * FILM.fps);
-    const zoom = framing(journey.node).zoom;
-    return { x: (beat?.headX ?? 0) / zoom, y: (beat?.headY ?? 0) / zoom };
+    const node = journey.node;
+    const beat = beatPose(node, t * FILM.fps);
+    const zoom = framing(node).zoom;
+    let x = beat?.headX ?? 0;
+    let y = beat?.headY ?? 0;
+    if (node.camera?.headAway) {
+      const carried = carriedAt(node);
+      x += carried.x;
+      y += carried.y;
+    } else if (nodeAtFrame(node.f0 - 1)?.camera?.headAway) {
+      const carried = carriedAt(node);
+      const spend = 1 - journey.progress;
+      x += carried.x * spend;
+      y += carried.y * spend;
+    }
+    return { x: x / zoom, y: y / zoom };
   }
 
   // What the camera does at an instant: the move's kind, its magnification, and where it looks — so
   // far from the head, in pixels of the picture at a station's depth, right and up.
-  function moveAt(t, journey = journeyAt(t)) {
+  function moveAt(t, journey = journeyAt(t), bare = false, noNext = false) {
     const node = journey.node;
     const cam = node.camera ?? {};
-    const own = pathAt(t, journey);
+    const own = pathAt(t, journey, bare, noNext);
     if (own) {
       const pose = pathPose(own.node, own.path, t * FILM.fps);
       return { kind: "path", zoom: DISTANCE / pose.position.distanceTo(pose.target), x: 0, y: 0 };
@@ -298,15 +371,20 @@ export function makeCameraSystem(THREE) {
         elevDeg: framing(node).elev,
       };
     }
+    // Slot 11's own path takes the stand from the arrival pulse, over the standard hold, and it takes
+    // it before any beat: the window's only beat is the head's own leave (C53), and a beat that pinned
+    // the framing there would throw the stand back to the wide under the leaving head.
+    if (node.id === "s11" && since >= 0) return s11Move(since);
     // An explicit beat that covers the arrive window pins its own framing; it overrides the dash
-    // law so the camera does not ride wide against the device's own contraction.
+    // law so the camera does not ride wide against the device's own contraction. A beat's `aim x`
+    // is its endpoint offset across the stand's aim, `aim` its offset up it — both px of the film.
     const bpEarly = beatPose(node, node.change.arrive + Math.round(since));
     if (bpEarly) {
       const stand0 = framing(node);
       return {
         kind: bpEarly.name,
         zoom: bpEarly.zoom ?? stand0.zoom,
-        x: stand0.x + bpEarly.aimX,
+        x: stand0.x + (bpEarly.x ?? 0) + (bpEarly.aimX ?? 0),
         y: stand0.y + (bpEarly.aimY ?? 0),
         up: bpEarly.up,
         drop: bpEarly.drop,
@@ -316,6 +394,10 @@ export function makeCameraSystem(THREE) {
         shake: bpEarly.shake,
       };
     }
+    // The entrance (stage5/C53): a slot whose head left the window before's top edge is picked up out
+    // of the sky — the aim starts `enter` px below the head at the dash's first frame and comes back
+    // onto it over the whole dash, so the head falls down the frame onto the device it lands on.
+    const enter = cam.enter ?? 0;
     if (since < 0) {
       // A dash leaves exactly where the window before came to rest. The aim goes to LEAD left of the
       // head and stays there while the camera is up to speed; from SWEEP_FROM it crosses to SWEEP
@@ -324,7 +406,7 @@ export function makeCameraSystem(THREE) {
       // is even, so the head does not hang at the turn. Through the lead the head rides LOW, and rises
       // to its station as the camera swings.
       const before = nodeAtFrame(node.f0 - 1);
-      const from = moveAt(node.f0 / FILM.fps - 1e-6, { node: before });
+      const from = moveAt(node.f0 / FILM.fps - 1e-6, { node: before }, false, true);
       const wide = Math.max(
         WIDE_LEAST,
         Math.min(
@@ -354,11 +436,18 @@ export function makeCameraSystem(THREE) {
             ? from.zoom * (wide / from.zoom) ** within((p - PULL_FROM) / (DIVE_FROM - PULL_FROM))
             : wide * (Z_CRASH / wide) ** (dive * dive),
         x: (from.x + (-lead - from.x) * within(p / LEAD_FOR)) * (1 - past) + SWEEP * past,
-        y: from.y + (LOW - from.y) * within(p / 0.3) + (CRASH_AIM - LOW) * within((p - 0.5) / 0.5),
+        y:
+          from.y +
+          (LOW - from.y) * within(p / 0.3) +
+          (CRASH_AIM - LOW) * within((p - 0.5) / 0.5) -
+          enter * (1 - within(p)),
         elevDeg: named
           ? fromElev +
             (framing(node).elev - fromElev) * within((p - PULL_FROM) / (DIVE_FROM - PULL_FROM))
           : STATION_ELEV_DEG,
+        // A roll the window before ended with decays over the dash: the picture arrives at the
+        // crash upright, from wherever the last hold left it (stage5 · s13 → s14).
+        rollDeg: (from.rollDeg ?? 0) * (1 - within(p)),
       };
     }
     return holdAt(node, t);
@@ -451,7 +540,9 @@ export function makeCameraSystem(THREE) {
     // the frame on the window before it, still on that window's travel. Without the guard this line throws
     // on a change-less node and takes the whole world layer down with it (stage5 · mount).
     const dock = node.change ? node.change.arrive : node.f0 + CHANGE.arrive;
-    const origin = headAt((dock + 1) / FILM.fps);
+    // The frame is anchored to the parked station, not to the travelling head: a head a window's
+    // own beat carries at the dock must not move the device with it (stage5 · s13).
+    const origin = stationAt((dock + 1) / FILM.fps);
     return {
       origin,
       basis: new THREE.Matrix4().makeBasis(...WORLD_AXES.map((v) => new THREE.Vector3(...v))),
@@ -466,15 +557,41 @@ export function makeCameraSystem(THREE) {
   // it from rest, and no boundary of a beat stops the camera. The path runs from its first key to its
   // last; outside them the rig's own law stands. A path may open in the window before its node's
   // (stage4/C68): slot 9's entry follows the window's vapour out of slot 8's hold, a still by then,
-  // so where the window's own node has no path the next node's is read.
-  function pathAt(t, journey) {
+  // so where the window's own node has no path the next node's is read. A key may itself stand on that
+  // law — `stand: true`, the pose the window would hold at the key's frame with no path, or
+  // `stand: <frame>`, the one at a frame it names — so a path opens on what it meets (stage5 · s14).
+  function pathAt(t, journey, bare = false, noNext = false) {
+    if (bare) return null;
     const at = t * FILM.fps;
-    for (const node of [journey.node, NODES[journey.node.slot + 1]]) {
+    for (const node of noNext ? [journey.node] : [journey.node, NODES[journey.node.slot + 1]]) {
       const path = node?.camera?.path;
       if (!path?.poses?.length) continue;
       if (at >= path.poses[0].f - 0.5 && at <= path.poses.at(-1).f + 0.5) return { node, path };
     }
     return null;
+  }
+
+  // The rig's own pose at a frame, written in a path's frame: what a `stand` key takes. The law's up goes with it:
+  // the law's camera stands level, where a path's own up is squared to its view.
+  const stood = new Map();
+  function lawIn(node, path, key) {
+    const f = typeof key.stand === "number" ? key.stand : key.f;
+    const id = `${node.id} ${f}`;
+    if (!stood.has(id)) {
+      const pose = poseAt(f / FILM.fps + 1e-6, true);
+      const { origin, basis } = deviceFrame(node);
+      const inverse = basis.clone().transpose();
+      const local = (p) =>
+        p.clone().sub(origin).applyMatrix4(inverse).divideScalar(PIXEL).toArray();
+      const p = local(pose.position);
+      stood.set(id, {
+        p: [p[0] - path.x, p[1], p[2] - path.z],
+        t: local(pose.target),
+        u: pose.up.clone().applyMatrix4(inverse).toArray(),
+        r: 0,
+      });
+    }
+    return stood.get(id);
   }
 
   function keyed(values, frames, at) {
@@ -523,7 +640,10 @@ export function makeCameraSystem(THREE) {
   }
 
   function pathPose(node, path, at) {
-    const keys = holdExpandedKeys(node, path.poses);
+    const keys = holdExpandedKeys(
+      node,
+      path.poses.map((k) => (k.stand ? { ...k, ...lawIn(node, path, k) } : k)),
+    );
     const frames = keys.map((k) => k.f);
     const p = keyed(
       keys.map((k) => k.p),
@@ -540,6 +660,14 @@ export function makeCameraSystem(THREE) {
       frames,
       at,
     );
+    // A path whose every key names its up (`u`, in the device's frame) keeps it as written.
+    const ups = keys.every((k) => k.u)
+      ? keyed(
+          keys.map((k) => k.u),
+          frames,
+          at,
+        )
+      : null;
     const { origin, basis } = deviceFrame(node);
     const e = basis.elements;
     const place = (v) =>
@@ -551,13 +679,16 @@ export function makeCameraSystem(THREE) {
     const position = place(p);
     const target = place(aim.length === 3 ? aim : [aim[0], 0, aim[1]]);
     const forward = target.clone().sub(position).normalize();
-    // The picture's up is the world's up made square to the view — or the far side of the board, seen
-    // straight down — turned about the view by the roll.
+    // The picture's up is the path's own where its keys carry one — a stand key carries the law's, a level
+    // camera — or else the world's up made square to the view — or the far side of the board, seen straight
+    // down — turned about the view by the roll.
     const natural = new THREE.Vector3(0, 1, 0).addScaledVector(forward, -forward.y);
     if (natural.lengthSq() < 1e-10) natural.set(0, 0, -1).addScaledVector(forward, forward.z);
     return {
       position,
-      up: natural.normalize().applyAxisAngle(forward, (roll * Math.PI) / 180),
+      up: ups
+        ? new THREE.Vector3(...ups).normalize()
+        : natural.normalize().applyAxisAngle(forward, (roll * Math.PI) / 180),
       target,
     };
   }
@@ -571,7 +702,7 @@ export function makeCameraSystem(THREE) {
   function crossing(node, t) {
     const { f0, f1, ease = "out" } = node.camera.arrive;
     const park = node.change.arrive / FILM.fps;
-    const to = poseAt(park);
+    const to = poseAt(park, true);
     const p = (t * FILM.fps - f0) / (f1 - f0);
     if (p >= 1) return to;
     // An instant the frame before owns: frameOf rounds an instant up to its frame.
@@ -579,7 +710,9 @@ export function makeCameraSystem(THREE) {
     const from = poseAt(before);
     const q = p <= 0 ? 0 : CROSS_EASE[ease](p);
     const mix = (a, b) => a.clone().lerp(b, q);
-    const follow = headAt(t).sub(headAt(before).lerp(headAt(park), q));
+    // The aim follows the head's station, not its travel: a crossing is the camera's own ride, and
+    // a head a beat carries through it must not throw the look (stage5 · s13).
+    const follow = stationAt(t).sub(stationAt(before).lerp(stationAt(park), q));
     return {
       position: mix(from.position, to.position),
       up: mix(from.up, to.up).normalize(),
@@ -605,26 +738,27 @@ export function makeCameraSystem(THREE) {
   // instant up to its frame — and the same through the node's dash.
   const rests = new Map();
   const restBefore = (node) => {
-    if (!rests.has(node)) rests.set(node, poseAt((node.f0 - 0.002) / FILM.fps));
+    if (!rests.has(node)) rests.set(node, poseAt((node.f0 - 0.002) / FILM.fps, false, true));
     return rests.get(node);
   };
 
   // A pose: where the camera stands, which way is up, and what it looks at — a function of the instant.
-  function poseAt(t) {
+  // `bare` leaves the node's path out: the law alone, as a `stand` key reads it.
+  function poseAt(t, bare = false, noNext = false) {
     const journey = journeyAt(t);
     const node = journey.node;
-    const own = pathAt(t, journey);
+    const own = pathAt(t, journey, bare, noNext);
     if (own) return pathPose(own.node, own.path, t * FILM.fps);
     if (node.change && node.camera?.arrive && changeAt(node, t).since < 0) return crossing(node, t);
-    const law = standPose(t, journey);
-    if (!node.change || moveAt(t, journey).kind !== "dash") return law;
+    const law = standPose(t, journey, bare, noNext);
+    if (!node.change || moveAt(t, journey, bare, noNext).kind !== "dash") return law;
     // A dash leaves exactly where the window before came to rest (stage4/C73). Its law carries that
     // window's zoom and aim; what it does not carry — a stand's elevation, its roll, a tremor not yet
     // dead — is the offset between the rest and the law's own first pose, paid out over the draw-back.
     const left = 1 - within((journey.progress - PULL_FROM) / (DIVE_FROM - PULL_FROM));
     if (!left) return law;
     const rest = restBefore(node);
-    const first = standPose(node.f0 / FILM.fps);
+    const first = standPose(node.f0 / FILM.fps, journeyAt(node.f0 / FILM.fps), true);
     const ray = first.target.clone().sub(first.position).normalize();
     const a = first.up.clone().projectOnPlane(ray).normalize();
     const b = rest.up.clone().projectOnPlane(ray).normalize();
@@ -639,7 +773,7 @@ export function makeCameraSystem(THREE) {
   }
 
   // The stand's pose by the rig's law, before the dash's carry.
-  function standPose(t, journey = journeyAt(t)) {
+  function standPose(t, journey = journeyAt(t), bare = false, noNext = false) {
     const node = journey.node;
     const foot = curve.pointAt(journey.s);
     const {
@@ -652,7 +786,7 @@ export function makeCameraSystem(THREE) {
       rollDeg = 0,
       elevDeg,
       shake = 0,
-    } = moveAt(t, journey);
+    } = moveAt(t, journey, bare, noNext);
     const { across, along } = axesAt(journey, rollDeg);
     // The aim's offset from the head is in pixels of the film, divided by the magnification, so a
     // point keeps its place on the film while the camera dollies; at a station this is the pose the
@@ -758,6 +892,7 @@ export function makeCameraSystem(THREE) {
     deviceFrame,
     toView,
     headAt,
+    headHere,
     headSlideAt,
     headRideAt,
     travelAt,

@@ -8,7 +8,14 @@
 > (`T1`) before the batch (`K1`), then slots 11–18, each a probe with its own rig copy
 > (`stage0/C28`). The copy, the beam, the gates, the effects, the sound events, the seams between
 > windows and the mount into `film/` wait on the mount batch (`T11`, `C24`); each thing left
-> undone is a row of [`choices.md`](choices.md) naming the stage that pays it.
+> undone is a row of [`choices.md`](choices.md) naming the stage that pays it. On the person's
+> instruction of 2026-11-30 the middle run was reopened — the previous experts stopped at
+> “到他们的能力极限了…你去接手一下”, and slots 13–15 were rebuilt by the lead session through eight
+> delivered versions to v38 — and at their word of 2026-12-02 the structure of slots 13–15 is
+> sealed (“差不多了，stage5的结构就到这里吧，收尾，派专家更新一下stage5的文档，先稳定这个状态”):
+> the period is [`policy.md`](policy.md) · P4, and the three slots are not reopened without a new
+> period row. The three devices stand in the trunk's `film/devices/`; the land is `L90`, and the
+> v38 code is committed there.
 
 > **The one question.** Does each node stand?
 
@@ -226,55 +233,114 @@ glow to the mount (`C24` · T6.1), and the film camera's own drift to the mount 
 `path.js` carries the stand-in. The probe window is re-anchored to the film clock (`C27` paid
 2026-11-28): slot 12 sits on f1264–1408, 144 f / 4.8000 s. The probe clip was not the delivery the user wanted: slot 12 now renders out of the film itself, with the HUD and the s11 leave (`C49`, `L69`) — 41.8–46.9333 s, 154 f / 5.1333 s, one ember, drawing from A; the probe clips stand as the device's own record. The ember then had to draw and the leave had to run (`C50`, `L70`): the film's head takes the device's pen each instant, so the red dot rides Ω, Γ, the axis, the bisectors and AP instead of hovering on A, and s11 collapses into streaks over the window's last 0.36 s before the cut —  He then read the seam and refused both halves of that fix (`C51`, `L71`): s11's rise is authored on its own arrive pulse and was shifted 0.53 s by the window clock, so the tree is back on `since / fps` with its leave untouched, and the pen now takes the head only on the arrival frame — the ember's dash to A survives the cut.  The wake then opened per slot (`C52`, `L72`): the clock's table carries an optional `trail` — cover, cooling, band, standing light — and slot 12 names one (0.45 s / 150 f / 10 f / 0.5), so the dash's trace stands through the strike and into the construction instead of cooling in 1.8 s. The v5 clip was 4,914,089 B (154 f / 5.1333 s), the version delivered then. Then the seam was given a thread and the hold a page (`C54`–`C58`, `L73`–`L77`): s11's own path takes the head off the top edge (`leave 1500 px`) and s12's dash hands it back out of the sky (`enter 1200 px`); the hold closes on the circumcircle of △ACD drawn as a dashed ring; the strokes are ribbons 0.042 u (given) / 0.031 u (built) wide; the pen's heat is written into the ink's own vertex colour, 0.42 s, up to the token's `ember`, with a deterministic spray behind it; and once the last stroke closes, the whole page rings twice in the same colour and is `wire` again before the exit. The signed-off clip is `s12-film-hud-v10.mp4`: 164 f / 5.4667 s / 1080 × 1920 / 30 fps / 5,127,943 B, silent, out of the film at 41.45–46.933 s; seek 0; delivered to the user's Feishu on 2026-11-30 and accepted; the records were reconciled to it (`L78`) after Slot 11's page, where slot 12's block had landed, was restored (`L79`, `883f816`). Owed: the head glow to the mount (`C24` · T6.1).
 
-### T4 · Slot 13 · GR00T N1.7
 
-- **T4.1** Set. `stages/stage5/probes/s13`: the body's parts assembling along the `strand` frame,
-  in steps, lit-solid faces over `void`; no second solid beside the body; geometry, extent and
-  depth band per [`space.md`](space.md) · Slot 13. **Comes to:** the frame stands from the window's
-  first frame; the hold still, blurred, reads the assembled body and the head on its frame.
-- **T4.2** Camera. `stages/stage5/probes/s13`: the fling, the hold while the steps land, the glide
-  out and back of [`camera.md`](camera.md) · Slot 13 and its *The path curve* block; roll only
-  where the block names it. **Comes to:** every frame posed from its time alone; the strip reads
-  fling, steps, glide.
-- **T4.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
-  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the leave is the parts becoming
-  spheres, not a fade.
 
-**Status.** Built, L12–L14. One body, one strand frame: seven parts join in steps and the block closes into lit-solid faces (v1 read as chips and wireframe and is recorded as the reason for v2), 556 body voxels in one InstancedMesh, five draw calls; the hold f1828 reads 42.5 % × 50.0 % of the frame against the Slot 13 band 41.2 % × 51.6 %, and at 24 px the assembled silhouette and the head's frame still read. The exit is seven spheres, a shape change and not a fade. Seek 0/0; `check` 0 errors (two known X3595 gather warnings). Proportion, voxel side and exit morph are stand-ins owed to the mount (`C24` · T6.1). The probe window is re-anchored to the film clock (`C27` paid 2026-11-28): slot 13 sits on f1408–1568, 160 f / 5.3333 s; the old `SLOT_START` 1743 (165 f) stand-in no longer stands. Seek purity and the draft-cost retest remain on account pending the next render pass.
+### T4 · Slot 13 · Self-build
 
-### T5 · Slot 14 · Mythos 5
+- **T4.1** Set. `films/wt1/film/devices/self-build.js` (built in the stage worktree, now in `film/devices/`; landed `L90`):
+  the lineage device — `makeLineage(THREE, "s13")` behind the factory `makeSelfBuild` — one
+  polyhedron family on a working position: each self's crown throws lattice pieces and code
+  tokens (ours, generic) upward, the cloud condenses into an upright bowl above, the leftovers
+  fall back, the wall closes into the next denser self; two bell pulses step the column
+  down-right and the older self leaves through the bottom edge; every solid turns about its own
+  tilted axis; the motion drawn as the device's own exposure, screened in linear light (`C60`'s
+  arithmetic, rebuilt). No body, no shell pair, no fragments, no label rows, no guide strokes;
+  `facts.labels` exports label anchors the module does not draw. Geometry, extent and depth
+  band per [`space.md`](space.md) · Slot 13. **Comes to:** the lineage stands from the window's
+  first frame; the hold still, blurred, reads the working column and its bowl.
+- **T4.2** Camera and head. The crossing onto the rig's stand (arrive f1408–1424, eased in and
+  out); then the frame holds still — the motion is the world's own, the device's two sink
+  pulses; the head away (`headAway`): its `leave` beat darts it out the top edge (f1408–1420)
+  and the carried travel holds until the table closes the run. Per [`camera.md`](camera.md) ·
+  Slot 13 and its *The path curve* block. **Comes to:** every frame posed from its time alone;
+  the head is out of the frame in every one; the strip reads the crossing, the still frame and
+  the two sink pulses.
+- **T4.3** The picture. The window rendered out of the film, the stills, the seek test.
+  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the leave is the open bowl over
+  the third ball, standing for Frame 14's smash — not a fade.
 
-- **T5.1** Set. `stages/stage5/probes/s14`: the additive `dust` field of candidates condensing
-  onto one site, with the landing ring; no island, no world token; geometry, extent and depth band
-  per [`space.md`](space.md) · Slot 14. **Comes to:** the field stands from the window's first
-  frame; the hold still, blurred, reads cloud, site and ring; the candidates settle on the ring.
-- **T5.2** Camera. `stages/stage5/probes/s14`: the fill, the glide left with glide-roll, the dive
-  onto the site, per [`camera.md`](camera.md) · Slot 14 and its *The path curve* block. **Comes to:**
-  every frame posed from its time alone; the strip reads glide, roll, dive; the head rides the
-  settled site.
-- **T5.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
-  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the exit hands the site's ground to
-  slot 15, not a fade.
+**Status.** Built — `C65`, `L85`. The device is the lineage as the owner ruled it on
+2026-11-30: there is no snowman — one polyhedron approximating a sphere whose shell opens and
+blooms, growth subdividing and re-closing larger, the small spheres earlier selves; the red
+head is not in the shot and is not forced in; the camera holds still after the crossing. The
+paper pass's two-shell pair, 48 fragments, label rows and guide strokes are withdrawn with
+`C59` (superseded), and K9's slot-13 mechanism row with them. Proven by the film's own render —
+the first 160 frames of `s13-15-clip.mp4` (`L88`); `stages/stage5/probes/s13/` is the first
+period's withdrawn body probe and is not this build's mirror. The unchosen label wording stands
+behind `facts.labels` ([`scaffold.md`](scaffold.md) · E4). Window stays f1408–1568, 160 f /
+5.3333 s. Committed `bfcbcce` and landed on the trunk (`L90`).
 
-**Status.** Built, L18–L20. The dust field stands from the first frame and converges on one landing ring; the hold f1939 reads 100.0 % × 66.0 % of the frame on any lit pixel (dense band 76.7 % × 37.4 %) against the Slot 14 band 64.6 % × 74.6 % — width met, the band's height still short, recorded as the void stand-in's exposure and not a system fault. The exit holds ring and ground with no fade; the head's ember is a five-pixel core. Seek 0/0; lint 0/0. Geometry, radii and seed are stand-ins owed to the mount and slot 14's camera line. The probe window is re-anchored to the film clock (`C27` paid 2026-11-28): slot 14 sits on f1568–1728, 160 f / 5.3333 s, beats 43 / 57 / 60 f (fill / glide / dive); the old `SLOT_START` 1774 (254 f) stand-in no longer stands. Seek purity and the draft-cost retest remain on account pending the next render pass.
+### T5 · Slot 14 · World-seed
 
-### T6 · Slot 15 · One Prompt
+- **T5.1** Set. `films/wt1/film/devices/world-seed.js` (built in the stage worktree, now in ilm/devices/; landed L90):
+  the lineage's last two cycles from s13's `EXIT` — bowl 3 closes into ball 4 (f1577), pulse 3
+  (peak f1584), bowl 4 closes into the seed (f1614), pulse 4 lands it (f1621), the core lights
+  (f1619); the seed swells alone to 1.84 u (f1646), draws in to 1.06 u by f1670, implodes on
+  its core f1670–1674 to two bright dots stacked on the line; the shell's lattice folds onto a
+  ring round the dot f1676–1702 — the original's halo as a band of wire, not a drawn annulus;
+  the prompt staged as a bare caret f1678–1726, the reference's in-world string not reproduced;
+  no companions, no candidate cloud, no shatter. Geometry, extent and depth band per
+  [`space.md`](space.md) · Slot 14. **Comes to:** the lineage continues out of s13's bowl; the
+  hold still, blurred, reads the seed and its two dots; the ring is wire, not a mark.
+- **T5.2** Camera and the ground's birth. The stand held to f1674 (`pose f1568 stand`, `pose
+  f1674 stand f1568`); the crane up and back to the overlook off the island's corner
+  (f1675–1699), the dot at the frame's lower left and the ground empty toward its upper right;
+  the hold f1700–1720 while the ground paves itself in from nothing from the rim column under
+  the stand (first column f1688), drawn by `one-world.js` mounted at f1676; the leave from rest
+  at f1720, mid-descent at the window's end; the head returns from f1652 as the beam's own
+  head, fed a point one unit above its station (`HEAD_RISE` 1), the trail kept lit
+  (`trail.keep` 1652). Per [`camera.md`](camera.md) · Slot 14 and its *The path curve* block.
+  **Comes to:** every frame posed from its time alone; the strip reads stand, crane, overlook,
+  paving-in, descent; the head stays out of the stand's frame.
+- **T5.3** The picture. The window rendered out of the film, the stills, the seek test.
+  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the exit hands the paving ground
+  to slot 15's camera, not a fade.
 
-- **T6.1** Set. `stages/stage5/probes/s15`: the voxel world on its ground plane — hills, trees,
-  pond, the four world tokens; the prompt at the head; the island is T1.1's, not rebuilt (`K3`,
-  `K10`); geometry, extent and depth band per [`space.md`](space.md) · Slot 15. **Comes to:** the
-  world stands from the window's first frame; the prompt types at the head; the hold still,
-  blurred, reads world, prompt and HUD bands.
-- **T6.2** Camera. `stages/stage5/probes/s15`: the low fly-through, the crane up, the pull-back to
-  bare sky and the disc reveal of [`camera.md`](camera.md) · Slot 15 and its *The path curve* block;
-  reads the reading T1.2 named and records the shared station's effect on slots 14 and 16.
-  **Comes to:** every frame posed from its time alone; the strip reads the four moves as one shot;
-  the disc revealed.
-- **T6.3** The picture. The window rendered at `--quality draft`, the stills, the seek test; the
-  HUD's contrast pass read on the brightest sky (`K5`). **Comes to:** 1080 × 1920, 30 fps, every
-  frame of the slot; the hold still reads world, prompt and bands; the contrast pass clean.
+**Status.** Built — `C66`, `C69`, `L86`. The mechanics follow the original by the owner's
+ruling (好，按原片来， 2026-11-30), measured frame by frame (`L82`), and the space is the
+owner's corrections of 2026-12-01: the island is born from its edge point, not at the dot —
+from the centre was “完全不对，那样镜头展现就装不下岛了” — the camera in place on empty ground
+before the chunks pave in, the burst point the island's corner with the terrain spreading
+toward the upper right; the halo is wire (“太贴图了”). The dust-field build (`C53`'s
+withdrawal) and the inherited slab half (`C61`, superseded) are gone. Proven by the lane
+render through the slot (`L88`). Window stays f1568–1728, 160 f / 5.3333 s. Committed `bfcbcce` and landed on the trunk (`L90`).
 
-**Status.** Built, L15–L17. World, typed prompt and HUD in one window: island 52,854 cubes in one draw call, the prompt types at the head, the HUD re-homed to the slot clock with a daylight ink override (probe copy only — the committed layer is untouched). Hold f1845 median luma 160.7, lit 99.24 %; contrast against the brightest sky 9.02 : 1 primary and 6.05 : 1 subtitle, 39 of 40 pairs passing (one 2.73 : 1 panel-on-leaf warning at the C reveal, recorded). Seek 0/0; `check` 0 errors. The prompt string and the beam head are stand-ins owed to the mount (`C24`), and one fixed anchor cannot cover both the low A pass and the high hold.
+### T6 · Slot 15 · One sentence, one world
+
+- **T6.1** Set. `films/wt1/film/devices/island-model.js`, `island-birth.js`, `island-view.js`
+  (built in the stage worktree, now in ilm/devices/; landed L90), mounted by `one-world.js` at the block pitch and
+  heading [`space.md`](space.md) · Slot 15 names (`DISC_R`, `TURN`): the floating island rebuilt apart from seed 1728 —
+  radius 30 blocks, bottom −37, the start column a rim column standing on the dot — born
+  column by column out of step (`RISE` 40 frames from `LIFT` 10 blocks, the far half quicker,
+  whole by `settleSpan` 1787.7, before the lift), drawn in linear light with water its own
+  translucent pass (`C71`); the sky quad painting the SKY table's nine stops and the sun's
+  pass f1830.5–1851; the bloom from f1872 toward the gate; no in-world prompt. Geometry,
+  extent and depth band per [`space.md`](space.md) · Slot 15. **Comes to:** the island paves
+  in from its corner under s14's overlook and is whole before the camera lifts; the hold still,
+  blurred, reads the lit island and its water.
+- **T6.2** Camera. One generated curve across s14–s15 (`C70`): the descent onto the plain
+  (f1728–1759), the low glide toward the pond (f1760–1791, reached about f1786), the lift off
+  the plain turning right (f1792–1823, yaw to f1852), the beat of all sky with the sun's pass
+  (f1824–1855), and the pull-back to the island whole, broadside from its start's side, the
+  film's head above it and the trail hanging under it — shown at the lift (`C69`). Per
+  [`camera.md`](camera.md) · Slot 15 and its *The path curve* block; the measured speeds and
+  turns are the block's. **Comes to:** every frame posed from its time alone; the strip reads
+  descent, glide, lift, sky beat, pull-back; the reveal is the camera's.
+- **T6.3** The picture. The window rendered out of the film, the stills, the seek test; the
+  HUD's contrast pass read on the brightest sky (`K5`). **Comes to:** 1080 × 1920, 30 fps,
+  every frame of the slot; the hold still reads world and card; no second prompt.
+
+**Status.** Built — `C67`, `C68`, `C71`, `L87`, `L88`. The island is the classic-Minecraft-style
+floating island the owner asked for on 2026-12-01 (the barrel “圆桶” withdrawn; the standalone
+page's style approved, taken to 2× with birch, taiga, a river, plains, oak, small caves and a
+snowy mountain): 27,000 blocks in 2,104 columns, born out of step, whole by f1788 before the
+lift at f1796; the look rebuilt in linear light after the v37 word (“像是有一层雾一样，没有清晰的
+方块光泽…”), water its own pass, no blur, no fog, the bloom flood and aura. The card
+`One sentence, one world.` / `A single prompt builds a playable block world.` decodes at 59.0
+and stays owed to the mount batch with the dates (`C24`) — the HUD copy is stage 1's. Known
+open: the HUD's small line reads low-contrast against the blue sky and the HUD files are held;
+slot 16 is not built, so the window's end meets black at f1888. Window stays f1728–1888, 160 f /
+5.3333 s. Uncommitted in the worktree; the land waits on the owner.
 
 ### T7 · Slot 16 · The white gate
 
@@ -349,7 +415,9 @@ glow to the mount (`C24` · T6.1), and the film camera's own drift to the mount 
 **Status.** In part — the audit and the act's two segments ran (`L51`–`L58`); the mount into
 `film/` has not started (`C21`), and the eight standing exits in [`scaffold.md`](scaffold.md) name
 this line for it. The plan carries it so the exits have a line to name, and `stage_check` rule `X`
-reads it as the payer.
+reads it as the payer. The mount half has begun for slots 13–15: the three devices —
+`self-build.js`, `world-seed.js` and `one-world.js` with the island modules — are mounted in the
+trunk's `film/` and stand landed (`C72`, `L88`, `L90`).
 
 ## Staging and camera
 
@@ -364,9 +432,9 @@ ledger, the throws and first numbers are owed to the build's camera line
 |---|---|---|---|
 | 11 | Build the search tree of `wire` links, one lit path, the head at the path's front, over `void` | Stage the pull-back as the tree grows, the punch, the glide right, the hold | Row 11 |
 | 12 | Draw the plane figure — circles, diameter, chords, secants, points A–P as staging — on the Paper plane | Stage the punch through the shatter, then the frontal hold with the slow push; one reading distance | Row 12 |
-| 13 | Assemble the body's parts along the `strand` frame, in steps, lit-solid faces over `void` | Stage the fling, the hold while the steps land, the glide out and back | Row 13 |
-| 14 | Field the additive `dust` cloud of candidates, condensing onto one site with the landing ring | Stage the fill, the glide left with glide-roll, the dive onto the site | Row 14 |
-| 15 | Raise the voxel world on its ground plane: hills, trees, pond, the four world tokens; the prompt at the head | Stage the low fly-through, the crane up, the pull-back to bare sky, the disc reveal | Row 15 |
+| 13 | Build the self-building lineage — one polyhedron family weaving, emitting, knitting a bowl, pouring, sealing into the next denser self; no body, no shell pair, no label rows; `facts.labels` exports anchors the module does not draw | Stage the crossing onto the rig's stand; then the frame holds still while the device works — the two sink pulses step the column; the head away, darted out the top edge | Row 13 |
+| 14 | Run the lineage's last two cycles into the world-seed — the seed's implosion to two dots, the shell's lattice folding onto a wire ring; the prompt a bare caret; the island paving in from its corner from f1688 (`one-world.js`) | Stage the stand held, the crane up and back to the overlook off the island's corner, the hold while the ground paves in, the leave into the descent; the head returns above the line | Row 14 |
+| 15 | Raise the floating island from seed 1728 — radius 30 blocks, born column by column out of step, whole before the lift; the sky quad, the sun's pass, the bloom toward the gate; no in-world prompt; the HUD card at 59.0 | Stage the descent, the low glide, the lift turning right, the beat of all sky, the pull-back to the island whole, broadside from its start's side; one generated curve across s14–s15 | Row 15 |
 | 16 | No set: hold the blow-out, then the white gate layer; the HUD steps out itself | No camera move; the camera stops and the light does it | Row 16 |
 | 17 | No set: the receding disc smeared past, then black; the origin at centre, the head held there | Stage the whip with roll, three swings, the blurred terrain pass, then the black hold | Row 17 |
 | 18 | Hand off the four states without a cut: typed equation, particle cloud, orb, rising terrain | Stage the hold while typing, the sideways track, the locked centre for the orb and burst, the pull-back down the beam | Row 18 |
@@ -385,18 +453,31 @@ effects, the sound events and the mount are the mount batch's (`T11`, `C24`).
   resolves. Camera: the Paper hold and slow push of [`camera.md`](camera.md) · Slot 12, and its *The path curve* block; no glide, no
   roll. Check: the hold still shows figure, points and head at the first point; the strip shows
   punch, draw-on and push.
-- **Slot 13 · GR00T N1.7.** Set: the parts land and join the frame in steps; no second solid beside
-  the body. Camera: the fling, the stepwise hold, the out-and-back glide of
-  [`camera.md`](camera.md) · Slot 13, and its *The path curve* block. Check: the hold still shows the assembled body and the head
-  on its frame; the strip shows fling, steps, glide.
-- **Slot 14 · Mythos 5.** Set: the candidates drift toward the site and settle on the ring; no
-  island, no world token. Camera: the fill, the roll glide, the dive of
-  [`camera.md`](camera.md) · Slot 14, and its *The path curve* block. Check: the hold still shows cloud, site and ring; the strip
-  shows glide, roll, dive.
-- **Slot 15 · One Prompt.** Set: the world fills the lattice; the prompt types at the head. Camera:
-  the fly-through, crane, pull-back and reveal of [`camera.md`](camera.md) · Slot 15 and its *The path curve* block; the HUD reads
-  on the brightest sky (K5). Check: the hold still shows world, prompt and HUD bands; the contrast
-  pass is clean.
+- **Slot 13 · Self-build.** Set: the lineage weaves, emits, knits its bowl, pours and seals the
+  next denser self; two sink pulses hand the older self out the bottom edge; no body, no shell
+  pair, no label rows (`C65`). Camera: the crossing onto the rig's stand, then the frame holds
+  still; the head away, darted out the top edge ([`camera.md`](camera.md) · Slot 13, and its
+  *The path curve* block). Check: the hold still shows the working column and its bowl; the
+  strip shows the crossing, the still frame and the two sink pulses; the head never enters
+  the frame.
+- **Slot 14 · World-seed.** Set: the lineage's last two cycles run into the seed; the seed
+  implodes to two dots on the line; the shell's lattice folds onto a wire ring; the prompt is
+  a bare caret; the island paves in from its corner from f1688 (`C66`). Camera: the stand held
+  to f1674; the crane up and back to the overlook; the hold while the ground paves in; the
+  leave into the descent — one generated curve with s15's (`C70`), [`camera.md`](camera.md) ·
+  Slot 14 and its *The path curve* block. Check: the hold still shows the seed, its dots and
+  the empty ground toward the upper right; the strip shows stand, crane, paving-in, descent;
+  the head stays out of the stand's frame, above the line.
+- **Slot 15 · One sentence, one world.** Set: the floating island born column by column out of
+  step, whole before the lift; drawn in linear light, water its own pass; the sky quad and the
+  sun's pass; the bloom toward the gate; no in-world prompt; the HUD card decodes at 59.0
+  (`C67`, `C68`, `C71`). Camera: the descent, the low glide, the lift turning right, the beat
+  of all sky, the pull-back to the island whole — one generated curve across s14–s15 (`C70`),
+  [`camera.md`](camera.md) · Slot 15 and its *The path curve* block. Check: the hold still
+  shows the lit island and its water; the strip shows descent, glide, lift, sky beat,
+  pull-back; the head and trail appear at the lift (`C69`). Known open: the HUD's small line
+  reads low-contrast against the blue sky and the HUD files are held; slot 16 is not built and
+  the window's end meets black.
 - **Slot 16 · The white gate.** Set: the disc blows out; the gate layer holds its last frames at
   full `paper`; the HUD is under it. Camera: none; the slot's *The path curve* block records the held station. Check: the strip shows blow-out, held white, step
   out; no white before the gate's window (K6).
@@ -419,15 +500,15 @@ voxels.
 |---|---|---|---|---|---|
 | 11 | 1120–1264 · 144 f | 2025.01 · "DeepSeek-R1" | "A long chain of reasoning before it answers." | A search tree, one bright path; verb *search* | A pull-back, a punch, a glide, a hold |
 | 12 | 1264–1408 · 144 f | 2025.07 · "IMO 2025" | "IMO graders: 35 of 42 points, gold-medal level." | A beam-drawn plane figure, points A–P as staging; verb *prove* | A hold with a very slow push |
-| 13 | 1408–1568 · 160 f | 2026.04 · "GR00T N1.7" | "A 3B model turns video and words into motion." | Parts assembling into a body; verb *build* | A hold; a glide; pushes in |
-| 14 | 1568–1728 · 160 f | 2026.06 · "Mythos 5" | "Unaided, candidates for 9 of 14 drug targets." | A cloud of candidates condensing onto one site; verb *precipitate* | A glide with a roll; a dive onto the site |
-| 15 | 1728–1888 · 160 f | 2026.06 · "One Prompt" | "A builder's demo; a playable world in minutes." | A voxel world, climbed to top-down; the typed prompt "Make me a Minecraft clone."; verb *generate* | A fly-through; a climb; the world from above |
+| 13 | 1408–1568 · 160 f | 2026.02 → 03 → 04 · "AI begins building itself" | "A new model helps debug its own training and deployment." | The self-building lineage — one polyhedron family, its crown emitting, its bowl pouring, the next denser self sealing; verb *build* | A crossing onto the stand, then the frame holds still; the head away |
+| 14 | 1568–1728 · 160 f | 2026.05 → 06 (06 at 55.13) · — | No HUD copy; the in-world prompt is a bare caret | The world-seed — the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the island paving in from its corner; verb *hatch* | The stand held; a crane to the overlook; the hold while the ground paves in; the descent begins |
+| 15 | 1728–1888 · 160 f | 2026.06 · "One sentence, one world." | "A single prompt builds a playable block world." | The floating island from seed 1728, born column by column, drawn in linear light, water its own pass; the sky quad and the sun's pass; the bloom toward the gate; no in-world prompt; the HUD card at 59.0; verb *generate* | A descent; a low glide; a lift turning right; a beat of all sky; a pull-back to the island whole |
 | 16 | 1888–2048 · 160 f | 2026.06 · — | No copy; the year holds. | The disc blows out to white; the gate holds its last frames | None |
 | 17 | 2048–2208 · 160 f | 2026.06 → 09 · — | No copy; the year holds. | A whip with roll past the receding disc into black; the gate holds its last frames | A whip with a roll, in three swings |
 | 18 | 2208–2432 · 224 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a particle cloud, an orb, terrain; verb *prove* | A hold; a sideways track; a pull-back down the beam |
 
-The act is built in four batches, in time order: 11–12 line, tree and figure; 13 the wireframe
-body; 14–17 the voxel world, then the white, then the black; 18 the particle finale.
+The act is built in four batches, in time order: 11–12 line, tree and figure; 13 the self-building
+lineage; 14–17 the world-seed and its island, then the white, then the black; 18 the particle finale.
 
 The head probe is T1, cut at the open: the voxel island built by probe and flown on one closed-form
 path, slot 15, at delivery quality.
@@ -438,8 +519,9 @@ for the object and material, *The camera language* for the move; the gates read 
 [`camera.md`](camera.md) · Slot N.
 
 First built here, each with the node that needs it (`K3`, `K9`): a search tree that grows (slot
-11); a figure the beam draws (slot 12); a wireframe body whose parts assemble (slot 13); a cloud
-that condenses onto one site (slot 14); the voxel world, its lattice, its sky and its dawn, with the
-word that comes and goes at the head (slot 15); the closed-form fly-through (slot 15); a white-out
+11); a figure the beam draws (slot 12); the self-building lineage (slot 13); the world-seed and
+its island born from its corner (slot 14); the floating island from a seed — model, birth, view
+— with its sky and its birth light, drawn in linear light (slot 15); the closed-form fly-through
+(slot 15, superseded by the generated curve, `C70`); a white-out
 of the whole frame (slot 16); the dive into black (slot 17); a particle cloud, the four-state
 hand-off and terrain that rises (slot 18).

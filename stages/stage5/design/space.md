@@ -17,9 +17,9 @@ plan reads it, and it decides nothing by itself.
 |---|---|---|---|
 | 11 | **Volume** | the search tree: `wire` links, one lit path, the head at the path's front | none — `void` |
 | 12 | **Paper** | the beam-drawn plane figure: circles, chords, secants, points A–P as staging | none — `void` |
-| 13 | **Volume** | the body: parts assembling along a `strand` frame, one lit solid | none — `void` |
-| 14 | **Volume** (instanced field) | the cloud of candidates, additive `dust`, condensing onto one site; a ring at the landing | none — `void` |
-| 15 | **World** | the voxel world: block hills, block trees, a pond; the only made landscape of the history | terrain plane, horizon of sorts |
+| 13 | **Volume** | the self-building lineage: one polyhedron family weaving, emitting, knitting a bowl, pouring, sealing into the next denser self | none — `void` |
+| 14 | **Volume** | the world-seed: the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the bare caret; the island paving in from its corner from f1688 | none — `void` until the island paves in |
+| 15 | **World** | the floating island from seed 1728: block terrain born column by column, water its own pass, the sky quad and the sun's pass; the only made landscape of the history | the island's own ground; the sky quad fills the far band |
 | 16 | **Void** | no set: the disc's last lit frames washed to `paper`; the gate holds the white | none |
 | 17 | **Void** | no set: the receding disc smeared past, then black; the origin at the frame's centre | none |
 | 18 | **Flat station → Volume → Volume (orb) → Volume (terrain field)** | four sets in one node, handed off without a cut: typed equation, particle cloud, orb, rising terrain | none until the terrain rises; no world token |
@@ -38,9 +38,9 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
 |---|---|---|---|---|
 | 11 | the tree, root lower frame, crown upward | star dots behind the links | year, title, subtitle; no world label | the beam's line, the head's glow |
 | 12 | the figure and its point labels | star field behind the ink | year, title, subtitle | the beam as pen |
-| 13 | the assembled body, parts around it | star dots behind the frame | year, title, subtitle; no model labels on the solid | the beam's line |
-| 14 | the candidate cloud, the site ring | star dots behind the field | year, title, subtitle | the beam's line |
-| 15 | the terrain and the disc | no station behind the world; sky fills the far band | year, title, subtitle; the typed prompt at the head | the beam's caret |
+| 13 | the working column — the self, its bowl and the falling leftovers | star dots behind the wire; the void's fade keeps a scatter (`void.js` · FADE s13) | year, title, subtitle (the card sits high, the reference's own measure); no model label | the device's own exposure smear; the head away |
+| 14 | the seed, its two dots and the wire ring; then the island paving in | star dots behind the wire (`void.js` · FADE s14) | date only (2026.05 → 06); the bare caret mid-right | the beam's line through the island's centre, the head above it |
+| 15 | the island's blocks, its water, its sky quad | the sky quad fills the far band; no stars | year, title, subtitle; the HUD card at 59.0; no in-world prompt | the beam's line through the island's centre; the head above it, shown at the lift |
 | 16 | empty — the station is washed out | stars gone with the wash | the HUD steps out itself under the gate | the beam's last light |
 | 17 | empty after the dive | black space; the origin at centre | the date crosses `dip`; no subtitle | the beam's line, the head at centre |
 | 18 | the four states in turn | star dots behind the equation and the cloud | year, title, subtitle | the beam's line through all four |
@@ -115,75 +115,39 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
   circle-name labels are not carried (A14). The defence — that the affordance, not the
   pacing, carries the read — is [`aesthetic.md`](aesthetic.md) · Slot 12.
 
-### Slot 13 · GR00T N1.7 · reference f1401–1626 · ours f1408–1568
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C12, K13, K20.
+### Slot 13 · Self-build · reference f1401–1626 · ours f1408–1568
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 13; [`choices.md`](choices.md) · C65; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C65, K13, K20.
 
-- **Family.** Volume: a body with depth, its parts landing along a frame
-  ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · Volume).
-- **What stands.** Parts assembling into one body, in steps: a `strand` frame, parts joining
-  along it, flat faces, no surface gloss. The reference's tagged rival-model solids are not
-  ours; the model's name sits in the HUD, not on the solid.
-- **Support · ground · void.** The body floats over `void`; no ground. Parts arrive around the
-  frame and sink into it in steps.
-- **Extent at the hold** (`frames.csv` f1584, still 52.80 s): bbox (166, 383)–(364, 823) —
-  41.2 % width, 51.6 % height; centroid 56.2 % ×, 67.0 % y; `obj_n` 46,479. The second state
-  (f1600) opens to 55.8 % width, 57.4 % height as the top part rebuilds.
-- **Light / material.** Lit-solid model: one key above-left, a third fill from the right, flat
-  faces, one tone per plane ([`frame.md`](../../../frame.md) · *Light*, *Materials* 1). The
-  dense reference mesh's moiré is not rebuilt (`effects.md` § 5, *Do not build*).
-- **Entrance · exit.** Arrives out of slot 12's fling; leaves as the frame's objects give way to
-  slot 14's cloud.
-- **What it affords.** Near-hold while each part lands; a lateral glide to read the assembled
-  body whole; a lift/drop past it as parts stack. It does not afford a push to a macro: the
-  body is one station, not a board.
+- **Family.** Volume: a self-building lineage, not a body and not a shell pair ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · Volume).
+- **What stands.** One polyhedron family on a working position: the current self's crown throws lattice pieces and code tokens (ours, generic) upward, the cloud condenses into an upright bowl above, the leftovers fall back, the wall closes into the next denser self; the finished self's strands swell, two bell pulses step the column down-right, and the older self leaves through the bottom edge; every solid turns about its own tilted axis. The motion is drawn as the device's own exposure — four quarter-frame copies screened in linear light before the film's transfer (`C60`'s arithmetic, as rebuilt). No body, no shell pair, no fragments, no label rows; `facts.labels` exports label anchors the module does not draw (`C65` — the wording owed to the mount batch, [`scaffold.md`](scaffold.md) · E4).
+- **Support · ground · void.** The column floats over `void`; no ground. The void's fade keeps a scatter of faint specks behind the wire (`void.js` · FADE s13 keep 0.08), with rain on the two sink pulses (RAIN s13, `void.js`).
+- **Extent at the hold** (`frames.csv` f1584, still 52.80 s): the reference's two ribbed solids read 41.2 % width, 51.6 % height, centroid 56.2 % ×, 67.0 % y; the second state (f1600) opens to 55.8 % width, 57.4 % height. Ours is not re-measured at v38 — this pass measured luma and motion (`L81`, `L88`), not extent; the hold is composed against the reference still.
+- **Light / material.** Wire only: thin bright edges and vertex dots; the smear is the exposure's own light summed in linear space, SLIDE_LIGHT 0.7 more at a bell's steepest (`L81`, `L85`). No fill, no lit faces, no moiré.
+- **Guide line · head.** None. The red head is out of the shot: its `leave` beat darts it out the top edge (f1408–1420) and the window's row says `headAway` (`C65`); the away run closes at the gate's window.
+- **Entrance · exit.** Arrives out of slot 12's fling; leaves with the open bowl over the third ball standing for slot 14's smash — the seed's core ignites there.
+- **What it affords.** A still frame while the device works — the camera holds after the crossing, the motion the world's own (K14). It does not afford a glide or a push: the working position is one station.
 
-### Slot 14 · Mythos 5 · reference f1626–1725 · ours f1568–1728
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C13; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C13, K13, K20.
+### Slot 14 · World-seed · reference f1626–1725 · ours f1568–1728
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 14; [`choices.md`](choices.md) · C66, C69; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C66, C69, K13, K20.
 
-- **Family.** Volume / instanced field: a cloud of candidates in depth, condensing onto one
-  site. The reference member is the world-seed's mesh sphere
-  ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · Volume); our object replaces the
-  sphere with a particle field ([`choices.md`](choices.md) · C13).
-- **What stands.** Square `dust` sprites, additive, clamped so a thick cloud saturates to
-  `dust` and never to white ([`frame.md`](../../../frame.md) · *Light*, *Materials* 3). The
-  cloud condenses onto one site; a ring marks where it lands.
-- **Support · ground · void.** The field hangs over `void`; the reference's dawn mauve sky and
-  its island are not here — the world's four tokens belong to slot 15 and the frame.
-- **Extent at the hold** (`frames.csv` f1686, still 56.20 s): bbox (114, 215)–(424, 851) —
-  64.6 % width, 74.6 % height; centroid 54.9 % ×, 52.3 % y; `obj_n` 46,358. The tail state
-  (f1710) fills the frame, 99.8 % width, 74.6 % height, as the site's ground streams in below.
-- **Light / material.** Particles: no shadow casting, colour scaled by the normal's angle to
-  the key; additive with the clamp above.
-- **Entrance · exit.** Arrives as slot 13's parts become spheres; leaves as the world's terrain
-  streams in below, handing slot 15 its ground.
-- **What it affords.** A lateral glide over the field, with the glide roll the grammar allows;
-  a dive onto the one committed site. It does not afford a fly-through: there is no ground
-  plane under the cloud.
+- **Family.** Volume: the world-seed — the lineage's last two cycles, then a seed, its dots and a wire ring. The reference member is the world-seed's mesh sphere ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · Volume); our object is that seed, not a particle field and not a slab ([`choices.md`](choices.md) · C66).
+- **What stands.** Bowl 3 closes into ball 4 (f1577), pulse 3 peaks f1584, bowl 4 closes into the seed (f1614), pulse 4 lands it (f1621), the core lights (f1619); the seed swells alone to 1.84 u (f1646), draws in to 1.06 u by f1670, implodes on its core f1670–1674 to two bright dots stacked on the line; the shell's lattice folds onto a ring round the dot f1676–1702 — a band of wire, not a drawn annulus (`C66`). The prompt is a bare caret (f1678–1726): the reference's in-world string is its author's and is not reproduced. The island is not born at the dot: from f1688 (`one-world.js`, mounted f1676) the ground paves itself in from nothing from the rim column under the stand — the start of slot 15's set, one ground across the seam (`C66`, `C67`). No companions, no candidate cloud, no shatter.
+- **Support · ground · void.** The seed hangs over `void`; there is no ground until the island paves in from its corner. The dawn the reference carries at its landing is ours as the sky quad's first stops (`one-world.js` · SKY f1690, f1722), painting behind the wire.
+- **Extent at the hold** (`frames.csv` f1686, still 56.20 s): bbox (114, 215)–(424, 851) — 64.6 % width, 74.6 % height; centroid 54.9 % ×, 52.3 % y; `obj_n` 46,358 is the lit object's pixel count, not a particle count. The reference's tail state (f1710) fills the frame; ours at f1726 reads the paved island toward the upper right from the overlook — not re-measured this pass.
+- **Light / material.** Wire, thin bright edges and vertex dots; the seed's core emissive; the ring wire. No additive `dust`.
+- **Entrance · exit.** Arrives out of s13's open bowl (the one swap point, `EXIT`); leaves mid-descent, the island paving under the overlook, handing slot 15 the descent onto its own ground.
+- **What it affords.** A stand held while the lineage finishes (to f1674); a crane up and back to the overlook off the island's corner — the camera in place before the ground exists; a hold while the paving reads; a leave into the descent. The fly-through belongs to slot 15, once the ground is there.
 
-### Slot 15 · One Prompt · reference f1725–1899 · ours f1728–1888
-- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C14; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C14, K13, K20.
+### Slot 15 · One sentence, one world · reference f1725–1899 · ours f1728–1888
+- **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 15; [`choices.md`](choices.md) · C67, C68, C71; [`constraints.md`](constraints.md) · K13, K20; [`rationale.md`](rationale.md) · C67, C68, C71, K13, K20.
 
-- **Family.** **World**: terrain with a ground plane, a horizon of sorts, the camera at player
-  height ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · World; members: the island
-  0.0–1.5, the generated world 56.9–63.2).
-- **What stands.** The voxel world: block hills, block trees, sandy cliffs, a pond — the four
-  world tokens `leaf`, `loam`, `water`, `sky`, which appear here and nowhere else in the
-  history's nodes. Instanced cubes at one size, untextured, tone by depth. The typed prompt
-  sits at the head; the world it made fills the fly-through.
-- **Support · ground · void.** The terrain plane is the act's only ground. The far band is
-  sky; no stars behind the world.
-- **Extent at the hold** (`frames.csv` f1845, still 61.50 s): bbox (0, 215)–(479, 851) —
-  99.8 % width, 74.6 % height; `obj_n` 305,760; luma 182.8, the act's brightest station. The
-  top-down disc state (f1875) likewise fills the frame, 99.8 % × 74.6 %.
-- **Light / material.** Instanced field: one normal-angle term, no cast shadow; daylight on
-  the field. Our HUD reads on the brightest sky ([`constraints.md`](constraints.md) · K5); the
-  reference's washed-out HUD on white sky is not carried over — the judgement that it is a
-  defect is [`aesthetic.md`](aesthetic.md) · Slot 15.
-- **Entrance · exit.** Arrives on slot 14's descent; leaves into the white gate as the disc
-  blows out.
-- **What it affords.** Fly-through at ground level; crane up; pull-back to a disc. The ground
-  plane is the only set with a distance to travel *over*, so parallax is free
-  ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · World).
+- **Family.** **World**: terrain the camera stands on and leaves above — the act's only made landscape ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · World; members: the island 0.0–1.5, the generated world 56.9–63.2).
+- **What stands.** The floating island from seed 1728: radius 30 blocks, bottom −37, 27,000 blocks in 2,104 columns (122 water, 224 sand, 1,600 grass, 2,689 dirt, 7,303 stone, 80 snow; trees oak 8, birch 10, spruce 11, lone 1 — `island-model.js`, measured `L87`), mounted at half a unit a block (`DISC_R` 15 u) and turned −20° (`TURN`) so the start column — a rim column, `start` = [8, 1, −27] in the model's frame — stands on the dot, the island's corner on the film's curve, the body toward the frame's upper right. Born column by column out of step (`island-birth.js`): `RISE` 40 frames from `LIFT` 10 blocks, the far half quicker (`FAR`: rise 40→44 frames, lift 10→16 blocks past axial 30); first column f1688, the last settled by `settleSpan` 1787.7 — whole before the lift (f1796) (`C68`). Drawn in linear light (`island-view.js`): the 128 px atlas, the baked block shadows (737 of 1,600 grass tops stand shaded), the sun sheen, the dark edge line; water a second InstancedMesh, translucent, top at 0.875 (`C71`). The sky quad paints the SKY table's nine stops (f1690 dawn → f1876 #040609) and the sun disc's pass f1830.5–1851; the bloom from f1872 is the island's own light swelling toward the gate. The island takes no depth blur and no fog (`soft: () => 0`). There is no in-world prompt; the HUD card `One sentence, one world.` / `A single prompt builds a playable block world.` decodes at 59.0 and is owed to the mount batch (`C24`).
+- **Support · ground · void.** The island is its own ground; the sky quad fills the far band; no stars. The pond lies in a level basin (`POND_BANK` 2, water at 1), the river on a monotone bed with banks cut to bed + 1.
+- **Extent at the hold** (`frames.csv` f1845, still 61.50 s): bbox (0, 215)–(479, 851) — 99.8 % width, 74.6 % height; `obj_n` 305,760; luma 182.8, the act's brightest station — the reference's. Ours is not re-measured this pass at the hold; the pixel checks of `L88` read a sand top (208, 204, 167) and the sky's top at f1760 (96, 131, 181) against their decoded expectation.
+- **Light / material.** Daylight in linear light in the mesh's own frame: sun (`SUN` [0.42, 0.76, −0.5] in the design frame), cool sky ambient, shadows baked per block, a broad sun sheen and a grazing sky sheen scaled by texel luma, a dark edge line faded by `fwidth`; the birth's rings of light on the start block and newborn blocks only (`C67`, “尽量用涟漪纹理这种”). Our HUD reads on the brightest sky ([`constraints.md`](constraints.md) · K5); the small line currently reads low-contrast against the blue sky — the HUD files are held, the gap open. The reference's washed-out HUD on white sky is not carried over — the judgement that it is a defect is [`aesthetic.md`](aesthetic.md) · Slot 15.
+- **Entrance · exit.** Arrives under s14's overlook (the paving in from f1688) and takes the descent onto its own plain; leaves into the white gate — slot 16 is not built, so at v38 the window's end meets black at f1888 with the bloom swelling.
+- **What it affords.** A ground to descend onto and glide over, a lift off the plain, a beat of all sky, and a pull-back to the island whole — the only set with a distance to travel *over*, so parallax is free ([`reference/grammar/space.md`](../../../reference/grammar/space.md) · World).
 
 ### Slot 16 · The white gate · reference f1899–1908 · ours f1888–2048
 - **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 16; [`choices.md`](choices.md) · C15; [`constraints.md`](constraints.md) · K13; [`rationale.md`](rationale.md) · C15, K13.
@@ -269,9 +233,9 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
 - **Line against line.** Slot 11's search tree and slot 12's paper figure are both flat line on
   `void` (`reference/grammar/space.md` · *Set rhymes*, *Plane against plane*); what the pair reads
   as is [`aesthetic.md`](aesthetic.md) · Slot 11 and Slot 12.
-- **The world's two births.** Slot 14's cloud condensing onto a site and slot 15's prompt
-  building a world keep the reference's pairing; our slot 14 settles on a target rather than
-  seeding a world. The pairing's reading is [`aesthetic.md`](aesthetic.md) · Slot 14 and Slot 15.
+- **The world's two births.** Slot 14's seed imploding to its dots and slot 15's island paving
+  in from its corner keep the reference's pairing of a world promised and a world delivered;
+  the pairing's reading is [`aesthetic.md`](aesthetic.md) · Slot 14 and Slot 15.
 - **The beam through the proof.** Slot 18's four states keep one line and one head; the line is
   the film's pen from the first drawn link to the last terrain rise.
 

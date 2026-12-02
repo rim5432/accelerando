@@ -51,13 +51,19 @@ const FADE = {
   // vapour (`from`, a film frame in that window) and comes back over its tear (`till`) — else its stars show
   // between the near courses and fill the film once the tunnel is flung (stage4/C68).
   s09: { keep: 0, light: 0, from: 834, till: 968 },
+  // Slot 11 (stage5/design/space.md · Slot 11): the reference's field is a scatter of fine specks
+  // behind the wire, not the act's bokeh fog — the tree is the only bright thing at the hold, so
+  // the sky keeps a fifth of its stars at four fifths of their light.
+  s11: { keep: 0.22, light: 0.78 },
+  // Slots 13 and 14 (stage5 · slot 13's device): the reference's sky there is black — sampled (1,1,1) at
+  // f1425 and f1600 — with a scatter of faint specks behind the wire; the wire is the only thing alight.
+  s13: { keep: 0.08, light: 0.4 },
+  s14: { keep: 0.08, light: 0.55 },
 };
 const FADE_IN = 8; // frames
 // The rain (stage4/C41): where the reference draws a layer of streaks while a device arrives or leaves
 // under a still camera, keyed by slot as the clearing is, in frames about the arrival pulse. A streak
 // is a thing of the seeded sky — its place, speed and length are drawn once — and its fall is the
-// instant's, so a frame sought alone draws the rain the film does. A slot names its windows and may
-// name its own count, speed, length and light; one that names none takes the film's (stage4/C54).
 const RAIN = {
   s06: {
     windows: [
@@ -67,6 +73,11 @@ const RAIN = {
   },
   // Slot 7's runs through the horn's life and out of its launch: a few more streaks.
   s07: { windows: [[-4, 120]], count: 80 },
+  // Slots 13 and 14 (stage5 · slot 13's device), in frames about each arrival pulse: the trails of the hand-over
+  // into 13, the rain on its two sink pulses (40–70 streaks plainly read at 3x, the second the lighter), and
+  // 14's rain under the seed down to the dive.
+  s13: { windows: [[-22, 6, 2], [66, 76, 3.4], [114, 124, 2.2]] },
+  s14: { windows: [[-24, 108]] },
 };
 const RAIN_COUNT = 44;
 const RAIN_SPEED = [1500, 2600]; // px/s, down the film
@@ -226,8 +237,8 @@ function rainAt(node, frame) {
   const since = frame - node.change.arrive;
   return Math.max(
     0,
-    ...slot.windows.map(([from, to]) =>
-      Math.min((since - from) / RAIN_FADE[0], (to - since) / RAIN_FADE[1]),
+    ...slot.windows.map(([from, to, gain = 1]) =>
+      gain * Math.min((since - from) / RAIN_FADE[0], (to - since) / RAIN_FADE[1]),
     ),
   );
 }

@@ -39,12 +39,12 @@
         import * as THREE from "/assets/lib/three.module.js";
         import { FILM, CHANGE, HUD_EXIT, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
         import { mountLayer } from "/film/systems/layer.js";
-        import { PIXEL, makeCamera, makeCameraSystem } from "/film/systems/camera.js";
+        import { PIXEL, makeCamera, makeCameraSystem, setPen } from "/film/systems/camera.js";
         import { changeAt } from "/film/systems/change.js";
         import { journeyAt } from "/film/systems/journey.js";
         import { makeBeam } from "/film/systems/beam.js";
         import { makeWake } from "/film/systems/wake.js";
-        import { makeCurveTrail, makeCurveTube, paramOf } from "/film/systems/curve.js";
+        import { makeCurveTrail, makeCurveTube, paramOf, paramAtHeight } from "/film/systems/curve.js";
         import { makeMaterials } from "/film/systems/materials.js";
         import { makeShutter, shutterAt } from "/film/systems/post.js";
         import {
@@ -65,12 +65,11 @@
         import { makeChain } from "/film/devices/chain.js";
         import { makeSearchTree } from "/film/devices/search-tree.js";
         import { makePaperFigure } from "/film/devices/paper-figure.js";
-        import { makeGrootBody } from "/film/devices/groot-body.js";
-        import { makeSiteDust } from "/film/devices/site-dust.js";
+        import { makeSelfBuild } from "/film/devices/self-build.js";
+        import { makeWorldSeed } from "/film/devices/world-seed.js";
         import { makeEquationFlow } from "/film/devices/equation-flow.js";
         import { makeBlackWhip } from "/film/devices/black-whip.js";
-        import { buildIsland } from "/film/devices/voxel-world.js";
-        import { makePromptTyping } from "/film/devices/prompt-typing.js";
+        import { makeOneWorld } from "/film/devices/one-world.js";
 
         const canvas = document.getElementById("layer-world-canvas");
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -116,15 +115,14 @@
           ["s10", makeChain],
           ["s11", makeSearchTree],
           ["s12", makePaperFigure],
-          ["s13", makeGrootBody],
-          ["s14", makeSiteDust],
-          ["s15", buildIsland],
-          ["s15", makePromptTyping],
+          ["s13", makeSelfBuild],
+          ["s14", makeWorldSeed],
+          ["s15", makeOneWorld],
           ["s17", makeBlackWhip],
           ["s18", makeEquationFlow],
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
-          const { object, park, play, sharp, flat, soft, speed, knock, follow, reads } = make(
+          const { object, park, play, pass, pen, sharp, flat, soft, speed, knock, follow, reads } = make(
             THREE,
             materials,
           );
@@ -150,6 +148,8 @@
             node,
             object,
             play,
+            pass,
+            pen,
             park,
             flat: Boolean(flat),
             // The knock a device takes on the pulse, its own where it names one.
@@ -258,23 +258,33 @@
           // the void with nothing it belongs to (stage2/C111): the line comes in only once the head is
           // off the dock and riding it, and it cools out after the strike as before.
           const frame = frameOf(t);
-          if (frame >= HUD_EXIT.f0) curveTube.setWindow(journeyAt(t).s, true);
-          else {
-            const { s, progress } = journeyAt(t);
-            const node = nodeAtFrame(frame);
-            const since = changeAt(node, t).since;
-            const off = Math.min(1, Math.max(0, (progress - 0.18) / 0.12));
-            // Slot 9 keeps its curve through the tunnel (stage4/A37): its trail is the ribbon's, not the
-            // tube's (systems/curve.js · makeCurveTrail) — the ridden stretch as light, behind the head.
-            const tunnel = node.id === "s09";
-            curveTube.setWindow(
-              s,
-              false,
-              tunnel ? 0 : off * Math.max(0, 1 - Math.max(0, since) / 3),
-            );
-            trail.set(s, since, tunnel ? off : 0);
-          }
-          head.position.copy(rig.headAt(t));
+          const standNode = nodeAtFrame(frame);
+          const since = changeAt(standNode, t).since;
+          const off = Math.min(1, Math.max(0, (journeyAt(t).progress - 0.18) / 0.12));
+          const tunnel = standNode.id === "s09";
+          // The tube's light is set below, once the devices have lent the head its pen (stage5 · the island's line).
+          const lit = () => {
+            if (frame >= HUD_EXIT.f0) curveTube.setWindow(journeyAt(t).s, true);
+            else if (tunnel) {
+              curveTube.setWindow(journeyAt(t).s, false, 0);
+            } else if (standNode.trail?.keep === undefined)
+              curveTube.setWindow(
+                journeyAt(t).s,
+                false,
+                off * Math.max(0, 1 - Math.max(0, since) / 12),
+              );
+            // A slot whose trail does not cool (the island's, 14–15: the line stands through it to the reveal)
+            // lights the ridden stretch from the frame the table names, and runs it to the head's own height —
+            // a pen holds the head above the station there, and the line must reach it.
+            else
+              curveTube.setWindow(
+                Math.max(journeyAt(t).s, paramAtHeight(rig.headHere(t).y)),
+                false,
+                smooth((frame - standNode.trail.keep) / 8),
+              );
+            trail.set(journeyAt(t).s, since, tunnel ? off : 0);
+          };
+          head.position.copy(rig.headHere(t));
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
           head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
           head.getWorldPosition(headWorld);
@@ -286,10 +296,14 @@
           // dock), so tipping it about the dock would throw the plate across the frame instead of rocking
           // it: those devices tip about the point they name, and the dock swings instead (stage3, slot 5).
           const ride = rig.headRideAt(t);
+          // One device at a time lends the head its pen; every frame starts with the rig's own.
+          setPen(null);
           for (const {
             node,
             object,
             play,
+            pass,
+            pen,
             rest,
             facing,
             up,
@@ -302,39 +316,54 @@
             // carry their own entrances and exits inside `play`; the mount batch's rows are gated here
             // instead, so a slot cannot inherit its neighbour's world — before this gate, the s15 island
             // and the s14 cloud stood in s16's paper, s17's black and s18's field (stage5 · mount).
-            if (SLOT_GATED.has(node.id)) object.visible = frame >= node.f0 && frame < node.f1;
+            // Slot 15's island is born inside slot 14's window, from the rim under its stand — the ground its
+            // camera comes down onto (Frame 14's join).
+            const opens = node.id === "s15" ? 1676 : node.f0;
+            if (SLOT_GATED.has(node.id)) object.visible = frame >= opens && frame < node.f1;
             if (!object.visible) continue;
             object.position.copy(rest);
             object.quaternion.copy(facing);
             const since = changeAt(node, t).since;
             // A device that rides in with its head takes where the head is off its park (stage4/C39):
-            // its station's ride through the dash, and its own travel in the hold, px of the film.
+            // its station's ride through the dash, its own travel in the hold, px of the film.
             // A device that places things by the camera's own place — a streak passing close to the
             // lens — asks for it: the camera in the device's frame, in px (stage4/C54).
             const eye = (out) => object.worldToLocal(out.copy(camera.position)).divideScalar(PIXEL);
             play(since, ride, rig.travelAt(t), eye, read);
+            // A device that names a pen hands its stroke's point to the film's own head, so the ember
+            // draws the ink instead of waiting on its park (stage5 · slot 12, C50). The head is posed
+            // before this loop; a pen returns null once its leave starts and the rig's own path stands.
+            if (pen) {
+              const point = pen(since);
+              if (point) {
+                head.position.copy(point);
+                setPen(point);
+              }
+            }
             // A device whose own entrance precedes the clock's arrival pulse carries its knock with it:
             // it declares the lead and the span, so the pulse rides its entrance and is spent by its
             // settle (stage3, slot 5: the plate cuts in at f411, the clock pulses at f416).
             const k = knock ?? KNOCK;
             const u = (since + (k.lead ?? 0)) / k.frames;
-            if (u < 0 || u >= 1) continue;
-            const swing = Math.exp(-4 * u) * Math.sin(3 * Math.PI * u);
-            object.position.addScaledVector(up, KNOCK.px * PIXEL * swing);
-            const tilt = KNOCK.turn * swing;
-            if (!flat) {
-              object.rotateX(tilt);
-              continue;
+            const swing = u >= 0 && u < 1 ? Math.exp(-4 * u) * Math.sin(3 * Math.PI * u) : 0;
+            if (swing !== 0) {
+              const tilt = KNOCK.turn * swing;
+              object.position.addScaledVector(up, KNOCK.px * PIXEL * swing);
+              if (flat) {
+                const axis = new THREE.Vector3(1, 0, 0).applyQuaternion(object.quaternion);
+                const rot = new THREE.Quaternion().setFromAxisAngle(axis, tilt);
+                object.position.sub(focus).applyQuaternion(rot).add(focus);
+                object.quaternion.premultiply(rot);
+              } else object.rotateX(tilt);
             }
-            const axis = new THREE.Vector3(1, 0, 0).applyQuaternion(object.quaternion);
-            const rot = new THREE.Quaternion().setFromAxisAngle(axis, tilt);
-            object.position.sub(focus).applyQuaternion(rot).add(focus);
-            object.quaternion.premultiply(rot);
+            // A device that draws its own exposure into a target — light summed in linear space — takes the
+            // renderer and the frame's camera once its pose stands (stage5 · s13).
+            if (pass) pass(renderer, camera);
           }
+          lit();
           rig.toView(camera, head.getWorldPosition(headWorld), materials.head.value);
           // The pool reads the head's own light only inside the slice's two slots; outside them the
           // fixed spill stands as it was, so no other slot's face moves (stage2/C131 · sys-01).
-          const standNode = nodeAtFrame(frameOf(t));
           const inSlice = standNode && (standNode.id === "s02" || standNode.id === "s03");
           materials.headLight.value = inSlice ? Math.min(Math.max(beam.lightAt(t), 0), 1) : 1;
         }

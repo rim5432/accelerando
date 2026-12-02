@@ -62,6 +62,18 @@ CHANGE = {"clear": 0, "clearFor": 4, "decode": 8, "arrive": 16, "focusFor": 8}
 CHANGED = list(range(2, 16))  # the frame's slots, the two gates and the last node say their own
 ENDS = {0: "end", 1: "origin"}  # the two frame slots that stand where no dated row does
 
+# A slot's own trail, or none: the frames its wake takes to cool once the head has struck, the
+# frames its motion's band folds into the line over, and the line's standing light (beam.js and
+# wake.js hold the film's own). Slot 12's dash is the one that carries the tree's arrival into the
+# figure, so its wake stands through the construction instead of cooling in a second and a half.
+# Slots 14 and 15 are the island's: the film's curve runs through its centre and its trail does not
+# cool — `keep` is the frame the tube lights (0: already lit) and it stands to the reveal.
+TRAILS = {
+    12: {"cover": 0.45, "wake": 150, "band": 10, "light": 0.5},
+    14: {"cover": 0.45, "wake": 420, "band": 10, "light": 0.5, "keep": 1652},
+    15: {"cover": 0.45, "wake": 420, "band": 10, "light": 0.5, "keep": 0},
+}
+
 
 def x_of(year: float) -> float:
     """A date's place on the curve: 0 at the base year, 1 a span later."""
@@ -90,15 +102,26 @@ def least_speed(rhos: list[float], free_pulses: int) -> float:
 
 
 HELD = "\0held"  # a claim that brings no date of its own: the year the last one left stays on
-HUD_KEYS = ("date", "dateTo", "dateAt", "title", "sub", "lines", "exit")
+HUD_KEYS = ("date", "dateTo", "dateAt", "title", "sub", "lines", "exit", "dateSegments")
 
 
 def parse_claim(claim: str, lines: list[str]) -> dict:
     """What the HUD reads in the window: the date and what it does there, the title, the subtitle."""
     hud = dict.fromkeys(HUD_KEYS)
-    hud.update(date="", title="", sub="", exit=0, dated=False)
-    m = re.fullmatch(r'(.+) · "([^"]*)" · "([^"]*)"', claim)
+    hud.update(date="", title="", sub="", exit=0, dated=False, dateSegments=None)
+    # A slot whose card swaps month inside its own window carries a display sequence: the first date
+    # still books the slot's place on the curve; `dates` only moves the HUD's month reel at its
+    # absolute frames. Read by one slot alone; every other claim keeps the single-date grammar.
+    m = re.fullmatch(r'(.+) · "([^"]*)" · "([^"]*)" · dates (.+)', claim)
     if m:
+        segments = []
+        for part in m[4].split(","):
+            sm = re.match(r"\s*(\d{4}\.\d{2})@(\d+)\s*", part)
+            if not sm:
+                raise SystemExit(f"a dates segment is not <date>@<frame>: {part!r}")
+            segments.append({"f": int(sm[2]), "date": sm[1]})
+        hud.update(date=m[1].strip(), title=m[2], sub=m[3], dateSegments=segments, dated=True)
+    elif m := re.fullmatch(r'(.+) · "([^"]*)" · "([^"]*)"', claim):
         hud.update(date=m[1].strip(), title=m[2], sub=m[3], dated=True)
     elif m := re.match(r"No copy\. The HUD reads (\d{4}) from ([\d.]+) s\.", claim):
         hud.update(date=m[1], dateAt=round(float(m[2]) * FPS), dated=True)
@@ -158,6 +181,16 @@ def parse_camera(line: str) -> dict:
     # ray and the picture turns on it, so the road a stand reads can cross the frame as the reference's does.
     if m := re.search(r"\bstand roll\s*([−+-]?\d+(?:\.\d+)?)\s*°", line):
         camera["roll"] = number(m[1])
+    # The dash's entrance (stage5/C53): px of the film the head starts above the frame's centre at the
+    # dash's first frame, falling back onto the device by the dive. A window whose head runs out of the
+    # top (the leave, below) hands the next shot a head in the sky; this is the next shot taking it.
+    if m := re.search(r"\benter\s*([−+-]?\d+(?:\.\d+)?)\s*px", line):
+        camera["enter"] = number(m[1])
+    # The head away (stage5 · s13): a window that says so opens with the head where the window before
+    # left it — its travel carried, not reset to the park — and holds it there until one of its beats
+    # carries it. The first later window without the token brings it back to the frame (checked below).
+    if re.search(r"\bthe head is away\b", line):
+        camera["headAway"] = True
 
     # A slot's own path (stage3/C22): where the device's centre stands from the station's point, and the
     # camera's key poses in the device's frame, in px of the board — its place, the point it looks at on
@@ -167,19 +200,36 @@ def parse_camera(line: str) -> dict:
         camera["path"] = {"x": number(m[1]), "z": number(m[2]), "poses": []}
     poses = re.findall(
         r"\bpose\s+f(\d+(?:\.\d+)?)\s+p\s*([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?)"
-        r"\s+t\s*([−+-]?\d+(?:\.\d+)?)(?:,([−+-]?\d+(?:\.\d+)?))?,([−+-]?\d+(?:\.\d+)?)\s+r\s*([−+-]?\d+(?:\.\d+)?)",
+        r"\s+t\s*([−+-]?\d+(?:\.\d+)?)(?:,([−+-]?\d+(?:\.\d+)?))?,([−+-]?\d+(?:\.\d+)?)\s+r\s*([−+-]?\d+(?:\.\d+)?)"
+        r"(?:\s+u\s*([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?),([−+-]?\d+(?:\.\d+)?))?",
         line,
     )
     if poses and "path" not in camera:
         raise SystemExit(f"a camera line carries poses and no path: {line!r}")
-    for f, px, py, pz, tx, ty, tz, roll in poses:
+    for f, px, py, pz, tx, ty, tz, roll, ux, uy, uz in poses:
         # A pose looks at a point on the board's plane, written `t x,z`, or at one in the air, `t x,y,z`.
         target = [number(tx), number(ty), number(tz)] if ty else [number(tx), number(tz)]
-        camera["path"]["poses"].append(
-            {"f": float(f) if "." in f else int(f), "p": [number(px), number(py), number(pz)], "t": target, "r": number(roll)}
-        )
-    if poses:
+        # A pose may name its picture's up, `u x,y,z` — the device's frame — or leave it to the world's up and its roll.
+        pose = {"f": float(f) if "." in f else int(f), "p": [number(px), number(py), number(pz)], "t": target, "r": number(roll)}
+        if ux:
+            pose["u"] = [number(ux), number(uy), number(uz)]
+        camera["path"]["poses"].append(pose)
+    # A pose may instead stand on the rig's own law — `pose f1568 stand`, the pose the window would hold at that
+    # frame with no path, or `pose f1674 stand f1568`, the one at a frame it names: how a path opens on the rest
+    # the window before came to, and holds it (stage5 · s14).
+    stands = re.findall(r"\bpose\s+f(\d+(?:\.\d+)?)\s+stand(?:\s+f(\d+(?:\.\d+)?))?", line)
+    if stands and "path" not in camera:
+        raise SystemExit(f"a camera line carries poses and no path: {line!r}")
+    camera.get("path", {}).setdefault("poses", []).extend(
+        {
+            "f": float(f) if "." in f else int(f),
+            "stand": float(at) if at and "." in at else int(at) if at else True,
+        }
+        for f, at in stands
+    )
+    if poses or stands:
         camera["path"]["poses"].sort(key=lambda p: p["f"])
+
 
     # A slot's own crossing onto its stand (stage4/C39): the rig's draw-back and crash do not run for
     # this node. Over f0–f1 the camera travels from the pose the window before came to rest in to this
@@ -326,6 +376,7 @@ def table() -> dict:
             at=round(years[node["slot"]], 6),
             u=round(x_of(years[node["slot"]]), 6),
             change=None,
+            trail=TRAILS.get(node["slot"]),
         )
         if node["slot"] in CHANGED:
             node["change"] = {
@@ -354,8 +405,11 @@ def table() -> dict:
             if "roll" in beat and beat["name"] != "dive":
                 raise SystemExit(f"slot {node['slot']}: only the dive carries a roll (K15): {beat['name']}")
         poses = (node.get("camera") or {}).get("path", {}).get("poses", [])
-        if poses and any(len(p["t"]) != len(poses[0]["t"]) for p in poses):
+        looks = [p for p in poses if not p.get("stand")]
+        if looks and any(len(p["t"]) != len(looks[0]["t"]) for p in looks):
             raise SystemExit(f"slot {node['slot']}: its poses look at different kinds of point (on the plane, or in the air)")
+        if looks and any("u" in p for p in looks) and not all("u" in p for p in looks):
+            raise SystemExit(f"slot {node['slot']}: either every pose names its up or none does")
         last_pose = node["f0"] - 1
         # A path may open in the window before its own (stage4/C68) once that window has arrived and none of
         # its beats is running: it carries no path or crossing of its own. The rig reads the path from its
@@ -379,13 +433,36 @@ def table() -> dict:
                 )
             last_pose = pose["f"]
 
-        # A head that travels in its hold is back at its park by the window's end: the next dash
-        # leaves from it.
-        for key in ("headX", "headY"):
-            held = [b[key] for b in (node.get("camera") or {}).get("beats", []) if key in b]
-            if held[-1:] not in ([], [0]):
-                raise SystemExit(f"slot {node['slot']}: its head's {key} does not return to its park")
         f0 = node["f1"]
+
+    # The head ends a window at its park, unless the window says it is away — the travel is then
+    # carried into the next (systems/camera.js) — or its last carrier is a `leave` (stage5/C53),
+    # the dash's own throw that the next window's `enter` takes back. Every away run must be
+    # closed by a later window that does not say so: that window's first frame is when the head
+    # returns to the frame, and the away window's row names it.
+    away_run = None
+    for node in nodes:
+        cam = node.get("camera") or {}
+        for key in ("headX", "headY"):
+            carriers = [b for b in cam.get("beats", []) if key in b]
+            if (
+                carriers
+                and carriers[-1][key] != 0
+                and not cam.get("headAway")
+                and carriers[-1]["name"] != "leave"
+            ):
+                raise SystemExit(f"slot {node['slot']}: its head's {key} does not return to its park")
+        if cam.get("headAway"):
+            away_run = node
+        elif away_run is not None:
+            # The named time the head returns to the frame: a record for the reader — the rig's
+            # return is the carried travel spent across this window's dash (systems/camera.js).
+            away_run["camera"]["headBack"] = away_run["f1"]
+            away_run = None
+    if away_run is not None:
+        raise SystemExit(
+            f"slot {away_run['slot']}: the head is away to the film's end; no window takes it back to the frame"
+        )
 
     gates = [{"id": gid, "kind": kind, "f0": nodes[slot]["f1"] - count, "f1": nodes[slot]["f1"]} for gid, kind, slot, count in GATES]
     leaving = [node for node in nodes if node["exit"]]
@@ -437,7 +514,9 @@ def table_js(t: dict) -> str:
 //
 // A node's `date` is what the year shows at its window's first frame — held from the last dated claim
 // where the claim brings none — and `dateTo`, with it, what it rolls or is typed to; `dateAt` is the
-// frame the date first shows. `lines` are the credit's two, typed in their window.
+// frame the date first shows. `lines` are the credit's two, typed in their window. A node's `trail`
+// is a slot's own wake cooling — `wake` frames to cool, `band` frames for the motion's band, the
+// line's `light` — and null where the film's own (beam.js, wake.js) stand.
 
 export const FILM = {{ width: {film["width"]}, height: {film["height"]}, fps: {film["fps"]}, frames: {film["frames"]}, duration: {film["duration"]} }};
 
@@ -455,11 +534,17 @@ export const NODES = [
         camera_txt = "null" if n["camera"] is None else "{ %s }" % ", ".join(
             f"{k}: {js(v)}" for k, v in n["camera"].items()
         )
+        trail_txt = "" if n["trail"] is None else "    trail: { %s },\n" % ", ".join(
+            f"{k}: {js(v)}" for k, v in n["trail"].items()
+        )
+        seg_txt = "" if n["dateSegments"] is None else "    dateSegments: %s,\n" % js(n["dateSegments"])
         out += (
             f'  {{ slot: {n["slot"]}, id: {js(n["id"])}, kind: {js(n["kind"])}, f0: {n["f0"]}, f1: {n["f1"]}, u: {n["u"]}, at: {n["at"]},\n'
             f'    name: {js(n["name"])}, date: {js(n["date"])}, dateTo: {js(n["dateTo"])}, dateAt: {js(n["dateAt"])},\n'
             f'    title: {js(n["title"])}, sub: {js(n["sub"])}, lines: {js(n["lines"])}, change: {change_txt},\n'
-            f'    camera: {camera_txt} }},\n'
+            + trail_txt
+            + seg_txt
+            + f'    camera: {camera_txt} }},\n'
         )
     out += "];\n\nexport const GATES = [\n"
     for g in t["gates"]:

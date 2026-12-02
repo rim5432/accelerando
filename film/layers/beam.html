@@ -57,7 +57,7 @@
         function drawImpact(t) {
           const impact = beam.impactAt(t);
           if (!impact) return;
-          const at = rig.projectAt(t, rig.headAt(t));
+          const at = rig.projectAt(t, rig.headHere(t));
           ctx.lineWidth = 3;
           for (const { radius, alpha } of impact.rings) {
             ctx.strokeStyle = rgba(PALETTE.paper, alpha);
@@ -96,7 +96,7 @@
         function glowZoom(t) {
           const move = rig.moveAt(t);
           if (move.kind !== "path") return move.zoom;
-          const head = rig.headAt(t);
+          const head = rig.headHere(t);
           const pose = rig.poseAt(t);
           const sight = pose.position.clone().sub(pose.target).normalize();
           const across = pose.up.clone().cross(sight).normalize();
@@ -167,7 +167,7 @@
           // where it does not. Each instant is measured at its own depth — a dash changes it from one
           // end of the smear to the other.
           for (const time of instants) {
-            const at = rig.projectAt(time, rig.headAt(time));
+            const at = rig.projectAt(time, rig.headHere(time));
             if (!at.front) continue;
             const radius = GLOW * Math.sqrt(glowZoom(time)) * (1 + 0.12 * (light - 1));
             drawGlow(at.x, at.y, radius, Math.min(light, 1) / samples);
