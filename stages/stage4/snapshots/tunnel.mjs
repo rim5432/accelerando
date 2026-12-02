@@ -6,7 +6,8 @@
 // in from the upper left with the trail of light it leaves behind it; the window's particles lift off
 // its face ahead of it and are gone into the throat; the tunnel wipes in from its far end as the camera
 // comes, the courses stream out of the dark and past the lens, born unseen; the sparks burst on the
-// pulse and stream back up the road; the comet keeps to the head's lower right; the tunnel is flung at
+// pulse and stream back up the road, and flares a second time on the road; the far end carries a heart of
+// fine grains still while the courses run past it; the comet keeps to the head's lower right; the tunnel is flung at
 // the tear and gone before the next window; every state a function of the instant.
 //
 //   node stages/stage4/snapshots/tunnel.mjs <the project, as a file URL>
@@ -90,8 +91,10 @@ const first = {
   comet: 0,
   discs: count.comet,
   motes: count.comet + count.discs,
-  vapour: count.comet + count.discs + count.motes,
-  sparks: count.comet + count.discs + count.motes + count.vapour,
+  air: count.comet + count.discs + count.motes,
+  vapour: count.comet + count.discs + count.motes + count.air,
+  sparks: count.comet + count.discs + count.motes + count.air + count.vapour,
+  heart: count.comet + count.discs + count.motes + count.air + count.vapour + count.sparks,
 };
 const frame = rig.stationFrameAt((PULSE + 1) / FILM.fps);
 const e = frame.basis.elements;
@@ -480,6 +483,32 @@ say(
   `the sparks: none at k-1, ${burst.length} alive at k1 — the burst, read off the alive set, its throws spread round the head (from ${SPARKS.first}); ${sparkCounts.join("/")} drawn at k12/40/72/100 (from ${SPARKS.kept.join("–")}); at k30 ${upLeft} of ${stream.length} of the stream (every spark past the burst's ${burst.length}) stand up-left of the head, the offset dotted with (${SPARKS.bearing.join(", ")}) positive (from ${SPARKS.share * 100} %); none at k${last}`,
 );
 
+// 13b · the flare again on the road (C80, A67): the dot bursts a second time mid-glide, at the head, and
+// is spent before the hold.
+const near = (k) =>
+  of(stand(k), "sparks").filter((d) => d.at.distanceTo(deviceHead((PULSE + k) / FILM.fps + 1e-6)) < 160)
+    .length;
+say(
+  near(47) - near(44) >= 60 && near(60) <= near(44) + 6,
+  `the dot flares a second time: ${near(47) - near(44)} more sparks about the head at k47 than at k44 (from 60), all spent by k60 (${near(60)} about it, the road's own ${near(44)})`,
+);
+
+// 13c · the tunnel's heart (C80, A67): the far end carries a core of 6,200 fine grains, still while the
+// courses are carried past it, none of them resolving.
+const heartNow = of(stand(50), "heart");
+const after = new Map(of(stand(51), "heart").map((d) => [d.i, d.at]));
+const heartDrift = heartNow
+  .filter((d) => after.has(d.i))
+  .map((d) => d.at.distanceTo(after.get(d.i)));
+const widestHeart = heartNow.reduce((w, d) => Math.max(w, d.wide), 0);
+say(
+  heartNow.length >= 4000 &&
+    widestHeart <= 3.5 &&
+    heartDrift.length > 300 &&
+    heartDrift.reduce((w, n) => Math.max(w, n), 0) <= 14,
+  `the heart: ${heartNow.length} grains drawn at k50 (from 4,000), the widest ${widestHeart.toFixed(1)} px (from 3.5), none moved more than ${heartDrift.reduce((w, n) => Math.max(w, n), 0).toFixed(1)} px over k50–51 while the courses run (from 14)`,
+);
+
 // 14 · A37: the comet kept at the head's lower right through the flight, and nothing of it before the tunnel.
 const cometAt = [12, 40, 72, 100].map((k) => stand(k));
 const hearts = cometAt.map((now) => heart(now, "comet").film);
@@ -576,7 +605,8 @@ say(
     racks.material.fragmentShader.includes("max(dot(n,") &&
     racks.material.vertexShader.includes("instanceMatrix * vec4(position") &&
     within >= 300 &&
-    mid.things.length <= count.comet + count.discs + count.motes + count.vapour + count.sparks,
+    mid.things.length <=
+      count.comet + count.discs + count.motes + count.air + count.vapour + count.sparks + count.heart,
   `the racks are lit by the system's solid — the clone shares its head's light and takes each instance's matrix — and the motes ride inside the tunnel (${within} of ${count.motes} drawn before the camera at k50, from 300; the dust's ${mid.things.length} within the device's whole count)`,
 );
 
