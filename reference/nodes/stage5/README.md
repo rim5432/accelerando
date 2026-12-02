@@ -1,9 +1,9 @@
-# Stage 5 · node analyses
+# Stage 5 · node analyses and stage records
 
 > One folder per slot; the act's shared space, camera and evidence notes are below. The expression
 > stays in [`../../../stages/stage5/design/aesthetic.md`](../../../stages/stage5/design/aesthetic.md).
-> The copy register stays in [`../../../stages/stage5/design/content.md`](../../../stages/stage5/design/content.md);
-> the middle run's sequence lock stays in [`../../../stages/stage5/design/sequence-13-15.md`](../../../stages/stage5/design/sequence-13-15.md).
+> The copy register stands in [`content.md`](content.md); the middle run's sequence lock
+> in [`sequence-13-15.md`](sequence-13-15.md).
 
 These are ours, not the reference's: the set, the camera, the measured correspondence and the
 numbers are readings of what this stage builds. The reference's own pages remain the stronger
@@ -176,8 +176,8 @@ or `unresolved` where they could not be.
 | Record | Where |
 |---|---|
 | The expression reading and its `A` clauses | [`../../../stages/stage5/design/aesthetic.md`](../../../stages/stage5/design/aesthetic.md) |
-| The copy register | [`../../../stages/stage5/design/content.md`](../../../stages/stage5/design/content.md) |
-| The middle run's sequence lock | [`../../../stages/stage5/design/sequence-13-15.md`](../../../stages/stage5/design/sequence-13-15.md) |
+| The copy register | [`content.md`](content.md) |
+| The middle run's sequence lock | [`sequence-13-15.md`](sequence-13-15.md) |
 | The stage's entry, layers and open items | [`../../../stages/stage5/README.md`](../../../stages/stage5/README.md) |
 
 ## Sources

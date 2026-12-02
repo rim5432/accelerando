@@ -92,7 +92,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 ### Slot 13 · Self-build · 2026.02 → 04
 
-**Object pages.** [`space.md`](space.md) · Slot 13; [`camera.md`](camera.md) · Slot 13; [`sequence-13-15.md`](sequence-13-15.md) · Frame 13.
+**Object pages.** [`space.md`](space.md) · Slot 13; [`camera.md`](camera.md) · Slot 13; [`sequence-13-15.md`](../../../reference/nodes/stage5/sequence-13-15.md) · Frame 13.
 
 | # | Clause | Decided |
 |---|---|---|

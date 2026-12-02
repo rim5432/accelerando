@@ -26,7 +26,7 @@ In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md) — its
 numbered `A` clauses, the page's citable form (`C41`). Stations: [`reference/nodes/stage5`](../../../reference/nodes/stage5/README.md#the-acts-space). Camera:
 [`the act's camera`](../../../reference/nodes/stage5/README.md#the-acts-camera). Measured ledger: [`the act's evidence`](../../../reference/nodes/stage5/README.md#the-acts-evidence-notes). Content register:
-[`content.md`](content.md). Results: [`log.md`](../runtime/log.md). A line is finished
+[`content.md`](../../../reference/nodes/stage5/content.md). Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log; each task carries one **Status** line naming those rows, and that
 line is where its state is read. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.

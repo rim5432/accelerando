@@ -15,4 +15,4 @@ shared notes are in its `README.md` here.
 | 6 | 0, 1, 19, 20, 21 | [stage6/README.md](stage6/README.md) |
 
 Stage 1 has no nodes and its set/camera grammar now stands in
-[`../grammar/`](../grammar/README.md), outside the stage system.
+[`../grammar/`](../grammar/README.md), outside the stage system. Stage 5 also carries its stage-level copy register and superseded sequence lock beside the act index; they are linked from it and are not node analyses.
