@@ -184,6 +184,56 @@
         scene.add(head);
         head.renderOrder = 1;
 
+        // s10's hair (stage4 · A70, C83): the bulb stands off the tangle's right flank on a thread of
+        // light that hangs out of the frame's bottom, the reference's filament. The head barely moves
+        // along it, so a comet of dots would draw nothing (A63 needs speed); the thread itself is the
+        // trail — it leaves the bulb down the picture's own vertical, leans back against the head's
+        // drift, and is cut where a tube stands in front of it.
+        const threadTex = (() => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 64;
+          canvas.height = 512;
+          const ctx = canvas.getContext("2d");
+          const along = ctx.createLinearGradient(0, 0, 0, 512);
+          along.addColorStop(0.0, "rgba(255,240,232,0.0)");
+          along.addColorStop(0.05, "rgba(255,206,176,0.98)");
+          along.addColorStop(0.22, "rgba(244,96,60,0.82)");
+          along.addColorStop(0.46, "rgba(250,140,104,0.62)");
+          along.addColorStop(0.72, "rgba(255,242,234,0.34)");
+          along.addColorStop(1.0, "rgba(255,250,246,0.0)");
+          ctx.fillStyle = along;
+          ctx.fillRect(0, 0, 64, 512);
+          const across = ctx.createLinearGradient(0, 0, 64, 0);
+          across.addColorStop(0.0, "rgba(255,255,255,0)");
+          across.addColorStop(0.38, "rgba(255,255,255,0.5)");
+          across.addColorStop(0.5, "rgba(255,255,255,1)");
+          across.addColorStop(0.62, "rgba(255,255,255,0.5)");
+          across.addColorStop(1.0, "rgba(255,255,255,0)");
+          ctx.globalCompositeOperation = "destination-in";
+          ctx.fillStyle = across;
+          ctx.fillRect(0, 0, 64, 512);
+          const map = new THREE.CanvasTexture(canvas);
+          map.colorSpace = THREE.SRGBColorSpace;
+          return map;
+        })();
+        const threadGeo = new THREE.PlaneGeometry(1, 1);
+        threadGeo.translate(0, -0.5, 0); // its origin is the bulb: the hair hangs from the head
+        const thread = new THREE.Mesh(
+          threadGeo,
+          new THREE.MeshBasicMaterial({
+            map: threadTex,
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            opacity: 0,
+          }),
+        );
+        thread.visible = false;
+        thread.renderOrder = 2;
+        scene.add(thread);
+        const HAIR_PX = 5.2; // its width, px of the film
+        const HAIR_LONG = 0.45; // its length, of the frame's height
+
         // The head's own wake in a hold (stage4/A63): a leg is not a translation, so the dot carries
         // a short comet of ember behind it \u2014 the world's, like the dash's wake, built once and posed
         // per instant from the head's own past. Only a slot with a camera.head shows it.
@@ -322,6 +372,26 @@
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
           head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
           head.getWorldPosition(headWorld);
+          // s10's hair: from the bulb down the picture's own vertical, leaned a touch back against the
+          // head's drift (stage4 · A70). Only slot 10 wears one, and it leaves the frame with the head,
+          // so the window ends on the tangle alone.
+          {
+            const on = standNode.id === "s10";
+            thread.visible = on;
+            if (on) {
+              const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+              const dist = camera.position.distanceTo(headWorld);
+              const px = (2 * Math.tan((camera.fov * Math.PI) / 360) * dist) / FILM.height;
+              const back = rig.headAt(t - 6 / FILM.fps);
+              const drift = rig.headAt(t).sub(back).dot(right) / px; // px a frame, across
+              const lean = Math.max(-0.05, Math.min(0.05, -drift * 0.02));
+              thread.position.copy(headWorld);
+              thread.quaternion.copy(camera.quaternion);
+              thread.rotateZ(lean);
+              thread.scale.set(HAIR_PX * px, HAIR_LONG * FILM.height * px, 1);
+              thread.material.opacity = smooth((frame - 980) / 10);
+            }
+          }
           // The hold's comet: sixteen dots at the head's own past instants, their light falling
           // with age and with speed, so the swoop is drawn behind the dot and not as a smear (A63).
           {

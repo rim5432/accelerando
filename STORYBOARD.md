@@ -239,11 +239,11 @@ counts are the claim.
 - window: 976–1120 (144 f, 4.800 s) · 32.533–37.333 s
 - mark: changed
 - claim: 2024.10 · "AlphaFold" · "Chemistry Nobel for predicted protein structures."
-- device: a chain that folds, then holds while the head runs out of the frame's top
+- device: a chain that folds, then holds while the head — off its right flank on a hair of light — drifts out and runs up out of the frame's top
 - verb: fold
-- camera: the tunnel is flung off; the chain is drawn; a near-hold while it folds; then the leave f1096–1110 head 1800 px: the head runs out of the frame's top, and the tangle holds to the last frame
-- joins: arrives on the flung tunnel, leaves as the head runs out of the top and the tree's root is found
-- measured: bundle 66.1 %W × 50.1 %H, fill 0.290–0.295, crossings 82–84/100², body blue ≈161 (mean; was ≈156), tube radius 11 px @1080, the tube re-laid at 1,200 rings × 32 sides, amber/leaf tips on the two free ends; entry snake 68.9 %W at f976; the leave f1096–1110, head 1,800 px up, off the frame's top by f1105; the tangle holds to f1120 with no stretch, no dim and no ghost. Debts: crossings ≈4× below REF ≈332/100²; body blue ≈161 vs REF 176–208; fill 0.290–0.295 above REF 0.188–0.235; bundle width under the REF 75.6 / 65.2 / 65.8 %W states
+- camera: the tunnel is flung off; the chain is drawn; the camera stands while it folds, the head stepping out to the tangle's right flank (glide f980–1012 head x 300 px, head 55 px); it drifts out along that flank (glide f1012–1090 head x 430 px, head 55 px); then the leave f1092–1112 head 2670 px, head x 440 px: the head runs up its hair and out of the frame's top, and the tangle holds to the last frame
+- joins: arrives on the flung tunnel, leaves as the head runs up its hair out of the top and the tree's root is found
+- measured: bundle 66.1 %W × 50.1 %H, fill 0.290–0.295, crossings 82–84/100², body blue ≈161 (mean; was ≈156), tube radius 11 px @1080, the tube re-laid at 1,200 rings × 32 sides, amber/leaf tips on the two free ends; entry snake 68.9 %W at f976; the head stands off the tangle's right flank — 0.757 W × 0.546 H at f1010 — on a hair 0.45 H long and 5.2 px wide, drifts out to 0.866 W by f1088, and leaves f1092–1112, 2,670 px up, off the frame's top by f1102 with the hair clearing behind it; the tangle holds to f1120 with no stretch, no dim and no ghost. Debts: crossings ≈4× below REF ≈332/100²; body blue ≈161 vs REF 176–208; fill 0.290–0.295 above REF 0.188–0.235; bundle width under the REF 75.6 / 65.2 / 65.8 %W states
 - source: the Nobel Prize in Chemistry 2024, 9 Oct 2024 · https://www.nobelprize.org/prizes/chemistry/2024/
 
 The prize is the claim, not the method, because the prize is dated and a prediction's quality is
