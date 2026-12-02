@@ -279,7 +279,29 @@ export function makeCameraSystem(THREE) {
     const journey = journeyAt(t);
     const beat = beatPose(journey.node, t * FILM.fps);
     const zoom = framing(journey.node).zoom;
-    return { x: (beat?.headX ?? 0) / zoom, y: (beat?.headY ?? 0) / zoom };
+    if (beat) return { x: (beat.headX ?? 0) / zoom, y: (beat.headY ?? 0) / zoom };
+    // A slot with no beat may still carry its head's own fall (stage4/A21, reference panel): a list of
+    // legs, each from where the head stands to a point in px of the film, eased out as it lands; a leg
+    // that ends at 0 puts the head back on its park before the next dash. The camera keeps its stand.
+    const legs = journey.node.camera?.head;
+    if (!legs) return { x: 0, y: 0 };
+    const frame = t * FILM.fps;
+    let x = 0;
+    let y = 0;
+    for (const leg of legs) {
+      if (frame >= leg.f1) {
+        x = leg.x;
+        y = leg.y;
+        continue;
+      }
+      if (frame > leg.f0) {
+        const u = within((frame - leg.f0) / (leg.f1 - leg.f0));
+        x += (leg.x - x) * u;
+        y += (leg.y - y) * u;
+      }
+      break;
+    }
+    return { x: x / zoom, y: y / zoom };
   }
 
   // What the camera does at an instant: the move's kind, its magnification, and where it looks — so

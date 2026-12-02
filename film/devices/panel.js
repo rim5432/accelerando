@@ -11,8 +11,8 @@ import { EMBER, RING as HOOP, inksOf, makeSprites } from "/film/systems/sprites.
 // extent divided by the push, so the plane floats clear of all four edges.
 const PANEL = { w: 797, h: 1045, radius: 20 };
 const BAR = { inset: 52, h: 88, bottom: 82, pad: 46, sendR: 30 };
-const BUBBLE = { top: 96, pad: 28, text: 38 };
-const REPLY = { top: 248, dot: 18, gap: 26, text: 34, line: 54 };
+const BUBBLE = { top: 224, pad: 28, text: 38 };
+const REPLY = { top: 372, dot: 18, gap: 26, text: 34, line: 54 };
 // The panel's centre sits this many px above the head dock. Calibrated to the reference hold:
 // the REF card centre lands at ≈54 %H (y 232–695 / 852), and the head's own projection onto the
 // station pose is camera-owned (systems/camera.js, read-only), so the absolute centre is resolved
@@ -33,18 +33,19 @@ const REPLY_TEXT = "A chat window puts the model in anyone's hands.";
 const WIN = { start: 720 - 736, end: 848 - 736 };
 const RAMP_FOR = 4; // frames the standing card settles its opacity after the pulse
 const Q_START = 4; // the first question glyph lands
-const Q_EVERY = 2; // frames a question glyph holds before the next (E11 ≈70 ms/glyph)
-const LIFT_START = Q_START + (QUESTION.length - 1) * Q_EVERY + 2; // the question lifts to its bubble
-const RING_FOR = 3; // frames the send ring lives after the lift, then it is gone (A52)
-const RING_FROM = 30; // px across the hoop opens at, about the send arrow (A52)
-const RING_TO = 38; // px across the hoop opens to over those three frames (A52)
-const RING_ALPHA = 0.9; // ember alpha while the ring lives; no capability word joins it (A52, A25)
-const R_START = LIFT_START + 4; // the reply starts beside the avatar dot
-const R_EVERY = 0.5; // the reply runs two glyphs a frame, so the full line lands before the leave
+const Q_EVERY = 1; // frames a question glyph holds before the next: 31 glyphs by f770
+const LIFT_START = Q_START + (QUESTION.length - 1) * Q_EVERY + 2; // the question lifts to its bubble (f772)
+const RING_FOR = 4; // frames the send ring lives after the lift, then it is gone (A52)
+const RING_FROM = 46; // px across the hoop opens at, about the send arrow (A52)
+const RING_TO = 62; // px across the hoop opens to over those four frames (A52)
+const RING_ALPHA = 0.95; // ember alpha while the ring lives; no capability word joins it (A52, A25)
+const R_START = LIFT_START + 14; // the reply starts beside the avatar dot (f776)
+const R_EVERY = 0.55; // under two glyphs a frame: the full line stands from f811 to the leave
 const SETTLE_FOR = 2; // frames a glyph settles from full opacity to its held shade (A53)
 const SETTLE_TO = 0.85; // held glyph opacity after the settle; the edge itself stays unfiltered (A53)
-const LEAVE = 833 - 736; // drop begins f833; 14 frames, fully out at the station's last frame
-const LEAVE_FOR = 14;
+const LEAVE = 830 - 736; // the card begins to dim at f830; the camera takes it from there (A22)
+const LEAVE_FOR = 10; // frames the card dims over before it is gone
+const CARET_FROM = 50; // frames after the pulse the head has landed: it is the caret from here on (A21)
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(Math.max(v, lo), hi);
 const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
@@ -98,7 +99,7 @@ function wrapGlyphs(ctx, text, width) {
 export function makePanel(THREE) {
   const px = (n) => n * PIXEL;
   // The outer group is the device's placed frame (the rig sets its position and quaternion); the
-  // inner body carries the leave drop, so play never overwrites the placement.
+  // inner body carries the stay's own turn and rise, so play never overwrites the placement.
   const object = new THREE.Group();
   const body = new THREE.Group();
   object.add(body);
@@ -122,7 +123,29 @@ export function makePanel(THREE) {
     new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: true }),
   );
   mesh.frustumCulled = false;
+  mesh.renderOrder = 2;
   body.add(mesh);
+
+  // The panel's body in the void: a hard cast six px off its lower-right — a second flat plane cut to
+  // the same round, no blur, no gradient — so the card stands in front of the dark instead of being a
+  // hole in it (A19, A20).
+  const cast = document.createElement("canvas");
+  cast.width = PANEL.w;
+  cast.height = PANEL.h;
+  const castCtx = cast.getContext("2d");
+  roundedRect(castCtx, 0, 0, PANEL.w, PANEL.h, PANEL.radius);
+  castCtx.fillStyle = "rgba(0, 0, 0, 0.24)";
+  castCtx.fill();
+  const castTexture = new THREE.CanvasTexture(cast);
+  castTexture.colorSpace = THREE.SRGBColorSpace;
+  const shade = new THREE.Mesh(
+    new THREE.PlaneGeometry(px(PANEL.w), px(PANEL.h)),
+    new THREE.MeshBasicMaterial({ map: castTexture, transparent: true, depthWrite: false }),
+  );
+  shade.frustumCulled = false;
+  shade.renderOrder = 1;
+  shade.position.set(px(8), px(-8), px(-2));
+  body.add(shade);
 
   // The send gesture's one ring: an ember hoop about the arrow, alive only through the lift's beat.
   const ring = makeSprites(THREE, inksOf(THREE), 1, THREE.AdditiveBlending, 4);
@@ -179,6 +202,25 @@ export function makePanel(THREE) {
     ctx.strokeStyle = rgba(PALETTE.wire, 0.14);
     ctx.stroke();
 
+    // The head's own light on the card: 1.5 px of ember along the top and left edges, in five flat
+    // stops over 200 px, so the plane has a lit side and a dark side and no bloom (A20, A19).
+    const litFor = 200;
+    const litSteps = [0.14, 0.105, 0.07, 0.042, 0.018];
+    ctx.lineWidth = 2;
+    for (let i = 0; i < litSteps.length; i++) {
+      ctx.strokeStyle = rgba(PALETTE.ember, litSteps[i]);
+      const from = i * (litFor / litSteps.length);
+      const to = (i + 1) * (litFor / litSteps.length);
+      ctx.beginPath();
+      ctx.moveTo(from, 2);
+      ctx.lineTo(to, 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(2, from);
+      ctx.lineTo(2, to);
+      ctx.stroke();
+    }
+
     // The input bar along the lower edge: a flat field, the send place at its right end.
     // Local-up x → canvas x: add the half width (the bar's left/right are local coordinates).
     const barCanvasY = PANEL.h / 2 - barY;
@@ -210,6 +252,12 @@ export function makePanel(THREE) {
     ctx.stroke();
 
     ctx.textBaseline = "middle";
+    // Once the card is leaving, its copy is gone: the plane dims into the dark, no re-typed text
+    // is left to smear as the camera pulls away (A22).
+    if (since >= LEAVE) {
+      texture.needsUpdate = true;
+      return;
+    }
 
     if (!lifted) {
       // First beat: the question types into the bar; the ember caret rides the last glyph.
@@ -228,7 +276,7 @@ export function makePanel(THREE) {
         ctx.fillText(text[i], cursor, barCanvasY);
         cursor += ctx.measureText(text[i]).width;
       }
-      if (qGlyphs > 0) {
+      if (qGlyphs > 0 && since < CARET_FROM) {
         ctx.fillStyle = PALETTE.ember;
         ctx.fillRect(
           barCanvasX + BAR.pad + textW + 4,
@@ -258,10 +306,12 @@ export function makePanel(THREE) {
       const lines = wrapGlyphs(ctx, rText, rWidth);
       const avatarX = BAR.inset + REPLY.dot;
       const avatarY = REPLY.top + REPLY.line / 2;
-      ctx.beginPath();
-      ctx.arc(avatarX, avatarY, REPLY.dot, 0, 2 * Math.PI);
-      ctx.fillStyle = PALETTE.paper;
-      ctx.fill();
+      if (rGlyphs > 0) {
+        ctx.beginPath();
+        ctx.arc(avatarX, avatarY, REPLY.dot, 0, 2 * Math.PI);
+        ctx.fillStyle = PALETTE.paper;
+        ctx.fill();
+      }
 
       const textX = avatarX + REPLY.dot + REPLY.gap;
       lines.forEach((line, i) => {
@@ -290,11 +340,10 @@ export function makePanel(THREE) {
     // The card stands from the window's first frame at its final size; the only entrance is a
     // 4-frame opacity settle after the pulse, never an absence. Through the dash it rides the head
     // off its park (`ride` is zero from the pulse on), so the body comes in with the incoming head
-    // instead of waiting at the off-frame station. The leave drops the plane out the bottom over
-    // LEAVE_FOR frames and it is gone by the station's last frame.
+    // instead of waiting at the off-frame station. At the leave its copy clears and the plane dims
+    // where it stands over LEAVE_FOR frames, so the camera takes it out (A22).
     const leave = within(between(since, LEAVE, LEAVE + LEAVE_FOR));
     const born = within(between(since, 0, RAMP_FOR));
-    const drop = (PANEL.h + 300) * leave;
 
     const qGlyphs = clamp(Math.floor((since - Q_START) / Q_EVERY) + 1, 0, QUESTION.length);
     const lifted = since >= LIFT_START;
@@ -305,9 +354,13 @@ export function makePanel(THREE) {
     body.visible = since > WIN.start && since < WIN.end;
     if (!body.visible) return;
     body.scale.setScalar(1);
-    body.position.set(0, px(-drop), 0);
+    // The card turns two and a half degrees and rises three px across its whole stay: the plane is read
+    // from slightly off its normal and its lit left edge comes forward, never a wobble (A19, A20).
+    const turn = within(clamp(since / LEAVE));
+    body.rotation.y = (2.5 * Math.PI) / 180 * turn;
+    body.position.set(0, px(3 * turn), 0);
     if (ride) body.position.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()));
-    mesh.material.opacity = 0.85 + 0.15 * born;
+    mesh.material.opacity = (0.85 + 0.15 * born) * (1 - leave);
 
     // The send ring opens with the question's own lift frame, grows RING_FROM → RING_TO over its
     // three frames, and is put away after them; it carries no capability copy (A52, A25).
