@@ -21,7 +21,10 @@ const CAP_WIDTH = (CAP_PX[0] + CAP_PX[1]) / 2;
 // target frame, so the outer object stays visible for the whole composition; the window gate lives
 // on the inner body group instead (the racks/panel pattern).
 const NODE = NODES.find((node) => node.id === "s10");
-const WINDOW_IN = NODE.f0 - NODE.change.arrive;
+// The camera crosses into the slot through the strand itself until it lands; the body stands only
+// once it has, so the entrance is the dash and the strand is already in place when it arrives
+// (stage4/C84).
+const WINDOW_IN = 12;
 const WINDOW_OUT = NODE.f1 - NODE.change.arrive;
 
 // Fold anchors in local frames k = f − 976 (the window's own clock). The zigzag stands on k0; the
@@ -30,7 +33,7 @@ const WINDOW_OUT = NODE.f1 - NODE.change.arrive;
 // the head's own climb, not a leave of the mass (A70): nothing drops out, so the window's last frame
 // is the tangle still standing.
 const K_ARRIVE = 16;
-const K_BUNDLE = 50;
+const K_BUNDLE = 62;
 // k = since + K_ARRIVE, so the window's last frame is k = WINDOW_OUT + K_ARRIVE.
 const K_HOLD_END = WINDOW_OUT + K_ARRIVE;
 
@@ -385,11 +388,18 @@ export function makeChain(THREE) {
   // rather than happening everywhere at once: the reference's S folds from its top end, and a uniform
   // blend reads as a dissolve — the whole S is half-tangled at once instead of curling in. Exposed for
   // measurement.
-  const FOLD_AFTER = 14; // frames the S stands once the crash has cleared, before the collapse
-  const FOLD_STAGGER = 10; // frames between the top ring reaching C and the last one
+  const FOLD_AFTER = 22; // frames the S stands once the crash has cleared, before the collapse
+  const FOLD_STAGGER = 6; // frames between the top ring reaching C and the last one
   const FOLD_START = K_ARRIVE + FOLD_AFTER;
   const FOLD_SPAN = K_BUNDLE - FOLD_START - FOLD_STAGGER;
+  const FOLD_END = FOLD_START + FOLD_SPAN + FOLD_STAGGER;
+  // The bundle's own centre: the standing S is pulled toward it as the fold runs, so the strand that
+  // has not curled yet shrinks into the knot instead of standing beside it as a second long curve
+  // (stage4/C84). On the fold's first frame the pull is one and the S is exactly as it stood.
+  const C0 = C.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]).map((v) => v / N);
   function pointsAt(k) {
+    // The fold's own progress, whole-strand: the strand tightens into the box while it curls.
+    const pull = 1 - 0.92 * within(between(k, FOLD_START, FOLD_END));
     for (let i = 0; i < N; i++) {
       const g = within(
         between(
@@ -398,11 +408,9 @@ export function makeChain(THREE) {
           FOLD_START + FOLD_SPAN + (i / (N - 1)) * FOLD_STAGGER,
         ),
       );
-      P[i].set(
-        A[i][0] + (C[i][0] - A[i][0]) * g,
-        A[i][1] + (C[i][1] - A[i][1]) * g,
-        A[i][2] + (C[i][2] - A[i][2]) * g,
-      );
+      const ax = C0[0] + (A[i][0] - C0[0]) * pull;
+      const ay = C0[1] + (A[i][1] - C0[1]) * pull;
+      P[i].set(ax + (C[i][0] - ax) * g, ay + (C[i][1] - ay) * g, A[i][2] + (C[i][2] - A[i][2]) * g);
       // A hair of depth along the strand's order: every self-crossing of the bundle is otherwise
       // coplanar, and two coplanar surfaces fight for the pixel, which is what the little hard flaps
       // at the overlaps were. 24 px over the whole strand is invisible in a perspective camera.
@@ -545,12 +553,9 @@ export function makeChain(THREE) {
     // head's own climb (A70) and the last image is the tangle still standing. Nothing dissolves and
     // nothing drops out; the slow turn above is the whole of the bundle's motion from the hold on.
     body.position.set(0, 0, 0);
-    // Through the dash the strand rides in with its head off its park, instead of waiting at the
-    // off-frame station; ride is zero from the pulse on. The probe passes a number here, so only a
-    // real vector rides.
-    if (ride && typeof ride.clone === "function") {
-      body.position.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()));
-    }
+    // The strand does not ride in with the head (stage4/C84): the window opens on it standing, in place,
+    // so the slot begins with a cut and not with a slide. `ride` is taken by the slots that want it.
+    void ride;
     body.scale.set(1, 1, 1);
     mat.uniforms.opacity.value = 1;
   }

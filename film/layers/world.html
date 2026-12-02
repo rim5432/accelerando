@@ -348,7 +348,13 @@
           const tunnel = standNode.id === "s09";
           // The tube's light is set below, once the devices have lent the head its pen (stage5 · the island's line).
           const lit = () => {
-            if (frame >= HUD_EXIT.f0) curveTube.setWindow(journeyAt(t).s, true);
+            // Slot 10 keeps no world line at all (stage4/C84): the bulb stands on the strand's own
+            // filament, and the stretch of the world curve left cooling behind the dash read as a second
+            // long curve beside the strand while the fold ran.
+            if (standNode.id === "s10") {
+              curveTube.setWindow(journeyAt(t).s, false, 0);
+              trail.set(journeyAt(t).s, since, 0);
+            } else if (frame >= HUD_EXIT.f0) curveTube.setWindow(journeyAt(t).s, true);
             else if (tunnel) {
               curveTube.setWindow(journeyAt(t).s, false, 0);
             } else if (standNode.trail?.keep === undefined)
@@ -389,7 +395,7 @@
               thread.quaternion.copy(camera.quaternion);
               thread.rotateZ(lean);
               thread.scale.set(HAIR_PX * px, HAIR_LONG * FILM.height * px, 1);
-              thread.material.opacity = smooth((frame - 980) / 10);
+              thread.material.opacity = smooth((frame - 1026) / 10);
             }
           }
           // The hold's comet: sixteen dots at the head's own past instants, their light falling

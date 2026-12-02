@@ -68,7 +68,7 @@ export const NODES = [
   { slot: 10, id: "s10", kind: "free", f0: 976, f1: 1120, u: 0.949979, at: 2024.833333,
     name: "AlphaFold", date: "2024.10", dateTo: null, dateAt: null,
     title: "AlphaFold", sub: "Chemistry Nobel for predicted protein structures.", lines: null, change: { clear: 976, clearEnd: 980, decode: 984, arrive: 992, focusEnd: 1000 },
-    camera: { beats: [{"name": "glide", "f0": 980, "f1": 1012, "headY": 55, "headX": 300}, {"name": "glide", "f0": 1012, "f1": 1090, "headY": 55, "headX": 430}, {"name": "leave", "f0": 1092, "f1": 1112, "headY": 2670, "headX": 440}] } },
+    camera: { beats: [{"name": "glide", "f0": 1004, "f1": 1012, "headY": 130, "headX": 240}, {"name": "glide", "f0": 1012, "f1": 1026, "headY": 50, "headX": 315}, {"name": "glide", "f0": 1032, "f1": 1090, "headY": 55, "headX": 430}, {"name": "leave", "f0": 1092, "f1": 1112, "headY": 2670, "headX": 440}] } },
   { slot: 11, id: "s11", kind: "free", f0: 1120, f1: 1264, u: 0.956387, at: 2025.083333,
     name: "DeepSeek-R1", date: "2025.01", dateTo: null, dateAt: null,
     title: "DeepSeek-R1", sub: "A long chain of reasoning before it answers.", lines: null, change: { clear: 1120, clearEnd: 1124, decode: 1128, arrive: 1136, focusEnd: 1144 },

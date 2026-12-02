@@ -688,14 +688,21 @@
         "beats": [
           {
             "name": "glide",
-            "f0": 980,
+            "f0": 1004,
             "f1": 1012,
-            "headY": 55,
-            "headX": 300
+            "headY": 130,
+            "headX": 240
           },
           {
             "name": "glide",
             "f0": 1012,
+            "f1": 1026,
+            "headY": 50,
+            "headX": 315
+          },
+          {
+            "name": "glide",
+            "f0": 1032,
             "f1": 1090,
             "headY": 55,
             "headX": 430
