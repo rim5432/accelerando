@@ -1,0 +1,220 @@
+# Stage 5 · node analyses
+
+> One folder per slot; the act's shared space, camera and evidence notes are below. The expression
+> stays in [`../../../stages/stage5/design/aesthetic.md`](../../../stages/stage5/design/aesthetic.md).
+> The copy register stays in [`../../../stages/stage5/design/content.md`](../../../stages/stage5/design/content.md);
+> the middle run's sequence lock stays in [`../../../stages/stage5/design/sequence-13-15.md`](../../../stages/stage5/design/sequence-13-15.md).
+
+These are ours, not the reference's: the set, the camera, the measured correspondence and the
+numbers are readings of what this stage builds. The reference's own pages remain the stronger
+source wherever they disagree.
+
+| Slot | Node | Set | Camera | Evidence | Numbers |
+|---|---|---|---|---|---|
+| 11 | [node11](node11/README.md) | [space.md](node11/space.md) | [camera.md](node11/camera.md) | [evidence.md](node11/evidence.md) | [numbers.csv](node11/numbers.csv) |
+| 12 | [node12](node12/README.md) | [space.md](node12/space.md) | [camera.md](node12/camera.md) | [evidence.md](node12/evidence.md) | [numbers.csv](node12/numbers.csv) |
+| 13 | [node13](node13/README.md) | [space.md](node13/space.md) | [camera.md](node13/camera.md) | [evidence.md](node13/evidence.md) | [numbers.csv](node13/numbers.csv) |
+| 14 | [node14](node14/README.md) | [space.md](node14/space.md) | [camera.md](node14/camera.md) | [evidence.md](node14/evidence.md) | [numbers.csv](node14/numbers.csv) |
+| 15 | [node15](node15/README.md) | [space.md](node15/space.md) | [camera.md](node15/camera.md) | [evidence.md](node15/evidence.md) | [numbers.csv](node15/numbers.csv) |
+| 16 | [node16](node16/README.md) | [space.md](node16/space.md) | [camera.md](node16/camera.md) | [evidence.md](node16/evidence.md) | [numbers.csv](node16/numbers.csv) |
+| 17 | [node17](node17/README.md) | [space.md](node17/space.md) | [camera.md](node17/camera.md) | [evidence.md](node17/evidence.md) | [numbers.csv](node17/numbers.csv) |
+| 18 | [node18](node18/README.md) | [space.md](node18/space.md) | [camera.md](node18/camera.md) | [evidence.md](node18/evidence.md) | [numbers.csv](node18/numbers.csv) |
+
+## The act's space
+
+### The act's sets in order
+
+| Slot | Family | What stands | Ground |
+|---|---|---|---|
+| 11 | **Volume** | the search tree: `wire` links, one lit path, the head at the path's front | none — `void` |
+| 12 | **Paper** | the beam-drawn plane figure: circles, chords, secants, points A–P as staging | none — `void` |
+| 13 | **Volume** | the self-building lineage: one polyhedron family weaving, emitting, knitting a bowl, pouring, sealing into the next denser self | none — `void` |
+| 14 | **Volume** | the world-seed: the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the bare caret; the island paving in from its corner from f1688 | none — `void` until the island paves in |
+| 15 | **World** | the floating island from seed 1728: block terrain born column by column, water its own pass, the sky quad and the sun's pass; the only made landscape of the history | the island's own ground; the sky quad fills the far band |
+| 16 | **Void** | no set: the disc's last lit frames washed to `paper`; the gate holds the white | none |
+| 17 | **Void** | no set: the receding disc smeared past, then black; the origin at the frame's centre | none |
+| 18 | **Flat station → Volume → Volume (orb) → Volume (terrain field)** | four sets in one node, handed off without a cut: typed equation, particle cloud, orb, rising terrain | none until the terrain rises; no world token |
+
+The four world tokens (`leaf`, `loam`, `water`, `sky`) appear in slot 15 and nowhere else in
+this act ([`frame.md`](../../../frame.md) · *Palette*). Slot 18's terrain is the instanced field
+in `dust` and `wire` tones; it carries no world token.
+
+### Depth bands
+
+Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.md`](../../grammar/space.md)
+· *Depth bands*). Measured here from `frames.csv` `obj_*` at each hold frame; the capture is
+480 × 852, fractions are of that frame.
+
+| Slot | Station band | Void band | Screen band | Overlay |
+|---|---|---|---|---|
+| 11 | the tree, root lower frame, crown upward | star dots behind the links | year, title, subtitle; no world label | the beam's line, the head's glow |
+| 12 | the figure and its point labels | star field behind the ink | year, title, subtitle | the beam as pen |
+| 13 | the working column — the self, its bowl and the falling leftovers | star dots behind the wire; the void's fade keeps a scatter (`void.js` · FADE s13) | year, title, subtitle (the card sits high, the reference's own measure); no model label | the device's own exposure smear; the head away |
+| 14 | the seed, its two dots and the wire ring; then the island paving in | star dots behind the wire (`void.js` · FADE s14) | date only (2026.05 → 06); the bare caret mid-right | the beam's line through the island's centre, the head above it |
+| 15 | the island's blocks, its water, its sky quad | the sky quad fills the far band; no stars | year, title, subtitle; the HUD card at 59.0; no in-world prompt | the beam's line through the island's centre; the head above it, shown at the lift |
+| 16 | empty — the station is washed out | stars gone with the wash | the HUD steps out itself under the gate | the beam's last light |
+| 17 | empty after the dive | black space; the origin at centre | the date crosses `dip`; no subtitle | the beam's line, the head at centre |
+| 18 | the four states in turn | star dots behind the equation and the cloud | year, title, subtitle | the beam's line through all four |
+
+### Set rhymes held in this act
+
+- **Line against line.** Slot 11's search tree and slot 12's paper figure are both flat line on
+  `void` (`reference/grammar/space.md` · *Set rhymes*, *Plane against plane*); what the pair reads
+  as is [`aesthetic.md`](../../../stages/stage5/design/aesthetic.md) · Slot 11 and Slot 12.
+- **The world's two births.** Slot 14's seed imploding to its dots and slot 15's island paving
+  in from its corner keep the reference's pairing of a world promised and a world delivered;
+  the pairing's reading is [`aesthetic.md`](../../../stages/stage5/design/aesthetic.md) · Slot 14 and Slot 15.
+- **The beam through the proof.** Slot 18's four states keep one line and one head; the line is
+  the film's pen from the first drawn link to the last terrain rise.
+
+### What this space refuses
+
+- No floor under slots 11–14 and 16–17; the only ground in the act is slot 15's terrain and
+  slot 18's late rise.
+- No room, no enclosure; no set encloses the camera in this act.
+- No scale reference: no hands, no desks, no people. Every size is relative to the station
+  beside it; the station's fraction of frame width is the only ruler
+  (`reference/grammar/space.md` · *What the space refuses*).
+- No colour read off the capture: our palette is `frame.md`'s.
+
+## The act's camera
+
+### The act's camera in one paragraph
+
+The act holds far more than it travels: five stations perform while the camera reads them, one
+world is flown through and left from above, and two erasures spend no move at all — the white
+gate stops the camera, the fall is one whip and then a hold. The act's only sideways track is
+slot 18's, across the cloud's two lobes; its only fly-through is slot 15's; its one exceptional
+roll is slot 17's whip (`frame.md` · *Motion look*, *Roll*). Speeds below are the reference's
+measured rows on the 480 × 852 capture (px/s, %/s, °/s); our design bands are the grammar's
+([`reference/grammar/camera.md`](../../grammar/camera.md) · *The eight moves, as our bands*).
+
+### Shot-list conventions
+
+- **Shot size.** The grammar's holds and travels: near-hold, frontal hold with slow push,
+  lateral glide, pull-back, punch/dive, lift/drop, fly-through, crane up, sideways track, whip
+  with roll. No sixth move is named.
+- **Angle · height.** Stations are read frontally, eye-level to the plane; the world is read
+  from player height, then from above; the void is read from the origin outward.
+- **Lens.** One lens for the film; there is no lens change inside a node
+  ([`reference/grammar/camera.md`](../../grammar/camera.md) · *What this camera never does*).
+- **Distance.** A station sits in the half-to-four-fifths width band at its hold and may be
+  approached to ×1.42 and no closer inside a node.
+- **Focus.** The device's point: the lit path, the figure's points, the shell's joint, the
+  sphere's rim, the terrain, the disc, the beam line. Depth blur is banded by depth inside one
+  scene, never per object.
+- **Shutter.** One, four or eight instants of 0.43 of a frame, by how far the world slides:
+  hold crisp, dash four, whip eight (`stage2/design/choices.md` · C47). The HUD is never
+  smeared; the stars and the head's glow take the smear at every move.
+
+### Anchors across the act
+
+- **The HUD does not move** in any slot: year centred, title and subtitle on their baselines,
+  through every push, glide and whip (`reference/08_notes/camera.md` § 4; `stage2/K6`).
+- **The head parks on the device.** Slot 11 on the lit path's front; slot 12 at point A; slot 13
+  away from the frame (`headAway`, its travel carried); slots 14–15 on the curve one unit above
+  the island's centre, out of the stand's frame until the camera lifts (`C69`); slot 16
+  none; slot 17 at the origin; slot 18 at the right edge, then on the beam. It re-aims by an
+  edge in 0.2–0.5 s at 400–1,500 px/s.
+- **Occlusions.** The HUD band is kept clear in every framing; no station piece crosses it.
+  Slot 14's prompt is a bare caret mid-right; slot 15 carries no in-world prompt,
+  only the HUD card.
+
+### Transitions in and out
+
+| Gap | Kind | What leaves | What arrives |
+|---|---|---|---|
+| 10 → 11 | warp | the folding chain, lower-left | the tree's root, from the head's line |
+| 11 → 12 | warp | the tree, vertical streaks | the figure, point A; head out bottom and back up |
+| 12 → 13 | warp (rain) | the figure, up-left | the shell pair's first shell; head out bottom-right and back up |
+| 13 → 14 | hand-off, no cut | the open bowl over the third ball, the entering tip below | the lineage's swap point `EXIT` — bowl 3 closes into ball 4; the seed's core ignites there |
+| 14 → 15 | descent | the stand leaves the overlook mid-move, the island paving toward the upper right | the same descent onto the same ground — one curve across the seam (`C70`) |
+| 15 → 16 | white gate (designed; not built) | the island floods with its own light toward the gate (`BLOOM` from f1872); at v38 the frame meets black at f1888 | the held white; the whip head-start |
+| 16 → 17 | whip head-start | the white has not gone | the fall through the void |
+| 17 → 18 | black hold | the disc, already gone | the equation types on black |
+| 18 → 19 | climb up the beam | the terrain falls away below | the credit's two lines |
+
+### What this camera never does
+
+No cut inside a node. No roll outside a named move: slot 17's whip — slots 14–15's generated
+lines carry none, r 0 on every key (`C70`). No push past ×1.42 inside a node. No travel sideways
+except a named glide or track. No move of the HUD.
+No second camera, no lens change, no rack focus outside a node's declared focus move
+(`reference/grammar/camera.md` · *What this camera never does*).
+
+## The act's evidence notes
+
+### Re-segmentation note (slots 16, 17, 18)
+
+The reference's nodes 16, 17 and 18 occupy **63.3–79.0 s** (15.7 s, f1899–2370). Our slots
+16, 17 and 18 occupy **62.933–81.067 s** (18.133 s, f1888–2432), and the two stretches are
+cut at different places. The frame windows do not line up node-to-node; each row below states
+which reference states fall inside which of our windows, and which part of a state a window
+covers. Where the reference stops: R18 ends at f2370 (79.0 s); our S18 runs to f2432
+(81.067 s), and f2370–2432 has no reference frame. Our S16 opens at f1888, before the
+reference's R16 at f1899. In the overlap, states are read by content — the design's joins —
+not by frame index.
+
+### Status key
+
+A cell is `<our state> · <ledger state>`. Our state is `designed` while the slot is designed only,
+`built` once its window renders out of the film, `filmed · delivered` once accepted. The ledger
+state is `complete` where the arrival, hold and departure frames were read,
+or `unresolved` where they could not be.
+
+- **`designed · complete`** — six frames read at the listed times; the set and the camera row above
+  are evidenced by the contact sheet and the measured tables.
+- **`built · complete`** — the window renders out of the film; `landed` marks the trunk (`L90`), and
+  the correspondence above is read against that render.
+- **`filmed · delivered`** — the window is accepted as the shot; its ledger row is still complete.
+- **`designed · unresolved`** — a frame could not be read; the ledger state is unresolved, and such
+  a slot admits no camera choice ([`roadmap.md`](../../../stages/roadmap.md) · *Evidence proves*). No slot in
+  this act is unresolved.
+
+## The stage's other records
+
+| Record | Where |
+|---|---|
+| The expression reading and its `A` clauses | [`../../../stages/stage5/design/aesthetic.md`](../../../stages/stage5/design/aesthetic.md) |
+| The copy register | [`../../../stages/stage5/design/content.md`](../../../stages/stage5/design/content.md) |
+| The middle run's sequence lock | [`../../../stages/stage5/design/sequence-13-15.md`](../../../stages/stage5/design/sequence-13-15.md) |
+| The stage's entry, layers and open items | [`../../../stages/stage5/README.md`](../../../stages/stage5/README.md) |
+
+## Sources
+
+### Space
+
+| What | Where |
+|---|---|
+| The families, bands, support/ground/void, rhymes and refusals | [`reference/grammar/space.md`](../../grammar/space.md) |
+| Station extents at each hold | [`reference/03_motion/frames.csv`](../../03_motion/frames.csv) `obj_*` |
+| One still per node | [`reference/11_aesthetics/imagery/stills.csv`](../../11_aesthetics/imagery/stills.csv) |
+| Node windows, devices, verbs | [`reference/07_timeline/nodes.csv`](../../07_timeline/nodes.csv) |
+| The reference's per-node sets and phases | [`reference/06_script/script.md`](../../06_script/script.md) § 10–14 |
+| Our copy, device, verb, joins | [`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 11–18; [`stage1/design/choices.md`](../../../stages/stage1/design/choices.md) · C18–C25 |
+| The palettes, materials, light and gates | [`frame.md`](../../../frame.md) · *Palette*, *Light*, *Materials*, *The gates* |
+| Contact sheets for the act | [`evidence.md`](README.md#the-acts-evidence-notes) · `work/evidence/` `s5-11` … `s5-18` (gitignored) |
+
+### Camera
+
+| What | Where |
+|---|---|
+| The eight moves and their bands | [`reference/08_notes/camera.md`](../../08_notes/camera.md) § 1 |
+| Per-scene speeds, zoom, roll, what holds still | same, § 2, rows 10, 11, 12, 12b, 13, G, 13b, 14 |
+| Gaps: streaks, star drift, old device, head | same, § 3 |
+| HUD fixity, park table, head rides and absences | same, § 4 |
+| The eight rules, applied or bent | same, *For our rebuild* |
+| Measured per-frame rows | [`reference/03_motion/camera.csv`](../../03_motion/camera.csv), [`frames.csv`](../../03_motion/frames.csv), [`head_runs.csv`](../../03_motion/head_runs.csv), [`hud.csv`](../../03_motion/hud.csv) |
+| Our named moves and joins | [`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 11–18; [`film/timing.js`](../../../film/timing.js) · s11–s18 |
+
+### Evidence
+
+| What | Where |
+|---|---|
+| Per-frame objects, extents, luma, flash | [`reference/03_motion/frames.csv`](../../03_motion/frames.csv) |
+| Per-frame camera fit, speed, zoom, roll, inliers | [`reference/03_motion/camera.csv`](../../03_motion/camera.csv) |
+| Head parks and rides | [`reference/03_motion/head_runs.csv`](../../03_motion/head_runs.csv); `reference/08_notes/camera.md` § 4 |
+| One still per node | [`reference/11_aesthetics/imagery/stills.csv`](../../11_aesthetics/imagery/stills.csv) |
+| Contact sheets, six frames per slot | `work/evidence/s5-11.jpg` … `s5-18.jpg` (gitignored; nothing committed) |
+| Node windows and verbs | [`reference/07_timeline/nodes.csv`](../../07_timeline/nodes.csv) |
+| Our windows and change steps | [`film/timing.js`](../../../film/timing.js) · s11–s18, `GATES` |

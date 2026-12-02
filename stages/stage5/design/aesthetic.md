@@ -3,8 +3,9 @@
 This is the fifth design page of stage 5, beside [`plan.md`](plan.md) (what is built),
 [`choices.md`](choices.md) (what was decided), [`rationale.md`](rationale.md) (why), and
 [`constraints.md`](constraints.md) (how it is checked). The set is read in
-[`space.md`](space.md), the camera in [`camera.md`](camera.md), and the correspondence with the
-reference in [`evidence.md`](evidence.md). This page decides nothing by itself: a decision it
+[`the act's space`](../../../reference/nodes/stage5/README.md#the-acts-space), the camera in
+[`the act's camera`](../../../reference/nodes/stage5/README.md#the-acts-camera), and the correspondence with the
+reference in [`the act's evidence`](../../../reference/nodes/stage5/README.md#the-acts-evidence-notes). This page decides nothing by itself: a decision it
 names is a row in `choices.md`; C6 admits the page. It reads the object, the material, the
 stance and the expression; it carries no set dimension and no camera magnitude — those are
 measured on the pages above and cited here. The bed is film-wide, and this page states what the

@@ -1,0 +1,17 @@
+# Slot 13 · Evidence
+
+> The measured correspondence for slot 13. Anchor: [`README.md`](README.md). Set: [`space.md`](space.md). Camera: [`camera.md`](camera.md).
+> The act's shared evidence notes: [`../README.md`](../README.md#the-acts-evidence-notes).
+
+| Field | Reading |
+|---|---|
+| Original frames (arrive · hold · leave) | 1401 · 1584 · 1626 |
+| Times (s) | 46.7–54.2; hold 52.80 |
+| Still | `reference/11_aesthetics/imagery/stills.csv` row 13, f1584, "two wireframe spheres; one rebuilding"; sheet `work/evidence/s5-13.jpg` |
+| Set observed | Two geodesic shells of one family: lower closed, upper cut into a bowl; 48 fragments; model labels floating; bbox (166, 383)–(364, 823), 41.2 % × 51.6 %, `obj_n` 46,479, centroid 56.2 % ×, 67.0 % y; second state f1600 opens to 55.8 % × 57.4 % |
+| Camera measured | Note `reference/08_notes/camera.md` § 2 · row 12. Fling 46.7–47.1: +180, +234 px/s; zoom +42 %/s; roll 0 — thin fit, note value only. Hold while the stack sinks in steps 47.6–50.4: +6, +38 px/s (peak 470); zoom +1 %/s; roll 0. Glide right then back 50.4–53.3: +102, +91 then −25, +38 px/s; zoom +3 then +5 %/s; roll −3.4 then +1.6 °/s. `reference/03_motion/camera.csv`: f1401–1413 ok 3/13; f1428–1512 ok 76/85; f1512–1599 ok 78/88. Head rides up 175 px/s 47.6–48.9 |
+| RE source | `reference/08_notes/camera.md` § 2 row 12; `reference/11_aesthetics/imagery/readings.md` § 13; `reference/07_timeline/nodes.csv` 13; `reference/11_aesthetics/correspondence.md` 13; `reference/06_script/script.md` § 12 |
+| Our frames | f1408–1568; `change` 1408/1412/1416/1424/1432; 46.933–52.267 s, 160 f |
+| Our set and camera | [`space.md`](space.md) · Slot 13, Volume, the self-building lineage — `devices/self-build.js` · `makeLineage`, the s13 factory `makeSelfBuild` wraps it; [`camera.md`](camera.md) · Slot 13: the camera holds the rig's stand after the crossing, the head out of the shot; the smear an exposure in linear light · owner C65, C60, K18 |
+| Difference | Reference: models building models — the world slides in two bell-shaped pulses handing each finished self out the bottom, the head climbs a line and leaves by the right edge (f1541), the window ends on an open bowl over a wire ball; rival model labels on solids, 7.5 s, 2026.02 → .04 ticking. Ours: the same grammar as built (`C65`) — the lineage device, sixteen tiles under `inner`, the smear an exposure of four quarter-frame copies (EXPOSURE step 0.25, damp 0.85, SUB 4) screened in linear light, SLIDE_LIGHT 0.7 at a bell's steepest, LINE 0.06 / HALO 0.0025 / DOT 0.15 / STRUT_PX 1.6 / HALO_PX 5.5 / DOT_PX 6.5; the red head out of the shot (the owner's rulings of 2026-11-30 — no snowman, one polyhedron whose shell opens and blooms, the head not forced in); the model labels not drawn (`facts.labels` exports anchors, the wording owed to the mount, `C24`); the tokens in the spill ours and generic. Disc luma, display 0–255, ours against the original (`D:\myhyperframes\_scratch\s1315\r13\v23-run.log`): smear f1544 disc (222,480,60) mean 79.8 p50 80 p75 90 p90 100 p99 120 against 83.5 / 81 / 97 / 113 / 135; still f1530 disc (164,330,50) mean 43.0 p50 20 p75 78 p90 102 p99 144 against 39.3 / 22 / 68 / 102 / 174; f1494 disc (286,432,55) mean 60.7 p99 99 against 54.7 / 128; ball 2 f1530 (325,583,50) mean 32.7 p99 117 against 21.2 / 130. The camera holds the rig's stand; 5.333 s / 160 f, 2026.02 → .04 ticking. Built in the stage worktree, unlanded. |
+| Status | built · complete |

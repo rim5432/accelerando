@@ -1,0 +1,8 @@
+metric,value,unit,frames,source,note
+reference_idx,18,,f1944,reference/07_timeline/nodes.csv,
+reference_t0,64.8,s,f1944,reference/07_timeline/nodes.csv,
+reference_t1,79.0,s,f2370,reference/07_timeline/nodes.csv,
+reference_sec_len,14.2,s,,reference/07_timeline/nodes.csv,
+ours_t0,73.600,s,f2208,film/timing.js s18,
+ours_t1,81.067,s,f2432,film/timing.js s18,exclusive
+ours_frames,224,frame,f2208,film/timing.js s18,

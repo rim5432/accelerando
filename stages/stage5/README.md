@@ -9,8 +9,10 @@ produced stay in the log.
 the owner's word of 2026-12-02 ([`design/policy.md`](design/policy.md) · P4, `C72`): the three
 devices (`self-build.js`, `world-seed.js`, `one-world.js` with the island modules) stand in
 `film/devices/` and are mounted in the trunk's `film/`; the stage branch committed them (`bfcbcce`)
-and the land carries them (`L90`). Slot 12 is delivered and accepted (`L78`); slot 16 is not built and the owner
-has spoken of it; the stage's range is open with the owner.
+and the land carries them (`L90`). The node analyses stand in
+[`reference/nodes/stage5/README.md`](../../reference/nodes/stage5/README.md); `design/space.md`,
+`design/camera.md` and `design/evidence.md` are redirects. Slot 12 is delivered and accepted (`L78`);
+slot 16 is not built and the owner has spoken of it; the stage's range is open with the owner.
 
 ## Layers
 
@@ -19,8 +21,9 @@ has spoken of it; the stage's range is open with the owner.
 | probes | `probes/` | complete and committed; the design record for the eight devices |
 | slice | `snapshots/slice-s12/` | one 144-frame vertical slice for s12; evidence, not the accepted shot (`C47`) |
 | worktree | `films/wt1/` (branch `stage/5`) | the rebuilt middle run's code — `film/`, `STORYBOARD.md`, the probe copies — committed `bfcbcce`, landed on the trunk (`C46`, `C72`; `L90`) |
+| node dossier | [`reference/nodes/stage5/`](../../reference/nodes/stage5/README.md) | act index and eight node folders — set, camera, evidence, numbers; moved from `design/` 2026-12-02 |
 
-No slot is accepted. The log's audit rows are the acceptance record, not a baseline and not a freeze.
+No slot is frozen as a baseline; the log's audit rows are the acceptance record, not a freeze.
 
 ## What exists now
 
@@ -57,10 +60,12 @@ combined hold under 1.6× of 039. Against 038 (12.9) v15 reads 15.4 (1.19×). Th
 | why stage 5 exists, what it covers | [`design/plan.md`](design/plan.md) | authoritative intent |
 | what it must obey | [`design/constraints.md`](design/constraints.md), [`design/rationale.md`](design/rationale.md) | authoritative constraints |
 | what was decided | [`design/choices.md`](design/choices.md) | decision ledger |
-| what stands in each slot | [`design/space.md`](design/space.md) | set design |
-| how each slot is shot | [`design/camera.md`](design/camera.md) | camera design |
+| what stands in each slot | [`reference/nodes/stage5`](../../reference/nodes/stage5/README.md#the-acts-space) | set design, per node |
+| how each slot is shot | [`reference/nodes/stage5`](../../reference/nodes/stage5/README.md#the-acts-camera) | camera design, per node |
 | how it should look | [`design/aesthetic.md`](design/aesthetic.md) | look brief |
-| correspondence with the original | [`design/evidence.md`](design/evidence.md) | design-time reading |
+| correspondence with the original | [`reference/nodes/stage5`](../../reference/nodes/stage5/README.md#the-acts-evidence-notes) | design-time reading, per node |
+| what copy is owed | [`design/content.md`](design/content.md) | content register |
+| the middle-run sequence | [`design/sequence-13-15.md`](design/sequence-13-15.md) | sequence lock |
 | what ran, in order | [`runtime/log.md`](runtime/log.md) | append-only log |
 
 **Authority order.** If two accounts disagree, the audit rows (`L51`–`L58`) win over `design/`;

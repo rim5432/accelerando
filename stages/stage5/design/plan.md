@@ -24,8 +24,8 @@ Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, rea
 (`C40`, `stage2/C128`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md) — its
-numbered `A` clauses, the page's citable form (`C41`). Stations: [`space.md`](space.md). Camera:
-[`camera.md`](camera.md). Measured ledger: [`evidence.md`](evidence.md). Content register:
+numbered `A` clauses, the page's citable form (`C41`). Stations: [`reference/nodes/stage5`](../../../reference/nodes/stage5/README.md#the-acts-space). Camera:
+[`the act's camera`](../../../reference/nodes/stage5/README.md#the-acts-camera). Measured ledger: [`the act's evidence`](../../../reference/nodes/stage5/README.md#the-acts-evidence-notes). Content register:
 [`content.md`](content.md). Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log; each task carries one **Status** line naming those rows, and that
 line is where its state is read. Each line is worked as
@@ -107,9 +107,9 @@ table; no line below restates a value the page owns ([`constraints.md`](constrai
 
 | Page | What it explains | Tasks that read it (T-IDs) | Records that admit and bind it (C/K rows) |
 |---|---|---|---|
-| [`space.md`](space.md) | The eight stations and two erasures: family, depth band, support · ground · void, hold extent, what the geometry affords; no move and no expression | T1.1, T2.1–T9.1 | Admits `C7`; binds `K13`, `K20` |
-| [`camera.md`](camera.md) | The eight shot lists: shot, path and states, speed, zoom, roll, focus, anchors, transition out, and the affordance that entails the move; each slot's *The path curve* block carries the rig's world-space trajectory; no set dimension | T1.2, T2.2–T9.2 | Admits `C8`, `C19`, `C20`; binds `K14`, `K15`, `K17`, `K18`, `K21` |
-| [`evidence.md`](evidence.md) | The eight ledger rows: reference frames and times, still, set observed, measured camera row, RE source, our side, difference, status; the 16–18 re-segmentation | T2.1–T9.1, before each camera line | Admits `C9`; binds `K18` |
+| [`reference/nodes/stage5`](../../../reference/nodes/stage5/README.md#the-acts-space) | The eight stations and two erasures: family, depth band, support · ground · void, hold extent, what the geometry affords; no move and no expression | T1.1, T2.1–T9.1 | Admits `C7`; binds `K13`, `K20` |
+| [`reference/nodes/stage5`](../../../reference/nodes/stage5/README.md#the-acts-camera) | The eight shot lists: shot, path and states, speed, zoom, roll, focus, anchors, transition out, and the affordance that entails the move; each slot's *The path curve* block carries the rig's world-space trajectory; no set dimension | T1.2, T2.2–T9.2 | Admits `C8`, `C19`, `C20`; binds `K14`, `K15`, `K17`, `K18`, `K21` |
+| [`reference/nodes/stage5`](../../../reference/nodes/stage5/README.md#the-acts-evidence-notes) | The eight ledger rows: reference frames and times, still, set observed, measured camera row, RE source, our side, difference, status; the 16–18 re-segmentation | T2.1–T9.1, before each camera line | Admits `C9`; binds `K18` |
 | [`aesthetic.md`](aesthetic.md) | The expression per slot — imagery, material, stance, expression — read as look only; no dimension, magnitude or clock frame number | T2.3–T9.3 at the gate; T10 | Admits `C6`, `C41`; binds `K12` |
 
 ## The order
@@ -340,7 +340,7 @@ lift at f1796; the look rebuilt in linear light after the v37 word (“像是有
 and stays owed to the mount batch with the dates (`C24`) — the HUD copy is stage 1's. Known
 open: the HUD's small line reads low-contrast against the blue sky and the HUD files are held;
 slot 16 is not built, so the window's end meets black at f1888. Window stays f1728–1888, 160 f /
-5.3333 s. Uncommitted in the worktree; the land waits on the owner.
+5.3333 s. Landed on the trunk (`L90`): `bfcbcce` is the stage branch, `c7c9573` the land.
 
 ### T7 · Slot 16 · The white gate
 
