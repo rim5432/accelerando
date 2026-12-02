@@ -1,0 +1,177 @@
+# Slot 8 · Space
+
+> The set for slot 8. Anchor: [`README.md`](README.md). Camera: [`camera.md`](camera.md).
+
+### Slot 8 · ChatGPT, 2022.11 · designed
+
+- **Owner.** [`plan.md`](../../../../stages/stage4/design/plan.md) · *Staging and camera* · Slot 8;
+  [`choices.md`](../../../../stages/stage4/design/choices.md) · C12; [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K12, K16;
+  [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R29.
+- **Station.** The slot's own set, in the family *Flat station* (stage 1 · Space): one dark
+  rounded panel floating in the void, with an input field across its lower edge and a send
+  place at the field's end. The panel is screen content that lives in the station band; its
+  typed strings follow the screen band's fixity (stage 1 · The depth bands). Panel and typed
+  question are one station ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 8).
+- **Geometry.** A single plane, rounded rectangle; an input bar along its lower edge; the
+  question lifts to a bubble above the bar; a reply row types beneath it beside its avatar dot.
+- **Extent on screen.** From `frames.csv` `obj_*`:
+  - f702, 23.400 s, hold: bbox (1, 242)–(391, 851) — 390/480 ≈ 81 % of frame width, band
+    28.4 %–100 % of frame height.
+  - f621, 20.700 s, arrival: bbox (190, 217)–(259, 851), ≈ 14 %W; the panel has not scaled
+    in, the head crosses as a streak.
+  - f660, 22.000 s, second hold: bbox (10, 248)–(389, 848), ≈ 79 %W.
+  - f746, 24.867 s, and f747, 24.900 s, departure: the panel sinks out the bottom, bbox
+    (58, 360)–(368, 788) then (54, 432)–(372, 851).
+- **Depth band.** Panel mid band; typed question and caret on the panel's own plane, held to
+  the screen band's clear space; void behind. No second plane behind the panel.
+- **Support · ground · void.** Floats on the void; no ground, no table, no shadow on a floor.
+- **Light.** The DOM panel model: flat fills, one inner shadow at the panel's top edge, no
+  gradient, no blur; surface `panel`, type `paper` on it, the caret `ember`
+  ([`frame.md`](../../../../frame.md) · Light, The DOM panel).
+- **Occlusion.** The head drops to the input field and parks as that caret, clear of the
+  panel's right edge (`head_runs.csv` stretch 13: M f623–638 from 256,36 to 85,613; P
+  f639–672 at 83,616; held through f724; M f733–743 drops 82,636 to 71,798 with the panel).
+  The panel clears the HUD band; the translucent alpha plane lets the sky read through.
+- **Entrance · exit.** Arrives out of slot 7's rain; leaves with the panel's fall out the
+  bottom, slot 9's dashes rising off its face and its wall wiping in as it drops
+  ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 8, joins).
+- **Rhymes.** Flat station with the perceptron slab, the chessboard and the equation plane
+  (stage 1 · Set families); it is the act's first UI, the arc's hinge from looking to using.
+- **What it affords.** A frontal hold with a slow push: a plane has no depth to travel
+  through, the push adds pressure and keeps the frame's geometry; the panel itself drops out
+  at the leave. The geometry does not decide the move — that is
+  [`camera.md`](camera.md).
+
+### Slot 9 · Aurora, 2023 · designed
+
+- **Owner.** [`plan.md`](../../../../stages/stage4/design/plan.md) · *Staging and camera* · Slot 9 (T5.1);
+  [`choices.md`](../../../../stages/stage4/design/choices.md) · C13, C56, C57, C61, C62, C64 (superseded), C68–C71;
+  [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K12, K16, K23;
+  [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R30, R78, R83, R84, R90–R95.
+- **Station.** The slot's own set, in the family *Interior* (stage 1 · Space): a tunnel of
+  rack staves round an axis the camera flies down, a dust core hanging at its dark far end.
+  The tunnel stands in the station's frame, its origin on the tunnel's axis at the head's dock,
+  z toward the camera; the axis is the stand's ray — the station frame at the pulse + 1 — so
+  with the stand at −50° the tunnel runs up the picture and the camera under the curve looks
+  along it (C61); the head parks 134 px (`STATION_AIM`) below the axis. This act's only
+  enclosed space, and the film's first interior
+  ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 9).
+- **Geometry.** Sixteen courses of 40 rack staves each — 640 instances of one box — course
+  pitch 1,105 px; a stave 147 px across, 74 % of its 204 px share, the rest the channel; 975 px
+  along the axis, 120 px thick, the dark 520 px behind the faces; the faces 1,300 px from the
+  axis. Each course staggered half a share from the one before; each rack turned ±0.035 rad and
+  set ±15 px in or out of the wall, so a course is a row of machines. Four lit wires on a face,
+  wandering and broken to the rack's own seed; 8 % of the racks amber. The far end, −5,400 px
+  from the dock, is a disc and a wall of the void's own colour; the core is 2,600 dust sprites
+  before it at (300, 60, −3,200) in the tunnel's frame, 800 px to its edge, dense at its heart,
+  24 soft discs of 28–56 px at 0.03 in front of it, 80 air discs of 22–40 px riding the
+  conveyor between the lens and the near wall, and 1,600 motes fill the tunnel. The wall wipes in by each thing's own ring on the film — its
+  radius from the axis in px at its depth — from k−23 to k−11, eased by the square root so the
+  far half is in by a third of it (the throat is there to receive the particles), and grows
+  from its far end outward wherever the camera stands. The entry's particles are 260 clean
+  dashes — 4 % of them a faint mist disc, the hint of vapour C67 allows — born k−33…−27 off the
+  window's resting face, rising up the face's own up before they turn once for the axis, a
+  flight of 11–16 frames, heads 4.2–7.2 px at full ink, each drawn as a streak over its true
+  travel (capped at 220 px) so it holds under the shutter's eight samples, at their light to
+  the middle of their flight and then fading as they fan into the tunnel's throat; none from
+  k−10 on, so nothing of them stands against the tunnel's own dust (C68); the window's place,
+  right and up are read each instant from the panel's own object through the mount's `reads`
+  hook (C62). The head's sparks (C68, ours by direction — the original has none): a burst of
+  140 on the pulse itself — 98 in a corona of reach 26–96 px and 42 long jets that clear the
+  arrival ring — white at birth, cooling white → amber → ember, gone by about k16; then a
+  stream of 470 through the hold, thrown along the trail's direction, unit (−0.755, 0.656) in
+  the device's frame, decelerating, their streaks drawn over their own run, dimmed to 35 %
+  inside the HUD's year/title band. The comet is 1,500 fine specks with a dense heart and 16
+  soft discs, kept at the head's lower right through the flight — (67, 47), (86, 51), (103, 55),
+  (97, 52) px right and below the head at k12/40/72/100, the reference's core (97, 74) from its
+  head — flung past the lens at the tear; the dust (comet, discs, motes) stands only once its
+  own ring is inside the wipe. The ridden stretch of the curve is the trail ribbon's
+  (`makeCurveTrail`, C68): a warm glow of radius 26 px and a bright core of 8 px over the
+  curve's own points, additive, laid behind the head as it races in from the upper left and
+  running back along the curve to the frame's edge once it has struck, three pulses of light
+  streaming from the head up-left along it, a hot root within about 60 px of the dot blending
+  into its halo, leaving the frame's left edge at y ≈ 412 at k20; the curve's tube draws no
+  thread of its own in this slot — its dim is 0 in s09 and the ribbon carries the stretch (C61's
+  keeping, drawn by C68's ribbon).
+- **Extent on screen.** The far end's disc reads 443–460 px in radius on the film through the
+  hold and is never reached; the wall fills the frame's perimeter, and the opening reads as the
+  tunnel's depth; the head, on its dock at the pulse at (472.8, 910.7), is carried by the
+  glide to (294, 886) — the upper left — and kept there to the tear.
+- **Depth band.** Interior: staves ride from the near perimeter down the tunnel to the far
+  end; beyond the far end's dark there is no far band in this station. The HUD's three slots
+  hold the screen band above the tunnel (stage 1 · The depth bands).
+- **Support · ground · void.** No floor, no ceiling; the wall itself surrounds. Beyond the far
+  end's disc the void reads as the void's own colour; wherever the wipe has not yet laid the
+  wall, the sky shows — and inside the tunnel the sky is empty (C70): the void's own
+  `FADE.s09` keeps no star from f834 to f968, so none stands between the near courses or
+  fills the frame after the tear; it comes back over the eight frames after f968.
+- **Light.** The system's solid, cloned for the wall: one key, and every face keeping 0.84 of
+  the solid's tone without it and 0.04 of the key's own (`EVEN`, C71), so the ring is lit all
+  round — at f900 the frame's top band reads mean luma 38.4 against the original's 35.2 and
+  the bottom 32.5 against 37.8; the stave's end turned to the camera takes half the tone; four
+  lit wires a face; the core, the motes and the trail additive
+  ([`frame.md`](../../../../frame.md) · Light, The lit solid / The instanced field).
+- **Occlusion.** The head parks 134 px below the axis, inside the tunnel's mouth, clear of the
+  staves' faces; the camera stands on the stand's ray under the curve and never enters the wall
+  (K23), 998 px from the staves' faces at its nearest. The trail ribbon stays drawn behind the
+  head through the hold — the ridden stretch is the slot's depth (C61, C68). The reference's
+  own head readings are the ledger's
+  ([`evidence.md`](evidence.md) · Slot 9).
+- **Entrance · exit.** The window before gives off its clean dashes — climbing off the panel's
+  face from k−33, the camera holding that window's stand, swinging up after them and rolling
+  onto the tunnel's stand as the far courses wipe in from k−23 — and the path lands on the
+  hold at the pulse without a crash; at the tear the staves are flung outward and the conveyor
+  carries the mass past the lens, the tunnel gone before the next window
+  ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 9, joins).
+- **Rhymes.** Dome against tunnel: slot 6's shell seen from outside and above, this tunnel
+  from inside (stage 1 · Set rhymes) — the film moving in.
+- **What it affords.** A dolly axis with depth on every side: the tunnel lies along the stand's
+  ray, so the stand's elevation aims it up the picture — the depth the climb reads through —
+  and the path flies it from under the curve; the flight can be the wall's own streaming — the
+  conveyor — while the camera holds; the wall's radius is the room a drift across the frame can
+  cross and return from. The geometry does not decide the move — that is
+  [`camera.md`](camera.md).
+
+### Slot 10 · AlphaFold, 2024.10 · designed
+
+- **Owner.** [`plan.md`](../../../../stages/stage4/design/plan.md) · *Staging and camera* · Slot 10;
+  [`choices.md`](../../../../stages/stage4/design/choices.md) · C14, C15; [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K12, K16;
+  [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R31, R34.
+- **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a smooth tube
+  chain drawn as a zigzag, then folded into a bundle; two free ends. The chain and its bundle
+  are one station ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 10).
+- **Geometry.** One emissive tube strung as the protein's chain; unfolded it crosses the
+  frame as a wide zigzag; folded it contracts into an irregular crumple of overlapping
+  curls; the two ends stay
+  free at the bundle's lower left.
+- **Extent on screen.** From `frames.csv` `obj_*`:
+  - f948, 31.600 s, hold: bbox (59, 236)–(419, 851) — 360/480 ≈ 75 % of frame width, band
+    27.7 %–100 % of frame height.
+  - f900, 30.000 s, arrival / unfolded: bbox (60, 227)–(417, 851), ≈ 74 %W, zigzag across
+    the frame.
+  - f930, 31.000 s, second hold / mid-fold: bbox (5, 228)–(396, 847), ≈ 82 %W, the chain
+    contracting into the tangle.
+  - f1010, 33.667 s, and f1011, 33.700 s, departure: bbox (13, 231)–(475, 851) then
+    (28, 240)–(472, 851); the bundle held, head at the right, about to drop lower-left.
+- **Depth band.** Chain and bundle mid band; void behind; no second plane. The free ends read
+  against the dark field at the bundle's lower left.
+- **Support · ground · void.** Floats on the void; no ground, no plinth, no shadow-catcher.
+- **Light.** The tube model: emissive along the length, brighter where the curve is steep;
+  no shadow, no reflection; glow on the chain alone where used
+  ([`frame.md`](../../../../frame.md) · Light, The curve's tube).
+- **Occlusion.** The bundle overlaps its own folded segments; the free ends clear at lower
+  left. The head tracks with the bundle and drops lower-left with it
+  (`head_runs.csv` stretch 15: M f896–903 from 58,688 to 76,473; P f904–912 at 79,471;
+  stretch 16 M f934–940; stretch 19 M f953–956; stretch 20 M f963–966; stretch 21 M
+  f972–1002 to 407,453; M f1007–1098 to 115,479).
+- **Entrance · exit.** Arrives on the flung tunnel; leaves as the tangle drops out lower-left on
+  the drop hand-off, the join finding slot 11's root
+  ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 10, joins).
+- **Rhymes.** Volume with the dome and pillar before it; the tube chain has no earlier pair.
+  The self-fold is the act's closing verb.
+- **What it affords.** A near-hold while it folds: the object performs, a camera move would
+  compete with the verb; after the fold the bundle releases and drops out lower-left along the
+  drop hand-off to slot 11. A Volume affords no horizontal travel: stacked layers are separated
+  only by vertical travel, so the leave is the bundle dropping, not a glide across the frame
+  (stage 1 · Volume; [`camera.md`](camera.md) · Rule 4). The geometry does not decide the move —
+  that is [`camera.md`](camera.md).

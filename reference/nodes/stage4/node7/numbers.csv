@@ -1,0 +1,11 @@
+metric,value,unit,frames,source,note
+reference_idx,7,,f558,reference/07_timeline/nodes.csv,
+reference_t0,18.6,s,f558,reference/07_timeline/nodes.csv,
+reference_t1,20.5,s,f615,reference/07_timeline/nodes.csv,
+ours_t0,20.267,s,f608,film/timing.js s07,
+ours_t1,24.000,s,f720,film/timing.js s07,exclusive
+change_clear,608,frame,f608,film/timing.js s07,
+change_clear_end,612,frame,f612,film/timing.js s07,
+change_decode,616,frame,f616,film/timing.js s07,
+change_arrive,624,frame,f624,film/timing.js s07,
+change_focus_end,632,frame,f632,film/timing.js s07,

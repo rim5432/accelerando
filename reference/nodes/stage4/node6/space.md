@@ -1,37 +1,17 @@
-# Stage 4 · Space
+# Slot 6 · Space
 
-The five stations of act *The field* — slot 6, Transformer (2017), slot 7, GPT-3 (2020),
-slot 8, ChatGPT (2022.11), slot 9, Aurora (2023), slot 10, AlphaFold (2024.10) — what stands
-in each and what the geometry affords. The grammar of set families, extent bands and depth
-bands is stage 1's, cited not restated
-([`stage1/design/space.md`](../../stage1/design/space.md)); the frame-by-frame evidence is this
-stage's [`evidence.md`](evidence.md). A station not yet built is marked *designed*.
-
-All five stations float on the act's black void; none has a floor, a room, a scale reference
-or colour carried as evidence (stage 1 · The ground). This act carries the film's first
-interior: slot 9's tunnel is the second place the camera is inside a set, after the world
-(stage 1 · Space, The one rule). The act's other four stations are volumes and one flat
-station, read from the front.
-
-**Owner.** Read by [`plan.md`](plan.md) · T1.1, T1.2; entered through · *Design pages* and
-*Staging and camera*.
-Admitted by [`choices.md`](choices.md) · C7; bound by [`constraints.md`](constraints.md) ·
-K12, K16, K22; answered in [`rationale.md`](rationale.md) · R18, R24, R66. Per slot: C10, C40, C46 (6),
-C11, C42, C46, C47 (7),
-C12 (8), C13 (9), C14 (10).
-
-## Stations
+> The set for slot 6. Anchor: [`README.md`](README.md). Camera: [`camera.md`](camera.md).
 
 ### Slot 6 · Transformer, 2017 · built
 
-- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 6; [`choices.md`](choices.md) · C10,
-  C23, C25, C40, C46; [`constraints.md`](constraints.md) · K12, K16; [`rationale.md`](rationale.md) ·
+- **Owner.** [`plan.md`](../../../../stages/stage4/design/plan.md) · *Staging and camera* · Slot 6; [`choices.md`](../../../../stages/stage4/design/choices.md) · C10,
+  C23, C25, C40, C46; [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K12, K16; [`rationale.md`](../../../../stages/stage4/design/rationale.md) ·
   R27, R43, R60, R64. The set is C40's, on C23's attention, and what it is made of is C46's; the wafer stack of C31–C36 is not in the film.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a sentence of eleven
   words as a row of nodes on an oval lying on the world, the attention a real Transformer gives it
   drawn between them as arcs, and the arcs of every pair together a woven cap over the row. The
-  assembly is built from the device's verb, *attend* ([`STORYBOARD.md`](../../../STORYBOARD.md) ·
-  Frame 6; [`choices.md`](choices.md) · C23, C40). The words are Jay Alammar's sentence from *The
+  assembly is built from the device's verb, *attend* ([`STORYBOARD.md`](../../../../STORYBOARD.md) ·
+  Frame 6; [`choices.md`](../../../../stages/stage4/design/choices.md) · C23, C40). The words are Jay Alammar's sentence from *The
   Illustrated Transformer* (2018): "The animal didn't cross the street because it was too tired."
 - **Geometry.** In the device's frame — flat, on the world's horizontal (`film/layers/world.html` ·
   stand): x along the picture's right, y the world's up. The oval is 744 px across and 260 deep,
@@ -50,7 +30,7 @@ C12 (8), C13 (9), C14 (10).
   ember in `core`, the void's black.
 - **Extent on screen.** The reference's still, for the record: f530, crown (270, 307) capture px,
   the row under it at y 432, the cap 660 × 125 — wider than its frame. Ours at the hold
-  (*computed* from the rig, [`choices.md`](choices.md) · C40): the crown at (163, 782) px, the row
+  (*computed* from the rig, [`choices.md`](../../../../stages/stage4/design/choices.md) · C40): the crown at (163, 782) px, the row
   from the left edge to x ≈ 855 at y 1027–1090, the head on it at (616, 1090) — 308 px of dome
   over the row, and both ends of the oval off the film.
 - **Depth band.** The oval in the middle-lower band, its far side higher on the film than its near
@@ -61,10 +41,10 @@ C12 (8), C13 (9), C14 (10).
   cast shadow. The sentence's places are the void's own material first — stars that hang in the air
   above the row and return to their seats as the camera settles — and once the arcs stand they take
   the stars about them, 390 of the 720, as the compute the read runs on
-  ([`choices.md`](choices.md) · C46). The sky about the dome is thinned as a whole, a fifth of its
-  stars, the corners alike ([`choices.md`](choices.md) · C46; C41's clearing withdrawn).
+  ([`choices.md`](../../../../stages/stage4/design/choices.md) · C46). The sky about the dome is thinned as a whole, a fifth of its
+  stars, the corners alike ([`choices.md`](../../../../stages/stage4/design/choices.md) · C46; C41's clearing withdrawn).
 - **Light.** The line-and-idea family: nodes and arcs in `wire` and `paper`, the query's long-range
-  link in `core`, the head `core` against the void ([`frame.md`](../../../frame.md) · Palette,
+  link in `core`, the head `core` against the void ([`frame.md`](../../../../frame.md) · Palette,
   Light). No lit faces: the arcs are strokes.
 - **Occlusion.** The head rises into the query's node — "it" — on the arrival pulse, where the
   ember arc ends, and rests there to the fling. The reference's head parks at (338, 1036) ours at
@@ -74,9 +54,9 @@ C12 (8), C13 (9), C14 (10).
   the camera settles and land once it is still — the row's dust tightening into its dotted line, the
   nodes flying in, the first word first, the row whole two and a half frames into the hold — each word
   wiped out of its node as its node fills
-  ([`choices.md`](choices.md) · C39, C46); leaves as
+  ([`choices.md`](../../../../stages/stage4/design/choices.md) · C39, C46); leaves as
   the camera rises past the dome and looks down on it, and the next window's fling carries it out
-  of the bottom ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 6, joins).
+  of the bottom ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 6, joins).
 - **Rhymes.** The arcs against slot 9's radial rack streaks: both are the same record seen as
   strokes leaving a centre (stage 1 · Set rhymes). Volume with slots 7 and 10 in this act.
 - **What it affords.** A held frame: the arcs need a still picture to be read as weights, and a
@@ -85,13 +65,13 @@ C12 (8), C13 (9), C14 (10).
 
 ### Slot 7 · GPT-3, 2020 · built
 
-- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 7;
-  [`choices.md`](choices.md) · C11, C42, C46, C47, C54; [`constraints.md`](constraints.md) · K12, K16, K21, K22;
-  [`rationale.md`](rationale.md) · R28, R65, R66, R76.
+- **Owner.** [`plan.md`](../../../../stages/stage4/design/plan.md) · *Staging and camera* · Slot 7;
+  [`choices.md`](../../../../stages/stage4/design/choices.md) · C11, C42, C46, C47, C54; [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K12, K16, K21, K22;
+  [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R28, R65, R66, R76.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): the spiral column — the
-  person's design ([`choices.md`](choices.md) · C54): a helix of separate streaks, never a solid. It is
+  person's design ([`choices.md`](../../../../stages/stage4/design/choices.md) · C54): a helix of separate streaks, never a solid. It is
   the curve's sleeve: the trail's line runs through it, and it is the film's first upward scale with
-  the camera under it ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7).
+  the camera under it ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 7).
 - **Geometry.** In the device's frame — the world's axes at the head's park, a length in px of the
   film at that depth — the column's axis is the trail's line through the park, the climb's own vector,
   8.97° to the right of the picture's up, straight from foot to mouth. Eighteen threads wind round it,
@@ -99,13 +79,13 @@ C12 (8), C13 (9), C14 (10).
   at the mouth, funnelling to half over its last 420 px, and 330 at 2,400 px below it. Toward the
   viewer a streak is up to 4 px at half its width and fully lit; behind the axis 1.4 px and a fifth.
   Each is the run its dot makes in a frame — along the thread when the column is still, along its
-  motion when it is quick ([`choices.md`](choices.md) · C54; [`constraints.md`](constraints.md) · K22).
+  motion when it is quick ([`choices.md`](../../../../stages/stage4/design/choices.md) · C54; [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K22).
   Its charge is drawn on the same threads: two currents half a climb apart, three `ember` runs on each
   of the eighteen per band, 620 px of the axis deep, with 36 white-hot filaments at the bands' crests,
   34 jumps between threads, 96 sparks on the leading edges and 24 soft discs, 90–200 px, at 0.2–0.46
   in front of the weave; the station's one
   plane, `Scaling Law` at 50 px, hangs 840 px below the mouth and 170 px off the axis, 120 px nearer
-  than the threads ([`aesthetic.md`](aesthetic.md) · A60–A61).
+  than the threads ([`aesthetic.md`](../../../../stages/stage4/design/aesthetic.md) · A60–A61).
 - **Extent on screen.** Seated, the mouth 150 px over the park, its threads from the head past the
   bottom of the picture. Docked (k17–80), read on the still of f675 and from the rig: the head at
   (720, 250), the mouth's ring about 510 px across under the year, the body widening with the
@@ -114,11 +94,11 @@ C12 (8), C13 (9), C14 (10).
   bottom, its lower rows the nearer to the camera for the look-up; void behind, thinned as a whole; HUD
   screen band above, which the ring's lower threads pass behind.
 - **Support · ground · void.** Floats on the void; no ground, no plinth, no shadow-catcher. The rain
-  falls through the hold over the void, behind the threads ([`choices.md`](choices.md) · C41, C54).
+  falls through the hold over the void, behind the threads ([`choices.md`](../../../../stages/stage4/design/choices.md) · C41, C54).
 - **Light.** No lit faces: the streaks are their own light, paper with a seventh ember, additive
   comets and passes over them; the trail's line is drawn through the column from the top of the picture
   to its foot, pink with a white heart; the burst and the storm's streaks past the lens — flare, ring,
-  streaks, the head's tail — ember and paper, additive; the head `core` ([`frame.md`](../../../frame.md) · Palette).
+  streaks, the head's tail — ember and paper, additive; the head `core` ([`frame.md`](../../../../frame.md) · Palette).
 - **Occlusion.** Nothing of it is solid: the far threads show through the near. The head rises in the
   mouth's funnel and is held at its centre; the trail's line runs through the mouth's centre.
 - **Entrance · exit.** It spirals in round the seated head over k−16…−10 and stands; on the pulse every
@@ -127,7 +107,7 @@ C12 (8), C13 (9), C14 (10).
   by the lens over k11–30; the head is held docked to k80, when the column is blown apart — its streaks
   carried down the axis at 30–110 px a frame, 48 of the storm tearing past the lens over k80–92 — and
   the head bursts and is fired down the trail to (265, 1661) by k94; slot 8's dash starts at k98
-  ([`choices.md`](choices.md) · C54; [`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7, joins).
+  ([`choices.md`](../../../../stages/stage4/design/choices.md) · C54; [`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 7, joins).
 - **Rhymes.** Volume with the dome before it and the chain after it; the column has no earlier station
   to pair with — it is the film's first upward scale (readings § 7).
 - **What it affords.** A column straight on the trail's line gives the camera a lane to swing under:
@@ -136,14 +116,14 @@ C12 (8), C13 (9), C14 (10).
 
 ### Slot 8 · ChatGPT, 2022.11 · designed
 
-- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 8;
-  [`choices.md`](choices.md) · C12; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · R29.
+- **Owner.** [`plan.md`](../../../../stages/stage4/design/plan.md) · *Staging and camera* · Slot 8;
+  [`choices.md`](../../../../stages/stage4/design/choices.md) · C12; [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K12, K16;
+  [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R29.
 - **Station.** The slot's own set, in the family *Flat station* (stage 1 · Space): one dark
   rounded panel floating in the void, with an input field across its lower edge and a send
   place at the field's end. The panel is screen content that lives in the station band; its
   typed strings follow the screen band's fixity (stage 1 · The depth bands). Panel and typed
-  question are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 8).
+  question are one station ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 8).
 - **Geometry.** A single plane, rounded rectangle; an input bar along its lower edge; the
   question lifts to a bubble above the bar; a reply row types beneath it beside its avatar dot.
 - **Extent on screen.** From `frames.csv` `obj_*`:
@@ -159,14 +139,14 @@ C12 (8), C13 (9), C14 (10).
 - **Support · ground · void.** Floats on the void; no ground, no table, no shadow on a floor.
 - **Light.** The DOM panel model: flat fills, one inner shadow at the panel's top edge, no
   gradient, no blur; surface `panel`, type `paper` on it, the caret `ember`
-  ([`frame.md`](../../../frame.md) · Light, The DOM panel).
+  ([`frame.md`](../../../../frame.md) · Light, The DOM panel).
 - **Occlusion.** The head drops to the input field and parks as that caret, clear of the
   panel's right edge (`head_runs.csv` stretch 13: M f623–638 from 256,36 to 85,613; P
   f639–672 at 83,616; held through f724; M f733–743 drops 82,636 to 71,798 with the panel).
   The panel clears the HUD band; the translucent alpha plane lets the sky read through.
 - **Entrance · exit.** Arrives out of slot 7's rain; leaves with the panel's fall out the
   bottom, slot 9's dashes rising off its face and its wall wiping in as it drops
-  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 8, joins).
+  ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 8, joins).
 - **Rhymes.** Flat station with the perceptron slab, the chessboard and the equation plane
   (stage 1 · Set families); it is the act's first UI, the arc's hinge from looking to using.
 - **What it affords.** A frontal hold with a slow push: a plane has no depth to travel
@@ -176,10 +156,10 @@ C12 (8), C13 (9), C14 (10).
 
 ### Slot 9 · Aurora, 2023 · designed
 
-- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 9 (T5.1);
-  [`choices.md`](choices.md) · C13, C56, C57, C61, C62, C64 (superseded), C68–C71;
-  [`constraints.md`](constraints.md) · K12, K16, K23;
-  [`rationale.md`](rationale.md) · R30, R78, R83, R84, R90–R95.
+- **Owner.** [`plan.md`](../../../../stages/stage4/design/plan.md) · *Staging and camera* · Slot 9 (T5.1);
+  [`choices.md`](../../../../stages/stage4/design/choices.md) · C13, C56, C57, C61, C62, C64 (superseded), C68–C71;
+  [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K12, K16, K23;
+  [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R30, R78, R83, R84, R90–R95.
 - **Station.** The slot's own set, in the family *Interior* (stage 1 · Space): a tunnel of
   rack staves round an axis the camera flies down, a dust core hanging at its dark far end.
   The tunnel stands in the station's frame, its origin on the tunnel's axis at the head's dock,
@@ -187,7 +167,7 @@ C12 (8), C13 (9), C14 (10).
   with the stand at −50° the tunnel runs up the picture and the camera under the curve looks
   along it (C61); the head parks 134 px (`STATION_AIM`) below the axis. This act's only
   enclosed space, and the film's first interior
-  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9).
+  ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 9).
 - **Geometry.** Sixteen courses of 40 rack staves each — 640 instances of one box — course
   pitch 1,105 px; a stave 147 px across, 74 % of its 204 px share, the rest the channel; 975 px
   along the axis, 120 px thick, the dark 520 px behind the faces; the faces 1,300 px from the
@@ -242,7 +222,7 @@ C12 (8), C13 (9), C14 (10).
   round — at f900 the frame's top band reads mean luma 38.4 against the original's 35.2 and
   the bottom 32.5 against 37.8; the stave's end turned to the camera takes half the tone; four
   lit wires a face; the core, the motes and the trail additive
-  ([`frame.md`](../../../frame.md) · Light, The lit solid / The instanced field).
+  ([`frame.md`](../../../../frame.md) · Light, The lit solid / The instanced field).
 - **Occlusion.** The head parks 134 px below the axis, inside the tunnel's mouth, clear of the
   staves' faces; the camera stands on the stand's ray under the curve and never enters the wall
   (K23), 998 px from the staves' faces at its nearest. The trail ribbon stays drawn behind the
@@ -254,7 +234,7 @@ C12 (8), C13 (9), C14 (10).
   onto the tunnel's stand as the far courses wipe in from k−23 — and the path lands on the
   hold at the pulse without a crash; at the tear the staves are flung outward and the conveyor
   carries the mass past the lens, the tunnel gone before the next window
-  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9, joins).
+  ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 9, joins).
 - **Rhymes.** Dome against tunnel: slot 6's shell seen from outside and above, this tunnel
   from inside (stage 1 · Set rhymes) — the film moving in.
 - **What it affords.** A dolly axis with depth on every side: the tunnel lies along the stand's
@@ -266,12 +246,12 @@ C12 (8), C13 (9), C14 (10).
 
 ### Slot 10 · AlphaFold, 2024.10 · designed
 
-- **Owner.** [`plan.md`](plan.md) · *Staging and camera* · Slot 10;
-  [`choices.md`](choices.md) · C14, C15; [`constraints.md`](constraints.md) · K12, K16;
-  [`rationale.md`](rationale.md) · R31, R34.
+- **Owner.** [`plan.md`](../../../../stages/stage4/design/plan.md) · *Staging and camera* · Slot 10;
+  [`choices.md`](../../../../stages/stage4/design/choices.md) · C14, C15; [`constraints.md`](../../../../stages/stage4/design/constraints.md) · K12, K16;
+  [`rationale.md`](../../../../stages/stage4/design/rationale.md) · R31, R34.
 - **Station.** The slot's own set, in the family *Volume* (stage 1 · Space): a smooth tube
   chain drawn as a zigzag, then folded into a bundle; two free ends. The chain and its bundle
-  are one station ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10).
+  are one station ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 10).
 - **Geometry.** One emissive tube strung as the protein's chain; unfolded it crosses the
   frame as a wide zigzag; folded it contracts into an irregular crumple of overlapping
   curls; the two ends stay
@@ -290,7 +270,7 @@ C12 (8), C13 (9), C14 (10).
 - **Support · ground · void.** Floats on the void; no ground, no plinth, no shadow-catcher.
 - **Light.** The tube model: emissive along the length, brighter where the curve is steep;
   no shadow, no reflection; glow on the chain alone where used
-  ([`frame.md`](../../../frame.md) · Light, The curve's tube).
+  ([`frame.md`](../../../../frame.md) · Light, The curve's tube).
 - **Occlusion.** The bundle overlaps its own folded segments; the free ends clear at lower
   left. The head tracks with the bundle and drops lower-left with it
   (`head_runs.csv` stretch 15: M f896–903 from 58,688 to 76,473; P f904–912 at 79,471;
@@ -298,7 +278,7 @@ C12 (8), C13 (9), C14 (10).
   f972–1002 to 407,453; M f1007–1098 to 115,479).
 - **Entrance · exit.** Arrives on the flung tunnel; leaves as the tangle drops out lower-left on
   the drop hand-off, the join finding slot 11's root
-  ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 10, joins).
+  ([`STORYBOARD.md`](../../../../STORYBOARD.md) · Frame 10, joins).
 - **Rhymes.** Volume with the dome and pillar before it; the tube chain has no earlier pair.
   The self-fold is the act's closing verb.
 - **What it affords.** A near-hold while it folds: the object performs, a camera move would
@@ -307,27 +287,3 @@ C12 (8), C13 (9), C14 (10).
   only by vertical travel, so the leave is the bundle dropping, not a glide across the frame
   (stage 1 · Volume; [`camera.md`](camera.md) · Rule 4). The geometry does not decide the move —
   that is [`camera.md`](camera.md).
-
-## What this act's space refuses
-
-- **No floor.** None of the five stations gets a ground plane; the bottom of the frame is
-  black or empty sky (stage 1 · What the space refuses).
-- **No room but slot 9.** No station encloses the camera except the ring; no set has a
-  ceiling or a back wall otherwise.
-- **No scale reference.** Nothing in frame is a known object; every size is relative to the
-  station beside it, and the station's fraction of frame width is the only ruler.
-- **No colour as evidence.** The capture is 480 × 852 and structural; our palette is
-  `frame.md`'s, and a set's colour is never read off the reference.
-
-## Sources
-
-| What | Where |
-|---|---|
-| Set families, depth bands, support and entrance/exit grammar | [`stage1/design/space.md`](../../stage1/design/space.md) |
-| Station extents on screen, per hold | [`reference/03_motion/frames.csv`](../../../reference/03_motion/frames.csv) `obj_*` |
-| Head parks and rides | [`reference/03_motion/head_runs.csv`](../../../reference/03_motion/head_runs.csv) |
-| HUD boxes and their fixed centre | [`reference/03_motion/hud.csv`](../../../reference/03_motion/hud.csv) |
-| Node windows, devices, verbs | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv); [`STORYBOARD.md`](../../../STORYBOARD.md) Frames 6–10 |
-| One still per node | [`reference/11_aesthetics/imagery/stills.csv`](../../../reference/11_aesthetics/imagery/stills.csv) |
-| Per-node imagery and material | [`reference/11_aesthetics/imagery/scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) nodes 6–10; [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6–10 |
-| Evidence sheets for this act | `work/evidence/s4-6.jpg`, `s4-7.jpg`, `s4-8.jpg`, `s4-9.jpg`, `s4-9-core.jpg`, `s4-10.jpg` (gitignored) |

@@ -16,8 +16,9 @@ gate, and are taken ([`../runtime/log.md`](../runtime/log.md) · L34; [`choices.
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
-What stands in each slot: [`space.md`](space.md). The move in each slot: [`camera.md`](camera.md).
-The proof: [`evidence.md`](evidence.md). The exits: [scaffold.md](scaffold.md).
+What stands in each slot, the move in each slot and the proof:
+[`reference/nodes/stage4/`](../../../reference/nodes/stage4/README.md), one folder per slot.
+The exits: [scaffold.md](scaffold.md).
 The periods: [policy.md](policy.md).
 Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
@@ -30,9 +31,9 @@ act playing from its entry to its exit. This is where the film's grammar grows: 
 beam learns to draw, the odometer learns to walk, the camera goes inside a device, and text appears
 inside the world.
 
-What each station is, where it stands and what it affords is in [`space.md`](space.md); the shot,
-its states and its anchors are in [`camera.md`](camera.md); the frames that prove the
-correspondence are in [`evidence.md`](evidence.md). The pages split set, move and proof; no
+What each station is, where it stands and what it affords is in [the node pages](../../../reference/nodes/stage4/README.md); the shot,
+its states and its anchors are in [the node pages](../../../reference/nodes/stage4/README.md); the frames that prove the
+correspondence are in [the node pages](../../../reference/nodes/stage4/README.md). The pages split set, move and proof; no
 dimension or magnitude is copied into this plan or into [`aesthetic.md`](aesthetic.md). The plan
 enters through the *Design pages* table below; it cites the pages and restates no value they own
 (`constraints.md` · K19).
@@ -49,9 +50,7 @@ table; no line below restates a value the page owns (`constraints.md` · K19).
 
 | Page | What it explains | Tasks that read it | Records that admit and bind it |
 |---|---|---|---|
-| [`space.md`](space.md) | The five stations: family, geometry, extent on screen, depth band, support · ground · void, light, occlusion, entrance · exit, rhymes, what the geometry affords | T1.1, T1.2; the per-slot set tasks cut at the open (`C5`) | C7; K12, K16 |
-| [`camera.md`](camera.md) | Each slot's shot list and path states, speed, zoom, roll, focus, motion blur, anchors, transition out, and why the set entails the move; the five *The path curve* blocks | T1.1, T1.2; the per-slot camera tasks cut at the open (`C5`) | C8, C16; K13, K14, K16, K17, K18 |
-| [`evidence.md`](evidence.md) | The five ledger rows: arrival, hold, departure, still, set observed, measured row, RE source, our side, difference, status | T1.1, T1.4 | C9; K17 |
+| [`reference/nodes/stage4/`](../../../reference/nodes/stage4/README.md) | One folder per slot, each with `space.md`, `camera.md`, `evidence.md`, `numbers.csv`: the station, the shot and path states, and the ledger row | T1.1, T1.2, T1.4; the per-slot tasks cut at the open (`C5`) | C7–C9, C16; K12–K18 |
 | [`aesthetic.md`](aesthetic.md) | The expression each slot reads as — imagery, materials, animation language, camera motive, sound, curve, the check — and its numbered `A` clauses, the page's citable form | T1.1, T1.2; T7.2 (the citations) | C6, C51; K11 |
 
 ## Done means
@@ -60,10 +59,11 @@ table; no line below restates a value the page owns (`constraints.md` · K19).
 - The act plays at speed from its entry to its exit, against the temp track.
 - Each node makes its claim with the copy off and the picture blurred, and its device performs its
   verb on a strip across it.
-- Each slot's evidence row in [`evidence.md`](evidence.md) is complete before its camera row in
-  [`camera.md`](camera.md) is checked (K17); any frame that could not be read is marked `unresolved`.
-- The three object pages agree: the set in [`space.md`](space.md), the move in
-  [`camera.md`](camera.md), the proof in [`evidence.md`](evidence.md); no station dimension or
+- Each slot's evidence row in its node folder is complete before its camera row is checked
+  (K17); any frame that could not be read is marked `unresolved`.
+- The three object pages agree: the set in each node's `space.md`, the move in its `camera.md`,
+  the proof in its `evidence.md` ([node6](../../../reference/nodes/stage4/node6/README.md) to
+  [node10](../../../reference/nodes/stage4/node10/README.md)); no station dimension or
   camera magnitude appears in [`aesthetic.md`](aesthetic.md) or in this plan (K15).
 - The *Design pages* table above names every page; each page names back the tasks, the `C` rows,
   the `K` rows and the rationale rows it answers to (K19, K20).
@@ -94,11 +94,11 @@ the numbers. No speed or size is typed here; each value lives in the page the ro
 
 | Slot | Set task | Camera task | The test | Pointer |
 |---|---|---|---|---|
-| 6 · Transformer | Stand the sentence as a row of word-nodes on an oval lying on the world, the attention a real Transformer gives it as arcs bowing up into a woven cap over the row — the query asks, then every word asks in its turn — the six layers' passes runs of light round the row | The crossing onto the stand with the aim following the head; the still hold; the rise past the dome, the hold's one travel, on the kick; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The still, blurred and with no copy, reads the weave as one shell; a strip across the rise shows the dome sinking and opening; the head is on the film in every frame of the crossing and the fling | [`space.md`](space.md) · Slot 6; [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
-| 7 · GPT-3 | Stand the spiral column — the person's design: a helix of streaks on the trail's line round the head, onto the axis on the pulse, growing after the head and closing on it; blown apart as the head is fired, the head bursting red | The fling onto the stand with the aim following the head; the hold — the camera swings under the docking and trembles at the chase's end, pushes, then fires the head to the bottom of the picture; no named roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows the station frame fixed while the mouth rises and the head climbs; the head is in its ring on the pulse and back at its park by the window's end; the head is on the film in every frame of the fling and, in the hold, leaves only through the top | [`space.md`](space.md) · Slot 7; [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
-| 8 · ChatGPT | Stand the panel in the station band; the typed strings live in the screen band | Frontal hold with the settled push; the panel drops out the bottom at the leave; reads the slot's *The path curve* block in [`camera.md`](camera.md) | The panel reads one flat UI; the glyphs are crisp at each typed beat; the head parks on the caret; the push stays inside the zoom bound | [`space.md`](space.md) · Slot 8; [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
-| 9 · Aurora | Stand the tunnel: courses of rack staves round the axis, a comet of dust at the head's lower right, motes in the tunnel, the window before it turning to vapour; the wall wipes in from its far end by each thing's own ring as the camera dives | The rig's dash dropping under the curve (−50°) onto the crash and back to the low stand; the glide carries the head and the curve behind it to the upper left; the leave shakes as the wall tears; no roll; reads the slot's *The path curve* block in [`camera.md`](camera.md) | A strip across the hold shows every drawn stave running down the tunnel at the conveyor's pace while the head keeps the place the glide carried it to; the camera never enters the wall and the far end is never reached (`K23`); the curve's tube stays drawn under the head to the tear (`snapshots/measure.py`) | [`space.md`](space.md) · Slot 9; [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9 |
-| 10 · AlphaFold | Stand the chain along the function of time: unfolded zigzag to folded bundle | Near-hold while it folds; the bundle releases and drops out lower-left on the drop handoff; no glide, no camera travel; reads the slot's *The path curve* block in [`camera.md`](camera.md) | Still at the three fold states — zigzag, mid-fold, bundle; one material and one line weight; the tangle drops lower-left at the leave | [`space.md`](space.md) · Slot 10; [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10 |
+| 6 · Transformer | Stand the sentence as a row of word-nodes on an oval lying on the world, the attention a real Transformer gives it as arcs bowing up into a woven cap over the row — the query asks, then every word asks in its turn — the six layers' passes runs of light round the row | The crossing onto the stand with the aim following the head; the still hold; the rise past the dome, the hold's one travel, on the kick; no named roll; reads the slot's *The path curve* block in [`camera.md`](../../../reference/nodes/stage4/node6/camera.md) | The still, blurred and with no copy, reads the weave as one shell; a strip across the rise shows the dome sinking and opening; the head is on the film in every frame of the crossing and the fling | [`space.md`](../../../reference/nodes/stage4/node6/space.md) · Slot 6; [`camera.md`](../../../reference/nodes/stage4/node6/camera.md) · Slot 6; [`evidence.md`](../../../reference/nodes/stage4/node6/evidence.md) · Slot 6 |
+| 7 · GPT-3 | Stand the spiral column — the person's design: a helix of streaks on the trail's line round the head, onto the axis on the pulse, growing after the head and closing on it; blown apart as the head is fired, the head bursting red | The fling onto the stand with the aim following the head; the hold — the camera swings under the docking and trembles at the chase's end, pushes, then fires the head to the bottom of the picture; no named roll; reads the slot's *The path curve* block in [`camera.md`](../../../reference/nodes/stage4/node7/camera.md) | A strip across the hold shows the station frame fixed while the mouth rises and the head climbs; the head is in its ring on the pulse and back at its park by the window's end; the head is on the film in every frame of the fling and, in the hold, leaves only through the top | [`space.md`](../../../reference/nodes/stage4/node7/space.md) · Slot 7; [`camera.md`](../../../reference/nodes/stage4/node7/camera.md) · Slot 7; [`evidence.md`](../../../reference/nodes/stage4/node7/evidence.md) · Slot 7 |
+| 8 · ChatGPT | Stand the panel in the station band; the typed strings live in the screen band | Frontal hold with the settled push; the panel drops out the bottom at the leave; reads the slot's *The path curve* block in [`camera.md`](../../../reference/nodes/stage4/node8/camera.md) | The panel reads one flat UI; the glyphs are crisp at each typed beat; the head parks on the caret; the push stays inside the zoom bound | [`space.md`](../../../reference/nodes/stage4/node8/space.md) · Slot 8; [`camera.md`](../../../reference/nodes/stage4/node8/camera.md) · Slot 8; [`evidence.md`](../../../reference/nodes/stage4/node8/evidence.md) · Slot 8 |
+| 9 · Aurora | Stand the tunnel: courses of rack staves round the axis, a comet of dust at the head's lower right, motes in the tunnel, the window before it turning to vapour; the wall wipes in from its far end by each thing's own ring as the camera dives | The rig's dash dropping under the curve (−50°) onto the crash and back to the low stand; the glide carries the head and the curve behind it to the upper left; the leave shakes as the wall tears; no roll; reads the slot's *The path curve* block in [`camera.md`](../../../reference/nodes/stage4/node9/camera.md) | A strip across the hold shows every drawn stave running down the tunnel at the conveyor's pace while the head keeps the place the glide carried it to; the camera never enters the wall and the far end is never reached (`K23`); the curve's tube stays drawn under the head to the tear (`snapshots/measure.py`) | [`space.md`](../../../reference/nodes/stage4/node9/space.md) · Slot 9; [`camera.md`](../../../reference/nodes/stage4/node9/camera.md) · Slot 9; [`evidence.md`](../../../reference/nodes/stage4/node9/evidence.md) · Slot 9 |
+| 10 · AlphaFold | Stand the chain along the function of time: unfolded zigzag to folded bundle | Near-hold while it folds; the bundle releases and drops out lower-left on the drop handoff; no glide, no camera travel; reads the slot's *The path curve* block in [`camera.md`](../../../reference/nodes/stage4/node10/camera.md) | Still at the three fold states — zigzag, mid-fold, bundle; one material and one line weight; the tangle drops lower-left at the leave | [`space.md`](../../../reference/nodes/stage4/node10/space.md) · Slot 10; [`camera.md`](../../../reference/nodes/stage4/node10/camera.md) · Slot 10; [`evidence.md`](../../../reference/nodes/stage4/node10/evidence.md) · Slot 10 |
 
 ## Tasks, in order
 
@@ -136,12 +136,12 @@ stands' own constants (spacing, count, line weight) are the probe's and the slot
 
 - **T2.1** Set. `film/devices/transformer.js`: a row of word-nodes on an oval lying on the world
   and the attention a real Transformer gives them as arcs bowing up into a woven cap; geometry,
-  extent and depth band per [`space.md`](space.md) · Slot 6 ([`choices.md`](choices.md) · C40).
+  extent and depth band per [`space.md`](../../../reference/nodes/stage4/node6/space.md) · Slot 6 ([`choices.md`](choices.md) · C40).
   **Comes to:** the row stands from the window's first frames (`K12`); the query asks and is
   answered, every word asks in its turn and the shell weaves across the row, whole by k50; the cap
   reads one structure at its extent.
 - **T2.2** Camera. `film/systems/camera.js`: the crossing with its aim on the head, the still
-  hold, the rise past the dome, per [`camera.md`](camera.md) · Slot 6 and its *The path curve*
+  hold, the rise past the dome, per [`camera.md`](../../../reference/nodes/stage4/node6/camera.md) · Slot 6 and its *The path curve*
   block; no named roll. **Comes to:** every frame posed from its time alone (`stage0/K2`); the
   rise is the hold's one travel (`K13`); zoom inside `stage3/K11`'s bound; the speed as the block
   names it.
@@ -194,13 +194,13 @@ and a half frames into the hold; once the arcs stand they take the stars about t
   ([`choices.md`](choices.md) · C54): eighteen helical threads of streaks on the trail's line, round
   the seated head from the window's first frames; every streak onto the axis on the pulse; the column
   growing after the head and closing on it; streaks past the lens; blown apart as the head is fired,
-  the head bursting red. Geometry, extent and depth band per [`space.md`](space.md) · Slot 7.
+  the head bursting red. Geometry, extent and depth band per [`space.md`](../../../reference/nodes/stage4/node7/space.md) · Slot 7.
   **Comes to:** in the world from the window's first frame (`K12`); a helix, straight, never a wall,
   its mouth closing on the head, the burst and the firing (`K22`).
 - **T3.2** Camera. The fling onto the stand with the aim on the head; the hold, in which the camera
   swings under the docking on the climb's kick and trembles at the chase's end, pushes through the
   stand, and fires: the head back down the trail to the bottom of the picture on the fall's kick,
-  per [`camera.md`](camera.md) · Slot 7. **Comes to:** the head is on the film in every frame of the
+  per [`camera.md`](../../../reference/nodes/stage4/node7/camera.md) · Slot 7. **Comes to:** the head is on the film in every frame of the
   fling and of the hold, back at its seat by the window's end (`K21`); the zoom inside
   `stage3/K11`'s bound; no roll.
 - **T3.3** The picture. The window and the dash after it rendered at `--quality draft`, the
@@ -224,11 +224,11 @@ second half.
 
 - **T4.1** Set. `stages/stage4/probes/s08`: the panel in the station band, the typed strings in the
   screen band, the question typed across the hold ([`aesthetic.md`](aesthetic.md) · *Slot 8*);
-  geometry and extent per [`space.md`](space.md) · Slot 8. **Comes to:** the panel stands on the
+  geometry and extent per [`space.md`](../../../reference/nodes/stage4/node8/space.md) · Slot 8. **Comes to:** the panel stands on the
   window's first frame (`K12`), reads one flat interface, and each typed beat is crisp — no smeared
   glyph (`K8`).
 - **T4.2** Camera. `stages/stage4/probes/s08`: the frontal hold with the settled push, no roll, per
-  [`camera.md`](camera.md) · Slot 8 and its *The path curve* block. **Comes to:** every frame posed
+  [`camera.md`](../../../reference/nodes/stage4/node8/camera.md) · Slot 8 and its *The path curve* block. **Comes to:** every frame posed
   from its time alone; the push stays inside `stage3/K11`'s bound and inside the throw the table
   settles; the head parks on the caret.
 - **T4.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
@@ -249,7 +249,7 @@ built in this round.
 
 - **T5.1** Set. `film/devices/racks.js`: the tunnel — courses of rack staves round the stand's
   ray, a comet of dust at the head's lower right, motes filling the tunnel, the window before it
-  turning to vapour that climbs; geometry, extent and depth band per [`space.md`](space.md) ·
+  turning to vapour that climbs; geometry, extent and depth band per [the node pages](../../../reference/nodes/stage4/README.md) ·
   Slot 9 ([`choices.md`](choices.md) · C56, C62). **Comes to:** the tunnel stands round the
   camera from its window's first frame, wiped in from its far end by each thing's own ring
   (`K12`, `K23`); the camera never enters its wall and the far end is never reached (`K23`); the
@@ -258,7 +258,7 @@ built in this round.
 - **T5.2** Camera. `STORYBOARD.md` · Frame 9's camera line, into the table; `film/systems/camera.js` · `framing`: a stand's elevation (`camera.elev`, `stand elev -50°`),
   the rig's dash dropping under the curve onto the crash and back to the low stand; the glide
   carrying the head to the upper left with the curve kept under it; the leave shaken as the wall
-  tears, per [`camera.md`](camera.md) · Slot 9 and its *The path curve* block; no roll
+  tears, per [`camera.md`](../../../reference/nodes/stage4/node9/camera.md) · Slot 9 and its *The path curve* block; no roll
   ([`choices.md`](choices.md) · C61). **Comes to:** every frame posed from its time alone
   (`stage0/K2`); the glide is a hold's travel and the head keeps the place it was carried to
   (`K13`); the tunnel is flung, gone before the next window (`K15`, `K23`).
@@ -296,10 +296,10 @@ rewritten to it (18 lines, PASS).
 
 - **T6.1** Set. `stages/stage4/probes/s10`: the chain along a function of time, unfolded zigzag to
   folded bundle, one material and one line weight; geometry, extent and depth band per
-  [`space.md`](space.md) · Slot 10. **Comes to:** the zigzag stands on the window's first frame
+  [`space.md`](../../../reference/nodes/stage4/node10/space.md) · Slot 10. **Comes to:** the zigzag stands on the window's first frame
   (`K12`), the fold reads at three states, and the free ends read lower-left.
 - **T6.2** Camera. `stages/stage4/probes/s10`: the near-hold through the fold, no travel, no roll,
-  the bundle's drop the device's own leave, per [`camera.md`](camera.md) · Slot 10 and its *The
+  the bundle's drop the device's own leave, per [`camera.md`](../../../reference/nodes/stage4/node10/camera.md) · Slot 10 and its *The
   path curve* block. **Comes to:** a strip across the hold reads the station fixed and the chain
   folding (`K13`); the drop reads as the device leaving, not the camera moving.
 - **T6.3** The picture. The window rendered at `--quality draft`, the stills, the seek test. **Comes
@@ -341,11 +341,11 @@ Slots 6–10, 20.8 s of the film's 91.3, in three batches. Its stack is line and
 
 | Slot | Window | Date · Title | The claim | The device and the verb | The move |
 |---|---|---|---|---|---|
-| 6 | 496–608 · 112 f | 2017 · "Transformer" | "No recurrence; words related by attention alone." | A row of words on an oval and the attention a real Transformer gives them, woven as arcs into a cap over it; the places are stars that return to them; verb *attend* | [`camera.md`](camera.md) · Slot 6 |
-| 7 | 608–720 · 112 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | The spiral column: a helix of streaks on the trail's line round the head, closing on it high in the picture; blown apart as the head is fired; verb *scale* | [`camera.md`](camera.md) · Slot 7 |
-| 8 | 720–848 · 128 f | 2022.11 · "ChatGPT" | "A chat window puts the model in anyone's hands." | A typed panel; a question typed; the world's question "Why is this happening so fast?" | [`camera.md`](camera.md) · Slot 8 |
-| 9 | 848–976 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | A tunnel of rack staves the camera flies down, the courses streaming out of a dark far end past the lens, a dust core hanging at its end that never resolves; verb *wire* | [`camera.md`](camera.md) · Slot 9 |
-| 10 | 976–1120 · 144 f | 2024.10 · "AlphaFold" | "Chemistry Nobel for predicted protein structures." | A chain that folds; verb *fold* | [`camera.md`](camera.md) · Slot 10 |
+| 6 | 496–608 · 112 f | 2017 · "Transformer" | "No recurrence; words related by attention alone." | A row of words on an oval and the attention a real Transformer gives them, woven as arcs into a cap over it; the places are stars that return to them; verb *attend* | [`camera.md`](../../../reference/nodes/stage4/node6/camera.md) · Slot 6 |
+| 7 | 608–720 · 112 f | 2020 · "GPT-3" | "175B parameters; few-shot skill arrives with scale." | The spiral column: a helix of streaks on the trail's line round the head, closing on it high in the picture; blown apart as the head is fired; verb *scale* | [`camera.md`](../../../reference/nodes/stage4/node7/camera.md) · Slot 7 |
+| 8 | 720–848 · 128 f | 2022.11 · "ChatGPT" | "A chat window puts the model in anyone's hands." | A typed panel; a question typed; the world's question "Why is this happening so fast?" | [`camera.md`](../../../reference/nodes/stage4/node8/camera.md) · Slot 8 |
+| 9 | 848–976 · 128 f | 2023 · "Aurora" | "63,744 accelerators in 166 racks, 10,624 nodes." | A tunnel of rack staves the camera flies down, the courses streaming out of a dark far end past the lens, a dust core hanging at its end that never resolves; verb *wire* | [`camera.md`](../../../reference/nodes/stage4/node9/camera.md) · Slot 9 |
+| 10 | 976–1120 · 144 f | 2024.10 · "AlphaFold" | "Chemistry Nobel for predicted protein structures." | A chain that folds; verb *fold* | [`camera.md`](../../../reference/nodes/stage4/node10/camera.md) · Slot 10 |
 
 The act is built in three batches, in time order: 6–7 ink and shell, 8–9 panel and interior,
 10 the folding chain.
@@ -358,8 +358,8 @@ the camera moves; a shell woven in; a title on a plane in perspective; a panel i
 the typewriter; a camera inside a device; a dust core; a chain that folds.
 
 Each node's build, cut at the open, reads its own section of the three object pages: the station,
-extent and affordance in [`space.md`](space.md), the shot and states in
-[`camera.md`](camera.md), the frames and measured row in [`evidence.md`](evidence.md); its look
+extent and affordance in [the node pages](../../../reference/nodes/stage4/README.md), the shot and states in
+[the node pages](../../../reference/nodes/stage4/README.md), the frames and measured row in [the node pages](../../../reference/nodes/stage4/README.md); its look
 task reads its own section of [`aesthetic.md`](aesthetic.md): the device, material and light in
 *The imagery*, the move and stance in *The camera language*, the verb's frames in
 *The animation language*, the events in *The sound*. The batches take the pages in order: 6–7 ink

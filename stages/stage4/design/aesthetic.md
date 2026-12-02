@@ -10,9 +10,10 @@ precedent [`stage2/design/aesthetic.md`](../../stage2/design/aesthetic.md) reads
 film's arc across the whole runtime is stage 1's
 [`aesthetic.md`](../../stage1/design/aesthetic.md).
 
-The set each node stands in, its geometry and extent, are [`space.md`](space.md); the move
-the camera makes, its states and its measured row, are [`camera.md`](camera.md); the frame
-and-time proof of correspondence is [`evidence.md`](evidence.md). This page reads what those
+The set each node stands in, its geometry and extent, the move the camera makes, its states
+and its measured row, and the frame-and-time proof of correspondence are in the
+[node pages](../../../reference/nodes/stage4/README.md) — one folder per slot, each with
+`space.md`, `camera.md` and `evidence.md`. This page reads what those
 three make visible, what they withhold, and what the viewer must bring; it carries no set
 dimension and no camera magnitude (stage 1 · K15).
 
@@ -21,7 +22,7 @@ decides it. A clause decides nothing by itself; it is the page's citable form of
 recorded. The prose below is the reading that explains the clauses; where a reading and a clause
 disagree, the clause wins.
 
-This page is the code-facing layer. [`space.md`](space.md) and [`camera.md`](camera.md) carry the
+This page is the code-facing layer. The node pages carry the
 project-facing detail — dimensions, magnitudes, paths — and the clauses cite them; a code comment
 cites a clause, never the object page directly (`stage1/C89`). A clause carries no binding number —
 no dimension, magnitude, count or frame count; the number lives in the `C`/`K` that decides it or
@@ -217,7 +218,7 @@ WMT weights — on that sentence, its tokens merged to words, the heads summed i
 as the weight; below a quarter of the query's total nothing is drawn, because the softmax has
 already made it nothing. The query's one long-range link — "it" to "animal" — is the node's single
 `ember` accent, held at five px. A word's attention to itself is no arc but its own brightness. The
-station's geometry, band and extent are [`space.md`](space.md) · Slot 6.
+station's geometry, band and extent are [`space.md`](../../../reference/nodes/stage4/node6/space.md) · Slot 6.
 
 The words and their arcs are the line idea family: strokes and type in `wire`, the ember in `core`,
 the beam that draws them in `beam-pink`, the head `core` against the `void`
@@ -247,8 +248,8 @@ line into the stack, and the stack rises to the head
 ([`choices.md`](choices.md) · C36).
 
 **The camera language.** The states, the anchors and the measured probe row for this slot are
-[`camera.md`](camera.md) · Slot 6; our window and settled push are the ledger's row in
-[`evidence.md`](evidence.md). What the move makes visible here: a swoop onto the hold, so the
+[`camera.md`](../../../reference/nodes/stage4/node6/camera.md) · Slot 6; our window and settled push are the ledger's row in
+[`evidence.md`](../../../reference/nodes/stage4/node6/evidence.md). What the move makes visible here: a swoop onto the hold, so the
 sentence arrives and settles in one gesture; then a frame that holds to the end, because arc
 thickness is only read when nothing moves and because the stack has to end on the head. The
 arrival is the slot's own, not the film's ×2.2 crash
@@ -269,8 +270,8 @@ which are felt and not read.
 | Element | The reference (node 6) | Ours (slot 6) | Where |
 |---|---|---|---|
 | Copy | "The attention architecture — the common foundation of today's models." | "No recurrence; words related by attention alone." | [`script.md`](../../../reference/06_script/script.md) § 5; [`timing.js`](../../../film/timing.js) · s06; `stage1/C13` |
-| Device | White lattice dome; dashed arc outline; shell weaves in; title below the dome | A sentence of eleven words and the attention `opus-mt-en-de` actually gives it, drawn as arcs as thick as the weight (C23); dust condenses into the nodes and the head strikes the query's (C25) | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`space.md`](space.md) · Slot 6; `STORYBOARD.md` Frame 6 |
-| Camera | Rise eases out to a near-hold, then rises past the dome to above it | The swoop onto the hold through the dash, then a frame that holds to the end; no ×2.2 crash (C28, C36) | [`camera.md`](camera.md) · Slot 6; [`evidence.md`](evidence.md) · Slot 6 |
+| Device | White lattice dome; dashed arc outline; shell weaves in; title below the dome | A sentence of eleven words and the attention `opus-mt-en-de` actually gives it, drawn as arcs as thick as the weight (C23); dust condenses into the nodes and the head strikes the query's (C25) | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 6; [`space.md`](../../../reference/nodes/stage4/node6/space.md) · Slot 6; `STORYBOARD.md` Frame 6 |
+| Camera | Rise eases out to a near-hold, then rises past the dome to above it | The swoop onto the hold through the dash, then a frame that holds to the end; no ×2.2 crash (C28, C36) | [`camera.md`](../../../reference/nodes/stage4/node6/camera.md) · Slot 6; [`evidence.md`](../../../reference/nodes/stage4/node6/evidence.md) · Slot 6 |
 | Material · colour | White lattice on dark | `wire` strokes and type; `beam-pink` beam; `ember` head and the query's long-range link; no second red | [`frame.md`](../../../frame.md) · Palette |
 | Type | Paper title in an italic serif, small | One Latin-subset grotesque, three sizes; the words at 64 px in `wire` | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 6; [`frame.md`](../../../frame.md) · Type; `stage2/C24` |
 
@@ -317,7 +318,7 @@ had copied as a dark solid tube (C47): “我们聚焦于自己的版本”, “
 the axis thin and dim, so the column reads as a thing with a far side; a seventh
 of its streaks are `ember` among the `paper`, and lights run up the threads. Its
 capacity is said by its outrunning the frame, not read off a count. The
-station's geometry, band and extent are [`space.md`](space.md) · Slot 7.
+station's geometry, band and extent are [`space.md`](../../../reference/nodes/stage4/node7/space.md) · Slot 7.
 Withheld: any visible count of parameters, a body or face at the mouth, and the
 four-year walk.
 
@@ -340,8 +341,8 @@ decode, the arrival, the focus end. The slot arrives as the dome is flung out
 and leaves on the firing.
 
 **The camera language.** The crossing, the chase and the firing are chosen in
-[`camera.md`](camera.md) · Slot 7; the reference's still reading is the ledger's
-row in [`evidence.md`](evidence.md), kept as evidence and no longer the device's
+[`camera.md`](../../../reference/nodes/stage4/node7/camera.md) · Slot 7; the reference's still reading is the ledger's
+row in [`evidence.md`](../../../reference/nodes/stage4/node7/evidence.md), kept as evidence and no longer the device's
 target. What the move makes visible: a camera that swings under the docking on
 the climb's kick and looks up the column, trembles as the mouth closes, pushes
 through the hold, is shaken by the burst and again as the head lands, and lets
@@ -363,8 +364,8 @@ of few-shot skill — no worked example, no output on screen.
 |---|---|---|---|
 | Copy | "175 billion parameters: bigger models, stronger abilities." | "175B parameters; few-shot skill arrives with scale." | [`script.md`](../../../reference/06_script/script.md) § 6; [`timing.js`](../../../film/timing.js) · s07; `stage1/C14` |
 | Date | Odometer walks 2018 → 2022, five ticks | Holds 2020; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 7; [`timing.js`](../../../film/timing.js) · s07 (`dateTo` null) |
-| Device | A dark, solid tube seen into, a light rim and a coil inside its mouth, the rain over it; on the film 21 frames | The spiral column, the person's design: a helix of streaks on the trail's line, never solid, chasing the head and docking with it, blown apart as the head is fired, its storm tearing past the lens; on the film from the window's first frame to the firing, k−16 to k92 | Frame 7; `stage1/C14`; [`space.md`](space.md) · Slot 7; [`choices.md`](choices.md) · C54 |
-| Camera | Still by the star dots; the head out of the top and back into the panel | The camera travels with the head through the approach, swings under the docking, trembles at the chase's end, pushes, is shaken by the burst and again as the head lands, and fires the head to the bottom of the picture (C39, C54) | [`camera.md`](camera.md) · Slot 7; [`evidence.md`](evidence.md) · Slot 7 |
+| Device | A dark, solid tube seen into, a light rim and a coil inside its mouth, the rain over it; on the film 21 frames | The spiral column, the person's design: a helix of streaks on the trail's line, never solid, chasing the head and docking with it, blown apart as the head is fired, its storm tearing past the lens; on the film from the window's first frame to the firing, k−16 to k92 | Frame 7; `stage1/C14`; [`space.md`](../../../reference/nodes/stage4/node7/space.md) · Slot 7; [`choices.md`](choices.md) · C54 |
+| Camera | Still by the star dots; the head out of the top and back into the panel | The camera travels with the head through the approach, swings under the docking, trembles at the chase's end, pushes, is shaken by the burst and again as the head lands, and fires the head to the bottom of the picture (C39, C54) | [`camera.md`](../../../reference/nodes/stage4/node7/camera.md) · Slot 7; [`evidence.md`](../../../reference/nodes/stage4/node7/evidence.md) · Slot 7 |
 | Type | Title and subtitle in grey, low contrast | HUD type holds the design's contrast (`paper`/`smoke` on `void`) | [`readings.md`](../../../reference/11_aesthetics/imagery/readings.md) § 7; [`frame.md`](../../../frame.md) · Palette |
 
 Borrowed: the column on the curve's sleeve — a tube whose foot is out of frame —
@@ -430,7 +431,7 @@ panel's top edge, no gradient, no blur
 type `paper` on it; the caret `ember` ([`frame.md`](../../../frame.md) · Palette). The head drops to the input
 field and parks as that caret (Frame 8;
 [`camera.md`](../../../reference/08_notes/camera.md) § 4 row 7). The panel's
-geometry, band and extent are [`space.md`](space.md) · Slot 8.
+geometry, band and extent are [`space.md`](../../../reference/nodes/stage4/node8/space.md) · Slot 8.
 
 The reference panel is translucent: stars show through it, and the effect is
 subtle at 480p ([`readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
@@ -452,8 +453,8 @@ row. The slot arrives out of Frame 7's rain and leaves with the panel's fall
 (Frame 8).
 
 **The camera language.** The frontal hold, the settled push and the panel's fall
-are [`camera.md`](camera.md) · Slot 8; the reference free-fall and park are the
-ledger's row in [`evidence.md`](evidence.md). What the hold makes visible: the
+are [`camera.md`](../../../reference/nodes/stage4/node8/camera.md) · Slot 8; the reference free-fall and park are the
+ledger's row in [`evidence.md`](../../../reference/nodes/stage4/node8/evidence.md). What the hold makes visible: the
 interface held as something reached for, the typing the only motion inside it.
 The free-fall's number is owed to the node's camera line at open.
 
@@ -475,8 +476,8 @@ string; it never becomes the subtitle's claim.
 | Copy | "Anyone can talk to AI; 100M users in two months." | "A chat window puts the model in anyone's hands." | [`script.md`](../../../reference/06_script/script.md) § 7; [`timing.js`](../../../film/timing.js) · s08; `stage1/C15` |
 | World text | Question "Can machines think?"; reply "That depends on how we define 'thinking'." | Question "Why is this happening so fast?"; a reply row beneath it beside the avatar dot | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; Frame 8; `stage1/C15`; `stage1/C49` |
 | The figure | "100M in two months" on screen as fact | In the world only, attributed to UBS/Similarweb's estimate of unique visitors, reported by the Guardian; wording owed to the copy layer | Frame 8 block; `stage1/C15` |
-| Device | Dark translucent rounded panel; stars show through; red caret; send button | Translucent alpha canvas plane; panel tone at 0.86, a faint wash, one top inner band, dim thin rim with corner glow; no gradient fill, no blur; caret `ember` | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; [`frame.md`](../../../frame.md) · Light · The DOM panel; [`space.md`](space.md) · Slot 8 |
-| Camera | Free-fall to the input field; hold on the film's smallest push; panel drops with the head | Free-fall to the caret; hold on the settled push; panel drops the bottom; free-fall number owed at open | [`camera.md`](camera.md) · Slot 8; [`evidence.md`](evidence.md) · Slot 8 |
+| Device | Dark translucent rounded panel; stars show through; red caret; send button | Translucent alpha canvas plane; panel tone at 0.86, a faint wash, one top inner band, dim thin rim with corner glow; no gradient fill, no blur; caret `ember` | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 8; [`frame.md`](../../../frame.md) · Light · The DOM panel; [`space.md`](../../../reference/nodes/stage4/node8/space.md) · Slot 8 |
+| Camera | Free-fall to the input field; hold on the film's smallest push; panel drops with the head | Free-fall to the caret; hold on the settled push; panel drops the bottom; free-fall number owed at open | [`camera.md`](../../../reference/nodes/stage4/node8/camera.md) · Slot 8; [`evidence.md`](../../../reference/nodes/stage4/node8/evidence.md) · Slot 8 |
 | Type | Question and reply typed, typewriter | Question lifts to its bubble; reply types beneath beside the avatar dot; glyphs crisp, never smeared | [`effects.md`](../../../reference/08_notes/effects.md) E11; `K8` |
 
 Borrowed: the panel, the typed question, the caret-park and the held push.
@@ -526,7 +527,7 @@ stave's end turned to the camera taking half the tone
 The core is `dust` that never resolves, dense at its heart before the far end,
 and motes fill the tunnel, riding the conveyor. This is the act's only enclosed
 space: the camera never leaves the tunnel (Frame 9). The station's geometry,
-its depth band and its extent are [`space.md`](space.md) · Slot 9.
+its depth band and its extent are [`space.md`](../../../reference/nodes/stage4/node9/space.md) · Slot 9.
 Withheld: the core's internals, any person, and a map of where the racks stand.
 
 **The animation language.** The verb is *wire*. The courses stream out of the dark far end and past
@@ -543,8 +544,8 @@ drops — its clean dashes rising off the face, the head racing in from the uppe
 left behind them — and leaves as the tunnel is flung off as a streaked mass (Frame 9).
 
 **The camera language.** The path, the glide and the leave are chosen in
-[`camera.md`](camera.md) · Slot 9; the reference's still reading is the ledger's
-row in [`evidence.md`](evidence.md), kept as evidence and no longer the device's
+[`camera.md`](../../../reference/nodes/stage4/node9/camera.md) · Slot 9; the reference's still reading is the ledger's
+row in [`evidence.md`](../../../reference/nodes/stage4/node9/evidence.md), kept as evidence and no longer the device's
 target. The entry is one continuous camera path that opens in the window before
 its own (C69): slot 8's stand held while its face gives off its particles, a
 swing up after them, the picture rolled 128° about the stand's view ray onto
@@ -571,8 +572,8 @@ benchmarks, the name of any race, and the core's purpose.
 |---|---|---|---|
 | Copy | "Tens of thousands of GPUs wired into one supercomputer." | "63,744 accelerators in 166 racks, 10,624 nodes." | [`script.md`](../../../reference/06_script/script.md) § 8; [`timing.js`](../../../film/timing.js) · s09; `stage1/C16` |
 | Date | Month-a-step walk, 2022.12 → 2024.09, 22 ticks | Holds 2023; no walk | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; [`tracks.md`](../../../reference/07_timeline/tracks.md) row 136 |
-| Device | A tunnel of blocks the camera rides through, born out of its opening's rim, its wall still through the hold, streaking radially at its exit; the core a dense heart with a wide halo of points | A tunnel of rack staves on a conveyor, born unseen at the far end and wiped in from its far end by each thing's own ring (k−23…−11); the window before it giving off clean dashes that climb and reach the tunnel first, fading before the tunnel's own dust stands; a comet of dust at the head's lower right and motes in the tunnel; the courses stream and rise through the hold, on the person's word; the head's sparks and the trail's pulses ours by direction; the sky empty inside | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; Frame 9; [`space.md`](space.md) · Slot 9; [`choices.md`](choices.md) · C56, C61, C62, C68, C70 |
-| Camera | The entry's fit fails; the hold reads locked with the wall still; the exit streaks radially, the head fires left, a blurred mass sweeps the lens, then black | One continuous path in on the low stand rolled (−50°, −128°), landing on the hold without a crash; the glide carrying the head to the upper left with its trail behind it; the tear's tremor | [`camera.md`](camera.md) · Slot 9; [`evidence.md`](evidence.md) · Slot 9; [`choices.md`](choices.md) · C56, C57, C61, C68, C69 |
+| Device | A tunnel of blocks the camera rides through, born out of its opening's rim, its wall still through the hold, streaking radially at its exit; the core a dense heart with a wide halo of points | A tunnel of rack staves on a conveyor, born unseen at the far end and wiped in from its far end by each thing's own ring (k−23…−11); the window before it giving off clean dashes that climb and reach the tunnel first, fading before the tunnel's own dust stands; a comet of dust at the head's lower right and motes in the tunnel; the courses stream and rise through the hold, on the person's word; the head's sparks and the trail's pulses ours by direction; the sky empty inside | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 9; Frame 9; [`space.md`](../../../reference/nodes/stage4/node9/space.md) · Slot 9; [`choices.md`](choices.md) · C56, C61, C62, C68, C70 |
+| Camera | The entry's fit fails; the hold reads locked with the wall still; the exit streaks radially, the head fires left, a blurred mass sweeps the lens, then black | One continuous path in on the low stand rolled (−50°, −128°), landing on the hold without a crash; the glide carrying the head to the upper left with its trail behind it; the tear's tremor | [`camera.md`](../../../reference/nodes/stage4/node9/camera.md) · Slot 9; [`evidence.md`](../../../reference/nodes/stage4/node9/evidence.md) · Slot 9; [`choices.md`](choices.md) · C56, C57, C61, C68, C69 |
 | Effects | Dust core as soft discs; month ticks; radial warp at the exit | Dust and motes ride the conveyor, a fast one the streak of its run in the exposure; the exit is the flung tunnel with the tremor, not the reference's radial warp | [`effects.md`](../../../reference/08_notes/effects.md) E14 (dust core), E9 (month ticks), E3 (radial warp); Frame 9 |
 
 Borrowed: the tunnel ride, the unresolved core, and the flung-tunnel leave.
@@ -630,7 +631,7 @@ and matte soft highlights (scenes node 10); ours carries amber and leaf tips on
 the two free ends, the body a water-to-blue ramp, never a pale strand. The bundle turns slowly while it
 folds (Frame 10; [`tracks.md`](../../../reference/07_timeline/tracks.md) row
 137). The station's geometry, band and extent are
-[`space.md`](space.md) · Slot 10. Withheld: the protein's name and structure,
+[`space.md`](../../../reference/nodes/stage4/node10/space.md) · Slot 10. Withheld: the protein's name and structure,
 the prediction's accuracy, and any ribbon-diagram detail.
 
 **The animation language.** The verb is *fold*. The chain is drawn, contracts and folds by itself; a
@@ -644,8 +645,8 @@ flung tunnel and leaves as the tangle drops out lower-left and the tree's root
 is found (Frame 10).
 
 **The camera language.** The near-hold through the fold, the release and the drop are
-[`camera.md`](camera.md) · Slot 10; the reference's hold and release are the
-ledger's row in [`evidence.md`](evidence.md). What the hold makes visible: a
+[`camera.md`](../../../reference/nodes/stage4/node10/camera.md) · Slot 10; the reference's hold and release are the
+ledger's row in [`evidence.md`](../../../reference/nodes/stage4/node10/evidence.md). What the hold makes visible: a
 line contracting into a body by its own motion. The hold's length and the
 drop's throw are owed to the node line.
 
@@ -665,8 +666,8 @@ What it withholds: which protein, how the prediction was scored, any lab bench.
 | Element | The reference (node 10) | Ours (slot 10) | Where |
 |---|---|---|---|
 | Copy | "AI predicts protein structures; Nobel Prize in Chemistry." | "Chemistry Nobel for predicted protein structures." | [`script.md`](../../../reference/06_script/script.md) § 9; [`timing.js`](../../../film/timing.js) · s10; `stage1/C17` |
-| Device | Blue tangled tube, soft-shaded, green and yellow ends, matte soft highlights | Swept tube chain; blue body lightening to cyan, amber and leaf tips on the two free ends | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 10; [`frame.md`](../../../frame.md) · Palette, Materials; [`space.md`](space.md) · Slot 10 |
-| Camera | Hold; near-hold while the chain folds; bundle slow rotation; focus-out exit | Near-hold through the fold; release and drop; exit by the tangle dropping lower-left, not a focus-out | [`camera.md`](camera.md) · Slot 10; [`evidence.md`](evidence.md) · Slot 10; [`effects.md`](../../../reference/08_notes/effects.md) E8; Frame 10 |
+| Device | Blue tangled tube, soft-shaded, green and yellow ends, matte soft highlights | Swept tube chain; blue body lightening to cyan, amber and leaf tips on the two free ends | [`scenes.md`](../../../reference/11_aesthetics/imagery/scenes.md) node 10; [`frame.md`](../../../frame.md) · Palette, Materials; [`space.md`](../../../reference/nodes/stage4/node10/space.md) · Slot 10 |
+| Camera | Hold; near-hold while the chain folds; bundle slow rotation; focus-out exit | Near-hold through the fold; release and drop; exit by the tangle dropping lower-left, not a focus-out | [`camera.md`](../../../reference/nodes/stage4/node10/camera.md) · Slot 10; [`evidence.md`](../../../reference/nodes/stage4/node10/evidence.md) · Slot 10; [`effects.md`](../../../reference/08_notes/effects.md) E8; Frame 10 |
 | Effects | Soft coloured object among the dark; glow only at the object | Tube chain lit by the tube model; glow on the chain alone where used | [`effects.md`](../../../reference/08_notes/effects.md) E6; [`frame.md`](../../../frame.md) · Light |
 
 Borrowed: the drawn chain, the self-fold, the slow turn and the lower-left
@@ -704,7 +705,7 @@ look carries:
 1. **Camera numbers for slots 6, 9, 10.** The table's camera is null in each
    ([`timing.js`](../../../film/timing.js)); only slot 8's push is settled. The
    rise, near-hold, free-fall, treadmill and drop numbers are owed to each
-   node's camera line in [`camera.md`](camera.md) when the stage opens
+   node's camera line in [the node pages](../../../reference/nodes/stage4/README.md) when the stage opens
    ([`choices.md`](choices.md) · C17; `stage1/C28`; `stage3/K11`;
    [`plan.md`](plan.md) · T1).
 2. **The first mechanisms.** Ink on the moving object, the woven shell, the
@@ -736,9 +737,7 @@ look carries:
 | [`frame.md`](../../../frame.md) | Palette and tokens; light as meaning; the six material families; type; the motion look |
 | [`STORYBOARD.md`](../../../STORYBOARD.md) | Frames 6–10: claim, device, verb, camera line, join; the event map |
 | [`timing.js`](../../../film/timing.js) | Each slot's window, frames, u, change steps and settled camera throw |
-| [`space.md`](space.md) | The five stations' geometry, extent, depth band, support, light and affordance |
-| [`camera.md`](camera.md) | The five slots' shot lists, states, measured reference rows, anchors and transitions |
-| [`evidence.md`](evidence.md) | The ledger: frames, times, stills, observed sets, measured rows, our side, difference, status |
+| [`reference/nodes/stage4/`](../../../reference/nodes/stage4/README.md) | The five nodes' stations, shot lists and ledger: one folder per slot, each with `space.md`, `camera.md`, `evidence.md`, `numbers.csv` |
 | [`stage1/design/choices.md`](../../stage1/design/choices.md) | `C13`–`C17`: the five slots' copy, verb and world strings; `C28` the loop's dive; `C31` palette; `C32` sound; `C34` build batches; `C36` field count; `C41` bed; `C49` no reply in slot 8 |
 | [`stage4/design/choices.md`](choices.md) | `C1` act and batches; `C2`–`C4` the stand-in probe; `C6` this page; the page admissions and per-slot pairings |
 | [`stage4/design/constraints.md`](constraints.md) | The probe, layer order, mechanism ownership, generality, line weight, held date, ink, typewriter, hands-on mechanisms, the act's play; the rows binding the three object pages |

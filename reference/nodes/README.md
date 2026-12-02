@@ -10,5 +10,6 @@ shared notes are in its `README.md` here.
 |---|---|---|
 | 2 | 2, 3 | [stage2/README.md](stage2/README.md) |
 | 3 | 4, 5 | [stage3/README.md](stage3/README.md) |
+| 4 | 6–10 | [stage4/README.md](stage4/README.md) |
 
-Stages 4–6 are still to be moved.
+Stages 5–6 are still to be moved.
