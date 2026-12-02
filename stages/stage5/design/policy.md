@@ -13,7 +13,7 @@ then slots 11–18 each as its own probe with a rig copy (`stage0/C28`). The eig
 and read on drafts (`L1`–`L29`); the act was then cut in two at the s15 boundary and rendered as its
 two segments — segment A, s11–s14, and segment B, s15–s18 (`L57`, `C38`). The segments are a
 render run of this period's own build, not a task set: they carry no task of their own. It
-compresses T1–T3 and T7–T9.
+compresses T1–T3 and T8–T9.
 
 **P2 · The code read** — 2026-11-29. **State: sealed.** The eight device modules' comments read
 against this stage's design: what each module states about the set, the material, the motion and
@@ -43,6 +43,15 @@ structure is not reopened without a new period row. Not claimed by the seal: tha
 is final — the open items stand (slot 16 unbuilt; the HUD card copy and dates owed to the mount
 batch; the stage's range open with the person). It compresses T4–T6.
 
+**P5 · The build of slot 16** — opened 2026-12-02 by the owner's instruction (`C73`). **State:
+open.** The direction the P4 seal named arrived (“stage5远远没做完，继续node16如何？”): slot 16 · The
+white gate (window f1888–2048, 160 f / 5.3333 s; gate `g01` f2039–2047) is built in the stage
+worktree — the pull-back's tail to rest, the island's own light washing to the gate, the gate's
+nine frames, the clip, `K6`, the seek test (`L91`–`L93`) — uncommitted, the land waiting on the
+owner's read of the clip and their word. Not claimed by the opening: that the look is final —
+the hold's first seconds are the owner's read, and the halo's outline is the island's bounding
+ellipse at the rest pose; the seam into slot 17 is T8's. It compresses T7.
+
 ## The line
 
 The `Plan` column is the admission, by the plan's own numbers — named, never restated. A period
@@ -55,11 +64,12 @@ what decides it. Each status names the period that set it.
 
 | Scope | Status | Plan | In | Out | Pointer | Reason |
 |---|---|---|---|---|---|---|
-| The probes | **sealed** · P1 | T1–T3, T7–T9 | The head probe and the slots other than 13–15 as probe renders: the island, the fly-through, the cloud, each set and camera line and draft picture, measured against the ledger | A second probe before a batch; the film's layers, copy, beam, effects and sound events — debts with named payers (`C24`) | [`constraints.md`](constraints.md) · K1, K2, K8, K9, K13; [`../runtime/log.md`](../runtime/log.md) · L1–L29 | R1 |
+| The probes | **sealed** · P1 | T1–T3, T8–T9 | The head probe and the slots other than 13–15 as probe renders: the island, the fly-through, the cloud, each set and camera line and draft picture, measured against the ledger | A second probe before a batch; the film's layers, copy, beam, effects and sound events — debts with named payers (`C24`) | [`constraints.md`](constraints.md) · K1, K2, K8, K9, K13; [`../runtime/log.md`](../runtime/log.md) · L1–L29 | R1 |
 | The two segments | **sealed** · P1 | — | The act's two delivered halves, segA s11–s14 and segB s15–s18, rendered through the lane after the probes; a run, not a task set | A re-render before a clock fix; two files kept under one segment (`C38`) | [`../runtime/log.md`](../runtime/log.md) · L57; [`choices.md`](choices.md) · C38 | R61 |
 | The code read | **sealed** · P2 | T10 | The eight modules' comments read against the design: the look citation to a `stage5/A` clause, the local why kept, the narration stand-in cut | A second reading without a new period row; an edit the read does not pay | [`choices.md`](choices.md) · C42; [`constraints.md`](constraints.md) · K20 | R65 |
 | The rebuild of slots 13–15 | **sealed** · P4 | T4–T6 | The three slots rebuilt to the person's rulings — the lineage device, the world-seed and its island born from its corner, the camera as one generated curve, the look in linear light — built in the stage worktree, committed `bfcbcce`, landed (`L85`–`L88`, `L90`) | Reopening the structure without a new period row (`C72`); the HUD card copy and dates, stage 1's at the mount (`C24`) | [`choices.md`](choices.md) · C65–C72; [`../runtime/log.md`](../runtime/log.md) · L85–L88 | R95 |
-| The mount batch | **in part** · P3 | T11 | The audit half ran: the reconciles and stills, the nine mount reports, the two segments and the continuous block (`L51`–`L58`); the mount half has begun for slots 13–15 — the three devices mounted in the trunk's `film/`, landed (`L88`, `L90`) — and is open for the rest: the devices into the committed stack, the pose functions, the stand-in ports, the copy, the beam, the gate proof, the effects, the seams, the exits paid | A hunk another stage holds uncommitted; the sound events, stage 9's (`C24`) | [`choices.md`](choices.md) · C21, C23, C24; [`constraints.md`](constraints.md) · K23; [`scaffold.md`](scaffold.md) · E1–E9, E11 | R47 |
+| The build of slot 16 | **open** · P5 | T7 | In: slot 16 built in the film in the stage worktree — the pull-back's tail to rest, the island's own light washing to the gate, the gate's nine frames, the clip, `K6`, the seek test | Out: a second probe; reopening slots 13–15's structure; the land without the owner's word; the seam into slot 17 (T8's) | [`choices.md`](choices.md) · C73; [`../runtime/log.md`](../runtime/log.md) · L91–L93 | R96 |
+| The mount batch | **in part** · P3 | T11 | The audit half ran: the reconciles and stills, the nine mount reports, the two segments and the continuous block (`L51`–`L58`); the mount half has begun for slots 13–15 — the three devices mounted in the trunk's `film/`, landed (`L88`, `L90`) — and is open for the rest: the devices into the committed stack, the pose functions, the stand-in ports, the copy, the beam, the effects, the seams, the exits paid; the gate proof ran at P5 (`L93`) | A hunk another stage holds uncommitted; the sound events, stage 9's (`C24`) | [`choices.md`](choices.md) · C21, C23, C24; [`constraints.md`](constraints.md) · K23; [`scaffold.md`](scaffold.md) · E1–E9, E11 | R47 |
 | The act's read | **open** · P3 | — | The act watched at speed against the temp track, and the person's read of it | The read treated as passed while an exit stands | [`plan.md`](plan.md) · *Done means*; [`scaffold.md`](scaffold.md) | R11 |
 
 ## Standing
@@ -84,6 +94,16 @@ sealed at P4, and the mount batch carried in two halves, its mount half begun fo
 The three devices of slots 13–15 stand in `film/devices/` on the trunk, committed `bfcbcce` and
 landed (`L90`); the records carry their truth (`L89`–`L90`). Nothing the probes hold ships. The direction is the person's: the records brought to this
 state, then their word on slot 16.
+
+Judged today, 2026-12-03: seven scopes — the probes and the two segments sealed at P1, the code
+read sealed at P2, the mount batch in part at P3 (its mount half begun for slots 13–15 in the
+worktree, committed and landed), the rebuild of slots 13–15 sealed at P4, the build of slot 16
+open at P5 in the stage worktree, uncommitted, and the act's read open at P3 — and eleven
+tasks: nine built in the probes, one read, the middle run's three tasks built and sealed at P4,
+slot 16's task rebuilt as the film build and open at P5 (`L91`–`L93`), and the mount batch
+carried in two halves, its mount half begun for the middle run. Nothing the probes hold ships.
+The direction is the owner's read of the clip (`work/stage5/s16/s16-v1.mp4`) and their word for
+the land.
 
 ## Reopen
 

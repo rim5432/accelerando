@@ -17,7 +17,7 @@ Set: World, the floating island ([`space.md`](space.md) · Slot 15). Reference r
 | D · sky beat and pull-back | beat of sky; pull-back | a beat of all sky with the sun's pass f1830–1851 while it draws back over the void [`measured`: max 1.83 u/f (peak f1836–1838), 1.38°/f]; then the island whole, broadside from its start's side — the start corner with the curve, the head above it, the trail hanging under it [`measured`: f1856–1887 max 1.31 u/f, 1.39°/f] | the reference's rise reads −20, −147 px/s; zoom −39 %/s (×0.67); roll +1 °/s | — | no roll | focus the island whole; the bloom swelling from f1872 | the island seen broadside, not top-down (the owner's, `C66`) |
 
 - Means per phase: [`evidence.md`](evidence.md) · Slot 15 (`reference/03_motion/camera.csv` per-phase rows).
-- **Transition out.** The island floods with its own light toward the gate (`BLOOM` from f1872); slot 16 is not built, so at v38 the window's end meets black at f1888.
+- **Transition out.** The island floods with its own light toward the gate (`BLOOM` from f1872); at v38 slot 16 was not built, so the window's end met black at f1888; built at P5, the island stands on into its wash to the white gate (`C73`, `L91`–`L93`).
 - **Why this move.** A ground is the only set with a distance to travel over: the descent lands the viewer on it, the glide reads it at block pitch, the lift turns the world into a view, and the pull-back closes on the island whole — the owner's ask that the showing be the camera's own smooth motion (“就全靠镜头的丝滑移动搞定展现”, 2026-12-01), with the head and trail revealed only once the island is complete and the camera lifts (“只有在做完最后岛生成完然后镜头抬升才把红点和不熄灭轨迹露出来的”, `C69`). The island seen broadside, not top-down, is the owner's (`C66`).
 
 ### The path curve

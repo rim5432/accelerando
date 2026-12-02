@@ -134,9 +134,9 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 | # | Clause | Decided |
 |---|---|---|
-| A34 | This is an erasure, not a device: there is no verb, no object that performs, no camera, and the station and void bands hold no geometry. | C15 |
-| A35 | What the white covers is the disc's last lit frames and the HUD; the gate sits below the HUD and above the beam, and under the white the HUD steps out itself rather than print illegibly. | C15 |
-| A36 | The disc blows out to white; the gate holds its last frames as a hard step — no dissolve, no ramp — and the camera stops while the light does it. | C15, K6 |
+| A34 | This is an erasure, not a new device: no dedicated gate performer is added; the film's own world stands at rest and the camera makes no new move. | C15, C73 |
+| A35 | What the white covers is slot 15's island at rest and the HUD; the gate sits below the HUD and above the beam, and under the white the HUD steps out itself rather than print illegibly. | C15, C73 |
+| A36 | The island's own light washes it to `paper`; the gate holds its nine frames as a hard step — no dissolve, no ramp — and the camera's tail comes to rest at f1924, then the light does it. | C15, C73, K6 |
 | A37 | The white marks a completion: a frame with no object to read takes slot 15's world away whole; the white carries no content and no transition into the next node. | C15 |
 | A38 | The whip into slot 17 begins before the white has gone. | C15 |
 
@@ -469,26 +469,30 @@ We borrow the made landscape, the ground-level read and the climb to a whole-wor
 
 - **Owner.** [`plan.md`](plan.md) · Per-slot tasks · Slot 16; [`choices.md`](choices.md) · C15; [`constraints.md`](constraints.md) · K12; [`rationale.md`](rationale.md) · C15, K12.
 
-**The content.** No copy. The year holds 2026.06. The gate layer holds the last frames of the slot
-(`g01`, [`film/timing.js`](../../../film/timing.js) · s16, `GATES`;
+**The content.** No copy. The year holds 2026.06. The gate layer holds the last nine frames of the
+slot (`g01`, [`film/timing.js`](../../../film/timing.js) · s16, `GATES`;
 [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 16; [`stage1/design/choices.md`](../../stage1/design/choices.md)
-· C23). This is an erasure, not a device: there is no verb, no object that performs, no camera.
+· C23). No dedicated gate device is added and no new verb is written: slot 15's island stands, and
+the film's own world and layer do the taking-away (built at P5, `C73`).
 
-**The imagery.** What the white covers: the disc's last lit frames, and the HUD. The HUD's ink on
+**The imagery.** What the white covers: slot 15's island at rest, and the HUD. The HUD's ink on
 the white gate does not clear, so the film covers the date rather than print it illegibly
 ([`frame.md`](../../../frame.md) · *Type*, *The gates*; the ratios are measured there). The gate
 sits below the HUD and above the beam; under the white the HUD steps out itself
-([`stage2/design/choices.md`](../../stage2/design/choices.md) · C16). What has no device: no tree,
-no body, no world in this window — the only thing the layer does is spend the film's one white. The
-set row is [`space.md`](space.md) · Slot 16.
+([`stage2/design/choices.md`](../../stage2/design/choices.md) · C16). No gate device performs:
+the island's own light washes it to the gate's `paper` (built at P5, `C73`), and the layer's own
+act is still the film's one white. The set row is [`space.md`](space.md) · Slot 16.
 
-**The animation language.** The verb is none. The disc blows out to white; the gate holds its last
-frames as a hard step, no dissolve, no ramp ([`stage1/design/choices.md`](../../stage1/design/choices.md)
-· C39; [`constraints.md`](constraints.md) · K6). The camera stops and the light does it; the whip
-into slot 17 begins before the white has gone.
+**The animation language.** The verb is the light's, not a device's: the island's bloom swells,
+its blocks bleach toward `paper`, its halo spreads; at `g01` the gate layer steps to full `paper`
+and holds its nine frames, a hard step, no dissolve, no ramp
+([`stage1/design/choices.md`](../../stage1/design/choices.md) · C39; [`constraints.md`](constraints.md)
+· K6). The camera's tail comes to rest at f1924, then the light does it; the whip into slot 17
+begins before the white has gone.
 
-**The camera language.** None. The camera has no move here; the gate layer is the change. The
-reference's flash is an overexposure of one object with corners still black
+**The camera language.** No new move: the pull-back's tail finishes f1888–1924, pure translation,
+no roll, then the camera rests; the gate layer is the change. The reference's flash is an
+overexposure of one object with corners still black
 ([`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) E7a); ours is the gate
 at full `paper` for its held frames, a step on the layer. The camera row is
 [`camera.md`](camera.md) · Slot 16.
@@ -501,15 +505,15 @@ gates and the loop*); ours places the gate step only, and the bed does not swell
 **The expression.** The white marks a completion: spent before a gate it would have nothing left to
 say there ([`constraints.md`](constraints.md) · K6;
 [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) § 1, item 9). What the
-erasure hands the eye: a frame with no object to read, so the world slot 15 made is taken away
+erasure hands the eye: a frame with no object left to read, so the world slot 15 made is taken away
 whole. What is withheld: any transition into the next node; the white carries no content.
 
 **What we borrow, what we change.**
 
 | Element | Reference (node 16) | Ours (slot 16) | Where |
 |---|---|---|---|
-| Device | the disc blows out from its right side; most pixels above white at the peak, a physical event | the disc blows out to white; the gate holds its last frames at full `paper` | [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) E7a; [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 16 |
-| Camera | none; the whip begins before the white has gone | none; the whip begins before the white has gone | [`camera.md`](camera.md) · Slot 16; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2, row G |
+| Device | the disc blows out from its right side; most pixels above white at the peak, a physical event | the island's own light washes it to the gate's white; the gate holds its last frames at full `paper` | [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) E7a; [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 16 |
+| Camera | none; the whip begins before the white has gone | the pull-back's tail to rest (f1888–1924), then none; the whip begins before the white has gone | [`camera.md`](camera.md) · Slot 16; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2, row G |
 | Copy | no title; the year stays 2026.06 | no copy; the year holds 2026.06, covered under the gate | [`frame.md`](../../../frame.md) · *Type* |
 | Window | nodes.csv idx 16 | timing.js s16; `g01` | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 16; [`film/timing.js`](../../../film/timing.js) · s16, `GATES` |
 

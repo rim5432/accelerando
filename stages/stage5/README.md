@@ -5,14 +5,17 @@ where the open items are. The mount batch's audit ran (`L51`–`L58`); its bench
 reports, rehearsal mirrors and the reconciles — left with the period (`C45`), and the numbers it
 produced stay in the log.
 
-**Now (2026-12-02).** The middle run — slots 13–15 — was rebuilt by the lead session and sealed at
-the owner's word of 2026-12-02 ([`design/policy.md`](design/policy.md) · P4, `C72`): the three
-devices (`self-build.js`, `world-seed.js`, `one-world.js` with the island modules) stand in
-`film/devices/` and are mounted in the trunk's `film/`; the stage branch committed them (`bfcbcce`)
-and the land carries them (`L90`). The node analyses and the stage's own records stand in
+**Now (2026-12-03).** The middle run — slots 13–15 — is rebuilt and sealed at P4
+([`design/policy.md`](design/policy.md) · P4, `C72`): the three devices (`self-build.js`,
+`world-seed.js`, `one-world.js` with the island modules) stand in `film/devices/` and are mounted
+in the trunk's `film/`; the stage branch committed them (`bfcbcce`) and the land carries them
+(`L90`). Slot 16's white gate is built in the stage worktree at P5 (`C73`, `L91`–`L93`): the
+pull-back's tail comes to rest, slot 15's island washes it to the gate's `paper`, and the clip
+`work/stage5/s16/s16-v1.mp4` stands uncommitted, unlanded, awaiting the owner's read. The node
+analyses and the stage's own records stand in
 [`reference/nodes/stage5/README.md`](../../reference/nodes/stage5/README.md); `design/space.md`,
 `design/camera.md` and `design/evidence.md` are redirects. Slot 12 is delivered and accepted (`L78`);
-slot 16 is not built and the owner has spoken of it; the stage's range is open with the owner.
+s17 → s18 next; the stage's range is open with the owner.
 
 ## Layers
 
@@ -20,7 +23,7 @@ slot 16 is not built and the owner has spoken of it; the stage's range is open w
 |---|---|---|
 | probes | `probes/` | complete and committed; the design record for the eight devices |
 | slice | `snapshots/slice-s12/` | one 144-frame vertical slice for s12; evidence, not the accepted shot (`C47`) |
-| worktree | `films/wt1/` (branch `stage/5`) | the rebuilt middle run's code — `film/`, `STORYBOARD.md`, the probe copies — committed `bfcbcce`, landed on the trunk (`C46`, `C72`; `L90`) |
+| worktree | `films/wt1/` (branch `stage/5`) | the rebuilt middle run and slot 16's gate build — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the gate build uncommitted (`C73`) |
 | stage dossier | [`reference/nodes/stage5/`](../../reference/nodes/stage5/README.md) | act index, eight node folders and the copy/sequence records — set, camera, evidence, numbers; moved from `design/` 2026-12-02 |
 
 No slot is frozen as a baseline; the log's audit rows are the acceptance record, not a freeze.
@@ -36,10 +39,11 @@ No slot is frozen as a baseline; the log's audit rows are the acceptance record,
   readings stand in the log (`L57`–`L58`).
 - The rebuilt middle run's clips stand on the shelf: `work/stage5/s13-15-mine/` — `s13-15-clip.mp4`
   (480 f / 16.0000 s), `s14-15-clip.mp4` (320 f / 10.6667 s) and their side-by-side, hashes in
-  `L88`.
+  `L88`; slot 16's built clip is `work/stage5/s16/s16-v1.mp4` (f1854–2047, 194 f including
+  the lead-in, 8,368,708 B, `L93`).
 - Every slot still carries an open row in the audit: s11 fan, s12 16 stations, s13 exposure, s14
-  band silhouette, s15 detail scale, s16 island beat missing by design, s17 missing green disc,
-  s18 terrain stand-in.
+  band silhouette, s15 detail scale, s16 gate built at P5 with its hold and halo outline open to
+  the owner's read, s17 missing green disc, s18 terrain stand-in.
 
 ## s11 · the only slot in the single-scene loop
 
@@ -83,5 +87,5 @@ opinion.
 ## Order of work
 
 s11 built; s12 delivered and accepted (`L78`); s13 → s14 → s15 built and sealed at P4, landed on the trunk (`L90`);
-s16 → s17 → s18 next, one at a time — the owner has spoken of s16. One scene is done only when its
+s16 built · unlanded at P5 (`C73`), awaiting the owner's read; s17 → s18 next, one at a time. One scene is done only when its
 record reads clean; until then the record keeps saying it is open.

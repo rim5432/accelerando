@@ -6,3 +6,10 @@ reference_sec_len,0.3,s,,reference/07_timeline/nodes.csv,
 ours_t0,62.933,s,f1888,film/timing.js s16,
 ours_t1,68.267,s,f2048,film/timing.js s16,exclusive
 ours_frames,160,frame,f1888,film/timing.js s16,
+gate_g01_f0,2039,frame,f2039,film/timing.js s16 GATES,the white gate's first frame
+gate_g01_f1,2048,frame,f2047,film/timing.js s16 GATES,exclusive; nine frames at full paper
+camera_rest_frame,1924,frame,f1924,stages/stage5/runtime/log.md L91,the hold's key identical f1924–f2048
+camera_travel,1265,table px,f1888–1924,stages/stage5/runtime/log.md L91,place and aim together — pure translation; camera → aim 20 world units throughout
+camera_view_turn,0.00,degree,f1888–1924,stages/stage5/runtime/log.md L91,seam → stop; no step at f1888 (94.6 → 90.5 px/f)
+white_peak_share,26.1,percent,f2038,stages/stage5/runtime/log.md L93,white.py pixel counts (all channels >= 235); below half on every frame before the gate
+gate_paper_share,100.0,percent,f2039–2047,stages/stage5/runtime/log.md L93,100.0 % exact paper on every gate frame

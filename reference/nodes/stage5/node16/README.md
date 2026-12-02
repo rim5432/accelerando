@@ -7,10 +7,10 @@
 |---|---|
 | Reference | idx 16 · f1899–1908 · 63.3–63.6 s |
 | Ours | s16 · f1888–2048 · 62.933–68.267 s |
-| Mark | designed |
+| Mark | built · unlanded |
 | HUD | no copy; the year holds 2026.06 |
-| Set | Void — no set; the white gate |
-| Move | no move; the camera stops and the gate holds the white |
+| Set | Void — slot 15's island standing at rest, washed by its own light; the gate holds the white |
+| Move | the pull-back's tail to rest (f1888–1924), then the light does it |
 
 ## Files
 

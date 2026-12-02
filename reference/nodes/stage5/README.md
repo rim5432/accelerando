@@ -31,7 +31,7 @@ source wherever they disagree.
 | 13 | **Volume** | the self-building lineage: one polyhedron family weaving, emitting, knitting a bowl, pouring, sealing into the next denser self | none — `void` |
 | 14 | **Volume** | the world-seed: the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the bare caret; the island paving in from its corner from f1688 | none — `void` until the island paves in |
 | 15 | **World** | the floating island from seed 1728: block terrain born column by column, water its own pass, the sky quad and the sun's pass; the only made landscape of the history | the island's own ground; the sky quad fills the far band |
-| 16 | **Void** | no set: the disc's last lit frames washed to `paper`; the gate holds the white | none |
+| 16 | **Void** | no set of its own: slot 15's island standing at rest, washed by its own light to the gate's `paper` | none |
 | 17 | **Void** | no set: the receding disc smeared past, then black; the origin at the frame's centre | none |
 | 18 | **Flat station → Volume → Volume (orb) → Volume (terrain field)** | four sets in one node, handed off without a cut: typed equation, particle cloud, orb, rising terrain | none until the terrain rises; no world token |
 
@@ -52,7 +52,7 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
 | 13 | the working column — the self, its bowl and the falling leftovers | star dots behind the wire; the void's fade keeps a scatter (`void.js` · FADE s13) | year, title, subtitle (the card sits high, the reference's own measure); no model label | the device's own exposure smear; the head away |
 | 14 | the seed, its two dots and the wire ring; then the island paving in | star dots behind the wire (`void.js` · FADE s14) | date only (2026.05 → 06); the bare caret mid-right | the beam's line through the island's centre, the head above it |
 | 15 | the island's blocks, its water, its sky quad | the sky quad fills the far band; no stars | year, title, subtitle; the HUD card at 59.0; no in-world prompt | the beam's line through the island's centre; the head above it, shown at the lift |
-| 16 | empty — the station is washed out | stars gone with the wash | the HUD steps out itself under the gate | the beam's last light |
+| 16 | slot 15's island at rest, washing out under its own light | stars gone with the wash | the HUD hides itself under the white gate | the beam's last light |
 | 17 | empty after the dive | black space; the origin at centre | the date crosses `dip`; no subtitle | the beam's line, the head at centre |
 | 18 | the four states in turn | star dots behind the equation and the cloud | year, title, subtitle | the beam's line through all four |
 
@@ -129,7 +129,7 @@ measured rows on the 480 × 852 capture (px/s, %/s, °/s); our design bands are 
 | 12 → 13 | warp (rain) | the figure, up-left | the shell pair's first shell; head out bottom-right and back up |
 | 13 → 14 | hand-off, no cut | the open bowl over the third ball, the entering tip below | the lineage's swap point `EXIT` — bowl 3 closes into ball 4; the seed's core ignites there |
 | 14 → 15 | descent | the stand leaves the overlook mid-move, the island paving toward the upper right | the same descent onto the same ground — one curve across the seam (`C70`) |
-| 15 → 16 | white gate (designed; not built) | the island floods with its own light toward the gate (`BLOOM` from f1872); at v38 the frame meets black at f1888 | the held white; the whip head-start |
+| 15 → 16 | white gate (built · unlanded, P5 — `C73`) | the island stands whole through the seam — s15's world closes at the gate's `f0`, not black at f1888 — and its own light washes it to the gate (`BLOOM` from f1872, the wash to `paper`) | the held white; the whip head-start |
 | 16 → 17 | whip head-start | the white has not gone | the fall through the void |
 | 17 → 18 | black hold | the disc, already gone | the equation types on black |
 | 18 → 19 | climb up the beam | the terrain falls away below | the credit's two lines |
@@ -160,12 +160,15 @@ not by frame index.
 A cell is `<our state> · <ledger state>`. Our state is `designed` while the slot is designed only,
 `built` once its window renders out of the film, `filmed · delivered` once accepted. The ledger
 state is `complete` where the arrival, hold and departure frames were read,
-or `unresolved` where they could not be.
+or `unresolved` where they could not be. `Mark` carries the build and land state; the evidence
+`Status` carries the ledger state. `built · unlanded` and `built · complete` can stand together:
+the row is complete, the build waits on the owner's word.
 
 - **`designed · complete`** — six frames read at the listed times; the set and the camera row above
   are evidenced by the contact sheet and the measured tables.
 - **`built · complete`** — the window renders out of the film; `landed` marks the trunk (`L90`), and
-  the correspondence above is read against that render.
+  `unlanded` marks a build waiting on the owner's word; the correspondence above is read against
+  that render.
 - **`filmed · delivered`** — the window is accepted as the shot; its ledger row is still complete.
 - **`designed · unresolved`** — a frame could not be read; the ledger state is unresolved, and such
   a slot admits no camera choice ([`roadmap.md`](../../../stages/roadmap.md) · *Evidence proves*). No slot in
