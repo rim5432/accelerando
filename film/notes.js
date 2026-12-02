@@ -18,4 +18,7 @@ export const NOTES = {
   // own red, and leave as the seat takes it — the ring is the board's answer, the words the device's
   // (C50). No word of the window's copy changes.
   s05: { text: "Not a human move.", from: 424, to: 452, in: 2 },
+  // s09: the dot flares a second time on its way down the tunnel; the words name what the racks are
+  // made of - GPUs - in the note's own ember, and are gone before the hold ends (stage4/A69).
+  s09: { text: "More GPUs!", from: 910, to: 946, in: 2, out: 4 },
 };

@@ -45,25 +45,34 @@ const VERTEX = `
   uniform vec3 paper;
   uniform vec3 ember;
   uniform vec3 mote;
+  uniform float nearOn;
   varying vec2 vCorner;
   varying vec3 vColor;
   varying vec4 vLook;
   varying float vRun;
   void main() {
     vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec4 a = projectionMatrix * modelViewMatrix * vec4(tail, 1.0);
     vec2 toPx = 0.5 * frame;
     float run = 0.0;
+    // A near thing carries the fraction of the lens' distance it stands at in axis.y (one at the
+    // device's plane, a fifth near the lens); pushed out along the camera's ray, its offset from the
+    // axis and its width both grow by that fraction's inverse, and its depth order does not matter
+    // — the near air crosses in front of what it crosses (A56). Every other set carries zero.
+    float k = axis.y > 0.0 && nearOn > 0.5 ? 1.0 / axis.y : 1.0;
+    c.xy *= k;
+    a.xy *= k;
+    float halfPx = look.x * k;
     // A streak is laid between its two points as the film sees them; a thing else stands square to the
     // film about its place. vRun is half a streak's length in px.
     if (axis.w > 0.5) {
-      vec4 a = projectionMatrix * modelViewMatrix * vec4(tail, 1.0);
       vec2 head = c.xy / c.w * toPx;
       vec2 d = head - a.xy / a.w * toPx;
       run = 0.5 * length(d);
       d = run > 1e-4 ? d / (2.0 * run) : vec2(1.0, 0.0);
-      c.xy = (head - d * run + corner.x * d * (run + look.x) + corner.y * vec2(-d.y, d.x) * look.x) / toPx * c.w;
+      c.xy = (head - d * run + corner.x * d * (run + halfPx) + corner.y * vec2(-d.y, d.x) * halfPx) / toPx * c.w;
     } else {
-      c.xy += corner * look.x / toPx * c.w;
+      c.xy += corner * halfPx / toPx * c.w;
     }
     vCorner = corner;
     vRun = run;
@@ -72,7 +81,9 @@ const VERTEX = `
     if (look.z > 1.5) ink = ember;
     if (look.z > 2.5) ink = mote;
     vColor = ink;
-    vLook = look;
+    // A thing near the lens is drawn wider and thinner at once: its share of the px grows with k,
+    // and the lens cannot hold it in focus, so its ink comes down as it comes close (A56).
+    vLook = vec4(halfPx, look.y * clamp(1.0 - (k - 1.0) / 22.0, 0.5, 1.0), look.z, look.w);
     gl_Position = c;
   }`;
 const FRAGMENT = `
@@ -116,8 +127,17 @@ export const tailOf = (head, back, long) => {
 // sets a thing at a point; `streak` sets one from `back` to `head`. A length is in px of the device's
 // frame. `clear` hides every thing, and `sync` is called once a frame, after the last `put`. A set
 // that names `depthTest` is read against the world's solid things, so a light behind one is hidden
-// (devices/column.js' horn); the rest draw through everything.
-export function makeSprites(THREE, inks, total, blending, order, depthTest = false) {
+// (devices/column.js' horn); the rest draw through everything. A set that names `nearOn` is sized by
+// its own depth against the device's plane, so a thing sent out past the lens grows on the way (A56).
+export function makeSprites(
+  THREE,
+  inks,
+  total,
+  blending,
+  order,
+  depthTest = false,
+  nearOn = false,
+) {
   const place = new Float32Array(total * 4 * 3);
   const tail = new Float32Array(total * 4 * 3);
   const look = new Float32Array(total * 4 * 4);
@@ -144,7 +164,11 @@ export function makeSprites(THREE, inks, total, blending, order, depthTest = fal
   const mesh = new THREE.Mesh(
     geometry,
     new THREE.ShaderMaterial({
-      uniforms: { frame: { value: [FILM.width, FILM.height] }, ...inks },
+      uniforms: {
+        frame: { value: [FILM.width, FILM.height] },
+        nearOn: { value: nearOn ? 1 : 0 },
+        ...inks,
+      },
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
       transparent: true,
@@ -155,20 +179,21 @@ export function makeSprites(THREE, inks, total, blending, order, depthTest = fal
   );
   mesh.frustumCulled = false;
   mesh.renderOrder = order;
-  const set = (i, head, back, width, alpha, ink, shape) => {
+  const set = (i, head, back, width, alpha, ink, shape, nearF = 0) => {
     for (let j = 0; j < 4; j++) {
       const v = i * 4 + j;
       place.set([head[0] * PIXEL, head[1] * PIXEL, head[2] * PIXEL], v * 3);
       tail.set([back[0] * PIXEL, back[1] * PIXEL, back[2] * PIXEL], v * 3);
       look.set([width, alpha, ink, shape], v * 4);
-      axis.set([0, 0, 0, back === head ? 0 : 1], v * 4);
+      axis.set([0, nearF, 0, back === head ? 0 : 1], v * 4);
     }
   };
   return {
     mesh,
-    put: (i, point, size, alpha, ink, shape = DISC) =>
-      set(i, point, point, size, alpha, ink, shape),
-    streak: (i, head, back, width, alpha, ink) => set(i, head, back, width, alpha, ink, DISC),
+    put: (i, point, size, alpha, ink, shape = DISC, nearF = 0) =>
+      set(i, point, point, size, alpha, ink, shape, nearF),
+    streak: (i, head, back, width, alpha, ink, nearF = 0) =>
+      set(i, head, back, width, alpha, ink, DISC, nearF),
     clear: () => look.fill(0),
     sync() {
       for (const name of ["position", "tail", "look", "axis"])

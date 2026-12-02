@@ -239,10 +239,21 @@ export function makeCameraSystem(THREE) {
     const beats = node.camera?.beats;
     if (!beats) return null;
     // A beat that shakes trembles about its end, at most its px, over SHAKE frames either side of it.
-    const shake = beats.reduce(
-      (sum, b) => sum + (b.shake ?? 0) * Math.max(0, 1 - Math.abs(frame - b.f1) / SHAKE),
-      0,
-    );
+    // A beat that shakes trembles about its end, at most its px, over SHAKE frames either side of it;
+    // a beat that also names a `tremble` keeps that tremor through its whole span, eased in and out over
+    // its first and last frames — the storm’s steady seconds are shaken, not only its endpoints (A59).
+    const shake =
+      beats.reduce(
+        (sum, b) => sum + (b.shake ?? 0) * Math.max(0, 1 - Math.abs(frame - b.f1) / SHAKE),
+        0,
+      ) +
+      beats.reduce((sum, b) => {
+        const amp = b.tremble ?? 0;
+        if (!amp) return sum;
+        const u = (frame - b.f0) / (b.f1 - b.f0);
+        if (u <= 0 || u >= 1) return sum;
+        return sum + amp * Math.min(1, Math.min(u, 1 - u) * 5);
+      }, 0);
     let prev = {
       zoom: 1,
       x: 0,
@@ -329,8 +340,32 @@ export function makeCameraSystem(THREE) {
     const node = journey.node;
     const beat = beatPose(node, t * FILM.fps);
     const zoom = framing(node).zoom;
-    let x = beat?.headX ?? 0;
-    let y = beat?.headY ?? 0;
+    let x = 0;
+    let y = 0;
+    if (beat) {
+      x = beat.headX ?? 0;
+      y = beat.headY ?? 0;
+    } else if (node.camera?.head) {
+      // A slot with no beat may still carry its head's own fall (stage4/A21, reference panel): a list of
+      // legs, each from where the head stands to a point in px of the film, eased out as it lands; a leg
+      // that ends at 0 puts the head back on its park before the next dash. The camera keeps its stand.
+      const frame = t * FILM.fps;
+      for (const leg of node.camera.head) {
+        if (frame >= leg.f1) {
+          x = leg.x;
+          y = leg.y;
+          continue;
+        }
+        if (frame > leg.f0) {
+          // Across leads and along falls: one ease for each axis, so a leg is a swoop into its point
+          // and not a straight slide (stage4/A63).
+          const p = (frame - leg.f0) / (leg.f1 - leg.f0);
+          x += (leg.x - x) * within(p);
+          y += (leg.y - y) * p * p;
+        }
+        break;
+      }
+    }
     if (node.camera?.headAway) {
       const carried = carriedAt(node);
       x += carried.x;

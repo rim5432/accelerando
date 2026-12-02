@@ -10,6 +10,11 @@ import { S10_TRACE } from "/film/devices/chain-trace.js";
 const N = 840; // rings along the chain — ~20 rings a loop, so the fold reads as curved tube, not chords
 const SIDES = 24; // vertices to a ring of the tube
 const RADIUS = 14; // px at 1080P: the tube's radius; the reference's strands measure 16 px across at 480, i.e. 34 px here
+const FOLD_LUMINANCE = [0.20, 0.30]; // A54: high-curvature segments gain 20–30% luminance on the tube's own light.
+const FOLD_RIM_PX = 1.5; // A54: the curved fold carries a 1.5 px rim on the same material.
+const EMBER_FOR = 6; // A54: the compression holds its ember edge for six frames.
+const CAP_PX = [2, 3]; // A55: each free end closes with a 2–3 px paper cap.
+const CAP_WIDTH = (CAP_PX[0] + CAP_PX[1]) / 2;
 
 // The node's own window, frames since the arrival pulse: f0 − arrive … f1 − arrive. The mount
 // skips a device whose outer object is hidden before `play` runs, and a seek jumps straight to the
@@ -231,14 +236,19 @@ export function makeChain(THREE) {
   // as it stands; the fragment shades the lit solid's key/fill law over the lengthwise ramp.
   const geo = new THREE.BufferGeometry();
   const count = N * SIDES;
-  const position = new Float32Array(count * 3);
-  const centre = new Float32Array(count * 3);
-  const normal = new Float32Array(count * 3);
-  const shade = new Float32Array(count * 3);
+  const CAP_RINGS = 2;
+  const capVerts = 2 * CAP_RINGS * SIDES;
+  const verts = count + capVerts;
+  const position = new Float32Array(verts * 3);
+  const centre = new Float32Array(verts * 3);
+  const normal = new Float32Array(verts * 3);
+  const shade = new Float32Array(verts * 3);
+  const fold = new Float32Array(verts);
   geo.setAttribute("position", new THREE.BufferAttribute(position, 3));
   geo.setAttribute("centre", new THREE.BufferAttribute(centre, 3));
   geo.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
   geo.setAttribute("shade", new THREE.BufferAttribute(shade, 3));
+  geo.setAttribute("fold", new THREE.BufferAttribute(fold, 1));
   const index = [];
   for (let i = 0; i < N - 1; i++) {
     for (let j = 0; j < SIDES; j++) {
@@ -249,31 +259,58 @@ export function makeChain(THREE) {
       index.push(a, c, b, b, c, d);
     }
   }
+  const capVertex = (end, ring, j) =>
+    count + end * CAP_RINGS * SIDES + ring * SIDES + ((j + SIDES) % SIDES);
+  for (let end = 0; end < 2; end++) {
+    for (let j = 0; j < SIDES; j++) {
+      const inner = capVertex(end, 0, j);
+      const outer = capVertex(end, 1, j);
+      const innerNext = capVertex(end, 0, j + 1);
+      const outerNext = capVertex(end, 1, j + 1);
+      index.push(inner, outer, innerNext, outer, outerNext, innerNext);
+    }
+  }
   geo.setIndex(index);
 
   const mat = new THREE.ShaderMaterial({
     transparent: true,
+    side: THREE.DoubleSide,
     uniforms: {
       opacity: { value: 1 },
+      ember: { value: new THREE.Color(PALETTE.ember) },
+      emberEdge: { value: 0 },
+      rimPx: { value: FOLD_RIM_PX },
+      foldLift: { value: new THREE.Vector2(FOLD_LUMINANCE[0], FOLD_LUMINANCE[1]) },
     },
     vertexShader: `
       attribute vec3 centre;
       attribute vec3 shade;
+      attribute float fold;
       varying vec3 vNormal;
       varying vec3 vShade;
+      varying vec3 vView;
+      varying float vFold;
       void main() {
         // The ring's vertices already sit on a 3D circle square to the centreline — radius laid out on
         // the CPU — so the shader only has to project it. (Drawing the ring as a screen-space disc
         // instead folded the strip over on every bend and read as a row of knuckles down the strand.)
-        vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
         vNormal = normalMatrix * normal;
         vShade = shade;
-        gl_Position = c;
+        vView = mv.xyz;
+        vFold = fold;
+        gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
       uniform float opacity;
+      uniform vec3 ember;
+      uniform float emberEdge;
+      uniform float rimPx;
+      uniform vec2 foldLift;
       varying vec3 vNormal;
       varying vec3 vShade;
+      varying vec3 vView;
+      varying float vFold;
       // The lit solid's law (systems/materials.js): key from above-left, a third of it from the
       // right, no rim, no specular gloss. The chain is a deep cobalt tube, so its ambient floor
       // sits low and the key carries further, the way the reference's tube goes near-black on the
@@ -282,15 +319,23 @@ export function makeChain(THREE) {
       const vec3 FILL = vec3(0.937, 0.141, 0.328);
       void main() {
         vec3 n = normalize(vNormal);
+        vec3 eye = normalize(-vView);
+        float fold = clamp(vFold, 0.0, 1.0);
         // The reference's tube spans a wide range — p10 is near-black, p97 a pale blue — so the key
         // carries further than the general law's solid: still a plain lambert term, no gloss added.
         float key = max(dot(n, KEY), 0.0);
         float tone = 0.72 + 2.8 * key + 2.0 * pow(key, 5.0);
+        tone *= 1.0 + mix(foldLift.x, foldLift.y, fold);
         // The reference's tube carries a pale blue edge along its whole lit side — an edge light, not a
         // gloss hotspot: it follows the top of every ring and never blooms, so it is mixed in flat.
         vec3 edge = vec3(0.62, 0.74, 0.93);
         float hi = 0.85 * pow(min(key / 0.78, 1.0), 3.0);
         vec3 lit = mix(vShade * tone, edge, hi);
+        float facing = abs(dot(n, eye));
+        float width = max(fwidth(facing), 1e-4);
+        float rim = (1.0 - smoothstep(0.0, rimPx * width, facing)) * fold;
+        lit += edge * rim * 0.35;
+        lit = mix(lit, ember, clamp(emberEdge, 0.0, 1.0) * rim);
         gl_FragColor = vec4(lit, opacity);
         #include <colorspace_fragment>
       }`,
@@ -342,6 +387,12 @@ export function makeChain(THREE) {
       shade[o * 3 + 2] = col.b;
     }
   }
+  const paper = new THREE.Color(PALETTE.paper);
+  for (let o = count; o < verts; o++) {
+    shade[o * 3] = paper.r;
+    shade[o * 3 + 1] = paper.g;
+    shade[o * 3 + 2] = paper.b;
+  }
 
   // The chain's centres at frame k, in local station px. One continuous contraction A→C; the
   // mid-fold is a point along the same blend, not a second anchor. The collapse runs down the strand
@@ -378,30 +429,41 @@ export function makeChain(THREE) {
     const pos = geo.attributes.position.array;
     const cen = geo.attributes.centre.array;
     const nrm = geo.attributes.normal.array;
+    const foldAttr = geo.attributes.fold.array;
     // The ring widths, from the centreline's local radius of turn: on a 5 px hairpin the tube comes
     // out thinner, which is what keeps the strip from folding over itself there. The raw series is
     // noisy — a ring's circumradius jumps from point to point — and a jump in width is a sawtooth
     // along the tube's edge, so the series is run through two smoothing passes before it is used.
     let ww = new Float32Array(N);
+    let curve = new Float32Array(N);
     for (let i = 0; i < N; i++) {
       const a = P[Math.max(0, i - 1)];
       const b = P[i];
       const c = P[Math.min(N - 1, i + 1)];
-      const la = Math.hypot(a.x - b.x, a.y - b.y);
-      const lc = Math.hypot(c.x - b.x, c.y - b.y);
+      const v1x = b.x - a.x;
+      const v1y = b.y - a.y;
+      const v2x = c.x - b.x;
+      const v2y = c.y - b.y;
+      const la = Math.hypot(v1x, v1y);
+      const lc = Math.hypot(v2x, v2y);
       const lb = Math.hypot(c.x - a.x, c.y - a.y);
-      const area2 = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+      const area2 = Math.abs(v1x * v2y - v1y * v2x);
+      const dot = v1x * v2x + v1y * v2y;
       const rc = area2 > 1e-3 ? (la * lc * lb) / (2 * area2) : 1e9;
       ww[i] = Math.max(0.88, Math.min(1, rc / (RADIUS * 1.6)));
+      curve[i] = clamp(Math.atan2(2 * area2, dot) / 0.35);
     }
     for (let pass = 0; pass < 2; pass++) {
-      const next = new Float32Array(N);
+      const nextW = new Float32Array(N);
+      const nextCurve = new Float32Array(N);
       for (let i = 0; i < N; i++) {
-        const l = ww[Math.max(0, i - 1)];
-        const r = ww[Math.min(N - 1, i + 1)];
-        next[i] = 0.25 * l + 0.5 * ww[i] + 0.25 * r;
+        const l = Math.max(0, i - 1);
+        const r = Math.min(N - 1, i + 1);
+        nextW[i] = 0.25 * ww[l] + 0.5 * ww[i] + 0.25 * ww[r];
+        nextCurve[i] = 0.25 * curve[l] + 0.5 * curve[i] + 0.25 * curve[r];
       }
-      ww = next;
+      ww = nextW;
+      curve = nextCurve;
     }
     for (let i = 0; i < N; i++) {
       const cx = px(P[i].x);
@@ -424,11 +486,43 @@ export function makeChain(THREE) {
         nrm[o * 3] = off.x;
         nrm[o * 3 + 1] = off.y;
         nrm[o * 3 + 2] = off.z;
+        foldAttr[o] = curve[i];
+      }
+    }
+    const capOutward = [T[0].clone().negate(), T[N - 1].clone()];
+    for (let end = 0; end < 2; end++) {
+      const i = end === 0 ? 0 : N - 1;
+      const cx = px(P[i].x);
+      const cy = px(P[i].y);
+      const cz = px(P[i].z);
+      const outerR = PIXEL * RADIUS * ww[i];
+      const innerR = Math.max(0, outerR - CAP_WIDTH * PIXEL);
+      for (let j = 0; j < SIDES; j++) {
+        const th = (j / SIDES) * Math.PI * 2;
+        const off = Nrm[i]
+          .clone()
+          .multiplyScalar(Math.cos(th))
+          .addScaledVector(Bin[i], Math.sin(th));
+        for (let ring = 0; ring < CAP_RINGS; ring++) {
+          const o = count + end * CAP_RINGS * SIDES + ring * SIDES + j;
+          const radius = ring === 0 ? innerR : outerR;
+          pos[o * 3] = cx + off.x * radius;
+          pos[o * 3 + 1] = cy + off.y * radius;
+          pos[o * 3 + 2] = cz + off.z * radius;
+          cen[o * 3] = cx;
+          cen[o * 3 + 1] = cy;
+          cen[o * 3 + 2] = cz;
+          nrm[o * 3] = capOutward[end].x;
+          nrm[o * 3 + 1] = capOutward[end].y;
+          nrm[o * 3 + 2] = capOutward[end].z;
+          foldAttr[o] = 0;
+        }
       }
     }
     geo.attributes.position.needsUpdate = true;
     geo.attributes.centre.needsUpdate = true;
     geo.attributes.normal.needsUpdate = true;
+    geo.attributes.fold.needsUpdate = true;
   }
 
   function play(since, ride) {
@@ -455,6 +549,7 @@ export function makeChain(THREE) {
     }
 
     fillTube();
+    mat.uniforms.emberEdge.value = within(between(k, K_BUNDLE, K_BUNDLE + EMBER_FOR));
 
     // The bundle turns slowly only after it has formed; the station frame itself holds still.
     const turn = between(k, K_BUNDLE, K_HOLD_END) * 0.12;

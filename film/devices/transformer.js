@@ -6,6 +6,7 @@ import { FILM } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import {
+  DISC,
   EMBER,
   MOTE,
   PAPER,
@@ -62,6 +63,101 @@ const FEED_FOR = 70;
 const FEED_TRAVEL = [6, 11];
 const FLARES = 64; // the swallowings drawn at once, beside the values' own places
 const FLARE_FOR = 2;
+// A47: when a word asks it takes STARS_A_WORD of the air's own stars to its strongest link; each
+// crosses to that arc's crown over CROSS frames as a CROSS_HEAD px paper comet with a CROSS_TAIL px
+// streak, and sits there while the arc stands — the compute travels, it does not vanish.
+const STARS_A_WORD = 24; // stars one querying word takes from the air (A47)
+const CROSS = 14; // frames the crossing to the crown takes (A47)
+const CROSS_HEAD = 3; // px: the comet's lit head (A47)
+const CROSS_TAIL = 18; // px: the streak the comet leaves behind (A47)
+const CROWN = 0.5; // the crown on the arc's quadratic, its halfway point
+
+// A56: the query lands, and the air in front of the lens is taken in — a vortex of motes, each begun
+// off-screen at a radius and a depth of its own, each bending the same way round the ember, each
+// accelerating as it reaches it. Depth is this set's business: k is the plane's distance against the
+// mote's, so two is half the way to the lens and eleven is a hair off it; the px it takes and the way
+// it stands off the camera's axis both grow by k, and its place is solved back from a curve through
+// ctrl, so a crossing is a line through space and not a straight dash. Every one of them ends at the
+// ember — the near air is drawn into the only thing on screen that is asking — and the two nearest
+// only cross it on their way out of frame, so the set still has a front and a back.
+const DEST = [612, 1085]; // the ember's place at 1080x1920, where the near air is taken in
+const NEAR_AIM = [-80, 134]; // the camera's axis, in the device's px, at the station's stand
+// A shell: how many motes, how far out they begin, how wide that band is, and when the ring closes.
+// Two of them, the first the frame's own rim and the second half of it, so the ember is seen to be
+// taking the room around it twice over.
+const NEAR_SHELLS = [
+  { n: 10, r: 520, spread: 120, at: 2, for: 16, k: [1.4, 2.1], size: 0.95, alpha: 0.46 },
+];
+const NEAR_SWIRL = NEAR_SHELLS.flatMap((shell, s) =>
+  Array.from({ length: shell.n }, (_, m) => {
+    const a = ((m * 360) / shell.n + s * 9 + (m % 3) * 4) * (Math.PI / 180);
+    const r = shell.r + ((m % 4) / 3) * shell.spread;
+    const b = a + ((58 + (m % 3) * 5) * Math.PI) / 180;
+    return {
+      from: [DEST[0] + r * Math.cos(a), DEST[1] + r * Math.sin(a)],
+      ctrl: [DEST[0] + r * 0.58 * Math.cos(b), DEST[1] + r * 0.58 * Math.sin(b)],
+      to: DEST,
+      k: shell.k,
+      leave: shell.at + (m % 6) * 0.8,
+      for: shell.for,
+      size: shell.size,
+      alpha: shell.alpha,
+      pull: true,
+    };
+  }),
+);
+// The lens's own dust (A56): specks so far in front of the plane that nothing is left of them but
+// their blur. Each is one soft disc of a tenth of ink or less, drifting a few px across the frame
+// through the segment, and none of them carries an event: what they say is that the shot was taken
+// through glass, not drawn on a page.
+const NEAR_BOKEH = [
+  { x: 300, y: 300, r: 108, k: 16, a: 0.24, ph: 0, rate: 40 },
+  { x: 820, y: 240, r: 76, k: 19, a: 0.18, ph: 17, rate: 46 },
+  { x: 160, y: 1340, r: 138, k: 14, a: 0.22, ph: 30, rate: 52 },
+  { x: 950, y: 1500, r: 94, k: 17, a: 0.16, ph: 8, rate: 44 },
+  { x: 520, y: 1710, r: 150, k: 13, a: 0.14, ph: 22, rate: 50 },
+];
+const NEAR_MOTES = NEAR_SWIRL.concat(
+  // And the near air itself: three motes cross the lens corner to corner, each at its own depth, and
+  // each grows to its largest a little past the middle of its path — so the frame is crossed in front
+  // of the dome, and the crossing is read as something passing the camera and not as a shape in it.
+  {
+    from: [-140, 1560],
+    ctrl: [520, 1400],
+    to: [1220, 900],
+    k: [5.5, 12.0],
+    leave: 2,
+    for: 12,
+    size: 1.5,
+    alpha: 0.9,
+    halo: 6.5,
+    peak: true,
+  },
+  {
+    from: [1260, 520],
+    ctrl: [700, 760],
+    to: [-140, 980],
+    k: [6.0, 13.0],
+    leave: 7,
+    for: 12,
+    size: 1.5,
+    alpha: 0.9,
+    halo: 6.5,
+    peak: true,
+  },
+  {
+    from: [-140, 1780],
+    ctrl: [600, 1740],
+    to: [1220, 1560],
+    k: [7.0, 14.0],
+    leave: 12,
+    for: 11,
+    size: 1.7,
+    alpha: 0.95,
+    halo: 7.0,
+    peak: true,
+  },
+);
 
 // The read, `since` frames: RUN is when each of the model's six layers is passed while the query asks,
 // the bottom layer first, and again as the weave goes round.
@@ -75,8 +171,12 @@ const SHOWN = 0.25;
 const alphaOf = (w) => clamp((w - SHOWN) / 0.45);
 const weaveOf = (w) => 0.24 + 0.76 * clamp(w / 1.1) ** 0.7;
 // The ember is held at five px whatever its weight: the node's one accent is the long-range link itself.
-const widthOf = (a) => Math.max(a === HERO ? 5 : 0, 1.2 + 4.8 * (Math.min(a.w, 2) / 2) ** 0.7);
-const ribOf = (w) => 1.1 + 2.3 * clamp(w / 2) ** 0.7;
+// An arc's half-width at the 1080 frame runs HALF by its weight, floor to crown, the weight read as
+// thickness (A48, A7); the heaviest crown carries a BLOOM px wash of the arc's own ink, no second colour.
+const HALF = [1, 6]; // px half-width at 1080, floor to crown by weight (A48, A7)
+const BLOOM = [1, 2]; // px: extra ink at the heaviest crown, same ink (A48)
+const widthOf = (a) => (a === HERO ? 5 : mix(HALF[0], HALF[1], (Math.min(a.w, 2) / 2) ** 0.7));
+const ribOf = (w) => mix(HALF[0], HALF[1], clamp(w / 2) ** 0.7);
 const paperOf = (w) => 0.5 * clamp((w - 0.4) / 1.2);
 
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
@@ -126,6 +226,8 @@ const HERO = arcs
   .filter((a) => a.q === query && Math.abs(a.k - query) >= FAR)
   .reduce((best, a) => (a.top > best.top ? a : best));
 const inkOf = (a) => (a === HERO ? EMBER : a.w >= 0.6 ? PAPER : WIRE);
+// The heaviest pair is the crown that carries the bloom; its weight is the held weight of the pair.
+const HEAVY = arcs.reduce((best, a) => (a.held > best.held ? a : best));
 
 // An arc is a bow in the upright plane on its chord, a quadratic from each node over a control twice
 // the shell's height above the chord's middle — so its crown lies on the shell: the longest arcs are
@@ -227,6 +329,44 @@ const falling = (m, u) =>
   mixAt(m.from, quad(PATHS[m.arc.index], m.part), u ** 3).map((c, k) =>
     k === 1 ? c + m.bow * Math.sin(Math.PI * u) : c,
   );
+// The cohort: each querying word's stars, the air's own places, carried to its strongest link's crown.
+const crownOf = (a) => quad(PATHS[a.index], CROWN);
+const cross = [];
+for (let q = 0; q < words.length; q++) {
+  const link = arcs.filter((a) => a.q === q).reduce((b, a) => (a.w > b.w ? a : b));
+  for (let n = 0; n < STARS_A_WORD; n++) {
+    cross.push({
+      ...star(aloft(at(q), 240)),
+      arc: link,
+      bow: (chance() - 0.5) * 160,
+      leave: asks[q] + between([0, 2]),
+      for: CROSS,
+    });
+  }
+}
+const crownAt = (m, u) =>
+  mixAt(m.from, crownOf(m.arc), u ** 3).map((c, k) =>
+    k === 1 ? c + m.bow * Math.sin(Math.PI * u) : c,
+  );
+
+// The intake: once the query has landed on `it`, the five words it attends most each give a stream
+// of small motes, and each stream runs that word's own arc home to the ember. Only the words it truly
+// reads feed it, so the motion says what the answer is made of; the air is never a battery.
+const SUCK_WORDS = arcs
+  .filter((a) => a.q === query)
+  .sort((a, b) => b.w - a.w)
+  .slice(0, 5);
+const SUCK = SUCK_WORDS.flatMap((a, j) =>
+  Array.from({ length: 16 }, () => ({
+    arc: a,
+    from: 0.9 + 0.1 * chance(),
+    leave: 8 + 2.5 * chance() + j * 0.3,
+    for: 9 + Math.floor(3 * chance()),
+    size: 2.4 + 0.7 * chance(),
+    alpha: 0.55 + 0.22 * chance(),
+    bow: (chance() - 0.5) * 14,
+  })),
+);
 
 // A style is a texture of two rows, a texel a thing: row 0 (alpha, toward paper, ember, —), row 1
 // (reveal, half the width in eighths of a px, —, —). A thing's whole style is rewritten each frame from
@@ -367,7 +507,8 @@ export function makeTransformer(THREE) {
     assembly.add(mesh);
     return mesh;
   };
-  arcPass(3.4, 0.1, THREE.AdditiveBlending, 1);
+  // The wash under each arc: 2.2x its half width at 0.18, a wide draw rather than a post bloom (A56).
+  arcPass(2.2, 0.18, THREE.AdditiveBlending, 1);
   arcPass(1, 1, THREE.NormalBlending, 2);
 
   // Ink, baked in the film's face at twice its size, on a plane that shows it up to `reveal` of its width
@@ -412,7 +553,9 @@ export function makeTransformer(THREE) {
   function bake(text, size) {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
-    const font = `${2 * size}px "Film Latin"`;
+    // The arrow of the station's one annotation is not in the film's face; the fallback serves that
+    // symbol alone, and no word is ever set in it.
+    const font = `${2 * size}px "Film Latin", "Segoe UI Symbol"`;
     ctx.font = font;
     canvas.width = Math.ceil(ctx.measureText(text).width) + 8;
     canvas.height = Math.ceil(2.5 * size);
@@ -444,16 +587,43 @@ export function makeTransformer(THREE) {
     mesh.userData.inkW = ink.w;
     return mesh;
   });
+  // The shot adds one piece of lettering and only one: the ember reads a word, so twelve frames of small
+  // type at the crown of that arc name the read — `it means animal`, in the ember's own red, the way the
+  // act's earlier notes speak. It states the link the arc is, enters no subtitle band and makes no claim
+  // beyond the resolution the sentence shows (A56, A58).
+  const KEY = words.findIndex((w) => w === "animal");
+  const keyArc = arcs.find((a) => a.q === query && a.k === KEY);
+  const noteInk = KEY >= 0 && keyArc ? bake("it means animal", 32) : null;
+  let notePlane = null;
+  if (noteInk) {
+    noteInk.draw("it means animal");
+    notePlane = sheet(noteInk);
+    notePlane.material.uniforms.color.value.copy(inks.ember.value);
+    notePlane.material.uniforms.opacity.value = 0;
+  }
 
   const values = arcs.filter((a) => a.w >= 0.25);
   // The stars hang under everything, on the sky's side of the dome; what returns or falls is in flight
   // over it; the nodes over the row; light last.
   const THINGS = nodes.length + dots.length + feed.length;
-  const stars = makeSprites(THREE, inks, THINGS, THREE.NormalBlending, 0);
-  const flies = makeSprites(THREE, inks, 3 * THINGS, THREE.AdditiveBlending, 5);
+  const CROWD = cross.length;
+  const stars = makeSprites(THREE, inks, THINGS + CROWD, THREE.NormalBlending, 0);
+  const flies = makeSprites(THREE, inks, 3 * (THINGS + CROWD), THREE.AdditiveBlending, 5);
   const flat = makeSprites(THREE, inks, words.length * 2, THREE.NormalBlending, 3);
-  const lit = makeSprites(THREE, inks, values.length + FLARES, THREE.AdditiveBlending, 6);
-  assembly.add(stars.mesh, flies.mesh, flat.mesh, lit.mesh);
+  const lit = makeSprites(THREE, inks, values.length + FLARES + 1, THREE.AdditiveBlending, 6);
+  const near = makeSprites(
+    THREE,
+    inks,
+    NEAR_MOTES.length * 2 + NEAR_BOKEH.length,
+    THREE.AdditiveBlending,
+    7,
+    false,
+    true,
+  );
+  // The intake and the ember's own swell, each in a group of its own so neither crowds the arcs' sprites.
+  const suck = makeSprites(THREE, inks, SUCK.length * 2, THREE.AdditiveBlending, 5);
+  const glow = makeSprites(THREE, inks, 4, THREE.AdditiveBlending, 5);
+  assembly.add(stars.mesh, flies.mesh, flat.mesh, lit.mesh, near.mesh, suck.mesh, glow.mesh);
 
   // The frame a word's node blooms: the query's key as the weight lands, the query as its value lands,
   // every other word as its question goes out.
@@ -492,7 +662,15 @@ export function makeTransformer(THREE) {
     stars.clear();
     flies.clear();
     lit.clear();
+    near.clear();
+    suck.clear();
+    glow.clear();
     const sky = ramp(s, [SHOW[0], SHOW[0] + 1]) * (1 - ramp(s, [SHOW[1] - 6, SHOW[1]]));
+    // A read is a pulse, not a breath: the frame a question is asked every arc gains 15% of its light
+    // and gives it back in three frames, and the ember's halo swells for six. The instrument marks
+    // that it looked; it never looks animate.
+    const tick3 = (at) => Math.max(0, 1 - (s - at) / 3);
+    const tick6 = (at) => Math.max(0, 1 - (s - at) / 6) ** 1.4;
     const hung = (j, m) =>
       stars.put(j, m.from, m.size, m.alpha * sky * (0.35 + 0.65 * breathOf(m, s)), MOTE);
     // A thing in flight is a comet: the streak it has left, no longer than TAIL, its head alight and
@@ -546,6 +724,112 @@ export function makeTransformer(THREE) {
         );
       }
     });
+    // The cohort's stars: hang in the air, cross to their crown over CROSS frames, then stay there
+    // while the arc stands. Their flight slots sit after the feed's own three tiers.
+    cross.forEach((m, j) => {
+      const v = nodes.length + dots.length + feed.length + j;
+      const u = (s - m.leave) / m.for;
+      if (u < 0) hung(v, m);
+      else {
+        const head = crownAt(m, Math.min(u, 1));
+        const was = crownAt(m, Math.max(u - 0.06, 0));
+        const alpha = mix(m.alpha, 0.95, within(Math.min(u, 1)));
+        if (u < 1) {
+          flies.streak(
+            3 * THINGS + j,
+            head,
+            tailOf(head, was, CROSS_TAIL),
+            CROSS_HEAD,
+            alpha * sky,
+            PAPER,
+          );
+          flies.put(3 * THINGS + CROWD + j, head, CROSS_HEAD, alpha * sky, PAPER);
+          flies.put(3 * THINGS + 2 * CROWD + j, head, 9, alpha * sky * 0.22, PAPER);
+        } else {
+          flies.put(3 * THINGS + CROWD + j, head, CROSS_HEAD, 0.85 * sky, PAPER);
+        }
+      }
+    });
+    // The near air (A56): the film's only things in front of the arcs, each on a curve of its own and
+    // at a depth of its own. Their place is solved back from the curve, so the px they take and the
+    // way they part from the camera's axis are one law.
+    const nearAt = (m, v) => {
+      const w = clamp(v);
+      // A crosser grows to its nearest point at mid-path and shrinks again: that is what reads as
+      // something passing the lens rather than as something placed in the dome.
+      const k = m.peak
+        ? mix(m.k[0], m.k[1], Math.sin(Math.PI * w) ** 0.85)
+        : mix(m.k[0], m.k[1], w ** 1.4);
+      // A mote being taken in rides the curve slowly, then fast: the last third is where it closes,
+      // which is what makes the ending read as drawn in and not as passing by.
+      const e = m.pull ? w * w : w * w * (3 - 2 * w);
+      const q = 1 - e;
+      const sx = q * q * m.from[0] + 2 * q * e * m.ctrl[0] + e * e * m.to[0];
+      const sy = q * q * m.from[1] + 2 * q * e * m.ctrl[1] + e * e * m.to[1];
+      return {
+        k,
+        f: 1 / k,
+        p: [NEAR_AIM[0] + (sx - FILM.width / 2) / k, NEAR_AIM[1] - (sy - FILM.height / 2) / k, 0],
+      };
+    };
+    NEAR_MOTES.forEach((m, j) => {
+      const u = (s - m.leave) / m.for;
+      if (u <= 0 || u >= 1) return;
+      const head = nearAt(m, u);
+      const was = nearAt(m, u - (m.pull ? 2.2 : 1.6) / m.for);
+      const fade = Math.min(1, u * 8, m.pull ? (1 - u) * 6 : (1 - u) * 9) * sky;
+      // Taken in, the mote also shrinks, so its last frames are a point of light going out at the
+      // ember rather than a streak sliding under it. A crosser does the opposite: its soft body is
+      // widest where it is nearest the lens, and that width is the whole depth cue.
+      const shrink = m.pull ? 1 - 0.7 * clamp((u - 0.78) / 0.22) : 1;
+      const halo = m.halo || 5.2;
+      near.streak(2 * j, head.p, was.p, m.size * shrink, m.alpha * fade, PAPER, head.f);
+      near.put(
+        2 * j + 1,
+        head.p,
+        m.size * halo * shrink,
+        m.alpha * (m.peak ? 0.5 : 0.42) * fade,
+        PAPER,
+        DISC,
+        head.f,
+      );
+    });
+    // The lens's dust: no curve, no event, only the drift of a blur that is nearer than anything the
+    // shot is about. Their radius is given in px and divided back through the depth, so each stays the
+    // size it is meant to be on screen however the law scales it.
+    NEAR_BOKEH.forEach((b, i) => {
+      const dx = 5 * Math.sin((s + b.ph) / b.rate);
+      const dy = 4 * Math.cos((s + b.ph) / (b.rate * 1.3));
+      const p = [
+        NEAR_AIM[0] + (b.x + dx - FILM.width / 2) / b.k,
+        NEAR_AIM[1] - (b.y + dy - FILM.height / 2) / b.k,
+        0,
+      ];
+      const ramped = Math.min(1, (s + 16) / 10);
+      near.put(NEAR_MOTES.length * 2 + i, p, b.r / b.k, b.a * ramped * sky, PAPER, DISC, 1 / b.k);
+    });
+    // The intake: a mote rides its word's arc, slow at first and fast as it closes, and its last third
+    // is what reads as drawn in rather than as passing by. It dies at the ember, not under it.
+    SUCK.forEach((m, i) => {
+      const u = (s - m.leave) / m.for;
+      if (u <= 0 || u >= 1) return;
+      const e = u * u;
+      const at0 = mix(m.from, 0.015, e);
+      const at1 = mix(m.from, 0.015, Math.max(e - 1.6 / m.for, 0));
+      const head = quad(PATHS[m.arc.index], at0);
+      const was = quad(PATHS[m.arc.index], at1);
+      head[1] += m.bow * Math.sin(Math.PI * u);
+      was[1] += m.bow * Math.sin(Math.PI * Math.max(u - 0.12, 0));
+      const fade = Math.min(1, u * 7, (1 - u) * 7) * sky;
+      suck.streak(2 * i, head, tailOf(head, was, 16), m.size, m.alpha * fade, PAPER);
+      suck.put(2 * i + 1, head, m.size * 1.6, m.alpha * 0.45 * fade, PAPER);
+    });
+    // The ember's halo: 0.9 of its strength at rest and 1.15 as a question lands, then back — the one
+    // light on the row that is asking, so the only one whose swelling is the model's own.
+    glow.put(0, at(query), 34 * (0.9 + 0.25 * tick6(ASK[0])), 0.2 * sky, EMBER, DISC);
+    glow.sync();
+    suck.sync();
+    near.sync();
     stars.sync();
     flies.sync();
 
@@ -558,9 +842,13 @@ export function makeTransformer(THREE) {
       const answer = own ? ramp(s, ANSWER) : ramp(s, [asks[a.q] + 4, asks[a.q] + RESOLVE]);
       const stands = a.w === a.held; // a pair's better direction is the rib; the other underlights it
       arcStyle.set(a.index, {
-        alpha: own
-          ? mix(0.45 * ask, alphaOf(a.w), answer)
-          : mix(0.2 * ask, weaveOf(a.held) * (stands ? 1 : 0.3), answer),
+        alpha:
+          (own
+            ? mix(0.45 * ask, alphaOf(a.w), answer)
+            : mix(0.2 * ask, weaveOf(a.held) * (stands ? 1 : 0.3), answer)) *
+          (1 +
+            0.15 * (own ? tick3(ASK[0]) : tick3(asks[a.q])) +
+            (own ? 0.2 * tick6(ANSWER[1]) : 0)),
         paper: paperOf(own ? a.w : a.held) * answer,
         ember: a === HERO ? answer : 0,
         reveal: ask,
@@ -593,6 +881,17 @@ export function makeTransformer(THREE) {
       plane.scale.set(scale, scale, 1);
       plane.position.set(...wordAt(i, plane.userData.inkW).map(px));
     });
+
+    if (notePlane) {
+      const show =
+        ramp(s, [ANSWER[1] + 1, ANSWER[1] + 3]) * (1 - ramp(s, [ANSWER[1] + 11, ANSWER[1] + 13]));
+      notePlane.visible = show > 0.01;
+      if (notePlane.visible) {
+        const crown = crownOf(keyArc);
+        notePlane.material.uniforms.opacity.value = 0.92 * show;
+        notePlane.position.set(px(crown[0]), px(crown[1] + 30), px(crown[2]));
+      }
+    }
 
     // Nodes and bloom rings, on the row: the row is the sentence's order, and reads bright from the
     // camera's edge, as the reference's does. A node fills as its star lands, and the query's flares
@@ -635,6 +934,18 @@ export function makeTransformer(THREE) {
       const edge = Math.min(1, u / 0.12, (1 - u) / 0.12);
       lit.put(i, quad(PATHS[a.index], 1 - u), 10 + 14 * clamp(a.w / 1.2), edge, inkOf(a));
     });
+    // The heaviest crown carries the bloom: BLOOM px of the arc's own ink, where that pair's answer
+    // stands — a wash on the crown, no second colour (A48).
+    const heavyAnswer =
+      HEAVY.q === query ? ramp(s, ANSWER) : ramp(s, [asks[HEAVY.q] + 4, asks[HEAVY.q] + RESOLVE]);
+    if (heavyAnswer > 0)
+      lit.put(
+        values.length + FLARES,
+        crownOf(HEAVY),
+        mix(BLOOM[0], BLOOM[1], clamp(HEAVY.held / 2)),
+        0.5 * heavyAnswer,
+        inkOf(HEAVY),
+      );
     lit.sync();
   }
 
