@@ -1,0 +1,7 @@
+metric,value,unit,frames,source,note
+reference_idx,0,,f0,reference/07_timeline/nodes.csv,
+reference_t0,0.0,s,f0,reference/07_timeline/nodes.csv,
+reference_t1,2.0,s,f60,reference/07_timeline/nodes.csv,
+ours_t0,0.000,s,f0,film/timing.js s00,
+ours_t1,2.133,s,f64,film/timing.js s00,exclusive
+extent,"Ground-level hold: `obj_x0=0`, `obj_x1=479` — 100.0 % of width, `obj_y0=215`, `obj_y1=851` (*measured*, f18 0.600 s; f30 1.000 s same). Pull-back disc: `obj_x0=0`, `obj_x1=253` — 52.7 % width, `obj_y0=311`, `obj_y1=711` (*measured*, f63 2.100 s; f62 62.3 %)",text,,this node's space.md,read the row; no single scalar

@@ -6,9 +6,9 @@ This is the look page of stage 6, beside [`plan.md`](plan.md),
 [`choices.md`](choices.md), [`rationale.md`](rationale.md) and
 [`constraints.md`](constraints.md). It decides nothing by itself: a decision it
 names is a row in [`choices.md`](choices.md); `C6` is the row that admits the page. What stands
-in each slot is read in [`space.md`](space.md); where the camera stands and how it
-moves, in [`camera.md`](camera.md); the measured check against the original, in
-[`evidence.md`](evidence.md). The five scenes here are read against
+in each slot is read in [`space.md`](../../../reference/nodes/stage6/README.md); where the camera stands and how it
+moves, in [`camera.md`](../../../reference/nodes/stage6/README.md); the measured check against the original, in
+[`evidence.md`](../../../reference/nodes/stage6/README.md). The five scenes here are read against
 [`frame.md`](../../../frame.md), the look stage 1 writes (`stage1/C31`), and
 against our own node table; the reference is evidence, not a model — the sections
 it is read against are
@@ -20,9 +20,9 @@ nodes 0, 1, 19–21, and
 the same five nodes, arrangement side only.
 
 This page carries expression only: no set dimension, no camera magnitude, no
-value. Extents and geometry are [`space.md`](space.md); speeds, zoom, roll and
-focus are [`camera.md`](camera.md); the measured numbers against the original are
-[`evidence.md`](evidence.md).
+value. Extents and geometry are [`space.md`](../../../reference/nodes/stage6/README.md); speeds, zoom, roll and
+focus are [`camera.md`](../../../reference/nodes/stage6/README.md); the measured numbers against the original are
+[`evidence.md`](../../../reference/nodes/stage6/README.md).
 
 **Reads.** Plan: [`plan.md`](plan.md) · T1.1–T1.4, T2.1–T2.3, T3.1–T3.3,
 T4.1–T4.5, T5.1–T5.3. Admitted: [`choices.md`](choices.md) · C6. Bound:
@@ -72,7 +72,7 @@ nowhere else; the history nodes are built things in space, not landscape
 beam's own line, `beam-pink` at rest. What hangs below is the design's answer,
 settled in this block: the strata cone ([`choices.md`](choices.md) · C4; `K9`). What is
 withheld: no horizon reading, no device, no second colour. The set and its depth
-are in [`space.md`](space.md) · Slot 0.
+are in [`space.md`](../../../reference/nodes/stage6/node0/space.md) · Slot 0.
 
 **The animation language.** The verb is *reveal*. The scene is a glide that
 becomes a disc: ground level, a glide forward with a slight right turn; the year
@@ -80,12 +80,12 @@ fades in late, low and large; a pull-back until the island is a whole disc hangi
 on the beam's line; the island leaves up-left and the frame goes black, handing
 to Frame 1. The grammar is glide → reveal → pull-back → leave. The world is still
 while the camera moves; the type is the year alone, late and large, not the
-ledger's settled row. The phases are named in [`camera.md`](camera.md) · Slot 0.
+ledger's settled row. The phases are named in [`camera.md`](../../../reference/nodes/stage6/node0/camera.md) · Slot 0.
 
 **The camera language.** A fly-through at ground level, then a drop back. The
 reference's two phases are read in
 [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 0,
-and kept as this slot's two states in [`camera.md`](camera.md) · Slot 0. The
+and kept as this slot's two states in [`camera.md`](../../../reference/nodes/stage6/node0/camera.md) · Slot 0. The
 stance is a player beside the terrain, not a viewer above a diagram; the
 pull-back is what makes the place a disc on a line.
 
@@ -110,8 +110,8 @@ the ledger will make.
 | Element | Reference (node 0) | Ours (slot 0) | Where |
 |---|---|---|---|
 | Copy | no HUD at first; `2026` fades in late | no title, no subtitle; `2026` low and large, alone | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 0; [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 0; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C7 |
-| Device | voxel island: green block hills, block trees, sandy cliffs, strata cone below | the same, in our four world tokens | [`space.md`](space.md) · Slot 0; [`frame.md`](../../../frame.md) · *Palette* |
-| Camera | glide, slight right turn; drop back to the disc | the two phases kept; radial blur on the pull-back | [`camera.md`](camera.md) · Slot 0; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 0 |
+| Device | voxel island: green block hills, block trees, sandy cliffs, strata cone below | the same, in our four world tokens | [`space.md`](../../../reference/nodes/stage6/node0/space.md) · Slot 0; [`frame.md`](../../../frame.md) · *Palette* |
+| Camera | glide, slight right turn; drop back to the disc | the two phases kept; radial blur on the pull-back | [`camera.md`](../../../reference/nodes/stage6/node0/camera.md) · Slot 0; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 0 |
 | Material | flat-shaded blocks, no texture | lit-solid world tokens, flat faces, no specular | [`frame.md`](../../../frame.md) · *Materials* 1; [`stage5/design/constraints.md`](../../stage5/design/constraints.md) · K10 |
 
 Borrow: the island, the ground-level glide, the late fade of the year, the disc
@@ -151,7 +151,7 @@ only warm is the head, `ember` at rest / `core` at the head; the rest is `void`,
 the streaks the star field's segments. The reversed slab is one object out of
 time, not a recap: no other later device appears
 ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C8). The void and
-what rides in it are in [`space.md`](space.md) · Slot 1.
+what rides in it are in [`space.md`](../../../reference/nodes/stage6/node1/space.md) · Slot 1.
 
 **The animation language.** The verb is *rewind*. The island falls away and the
 picture is black; the odometer runs back to the origin, 2026 to 1950, and the head
@@ -160,14 +160,14 @@ past in reverse; the head swells, and a ring of red circles rounds it once in th
 film, launching into Frame 2. The grammar is leave → black → roll → reverse-pass
 → burst. The roll runs against the film's forward time; the ring is the only one
 of its kind in the film (sound_map `burst` names slot 2's ring and slot 18's).
-The states are in [`camera.md`](camera.md) · Slot 1.
+The states are in [`camera.md`](../../../reference/nodes/stage6/node1/camera.md) · Slot 1.
 
 **The camera language.** A fast pull-back, then a hold on black with the vertical
 beam; the head left of centre
 ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 1, camera). The reference's
 pull-back and hold are read in
 [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row
-0b, and kept in [`camera.md`](camera.md) · Slot 1. The move begins before the
+0b, and kept in [`camera.md`](../../../reference/nodes/stage6/node1/camera.md) · Slot 1. The move begins before the
 node's window: the drop back and the pull-back precede the rewind's own opening.
 The stance after the leave is above the void, holding the origin; the rewind does
 not cut, it pulls back and turns time around.
@@ -193,8 +193,8 @@ intermediate year, every other device, the reason the film starts at 1950.
 | Element | Reference (node 1) | Ours (slot 1) | Where |
 |---|---|---|---|
 | Copy | `2026` → `1950`; no title or device claim | same roll; no copy; the reversed slab the only later device | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 1; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C8 |
-| Device | island leaving; strata slab tumbles; backward star streaks; red head | the same, plus one reversed Perceptron grid slab; head swelling before the burst | [`space.md`](space.md) · Slot 1; [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 0b |
-| Camera | pull-back; hold on black, vertical beam, head left | pull-back tail, then hold on black; beam vertical, head left of centre | [`camera.md`](camera.md) · Slot 1; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 0b |
+| Device | island leaving; strata slab tumbles; backward star streaks; red head | the same, plus one reversed Perceptron grid slab; head swelling before the burst | [`space.md`](../../../reference/nodes/stage6/node1/space.md) · Slot 1; [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 0b |
+| Camera | pull-back; hold on black, vertical beam, head left | pull-back tail, then hold on black; beam vertical, head left of centre | [`camera.md`](../../../reference/nodes/stage6/node1/camera.md) · Slot 1; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 0b |
 | Star streaks | backward streaks, one direction | the star field's segments along the head's reversed path | [`frame.md`](../../../frame.md) · *Motion look*; [`stage2/design/choices.md`](../../stage2/design/choices.md) · C33 |
 
 Borrow: the leave into black, the strata slab, the backward streaks, the head
@@ -232,7 +232,7 @@ own face, flat ink, no glow; the head is the beam's `core`, the line
 `beam-pink`. What is withheld: no person's name, no tool's product name, no
 second title; the reference's bold model name beside the head is not ours (`K8`:
 the strings appear in no file under `reference/`). The void and the label are in
-[`space.md`](space.md) · Slot 19.
+[`space.md`](../../../reference/nodes/stage6/node19/space.md) · Slot 19.
 
 **The animation language.** The verb is *sign*. The climb up the beam, content
 falling; the two lines are typed under the terrain as it falls; a hold and a
@@ -240,13 +240,13 @@ pull-back, handing to the reveal; the HUD exits into the reveal's slot, title an
 subtitle first, year last. The grammar is climb → sign → hold/pull-back → HUD
 exit. The beam that drew the devices signs the film; the type is part of the
 animation, glyph by glyph, like the other typed lines. The states are in
-[`camera.md`](camera.md) · Slot 19.
+[`camera.md`](../../../reference/nodes/stage6/node19/camera.md) · Slot 19.
 
 **The camera language.** A climb up the beam, content falling; then a hold and a
 pull-back ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 19, camera). The
 reference's climb, hold and pull-back are read in
 [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row
-15, and kept in [`camera.md`](camera.md) · Slot 19. The stance is carried up the
+15, and kept in [`camera.md`](../../../reference/nodes/stage6/node19/camera.md) · Slot 19. The stance is carried up the
 line the film has ridden; the pull-back is the first move toward the whole curve.
 
 **The sound.** The bed carries the slot; the credit's two lines are typed, and
@@ -269,8 +269,8 @@ reference's order — tool name large, person smaller beneath — is not ours.
 | Element | Reference (node 19) | Ours (slot 19) | Where |
 |---|---|---|---|
 | Copy | "Frames rendered in real time by code written by Claude Opus 5.5"; "by YZ"; bold model name beside the head | "Built with HyperFrames and AI coding assistance." / "Every claim checked against its source."; no person line, no product name | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 19; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C26, C33; [`plan.md`](plan.md) · T3.2; `K8` |
-| Device | beam alone with its red head and label | the beam's head and its own label, climbing | [`space.md`](space.md) · Slot 19; [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 15 |
-| Camera | climb up the beam, content falls; hold, pull-back | the same two moves | [`camera.md`](camera.md) · Slot 19; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 15 |
+| Device | beam alone with its red head and label | the beam's head and its own label, climbing | [`space.md`](../../../reference/nodes/stage6/node19/space.md) · Slot 19; [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 15 |
+| Camera | climb up the beam, content falls; hold, pull-back | the same two moves | [`camera.md`](../../../reference/nodes/stage6/node19/camera.md) · Slot 19; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 15 |
 | Type | bold italic serif, tool name in white on the beam | one Latin subset face, flat ink, the two HUD lines | [`frame.md`](../../../frame.md) · *Type*; [`stage2/design/choices.md`](../../stage2/design/choices.md) · C24 |
 
 Borrow: the climb up the beam, the hold, the pull-back, the credit taking the
@@ -307,7 +307,7 @@ head parked sit on the curve, each at its node's place (`K6`). No head, device o
 HUD remains after the exit. The curve is the film's own object,
 `film/systems/curve.js`, built and mounted by the world layer; T4.1 reads it as
 the probe's byte copy (`K11`, corrected by [`choices.md`](choices.md) · C23).
-The set and its extent are in [`space.md`](space.md) · Slot 20.
+The set and its extent are in [`space.md`](../../../reference/nodes/stage6/node20/space.md) · Slot 20.
 
 **The animation language.** The verb is none. The pull-back to the whole curve,
 accelerating; the warp, then easing out; the line opens from edge-on to face-on,
@@ -316,14 +316,14 @@ land: 1950 · 1970 · 1990 · 2010 · 2026; a dead hold, nothing moving (T4.5;
 `K7`). The grammar is pull-back → turn face-on → label → hold. The turn runs late
 in the pull; the three continuities — place, angle, glow — hold across the
 instant the line becomes the curve (`K5`; `stage1/C30`). The states are in
-[`camera.md`](camera.md) · Slot 20.
+[`camera.md`](../../../reference/nodes/stage6/node20/camera.md) · Slot 20.
 
 **The camera language.** Pull-back accelerating; the warp to the farthest
 stand, then ease out; a dead hold with nothing moving
 ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 20, camera). The reference's
 pull-back, warp and hold are read in
 [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row
-16 and § 5, and kept in [`camera.md`](camera.md) · Slot 20. The stance is the
+16 and § 5, and kept in [`camera.md`](../../../reference/nodes/stage6/node20/camera.md) · Slot 20. The stance is the
 widest shot in the film: the whole argument in one shape, after language has been
 switched off.
 
@@ -347,10 +347,10 @@ the curve, but the axis says nothing beyond the five dates.
 
 | Element | Reference (node 20) | Ours (slot 20) | Where |
 |---|---|---|---|
-| Device | the beam revealed as the exponential curve; the island its last node | one 3D curve, no flat backdrop; the places the head parked sit on the curve, at the nodes' places | [`space.md`](space.md) · Slot 20; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C27; `K6` |
-| Camera | pull-back accelerating; warp to the farthest stand; ease out; dead hold | the same three phases; the hold still | [`camera.md`](camera.md) · Slot 20; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 16 |
+| Device | the beam revealed as the exponential curve; the island its last node | one 3D curve, no flat backdrop; the places the head parked sit on the curve, at the nodes' places | [`space.md`](../../../reference/nodes/stage6/node20/space.md) · Slot 20; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C27; `K6` |
+| Camera | pull-back accelerating; warp to the farthest stand; ease out; dead hold | the same three phases; the hold still | [`camera.md`](../../../reference/nodes/stage6/node20/camera.md) · Slot 20; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 16 |
 | Labels | 1950 1970 1990 2010 white, 2026 red with halo; markers pulse in turn | 1950 · 1970 · 1990 · 2010 · 2026; no per-node pulse, no label beyond the five | [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 16; [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) · E17; T4.4; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C27 |
-| Material | a thin white line on black, small blue/white dots | emissive tube, brighter with the steepness; one tube radius, its core thin against the tube (the extent is [`space.md`](space.md) · Slot 20's) | [`frame.md`](../../../frame.md) · *Materials* 4; *Light*, the curve's tube |
+| Material | a thin white line on black, small blue/white dots | emissive tube, brighter with the steepness; one tube radius, its core thin against the tube (the extent is [`space.md`](../../../reference/nodes/stage6/node20/space.md) · Slot 20's) | [`frame.md`](../../../frame.md) · *Materials* 4; *Light*, the curve's tube |
 
 Borrow: the edge-on turn, the pull-back to the whole, the dead hold, the five
 dates. Change: the reference's 2026 red halo and its small markers are not our
@@ -398,7 +398,7 @@ besides 0, 1 and 15 that carries them
 ([`frame.md`](../../../frame.md) · *Palette*). The dive passes terrain blocks;
 no HUD on either side of the seam (`K4`). What is withheld: no new device, no
 second world, no title marking the return. The set and its two stands are in
-[`space.md`](space.md) · The island, once, Slot 21.
+[`space.md`](../../../reference/nodes/stage6/node21/space.md) · The island, once, Slot 21.
 
 **The animation language.** The verb is none. The dive into the last node, the
 shutter at its fullest; the landing: the opening's glide, entered at the opening's
@@ -406,13 +406,13 @@ own speed (T5.2; `K2`, `K3`); the seam measured: the last four frames against th
 first four, in position and in speed (T5.3; `K3`; frames kept under `runtime/`,
 `K10`). The grammar is dive → level-out → landing. The loop is a landing, not a
 cut: the last frames are poses of the one camera path that opens slot 0. The
-states are in [`camera.md`](camera.md) · Slot 21.
+states are in [`camera.md`](../../../reference/nodes/stage6/node21/camera.md) · Slot 21.
 
 **The camera language.** A dive, then a level-out into the opening glide
 ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 21, camera). The reference's
 dive and level-out are read in
 [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row
-17 and § 5, and kept in [`camera.md`](camera.md) · Slot 21. The stance lands
+17 and § 5, and kept in [`camera.md`](../../../reference/nodes/stage6/node21/camera.md) · Slot 21. The stance lands
 beside the terrain at ground level, the same stance slot 0 opened in.
 
 **The sound.** The loop event adds nothing at the seam: the bed's last pulse is
@@ -434,9 +434,9 @@ second pass over the world, no HUD to mark the loop.
 
 | Element | Reference (node 21) | Ours (slot 21) | Where |
 |---|---|---|---|
-| Device | the island disc growing into the opening terrain, through the canopy | the island again, from the canopy, into slot 0's glide | [`space.md`](space.md) · Slot 21; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C28 |
-| Camera | dive; level-out into the opening glide | the same; one path across the seam | [`camera.md`](camera.md) · Slot 21; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 17 |
-| Seam | continuous in position; nearly so in speed | continuous in position and in speed; last four against first four (`K3`) | [`evidence.md`](evidence.md) · seam row; [`reference/03_motion/stars.csv`](../../../reference/03_motion/stars.csv) via [`constraints.md`](constraints.md) · K3; C3 |
+| Device | the island disc growing into the opening terrain, through the canopy | the island again, from the canopy, into slot 0's glide | [`space.md`](../../../reference/nodes/stage6/node21/space.md) · Slot 21; [`stage1/design/choices.md`](../../stage1/design/choices.md) · C28 |
+| Camera | dive; level-out into the opening glide | the same; one path across the seam | [`camera.md`](../../../reference/nodes/stage6/node21/camera.md) · Slot 21; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2 row 17 |
+| Seam | continuous in position; nearly so in speed | continuous in position and in speed; last four against first four (`K3`) | [`evidence.md`](../../../reference/nodes/stage6/node21/evidence.md) · seam row; [`reference/03_motion/stars.csv`](../../../reference/03_motion/stars.csv) via [`constraints.md`](constraints.md) · K3; C3 |
 | Shutter | the dive's smear through the canopy | the fullest shutter tier the move wears; stars at the exposure's own travel | [`frame.md`](../../../frame.md) · *Motion look*; [`stage2/design/choices.md`](../../stage2/design/choices.md) · C33 |
 
 Borrow: the dive through the canopy, the level-out into the opening glide, the
@@ -489,9 +489,9 @@ What this act has not settled, and the row that owns each debt:
 |---|---|
 | Our copy, windows, devices, verbs, joins, HUD exit | [`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 0, 1, 19, 20, 21; front matter, sound_map, gates |
 | The clock's windows and fields | [`film/timing.js`](../../../film/timing.js) · `s00`, `s01`, `s19`, `s20`, `s21`, `HUD_EXIT` |
-| What stands in each slot | [`space.md`](space.md) · Slots 0, 1, 19, 20, 21 |
-| Where the camera stands and how it moves | [`camera.md`](camera.md) · Slots 0, 1, 19, 20, 21 |
-| The measured check against the original | [`evidence.md`](evidence.md) · ledger, seam row |
+| What stands in each slot | [`reference/nodes/stage6/`](../../../reference/nodes/stage6/README.md) · folders `node0`, `node1`, `node19`–`node21` |
+| Where the camera stands and how it moves | [`reference/nodes/stage6/`](../../../reference/nodes/stage6/README.md) · the same folders' `camera.md` |
+| The measured check against the original | [`reference/nodes/stage6/`](../../../reference/nodes/stage6/README.md) · each folder's `evidence.md`, and the act's seam row |
 | The build and its debts | [`plan.md`](plan.md) · T1–T5; [`choices.md`](choices.md) · C1–C15; [`constraints.md`](constraints.md) · K1–K20; [`rationale.md`](rationale.md) |
 | The film-wide look | [`frame.md`](../../../frame.md) · *Palette*, *Light*, *Materials*, *Type*, *Motion look*, gates |
 | The film's argument and grid | [`BRIEF.md`](../../../BRIEF.md) · *Intent*, *Customizations* |

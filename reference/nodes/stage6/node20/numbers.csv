@@ -1,0 +1,7 @@
+metric,value,unit,frames,source,note
+reference_idx,20,,f2484,reference/07_timeline/nodes.csv,
+reference_t0,82.8,s,f2484,reference/07_timeline/nodes.csv,
+reference_t1,89.4,s,f2682,reference/07_timeline/nodes.csv,
+ours_t0,84.267,s,f2528,film/timing.js s20,
+ours_t1,89.600,s,f2688,film/timing.js s20,exclusive
+extent,"Hold: `obj_x0=83`, `obj_x1=399` — 65.8 % width; `obj_y0=220`, `obj_y1=650` — 50.5 % height (*measured*, f2610 87.000 s; f2650 88.333 s same). Edge-on arrival f2484: `obj_x0=2`, `obj_x1=384`; f2550 5.6 % width as the line opens",text,,this node's space.md,read the row; no single scalar

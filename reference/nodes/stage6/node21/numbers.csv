@@ -1,0 +1,7 @@
+metric,value,unit,frames,source,note
+reference_idx,21,,f2682,reference/07_timeline/nodes.csv,
+reference_t0,89.4,s,f2682,reference/07_timeline/nodes.csv,
+reference_t1,91.3,s,f2739,reference/07_timeline/nodes.csv,
+ours_t0,89.600,s,f2688,film/timing.js s21,
+ours_t1,91.300,s,f2739,film/timing.js s21,exclusive
+extent,"Arrival disc f2682 (89.400 s): `obj_x0=314`, `obj_x1=378` — 13.3 % width. Canopy pass f2700: `obj_x0=236`, `obj_x1=479` — 50.6 %. Level-out and last frame: `obj_x0=0`, `obj_x1=479` — 100.0 % width, `obj_y0=215`, `obj_y1=851` (*measured*, f2712 90.400 s; f2738 91.267 s — the bbox matches f0 exactly)",text,,this node's space.md,read the row; no single scalar

@@ -1,0 +1,7 @@
+metric,value,unit,frames,source,note
+reference_idx,19,,f2370,reference/07_timeline/nodes.csv,
+reference_t0,79.0,s,f2370,reference/07_timeline/nodes.csv,
+reference_t1,82.8,s,f2484,reference/07_timeline/nodes.csv,
+ours_t0,81.067,s,f2432,film/timing.js s19,
+ours_t1,84.267,s,f2528,film/timing.js s19,exclusive
+extent,"No station bbox. At the hold f2445 (81.500 s) the measured `obj_*` tracks head and label only (*measured*, f2440 `obj_x0=0`, `obj_x1=411` includes the beam line; the head parks at (101, 443) from 81.233 s, [`camera.md`](camera.md) · Slot 19)",text,,this node's space.md,read the row; no single scalar

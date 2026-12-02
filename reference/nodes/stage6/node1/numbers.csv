@@ -1,0 +1,7 @@
+metric,value,unit,frames,source,note
+reference_idx,1,,f60,reference/07_timeline/nodes.csv,
+reference_t0,2.0,s,f60,reference/07_timeline/nodes.csv,
+reference_t1,3.5,s,f105,reference/07_timeline/nodes.csv,
+ours_t0,2.133,s,f64,film/timing.js s01,
+ours_t1,3.733,s,f112,film/timing.js s01,exclusive
+extent,"No station bbox. At the hold f93 (3.100 s) the measured `obj_*` tracks the head and the year only: `obj_x0=0`, `obj_y0=294`, `obj_x1=455`, `obj_y1=694` (obj_n 1419) — the head, the year and the beam inside the frame, not a set; the head's tip sits at (154, 452) and the beam at (138, 436) (*measured*, [`reference/03_motion/frames.csv`](../../../reference/03_motion/frames.csv) f93)",text,,this node's space.md,read the row; no single scalar

@@ -91,9 +91,9 @@ and the frame loses its HUD as well.
 The look is read from [`aesthetic.md`](../design/aesthetic.md) · *Slot N* and from
 `frame.md`; the tokens come from `film/systems/tokens.js` and no layer carries a colour of its own.
 The set stands from the slot's first frame (`K13`); no move outside the grammar's band, roll only
-where [`camera.md`](../design/camera.md) names it (`K14`, `K15`); no cut at a leave (`K16`).
+where [`camera.md`](../../../reference/nodes/stage6/README.md) names it (`K14`, `K15`); no cut at a leave (`K16`).
 What is read against the design per slot is [`plan.md`](../design/plan.md) and
-[`space.md`](../design/space.md) · *Slot N*; the measured row is [`evidence.md`](../design/evidence.md).
+[`space.md`](../../../reference/nodes/stage6/README.md) · *Slot N*; the measured row is [`evidence.md`](../../../reference/nodes/stage6/README.md).
 
 ## Runs
 
