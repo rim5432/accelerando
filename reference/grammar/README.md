@@ -2,7 +2,8 @@
 
 The set and camera grammar moved here from stage 1's design folder when stage 1 gave up the two
 object pages. It is reference, not a stage's design page: stage 1's plan and `choices.md` still
-decide it, and no reproduction stage re-decides it. Each node's own folder under
+decide it, and no reproduction stage re-decides it. Stage 1's `E3` records the two stage-local
+files' exit; this folder is where the record now stands. Each node's own folder under
 [`reference/nodes/`](../nodes/README.md) applies this grammar to that slot in its `space.md` and
 `camera.md`.
 

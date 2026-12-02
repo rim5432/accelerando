@@ -28,7 +28,7 @@ row in the stage that owns the file. This stage writes no code (`K6`).
 |---|---|---|---|---|---|---|---|
 | E1 | T1 | None — the acts, the node table and the claims are the record; no stand-in was built here | — | `C87` | `R110` | none | — |
 | E2 | T2 | None — the clock, the curve and the windows are the record; the probe's numbers were stage 0's evidence, not a stand-in built here | — | `C87` | `R110` | none | — |
-| E3 | T3 | None — the red point and the camera grammar are the record; the probe's stand-ins were handed on as `C42`'s debt, not kept here | — | `C87` | `R110` | none | — |
+| E3 | T3 | The page exits — the stage-local files of the two grammar pages, `stages/stage1/design/space.md` and `camera.md`; the text is the record and stands once in [`reference/grammar/`](../../../reference/grammar/README.md), so the files leave and the grammar does not. Entries below | the move to `reference/grammar/`, 2026-12-02 (`7473387`); `T3` and `T10` read them there | `C87`, `C60`, `C61` | `R110`, `R74`, `R75` | retired — the folder keeps no copy; the text stands as reference | `test ! -e stages/stage1/design/space.md -a ! -e stages/stage1/design/camera.md`; `test -f reference/grammar/space.md -a -f reference/grammar/camera.md` |
 | E4 | T4 | None — the look is the record; its values live in the page, not in a stand-in tree | — | `C87` | `R110` | none | — |
 | E5 | T5 | None — the sound is decided here; the temp bed is stage 2's and stage 9's (`C41`), not this stage's | — | `C87` | `R110` | none | — |
 | E6 | T6 | None — the credit is the record | — | `C87` | `R110` | none | — |
@@ -38,6 +38,16 @@ row in the stage that owns the file. This stage writes no code (`K6`).
 | E10 | T10 | None — the roadmap's table and stages 2 to 6's plans are the record | — | `C87` | `R110` | none | — |
 | E11 | T11 | None — the gate package is the record; there is no separate sign-off to remove | — | `C87` | `R110` | none | — |
 | E12 | T12 | The comment exits — the narration comments the reading finds in `film/`; the eleven retired at `stage2/T15.3` and `T15.4`, and every remaining entry in *The comment exits* below | the slice's eleven retired in stage 2; the remaining entries pay at `stage3/T1.1` and each later payer's own pass | `C87`, `C86` | `R110` | standing — stage3 pays | `grep -c 'depth.js — depth-of-field inside one canvas' film/systems/depth.js` = 0 |
+
+### The page exits
+
+The entries under `E3`, one line to a file. *What leaves* is the stage-local file; the text is
+the record and stands once in `reference/grammar/`. No value, clause or decision leaves with it.
+
+| # | File | What leaves | Goes to | Decision | State |
+|---|---|---|---|---|---|
+| 1 | `stages/stage1/design/space.md` | The stage-local file; the set grammar stands as `reference/grammar/space.md` | `reference/grammar/space.md`; `7473387` | `C60` | retired |
+| 2 | `stages/stage1/design/camera.md` | The stage-local file; the camera grammar stands as `reference/grammar/camera.md` | `reference/grammar/camera.md`; `7473387` | `C61` | retired |
 
 ### The comment exits
 
@@ -68,8 +78,10 @@ line is named when that stage opens the pass.
 
 ## Standing
 
-Eleven rows are `none`; one stands. `E1`–`E11` say this stage's tasks built the record, and the
-record stays. `E12` stands because the reading found the one class this sheet can name without
-owning the file — the comment stand-in — and its first batch is retired while the rest are waiting
-on their stage's pass. A row that would stand beside `E12` would mean a task of this stage built
-something other than what it was opened to write.
+Ten rows are `none`; one is `retired`; one stands. `E1`, `E2` and `E4`–`E11` say this stage's
+tasks built the record, and the record stays. `E3` is retired because the two grammar pages left
+this folder for [`reference/grammar/`](../../../reference/grammar/README.md); the text stands there
+and no stage-local copy remains. `E12` stands because the reading found the one class this sheet can
+name without owning the file — the comment stand-in — and its first batch is retired while the rest
+are waiting on their stage's pass. A row that would stand beside `E12` would mean a task of this
+stage built something other than what it was opened to write.
