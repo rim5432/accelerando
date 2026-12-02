@@ -26,6 +26,10 @@ const PARK_ABOVE = 68;
 // copy is invented here.
 const QUESTION = "Why is this happening so fast?";
 const REPLY_TEXT = "A chat window puts the model in anyone's hands.";
+// The claim's last words are the picture's one emphasis: typed in ember, under a faint warm wash,
+// so the window's meaning lands red without a second claim (A65).
+const REPLY_EMBER = "anyone's hands.";
+const REPLY_EMBER_AT = REPLY_TEXT.indexOf(REPLY_EMBER);
 
 // The stay's events, frames after the arrival pulse. The node window is f0 720 → f1 848
 // (film/timing.js · NODES s08, arrive 736); `since` is frames since the pulse, so the card stands
@@ -417,13 +421,38 @@ export function makePanel(THREE) {
       }
 
       const textX = avatarX + REPLY.dot + REPLY.gap;
-      lines.forEach((line, i) => {
+      // The emphasis: a low wash under the run of glyphs that make the last words, laid before the
+      // type so the red letters sit on their own light and not on the glass alone (A65).
+      const rows = lines.map((line) => {
         let x = textX;
-        const y = REPLY.top + i * REPLY.line + REPLY.line / 2;
-        for (const gi of line) {
-          ctx.fillStyle = rgba(PALETTE.paper, glyphAlpha(R_START + gi * R_EVERY));
-          ctx.fillText(rText[gi], x, y);
-          x += ctx.measureText(rText[gi]).width;
+        const cells = line.map((gi) => {
+          const w = ctx.measureText(rText[gi]).width;
+          const cell = { gi, x, w };
+          x += w;
+          return cell;
+        });
+        return { y: REPLY.top + lines.indexOf(line) * REPLY.line + REPLY.line / 2, cells };
+      });
+      if (rGlyphs > REPLY_EMBER_AT) {
+        ctx.fillStyle = rgba(PALETTE.ember, 0.05);
+        for (const row of rows) {
+          let run = null;
+          for (const cell of row.cells) {
+            const hot = cell.gi >= REPLY_EMBER_AT;
+            if (hot && !run) run = { x: cell.x, w: 0 };
+            if (run && hot) run.w = cell.x + cell.w - run.x;
+            if (run && !hot) { roundedRect(ctx, run.x - 6, row.y - REPLY.line / 2 + 8, run.w + 12, REPLY.line - 16, 8); ctx.fill(); run = null; }
+          }
+          if (run) { roundedRect(ctx, run.x - 6, row.y - REPLY.line / 2 + 8, run.w + 12, REPLY.line - 16, 8); ctx.fill(); }
+        }
+      }
+      rows.forEach((row, i) => {
+        for (const cell of row.cells) {
+          const hot = cell.gi >= REPLY_EMBER_AT;
+          ctx.fillStyle = hot
+            ? rgba(PALETTE.ember, Math.min(1, glyphAlpha(R_START + cell.gi * R_EVERY) * 1.18))
+            : rgba(PALETTE.paper, glyphAlpha(R_START + cell.gi * R_EVERY));
+          ctx.fillText(rText[cell.gi], cell.x, row.y);
         }
       });
       // The reply caret follows the last glyph of the last lined row.
