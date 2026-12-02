@@ -239,11 +239,11 @@ counts are the claim.
 - window: 976–1120 (144 f, 4.800 s) · 32.533–37.333 s
 - mark: changed
 - claim: 2024.10 · "AlphaFold" · "Chemistry Nobel for predicted protein structures."
-- device: a chain that folds, then a tangle that drops out
+- device: a chain that folds, then holds while the head runs out of the frame's top
 - verb: fold
-- camera: the tunnel is flung off; the chain is drawn; a near-hold while it folds; then a release and a drop
-- joins: arrives on the flung tunnel, leaves as the tangle drops out lower-left and the tree's root is found
-- measured: bundle 66.1 %W × 50.1 %H, fill 0.290–0.295, crossings 82–84/100², body blue ≈156, tube radius 11 px @1080, amber/leaf tips on the two free ends; entry snake 68.9 %W at f976; leave lower-left f1112, out of frame f1119. Debts: crossings ≈4× below REF ≈332/100²; body blue ≈156 vs REF 176–208; fill 0.290–0.295 above REF 0.188–0.235; bundle width under the REF 75.6 / 65.2 / 65.8 %W states
+- camera: the tunnel is flung off; the chain is drawn; a near-hold while it folds; then the leave f1096–1110 head 1800 px: the head runs out of the frame's top, and the tangle holds to the last frame
+- joins: arrives on the flung tunnel, leaves as the head runs out of the top and the tree's root is found
+- measured: bundle 66.1 %W × 50.1 %H, fill 0.290–0.295, crossings 82–84/100², body blue ≈161 (mean; was ≈156), tube radius 11 px @1080, the tube re-laid at 1,200 rings × 32 sides, amber/leaf tips on the two free ends; entry snake 68.9 %W at f976; the leave f1096–1110, head 1,800 px up, off the frame's top by f1105; the tangle holds to f1120 with no stretch, no dim and no ghost. Debts: crossings ≈4× below REF ≈332/100²; body blue ≈161 vs REF 176–208; fill 0.290–0.295 above REF 0.188–0.235; bundle width under the REF 75.6 / 65.2 / 65.8 %W states
 - source: the Nobel Prize in Chemistry 2024, 9 Oct 2024 · https://www.nobelprize.org/prizes/chemistry/2024/
 
 The prize is the claim, not the method, because the prize is dated and a prediction's quality is

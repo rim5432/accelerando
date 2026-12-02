@@ -7,8 +7,8 @@ import { FILM, NODES } from "/film/timing.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import { S10_TRACE } from "/film/devices/chain-trace.js";
 
-const N = 840; // rings along the chain — ~20 rings a loop, so the fold reads as curved tube, not chords
-const SIDES = 24; // vertices to a ring of the tube
+const N = 1200; // rings along the chain — the traced centreline carries 1,130 points, so every loop of the fold is read as a curved tube, not chords
+const SIDES = 32; // vertices to a ring of the tube: the lit edge turns as a circle, not a prism
 const RADIUS = 14; // px at 1080P: the tube's radius; the reference's strands measure 16 px across at 480, i.e. 34 px here
 const FOLD_LUMINANCE = [0.20, 0.30]; // A54: high-curvature segments gain 20–30% luminance on the tube's own light.
 const FOLD_RIM_PX = 1.5; // A54: the curved fold carries a 1.5 px rim on the same material.
@@ -26,16 +26,13 @@ const WINDOW_OUT = NODE.f1 - NODE.change.arrive;
 
 // Fold anchors in local frames k = f − 976 (the window's own clock). The zigzag stands on k0; the
 // arrival pulse is k16; the fold is quick — the reference goes from the standing S to the bundle
-// inside a second, around k43 — and the bundle then holds for three quarters of the window; the
-// leave opens 15 frames (half a second, the reference's own beat) before the window's end and runs
-// out exactly at f1120, so the frame is empty by the time the next node draws.
+// inside a second, around k43 — and the bundle then holds to the window's end. The shot's exit is
+// the head's own climb, not a leave of the mass (A70): nothing drops out, so the window's last frame
+// is the tangle still standing.
 const K_ARRIVE = 16;
 const K_BUNDLE = 50;
-const K_LEAVE_FOR = 15;
-// k = since + K_ARRIVE, so the window's last frame is k = WINDOW_OUT + K_ARRIVE; the leave opens
-// K_LEAVE_FOR frames before it and finishes at the window's end, not earlier.
-const K_LEAVE = WINDOW_OUT + K_ARRIVE - K_LEAVE_FOR;
-const K_HOLD_END = K_LEAVE;
+// k = since + K_ARRIVE, so the window's last frame is k = WINDOW_OUT + K_ARRIVE.
+const K_HOLD_END = WINDOW_OUT + K_ARRIVE;
 
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const within = (p) => {
@@ -227,7 +224,7 @@ export function makeChain(THREE) {
   const object = new THREE.Group();
   // The outer object is the device's placed frame: it stays visible for the whole composition, so
   // the mount's stand loop does not skip the device before `play` runs on a seek. The window gate
-  // and the leave drop live on the inner body group instead.
+  // lives on the inner body group instead.
   object.visible = true;
   const body = new THREE.Group();
   object.add(body);
@@ -324,12 +321,15 @@ export function makeChain(THREE) {
         // The reference's tube spans a wide range — p10 is near-black, p97 a pale blue — so the key
         // carries further than the general law's solid: still a plain lambert term, no gloss added.
         float key = max(dot(n, KEY), 0.0);
-        float tone = 0.72 + 2.8 * key + 2.0 * pow(key, 5.0);
+        // A third of the key's weight from the right (systems/materials.js): one light flattens the
+        // tube to a band; the second side is what makes a round solid read round.
+        float fill = max(dot(n, FILL), 0.0);
+        float tone = 0.50 + 3.4 * key + 1.1 * fill + 2.6 * pow(key, 5.0);
         tone *= 1.0 + mix(foldLift.x, foldLift.y, fold);
         // The reference's tube carries a pale blue edge along its whole lit side — an edge light, not a
         // gloss hotspot: it follows the top of every ring and never blooms, so it is mixed in flat.
         vec3 edge = vec3(0.62, 0.74, 0.93);
-        float hi = 0.85 * pow(min(key / 0.78, 1.0), 3.0);
+        float hi = 0.85 * pow(min(key / 0.80, 1.0), 3.6);
         vec3 lit = mix(vShade * tone, edge, hi);
         float facing = abs(dot(n, eye));
         float width = max(fwidth(facing), 1e-4);
@@ -343,20 +343,6 @@ export function makeChain(THREE) {
   const mesh = new THREE.Mesh(geo, mat);
   mesh.frustumCulled = false;
   body.add(mesh);
-
-  // The exit's wake. The reference does not dissolve the bundle: it draws it out into a streak, and a
-  // streak is the thing plus its own recent past. So two ghosts of the same tube stand a couple of
-  // instants behind the mass — narrower and dimmer than it — and ride the outer object, where the
-  // window gate cannot cut them.
-  const wake = [3].map((lag, i) => {
-    const wakeMat = mat.clone();
-    wakeMat.uniforms.opacity = { value: 0 };
-    const ghost = new THREE.Mesh(geo, wakeMat);
-    ghost.frustumCulled = false;
-    ghost.visible = false;
-    object.add(ghost);
-    return { lag, mesh: ghost, mat: wakeMat, alpha: [0.22, 0.16][i] };
-  });
 
   // Current chain centres in station px, reused every frame.
   const P = Array.from({ length: N }, () => V(0, 0, 0));
@@ -555,50 +541,24 @@ export function makeChain(THREE) {
     const turn = between(k, K_BUNDLE, K_HOLD_END) * 0.12;
     body.rotation.y = turn;
 
-    // The leave is not a dissolve. In the reference the bundle never dims: it lets go, is drawn out
-    // into a long vertical trail as it rushes the lens, and leaves the frame by geometry — its own
-    // last beat (33.8 s) is a smear that fills the lower left, and a tenth of a second later the
-    // frame is empty. So the mass lengthens down the frame and falls out of it; opacity stays 1
-    // throughout, and the strand's own stretch is the tail it leaves behind.
-    const lv = within(between(k, K_LEAVE, K_LEAVE + K_LEAVE_FOR));
-    const pose = (v) => ({
-      x: px(-260 * v * v),
-      y: px(-4200 * v * v),
-      sx: 1 + 0.9 * v,
-      sy: 1 + 3.6 * v,
-    });
-    const now = pose(lv);
-    body.position.set(now.x, now.y, 0);
+    // The bundle does not leave the frame: it holds to the window's end, so the shot's exit is the
+    // head's own climb (A70) and the last image is the tangle still standing. Nothing dissolves and
+    // nothing drops out; the slow turn above is the whole of the bundle's motion from the hold on.
+    body.position.set(0, 0, 0);
     // Through the dash the strand rides in with its head off its park, instead of waiting at the
     // off-frame station; ride is zero from the pulse on. The probe passes a number here, so only a
     // real vector rides.
     if (ride && typeof ride.clone === "function") {
       body.position.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()));
     }
-    body.scale.set(now.sx, now.sy, 1);
+    body.scale.set(1, 1, 1);
     mat.uniforms.opacity.value = 1;
-    mesh.visible = lv < 1;
-
-    // The wake, readable only once the mass is moving fast enough to leave one.
-    const wakeOn = within((lv - 0.12) / 0.25);
-    for (const t of wake) {
-      const back = within(lv - t.lag / K_LEAVE_FOR);
-      const was = pose(back);
-      t.mesh.position.set(was.x, was.y, 0);
-      t.mesh.scale.set(was.sx * 0.55, was.sy, 1);
-      t.mesh.rotation.y = turn;
-      t.mat.uniforms.opacity.value = t.alpha * wakeOn;
-      t.mesh.visible = wakeOn > 0.01;
-    }
   }
 
-  // The leave's slide in station px a frame, named for the shutter (stage4/C39): the fall runs
-  // 1500 px at speed, so the world's slide is under the smear threshold and the device's own is not —
-  // without this the exit is a clean silhouette sliding down, not the reference's streaked mass.
-  function speed(since) {
-    const k = since + K_ARRIVE;
-    const lv = within(between(k, K_LEAVE, K_LEAVE + K_LEAVE_FOR));
-    return 900 * lv;
+  // The bundle does not slide: the only thing leaving the frame is the head, and its own slide is
+  // the camera's (systems/camera.js · headSlideAt), not the device's (A70).
+  function speed() {
+    return 0;
   }
 
   // Park hidden before the first seek, mirroring the other self-gated devices.

@@ -684,7 +684,16 @@
     {
       "slot": 10,
       "name": "AlphaFold",
-      "camera": null,
+      "camera": {
+        "beats": [
+          {
+            "name": "leave",
+            "f0": 1096,
+            "f1": 1110,
+            "headY": 1800
+          }
+        ]
+      },
       "date": "2024.10",
       "dateTo": null,
       "dateAt": null,

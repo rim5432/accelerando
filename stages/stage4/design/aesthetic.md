@@ -119,7 +119,7 @@ face ([`frame.md`](../../../frame.md) · Type; `stage2/C24`).
 |---|---|---|
 | A31 | Slot 10 is a chain that folds by itself: a line drawn, contracting into a body by its own motion, and the act closes on it. | C14, K3 |
 | A32 | The chain is one material and one line weight, lit by the tube model, and no second biological colour enters it. | K5, C14 |
-| A33 | The hold reads the fold, the release drops the tangle to the lower left, and the reference's focus-out exit is refused. | C14, K10 |
+| A33 | The hold reads the fold; the shot leaves by the head's own climb (`A70`) while the tangle holds to the window's last frame, and the reference's drop is refused. | C14, C82 |
 | A34 | The claim is the Nobel as proof, not the prediction as the feat; withheld are the protein's name and structure, its accuracy, and any ribbon-diagram detail. | `stage1/C17`, C14 |
 
 A citation to `A<n>` is a citation to the `C` or `K` named on its row, not a second authority. The
@@ -169,6 +169,8 @@ last, where the law leaves room only inside what the device already is.
 | A67 | The far end carries a heart and not a hole: 6,200 grains stand from 60 to 2,200 px in front of the tunnel's far end, their radius drawn to the centre (1,450 px, `chance()**2.4`), 0.5–2.0 px wide at 0.05–0.22 alpha, each turning 0.04–0.16 rad a second on its own and never settling into a shape; it is the one dust in the slot the conveyor does not carry, so the throat the staves run out of reads as a depth. The air's 80 discs stand untouched (`A44`): depth is added, not bought by cutting an effect. | `racks.js` · `HEART`; C80 |
 | A68 | The dot flares twice: at k46, 84 sparks break from the head — white at birth, cooling white → amber → ember, 6–9 frames alive, thrown to 0.62 of the arrival's reach over 1.2× its run — and are spent by k55, so the second flare is a shout on the road and never a second arrival. | `racks.js` · `AGAIN`; C81 |
 | A69 | Slot 9's note is `More GPUs!`: 38 px on the HUD's note row at 680 px, `ember` at rest and a fifth mixed toward `core` while the ring holds, from f910 to f946, in over two frames and out over four — the claim shouted in the dot's own red, no word of the window's copy changed. | `notes.js`; C81 |
+| A70 | Slot 10's exit is the head's: the tangle holds where it stands to the window's last frame, and the head climbs out of the frame's top — f1096–1110, 1,800 px up, off by f1105 — with no stretch, no dim and no ghost of the mass. | `chain.js`, `timing.js`; C82 |
+| A71 | The chain is read at its trace's own resolution — 1,200 rings × 32 sides, every loop a curved tube and the lit edge a circle — and its body's blue sits about five luma higher at the median on the fill light's third; `A54`'s fold luminance and `A55`'s caps stand. | `chain.js`; C82 |
 
 No clause here widens a station's meaning: the withheld lists stand (`A12`,
 `A18`, `A25`, `A29`, `A34`), no particle carries a claim the subtitles do not,
