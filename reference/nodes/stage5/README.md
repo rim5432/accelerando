@@ -163,13 +163,13 @@ A cell is `<our state> · <ledger state>`. Our state is `designed` while the slo
 state is `complete` where the arrival, hold and departure frames were read,
 or `unresolved` where they could not be. `Mark` carries the build and land state; the evidence
 `Status` carries the ledger state. `built · unlanded` and `built · complete` can stand together:
-the row is complete, the build waits on the owner's word.
+the row is complete, the build was not yet on the trunk. After P6 every built node stands landed.
 
 - **`designed · complete`** — six frames read at the listed times; the set and the camera row above
   are evidenced by the contact sheet and the measured tables.
-- **`built · complete`** — the window renders out of the film; `landed` marks the trunk (`L90`), and
-  `unlanded` marks a build waiting on the owner's word; the correspondence above is read against
-  that render.
+- **`built · complete`** — the window renders out of the film; `landed` marks the trunk, and
+  `unlanded` marks a build that waited on the owner's word (none after P6); the correspondence
+  above is read against that render.
 - **`filmed · delivered`** — the window is accepted as the shot; its ledger row is still complete.
 - **`designed · unresolved`** — a frame could not be read; the ledger state is unresolved, and such
   a slot admits no camera choice ([`roadmap.md`](../../../stages/roadmap.md) · *Evidence proves*). No slot in

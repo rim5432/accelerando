@@ -7,7 +7,7 @@
 |---|---|
 | Reference | idx 16 · f1899–1908 · 63.3–63.6 s |
 | Ours | s16 · f1888–2048 · 62.933–68.267 s; clip `s16-v2` 194 f including the lead-in |
-| Mark | built · unlanded |
+| Mark | built · landed |
 | HUD | no copy; the year holds 2026.06 |
 | Set | Void — slot 15's island standing, the swing over it to a top-down rest, washed by its own light; the gate holds the white |
 | Move | the pull-back's tail into a swing over the island to a top-down rest (f1888–1996), then the light does it |

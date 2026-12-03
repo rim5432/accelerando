@@ -22,7 +22,8 @@
 > last act (“初版来说差不多了，你先收尾一波，更新文档”): the sixth period, [`policy.md`](policy.md) ·
 > P6 ([`choices.md`](choices.md) · C74), replaces s16's v1 with `s16-v2` and builds `s17-v4` and
 > `s18-v3`; the island now carries white, black and the final return, and the records are this
-> pass. The clips stand uncommitted in `work/stage5/`; the land waits on the owner's word.
+> pass. The code is committed on `stage/5` (`1557993`) and landed (`3e6e965`, `L98`); the three
+> clips stay on the shelf, and the named polish stays open.
 
 > **The one question.** Does each node stand?
 
@@ -378,7 +379,7 @@ evidence.
   `paper` on f2039–2047; a frame sought alone equals the same frame sought inside a walk; the
   HUD covered from the gate's first frame.
 
-**Status.** Built — P5, rebuilt at P6 (`C74`, `L96`–`L97`). The camera leaves slot 15's last key and swings over the
+**Status.** Built — P5, rebuilt at P6 and landed (`C74`, `L96`–`L98`, `3e6e965`). The camera leaves slot 15's last key and swings over the
 island to a top-down rest at f1996: 17,179 table px over 108 f, a 52.80° view turn, peak
 292.52 px/f at f1942–1945, then the hold's key identical f1996–f2048; r 0 on every key, no zoom,
 no dolly. The light is the island's own: the bloom 0.9 → 1.3, the blocks bleach from wash 0.62
@@ -386,8 +387,8 @@ to 0.96 (about f2009–f2035), the halo spreads from wash 0.4, cubed; the flood 
 The clip `work/stage5/s16/s16-v2.mp4` (f1854–2047, 194 frames, 1080 × 1920, 30 fps, 12,482,221 B,
 sha1 `A776E396E809D26D92B0F95D3D577D20715CBDF5`) ends on the gate's last frame; K6 on the v2
 render: the white's share peaks **27.97 % at f2038** and is **100.0 % exact paper on f2039–2047**;
-the seek test is the same walk as v1. The worktree is dirty and uncommitted; the land waits on
-the owner's word. Known open: the halo's outline is still the island's bounding box at the rest
+the seek test is the same walk as v1. The code is landed on the trunk as `3e6e965` (`L98`); the
+worktree is clean. Known open: the halo's outline is still the island's bounding box at the rest
 pose, not its silhouette; the v2 screen extents are not re-measured. Window stays f1888–2048,
 160 f / 5.3333 s. The seam into slot 17 is no longer a whip: s17 opens on this rest frame.
 
@@ -410,15 +411,15 @@ evidence, and `black-whip.js` is retired.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the black only inside `g02`
   (f2196–2207); the full-frame proof waits for the mount (`C24`).
 
-**Status.** Built — P6, `C74`, `L96`–`L97`. The clip `work/stage5/s17/s17-v4.mp4` (f2017–2207,
+**Status.** Built — P6, landed (`C74`, `L96`–`L98`, `3e6e965`). The clip `work/stage5/s17/s17-v4.mp4` (f2017–2207,
 191 frames including 31 lead-in, 1080 × 1920, 30 fps, 15,646,317 B, sha1
 `951D711166A5659B15029C051F70005F1A96A8C8`) renders the window and the black gate. The first cut
 builds no device: slot 15's world is the set, `black-whip.js` is gone, and the old streak field
 and blurred terrain pass are no longer in the picture. The camera line is the generated one
 above; the last lit frame / black step is f2192/f2193, and `g02` covers f2196–2207. Known open:
 the full pixel ledger for s17 is not written; the reference's whip numbers are reference-side
-only and are not a direct comparison. The worktree is dirty and uncommitted; the land waits on
-the owner's word.
+only and are not a direct comparison. The code is landed as `3e6e965` (`L98`); the worktree is
+clean.
 
 ### T9 · Slot 18 · Navier–Stokes
 
@@ -443,7 +444,7 @@ evidence, and `finale-cloud.js` is retired.
   f2380 and is whole by f2414; the copy's three states and no verdict wait for stage 1's strings
   at the mount (`C24`).
 
-**Status.** Built — P6, `C74`, `L96`–`L97`. The clip `work/stage5/s18/s18-v3.mp4` (f2208–2432,
+**Status.** Built — P6, landed (`C74`, `L96`–`L98`, `3e6e965`). The clip `work/stage5/s18/s18-v3.mp4` (f2208–2432,
 224 frames, 1080 × 1920, 30 fps, 13,710,632 B, sha1
 `78ABC4B1D5A45672BF7738C13F8B64246E323534`) renders the window. The first cut uses the dust loaf
 and the orb, no `finale-cloud.js`; the island returns from `one-world.js` after the burst, so the
@@ -451,8 +452,8 @@ last ground is the world the act proved, not a second terrain field. The camera 
 generated one above; `check` reports one layout finding at 81.099 s (the `10,000 agents` sub
 overlapping the HUD line), nine craft warnings (including a 3.25 s dead stretch at
 85.05–88.30 s), and the audio row is an environment error (`ffprobe` not on `PATH`). Known open:
-the s18 pixel ledger is not written; the HUD overlap is a real fix. The worktree is dirty and
-uncommitted; the land waits on the owner's word.
+the s18 pixel ledger is not written; the HUD overlap is a real fix. The code is landed as
+`3e6e965` (`L98`); the worktree is clean.
 
 ### T10 · The code read
 

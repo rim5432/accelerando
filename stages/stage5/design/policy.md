@@ -54,16 +54,16 @@ ellipse at the rest pose; the seam into slot 17 is T8's. It compresses T7. Its v
 evidence; P6 replaces it with `s16-v2` under the same task, then carries T8–T9.
 
 **P6 · The first cut of the last act** — opened 2026-12-03 by the owner's word “初版来说差不多了，
-你先收尾一波，更新文档”. **State: open.** Slot 16 is rebuilt to `s16-v2`: the pull-back's tail
+你先收尾一波，更新文档”. **State: open, landed.** Slot 16 is rebuilt to `s16-v2`: the pull-back's tail
 becomes a 17,179-table-px swing over the island to a top-down rest at f1996, a 52.80° view turn;
 the gate's nine frames still hold, the white's peak in v2 is 27.97 % at f2038 and 100.0 % exact
 paper on f2039–2047. Slot 17 is built as `s17-v4`: the island out of the white, a drop over its
 centre and a turn to level, then black; `black-whip.js` is retired and no device is added.
 Slot 18 is built as `s18-v3`: the equation, the dust loaf and the orb from `equation-flow.js`,
 then the island returns from `one-world.js` under the burst; `finale-cloud.js` is retired. The
-three clips stand uncommitted in `work/stage5/`; the records are this pass (`L96`–`L97`), and
-the land waits on the owner's word. Not claimed by the first cut: a full pixel ledger for
-s17/s18, the s18 HUD overlap at 81.099 s, and the s16 halo's bounding-box outline.
+build is committed on `stage/5` (`1557993`) and landed on the trunk as `3e6e965`; the three clips
+stay on the shelf (`L96`–`L98`). P6 stays open on the named polish, not on the land: a full pixel
+ledger for s17/s18, the s18 HUD overlap at 81.099 s, and the s16 halo's bounding-box outline.
 It compresses T8–T9; its s16-v2 replaces the v1 under P5's task, not as a new task.
 
 ## The line
@@ -83,7 +83,7 @@ what decides it. Each status names the period that set it.
 | The code read | **sealed** · P2 | T10 | The eight modules' comments read against the design: the look citation to a `stage5/A` clause, the local why kept, the narration stand-in cut | A second reading without a new period row; an edit the read does not pay | [`choices.md`](choices.md) · C42; [`constraints.md`](constraints.md) · K20 | R65 |
 | The rebuild of slots 13–15 | **sealed** · P4 | T4–T6 | The three slots rebuilt to the person's rulings — the lineage device, the world-seed and its island born from its corner, the camera as one generated curve, the look in linear light — built in the stage worktree, committed `bfcbcce`, landed (`L85`–`L88`, `L90`) | Reopening the structure without a new period row (`C72`); the HUD card copy and dates, stage 1's at the mount (`C24`) | [`choices.md`](choices.md) · C65–C72; [`../runtime/log.md`](../runtime/log.md) · L85–L88 | R95 |
 | The build of slot 16 | **superseded** · P5 | T7 | Slot 16 v1 built in the film in the stage worktree — the pull-back's tail to rest, the island's own light washing to the gate, the gate's nine frames, the clip, `K6`, the seek test | A second probe; reopening slots 13–15's structure; the land without the owner's word; the seam into slot 17 (T8's) | [`choices.md`](choices.md) · C73; [`../runtime/log.md`](../runtime/log.md) · L91–L93 | R96 |
-| The first cut of the last act | **open** · P6 | T8–T9 | In: s16-v2 as P5's slot 16 rebuilt, s17-v4 and s18-v3 built in the stage worktree — the swing to top-down, the drop to black, the island's return; the three clips, their camera lines, and the records pass | Out: the land without the owner's word; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the s16 halo's bounding-box outline; a second device for slots 17–18 | [`choices.md`](choices.md) · C74; [`../runtime/log.md`](../runtime/log.md) · L96–L97 | R97 |
+| The first cut of the last act | **open** · P6 | T8–T9 | In: s16-v2 as P5's slot 16 rebuilt, s17-v4 and s18-v3 built in the stage worktree and landed (`3e6e965`) — the swing to top-down, the drop to black, the island's return; the three clips, their camera lines, and the records pass | Out: P6's seal; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the s16 halo's bounding-box outline; a second device for slots 17–18 | [`choices.md`](choices.md) · C74; [`../runtime/log.md`](../runtime/log.md) · L96–L98 | R97 |
 | The mount batch | **in part** · P3 | T11 | The audit half ran: the reconciles and stills, the nine mount reports, the two segments and the continuous block (`L51`–`L58`); the mount half has begun for slots 13–15 — the three devices mounted in the trunk's `film/`, landed (`L88`, `L90`) — and is open for the rest: the devices into the committed stack, the pose functions, the stand-in ports, the copy, the beam, the effects, the seams, the exits paid; the gate proof ran at P5 (`L93`) | A hunk another stage holds uncommitted; the sound events, stage 9's (`C24`) | [`choices.md`](choices.md) · C21, C23, C24; [`constraints.md`](constraints.md) · K23; [`scaffold.md`](scaffold.md) · E1–E9, E11 | R47 |
 | The act's read | **open** · P3 | — | The act watched at speed against the temp track, and the person's read of it | The read treated as passed while an exit stands | [`plan.md`](plan.md) · *Done means*; [`scaffold.md`](scaffold.md) | R11 |
 
@@ -111,14 +111,13 @@ landed (`L90`); the records carry their truth (`L89`–`L90`). Nothing the probe
 state, then their word on slot 16.
 
 Judged today, 2026-12-03: seven scopes — the probes and the two segments sealed at P1, the code
-read sealed at P2, the mount batch in part at P3 (its mount half begun for slots 13–15 in the
-worktree, committed and landed), the rebuild of slots 13–15 sealed at P4, the build of slot 16
-open at P5 in the stage worktree, uncommitted, and the act's read open at P3 — and eleven
-tasks: nine built in the probes, one read, the middle run's three tasks built and sealed at P4,
-slot 16's task rebuilt as the film build and open at P5 (`L91`–`L93`), and the mount batch
-carried in two halves, its mount half begun for the middle run. Nothing the probes hold ships.
-The direction is the owner's read of the clip (`work/stage5/s16/s16-v1.mp4`) and their word for
-the land.
+read sealed at P2, the mount batch in part at P3 (its mount half begun for slots 13–15, committed
+and landed), the rebuild of slots 13–15 sealed at P4, the build of slot 16 superseded at P6, and
+the first cut of the last act open at P6 — and eleven tasks: nine built in the probes, one read,
+the middle run's three built and sealed at P4, slots 16–18 built at P6 and landed (`3e6e965`),
+and the mount batch carried in two halves, its mount half begun for the middle run. Nothing the
+probes hold ships. The land is done; what remains is the owner's read of P6's three polish items
+and the act's acceptance.
 
 ## Reopen
 

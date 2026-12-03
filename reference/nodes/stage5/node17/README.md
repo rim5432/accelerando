@@ -7,7 +7,7 @@
 |---|---|
 | Reference | idx 17 · f1908–1944 · 63.6–64.8 s |
 | Ours | s17 · f2048–2208 · 68.267–73.600 s; clip `s17-v4` 191 f including the lead-in |
-| Mark | built · unlanded |
+| Mark | built · landed |
 | HUD | no copy; the year runs 2026.06 → 2026.09 |
 | Set | Void — the island hangs out of the white, the ground streams past, then black |
 | Move | the drop over the island's centre, a turn to level, a stand under the gate |
