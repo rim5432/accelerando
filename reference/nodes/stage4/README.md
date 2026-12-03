@@ -20,7 +20,8 @@ slot 8, ChatGPT (2022.11), slot 9, Aurora (2023), slot 10, AlphaFold (2024.10) â
 in each and what the geometry affords. The grammar of set families, extent bands and depth
 bands is stage 1's, cited not restated
 ([`reference/grammar/space.md`](../../grammar/space.md)); the frame-by-frame evidence is this
-stage's [the act's evidence notes](#the-acts-evidence-notes). A station not yet built is marked *designed*.
+stage's [the act's evidence notes](#the-acts-evidence-notes). All five stations are built and read
+on their own drafts; the gate is the stage's one open row (`stages/stage4/README.md`).
 
 All five stations float on the act's black void; none has a floor, a room, a scale reference
 or colour carried as evidence (stage 1 Â· The ground). This act carries the film's first

@@ -7,7 +7,8 @@ this sheet restates none of them. It is read from [`plan.md`](plan.md)'s header.
 
 ## Period
 
-**P1 · The field, built** (S4) — opened 2026-11-27, in progress. **State: open — building.** Opened
+**P1 · The field, built** (S4) — opened 2026-11-27, still open. **State: open — the five windows
+stand; the gate unread.** Opened
 on the person's instruction of 2026-11-27, which cut the tasks at the open ([`choices.md`](choices.md)
 · C18): the head probe before the first batch (`K1`), then slots 6–10 in three batches, in time
 order (`K2`). The five windows are built and read on drafts; the gate is not recorded — no read of
@@ -47,8 +48,9 @@ the `R` that argues the status, its *Answers* naming the row;
 
 Judged today: nine rows — seven on the plan's tasks, one the gate, one out — and seven tasks:
 `T1`–`T6` done in the plan's own status (`T1` `L1`; `T2` `L2`, `L9`; `T3` `L27`; `T4` `L4`, `L6`;
-`T5` `L5`; `T6` `L7`, `L10`), and `T7` done at `L34`. One thing is still not closed: the gate is not
-recorded. `P2` is sealed and the exits are retired in it; a new scope is a period row, not a task.
+`T5` `L5`; `T6` `L7`, `L10`), and `T7` done at `L34`. The five windows' own reads close at `L69`
+(slot 10's coin printed, its note set) and the person's word of 2026-12-03 reads them done (`L70`,
+`C89`). One thing is still not closed: the gate is not recorded. `P2` is sealed and the exits are retired in it; a new scope is a period row, not a task.
 
 ## Focus
 
