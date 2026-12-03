@@ -18,6 +18,21 @@
 // as the sun crosses the all-sky beat, dark slate as the island recedes, black space round it in the hold. The bloom
 // is the island's own light: a glow that swells from it toward the gate — a gradient, not a speckle (K6).
 //
+// Slot 16 is the same island under a rising camera: the pull-back's tail swings up and over the island to a top-down
+// rest, and the light gathers through the rise and does the rest — the wash (stage5/A35, A37). The share of the window
+// gone by, eased in, bleaches the blocks to the gate's own paper, the rim first and the middle last, and lights a halo
+// about the island's outline, measured in the island's own radii. It stops short of the gate's white — the frame's
+// corners are still dark on the frame before the gate, and the gate carries the peak (K6).
+//
+// Slot 17 falls out of that island: out of the white the wash sinks back to a rim of light and the camera drops through
+// the frame's own picture-up, over the peak and off the far rim, to the black gate (stage5/A39–A44).
+//
+// Slot 18 raises it again, whole, under the proof's last state: as the camera is thrown back from the burst the island
+// rises from below to the place it never left and the beam stands on it — the terrain the reference raises at its last
+// node is this island, and there is no second terrain (world-seed.js; the owner's word, 2026-12-03). It comes back
+// drained, as slot 17 left it — no veil on its blocks; the sky quad stays out, and the void's stars are the sky it
+// rises under.
+//
 // The mount contract is film/layers/world.html: object, park, play, sharp, flat, soft, facts.
 // `play(since)` takes frames since the arrival pulse and is a closed form of `since` alone
 // (K2, K8); it also sets the island's sky and light for that instant. Nothing carries state from
@@ -26,8 +41,8 @@ import { BIRTH_CENTRE, BIRTH_FRAME, DOT_Y, GROUND_Y, headAbove } from "/film/dev
 import { islandModel } from "/film/devices/island-model.js";
 import { birthOf, birthSpan, paceOf, settleSpan } from "/film/devices/island-birth.js";
 import { makeIslandView } from "/film/devices/island-view.js";
-import { makeCameraSystem } from "/film/systems/camera.js";
-import { FILM, NODES } from "/film/timing.js";
+import { LENS, makeCameraSystem } from "/film/systems/camera.js";
+import { FILM, GATES, NODES } from "/film/timing.js";
 
 const DISC_R = 15; // the island's edge radius, world units: half a unit a block, the camera line set on it
 const TURN = (-20 * Math.PI) / 180; // the island's heading in its own frame: from its corner at the dot toward the upper right
@@ -67,9 +82,40 @@ const SKY = [
 // stops below the gate's white at the window's last frame (K6); the gate carries the peak.
 const BLOOM = { from: 128, ramp: 16, to: 0.9 };
 
+// The wash over slot 16, from its first frame to the gate's: one share of the window gone by, eased in (`power`: slow
+// to gather, quick to close). The island's own bloom swells through the rise (`bloom`: until which share, from BLOOM.to
+// to `end`); late, its blocks bleach to the gate's paper (`bleach`) while a halo lights about its outline and then
+// spreads (`halo`: from which share it spreads, how steeply, and its width beyond the outline, in the island's own
+// radii, as it lights and at the gate; it lights as it grows, full by a third of its spread) — a tail that thins into
+// the dark with no edge of its own, short of the frame's corners: the gate carries the peak (K6).
+const HOLD = NODES.find((n) => n.id === "s16");
+const GATE = GATES.find((gate) => gate.kind === "white");
+const WASH = {
+  power: 1.6,
+  bloom: { until: 0.8, end: 1.3 },
+  bleach: [0.62, 0.96],
+  halo: { from: 0.4, power: 3, width: [0.12, 0.6] },
+};
+// Out of the white, over slot 17 (stage5/A37): the wash sinks back — the blocks take their colour again, the bloom
+// eases and the halo draws in to the rim of light the island hangs in; then, through the drop, the light drains
+// (`bloom`, `halo`: as it hangs and as the camera nears the ground; `gone`: the frame the rim is out by), so the
+// ground opens clear under the camera with no veil on it (stage5/A31).
+const FALL = NODES.find((n) => n.id === "s17");
+const SETTLE = { frames: 18, flood: 0.12, bloom: [0.7, 0.25], halo: [0.55, 0.22], gone: 110 };
+// The return under slot 18: the frame the island is back in the picture, the frame it is at rest by, how far below its
+// place it starts, and the light it carries there (`bloom` the glow about its blocks, `flood` the light in them).
+const RETURN = { f0: 2372, till: 2412, drop: 16, bloom: 0.2, flood: 0.1 };
+export const ISLAND_RETURN = RETURN.f0; // the mount's gate reads it (film/layers/world.html)
+const BLACK = GATES.find((gate) => gate.kind === "black");
+const between = (a, b, u) => a + (b - a) * u;
+
 const smooth01 = (u) => {
   const v = Math.min(Math.max(u, 0), 1);
   return v * v * (3 - 2 * v);
+};
+const quintic = (u) => {
+  const v = Math.min(Math.max(u, 0), 1);
+  return v * v * v * (v * (v * 6 - 15) + 10);
 };
 
 function hexMix(a, b, u) {
@@ -197,6 +243,11 @@ export function makeOneWorld(THREE) {
         sun: { value: new THREE.Vector4(-1e4, -1e4, 1, 0) }, // film px from the frame's top-left, its radius, its light
         size: { value: new THREE.Vector2(FILM.width, FILM.height) },
         air: { value: 0 },
+        glow: { value: new THREE.Vector3(0.12, 0, 0) }, // the halo's width beyond the outline, in the island's radii; its strength; how round it has grown
+        centre: { value: new THREE.Vector2() }, // the island's centre on the picture, film px
+        unit: { value: 1 }, // film px a world unit takes at the island's depth
+        extent: { value: new THREE.Vector2(1, 1) }, // the island's half-extents on the picture, world units
+        paper: { value: new THREE.Color("#F5F2EC") }, // the gate's own: the wash lands where the gate takes over
       },
       vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -212,10 +263,20 @@ export function makeOneWorld(THREE) {
         uniform vec4 sun;
         uniform vec2 size;
         uniform float air;
+        uniform vec3 glow;
+        uniform vec2 centre;
+        uniform float unit;
+        uniform vec2 extent;
+        uniform vec3 paper;
         varying vec2 vUv;
         void main() {
           vec3 sky = vUv.y < 0.5 ? mix(bot, mid, vUv.y * 2.0) : mix(mid, top, (vUv.y - 0.5) * 2.0);
           vec2 px = vec2(vUv.x * size.x, (1.0 - vUv.y) * size.y); // film px from the frame's top-left
+          vec2 rel = (px - centre) / unit; // from the island's centre, world units at its depth
+          vec2 oval = rel / extent; // the island's own radii: its outline as the hold's camera sees it
+          float afar = length(mix(oval, rel / extent.x, glow.z)); // its own shape as it lights, round as it spreads
+          float tail = max(afar - 1.0, 0.0) / glow.x; // beyond the outline, in the halo's widths
+          sky = mix(sky, paper, glow.y * exp(-3.0 * tail * tail));
           float d = length(px - sun.xy) / sun.z;
           float disc = 1.0 - smoothstep(0.55, 1.0, d);
           float halo = 0.5 * (1.0 - smoothstep(0.0, 3.0, d)) * (1.0 - disc);
@@ -235,11 +296,49 @@ export function makeOneWorld(THREE) {
     const now = skyAt(frame);
     view.setFrame(frame); // the birth: each block at its own frame, the water's waves on the same clock
     view.setSky(now.top, now.mid, now.bot); // the water mirrors the sky over it
-    view.setBloom(BLOOM.to * smooth01((since - BLOOM.from) / BLOOM.ramp));
+    // The wash: the share of slot 16 gone by to the gate, eased in.
+    const gone = Math.min(Math.max((frame - HOLD.f0) / (GATE.f0 - HOLD.f0), 0), 1);
+    const wash = gone ** WASH.power;
+    const { bloom, bleach, halo } = WASH;
+    // `back`: how far the wash has sunk back since the gate; `off`: how far the light has drained since.
+    const back = smooth01((frame - FALL.f0) / SETTLE.frames);
+    const off = smooth01((frame - FALL.f0 - SETTLE.frames) / (SETTLE.gone - SETTLE.frames));
+    // `again`: how far the island has risen back under slot 18, from below its place to rest in it.
+    const again = quintic((frame - RETURN.f0) / (RETURN.till - RETURN.f0));
+    view.setBloom(
+      between(
+        between(
+          between(
+            BLOOM.to * smooth01((since - BLOOM.from) / BLOOM.ramp) +
+              (bloom.end - BLOOM.to) * smooth01(wash / bloom.until),
+            SETTLE.bloom[0],
+            back,
+          ),
+          SETTLE.bloom[1],
+          off,
+        ),
+        RETURN.bloom,
+        again,
+      ),
+    );
+    view.setFlood(
+      between(
+        between(smooth01((wash - bleach[0]) / (bleach[1] - bleach[0])), SETTLE.flood, back),
+        RETURN.flood,
+        again,
+      ),
+    );
+    const spread = Math.min(Math.max((wash - halo.from) / (1 - halo.from), 0), 1) ** halo.power;
+    sky.material.uniforms.glow.value.set(
+      between(between(halo.width[0], halo.width[1], spread), SETTLE.halo[1], back),
+      between(smooth01(spread / 0.35), SETTLE.halo[0], back) * (1 - off),
+      spread,
+    );
     sky.material.uniforms.top.value.set(now.top);
     sky.material.uniforms.mid.value.set(now.mid);
     sky.material.uniforms.bot.value.set(now.bot);
-    sky.material.uniforms.air.value = smooth01((frame - 1686) / 8);
+    // The sky quad is the island's own sky through its day; under slot 18 it stays out, and the void's stars stand.
+    sky.material.uniforms.air.value = frame >= BLACK.f0 ? 0 : smooth01((frame - 1686) / 8);
     const sun = sunAt(frame);
     sky.material.uniforms.sun.value.set(
       sun ? sun.x : -1e4,
@@ -247,6 +346,10 @@ export function makeOneWorld(THREE) {
       sun?.r ?? 1,
       sun?.alpha ?? 0,
     );
+    // The rise: from its return's first frame the mount has set the island at its place for this instant; it starts a
+    // drop below and rises to rest there — the frame's alone. Before that frame the island stands in its place, as
+    // slots 15–17 have it: the drop is the return's, and taken without the gate it lowers the whole island.
+    if (frame >= RETURN.f0) object.position.y -= RETURN.drop * (1 - again);
   }
 
   // The island in its own frame, turned half about inside the mount's; the sky is the frame's own.
@@ -255,6 +358,50 @@ export function makeOneWorld(THREE) {
   island.add(view.object);
   const object = new THREE.Group();
   object.add(sky, island);
+
+  // The halo's frame: the island's outline as the camera sees it at slot 16's rest — its blocks' box on that picture, the
+  // world point at the box's centre and a world unit at the island's depth — fitted once from the table's resting pose
+  // and the mount's own placement (film/layers/world.html). As the sky is drawn the centre is carried to the picture
+  // again through the live camera, so the halo stands on the island wherever the camera is.
+  const rest = rig.poseAt((HOLD.camera.path.poses.at(-1).f - 1) / FILM.fps + 1e-6);
+  object.quaternion.setFromRotationMatrix(flat.basis);
+  object.position.copy(flat.origin).sub(park.clone().applyQuaternion(object.quaternion));
+  object.updateMatrixWorld(true);
+  const lens = new THREE.PerspectiveCamera(LENS.fov, FILM.width / FILM.height, LENS.near, LENS.far);
+  rig.applyPose(lens, rest);
+  const read = new THREE.Vector3();
+  const matrix = new THREE.Matrix4();
+  const box = new THREE.Box2();
+  let depth = 0;
+  let count = 0;
+  for (let i = 0; i < view.mesh.count; i += 3) {
+    read
+      .setFromMatrixPosition(matrix.fromArray(view.mesh.instanceMatrix.array, i * 16))
+      .applyMatrix4(view.mesh.matrixWorld);
+    depth -= read.clone().applyMatrix4(lens.matrixWorldInverse).z;
+    box.expandByPoint(read.project(lens));
+    count++;
+  }
+  depth /= count;
+  const tan = Math.tan((LENS.fov * Math.PI) / 360);
+  const half = new THREE.Vector2((box.max.x - box.min.x) / 2, (box.max.y - box.min.y) / 2);
+  const centre = object.worldToLocal(
+    new THREE.Vector3(half.x + box.min.x, half.y + box.min.y, 0.5)
+      .unproject(lens)
+      .sub(lens.position)
+      .normalize()
+      .multiplyScalar(depth)
+      .add(lens.position),
+  );
+  const halo = sky.material.uniforms;
+  halo.extent.value.set(half.x * depth * tan * (FILM.width / FILM.height), half.y * depth * tan);
+  sky.onBeforeRender = (renderer, scene, camera) => {
+    const at = object.localToWorld(read.copy(centre));
+    const far = -at.clone().applyMatrix4(camera.matrixWorldInverse).z;
+    at.project(camera);
+    halo.centre.value.set(((at.x + 1) / 2) * FILM.width, ((1 - at.y) / 2) * FILM.height);
+    halo.unit.value = FILM.height / 2 / (tan * far);
+  };
 
   const sharp = new THREE.Vector3(...BIRTH);
 
@@ -274,6 +421,7 @@ export function makeOneWorld(THREE) {
       settled: settleSpan(model, { start: BIRTH_FRAME }),
     },
     bloom: BLOOM,
+    wash: WASH,
     sky: SKY,
     sun: SUN,
     stars: STARS.length,
@@ -286,7 +434,7 @@ export function makeOneWorld(THREE) {
     object,
     park,
     play,
-    pen: () => headAbove(rig),
+    pen: (since) => (since + 1744 >= BLACK.f0 ? null : headAbove(rig)), // from slot 18 the head is the rig's own
     sharp,
     flat: true,
     soft: () => 0,

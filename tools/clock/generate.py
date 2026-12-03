@@ -66,12 +66,15 @@ ENDS = {0: "end", 1: "origin"}  # the two frame slots that stand where no dated 
 # frames its motion's band folds into the line over, and the line's standing light (beam.js and
 # wake.js hold the film's own). Slot 12's dash is the one that carries the tree's arrival into the
 # figure, so its wake stands through the construction instead of cooling in a second and a half.
-# Slots 14 and 15 are the island's: the film's curve runs through its centre and its trail does not
-# cool — `keep` is the frame the tube lights (0: already lit) and it stands to the reveal.
+# Slots 14–18 are the island's and the last node's: the film's curve runs through the island and its trail does not
+# cool — `keep` is the frame the tube lights (0: already lit) and it stands through the fall and the proof to the reveal.
 TRAILS = {
     12: {"cover": 0.45, "wake": 150, "band": 10, "light": 0.5},
     14: {"cover": 0.45, "wake": 420, "band": 10, "light": 0.5, "keep": 1652},
     15: {"cover": 0.45, "wake": 420, "band": 10, "light": 0.5, "keep": 0},
+    16: {"cover": 0.45, "wake": 420, "band": 10, "light": 0.5, "keep": 0},
+    17: {"cover": 0.45, "wake": 420, "band": 10, "light": 0.5, "keep": 0},
+    18: {"cover": 0.45, "wake": 420, "band": 10, "light": 0.5, "keep": 0},
 }
 
 
@@ -102,13 +105,18 @@ def least_speed(rhos: list[float], free_pulses: int) -> float:
 
 
 HELD = "\0held"  # a claim that brings no date of its own: the year the last one left stays on
-HUD_KEYS = ("date", "dateTo", "dateAt", "title", "sub", "lines", "exit", "dateSegments")
+HUD_KEYS = ("date", "dateTo", "dateAt", "dateTill", "title", "sub", "lines", "exit", "dateSegments")
 
 
 def parse_claim(claim: str, lines: list[str]) -> dict:
     """What the HUD reads in the window: the date and what it does there, the title, the subtitle."""
     hud = dict.fromkeys(HUD_KEYS)
-    hud.update(date="", title="", sub="", exit=0, dated=False, dateSegments=None)
+    hud.update(date="", title="", sub="", exit=0, dated=False, dateSegments=None, dateTill=None)
+    # A claim dated over days, with its copy: the year's day reel turns from the first day to the last across the
+    # window and lands on the frame named — the event the last day belongs to —, and holds there.
+    m = re.fullmatch(r'(\d{4}\.\d{2}\.\d{2}) → (\d{2})\.(\d{2}) · "([^"]*)" · "([^"]*)" · the days roll to ([\d.]+) s', claim)
+    if m:
+        hud.update(date=m[1], dateTo=f"{m[1][:5]}{m[2]}.{m[3]}", title=m[4], sub=m[5], dateTill=round(float(m[6]) * FPS), dated=True)
     # A slot whose card swaps month inside its own window carries a display sequence: the first date
     # still books the slot's place on the curve; `dates` only moves the HUD's month reel at its
     # absolute frames. Read by one slot alone; every other claim keeps the single-date grammar.
@@ -332,7 +340,8 @@ def read_storyboard() -> list[dict]:
             raise SystemExit(f"block {slot} has no camera line")
         moves = parse_camera(camera[len("- camera:") :].strip())
         if hud["date"] == HELD:
-            hud["date"] = nodes[-1]["hud"]["date"]
+            last = nodes[-1]["hud"]
+            hud["date"] = last["dateTo"] or last["date"]  # what the window before left the year showing
         nodes.append({"slot": slot, "name": head.group(2).strip(), "hud": hud, "camera": moves or None})
     return nodes
 
@@ -514,9 +523,10 @@ def table_js(t: dict) -> str:
 //
 // A node's `date` is what the year shows at its window's first frame — held from the last dated claim
 // where the claim brings none — and `dateTo`, with it, what it rolls or is typed to; `dateAt` is the
-// frame the date first shows. `lines` are the credit's two, typed in their window. A node's `trail`
-// is a slot's own wake cooling — `wake` frames to cool, `band` frames for the motion's band, the
-// line's `light` — and null where the film's own (beam.js, wake.js) stand.
+// frame the date first shows; `dateTill`, with a `dateTo` over days, the frame the day reel lands on.
+// `lines` are the credit's two, typed in their window. A node's `trail` is a slot's own wake cooling
+// — `wake` frames to cool, `band` frames for the motion's band, the line's `light` — and null where
+// the film's own (beam.js, wake.js) stand.
 
 export const FILM = {{ width: {film["width"]}, height: {film["height"]}, fps: {film["fps"]}, frames: {film["frames"]}, duration: {film["duration"]} }};
 
@@ -538,12 +548,14 @@ export const NODES = [
             f"{k}: {js(v)}" for k, v in n["trail"].items()
         )
         seg_txt = "" if n["dateSegments"] is None else "    dateSegments: %s,\n" % js(n["dateSegments"])
+        till_txt = "" if n["dateTill"] is None else "    dateTill: %d,\n" % n["dateTill"]
         out += (
             f'  {{ slot: {n["slot"]}, id: {js(n["id"])}, kind: {js(n["kind"])}, f0: {n["f0"]}, f1: {n["f1"]}, u: {n["u"]}, at: {n["at"]},\n'
             f'    name: {js(n["name"])}, date: {js(n["date"])}, dateTo: {js(n["dateTo"])}, dateAt: {js(n["dateAt"])},\n'
             f'    title: {js(n["title"])}, sub: {js(n["sub"])}, lines: {js(n["lines"])}, change: {change_txt},\n'
             + trail_txt
             + seg_txt
+            + till_txt
             + f'    camera: {camera_txt} }},\n'
         )
     out += "];\n\nexport const GATES = [\n"

@@ -45,6 +45,8 @@ function places(value, count) {
 // and where they are not — a year against a month — the old one leaving with the old copy and the new
 // one coming in after it, so no frame pairs a year with the title before it (stage4/C74).
 //
+// A claim dated over days (`dateTo` with `dateTill`) rolls its day reel to the frame it names and holds there: the
+// count lands on its own event, not on the window's last frame.
 // A slot may book a display date sequence (`dateSegments`: absolute frame → month), when the
 // reference's card swaps month inside one window. The active segment is the last one due by the
 // frame; the reel rolls from the segment before it where the two shapes match. One slot carries it.
@@ -78,7 +80,7 @@ function dateLines(node, before, frame, step) {
         key: "date",
         text: node.dateTo,
         from: digitsOf(node.date),
-        roll: (frame - first) / (node.f1 - 1 - first),
+        roll: clamp((frame - first) / ((node.dateTill ?? node.f1 - 1) - first)),
         opacity,
       },
     ];

@@ -59,6 +59,11 @@ const FADE = {
   // f1425 and f1600 — with a scatter of faint specks behind the wire; the wire is the only thing alight.
   s13: { keep: 0.08, light: 0.4 },
   s14: { keep: 0.08, light: 0.55 },
+  // Slot 17 falls out of the island into the black gate (stage5 · slot 17): no star shows on the frame before the
+  // gate, so the step is the gate's alone; slot 18 opens on the gate's black and the sky comes back to it as a
+  // scatter of faint specks, the last node's ground (stage5/A39).
+  s17: { keep: 0, light: 0 },
+  s18: { keep: 0.25, light: 0.6 },
 };
 const FADE_IN = 8; // frames
 // The rain (stage4/C41): where the reference draws a layer of streaks while a device arrives or leaves

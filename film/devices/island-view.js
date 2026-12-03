@@ -207,6 +207,8 @@ const BLOCK = /* glsl */ `
   uniform vec3 uSun;
   uniform vec3 uSky;
   uniform float uBloom;
+  uniform float uFlood;
+  uniform vec3 uPaper;
   varying vec2 vUv;
   varying vec4 vN;
   varying vec4 vA;
@@ -239,6 +241,9 @@ const BLOCK = /* glsl */ `
     col = mix(col, vec3(1.0), 0.55 * light) + 0.08 * light;
     // the island's own light: added, so the blocks flood to white from the middle out and never grey into a veil
     col += uBloom * uBloom * (0.9 - 0.45 * smoothstep(0.0, 16.0, length(vP.xz))) * vec3(1.0, 0.98, 0.94);
+    // the wash to the gate (stage5/A35): the rim's blocks bleach first and the middle last, each to the gate's own paper
+    float from = 0.6 * (1.0 - smoothstep(10.0, 28.0, length(vP.xz)));
+    col = mix(col, uPaper, smoothstep(from, from + 0.4, uFlood));
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
   }
@@ -252,6 +257,8 @@ const WATER_SHADER = /* glsl */ `
   uniform vec3 uBot;
   uniform vec3 uDeep;
   uniform float uBloom;
+  uniform float uFlood;
+  uniform vec3 uPaper;
   varying vec4 vN;
   varying vec4 vP;
   varying vec3 vV;
@@ -279,6 +286,7 @@ const WATER_SHADER = /* glsl */ `
     float glint = 1.8 * pow(towards, 160.0) + 0.16 * pow(towards, 24.0);
     vec3 col = mix(uDeep * (0.85 + 0.15 * c.x * c.y), sky, fres) + glint * vec3(1.0, 0.97, 0.9);
     col += uBloom * uBloom * 0.9 * vec3(1.0, 0.98, 0.94);
+    col = mix(col, uPaper, uFlood);
     gl_FragColor = vec4(col, clamp(mix(0.72, 1.0, fres) + glint, 0.0, 1.0));
     #include <colorspace_fragment>
   }
@@ -324,8 +332,8 @@ const AURA_FRAGMENT = /* glsl */ `
 `;
 
 // makeIslandView(THREE, model, { births, pace, scale }) → { object, mesh, setFrame(f), setSky(top, mid, bot),
-// setBloom(u) }. `births` a block's birth frame; `pace` its [frames to rise, blocks it rises, how evenly]; `scale`
-// the world units a block takes.
+// setBloom(u), setFlood(u) }. `births` a block's birth frame; `pace` its [frames to rise, blocks it rises, how evenly];
+// `scale` the world units a block takes.
 export function makeIslandView(THREE, model, { births, pace, scale = 1 } = {}) {
   const solid = model.blocks.filter((b) => b.m !== WATER);
   const wet = model.blocks.filter((b) => b.m === WATER);
@@ -345,6 +353,8 @@ export function makeIslandView(THREE, model, { births, pace, scale = 1 } = {}) {
     uBot: { value: new THREE.Color("#96A8BC") },
     uDeep: { value: new THREE.Color("#1D55C8") },
     uBloom: { value: 0 },
+    uFlood: { value: 0 },
+    uPaper: { value: new THREE.Color("#F5F2EC") }, // the gate's paper: the wash lands where the gate takes over
   };
   const material = (fragmentShader, rest = {}, uniforms = {}) =>
     new THREE.ShaderMaterial({
@@ -386,6 +396,7 @@ export function makeIslandView(THREE, model, { births, pace, scale = 1 } = {}) {
     material(WATER_SHADER, { defines: { WATER: 1 }, transparent: true, depthWrite: false }),
   );
   water.renderOrder = 1;
+  const AURA = new THREE.Color("#F2F5F1");
   const aura = new THREE.InstancedMesh(
     mesh.geometry,
     new THREE.ShaderMaterial({
@@ -393,7 +404,7 @@ export function makeIslandView(THREE, model, { births, pace, scale = 1 } = {}) {
         uCam: shared.uCam,
         uGrow: { value: 0 },
         uAlpha: { value: 0 },
-        uColor: { value: new THREE.Color("#F2F5F1") },
+        uColor: { value: AURA.clone() },
       },
       vertexShader: AURA_VERTEX,
       fragmentShader: AURA_FRAGMENT,
@@ -433,6 +444,11 @@ export function makeIslandView(THREE, model, { births, pace, scale = 1 } = {}) {
       aura.material.uniforms.uGrow.value = b;
       aura.material.uniforms.uAlpha.value = b * b * 0.8;
       aura.visible = b > 0.001;
+    },
+    // The wash (0–1): the blocks bleach to the gate's paper, and the aura takes the same colour as they do.
+    setFlood: (wash) => {
+      shared.uFlood.value = wash;
+      aura.material.uniforms.uColor.value.copy(AURA).lerp(u("uPaper"), wash);
     },
   };
 }
