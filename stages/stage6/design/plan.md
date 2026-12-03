@@ -1,15 +1,18 @@
 # Stage 6 · The frame — the opening, the credit, the reveal, the loop
 
 > Open — on the person's instruction of 2026-11-27, "不计数量并发大量专家推stage6，专注，只渲染和
-> 调优stage6设计的片段", given in the conversation. Stage 6 opens here, and it is the only stage
-> this pass opens; stages 0–5 stay open, and stage 2's C79/C80 are in flight in the worktree. The split runs where
-> [`choices.md`](choices.md) · C21 writes it: this stage writes `stages/stage6/`, new device modules
-> under `film/devices/`, and its probes; it edits no existing `film/systems`, `film/layers` or
-> `film/timing.js` file, mounts nothing in `film/`, and builds no terrain (`stage5/K10`). Its tasks
-> are now cut to lines: the five slots, each a probe with its own rig copy (`stage0/C28`), slot 0
-> first because it is the landing (`C2`). The copy, the beam, the gates, the effects, the sound
-> events, the seams between windows and the mounts into `film/` are not in this pass; each thing
-> left undone is a row of [`choices.md`](choices.md) naming the stage that pays it.
+> 调优stage6设计的片段", given in the conversation, and carried forward on the instruction of
+> 2026-12-02, "现在stage5目前做到这里，你把stage6着手做起来如何？", which lifts `C21`'s probe-only
+> split for the frame's mount batch ([`choices.md`](choices.md) · `C33`). Stage 6 is open here, and it is the
+> only stage this pass opens; stages 0–5 stay open, stage 2's C79/C80 are in flight in the
+> worktree, and stage 5's v38 island is unlanded in `stages/stage5/films/wt1`. The 2026-11-27
+> pass probed the five slots on stand-in content and mounted nothing in `film/`; the mount batch
+> writes `film/` in this stage's worktree `films/wt1` (branch `stage/6`) for f0–112 and
+> f2432–2739, the shared modules only where the frame needs them, the table only through the
+> clock generator, and no terrain (`stage5/K10`) (`C33`). Slots 19–20 first — the void slots,
+> they stand on nothing unbuilt; slots 0, 1 and 21 wait for the island (`C41`), and slot 21's
+> path holds the reveal's rest pose meanwhile. Each thing left undone is a row of
+> [`choices.md`](choices.md) naming the stage that pays it.
 
 > **The one question.** Are the beginning and the end one object?
 
@@ -98,7 +101,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 0 names; its world pose reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 0 · *The path curve*.
 
-**Status.** Done — L1–L8 and L16: the probe renders the whole slot, `T1.5` reads its three phases, and the disc stand measures 51.9 % against the design's 52.7 %.
+**Status.** Done — L1–L8 and L16: the probe renders the whole slot, `T1.5` reads its three phases, and the disc stand measures 51.9 % against the design's 52.7 %. Its mount waits on Stage 5's island land — [`choices.md`](choices.md) · C41.
 
 ### T2 · The rewind
 
@@ -115,7 +118,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 1; the move starts before the node's window; the path
   reads [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 1 · *The path curve*.
 
-**Status.** Done — L9–L10: the tail carries in lit (masked luma 66.2 against 66.4 on slot 0's f63), the year rolls 2026 → 1950, one slab passes and one burst opens; what is stand-in is `C32`'s.
+**Status.** Done — L9–L10: the tail carries in lit (masked luma 66.2 against 66.4 on slot 0's f63), the year rolls 2026 → 1950, one slab passes and one burst opens; what is stand-in is `C32`'s. Its mount waits on Stage 5's island land — [`choices.md`](choices.md) · C41.
 
 ### T3 · The credit
 
@@ -134,7 +137,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 19; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 19 · *The path curve*.
 
-**Status.** Done — L15: both strings typed from the film's own lines and found in no `reference/` file, the head parks at 21.1 % W / 52.5 % H against 21.0 % / 51.9 %, and the handoff to the reveal's first frame is measured.
+**Status.** Mounted in the worktree — unlanded ([`choices.md`](choices.md) · C33): the two lines type from the clear a glyph a frame, line 1 f2436–2483 and line 2 f2484–2523; the head parks at (227, 998) = 21.0 % W / 52.0 % H, held f2446–2452, against the reference's 21.0 % / 52.0 %; the slide holds the frame's centre (540, 960) from f2470 to the seam; the exit splits, the lines over its first half and the year over all of it (C36, L17).
 
 ### T4 · The reveal
 
@@ -160,7 +163,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 20; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 20 · *The path curve*.
 
-**Status.** Done — L11: 160 frames of pull-back, turn and dead hold; the curve holds 59.8 % × 50.4 % against the reference's 65.8 % × 50.5 % (the width shortfall is `C32`'s) and the hold measures 0.0059 MAD against the reference's 61/61 still frames.
+**Status.** Mounted in the worktree — unlanded ([`choices.md`](choices.md) · C33): the rush peaks 23.58 u/f at f2564 and falls to 0 by f2592; the rest from f2588 — head (854, 499) = 79.0 % W / 26.0 % H, the curve's box 21.0–79.0 % W and 26.0–75.0 % H at 711.0 units, the dates along the bottom at 77.3 % H; the curve's top is back in the frame about f2567 against the original's f2576; what still differs is the node folder's [`evidence.md`](../../../reference/nodes/stage6/README.md) (L17, L19).
 
 ### T5 · The dive and the loop
 
@@ -179,7 +182,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 21; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 21 · *The path curve*.
 
-**Status.** Done — L12–L14: the loop lands on slot 0's pose to the digit in position and in speed, its tail pairs sit inside the opening's own band, and the joint is one strip.
+**Status.** Done — L12–L14: the loop lands on slot 0's pose to the digit in position and in speed, its tail pairs sit inside the opening's own band, and the joint is one strip. Its mount waits on Stage 5's island land — [`choices.md`](choices.md) · C41; slot 21's path holds the reveal's rest pose meanwhile.
 
 ### T6 · Hand-off
 
