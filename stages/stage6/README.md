@@ -10,8 +10,8 @@ folders, 507 files) and nothing of the frame is landed. The mount batch opened 2
 ([`design/policy.md`](design/policy.md) · P2, [`design/choices.md`](design/choices.md) · C33) in
 the stage worktree `films/wt1` (branch `stage/6`, opened from trunk `7473387`): slots 19 and 20 are
 mounted in its `film/` — the credit's two typed lines, the reveal's curve as its own device,
-`curve-axis.js`, the camera as key poses on `STORYBOARD.md`'s camera lines — uncommitted
-at 12 paths and unlanded. Their clips stand on the shelf: `work/stage6/s19-20/s19-20-v2.mp4`
+`curve-axis.js`, the camera as key poses on `STORYBOARD.md`'s camera lines — committed in the
+worktree at `600bcf1` and unlanded; the two generated tables are held back for the land (`L21`). Their clips stand on the shelf: `work/stage6/s19-20/s19-20-v2.mp4`
 (f2432–2687, 256 f, 1,984,030 B, sha1 `22b52109d6dfe535e2904b6bd63c3dabe7c20499`) and
 `work/stage6/s19-20/seam-18-19-v1.mp4` (f2400–2459, 60 f, 616,743 B), with their side-by-sides
 (`L19`–`L20`). Slots 0, 1 and 21 wait on stage 5's island (`C41`); slot 21's path holds the reveal's
@@ -24,10 +24,10 @@ has not watched the act at speed.
 | layer | where | state |
 |---|---|---|
 | probes | `probes/` | five draft windows on stand-in content — `s00`, `s01`, `s19`, `s20`, `s21`; committed; the design record for the five sets and cameras (`L1`–`L16`) |
-| worktree | `films/wt1/` (branch `stage/6`) | slots 19–20 mounted — `film/layers/{beam,hud,world}.html`, `film/systems/{camera,curve,hud,void}.js`, `film/timing.js`, `film/devices/curve-axis.js` and its readers — uncommitted at 12 paths, unlanded (`C33`) |
+| worktree | `films/wt1/` (branch `stage/6`) | slots 19–20 mounted — `film/layers/{beam,hud,world}.html`, `film/systems/{camera,curve,hud,void}.js`, `film/timing.js`, `film/devices/curve-axis.js` and its readers — committed at `600bcf1`, unlanded (`C33`); the generated tables (`film/timing.js`, `tools/clock/timing.json`) held for the land (`L21`) |
 | shelf | `work/stage6/s19-20/` | the two clips and their side-by-sides, Git-ignored; the readings are the log's (`L19`–`L20`) |
 | stage dossier | [`reference/nodes/stage6/`](../../reference/nodes/stage6/README.md) | the act's space in the index page, and one folder per slot — `node0`, `node1`, `node19`, `node20`, `node21`, each with `README.md`, `space.md`, `camera.md`, `evidence.md` and `numbers.csv` |
-| records | `design/`, `runtime/log.md` | plan, constraints, choices, rationale, the look page, the content register, the policy sheet; log `L1`–`L20`; stills `runtime/snapshots/` |
+| records | `design/`, `runtime/log.md` | plan, constraints, choices, rationale, the look page, the content register, the policy sheet; log `L1`–`L21`; stills `runtime/snapshots/` |
 
 No slot is frozen as a baseline; the log's rows are the record, not a freeze.
 

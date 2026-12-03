@@ -33,7 +33,8 @@ lines typed a glyph a frame with the exit split (`C36`), the reveal's curve as a
 poses (`C34`), the head's leave off the top (`C37`); the first render came 3.3° rolled off its
 design and the generator was corrected, the three lines and the table regrown (`L18`). The clips
 stand on the shelf — `work/stage6/s19-20/s19-20-v2.mp4` (256 f) and `seam-18-19-v1.mp4` (60 f), with
-their side-by-sides (`L19`–`L20`). The work is uncommitted at 12 paths and unlanded. What the batch
+their side-by-sides (`L19`–`L20`). The work is committed in the worktree at `600bcf1` and unlanded;
+its two generated tables are held back for the land (`L21`). What the batch
 still owes: the land; slots 0, 1 and 21, which wait on stage 5's island (`C41`); and the s18 → s19
 seam, stage 18's to clear (`C42`). It compresses T3–T4.
 
