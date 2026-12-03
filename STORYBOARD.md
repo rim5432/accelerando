@@ -383,8 +383,8 @@ The film's only black, twelve frames, a step. The date crosses it, because paper
 - joins: arrives on Frame 17's last key, at rest, the head dashing up to its dock over the first sixteen frames; leaves at rest on the island's hold, the stand the credit climbs from
 - source: OpenAI, 8 Sep 2026 · https://openai.com/index/navier-stokes-solution/ · Science/AAAS, 8 Sep 2026, https://www.science.org/content/article/how-ai-math-breakthrough-ignited-controversy
 
-The reference closed on a settled proof. It was announced, unconfirmed, and its priority is
-disputed by working mathematicians the same day; the film says all three on screen. It is the
+The reference closed on a settled proof. It was announced, unconfirmed and disputed by working
+mathematicians the same day; the film says the claim and its dispute on screen, not a verdict. It is the
 loudest node because it is the least certain one, and that is the piece's argument.
 
 ## Frame 19 — The credit

@@ -441,7 +441,7 @@ evidence, and `finale-cloud.js` is retired.
   every key.
 - **T9.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
   **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the island begins to rise at
-  f2380 and is whole by f2414; the copy's three states and no verdict wait for stage 1's strings
+  f2380 and is whole by f2414; the copy's claim and its two states, and no verdict, wait for stage 1's strings
   at the mount (`C24`).
 
 **Status.** Built — P6, landed (`C74`, `L96`–`L98`, `3e6e965`). The clip `work/stage5/s18/s18-v3.mp4` (f2208–2432,
@@ -559,7 +559,7 @@ effects, the sound events and the mount are the mount batch's (`T11`, `C24`).
   through all four. Camera: the stand, sway, locked centre and pull-back to the island of
   [`camera.md`](camera.md) · Slot 18, and its *The path curve* block. Check: the hold still shows
   equation, loaf and orb; the strip shows writing, gathering, burst, island rise, pull-back; the
-  copy carries all three states and no verdict.
+  copy carries the claim and its two states — unconfirmed, disputed — and no verdict.
 
 ## The act's nodes
 

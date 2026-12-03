@@ -59,9 +59,9 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 | # | Clause | Decided |
 |---|---|---|
-| A1 | The act holds eight nodes in four batches: the two line devices, the self-building lineage, the world-seed and its island, the two gates, and the proof's return to the island. | C1, C65, C66, C74 |
-| A2 | The look inherits the film's constitution whole — the palette tokens and the one red, one light model per family, the material families, the one face and the HUD slots, the two hard colour gates, the shutter, the depth blur and the rare roll; nothing in this act re-litigates it. | C6, `frame.md` |
-| A3 | What the act adds is scale: the devices climb in generality, the windows hold their density, and the only made landscape of the history sits here. | C14, K4 |
+| A1 | The act holds eight nodes in four batches: the two line devices, the self-building lineage, the world-seed with its island and the two gates, and the proof's return to the island. | C1, C65, C66, C74 |
+| A2 | The look inherits the film's constitution — the palette tokens and the one red, one light model per family, the material families, the one face and the HUD slots, the two hard colour gates, the shutter; the depth blur and the roll are the film's options, and a slot takes them only where its own C row names them. Nothing here re-decides the tokens or the gates. | C6, C71, C74, `frame.md` |
+| A3 | What the act adds is scale: the devices climb in generality, the windows are cut to the date's density, and the only made landscape of the history sits here. | C14, K4, K16 |
 | A4 | The nodes before this act are machines, structures and a molecule you can place on a table; these eight are reasoning, a medal, a body, a design, a world and a proof under review, and the last node is the loudest picture in the film for the least certain claim. | C17 |
 | A5 | The reference's act is evidence for the grammar, not the argument: where its node carried a claim no opened page confirmed, our node keeps the shape of that promise and states the thing that exists; its own readers drive no row here. | C18 |
 
@@ -109,7 +109,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | # | Clause | Decided |
 |---|---|---|
 | A22 | The object is the world-seed: the lineage's last two cycles — bowl closing into ball, pulse, bowl closing into the seed, pulse landing it, the core lighting — then the seed swelling, drawing in and imploding on its core to two bright dots stacked on the line. No companions, no candidate cloud, no drawn annulus. | C66 |
-| A23 | The halo is a band of wire, not a drawn mark: the shell's lattice folds onto a ring round the dot — the original's halo rebuilt in the film's own material. | C66 |
+| A23 | The seed's halo is a band of wire, not a drawn mark: the shell's lattice folds onto a ring round the dot — the original's halo rebuilt in the film's own material. | C66 |
 | A24 | The verb is *hatch*: the implosion is the promise and the island's paving-in from its corner is the delivery — the ground born from nothing under the overlook, not a second terrain, and the same island slot 15's camera descends onto. | C66, C67 |
 | A25 | The prompt is staged as a bare caret: the reference's in-world string is its author's and is not reproduced; our wording is not chosen yet, and the caret is what stands while it is not. | C66 |
 | A26 | The viewer is placed before the world exists: the camera cranes to the overlook off the island's corner — the dot at the frame's lower left, the ground empty toward the upper right — and holds while the birth reads; the head returns as the beam's own head, one unit above its station, never pulled down onto the dot. | C66, C69 |
@@ -120,7 +120,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 | # | Clause | Decided |
 |---|---|---|
-| A27 | The world is the act's only made landscape: a floating island built once from a seed — plains round the start, woods of oak, birch and spruce, a river out of a pond, a snowy mountain, small caves — born column by column; its blocks, its water and its sky carry the act's palette. | C67 |
+| A27 | The world is the act's only made landscape: a floating island built once from a seed — plains round the start, woods of oak, birch and spruce, a river out of a pond, a snowy mountain, small caves — born column by column; its blocks, its water and its sky carry the act's palette. It floats in slots 14–15; from slot 16 it is the ground, and its underside never enters the frame. | C67, C74 |
 | A28 | The birth is the show: blocks rise out of step with their neighbours, the far half quicker and from deeper, the white spreading light on the start block and newborn blocks only — generation seen in progress, not a finished continent uncovered. | C68 |
 | A29 | There is no in-world prompt in this slot: the card `One sentence, one world.` / `A single prompt builds a playable block world.` is HUD copy at 59.0, stage 1's, owed to the mount. | C67, C24 |
 | A30 | The verb is *generate*: the camera is the event — the descent onto the plain, the low glide toward the pond, the lift turning right, the beat of all sky with the sun's pass, the pull-back to the island whole, broadside from its start's side, the head above it and the trail hanging under it, shown at the lift. | C70, C69 |
@@ -136,8 +136,8 @@ decides it or the object page that carries it. Its job is the meaning the code c
 |---|---|---|
 | A34 | This is an erasure, not a new gate performer: no dedicated device is added; slot 15's island stands, and the camera makes one move — the tail's speed carried into a swing over the island to a top-down rest at f1996. | C15, C73, C74 |
 | A35 | What the white covers is slot 15's island and the HUD; the gate sits below the HUD and above the beam, and under the white the HUD steps out itself rather than print illegibly. | C15, C73 |
-| A36 | The island's own light washes it to `paper`; the gate holds its nine frames as a hard step — no dissolve, no ramp — and the camera rests at f1996, then the light does it. | C15, C73, C74, K6 |
-| A37 | The white marks a completion: a frame with no object to read takes slot 15's world away whole; the white carries no content, and slot 17 opens on its rest frame with the island hanging from above. | C15, C74 |
+| A36 | The island's own light washes it to `paper`; the halo is the island's own bloom, not a ring — its shape is the island's silhouette, its source the island's own light, not a screen-space falloff — and the gate holds its nine frames as a hard step, no dissolve, no ramp; the camera rests at f1996, then the light does it. Before the gate the wash may carry the island's ghost and the beam; at the gate both are gone. | C15, C71, C73, C74, K6 |
+| A37 | The white marks a completion: the gate's nine frames carry no object and no copy, and take slot 15's world away whole; slot 17 opens on its rest frame with the island hanging from above. | C15, C74 |
 | A38 | Slot 17 begins on the rest white, not on a whip: the island hangs whole, its wash sinks back into colour, and the first move is the drop. | C15, C74 |
 
 ### Slot 17 · The fall to black · 2026.06 → 09
@@ -148,7 +148,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 |---|---|---|
 | A39 | This is the second erasure: a dive out of the world, not a device; after the dive the station band is empty and the void band is black space with the origin at the centre. | C16, C74 |
 | A40 | The fall is a dive and not a fade: the camera drops over the island's centre, turns level over the peak and off the far rim, the ground streaming down the picture; motion to the last lit frame, then black. No whip, no roll. | C16, C74, K7 |
-| A41 | The island is the only surface the drop reads against; the old streak field is retired with `black-whip.js`, and the black has no surface at all. | C16, C29, C74 |
+| A41 | The island is the only surface the drop reads against; the black has no surface, no streak field and no cloud. | C16, C29, C74 |
 | A42 | The lower band carries the island's ground streaming down the picture as the camera pitches up to the turn; it is the world itself, not a blurred terrain pass. | C29, C74 |
 | A43 | What crosses the black is the date: `paper` on `dip` passes, the subtitle does not; the head is held at the centre in black space, the only place the date reads in the dark. | C16, C74 |
 | A44 | The world is left by travel, not cut away; the held black is what the next node opens on. | C16 |
@@ -163,16 +163,16 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | A46 | The equation is type, flat ink; its grains become dust and gather into the loaf; the orb is an emissive `core`; the returning island is the world's own token set — the film's ground comes back, not a second terrain field. | C17, C74 |
 | A47 | The verb is prove, held at its weakest: the equation is written above the parked head, its grains gather into the loaf, the loaf draws onto the head into the orb, the orb whites out and bursts, and the island rises whole beneath the beam. | C17, C74 |
 | A48 | The proof does not close in the picture: the burst and the island's return are the last resolution the film allows; there is no settled result, no proof-complete line, and no model label beside the beam. | C17 |
-| A49 | The copy carries three states — announced, unconfirmed, priority disputed — and neither the picture nor the copy may be read as settling the claim. | C17 |
-| A50 | The island rises from below and is the world's own ground returned; the first three states float over `void`. | C17, C74 |
+| A49 | The copy carries the claim and its two states — unconfirmed, disputed; the claim is announced by being written, and neither the picture nor the copy may be read as settling it. | C17 |
+| A50 | The island rises from below and is the world's own ground returned, its underside out of frame; the first three states float over `void`. | C17, C74 |
 
 ### The curve
 
 | # | Clause | Decided |
 |---|---|---|
-| A51 | Each window's length is the date's density on the clock, not a faster or slower cut; the density bunching, not the cut, is what the curve shows. | C10, C11 |
+| A51 | Each window's length is the date's density on the clock, not a faster or slower cut; the two erasures sit where 2026.06 has reached ten pulses and hold that length. The density bunching, not the cut, is what the curve shows. | C10, C11, K16 |
 | A52 | The scale rises line to line, body, field and world: a tree, a figure, then the lineage in volume, the seed, the island; no device is less general than the one before. | C65, C66, C67, K4 |
-| A53 | The last three nodes hold equal windows: the world, the white and the black run the same length, and slot 18's window is the film's reserve for the last node. | C14, C15, C16, C17 |
+| A53 | Slots 15–17 hold equal windows — the world, the white and the black share 2026.06 and run the same length; slot 18's window is the film's reserve for the proof. | C14, C15, C16, C17, K16 |
 | A54 | The act's broadest frame sits before the erasure; the two gates remove the picture, and the last node returns one object — the island — from the black. | C15, C16, C17, C74 |
 
 ### The camera
@@ -182,8 +182,8 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | # | Clause | Decided |
 |---|---|---|
 | A55 | The camera holds while the device works; a move is named only where the set's affordance entails it, one named move per node inside the grammar's band, with roll only where the camera row names it. | C8, K14, K15 |
-| A56 | The act holds far more than it travels: five stations perform while the camera reads them, one world is flown through and left from above, and the last act spends three moves — s16's swing, s17's drop, s18's pull-back — with no cut. | C8, C15, C16, C74 |
-| A57 | The act's only fly-through is slot 15's; s16's swing and s17's drop are the island's own releases, and s18's pull-back is the last travel. There is no sideways track in the last act, and the old slot-17 roll is retired with `C74`. | C14, C16, C17, C74 |
+| A56 | The act holds far more than it travels: four stations perform while the camera reads them, one world is flown through and left from above, and the last three nodes spend three moves — s16's swing, s17's drop, s18's pull-back — with no cut. | C8, C15, C16, C74 |
+| A57 | The act's only fly-through is slot 15's; s16's swing and s17's drop are the island's own releases, and s18's pull-back is the last travel. There is no sideways track in the last act and no roll in it. | C14, C16, C17, C74 |
 | A58 | The camera has one approach to a station: a held station may end in a single release — the swing, the drop, the pull-back — and no second push follows the release. | C8, C11, C74 |
 
 The camera's numbers — shot size, angle, height, lens, speed, zoom, roll, focus — stay in
@@ -198,18 +198,19 @@ clauses are the page's citable form; they decide nothing.
 The act *The proof* opens on slots 11–18; its frames and seconds are the clock's own
 ([`film/timing.js`](../../../film/timing.js) · s11–s18; [`STORYBOARD.md`](../../../STORYBOARD.md) ·
 front matter, *acts*). Eight nodes in four batches: 11–12 the line devices; 13 the wireframe
-body; 14–15 the cloud and the voxel world; 16–17 the two gates; 18 the proof's return
+body; 14–17 the cloud, the voxel world and the two gates; 18 the proof's return
 to the island ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C34). The stack it shares is
 wireframe, particles and voxels ([`plan.md`](plan.md) · *The act's nodes*). The stage's job is the
 heaviest devices of the film: a tree that searches, a figure that proves, a body that builds, a
 cloud that condenses, a world that generates, two gates that take the picture away, and the
 island that comes back.
 
-The look inherits [`frame.md`](../../../frame.md) whole: the sixteen palette tokens and the one
+The look inherits [`frame.md`](../../../frame.md): the sixteen palette tokens and the one
 red; one light model per family; the six material families; the one face and the three HUD slots;
-the two colour gates as hard steps; the shutter, the depth blur and the rare roll. Nothing in this
-act re-litigates the constitution. What the act adds is scale: the devices are larger, the windows
-longer, and the only made landscape of the history sits here
+the two colour gates as hard steps; the shutter. The depth blur and the roll are the film's
+options, and a slot takes them only where its own C row names them; slot 15 names both off, slot
+17 the roll. What the act adds is scale: the devices are larger, the windows longer, and the only
+made landscape of the history sits here
 ([`stage1/design/aesthetic.md`](../../stage1/design/aesthetic.md) · *Act III — the world it makes,
 and the proof it cannot check*).
 
@@ -462,7 +463,7 @@ We borrow the seed's mechanics frame by frame, the ring in the air and the dawn.
 
 We borrow the made landscape, the ground-level read and the climb to a whole-world view. We change the island to one built from a seed and seen in birth, the look to linear light with water its own pass, and the reveal from a top-down disc to the broadside pull-back. The cost: the world can read as a generic voxel demo without the card; the pull-back can read as a departure if the trail and head are not read at the lift; the daylight can overwhelm the HUD if K5's contrast pass is not held (the small line is open).
 
-**The curve.** The window holds equal with the nodes around it on the clock ([`film/timing.js`](../../../film/timing.js) · s14–s17; [`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). 2026.06 holds through this node and the two erasures; the density has flattened, and the equal windows hold the world, the white and the black at the same length. This is the act's broadest frame before the erasure; the scale peaks here, then the gates remove the picture.
+**The curve.** The window holds 2026.06's ten pulses with the nodes around it on the clock ([`film/timing.js`](../../../film/timing.js) · s14–s17; [`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). 2026.06 holds through this node and the two erasures; the same date holds the world, the white and the black at the same length. This is the act's broadest frame before the erasure; the scale peaks here, then the gates remove the picture.
 
 **The failure / the check.** The failure is a finished continent uncovered, a fog over the blocks, a veil at the end, a dot pulled into the glide's frame. The check: a hold still shows the lit island and its water; a strip across the window shows the descent, the glide, the lift, the sky beat and the pull-back; the head and trail appear at the lift; the contrast pass read on the brightest sky (K5, the small line open); the still is set beside *The imagery* and *The camera language* at the gate (K12).
 
@@ -524,11 +525,11 @@ step on the gate layer, and we cover the HUD rather than let it wash out. The co
 length the white can read as a cut rather than an erasure if the blow-out before it is too short;
 the covered HUD loses the date for the gate's length.
 
-**The curve.** The window holds equal with the nodes around it on the clock; the gate's held frames
+**The curve.** The window holds 2026.06's ten pulses; the date does not change here, and the gate's held frames
 sit at its end ([`film/timing.js`](../../../film/timing.js) · s16;
 [`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). The reference's flash
-is a brief event; ours is a held white inside a full window, because our clock spends the date's
-density here as it does on every node.
+is a brief event; ours is a held white inside the node's ten pulses, because the gate is not a
+change and does not shorten the date's window.
 
 **The failure / the check.** The failure is a fade to white, a second white spent earlier in the
 act, or a white that leaves the HUD legible on top. The check: a strip across the window shows the
@@ -566,8 +567,8 @@ dark while the ground passes.
 stand under the black gate, the head at the centre of black space. The path is the generated
 line: 23,304 table px, 105.33° cumulative turn, peak 660.84 table px/f on the last swing under
 the gate, r 0. The phases are named and measured in
-[`camera.md`](camera.md) · Slot 17. The old whip and its roll are retired; the act has no roll
-exception here ([`frame.md`](../../../frame.md) · *Motion look*, *Roll*).
+[`camera.md`](camera.md) · Slot 17. The act has no whip and no roll here; the drop is the
+island's own release ([`frame.md`](../../../frame.md) · *Motion look*, *Roll*).
 
 **The sound.** The gate event: a step, no ramp. The date's roll to 09 has no event of its own on the
 map. The reference's fall sits in the full section
@@ -614,9 +615,9 @@ the gate (K12).
 
 **The content.** "Navier–Stokes" · "10,000 agents, 88 hours; unconfirmed, disputed." The sources
 are the node's own row ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C25;
-[`STORYBOARD.md`](../../../STORYBOARD.md) Frame 18). The claim on screen carries three states:
-announced, unconfirmed, priority disputed. The picture's confidence is not the claim's; the copy says
-what the world has not checked.
+[`STORYBOARD.md`](../../../STORYBOARD.md) Frame 18). The claim on screen carries its two states —
+unconfirmed, disputed; the claim itself is the announcement. The picture's confidence is not the
+claim's; the copy says what the world has not checked.
 
 **The imagery.** A typed equation in the one face; its grains become dust and gather into a long
 loaf tilted to the upper right; the loaf draws onto the head into an orb, which whites out and
@@ -652,11 +653,10 @@ day reel's ticks are free of the pulse, as the reference's are
 
 **The expression.** The imagery runs from type to dust to orb to the island's return; the animation
 makes the equation a field; the camera stands, sways, locks and withdraws; the sound marks the
-arrival louder than any other. Together they carry the copy's three states, not a verdict. What the
+arrival louder than any other. Together they carry the claim and its two states, not a verdict. What the
 picture asserts: an equation was typed, agents ran, a loaf formed and burst, the island returned.
-What the copy withholds: whether the proof holds. The reference closed on a settled proof; ours was announced,
-is unconfirmed, and its priority is disputed by working mathematicians the same day, and the film
-says all three on screen ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C25). This
+What the copy withholds: whether the proof holds. The reference closed on a settled proof; ours is
+announced by the claim and marked unconfirmed and disputed on screen ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C25). This
 page does not settle the claim, and neither the picture nor the copy may be read as doing so.
 
 **What we borrow, what we change.**
@@ -689,7 +689,7 @@ than in a longer wait.
 triumphant swell, an orb that closes the argument; or the reverse, an equation with no loaf and no
 island. The check: a hold still shows the equation, the loaf and the orb; a strip across the
 window shows the writing, the gather, the burst, the island's rise and the pull-back; the copy carries
-all three states and no verdict; the arrival is the loudest event on the grid; the still is set
+the claim and its two states — unconfirmed, disputed — and no verdict; the arrival is the loudest event on the grid; the still is set
 beside *The imagery* and *The camera language* at the gate (K12).
 
 ## The rhymes
@@ -706,17 +706,20 @@ beside *The imagery* and *The camera language* at the gate (K12).
 
 ## The limit
 
-Every node above is `status: outline` in [`STORYBOARD.md`](../../../STORYBOARD.md); no final frame
-of this act is rendered. The page reads what the design says the look is; whether the look lands is
-the person's question at the gate, not a design claim. The act's tasks are cut when the stage opens
-([`choices.md`](choices.md) · C5), and the stills and strips named in each *failure / the check* are
-read on the work-tree clips where the window is built (slots 12–15) and do not exist yet for the rest.
+Slots 11–15 are still `status: outline` in [`STORYBOARD.md`](../../../STORYBOARD.md); 16–18 are
+`built`. The act has no final cut. The page reads what the design says the look is; whether the look
+lands is the person's question at the gate, not a design claim. The act's tasks are cut when the
+stage opens ([`choices.md`](choices.md) · C5), and the stills and strips named in each *failure / the
+check* are read on the work-tree clips where the window is built — s13–s18 have clips, s11–s12 do
+not yet.
 
 What this act's look still owes, with the row that owns each:
 
 | Debt | What is not yet true | Payer / owner |
 |---|---|---|
 | [`stage2/design/choices.md`](../../stage2/design/choices.md) · C17 | The head on the black gate: `STORYBOARD.md` Frame 17 holds the head at the centre of black space, and with the gate above the beam the black covers the glow for its held frames. The head is drawn there, or the gate moves below the beam and the beam takes the HUD's rule for the white | This stage, slot 17 |
+| [`choices.md`](choices.md) · C74 | Slot 16's halo: the built wash is the island's bounding ellipse at the rest pose, not its silhouette; A36 reads the silhouette | This stage, slot 16 |
+| [`choices.md`](choices.md) · C74 | Slot 18's return: the island still shows its underside, the floating rock's bottom; A27 and A50 read the ground, its underside out of frame | This stage, slot 18 |
 | [`stage2/design/choices.md`](../../stage2/design/choices.md) · C27, C31 | The camera's per-node throws, pushes, rolls and shutter tiers: the generator reads `push`, `creep`, `slide` only; fly, dive, climb, whip, pull and the follower are forms the stage that builds the node adds. First numbers, looked at in frames and not yet at speed | The stage that builds each node's move; this stage, slots 11–18 |
 | [`stage2/design/choices.md`](../../stage2/design/choices.md) · C31 | The sky's box is sized for the first two acts' farthest stand; the reveal's pull-back is farther, and what the sky is there is undecided | Stage 6, the reveal; recorded here, not decided here |
 | [`stage1/design/choices.md`](../../stage1/design/choices.md) · C41 | The bed: the placeholder open fifth is the proof of the means; the real bed and the swap are stage 9's | Stage 9, T1.1 and T3.1 |
