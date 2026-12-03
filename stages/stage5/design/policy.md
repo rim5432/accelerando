@@ -61,7 +61,7 @@ paper on f2039–2047. Slot 17 is built as `s17-v4`: the island out of the white
 centre and a turn to level, then black; `black-whip.js` is retired and no device is added.
 Slot 18 is built as `s18-v3`: the equation, the dust loaf and the orb from `equation-flow.js`,
 then the island returns from `one-world.js` under the burst; `finale-cloud.js` is retired. The
-build is committed on `stage/5` (`1557993`) and landed on the trunk as `3e6e965`; the three clips
+build commit `1557993` (kept on `archive/stage5-1557993`) landed on the trunk as `3e6e965`; the three clips
 stay on the shelf (`L96`–`L98`). P6 stays open on the named polish, not on the land: a full pixel
 ledger for s17/s18, the s18 HUD overlap at 81.099 s, and the s16 halo's bounding-box outline.
 It compresses T8–T9; its s16-v2 replaces the v1 under P5's task, not as a new task.

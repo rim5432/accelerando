@@ -22,7 +22,7 @@
 > last act (“初版来说差不多了，你先收尾一波，更新文档”): the sixth period, [`policy.md`](policy.md) ·
 > P6 ([`choices.md`](choices.md) · C74), replaces s16's v1 with `s16-v2` and builds `s17-v4` and
 > `s18-v3`; the island now carries white, black and the final return, and the records are this
-> pass. The code is committed on `stage/5` (`1557993`) and landed (`3e6e965`, `L98`); the three
+> pass. The code commit `1557993` (kept on `archive/stage5-1557993`) landed (`3e6e965`, `L98`); the three
 > clips stay on the shelf, and the named polish stays open.
 
 > **The one question.** Does each node stand?

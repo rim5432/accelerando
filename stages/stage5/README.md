@@ -13,7 +13,7 @@ devices (`self-build.js`, `world-seed.js`, `one-world.js` with the island module
 swings over slot 15's island and rests top-down at f1996 (`s16-v2`), s17 opens on that rest and
 drops through the island to black with no `black-whip.js`, and s18 writes the equation into a
 dust loaf, bursts its orb and lets `one-world.js`'s island return in place of
-`finale-cloud.js`. The build is committed on `stage/5` (`1557993`) and landed on the trunk as
+`finale-cloud.js`. The build commit is `1557993` (kept on `archive/stage5-1557993`) and landed on the trunk as
 `3e6e965`; the three clips — `work/stage5/s16/s16-v2.mp4`,
 `work/stage5/s17/s17-v4.mp4`, `work/stage5/s18/s18-v3.mp4` — stay on the shelf, Git-ignored.
 P6 stays open on its named polish — the s16 halo outline, the s17/s18 pixel ledgers, s18's HUD
@@ -28,7 +28,7 @@ delivered and accepted (`L78`); P6 remains open on those items.
 |---|---|---|
 | probes | `probes/` | complete and committed; the design record for the eight devices |
 | slice | `snapshots/slice-s12/` | one 144-frame vertical slice for s12; evidence, not the accepted shot (`C47`) |
-| worktree | `films/wt1/` (branch `stage/5`) | the rebuilt middle run and the P6 proof act — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the P6 build committed `1557993` and landed (`C74`; `3e6e965`, `L98`) |
+| worktree | `films/wt1/` (branch `stage/5`, now synced to the trunk) | the rebuilt middle run and the P6 proof act — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the P6 build committed `1557993` (kept on `archive/stage5-1557993`) and landed (`C74`; `3e6e965`, `L98`); branch and worktree synced, ahead 0 / dirty 0 (`L99`) |
 | stage dossier | [`reference/nodes/stage5/`](../../reference/nodes/stage5/README.md) | act index, eight node folders and the copy/sequence records — set, camera, evidence, numbers; moved from `design/` 2026-12-02 |
 
 No slot is frozen as a baseline; the log's audit rows are the acceptance record, not a freeze.
