@@ -159,10 +159,29 @@
           }
         }
 
+        // A note is a line at the subtitle's row (stage2/C79). Where the device already holds a place
+        // in the picture, its note is set as an inscription to that object instead of as a line under
+        // the copy: the field moves to the corner, smaller, tracked out, and its lines run right-
+        // aligned against it (stage4/C87).
+        function applyNotePlace(place) {
+          const field = fields.note;
+          for (const prop of ["top", "height", "textAlign", "paddingRight", "fontSize", "lineHeight", "letterSpacing"])
+            field.style[prop] = "";
+          if (!place) return;
+          field.style.top = `${place.top}px`;
+          field.style.height = `${place.lead * 2}px`;
+          field.style.textAlign = "right";
+          field.style.paddingRight = `${place.right}px`;
+          field.style.fontSize = `${place.size}px`;
+          field.style.lineHeight = `${place.lead}px`;
+          field.style.letterSpacing = `${place.track}em`;
+        }
+
         const drawHud = makeHud(fields);
         mountLayer("layer-hud", (t) => {
           const hud = hudAt(t);
           drawHud(hud);
+          applyNotePlace(hud.notePlace);
           applyCard(nodeAtFrame(frameOf(t))?.id);
           root.style.opacity = hud.opacity;
           // The white gate covers the HUD: paper on paper is 1.12:1 (frame.md). The HUD sits above

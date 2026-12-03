@@ -21,4 +21,17 @@ export const NOTES = {
   // s09: the dot flares a second time on its way down the tunnel; the words name what the racks are
   // made of - GPUs - in the note's own ember, and are gone before the hold ends (stage4/A69).
   s09: { text: "More GPUs!", from: 910, to: 946, in: 2, out: 4 },
+  // s10: the medal sits in the corner and the film names it - not a line the device speaks but an
+  // inscription on the object, so it is set as two lines right against the coin, arrives under the
+  // coin's own fade and leaves before it does (stage4/C87).
+  s10: {
+    lines: ["THE NOBEL PRIZE", "IN CHEMISTRY"],
+    place: { top: 1580, right: 247, size: 30, lead: 40, track: 0.17 },
+    from: 1002,
+    to: 1114,
+    in: 42,
+    out: 20,
+    ease: true,
+    flare: false,
+  },
 };

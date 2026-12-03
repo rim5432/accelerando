@@ -31,3 +31,25 @@ python tools/picture.py assets/img/alexnet-cat.jpg film/devices/alexnet-picture.
 
 The echoes above the picture — the copies of the print the device raises through — are the same
 grid pooled to fewer cells, in `film/devices/alexnet.js`.
+
+## The chemistry medal's face
+
+`nobel-medal.jpg` is the medal's face for slot 10, and it is the one picture here that is not a
+licensed photograph: it is the reference the person supplied with the ask ("建模一个诺贝尔化学奖的
+奖牌"), 2048 px square, kept at 1024 px and quality 90 (349 KB).
+
+- Handed over in conversation on 2026-12-03; an image the person generated and owns, not a frame of
+  the reference film and not a library photograph.
+- The coin's disc measured 962 px of radius at (1024, 1020) in the 2048-px original; at 1024 px the
+  crop is `(512 ± 480, 510 ± 480)`.
+
+## How the film reads it
+
+The film does not load the JPEG either. `tools/nobel_face.py` crops the disc, resizes it to 256 px,
+quantises it to an eleven-step gold ramp taken off the medal itself, dithers it on a 4 x 4 Bayer and
+writes three bytes an ink into `film/devices/nobel-medal-face.js`; the layer reads those bytes with
+`atob` and `putImageData`, so the face is on the first frame with no loader and no wait.
+
+```
+python tools/nobel_face.py assets/img/nobel-medal.jpg film/devices/nobel-medal-face.js
+```

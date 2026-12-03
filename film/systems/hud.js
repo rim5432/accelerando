@@ -127,13 +127,28 @@ export function hudAt(t) {
     note: (() => {
       const note = NOTES[node.id];
       if (!note) return [];
-      const inAt = clamp((at - note.from + 1) / (note.in ?? 4));
-      const outAt = clamp((note.to - at) / (note.out ?? 4));
+      // A note that holds a long ramp is eased, so an inscription fades up the way light does and
+      // not as a straight line through a switch (stage4/C87); the short notes keep their frames.
+      const ramp = (p) => (note.ease ? smooth(p) : p);
+      const inAt = ramp(clamp((at - note.from + 1) / (note.in ?? 4)));
+      const outAt = ramp(clamp((note.to - at) / (note.out ?? 4)));
       const opacity = inAt * outAt;
       if (!(opacity > 0)) return [];
-      const ring = noteRing(note, node, at);
-      return [{ key: "note", text: note.text, opacity, glow: ring.glow, parts: note.parts }];
+      const ring = note.flare === false ? { glow: 0 } : noteRing(note, node, at);
+      // A note is one line at the subtitle's row; a note with lines is set as a stack, each line
+      // carrying its offset in the field the place moves (stage4/C87).
+      const lines = note.lines ? note.lines.map((text) => ({ text })) : [{ text: note.text, parts: note.parts }];
+      return lines.map((line, i) => ({
+        key: `${i}:${line.text}`,
+        text: line.text,
+        opacity,
+        glow: ring.glow,
+        parts: line.parts,
+        padTop: note.place ? i * note.place.lead : undefined,
+        padRight: note.place?.right,
+      }));
     })(),
+    notePlace: NOTES[node.id]?.place ?? null,
     opacity: at === frame ? 1 : 1 - (frame - HUD_EXIT.f0 + 1) / (HUD_EXIT.f1 - HUD_EXIT.f0),
     gate: gateAtFrame(frame)?.kind ?? null,
   };
@@ -157,6 +172,14 @@ const kind = ({ shown, from }) =>
 // alone; a year held is read like any other.
 function build(line) {
   const el = span("line");
+  if (line.padTop !== undefined) {
+    // The stack of an inscription: the field owns the place, the line owns its step in it (C87).
+    el.style.inset = "auto";
+    el.style.left = "0";
+    el.style.right = "0";
+    el.style.top = `${line.padTop}px`;
+    el.style.right = `${line.padRight}px`;
+  }
   if (kind(line) === "reels") el.setAttribute("data-layout-ignore", "");
   if (kind(line) === "glyphs") for (const glyph of line.text) el.append(span("glyph", glyph));
   else if (kind(line) === "reels")
