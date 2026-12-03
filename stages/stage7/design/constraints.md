@@ -34,7 +34,7 @@ The rows the stages before handed on are cited as `stage0/K1`; the rest are this
 | K2 | Every change of scene keeps its five steps | A strip to each change: each step at its time |
 | K3 | Each arrival is on a pulse the design allows, and each title decodes on the offbeat before it | A clock table under `runtime/`, one row to a picture event against its pulse: each within half a frame |
 | K4 | At every seam the picture arrives with a velocity and leaves with it, unless the design puts a hold there | The motion of our frames, measured as `camera.csv` measures the reference's: no seam where it falls to nothing between two scenes |
-| K5 | The whole film is watched at speed, with the sound off, before the list is closed | The log names the viewing |
+| K5 | The stage does not hunt by viewing: its list is the open records' own, and the only viewing is the person's, on the whole film delivered at quality | The log names the delivered render and the person's viewing; each list row cites the record that named it |
 
 ## Hands on
 
