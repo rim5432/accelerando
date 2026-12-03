@@ -20,11 +20,11 @@ side of the seam (`K4`), so its row never leaves `designed`.
 
 | ID | The content | Owner | Status | Check | Source dossier |
 |---|---|---|---|---|---|
-| CT01 | No copy; the year reads `2026` at 1.4 s (frame 42), low and large; no title, no subtitle | `STORYBOARD.md` · Frame 0 · World | `placed` — the probe carries the year; the mount waits on the island (`C41`) | `node tools/clock/check_copy.mjs` | none — a scene of the world, no claim (`stage1/K12` clear) |
+| CT01 | No copy; the year reads `2026` at 1.4 s (frame 42), low and large; no title, no subtitle | `STORYBOARD.md` · Frame 0 · World | `placed` — the probe carries the year; the mount is payable now that the island has landed (`C43`) | `node tools/clock/check_copy.mjs` | none — a scene of the world, no claim (`stage1/K12` clear) |
 | CT02 | No copy; the year rolls 2026 → 1950; the reversed Perceptron grid slab early in the rewind is the only later device in the shot | `STORYBOARD.md` · Frame 1 · Rewind | `placed` — the probe's roll reads 2026 → 1950 (`L9`–`L10`) | `node tools/clock/check_copy.mjs` | none — a transition, no claim |
 | CT20 | Two typed lines, no date: "Built with HyperFrames and AI coding assistance." / "Every claim checked against its source." | `STORYBOARD.md` · Frame 19 · The credit | `placed` — mounted in the worktree, a glyph a frame, line 1 f2436–2483 and line 2 f2484–2523 (`L17`, `L19`); unlanded | `node tools/clock/check_copy.mjs`; `K8` — the strings appear in no file under `reference/` | none — our own line (`C5`, `C33`), true of this build |
 | CT21 | No date; the HUD exits early in the slot; the axis carries our dates only — 1950 · 1970 · 1990 · 2010 · 2026 | `STORYBOARD.md` · Frame 20 · The reveal | `placed` — mounted, the dates along the bottom at 77.3 % H (`L19`); unlanded | `node tools/clock/check_copy.mjs`; `K4` — no ink on the seam's frames | none — the film's own structure (`stage1/design/choices.md` · C27) |
-| CT22 | No date; no copy — the island again | `STORYBOARD.md` · Frame 21 · The loop | `designed` — no ink at the seam by `K4`; nothing to place until the mount (`C41`) | `node tools/clock/check_copy.mjs` | none — the film's own structure (`stage1/design/choices.md` · C28) |
+| CT22 | No date; no copy — the island again | `STORYBOARD.md` · Frame 21 · The loop | `designed` — no ink at the seam by `K4`; nothing to place until the mount (`C43`) | `node tools/clock/check_copy.mjs` | none — the film's own structure (`stage1/design/choices.md` · C28) |
 
 ## The assets at build depth
 
@@ -40,12 +40,13 @@ The register's flow is
 this page does not restate it. Here a row moves only as this stage's build places the copy: the
 credit's two lines and the reveal's dates are `placed` in the worktree's mount and stand `placed`
 until the land, when the device performs and the row may turn `built`; the opening's year and the
-rewind's roll are `placed` on the probes and wait with their mounts (`C41`).
+rewind's roll are `placed` on the probes and payable with their mounts now that the island has
+landed (`C43`).
 
 ## Sources
 
 - [`../../../STORYBOARD.md`](../../../STORYBOARD.md) — every block's claim, window and source line.
-- [`choices.md`](choices.md) · C5, C33 — the credit's lines and the mount batch; `C41` the waiting slots.
+- [`choices.md`](choices.md) · C5, C33 — the credit's lines and the mount batch; `C43` the re-based waiting slots.
 - [`constraints.md`](constraints.md) · K4, K8 — the HUD at the seam, and the credit's strings.
 - [`../../../assets/fonts/README.md`](../../../assets/fonts/README.md), [`../../../assets/audio/README.md`](../../../assets/audio/README.md) — the assets' provenance.
 - [`../../roadmap.md`](../../roadmap.md) · *Who owns what* — the register's ownership.

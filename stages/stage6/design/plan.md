@@ -11,8 +11,8 @@
 > writes `film/` in this stage's worktree `films/wt1` (branch `stage/6`) for f0–112 and
 > f2432–2739, the shared modules only where the frame needs them, the table only through the
 > clock generator, and no terrain (`stage5/K10`) (`C33`). Slots 19–20 first — the void slots,
-> they stand on nothing unbuilt; slots 0, 1 and 21 wait for the island (`C41`), and slot 21's
-> path holds the reveal's rest pose meanwhile. Each thing left undone is a row of
+> they stand on nothing unbuilt; slots 0, 1 and 21 wait for the island (`C41`) — payable since it
+> landed (`C43`) — and slot 21's path holds the reveal's rest pose meanwhile. Each thing left undone is a row of
 > [`choices.md`](choices.md) naming the stage that pays it.
 
 > **The one question.** Are the beginning and the end one object?
@@ -102,7 +102,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 0 names; its world pose reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 0 · *The path curve*.
 
-**Status.** Done — L1–L8 and L16: the probe renders the whole slot, `T1.5` reads its three phases, and the disc stand measures 51.9 % against the design's 52.7 %. Its mount waits on Stage 5's island land — [`choices.md`](choices.md) · C41.
+**Status.** Done — L1–L8 and L16: the probe renders the whole slot, `T1.5` reads its three phases, and the disc stand measures 51.9 % against the design's 52.7 %. Its mount is payable now that Stage 5's island has landed — [`choices.md`](choices.md) · C43.
 
 ### T2 · The rewind
 
@@ -119,7 +119,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 1; the move starts before the node's window; the path
   reads [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 1 · *The path curve*.
 
-**Status.** Done — L9–L10: the tail carries in lit (masked luma 66.2 against 66.4 on slot 0's f63), the year rolls 2026 → 1950, one slab passes and one burst opens; what is stand-in is `C32`'s. Its mount waits on Stage 5's island land — [`choices.md`](choices.md) · C41.
+**Status.** Done — L9–L10: the tail carries in lit (masked luma 66.2 against 66.4 on slot 0's f63), the year rolls 2026 → 1950, one slab passes and one burst opens; what is stand-in is `C32`'s. Its mount is payable now that Stage 5's island has landed — [`choices.md`](choices.md) · C43.
 
 ### T3 · The credit
 
@@ -183,7 +183,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 21; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 21 · *The path curve*.
 
-**Status.** Done — L12–L14: the loop lands on slot 0's pose to the digit in position and in speed, its tail pairs sit inside the opening's own band, and the joint is one strip. Its mount waits on Stage 5's island land — [`choices.md`](choices.md) · C41; slot 21's path holds the reveal's rest pose meanwhile.
+**Status.** Done — L12–L14: the loop lands on slot 0's pose to the digit in position and in speed, its tail pairs sit inside the opening's own band, and the joint is one strip. Its mount is payable now that Stage 5's island has landed — [`choices.md`](choices.md) · C43; slot 21's path holds the reveal's rest pose meanwhile.
 
 ### T6 · Hand-off
 
