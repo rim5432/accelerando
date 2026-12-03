@@ -42,7 +42,7 @@ it is the film, not the scaffold.
 | E8 | T8 | None in the tree. The P6 s17 build adds no device: `black-whip.js` is retired, slot 15's world carries the fall, and no stand-in, copy or trial of T8's stands in `film/` (`C74`). Named, not scaffolding: the old streak field and blurred terrain pass are gone with the device; the gate's black hold is stage 2's layer, read only. | — | C74 | R97 | none | `test ! -e film/devices/black-whip.js` — holds: the device is gone. |
 | E9 | T9 | None in the tree. The P6 s18 build retired `finale-cloud.js`; `equation-flow.js` carries no `// Stand-in:` line and its equation, loaf, orb and burst are the film's own numbers (`C74`, `L96`). The island's return is `one-world.js`'s, already the film's device. | — | C74 | R97 | none | `grep -c '^// Stand-in:' film/devices/equation-flow.js` = 0 — holds. |
 | E10 | T10 | The comments in the live modules that retold the plan, the rationale or the aesthetic — a stand-in of the record (`stage2/C128`): `film/devices/voxel-world.js`, `search-tree.js`, `paper-figure.js`, `self-build.js`, `world-seed.js`, `black-whip.js`, `equation-flow.js`. The retired `groot-body.js`, `site-dust.js` and `prompt-typing.js` are out of the set (`C53`, `C59`). Cut in the change `C42`, log row `L62`; the local why — a unit, an order, a pitfall — stays in the code, and each set, material, motion and expression now cites its `stage5/A<n>` clause (`C41`). | `T10.1` — the comment pass that cut them (`C42`, `L62`). | C42, C53, C59 | R65, R76, R82 | retired | `grep -cE 'space\.md|camera\.md|aesthetic\.md|choices\.md|rationale\.md|plan\.md'` over the live files = 0. |
-| E11 | T11 | The batch builds no scaffolding; what stands is the batch's own landing — the devices' figures decided into the committed stack: the stand-in numbers, the copy and dates, the beam, the gates' proof, the effects, the seams (`C24`). Its audit half ran (`L51`–`L58`); the mount into `film/` has not started for s16–s18 (`C21`), and the middle run is landed (`L88`, `L90`). | `stage5/T11` | C24, C43 | R66 | standing — stage 5 pays | `grep -l '^// Stand-in:' film/devices/*.js` names five files today: two live (`paper-figure.js`, `voxel-world.js`) and three retired modules (`groot-body.js`, `site-dust.js`, `prompt-typing.js`). |
+| E11 | T11 | The batch builds no scaffolding; what stands is the batch's own landing — the devices' figures decided into the committed stack: the stand-in numbers, the copy and dates, the beam, the gates' proof, the effects, the seams (`C24`). Its audit half ran (`L51`–`L58`), and the mount into `film/` stands for all eight slots — the middle run landed at `L88`/`L90`, the last act at `L98`. What the batch has left is the exits named above. | `stage5/T11` | C24, C43 | R66 | standing — stage 5 pays | `grep -l '^// Stand-in:' film/devices/*.js` names five files today: two live (`paper-figure.js`, `voxel-world.js`) and three retired modules (`groot-body.js`, `site-dust.js`, `prompt-typing.js`). |
 
 **The copy, read as a class (`C126`).** The copy is any second copy of the film's files — a
 tree or a loose module, wherever it stands; it is not the folder it happens to sit in. The class
@@ -58,11 +58,10 @@ standing carry one payer: the mount batch, `stage5/T11` (`C24`); the film-owned 
 against the rig (`C23`), the stand-in numbers, the copy and dates, the beam, the gates'
 full-frame proof, the effects and the seams wait for it. P6 retired `black-whip.js`,
 `finale-cloud.js` and their two exhausted rows; s16's v2, s17's no-device build and s18's
-island return close E7–E9 as `none`. The mount half has begun for slots 13–15: the three devices
-(`self-build.js`, `world-seed.js`, `one-world.js` with the island modules) are mounted in the
-trunk's `film/`, landed (`L88`, `L90`), and the middle run's own exits are E4's wording and E5's
-caret, named there. The batch still owes two halves: the mount of the other slots into `film/` —
-the devices ported into the committed stack, the stand-ins replaced, the exits paid — and the
+island return close E7–E9 as `none`. The mount half stands for slots 11–18: the devices are in the
+trunk's `film/`, the middle run landed (`L88`, `L90`) and the last act at `L98`; what the batch
+still pays is its exits — the stand-ins replaced, E4's wording, E5's caret, the copy and dates,
+the beam, the gates' proof, the effects and the seams. It also owes the
 bench this sheet's exits remove: `mount/` and `reconcile/` left at `C45`; the slice and the lock
 live on the bench shelf now — `snapshots/slice-s12/` and `work/stage5/.lane` (`C47`). Nothing else
 this stage built as scaffolding stands: the narration comments left at T10's pass (`C128`,

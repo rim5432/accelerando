@@ -479,11 +479,10 @@ the s18 pixel ledger is not written; the HUD overlap is a real fix. The code is 
   write the film's modules (`C21`); the half stays owed with the exits.
 
 **Status.** In part — the audit and the act's two segments ran (`L51`–`L58`); the mount into
-`film/` has not started (`C21`), and the eight standing exits in [`scaffold.md`](scaffold.md) name
-this line for it. The plan carries it so the exits have a line to name, and `stage_check` rule `X`
-reads it as the payer. The mount half has begun for slots 13–15: the three devices —
-`self-build.js`, `world-seed.js` and `one-world.js` with the island modules — are mounted in the
-trunk's `film/` and stand landed (`C72`, `L88`, `L90`).
+`film/` stands for slots 11–18, the devices landed across the middle run and the last act
+(`C72`, `L88`, `L90`, `L98`), and the six standing exits in [`scaffold.md`](scaffold.md) name this
+line for what is still owed. The plan carries it so the exits have a line to name, and
+`stage_check` rule `X` reads it as the payer.
 
 ## Staging and camera
 

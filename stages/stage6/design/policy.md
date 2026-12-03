@@ -34,9 +34,10 @@ poses (`C34`), the head's leave off the top (`C37`); the first render came 3.3°
 design and the generator was corrected, the three lines and the table regrown (`L18`). The clips
 stand on the shelf — `work/stage6/s19-20/s19-20-v2.mp4` (256 f) and `seam-18-19-v1.mp4` (60 f), with
 their side-by-sides (`L19`–`L20`). The work is committed in the worktree at `600bcf1` and unlanded;
-its two generated tables are held back for the land (`L21`). What the batch
-still owes: the land; slots 0, 1 and 21, which wait on stage 5's island (`C41`); and the s18 → s19
-seam, stage 18's to clear (`C42`). It compresses T3–T4.
+its two generated tables are held back for the land (`L21`), and the land meets the trunk's stage-5
+land in four files (`L22`). What the batch
+still owes: the land; slots 0, 1 and 21, the island having landed (`C43`); and the s18 → s19
+seam, whose numbers the P6 rebuild moved (`C44`). It compresses T3–T4.
 
 ## The line
 
@@ -51,17 +52,18 @@ set it.
 | Scope | Status | Plan | In | Out | Pointer | Reason |
 |---|---|---|---|---|---|---|
 | The five probes | **sealed** · P1 | T1–T2, T5–T6 | The five windows as draft probes on stand-in content — the disc stand, the rewind's tail, the reveal's rest, the loop's joint — with the copy guard, the joint strip, and the hand-off rows drafted with them | A second probe before a batch; the film's layers, copy, beam, effects, sound events and mounts — debts with named payers (`C27`) | [`constraints.md`](constraints.md) · K1–K21; [`../runtime/log.md`](../runtime/log.md) · L1–L16 | C22 |
-| The mount batch | **open** · P2 | T3–T4 | Slots 19–20 mounted in the worktree — the typed credit, the curve and its axis, the camera's keys across the seam, the exit split — with the clips, the stills rounds and the roll's sign fixed | The land (`C33`); slots 0, 1 and 21 (`C41`); the s18 → s19 seam (`C42`); the acceptance read | [`choices.md`](choices.md) · C33–C37; [`../runtime/log.md`](../runtime/log.md) · L17–L20 | C33 |
+| The mount batch | **open** · P2 | T3–T4 | Slots 19–20 mounted in the worktree — the typed credit, the curve and its axis, the camera's keys across the seam, the exit split — with the clips, the stills rounds and the roll's sign fixed | The land (`C33`); slots 0, 1 and 21 (`C43`); the s18 → s19 seam (`C42`, `C44`), a re-take first; the acceptance read | [`choices.md`](choices.md) · C33–C37; [`../runtime/log.md`](../runtime/log.md) · L17–L20 | C33 |
 | The act's read | **open** · P2 | — | The five windows watched at speed against the temp track, and the person's read of them | The read treated as passed while a debt stands | [`plan.md`](plan.md) · *Done means*; [`../runtime/log.md`](../runtime/log.md) | C33 |
 
 ## Standing
 
 Judged today, 2026-12-03: two periods — the probes sealed at P1, the mount batch open at P2 —
 and six tasks: T1, T2 and T5 probed, T3 and T4 mounted in the worktree and unlanded, T6 drafted.
-Five windows stand; none is mounted on the trunk, and the trunk's s18 → s19 seam is broken
-independently of this mount (`C42`). Nothing the probes hold ships. The direction is the person's:
-the land once they read `s19-20-v2`, the three waiting slots once stage 5's island lands, the seam
-paid by its owner, then the act watched at speed.
+Five windows stand; none is mounted on the trunk. The trunk's s18 → s19 seam is broken
+independently of this mount, and its 2026-12-02 numbers were read on the pre-P6 slot 18
+(`C42`, `C44`). Nothing the probes hold ships. The direction is the person's: the land once they
+read `s19-20-v2`, the three waiting slots now that the island has landed (`C43`), a re-take of the
+seam before its answers are put (`C44`), then the act watched at speed.
 
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.

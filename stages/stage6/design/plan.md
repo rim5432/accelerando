@@ -4,8 +4,9 @@
 > 调优stage6设计的片段", given in the conversation, and carried forward on the instruction of
 > 2026-12-02, "现在stage5目前做到这里，你把stage6着手做起来如何？", which lifts `C21`'s probe-only
 > split for the frame's mount batch ([`choices.md`](choices.md) · `C33`). Stage 6 is open here, and it is the
-> only stage this pass opens; stages 0–5 stay open, stage 2's C79/C80 are in flight in the
-> worktree, and stage 5's v38 island is unlanded in `stages/stage5/films/wt1`. The 2026-11-27
+> only stage this pass opens; stages 0–5 stay open, stage 2's C79/C80 closed at `L28`, and
+> stage 5's v38 island was unlanded when this pass opened. It landed at `3e6e965` (`stage5/L98`),
+> so the three slots that waited on it wait no longer ([`choices.md`](choices.md) · C43). The 2026-11-27
 > pass probed the five slots on stand-in content and mounted nothing in `film/`; the mount batch
 > writes `film/` in this stage's worktree `films/wt1` (branch `stage/6`) for f0–112 and
 > f2432–2739, the shared modules only where the frame needs them, the table only through the
@@ -137,7 +138,7 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 19; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 19 · *The path curve*.
 
-**Status.** Mounted in the worktree — unlanded ([`choices.md`](choices.md) · C33): the two lines type from the clear a glyph a frame, line 1 f2436–2483 and line 2 f2484–2523; the head parks at (227, 998) = 21.0 % W / 52.0 % H, held f2446–2452, against the reference's 21.0 % / 52.0 %; the slide holds the frame's centre (540, 960) from f2470 to the seam; the exit splits, the lines over its first half and the year over all of it (C36, L17).
+**Status.** Mounted in the worktree — unlanded ([`choices.md`](choices.md) · C33): the two lines type from the clear a glyph a frame, line 1 f2436–2483 and line 2 f2484–2523; the head parks at (227, 998) = 21.0 % W / 52.0 % H, held f2446–2452, against the reference's 21.0 % / 52.0 %; the slide holds the frame's centre (540, 960) from f2470 to the seam; the exit splits, the lines over its first half and the year over all of it (C36, L17). The land is owed its merge: `git merge-tree HEAD stage/6` reads four conflicts with the trunk's stage-5 land (`3e6e965`) — `film/layers/beam.html`, `film/layers/world.html`, `film/systems/curve.js`, `film/systems/void.js` (`L22`).
 
 ### T4 · The reveal
 
