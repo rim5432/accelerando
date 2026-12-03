@@ -415,17 +415,17 @@ const CONTRACT_KEYS = ["object", "park", "play", "sharp", "flat"];
 
 const DEVICES = [
   {
-    name: "groot-body",
-    module: "film/devices/groot-body.js",
-    maker: (mod) => mod.makeGrootBody,
+    name: "self-build",
+    module: "film/devices/self-build.js",
+    maker: (mod) => mod.makeSelfBuild,
     options: {},
     seed: 13013,
   },
   {
-    name: "site-dust",
-    module: "film/devices/site-dust.js",
-    maker: (mod) => mod.makeSiteDust,
-    options: { count: 4096, width: 1080, height: 1920 },
+    name: "giant-orb",
+    module: "film/devices/self-build.js",
+    maker: (mod) => mod.makeGiantOrb,
+    options: {},
     seed: 1774,
   },
   {
