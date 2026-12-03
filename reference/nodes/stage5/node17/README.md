@@ -6,11 +6,11 @@
 | Anchor | |
 |---|---|
 | Reference | idx 17 · f1908–1944 · 63.6–64.8 s |
-| Ours | s17 · f2048–2208 · 68.267–73.600 s |
-| Mark | designed |
+| Ours | s17 · f2048–2208 · 68.267–73.600 s; clip `s17-v4` 191 f including the lead-in |
+| Mark | built · unlanded |
 | HUD | no copy; the year runs 2026.06 → 2026.09 |
-| Set | Void — no set; the fall to black |
-| Move | whip with roll, then hold on black |
+| Set | Void — the island hangs out of the white, the ground streams past, then black |
+| Move | the drop over the island's centre, a turn to level, a stand under the gate |
 
 ## Files
 

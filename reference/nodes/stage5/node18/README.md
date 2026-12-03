@@ -6,11 +6,11 @@
 | Anchor | |
 |---|---|
 | Reference | idx 18 · f1944–2370 · 64.8–79.0 s |
-| Ours | s18 · f2208–2432 · 73.600–81.067 s |
-| Mark | designed |
+| Ours | s18 · f2208–2432 · 73.600–81.067 s; clip `s18-v3` 224 f |
+| Mark | built · unlanded |
 | HUD | 2026.09.01 → 09.08 · Navier–Stokes · "10,000 agents, 88 hours; unconfirmed, disputed." |
-| Set | Four states — equation, cloud, orb, terrain |
-| Move | hold, sideways track, locked centre, pull-back down the beam |
+| Set | Four states — equation, dust loaf, orb, the island returning |
+| Move | stand, sway, locked centre, pull-back to the island |
 
 ## Files
 

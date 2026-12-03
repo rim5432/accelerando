@@ -5,17 +5,20 @@ where the open items are. The mount batch's audit ran (`L51`–`L58`); its bench
 reports, rehearsal mirrors and the reconciles — left with the period (`C45`), and the numbers it
 produced stay in the log.
 
-**Now (2026-12-03).** The middle run — slots 13–15 — is rebuilt and sealed at P4
-([`design/policy.md`](design/policy.md) · P4, `C72`): the three devices (`self-build.js`,
-`world-seed.js`, `one-world.js` with the island modules) stand in `film/devices/` and are mounted
-in the trunk's `film/`; the stage branch committed them (`bfcbcce`) and the land carries them
-(`L90`). Slot 16's white gate is built in the stage worktree at P5 (`C73`, `L91`–`L93`): the
-pull-back's tail comes to rest, slot 15's island washes it to the gate's `paper`, and the clip
-`work/stage5/s16/s16-v1.mp4` stands uncommitted, unlanded, awaiting the owner's read. The node
-analyses and the stage's own records stand in
-[`reference/nodes/stage5/README.md`](../../reference/nodes/stage5/README.md); `design/space.md`,
-`design/camera.md` and `design/evidence.md` are redirects. Slot 12 is delivered and accepted (`L78`);
-s17 → s18 next; the stage's range is open with the owner.
+**Now (2026-12-03).** The whole proof act stands as a first cut. The middle run — slots 13–15 —
+is rebuilt and sealed at P4 ([`design/policy.md`](design/policy.md) · P4, `C72`): the three
+devices (`self-build.js`, `world-seed.js`, `one-world.js` with the island modules) stand in
+`film/devices/` and are mounted in the trunk's `film/`; the stage branch committed them
+(`bfcbcce`) and the land carries them (`L90`). P5's `s16-v1` is superseded at P6 (`C74`): s16 now
+swings over slot 15's island and rests top-down at f1996 (`s16-v2`), s17 opens on that rest and
+drops through the island to black with no `black-whip.js`, and s18 writes the equation into a
+dust loaf, bursts its orb and lets `one-world.js`'s island return in place of
+`finale-cloud.js`. The three clips — `work/stage5/s16/s16-v2.mp4`,
+`work/stage5/s17/s17-v4.mp4`, `work/stage5/s18/s18-v3.mp4` — stand uncommitted and unlanded;
+P6 is open, and land waits on the owner's word. The node analyses and the stage's own records
+stand in [`reference/nodes/stage5/README.md`](../../reference/nodes/stage5/README.md);
+`design/space.md`, `design/camera.md` and `design/evidence.md` are redirects. Slot 12 is
+delivered and accepted (`L78`); P6 remains open with the owner.
 
 ## Layers
 
@@ -23,27 +26,30 @@ s17 → s18 next; the stage's range is open with the owner.
 |---|---|---|
 | probes | `probes/` | complete and committed; the design record for the eight devices |
 | slice | `snapshots/slice-s12/` | one 144-frame vertical slice for s12; evidence, not the accepted shot (`C47`) |
-| worktree | `films/wt1/` (branch `stage/5`) | the rebuilt middle run and slot 16's gate build — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the gate build uncommitted (`C73`) |
+| worktree | `films/wt1/` (branch `stage/5`) | the rebuilt middle run and the P6 proof act — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the P6 build uncommitted (`C74`) |
 | stage dossier | [`reference/nodes/stage5/`](../../reference/nodes/stage5/README.md) | act index, eight node folders and the copy/sequence records — set, camera, evidence, numbers; moved from `design/` 2026-12-02 |
 
 No slot is frozen as a baseline; the log's audit rows are the acceptance record, not a freeze.
 
 ## What exists now
 
-- The eight devices are in the film stack, each with a `camera.path` row and a device row in
-  `film/layers/world.html` (commits `fe0496c`, `9e940ab`, `abe2e50`); the worktree's `film/`
-  carries the rebuilt middle run — `world.html` mounts `makeSelfBuild`, `makeWorldSeed` and
-  `makeOneWorld` for s13–s15 — landed on the trunk (`L88`, `L90`).
+- The devices that stand are in the film stack, each with a `camera.path` row and a device row in
+  `film/layers/world.html` (commits `fe0496c`, `9e940ab`, `abe2e50`); P6 retires
+  `black-whip.js` and `finale-cloud.js`, so the proof act adds no device it did not already
+  carry. The worktree's `film/` carries the rebuilt middle run — `world.html` mounts
+  `makeSelfBuild`, `makeWorldSeed` and `makeOneWorld` for s13–s15 — landed on the trunk
+  (`L88`, `L90`).
 - Two continuous drafts tile the whole block with no seam at f1728 — 608 f / 20.266667 s /
   27,044,580 B (segA, s11–s14) and 704 f / 23.466667 s / 25,237,917 B (segB, s15–s18); both
   readings stand in the log (`L57`–`L58`).
 - The rebuilt middle run's clips stand on the shelf: `work/stage5/s13-15-mine/` — `s13-15-clip.mp4`
   (480 f / 16.0000 s), `s14-15-clip.mp4` (320 f / 10.6667 s) and their side-by-side, hashes in
-  `L88`; slot 16's built clip is `work/stage5/s16/s16-v1.mp4` (f1854–2047, 194 f including
-  the lead-in, 8,368,708 B, `L93`).
+  `L88`; the P6 proof act's clips are `work/stage5/s16/s16-v2.mp4` (194 f / 6.4667 s),
+  `work/stage5/s17/s17-v4.mp4` (191 f / 6.3667 s), `work/stage5/s18/s18-v3.mp4` (224 f /
+  7.4667 s) and the joined `work/stage5/s18/s17-18-v4.mp4` (395 f / 13.1333 s), `L96`–`L97`.
 - Every slot still carries an open row in the audit: s11 fan, s12 16 stations, s13 exposure, s14
-  band silhouette, s15 detail scale, s16 gate built at P5 with its hold and halo outline open to
-  the owner's read, s17 missing green disc, s18 terrain stand-in.
+  band silhouette, s15 detail scale, s16 halo outline, s17's pixel ledger, s18's HUD overlap at
+  81.099 and its pixel ledger. The 85.05–88.30 s dead stretch belongs to slot 20, not this act.
 
 ## s11 · the only slot in the single-scene loop
 
@@ -87,5 +93,6 @@ opinion.
 ## Order of work
 
 s11 built; s12 delivered and accepted (`L78`); s13 → s14 → s15 built and sealed at P4, landed on the trunk (`L90`);
-s16 built · unlanded at P5 (`C73`), awaiting the owner's read; s17 → s18 next, one at a time. One scene is done only when its
-record reads clean; until then the record keeps saying it is open.
+s16 → s17 → s18 built as P6's first cut (`C74`), uncommitted and unlanded, awaiting the owner's
+land word. One scene is done only when its record reads clean; until then the record keeps saying
+it is open.

@@ -31,13 +31,13 @@ source wherever they disagree.
 | 13 | **Volume** | the self-building lineage: one polyhedron family weaving, emitting, knitting a bowl, pouring, sealing into the next denser self | none — `void` |
 | 14 | **Volume** | the world-seed: the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the bare caret; the island paving in from its corner from f1688 | none — `void` until the island paves in |
 | 15 | **World** | the floating island from seed 1728: block terrain born column by column, water its own pass, the sky quad and the sun's pass; the only made landscape of the history | the island's own ground; the sky quad fills the far band |
-| 16 | **Void** | no set of its own: slot 15's island standing at rest, washed by its own light to the gate's `paper` | none |
-| 17 | **Void** | no set: the receding disc smeared past, then black; the origin at the frame's centre | none |
-| 18 | **Flat station → Volume → Volume (orb) → Volume (terrain field)** | four sets in one node, handed off without a cut: typed equation, particle cloud, orb, rising terrain | none until the terrain rises; no world token |
+| 16 | **Void** | no set of its own: slot 15's island standing, the swing over it to a top-down rest, washed by its own light to the gate's `paper` | none |
+| 17 | **Void** | no set: the island hangs out of the white, the camera drops through its centre, the ground streams past and the frame goes black; the origin at the frame's centre | none |
+| 18 | **Flat station → Volume (dust) → Volume (orb) → World (the island)** | four states in one node, handed off without a cut: typed equation, dust loaf, orb, the island returning whole | none until the island rises; the island's own ground |
 
-The four world tokens (`leaf`, `loam`, `water`, `sky`) appear in slot 15 and nowhere else in
-this act ([`frame.md`](../../../frame.md) · *Palette*). Slot 18's terrain is the instanced field
-in `dust` and `wire` tones; it carries no world token.
+The four world tokens (`leaf`, `loam`, `water`, `sky`) appear in slot 15 and in slot 18's return,
+nowhere else in this act ([`frame.md`](../../../frame.md) · *Palette*). Slot 18's return is
+`one-world.js`'s island, not a second terrain; the instanced field is retired at P6.
 
 ### Depth bands
 
@@ -52,9 +52,9 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
 | 13 | the working column — the self, its bowl and the falling leftovers | star dots behind the wire; the void's fade keeps a scatter (`void.js` · FADE s13) | year, title, subtitle (the card sits high, the reference's own measure); no model label | the device's own exposure smear; the head away |
 | 14 | the seed, its two dots and the wire ring; then the island paving in | star dots behind the wire (`void.js` · FADE s14) | date only (2026.05 → 06); the bare caret mid-right | the beam's line through the island's centre, the head above it |
 | 15 | the island's blocks, its water, its sky quad | the sky quad fills the far band; no stars | year, title, subtitle; the HUD card at 59.0; no in-world prompt | the beam's line through the island's centre; the head above it, shown at the lift |
-| 16 | slot 15's island at rest, washing out under its own light | stars gone with the wash | the HUD hides itself under the white gate | the beam's last light |
-| 17 | empty after the dive | black space; the origin at centre | the date crosses `dip`; no subtitle | the beam's line, the head at centre |
-| 18 | the four states in turn | star dots behind the equation and the cloud | year, title, subtitle | the beam's line through all four |
+| 16 | slot 15's island standing, swinging over to a top-down rest, washing out under its own light | stars gone with the wash | the HUD hides itself under the white gate | the beam's last light |
+| 17 | the island hanging out of white, then empty after the drop | black space; the origin at centre | the date crosses `dip`; no subtitle | the beam's line, the head at centre |
+| 18 | the four states in turn, then the island whole | star dots behind the equation and the loaf | year, title, subtitle | the beam's line through all four |
 
 ### Set rhymes held in this act
 
@@ -82,11 +82,12 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
 ### The act's camera in one paragraph
 
 The act holds far more than it travels: five stations perform while the camera reads them, one
-world is flown through and left from above, and two erasures spend no move at all — the white
-gate stops the camera, the fall is one whip and then a hold. The act's only sideways track is
-slot 18's, across the cloud's two lobes; its only fly-through is slot 15's; its one exceptional
-roll is slot 17's whip (`frame.md` · *Motion look*, *Roll*). Speeds below are the reference's
-measured rows on the 480 × 852 capture (px/s, %/s, °/s); our design bands are the grammar's
+world is flown through and left from above, and two erasures spend motion, not cuts — the white
+gate follows a swing over the island to a top-down rest, and the fall is one drop through the
+island to black. The act's only sideways track is slot 18's, opening the dust loaf; its only
+fly-through is slot 15's; its one exceptional roll is gone — no roll stands in the act after P6
+(`frame.md` · *Motion look*, *Roll*). Speeds below are the reference's measured rows on the
+480 × 852 capture (px/s, %/s, °/s); our design bands are the grammar's
 ([`reference/grammar/camera.md`](../../grammar/camera.md) · *The eight moves, as our bands*).
 
 ### Shot-list conventions
@@ -129,16 +130,16 @@ measured rows on the 480 × 852 capture (px/s, %/s, °/s); our design bands are 
 | 12 → 13 | warp (rain) | the figure, up-left | the shell pair's first shell; head out bottom-right and back up |
 | 13 → 14 | hand-off, no cut | the open bowl over the third ball, the entering tip below | the lineage's swap point `EXIT` — bowl 3 closes into ball 4; the seed's core ignites there |
 | 14 → 15 | descent | the stand leaves the overlook mid-move, the island paving toward the upper right | the same descent onto the same ground — one curve across the seam (`C70`) |
-| 15 → 16 | white gate (built · unlanded, P5 — `C73`) | the island stands whole through the seam — s15's world closes at the gate's `f0`, not black at f1888 — and its own light washes it to the gate (`BLOOM` from f1872, the wash to `paper`) | the held white; the whip head-start |
-| 16 → 17 | whip head-start | the white has not gone | the fall through the void |
-| 17 → 18 | black hold | the disc, already gone | the equation types on black |
+| 15 → 16 | white gate (P6, `C74`) | the island stands whole through the seam — s15's world closes at the gate's `f0`, not black at f1888 — and its own light washes it to the gate (`BLOOM` from f1872, the wash to `paper`) | the held white; the swing over the island to f1996 |
+| 16 → 17 | rest to fall | the island hangs out of the white; the camera drops through its centre | the ground streams past; black from f2193 |
+| 17 → 18 | black hold | the island's last lit frame f2192, already gone | the equation is written on black; the head parks at the right edge |
 | 18 → 19 | climb up the beam | the terrain falls away below | the credit's two lines |
 
 ### What this camera never does
 
-No cut inside a node. No roll outside a named move: slot 17's whip — slots 14–15's generated
-lines carry none, r 0 on every key (`C70`). No push past ×1.42 inside a node. No travel sideways
-except a named glide or track. No move of the HUD.
+No cut inside a node. No roll anywhere in the act: slots 14–15's generated lines carry none, r 0
+on every key (`C70`), and P6's s16 swing and s17 drop carry none (`C74`). No push past ×1.42
+inside a node. No travel sideways except a named glide or track. No move of the HUD.
 No second camera, no lens change, no rack focus outside a node's declared focus move
 (`reference/grammar/camera.md` · *What this camera never does*).
 

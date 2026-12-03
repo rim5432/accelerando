@@ -17,8 +17,12 @@
 > period row. The three devices stand in the trunk's `film/devices/`; the land is `L90`, and the
 > v38 code is committed there. On the owner's word of 2026-12-02 (“stage5远远没做完，继续node16如何？”)
 > slot 16 opened as the fifth period, [`policy.md`](policy.md) · P5 ([`choices.md`](choices.md) ·
-> C73): the white gate is built in the stage worktree — uncommitted — and that land waits on the
-> owner's read of the clip and their word.
+> C73): the white gate was built in the stage worktree — uncommitted — and that land waited on the
+> owner's read of the clip and their word. On 2026-12-03 the owner took the first cut of the
+> last act (“初版来说差不多了，你先收尾一波，更新文档”): the sixth period, [`policy.md`](policy.md) ·
+> P6 ([`choices.md`](choices.md) · C74), replaces s16's v1 with `s16-v2` and builds `s17-v4` and
+> `s18-v3`; the island now carries white, black and the final return, and the records are this
+> pass. The clips stand uncommitted in `work/stage5/`; the land waits on the owner's word.
 
 > **The one question.** Does each node stand?
 
@@ -352,15 +356,13 @@ Rebuilt as the film build at P5 (`C73`); the first period's probe (`probes/s16`,
 evidence.
 
 - **T7.1** Camera. `films/wt1/STORYBOARD.md` · Frame 16, read by `tools/clock/generate.py`: slot
-  15's last key (f1888) is this window's first; a quintic a component for the place and for the
-  aim matches the seam's pose, speed and change of speed and comes to rest at f1924; keys every
-  third frame f1888, 1891, …, 1924, then f1927 and f2048 (15 keys, p/t in table px of the
-  device's frame, r 0, u 0,1,0). **Comes to:** pure translation — the aim travels with the place,
-  1265 table px over 36 f, the view turn seam → stop 0.00°, roll 0, camera → aim 20 world units
-  throughout; no step at the seam — the discrete speeds run 107.7 px/f (f1881–1884), 97.8,
-  94.6 (f1887–1888), then 90.5, 80.5, 68.7, 56.2, 43.9, 32.4, 22.4, 14.2, 7.9, 3.6, 1.2, 0.1
-  (f1921–1924), 0.0; the composition carried from the film's own device (the island 76 × 39 % at
-  the seam, 71 × 36 % at rest).
+  15's last key (f1888) is this window's first; the first cut (`C74`) replaces v1's pure
+  translation with a swing over the island to a top-down rest at f1996 — 39 keys every third
+  frame f1888–1996, then f1999 and f2048, p/t in table px of the device's frame, r 0, u the
+  world's up carried through the pole. **Comes to:** the place runs 17,179 table px over 108 f;
+  the view turns 52.80° (direct start → rest), the aim and place held 3,597.5 table px apart;
+  the discrete speeds run 90.34 px/f at the seam (f1888–1891), slacken to 52.74, rise to the
+  swing's peak 292.52 (f1942–1945), then 1.19 (f1993–1996) and 0.0; no roll.
 - **T7.2** The light. `films/wt1/film/devices/island-view.js` (`uFlood`/`uPaper` on the BLOCK and
   WATER shaders, `setFlood`), `films/wt1/film/devices/one-world.js` (`HOLD`, `GATE`, `WASH`; the
   sky shader's halo), `films/wt1/film/layers/world.html` (`WHITE_GATE`; slot 15's world closes at
@@ -373,62 +375,84 @@ evidence.
 - **T7.3** The gate and the picture. `film/layers/gate.html` (stage 2's, read only); the window
   rendered out of the film, the stills, `K6`, the seek test. **Comes to:** 1080 × 1920, 30 fps,
   every frame of the slot; the white below half on every frame before the gate and 100.0 % exact
-  `paper` on f2039–2047; a frame sought alone equals the same frame sought inside a walk; the HUD
-  covered from the gate's first frame.
+  `paper` on f2039–2047; a frame sought alone equals the same frame sought inside a walk; the
+  HUD covered from the gate's first frame.
 
-**Status.** Built — `C73`, `L91`–`L93`. The camera carries slot 15's pull-back to rest: pure
-translation, 1265 table px over 36 f, no step at the seam (94.6 → 90.5 px/f across f1888), rest
-at f1924, the hold's key identical f1924–f2048; at the seam the island spans x 14.9–91.1 %, y
-32.1–71.1 % of the frame with the head at (16.9 %, 45.9 %), at rest x 18.3–89.7 %, y 32.4–68.8 %
-with the head at (20.6 %, 45.2 %). The light is the island's own: the bloom 0.9 → 1.3, the blocks
-bleach from wash 0.62 to 0.96 (about f2009–2035), the halo (fitted at the rest pose: centre (584,
-973) px, radii 386 × 364 px, 15.30 × 14.43 world units at 25.22 px/unit) spreads from wash 0.4,
-cubed, its width 0.12 → 1.9 island radii; the island keeps its colour until about f2012; the
-flood takes f2004–2038; in the slot only the date shows after the card clears (f1888–1892). The
-clip `work/stage5/s16/s16-v1.mp4` (f1854–2047, 194 frames, 1080 × 1920, 30 fps, 8,368,708 B,
-sha1 `8cef7427be460f61fa02964972668905b0d1cb77`) ends on the gate's last frame; K6 on every
-frame: the white's share peaks **26.1 % at f2038** — below half on every frame before the gate —
-and is **100.0 % exact paper on f2039–2047**; seek: f2012 and f2038 pixel-identical solo vs
-in-walk, the render's frames equal the solo seeks within the encode; the worktree `check` passed
-(Lint 0/0, Runtime 0 errors, Motion 0/0, Contrast 29/29, nothing in slot 16's window — `L93`).
-Window stays f1888–2048, 160 f / 5.3333 s. In the stage worktree, uncommitted; the land waits on
-the owner's read. Known open, the owner's to read: the hold's first ~2.5 s (the camera settling
-f1888–1924, then a still island while the bloom rises slowly); the halo's outline is the island's
-bounding ellipse at the rest pose, not its silhouette. The seam into slot 17 (`A38`, the whip
-begins before the white has gone) is T8's.
+**Status.** Built — P5, rebuilt at P6 (`C74`, `L96`–`L97`). The camera leaves slot 15's last key and swings over the
+island to a top-down rest at f1996: 17,179 table px over 108 f, a 52.80° view turn, peak
+292.52 px/f at f1942–1945, then the hold's key identical f1996–f2048; r 0 on every key, no zoom,
+no dolly. The light is the island's own: the bloom 0.9 → 1.3, the blocks bleach from wash 0.62
+to 0.96 (about f2009–f2035), the halo spreads from wash 0.4, cubed; the flood takes f2004–2038.
+The clip `work/stage5/s16/s16-v2.mp4` (f1854–2047, 194 frames, 1080 × 1920, 30 fps, 12,482,221 B,
+sha1 `A776E396E809D26D92B0F95D3D577D20715CBDF5`) ends on the gate's last frame; K6 on the v2
+render: the white's share peaks **27.97 % at f2038** and is **100.0 % exact paper on f2039–2047**;
+the seek test is the same walk as v1. The worktree is dirty and uncommitted; the land waits on
+the owner's word. Known open: the halo's outline is still the island's bounding box at the rest
+pose, not its silhouette; the v2 screen extents are not re-measured. Window stays f1888–2048,
+160 f / 5.3333 s. The seam into slot 17 is no longer a whip: s17 opens on this rest frame.
 
 ### T8 · Slot 17 · The fall to black
 
-- **T8.1** The fall. `stages/stage5/probes/s17`: the disc turns top-down to side, the terrain
-  smears past, the frame holds black with the head at the origin; the s15 probe's world copied as
-  the set; `film/layers/gate.html` copied as the gate. **Comes to:** motion to the last lit frame,
-  then black (`K7`); the head's glow at the origin answers `stage2/C17`.
-- **T8.2** The whip. The three swings, the roll, the blurred terrain pass and the hold, per
-  [`camera.md`](camera.md) · Slot 17 and its *The path curve* block; the date reads on `dip`.
-  **Comes to:** every frame posed from its time alone; the strip reads the whip and the hold; no
-  cut.
-- **T8.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
-  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the black only inside the gate's
-  window; the full-frame proof waits for the mount (`C24`).
+Rebuilt as the film build at P6 (`C74`); the first period's probe (`probes/s17`, `L24`–`L26`) stays
+evidence, and `black-whip.js` is retired.
 
-**Status.** Probe built, L24–L26. The void holds only its streaks (240, three token classes, three draw calls) and the head at the origin; the camera holds slot 17's zero-travel pose while three swings roll ±124.62° (the booked +87 °/s exception) and the zoom runs 1.000 → 1.215, eight instants on the swings and one on the hold. The gate's twelve frames read 99.94 % dip with the one exception the design asks for: a 38 × 38 px ember core and its halo at the frame centre — 0.056 % of the picture — so the head's glow under the gate answers `stage2/C17`; the frame before the window reads mean 8.97 and is not black, so the black arrives as one hard step and not a fade (`K7`). Seek 0/0 on both the pre-gate and the gate frame; lint 0/0; `check` clean but for one known edge finding. Streak counts, widths and the head's halo are stand-ins owed to the mount.
+- **T8.1** The fall. `films/wt1/STORYBOARD.md` · Frame 17, read by `tools/clock/generate.py`;
+  slot 15's island is the set, carried out of the white at Frame 16's rest. **Comes to:** the
+  island hangs whole from above, its wash sinking back into colour; the camera drops over its
+  centre to 29 u over the plain by f2174, turns level over the peak and off the far rim, the
+  ground streaming down the picture; the island's last lit frame is f2192, black from f2193.
+- **T8.2** The camera. One generated line from Frame 16's last key at f2048: 23,304 table px over
+  160 f, 105.33° cumulative view turn (84.22° direct start → stand), peak 660.84 table px/f on
+  the last swing f2195–2205, which runs under the black gate; the stand is held f2205–2208. No
+  whip, no roll, no streak field; r 0 on every key. **Comes to:** every frame posed from its time
+  alone; the drop and the turn read; no cut before the gate.
+- **T8.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
+  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the black only inside `g02`
+  (f2196–2207); the full-frame proof waits for the mount (`C24`).
+
+**Status.** Built — P6, `C74`, `L96`–`L97`. The clip `work/stage5/s17/s17-v4.mp4` (f2017–2207,
+191 frames including 31 lead-in, 1080 × 1920, 30 fps, 15,646,317 B, sha1
+`951D711166A5659B15029C051F70005F1A96A8C8`) renders the window and the black gate. The first cut
+builds no device: slot 15's world is the set, `black-whip.js` is gone, and the old streak field
+and blurred terrain pass are no longer in the picture. The camera line is the generated one
+above; the last lit frame / black step is f2192/f2193, and `g02` covers f2196–2207. Known open:
+the full pixel ledger for s17 is not written; the reference's whip numbers are reference-side
+only and are not a direct comparison. The worktree is dirty and uncommitted; the land waits on
+the owner's word.
 
 ### T9 · Slot 18 · Navier–Stokes
 
-- **T9.1** The four states. `stages/stage5/probes/s18`: the typed equation scatters to particles
-  (T1.3's cloud), contracts to the orb, bursts, and the terrain rises; one beam line and one head
-  through all four (`K16`); geometry and extents per [`space.md`](space.md) · Slot 18. **Comes to:**
-  the hold still, blurred, reads equation, cloud and orb; the strip reads typing, scatter, burst,
-  terrain rise; no cut between states.
-- **T9.2** The camera. The hold while typing, the sideways track, the locked centre for the orb and
-  burst, the pull-back down the beam, per [`camera.md`](camera.md) · Slot 18 and its *The path
-  curve* block. **Comes to:** every frame posed from its time alone; the track reads across the
-  two lobes; the pull-back reads down the beam.
-- **T9.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
-  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the copy's three states and no
-  verdict wait for stage 1's strings at the mount (`C24`).
+Rebuilt as the film build at P6 (`C74`); the first period's probe (`probes/s18`, `L27`–`L29`) stays
+evidence, and `finale-cloud.js` is retired.
 
-**Status.** Probe built, L27–L29. The four states in one uncut shot: the equation types and stands whole from the first frame (three stacked lines, 87.6 % width; the band's 65.5 % height carries the reference's HUD group, which waits for stage 1's strings), scatters into T1.3's copied cloud (71,584 particles), contracts to an orb that grows to a half-frame white-out (50.8 % × 28.9 % core, 89.8 % × 68.5 % with its halo), bursts, and the terrain rises (94.6 % × 25.1 %, width met and the lower-band height recorded as framing debt). One beam line and one head through all four (`K16`). Six-state seek 0/0; `check` 0 errors; draft window 225 frames, 1080 × 1920, 30 fps. Beat timings, orb radius, terrain profile and world scale are stand-ins owed to the mount and slot 18's camera line.
+- **T9.1** The four states. `films/wt1/STORYBOARD.md` · Frame 18; `film/devices/equation-flow.js`
+  for the equation, the dust loaf and the orb, and `one-world.js` for the island's return. **Comes
+  to:** the equation is written above the parked head; its grains become dust that gathers into a
+  long loaf tilted to the upper right; the loaf draws onto the head into an orb, which whitens
+  and bursts; under the thinning field the island rises whole from below, the beam standing on
+  it, and holds. One beam line and one head through all four; no cut.
+- **T9.2** The camera. `films/wt1/STORYBOARD.md` · Frame 18: the stand from black through the
+  writing (f2208–2266); a sway to the eye's left f2266–2340 that swings the loaf's near end
+  against its far one and settles in front of the head; the locked centre through the orb's
+  whitening and burst; the burst's pull-back f2358–2412, 14.6 → 72 world units, swinging to the
+  island's start side on one smootherstep; the hold f2412–2432. **Comes to:** 11,304 table px
+  over 224 f, 39.90° cumulative view turn (23.35° direct), peak 359.88 px/f at f2384–2386; r 0 on
+  every key.
+- **T9.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
+  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the island begins to rise at
+  f2380 and is whole by f2414; the copy's three states and no verdict wait for stage 1's strings
+  at the mount (`C24`).
+
+**Status.** Built — P6, `C74`, `L96`–`L97`. The clip `work/stage5/s18/s18-v3.mp4` (f2208–2432,
+224 frames, 1080 × 1920, 30 fps, 13,710,632 B, sha1
+`78ABC4B1D5A45672BF7738C13F8B64246E323534`) renders the window. The first cut uses the dust loaf
+and the orb, no `finale-cloud.js`; the island returns from `one-world.js` after the burst, so the
+last ground is the world the act proved, not a second terrain field. The camera line is the
+generated one above; `check` reports one layout finding at 81.099 s (the `10,000 agents` sub
+overlapping the HUD line), nine craft warnings (including a 3.25 s dead stretch at
+85.05–88.30 s), and the audio row is an environment error (`ffprobe` not on `PATH`). Known open:
+the s18 pixel ledger is not written; the HUD overlap is a real fix. The worktree is dirty and
+uncommitted; the land waits on the owner's word.
 
 ### T10 · The code read
 
@@ -476,9 +500,9 @@ ledger, the throws and first numbers are owed to the build's camera line
 | 13 | Build the self-building lineage — one polyhedron family weaving, emitting, knitting a bowl, pouring, sealing into the next denser self; no body, no shell pair, no label rows; `facts.labels` exports anchors the module does not draw | Stage the crossing onto the rig's stand; then the frame holds still while the device works — the two sink pulses step the column; the head away, darted out the top edge | Row 13 |
 | 14 | Run the lineage's last two cycles into the world-seed — the seed's implosion to two dots, the shell's lattice folding onto a wire ring; the prompt a bare caret; the island paving in from its corner from f1688 (`one-world.js`) | Stage the stand held, the crane up and back to the overlook off the island's corner, the hold while the ground paves in, the leave into the descent; the head returns above the line | Row 14 |
 | 15 | Raise the floating island from seed 1728 — radius 30 blocks, born column by column out of step, whole before the lift; the sky quad, the sun's pass, the bloom toward the gate; no in-world prompt; the HUD card at 59.0 | Stage the descent, the low glide, the lift turning right, the beat of all sky, the pull-back to the island whole, broadside from its start's side; one generated curve across s14–s15 | Row 15 |
-| 16 | Keep slot 15's island at rest; its own light washes it to the gate's `paper`; the gate layer holds nine frames; the HUD steps out itself | The pull-back's tail to rest (f1888–1924), then no move; the light does it | Row 16 |
-| 17 | No set: the receding disc smeared past, then black; the origin at centre, the head held there | Stage the whip with roll, three swings, the blurred terrain pass, then the black hold | Row 17 |
-| 18 | Hand off the four states without a cut: typed equation, particle cloud, orb, rising terrain | Stage the hold while typing, the sideways track, the locked centre for the orb and burst, the pull-back down the beam | Row 18 |
+| 16 | Keep slot 15's island standing; its own light washes it to the gate's `paper`; the gate layer holds nine frames; the HUD steps out itself | The pull-back's tail into a swing over the island to a top-down rest at f1996, then no move; the light does it | Row 16 |
+| 17 | The island out of the white, hanging whole; then the ground rushing up and streaming past into black; the head at the origin | A drop over the island's centre to 29 u, a turn to level over the peak and past the far rim, then the stand under the black gate | Row 17 |
+| 18 | Hand off the four states without a cut: typed equation, dust loaf, orb, the island returning from below | A stand through the writing, a sway, a locked centre for the orb and burst, and a pull-back to the island's hold | Row 18 |
 
 ### Per-slot reading
 
@@ -520,20 +544,22 @@ effects, the sound events and the mount are the mount batch's (`T11`, `C24`).
   reads low-contrast against the blue sky and the HUD files are held; at the P4 seal slot 16 was
   unbuilt and the window's end met black — P5 built the gate (`C73`, `L91`–`L93`), and s15's world
   now closes at its `f0`.
-- **Slot 16 · The white gate.** Set: slot 15's island stands at rest and its own light washes it to
+- **Slot 16 · The white gate.** Set: slot 15's island stands and its own light washes it to
   the gate's `paper`; the gate layer holds its last nine frames at full `paper`; the HUD is under
-  it. Camera: the pull-back's tail to rest, pure translation f1888–1924, then none; the slot's
-  *The path curve* block records the held station. Check: the strip shows the wash, held white,
-  step out; no white before the gate's window (K6).
-- **Slot 17 · The fall to black.** Set: the disc turns top-down to side, the terrain smears past, the
-  frame holds black with the head at the origin. Camera: the whip and hold of
-  [`camera.md`](camera.md) · Slot 17, and its *The path curve* block; the head's glow under the gate answers `stage2/C17`. Check:
-  motion to the last lit frame, then black (K7); the date reads on `dip`.
-- **Slot 18 · Navier–Stokes.** Set: the equation scatters to particles, the cloud contracts to the
-  orb, the burst thins, the terrain rises; one beam line through all four. Camera: the hold, track,
-  locked centre and beam pull-back of [`camera.md`](camera.md) · Slot 18, and its *The path curve* block. Check: the hold still shows
-  equation, cloud and orb; the strip shows typing, scatter, burst, terrain rise, pull-back; the copy
-  carries all three states and no verdict.
+  it. Camera: the pull-back's tail into a swing over the island to a top-down rest at f1996,
+  then none; the slot's *The path curve* block records the swing. Check: the strip shows the
+  wash, held white, step out; no white before the gate's window (K6).
+- **Slot 17 · The fall to black.** Set: the island out of the white, hanging whole; the camera
+  drops over its centre, the ground streams past, the frame holds black with the head at the
+  origin. Camera: the drop and turn of [`camera.md`](camera.md) · Slot 17, and its *The path
+  curve* block; no whip, no roll. Check: motion to the last lit frame, then black (K7); the date
+  reads on `dip`.
+- **Slot 18 · Navier–Stokes.** Set: the equation is written, its grains gather into the dust loaf,
+  the loaf draws into the orb, the burst thins, and the island rises from below; one beam line
+  through all four. Camera: the stand, sway, locked centre and pull-back to the island of
+  [`camera.md`](camera.md) · Slot 18, and its *The path curve* block. Check: the hold still shows
+  equation, loaf and orb; the strip shows writing, gathering, burst, island rise, pull-back; the
+  copy carries all three states and no verdict.
 
 ## The act's nodes
 
@@ -547,12 +573,13 @@ voxels.
 | 13 | 1408–1568 · 160 f | 2026.02 → 03 → 04 · "AI begins building itself" | "A new model helps debug its own training and deployment." | The self-building lineage — one polyhedron family, its crown emitting, its bowl pouring, the next denser self sealing; verb *build* | A crossing onto the stand, then the frame holds still; the head away |
 | 14 | 1568–1728 · 160 f | 2026.05 → 06 (06 at 55.13) · — | No HUD copy; the in-world prompt is a bare caret | The world-seed — the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the island paving in from its corner; verb *hatch* | The stand held; a crane to the overlook; the hold while the ground paves in; the descent begins |
 | 15 | 1728–1888 · 160 f | 2026.06 · "One sentence, one world." | "A single prompt builds a playable block world." | The floating island from seed 1728, born column by column, drawn in linear light, water its own pass; the sky quad and the sun's pass; the bloom toward the gate; no in-world prompt; the HUD card at 59.0; verb *generate* | A descent; a low glide; a lift turning right; a beat of all sky; a pull-back to the island whole |
-| 16 | 1888–2048 · 160 f | 2026.06 · — | No copy; the year holds. | Slot 15's island at rest, washed by its own light; the gate holds its nine frames | The pull-back's tail to rest (f1888–1924), then none |
-| 17 | 2048–2208 · 160 f | 2026.06 → 09 · — | No copy; the year holds. | A whip with roll past the receding disc into black; the gate holds its last frames | A whip with a roll, in three swings |
-| 18 | 2208–2432 · 224 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a particle cloud, an orb, terrain; verb *prove* | A hold; a sideways track; a pull-back down the beam |
+| 16 | 1888–2048 · 160 f | 2026.06 · — | No copy; the year holds. | Slot 15's island standing, washed by its own light; the gate holds its nine frames | The pull-back's tail into a swing to a top-down rest at f1996, then none |
+| 17 | 2048–2208 · 160 f | 2026.06 → 09 · — | No copy; the year holds. | The island out of the white, then the ground streaming past into black; the gate holds its last frames | A drop over the island's centre, a turn to level, then the stand |
+| 18 | 2208–2432 · 224 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a dust loaf, an orb, the island returning; verb *prove* | A stand; a sway; a locked centre; a pull-back to the island |
 
 The act is built in four batches, in time order: 11–12 line, tree and figure; 13 the self-building
-lineage; 14–17 the world-seed and its island, then the white, then the black; 18 the particle finale.
+lineage; 14–17 the world-seed and its island, then the white, then the black; 18 the proof's
+return to the island.
 
 The head probe is T1, cut at the open: the voxel island built by probe and flown on one closed-form
 path, slot 15, at delivery quality.
@@ -567,5 +594,5 @@ First built here, each with the node that needs it (`K3`, `K9`): a search tree t
 its island born from its corner (slot 14); the floating island from a seed — model, birth, view
 — with its sky and its birth light, drawn in linear light (slot 15); the closed-form fly-through
 (slot 15, superseded by the generated curve, `C70`); a white-out
-of the whole frame (slot 16); the dive into black (slot 17); a particle cloud, the four-state
-hand-off and terrain that rises (slot 18).
+of the whole frame (slot 16); the drop into black (slot 17); the dust loaf, the four-state
+hand-off and the island's return (slot 18).

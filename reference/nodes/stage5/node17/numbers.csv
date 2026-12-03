@@ -6,3 +6,13 @@ reference_sec_len,1.2,s,,reference/07_timeline/nodes.csv,
 ours_t0,68.267,s,f2048,film/timing.js s17,
 ours_t1,73.600,s,f2208,film/timing.js s17,exclusive
 ours_frames,160,frame,f2048,film/timing.js s17,
+clip_frames,191,frame,f2017–2207,work/stage5/s17/s17-v4.mp4,includes lead-in; SHA1 951D711166A5659B15029C051F70005F1A96A8C8
+camera_poses,52,count,f2048–,stages/stage5/runtime/log.md L96,
+camera_travel,23304.3,table px,f2048–2205,stages/stage5/runtime/log.md L96,
+camera_view_turn_cumulative,105.33,degree,f2048–2205,stages/stage5/runtime/log.md L96,
+camera_view_turn_direct,84.22,degree,f2048–2205,stages/stage5/runtime/log.md L96,
+camera_peak_speed,660.84,table px/f,f2195–2205,stages/stage5/runtime/log.md L96,under the black gate
+last_lit_frame,2192,frame,f2192,stages/stage5/runtime/log.md L96,
+black_from,2193,frame,f2193,stages/stage5/runtime/log.md L96,
+gate_g02_f0,2196,frame,f2196,film/timing.js s17 GATES,
+gate_g02_f1,2208,frame,f2207,film/timing.js s17 GATES,exclusive; last 12 frames
