@@ -6,7 +6,7 @@
 |---|---|
 | Reference | idx 19 · f2370–2484 · 79.000–82.800 s |
 | Ours | s19 · f2432–2528 · 81.067–84.267 s |
-| Status | designed |
+| Status | mounted, unlanded |
 | HUD | 2026.09.27 · (credit line) Frames rendered in real time by code written by Claude Opus 5.5 · "by YZ" |
 | Device | the beam with its red head and the label 'Claude Opus 5.5' |
 | Verb | sign |

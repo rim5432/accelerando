@@ -5,3 +5,10 @@ reference_t1,82.8,s,f2484,reference/07_timeline/nodes.csv,
 ours_t0,81.067,s,f2432,film/timing.js s19,
 ours_t1,84.267,s,f2528,film/timing.js s19,exclusive
 extent,"No station bbox. At the hold f2445 (81.500 s) the measured `obj_*` tracks head and label only (*measured*, f2440 `obj_x0=0`, `obj_x1=411` includes the beam line; the head parks at (101, 443) from 81.233 s, [`camera.md`](camera.md) · Slot 19)",text,,this node's space.md,read the row; no single scalar
+head_park,"(227, 998) = 21.0 % W / 52.0 % H",px,f2446–2452,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/posecheck.mjs,as mounted (C33); the reference's park is 21.0 / 52.0
+centre_hold,"(540, 960)",px,f2470–2528,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/posecheck.mjs,the frame's centre; held to the seam
+zoom_seam,0.232,scale,f2528,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/posecheck.mjs,from 1.006 at f2432; distance 15.4 → 66.8 u
+line1_typing,"f2436–2483 (48 glyphs)",frames,f2436–2483,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/hudcheck.mjs,a glyph a frame from the clear
+line2_typing,"f2484–2523 (40 glyphs)",frames,f2484–2523,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/hudcheck.mjs,a glyph a frame from the clear
+hud_exit_split,"lines over the first half (first 0.455 at f2534, 0 at f2540); year over all of it (0.952 / 0.667 / 0.381 / 0 at f2528 / 2534 / 2540 / 2548)",share,f2528–2548,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/hudcheck.mjs,C36
+head_off,f2539,f,f2534–2549,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/posecheck.mjs,"(564, 732) at f2534; `visible` off from HUD_EXIT.f1 (f2549); C37"

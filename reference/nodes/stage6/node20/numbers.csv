@@ -5,3 +5,8 @@ reference_t1,89.4,s,f2682,reference/07_timeline/nodes.csv,
 ours_t0,84.267,s,f2528,film/timing.js s20,
 ours_t1,89.600,s,f2688,film/timing.js s20,exclusive
 extent,"Hold: `obj_x0=83`, `obj_x1=399` — 65.8 % width; `obj_y0=220`, `obj_y1=650` — 50.5 % height (*measured*, f2610 87.000 s; f2650 88.333 s same). Edge-on arrival f2484: `obj_x0=2`, `obj_x1=384`; f2550 5.6 % width as the line opens",text,,this node's space.md,read the row; no single scalar
+rest_box,"x 21.0–79.0 % W, y 26.0–75.0 % H",%,f2589–2738,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/posecheck.mjs,as mounted (C33); the stand 711.0 u off the curve's plane
+rest_head,"(854, 499) = 79.0 % W / 26.0 % H",px,f2588–2738,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/posecheck.mjs,the head's last place
+dates_rest,"1950 at (226, 1485); 2026 at (854, 1485) = 77.3 % H",px,f2589 on,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/posecheck.mjs,2026 the one in paper (C35)
+rush_peak,"23.58 u/f (4244 path-px/f)",speed,f2564,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/path.mjs,three-frame means; 1.17 u/f cruise into the seam; falling to 0 at f2592
+top_return,f2567,f,,stages/stage6/films/wt1/stages/stage6/probes/_frame-line/posecheck.mjs,about f2567; the rest eased in at f2589

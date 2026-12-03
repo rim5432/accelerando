@@ -6,7 +6,7 @@
 |---|---|
 | Reference | idx 20 · f2484–2682 · 82.800–89.400 s |
 | Ours | s20 · f2528–2688 · 84.267–89.600 s |
-| Status | designed |
+| Status | mounted, unlanded |
 | HUD |  · Axis · "1950 / 1970 / 1990 / 2010 / 2026" |
 | Device | the beam revealed as the exponential curve; the island is its last node |
 | Verb | reveal |
