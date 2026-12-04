@@ -1,7 +1,9 @@
 # Stage 8 · Polish — the whole film, one thing to a pass
 
 > Not open. Its design was updated on the person's word of 2026-12-05 — the lens is this stage's
-> (`C4`), its order (`C5`), the trunk (`C6`), its brief (`C7`). Its tasks are cut to lines below,
+> (`C4`), its order (`C5`), the trunk (`C6`), its brief (`C7`), its reach (`C12`), its law (`C13`),
+> its shadows (`C14`), the devices' own surfaces (`C15`) and the cost's baseline (`C16`). Its tasks
+> are cut to lines below,
 > the policy's line holds them ([`policy.md`](policy.md) · P1), and the exits are booked
 > ([`scaffold.md`](scaffold.md)). It opens when the film reads as one take (`stage7/K6`).
 
@@ -65,7 +67,8 @@ stays the constitution's.
 
 ## Tasks, in order
 
-The passes, in this order ([`choices.md`](choices.md) · C2, C5).
+The passes, in this order ([`choices.md`](choices.md) · C2, C5, C15): `T16` sits after `T9` and
+before `T10`, and the task numbers do not move.
 
 ### T1 · Rhythm and easing
 
@@ -113,17 +116,23 @@ The passes, in this order ([`choices.md`](choices.md) · C2, C5).
 
 ### T6 · The lens
 
-The frame's response, once, over the whole film: what a camera does to what it is given. It is taken
-in the full-screen pass that already averages the shutter's instants (`film/systems/post.js`), so
-the transfer is one and every frame carries it.
+The frame's response, once, over the whole film: what a camera does to what it is given. It is one
+module in `film/systems/` that every layer calls at its own output (`C12`): the world's resolve
+(`film/systems/post.js`, which a one-instant frame must now reach as well), the gather's own
+transfer (`film/systems/depth.js`), the opening's renderer (`film/layers/prologue.html`) and the two
+2D layers (`film/layers/beam.html`, `film/layers/void.html`). The gate and the HUD take none of it
+and keep their absolutes (`K4`, `K11`).
 
 - **T6.1** The response: a soft shoulder and a toe over the whole picture, and one exposure, in place
   of the transfer each shader takes for itself. *Comes to:* two stills of one node, at its brightest
-  and its darkest ground, read as one camera.
-- **T6.2** The falloff: the frame's corners darken, by a law named in `frame.md` · *Motion look*.
+  and its darkest ground, read as one camera; and the list of the layers that call the module, with
+  the gate and the HUD named as exempt.
+- **T6.2** The falloff: the frame's corners darken, by a law named in `frame.md` · *Motion look*, in
+  every layer that draws the picture — so a corner darkens over the void's sky as much as over a
+  device.
 - **T6.3** The grain: seeded from the frame index, never from chance, and it dithers the gradients
-  the encode would band. *Comes to:* the seek test over a blurred window — the frame sought alone
-  equals the frame played in order.
+  the encode would band — the void's sky as much as the world's. *Comes to:* the seek test over a
+  blurred window — the frame sought alone equals the frame played in order.
 - **T6.4** The fringe: a slight chromatic aberration at the frame's edge, and nowhere else.
 
 **The clock.** `T6.3` and `T6.4` are calibrated last, after `T12`: the grain is set against the
@@ -145,10 +154,17 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
 ### T8 · Light
 
 - **T8.1** The key becomes the world's: fixed in the scene, with only the fill following the camera,
-  so a highlight slides when the camera moves. `film/systems/materials.js` shades in the camera's
-  frame today, and this is the row that changes it.
-- **T8.2** The key casts: one shadow map for each family that has a lit solid, and every solid
-  stands on something.
+  so a highlight slides when the camera moves. The law becomes one chunk in `film/systems/` — key,
+  fill, terminator, gloss, rim and spill — and every lit shader reads it (`C13`, `A23`): the
+  material's own, the copies in `film/devices/chain.js` and `film/devices/racks.js`, and the
+  uniforms of `film/devices/voxel-world.js`, `film/devices/opening/island.js` and
+  `film/devices/groot-body.js`. The island's and the continent's sun becomes that key. *Comes to:*
+  the grep of `KEY`, `keyDir` and `uSun` over `film/` reading one chunk (`K9`).
+- **T8.2** The key casts, where a body stands on a floor: one depth pass of the chunk's own for each
+  family that has a lit solid standing on something, sampled in the chunk (`C14`, `A25`). Not
+  three.js's light system — the film has no light object, every lit shader is hand-written, and the
+  shutter re-poses the scene once an instant. *Comes to:* the families that cast, named in the log,
+  and the cost of one depth pass at delivery quality.
 - **T8.3** Contact occlusion: baked where a surface is built — the continent's openness is the first
   — and a ground darkening under each body that touches a floor.
 
@@ -162,10 +178,36 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
   ridges rather than across a face. The broad lobe is what reads as plastic.
 - **T9.3** The rim is one-sided: it belongs to the side the key is on, not to the whole edge.
 - **T9.4** A flat fill is a lit solid: a `MeshBasicMaterial` that stands for matter gives way to
-  `film/systems/materials.js`, and a sheet that stands in space shows its side (`A20`). *Comes to:*
-  the count of flat fills in `film/`, before and after, and the sheets that still have no side.
+  `film/systems/materials.js`, and a sheet that stands in space shows its side (`A20`). The shared
+  material first grows a map, alpha and instancing, so a fill that carries a texture can come to it
+  (`C15`); a fill that is not matter — an ink, a glow, a type — names why it stays. *Comes to:* the
+  count of flat fills in `film/`, before and after, each one left naming why it is not matter, and
+  the sheets that still have no side.
 
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
+### T16 · The devices' own surfaces
+
+Each device names what its matter is made of, and the shader that draws it, inside the six
+families' laws (`C15`, `A24`). It runs after `T9` and before `T10`: the key, the terminator, the
+gloss and the rim are the same law everywhere first, and a surface is only worth naming once they
+are.
+
+- **T16.1** The shared material grows what a surface needs — a map, alpha, instancing, the shadow
+  sample of `T8.2` — so that a fill carrying a texture can come to it. *Comes to:* the flat fills of
+  `T9.4` that could not come to the material before and can now.
+- **T16.2** Each device's surface: what its matter is, which family row of `frame.md` it amends, and
+  the still that reads it. The island and the continent already carry a baked sun, an atlas and a
+  water of their own and are read as they stand; the pass lands where a device is a box with a
+  colour. *Comes to:* one row per device — its surface, its family row, its still — and no device
+  with a surface that is not a row of `frame.md` (`K10`).
+- **T16.3** three.js to the full, inside the laws: the core's own tools are taken where they serve a
+  family — a physical material's clearcoat, sheen or transmission, an environment for the paired
+  light, a multisampled target that resolves its depth — and each one is priced before it is kept
+  (`K5`). *Comes to:* the tools taken, each with the family it serves and its cost at delivery
+  quality, and the ones not taken naming why.
+
+**Status.** Not started — the line opens with P2 ([`policy.md`](policy.md)); no log row.
 
 ### T10 · Line weight
 
@@ -180,8 +222,10 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
 
 - **T11.1** A glow that is added over the picture becomes a light on the surface nearest it, as the
   head's spill already is (`film/systems/materials.js`); nothing brightens without darkening what it
-  is near (`A19`). *Comes to:* the count of additive materials in `film/`, before and after, and
-  each one left names why it is not a light.
+  is near (`A19`). The film's own glow is not a material at all — the head, its rings and its burst
+  are drawn in `film/layers/beam.html` over the world — so the pass reaches that layer too (`C12`).
+  *Comes to:* the count of additive materials in `film/`, before and after, each one left naming why
+  it is not a light, and what the beam layer does with the head's glow.
 
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
@@ -203,8 +247,9 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
 ### T14 · Cost
 
 - **T14.1** The whole film costed again at delivery quality, after the passes (`K5`). *Comes to:*
-  seconds per frame, by scene, in the log, beside stage 7's number, and the lens's share of the
-  difference named.
+  seconds per frame, by scene, in the log, beside stage 7's number where that stage has one and
+  beside the measurement taken when this stage opens until it does (`C16`), and the lens's share of
+  the difference named.
 
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 

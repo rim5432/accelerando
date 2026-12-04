@@ -5,14 +5,15 @@
 This is the look page of stage 8, beside [`plan.md`](plan.md) (what is built),
 [`choices.md`](choices.md) (what was decided), [`rationale.md`](rationale.md) (why) and
 [`constraints.md`](constraints.md) (how it is checked). It decides nothing by itself: a decision it
-names is a row in [`choices.md`](choices.md); `C9` admits the page and `C10` the floor's clock and the sample. The film's
+names is a row in [`choices.md`](choices.md); `C9` admits the page, `C10` the floor's clock and the
+sample, and `C12`–`C15` its reach, its law, its shadows and the devices' own surfaces. The film's
 look is [`frame.md`](../../../frame.md) — its palette, its light model, its six material families,
 its type, its gates, its motion look. This page adds no second look; what it reads is the one
 thing stage 8 is allowed to change, the lens: what a camera does to what it is given.
 
-**Reached from** [`plan.md`](plan.md) · T5.1–T5.2, T6–T12, T13.1, T14.1. **Decided by**
-[`choices.md`](choices.md) · C4, C5, C7, C9, C10, C11. **Bound by** [`constraints.md`](constraints.md) ·
-K4, K5, K8. **Answers to** [`rationale.md`](rationale.md) · C4, C9, C10, C11, K8.
+**Reached from** [`plan.md`](plan.md) · T5.1–T5.2, T6–T12, T13.1, T14.1, T16. **Decided by**
+[`choices.md`](choices.md) · C4, C5, C7, C9, C10, C11, C12–C15. **Bound by** [`constraints.md`](constraints.md) ·
+K4, K5, K8, K9–K11. **Answers to** [`rationale.md`](rationale.md) · C4, C9, C10, C11, C12–C15, K8–K11.
 
 ## The film as it stands
 
@@ -70,20 +71,26 @@ the picture stops reading as computed, and they are wrong the moment they read a
 ## One response
 
 A photograph has one exposure from edge to edge. Our picture has as many transfers as it has
-shaders, and a viewer reads the joins as joins even when no single frame looks wrong. `T6.1` moves
-the transfer into the full-screen pass that already averages the shutter's instants
-([`film/systems/post.js`](../../../film/systems/post.js)), so there is one response and every
-frame carries it. A shoulder and a toe are the shape of that response: highlights roll off instead
+shaders, and a viewer reads the joins as joins even when no single frame looks wrong. `T6.1` makes
+the response one module in `film/systems/` that every layer calls at its own output (`C12`): the
+world's resolve, the gather's own transfer, the opening's renderer and the two 2D layers. A
+one-instant frame — a hold, the majority of the film — never reached the averaging pass this page
+first named, and the opening's own renderer never had a pass at all; a response that covered only
+the frames that move would change the picture as the camera moves and leave it as it was when it
+stops. A shoulder and a toe are the shape of that response: highlights roll off instead
 of clipping, and the darkest ground keeps a step above black. Nothing clips but the gates — the
-white and the black are the film's only absolutes (`frame.md` · *The gates*).
+white and the black are the film's only absolutes (`frame.md` · *The gates*) — and the gate and the
+HUD take none of it (`K4`, `K11`).
 
 The falloff (`T6.2`) is the same argument at the frame's edge: a lens darkens its corners by a law,
-and the law is one. It is written into `frame.md` · *Motion look* when the pass lands. The HUD is
-never darkened by it: the type sits on the film, not in it (`K4`).
+and the law is one. It is written into `frame.md` · *Motion look* when the pass lands, and it is
+taken in every layer that draws the picture, so a corner darkens over the void's sky as much as over
+a device. The HUD is never darkened by it: the type sits on the film, not in it (`K4`).
 
 Grain (`T6.3`) is the floor's texture. It is seeded from the frame index, never from chance, so a
 frame sought alone equals the frame played in order; it dithers the gradients the encode would
-band, and it is read as film only where the encode would otherwise band. A fringe (`T6.4`) is the
+band — the void's sky as much as the world's — and it is read as film only where the encode would
+otherwise band. A fringe (`T6.4`) is the
 edge's own colour error, and it lives at the edge and nowhere else; no type takes it, because type
 with a fringe reads as a mistake, not as a lens.
 
@@ -101,10 +108,14 @@ Every lit solid is shaded in the camera's frame today, so the key is wherever th
 ([`film/systems/materials.js`](../../../film/systems/materials.js)). That is the single deepest
 reason the picture reads as a diagram: a light that follows the eye leaves no trace of a world.
 `T8.1` fixes the key in the scene and lets only the fill follow, so a highlight slides when the
-camera moves — the cheapest, most legible proof that the camera is in a place.
+camera moves — the cheapest, most legible proof that the camera is in a place. The law becomes one
+chunk that every lit shader reads, and the island's and the continent's sun — already fixed in the
+world — becomes that key, so the film has one sun (`A23`).
 
-A key that casts (`T8.2`) is the second: one shadow map for each family that has a lit solid, and
-every solid stands on something. Contact occlusion (`T8.3`) is the third and the cheapest at the
+A key that casts (`T8.2`) is the second, and only where a body stands on a floor: one depth pass of
+the chunk's own for each family that has a lit solid standing on something, sampled in the chunk
+(`C14`). The film has no light object and no shadow map, and the shutter re-poses the scene once an
+instant, so the dark side is built where the surface is built. Contact occlusion (`T8.3`) is the third and the cheapest at the
 frame's scale: a ground darkens under each body that touches a floor, and a built surface carries
 its own cavity where it is built — the continent's openness first. A body with no ground is a
 sticker; a body with a shadow and a contact is matter.
@@ -123,6 +134,22 @@ side the key is on, not to the whole edge, because a rim that wraps is a paint, 
 And a flat fill is a lit solid (`T9.4`): a `MeshBasicMaterial` that stands for matter gives way to
 [`film/systems/materials.js`](../../../film/systems/materials.js). The count of flat fills is
 taken before and after, and each one that remains names why it is not matter.
+
+## What a device is made of
+
+The person's word of 2026-12-05 (2) is that the devices should carry much more material and shader
+detail, and that three.js should be used to the full. That is not the same thing as the laws above.
+`T9` is what every lit solid owes — a terminator, a narrow gloss, a one-sided rim, a lit flat fill;
+`T16` is what each device is made of inside those laws: what its matter is, and the shader that
+draws it. A board that is a board, a stone with a body, a painted rack, a panel that is glass — each
+is named by its device, kept by a family row of [`frame.md`](../../../frame.md), and priced before
+it is kept (`K5`, `K10`).
+
+The core's own tools are available to it: a physical material's clearcoat, sheen or transmission, an
+environment for the paired light, a multisampled target that resolves its depth. None of them is a
+second look — each one serves a family row, or it is not taken. The two acts that already carry a
+world of their own, the island and the continent, with a baked sun, an atlas and a water, are read as
+they stand; the pass lands where a device is a box with a colour.
 
 ## A line with weight
 
@@ -155,7 +182,9 @@ wasted (`A17`).
 
 No lens dirt, no bloom, no bokeh balls, no anamorphic streak, no film emulation LUT, no second
 palette. The lens is a response, not a grade. The film stays a diagram in space, drawn with a
-camera — weight, not realism (`C4`). Every law this page names lands as a change to `frame.md`
+camera — weight, not realism (`C4`). A device's own surface is not a second look either: it is a
+family row of `frame.md`, and a tool taken from three.js serves that row or is not taken. Every law
+this page names lands as a change to `frame.md`
 (`K8`), and a law that cannot hold at delivery quality is not taken (`K5`, `T14.1`): the cost is
 part of the look.
 
@@ -198,6 +227,10 @@ comment cites `stage8/A<n>`, never the page directly.
 | A19 | Light is paired: what brightens also darkens what it is near, and an additive with no occluder is a screen, not a light. | C11 |
 | A20 | A sheet that stands in space shows a side: a plate or a line carries a darker side wall, and a sheet with no side is a decal. | C11 |
 | A21 | Weight is carried at the dark end: the frame keeps its large dark grounds and the bright end stays thin, so mass and not brightness carries the picture. | C11 |
+| A22 | The lens's laws reach every layer that draws the picture: one response, one falloff and one grain, taken at each layer's own output, and the gate and the HUD stand above them. | C12, K11 |
+| A23 | The lit law is one chunk: key, fill, terminator, gloss, rim and spill are read by every lit shader, the key is fixed in the world, and the film has one sun. | C13, K9 |
+| A24 | A device may name its own surface inside the six families' laws, and every surface is a row of `frame.md`'s family; nothing a device draws is a second look. | C15, K10 |
+| A25 | The dark side is built where the surface is built: occlusion baked where a surface is built, and a cast shadow only where a body stands on a floor, as the chunk's own depth pass. | C14 |
 
 ## The plan's tasks, one to a clause
 
@@ -216,6 +249,7 @@ all; `T15` is the hand-off.
 | T10.1 | Line weight | A12, A20 |
 | T11.1 | A glow that lights | A13, A19 |
 | T12.1 | The gather and the near band | A14 |
+| T16.1–T16.3 | The shared material grows a map, alpha, instancing and the shadow sample; each device names its own surface inside the laws | A23–A24 |
 | T13.1 | The look's deltas, closed or re-recorded | A15 |
 | T14.1 | The cost at delivery quality | A16 |
 
@@ -228,6 +262,11 @@ all; `T15` is the hand-off.
 | [`frame.md`](../../../frame.md) · *Motion look* | The falloff's law and the depth's gather; the shutter's instants become samples |
 | `film/systems/post.js` | The one transfer, the grain and the fringe |
 | `film/systems/materials.js` | The key, the terminator, the gloss, the rim and the glow that lights |
+| The law's one chunk, in `film/systems/` | Key, fill, terminator, gloss, rim and spill, read by every lit shader; the island's and the continent's sun becomes its key |
+| `film/systems/depth.js` | The gather's own transfer, and the depth it resolves |
 | `film/layers/world.html` | `dofAt` keeps its law; the gather's taps change |
+| `film/layers/prologue.html` | The opening's own renderer takes the response, the falloff and the grain at its output |
+| `film/layers/beam.html` | The head's glow, its rings and its burst are drawn here over the world: a glow that lights has to reach this layer |
+| `film/layers/void.html` | The sky takes the falloff and the grain, so a corner darkens over it too |
 
 The palette, the type, the gates and the film's spine are read here and changed nowhere.

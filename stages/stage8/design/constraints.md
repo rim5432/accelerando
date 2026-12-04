@@ -32,6 +32,9 @@ The rows the stages before handed on are cited as `stage0/K2`; the rest are this
 | K5 | The whole film is costed at delivery quality before the stage closes | A row in the log: seconds per frame, by scene |
 | K7 | This stage is worked on the trunk: no `stage/8` branch and no worktree | `git worktree list` carries no `stage/8`, and no branch `stage/8` exists |
 | K8 | The lens passes read the picture against `frame.md`, and no pass adds a look of its own | Each lens commit names the `frame.md` clause it changes, and that change is recorded in `frame.md` |
+| K9 | The lit law is one chunk: no device keeps a key, a fill or a tone law of its own, and the film has one sun | The grep of `KEY`, `keyDir` and `uSun` over `film/` reads one chunk of the law, and the island's and the continent's sun is the key that chunk carries |
+| K10 | A device's own surface names its family row in `frame.md`; no device adds a family, and a fill that is not matter names why it stays | Each surface `T16` records is a row of `frame.md` · *Materials, six families*, and the count of flat fills left in `film/` is the log's |
+| K11 | The lens's laws reach every layer that draws the picture, and no layer keeps a transfer, a falloff or a grain of its own | Each layer in `film/layers/` names the module it calls at its output, and the gate and the HUD name none |
 
 ## Hands on
 
