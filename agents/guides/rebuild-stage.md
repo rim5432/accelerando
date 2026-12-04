@@ -23,7 +23,8 @@
   `plan.md`, `constraints.md`, `choices.md`, `rationale.md` and `runtime/log.md`; the design pages
   are `space.md`, `camera.md`, `evidence.md`, `aesthetic.md` and `content.md`; `design/policy.md`
   is the period's macro line, not a page and not a constraint; and, where the stage carries one,
-  `design/scaffold.md` is the exit ledger, one `E` row to a task. A page reads and decides nothing: a
+  `design/scaffold.md` is the exit ledger, one `E` row to one exit contract; a task's base row is
+`E<n>` and a second contract is `E<n>.<k>`. A page reads and decides nothing: a
   decision it names is a row of `choices.md`, a thing it needs true is a row of `constraints.md`,
   and a reason is a row of `rationale.md`. Cite a page where its reading is needed: `choices.md`
   for the decision that admitted it, `rationale.md` for the depth behind a choice, by link. A `K`

@@ -17,7 +17,8 @@
 > The act's branch landed on the trunk on 2026-11-30 (`C54`); the one law it was measured to is `constraints.md` · K22.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
-Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C30`).
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to one exit contract; `E<n>` is a
+task's base row and `E<n>.<k>` a second, read at the gate (`C30`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md). The
 set, the camera and the frames each rests on: [`reference/nodes/stage3/`](../../../reference/nodes/stage3/README.md),

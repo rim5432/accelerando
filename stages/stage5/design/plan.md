@@ -34,8 +34,9 @@
 > **The one question.** Does each node stand?
 
 Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
-Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate
-(`C40`, `stage2/C128`).
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to one exit contract; `E<n>` is a
+task's base row and `E<n>.<k>` a second. `E1`, `E2`, `E3.2`, `E4` and `E5` stand; `E6`–`E9`,
+`E11` and `E12` are none; `E10` is retired (`C40`, `stage2/C128`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md) — its
 numbered `A` clauses, the page's citable form (`C41`). Stations: [`reference/nodes/stage5`](../../../reference/nodes/stage5/README.md#the-acts-space). Camera:

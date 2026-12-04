@@ -20,7 +20,8 @@
 
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
-Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate.
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to one exit contract; `E<n>` is a
+task's base row and `E<n>.<k>` a second, read at the gate.
 Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
@@ -65,7 +66,7 @@ table; no line below restates a value the page owns ([`constraints.md`](constrai
 |---|---|---|---|
 | [`reference/nodes/stage6/`](../../../reference/nodes/stage6/README.md) | One folder per slot, each with `space.md`, `camera.md`, `evidence.md`, `numbers.csv`; the act-level space and seam stay in the stage index | T1.5, T2.4, T3.4, T4.6, T5.4, T1.6, T2.5, T3.5, T4.7, T5.5, T5.3 | C7–C9; K13–K18 |
 | [`aesthetic.md`](aesthetic.md) | The expression only: imagery, camera language, content, sound, expression per slot; no dimension and no magnitude | T1.1–T1.4, T2.1–T2.3, T3.1–T3.3, T4.1–T4.5, T5.1–T5.3 | C6; K12 |
-| [`scaffold.md`](scaffold.md) | The exit ledger: one `E` row to a task; what the task's bench built that must not survive it, and its state | T1–T6 | C46; K22 |
+| [`scaffold.md`](scaffold.md) | The exit ledger: one `E` row to one exit contract; `E<n>` is a task's base row and `E<n>.<k>` a second; what the task's bench built that must not survive it, and its state | T1–T6 | C46; K22 |
 
 ## Staging and camera
 

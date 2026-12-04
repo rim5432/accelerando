@@ -16,11 +16,12 @@ A row written `stage0/K3` is stage0's, and is read there.
 
 On the records themselves:
   S  a stage's five documents exist
-  X  where a stage carries design/scaffold.md, one E row to each plan task: E<n> answers T<n>,
-     each row names a C that exists and an R that answers it — or, in the earlier rationale form,
-     its own C keyed there — each state is retired, none, or standing with a stage that exists, a
-     standing row naming the payer's plan line where the payer's plan is open, and a retired or
-     standing row carries its check
+  X  where a stage carries design/scaffold.md, every plan task has a base E row and E<n> answers
+     T<n>; a second exit contract on the same task is E<n>.<k> (k ≥ 2). Each row names a C that
+     exists and an R that answers it — or, in the earlier rationale form, its own C keyed there —
+     each state is retired, none, or standing with a stage that exists, a standing row naming the
+     payer's plan line where the payer's plan is open, and a retired or standing row carries its
+     check
   P  every K and every C is answered by a rationale row — by an `R<n>`'s Answers cell, or, in the
      earlier form, by a row keyed with the row it answers; no Answers ref is orphaned; every reason
      a policy line cites exists; every status names a period the sheet defines; every task a Plan cell
@@ -52,7 +53,7 @@ from pathlib import Path
 DOCS = ("design/plan.md", "design/constraints.md", "design/choices.md",
         "design/rationale.md", "runtime/log.md")
 ROW = re.compile(r"^\|\s*(?:(stage\d+)/)?([KCLR])(\d+)\s*\|")
-SCAF = re.compile(r"^\|\s*E(\d+)\s*\|")
+SCAF = re.compile(r"^\|\s*E(\d+)(?:\.(\d+))?\s*\|")
 REF = re.compile(r"(?:(stage\d+)/)?K(\d+)")
 
 findings = []
@@ -132,77 +133,99 @@ def check_scaffold(stage, tasks, c, r):
     own_r = r.get(None, {})
     earlier = not any(k.startswith("R") for k in own_r)
     seen = {}
+    covered = set()
     for n, line in enumerate(text.splitlines(), 1):
         m = SCAF.match(line)
         if not m:
             continue
         cells = [x.strip() for x in line.strip().strip("|").split("|")]
-        if len(cells) < 8:
+        if len(cells) != 8:
             note(stage.name, "X", f"scaffold.md, line {n}: the row has {len(cells)} cells, not 8")
             continue
         e = int(m.group(1))
+        sub = m.group(2)
+        eid = f"E{e}" + (f".{sub}" if sub else "")
         t = re.search(r"\bT(\d+)\b", cells[1])
         if not t:
-            note(stage.name, "X", f"scaffold.md, line {n}: E{e} names no task")
+            note(stage.name, "X", f"scaffold.md, line {n}: {eid} names no task")
             continue
         tn = int(t.group(1))
         if tn != e:
-            note(stage.name, "X", f"scaffold.md, line {n}: E{e} answers T{tn}; the rows are one to one")
+            note(stage.name, "X", f"scaffold.md, line {n}: {eid} answers T{tn}; its base must answer T{e}")
         if tn not in tasks:
-            note(stage.name, "X", f"scaffold.md, line {n}: E{e} answers T{tn}, which plan.md has no task for")
-        if e in seen:
-            note(stage.name, "X", f"scaffold.md: E{e} appears on lines {seen[e]} and {n}")
-        seen[e] = n
+            note(stage.name, "X", f"scaffold.md, line {n}: {eid} answers T{tn}, which plan.md has no task for")
+        if sub and int(sub) < 2:
+            note(stage.name, "X", f"scaffold.md, line {n}: {eid} is not a second contract; a task's first row is E{e}")
+        if eid in seen:
+            note(stage.name, "X", f"scaffold.md: {eid} appears on lines {seen[eid]} and {n}")
+        seen[eid] = n
+        if sub:
+            pass
+        elif e in covered:
+            note(stage.name, "X", f"scaffold.md: E{e} appears more than once as the task's base row")
+        else:
+            covered.add(e)
         cs = re.findall(r"C(\d+)", cells[4])
         rs = re.findall(r"R(\d+)", cells[5])
         if not cs:
-            note(stage.name, "X", f"scaffold.md, line {n}: E{e} names no C row")
+            note(stage.name, "X", f"scaffold.md, line {n}: {eid} names no C row")
         for cid in cs:
             if f"C{cid}" not in c.get(None, {}):
-                note(stage.name, "X", f"scaffold.md, line {n}: E{e} names C{cid}, which no choice has")
+                note(stage.name, "X", f"scaffold.md, line {n}: {eid} names C{cid}, which no choice has")
         if not rs:
             if earlier:
                 for cid in cs:
                     if f"C{cid}" not in own_r:
-                        note(stage.name, "X", f"scaffold.md, line {n}: E{e} names C{cid}, which rationale.md has no row for")
+                        note(stage.name, "X", f"scaffold.md, line {n}: {eid} names C{cid}, which rationale.md has no row for")
             else:
-                note(stage.name, "X", f"scaffold.md, line {n}: E{e} names no R row")
+                note(stage.name, "X", f"scaffold.md, line {n}: {eid} names no R row")
         for rid in rs:
             hits = own_r.get(f"R{rid}")
             if not hits:
-                note(stage.name, "X", f"scaffold.md, line {n}: E{e} names R{rid}, which rationale.md has no row for")
+                note(stage.name, "X", f"scaffold.md, line {n}: {eid} names R{rid}, which rationale.md has no row for")
                 continue
             answers = {ref for _, rc in hits for ref in (re.findall(r"C\d+", rc[1]) if len(rc) > 1 else [])}
             if cs and not (set(f"C{x}" for x in cs) & answers):
-                note(stage.name, "X", f"scaffold.md, line {n}: R{rid} answers none of E{e}'s C rows")
+                note(stage.name, "X", f"scaffold.md, line {n}: R{rid} answers none of {eid}'s C rows")
         state = cells[6]
         if not re.match(r"^(retired|none|standing)\b", state):
-            note(stage.name, "X", f"scaffold.md, line {n}: E{e}'s state is not retired, none or standing")
+            note(stage.name, "X", f"scaffold.md, line {n}: {eid}'s state is not retired, none or standing")
         elif state.startswith("standing"):
             payer = re.search(r"stage\s*(\d+)", state)
             payer_dir = stage.parent / f"stage{payer.group(1)}" if payer else None
             if not payer:
-                note(stage.name, "X", f"scaffold.md, line {n}: E{e} stands and names no stage that pays")
+                note(stage.name, "X", f"scaffold.md, line {n}: {eid} stands and names no stage that pays")
             elif not payer_dir.is_dir():
-                note(stage.name, "X", f"scaffold.md, line {n}: E{e} names stage {payer.group(1)}, which is no folder")
+                note(stage.name, "X", f"scaffold.md, line {n}: {eid} names stage {payer.group(1)}, which is no folder")
             else:
                 plan_text = read(payer_dir / "design" / "plan.md")
                 named = re.findall(r"stage(\d+)/T(\d+)(?:\.(\d+))?", cells[3])
                 for ps, tl, ln in named:
                     if ps != payer.group(1):
-                        note(stage.name, "X", f"scaffold.md, line {n}: E{e} names stage{ps}/T{tl}, but its payer is stage {payer.group(1)}")
+                        note(stage.name, "X", f"scaffold.md, line {n}: {eid} names stage{ps}/T{tl}, but its payer is stage {payer.group(1)}")
                     elif not re.search(rf"^### T{tl}\b", plan_text, re.M):
-                        note(stage.name, "X", f"scaffold.md, line {n}: E{e} names stage{ps}/T{tl}, which the payer's plan has no task for")
+                        note(stage.name, "X", f"scaffold.md, line {n}: {eid} names stage{ps}/T{tl}, which the payer's plan has no task for")
                     elif ln and not re.search(rf"\bT{tl}\.{ln}\b", plan_text):
-                        note(stage.name, "X", f"scaffold.md, line {n}: E{e} names stage{ps}/T{tl}.{ln}, which the payer's plan has no line for")
+                        note(stage.name, "X", f"scaffold.md, line {n}: {eid} names stage{ps}/T{tl}.{ln}, which the payer's plan has no line for")
                 if not named and not re.search(r"^>\s*\**Not open", plan_text, re.M):
-                    note(stage.name, "X", f"scaffold.md, line {n}: E{e} stands and names no line of stage {payer.group(1)}, whose plan is open")
+                    note(stage.name, "X", f"scaffold.md, line {n}: {eid} stands and names no line of stage {payer.group(1)}, whose plan is open")
         if not state.startswith("none") and cells[7] in ("", "—", "-"):
-            note(stage.name, "X", f"scaffold.md, line {n}: E{e} has no check")
-    for t in sorted(tasks - set(seen)):
-        note(stage.name, "X", f"scaffold.md: T{t} has no E row")
-    for e in sorted(set(seen) - tasks):
+            note(stage.name, "X", f"scaffold.md, line {n}: {eid} has no check")
+    for t in sorted(tasks - covered):
+        note(stage.name, "X", f"scaffold.md: T{t} has no base E row")
+    for e in sorted(covered - tasks):
         note(stage.name, "X", f"scaffold.md: E{e} answers no task the plan carries")
+    for eid in sorted(set(seen) - {f"E{e}" for e in covered}):
+        if "." in eid:
+            continue
+        note(stage.name, "X", f"scaffold.md: {eid} is no base row of a plan task")
+    for eid in sorted(seen):
+        if "." not in eid:
+            continue
+        base = "E" + eid[1:].split(".")[0]
+        if base not in seen:
+            note(stage.name, "X", f"scaffold.md: {eid} has no base row {base}")
+
 
 
 STAGE_FOLDERS = {"design", "runtime", "probes", "snapshots", "tools", "films", "README.md"}

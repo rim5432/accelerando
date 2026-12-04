@@ -12,9 +12,10 @@
 > reading, T12. A new design task is a period row, not a task.
 
 Policy: [`policy.md`](policy.md) — the period's line and labels, not a page.
-Scaffold: [`scaffold.md`](scaffold.md) — one `E` row to a task; `E1`, `E2` and `E4`–`E11` are
-`none`, `E3` retires the two grammar pages' stage-local files, and `E12` carries the comment exits
-(`C87`).
+Scaffold: [`scaffold.md`](scaffold.md) — one `E` row to one exit contract; `E<n>` is a task's base
+row and `E<n>.<k>` a second. `E1`, `E2` and `E4`–`E11` are `none`; `E3` retires the two grammar
+pages' stage-local files; `E12` is `none` and points the comment exits to the stages that own their
+files (`C87`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Aesthetic arc: [`aesthetic.md`](aesthetic.md). Content register: [`content.md`](content.md).
 Set: [`space.md`](../../../reference/grammar/space.md). Camera: [`camera.md`](../../../reference/grammar/camera.md). Results:

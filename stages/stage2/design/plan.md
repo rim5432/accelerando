@@ -9,7 +9,8 @@
 > **The one question.** Does the grammar hold?
 
 Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
-Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task, read at the gate (`C117`, `C128`).
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to one exit contract; `E<n>` is a
+task's base row and `E<n>.<k>` a second, read at the gate (`C117`, `C128`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md).
 Stations, cameras and measured ledgers: [`reference/nodes/stage2/`](../../../reference/nodes/stage2/README.md), one
@@ -417,11 +418,10 @@ and the board is matter; no other frame moved.
   `README.md`, 183 entries, indexed by the batch each pile belongs to. The read is not a build and
   decides nothing: no entry here is a device, a light or a beat until a `C` row takes it; the `C`
   rows decide.
-- **T21.2** The shelf leaves with the last of the four batches' `C` rows (`E21`); an entry not
-  taken by a batch is named and not taken in that batch's row, and nothing stays in the tree as a
-  copy.
+- **T21.2** The shelf leaves at the stage's closing pass (`E21`); an entry not taken by a batch is
+  named and not taken in that batch's row, and nothing stays in the tree as a copy.
 
-**Status.** Open — `C130`; the shelf stands, `E21`.
+**Status.** Done — `E21` retired; the shelf left with T25's close (`L69`).
 
 ### T22 · The slice's track and its air
 
@@ -535,4 +535,4 @@ and the board is matter; no other frame moved.
   `feishu-s2e` and `s3b` empty; `python tools/docs_links.py` 0 unresolved; `python
   tools/stage_check.py` zero for this stage.
 
-**Status.** Open — `T26.1` read, `T26.2` to run, `T26.3` waits on the worktree.
+**Status.** Open — `E26` retired; all four named benches are absent on 2026-12-05, so `T26.2` has nothing left to delete and `T26.3` has no worktree; `T26.4` waits for its row.
