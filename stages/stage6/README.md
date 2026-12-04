@@ -12,7 +12,7 @@ travel that lands there — five windows of one batch: frames 0–112 and 2432�
 | layer | where | state |
 |---|---|---|
 | probes | `probes/` | five draft windows on stand-in content — `s00`, `s01`, `s19`, `s20`, `s21`; committed; the design record for the five sets and cameras (`L1`–`L16`). The three island slots' probes are now evidence, not the picture |
-| main tree | `film/`, `index.html` | slots 0, 1 and 21 **mounted** 2026-12-05 (`C48`, `L27`): `film/layers/prologue.html`, its host in `index.html`, `film/devices/opening/` (seven modules), the s00 date override in `film/layers/hud.html`, the prologue gate in `film/layers/beam.html`, and the reveal's `TOP_DISC` in `film/layers/world.html`. No worktree was opened; the work is on `main` |
+| main tree | `film/`, `index.html` | slots 0, 1 and 21 **mounted** 2026-12-05 (`C48`, `L27`): `film/layers/prologue.html`, its host in `index.html`, `film/devices/opening/` (six runtime modules), the s00 date override in `film/layers/hud.html`, the prologue gate in `film/layers/beam.html`, and the reveal's `TOP_DISC` in `film/layers/world.html`. No worktree was opened; the work is on `main` |
 | shelf | `work/stage6/s19-20/` | the two clips and their side-by-sides, Git-ignored; the readings are the log's (`L19`–`L20`) |
 | stage dossier | [`reference/nodes/stage6/`](../../reference/nodes/stage6/README.md) | the act's space in the index page, and one folder per slot — `node0`, `node1`, `node19`, `node20`, `node21`, each with `README.md`, `space.md`, `camera.md`, `evidence.md` and `numbers.csv` |
 | records | `design/`, `runtime/log.md` | plan, constraints, choices, rationale, the look page, the content register, the policy sheet, the exit ledger (`scaffold.md` · `C46`); log `L1`–`L25`; stills `runtime/snapshots/` |
