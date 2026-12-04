@@ -5,16 +5,15 @@
 > 2026-12-02, "现在stage5目前做到这里，你把stage6着手做起来如何？", which lifts `C21`'s probe-only
 > split for the frame's mount batch ([`choices.md`](choices.md) · `C33`). Stage 6 is open here, and it is the
 > only stage this pass opens; stages 0–5 stay open, stage 2's C79/C80 closed at `L28`, and
-> stage 5's v38 island was unlanded when this pass opened. It landed at `3e6e965` (`stage5/L98`),
-> so the three slots that waited on it wait no longer ([`choices.md`](choices.md) · C43). The 2026-11-27
-> pass probed the five slots on stand-in content and mounted nothing in `film/`; the mount batch
-> wrote `film/` in this stage's worktree `films/wt1` (branch `stage/6`) for f0–112 and f2432–2739,
-> the shared modules only where the frame needs them, the table only through the clock generator,
-> and no terrain (`stage5/K10`) (`C33`). Slots 19–20 landed first — the void slots, they stand on
-> nothing unbuilt — at `adf10f1` after the four stage-5 conflicts were resolved (`L24`); slots 0, 1
-> and 21 are still probe only, not mounted, and wait on the island (`C41`) — payable since it
-> landed (`C43`) — while slot 21's path holds the reveal's rest pose. Each thing left undone is a row
-> of [`choices.md`](choices.md) naming the stage that pays it.
+> stage 5's v38 island landed at `3e6e965` (`stage5/L98`), so the three slots that waited on it no
+> longer wait ([`choices.md`](choices.md) · C43). Slots 19–20 landed first — the void slots, they
+> stand on nothing unbuilt — at `adf10f1` after the four stage-5 conflicts were resolved (`L24`).
+> Slots 0, 1 and 21 were mounted on 2026-12-05 in the **main tree**, not a new worktree (`C48`,
+> `L27`): `film/layers/prologue.html` carries the opening, the rewind and the loop on the stage-5
+> island, `film/devices/opening/` carries the three poses, and the reveal's last node — the island
+> disc at the top of the J — stands in `film/layers/world.html` (`C41` paid). The film's table stays
+> the clock generator's; no terrain is built here (`stage5/K10`). Each thing left undone is a row of
+> [`choices.md`](choices.md) naming the stage that pays it.
 
 > **The one question.** Are the beginning and the end one object?
 
@@ -106,9 +105,11 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 0 names; its world pose reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 0 · *The path curve*.
 
-**Status.** Probe done — not mounted. L1–L8 and L16: the probe renders the whole slot, `T1.5`
-reads its three phases, and the disc stand measures 51.9 % against the design's 52.7 %. Its mount
-is payable now that Stage 5's island has landed — [`choices.md`](choices.md) · C43.
+**Status.** **Mounted in the main tree** 2026-12-05 (`C48`, `L27`): the stage-5 island stands in
+`layer-prologue` from f0, the glide and drop-back read the probe's three phases, the disc's f63
+stand reads inside the 52.7 % band, and the year comes low and large at f42. The three poses live in
+`film/devices/opening/pose-s00.js`, read by the layer rather than the film's table. `C25`, `C29`
+and `C32` close on this window.
 
 ### T2 · The rewind
 
@@ -125,10 +126,10 @@ is payable now that Stage 5's island has landed — [`choices.md`](choices.md) �
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 1; the move starts before the node's window; the path
   reads [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 1 · *The path curve*.
 
-**Status.** Probe done — not mounted. L9–L10: the tail carries in lit (masked luma 66.2 against
-66.4 on slot 0's f63), the year rolls 2026 → 1950, one slab passes and one burst opens; what is
-stand-in is `C32`'s. Its mount is payable now that Stage 5's island has landed —
-[`choices.md`](choices.md) · C43.
+**Status.** **Mounted in the main tree** 2026-12-05 (`C48`, `L27`): the stage-5 island carries out
+lit over f64–66, the set's head, beam and one reversed slab stand in the void, the odometer rolls
+2026 → 1950, and the one ring burst is the film's own at slot 2, not a second ring here (`T2.3`).
+The year's plate is the HUD's; `C26`, `C27` and `C32` close on this window.
 
 ### T3 · The credit
 
@@ -204,14 +205,16 @@ the node folder's [`evidence.md`](../../../reference/nodes/stage6/README.md) (L1
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 21; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 21 · *The path curve*.
 
-**Status.** Probe done — not mounted. L12–L14: the loop lands on slot 0's pose to the digit in
-position and in speed, its tail pairs sit inside the opening's own band, and the joint is one
-strip. Its mount is payable now that Stage 5's island has landed — [`choices.md`](choices.md) ·
-C43; slot 21's path holds the reveal's rest pose meanwhile.
+**Status.** **Mounted in the main tree** 2026-12-05 (`C48`, `L27`): the loop opens on the opaque
+void with the island small on its line, dives through the canopy, levels out and lands on slot 0's
+first frame in position and in speed. The joint remains one strip; the reveal's curve is not drawn
+under the loop. `C38`, `C39`, `C40`, `C41` close on this window.
 
 ### T6 · Hand-off
 
 - **T6.1** The *hands on* rows of [`constraints.md`](constraints.md), each with its row in
   [`rationale.md`](rationale.md).
 
-**Status.** Done — the three hands-on rows (K10, K11, K12) stand as drafted, each with its rationale row; what the mount still owes is `C25`–`C32`, each naming its payer.
+**Status.** Done — the three hands-on rows (K10, K11, K12) stand, each with its rationale row. The
+mount closed `C25`–`C32`, `C38`–`C41` except `C31`'s island lattice slits, which stay with stage
+5's device; the frame's other open rows are stage 18's seam (`C42`, `C44`) and the acceptance read.

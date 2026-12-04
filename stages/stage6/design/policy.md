@@ -52,18 +52,17 @@ set it.
 | Scope | Status | Plan | In | Out | Pointer | Reason |
 |---|---|---|---|---|---|---|
 | The five probes | **sealed** · P1 | T1–T2, T5–T6 | The five windows as draft probes on stand-in content — the disc stand, the rewind's tail, the reveal's rest, the loop's joint — with the copy guard, the joint strip, and the hand-off rows drafted with them | A second probe before a batch; the film's layers, copy, beam, effects, sound events and mounts — debts with named payers (`C27`) | [`constraints.md`](constraints.md) · K1–K21; [`../runtime/log.md`](../runtime/log.md) · L1–L16 | C22 |
-| The mount batch | **open** · P2 | T3–T4 | Slots 19–20 **landed** at `adf10f1` — the typed credit, the curve and its axis, the camera's keys across the seam, the exit split — with the clips, the stills rounds, the roll's sign fixed, and the four stage-5 conflicts resolved | Slots 0, 1 and 21 (`C43`); the s18 → s19 seam (`C42`, `C44`), a re-take first; the acceptance read | [`choices.md`](choices.md) · C33–C37; [`../runtime/log.md`](../runtime/log.md) · L17–L24 | C33 |
+| The mount batch | **open** · P2 | T1–T5 | Slots 19–20 **landed** at `adf10f1`; slots 0, 1 and 21 **mounted in the main tree** on 2026-12-05 (`C48`, `L28`) — the prologue layer, the three poses, the s00 date, the prologue gates, and the island disc at the top of the J | The s18 → s19 seam (`C42`, `C44`), a re-take first; the island's lattice slits (`C31`); the acceptance read | [`choices.md`](choices.md) · C33–C41, C48; [`../runtime/log.md`](../runtime/log.md) · L17–L28 | C33 |
 | The act's read | **open** · P2 | — | The five windows watched at speed against the temp track, and the person's read of them | The read treated as passed while a debt stands | [`plan.md`](plan.md) · *Done means*; [`../runtime/log.md`](../runtime/log.md) | C33 |
 
 ## Standing
 
 Judged today, 2026-12-05: two periods — the probes sealed at P1, the mount batch open at P2 —
-and six tasks: T1, T2 and T5 probe done but not mounted, T3 and T4 landed on the trunk at
-`adf10f1`, T6 drafted. Three windows stand on the trunk; slots 0, 1 and 21 are probe only. The
-trunk's s18 → s19 seam is broken independently of this mount, and its 2026-12-02 numbers were read
-on the pre-P6 slot 18 (`C42`, `C44`). Nothing the probes hold ships. The direction is the person's:
-slots 0, 1 and 21 now that the island has landed (`C43`), a re-take of the seam before its answers
-are put (`C44`), then the act watched at speed.
+and six tasks: T1–T5 mounted, T3 and T4 at `adf10f1`, T1–T2 and T5 in the main tree (`C48`,
+`L27`), T6 done. All five windows stand; the probes are evidence, not the picture. The trunk's
+s18 → s19 seam is broken independently of this mount, and its 2026-12-02 numbers were read on the
+pre-P6 slot 18 (`C42`, `C44`). The direction is the person's: the seam re-taken before its answers
+are put (`C44`), the island's lattice slits with stage 5, then the act watched at speed.
 
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.

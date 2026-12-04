@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="layer-prologue"] {
+          position: absolute;
+          inset: 0;
+        }
+
+        [data-composition-id="layer-prologue"] canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+        }
+      </style>
+      <div
+        id="layer-prologue"
+        data-composition-id="layer-prologue"
+        data-width="1080"
+        data-height="1920"
+        data-fps="30"
+        data-start="0"
+        data-duration="91.3"
+      >
+        <canvas id="prologue-bg" width="1080" height="1920"></canvas>
+        <canvas id="prologue-stars" width="1080" height="1920"></canvas>
+        <canvas id="prologue-world" width="1080" height="1920"></canvas>
+        <canvas id="prologue-fx" width="1080" height="1920"></canvas>
+      </div>
+      <script type="module">
+        // Stage 6's three unmounted slots, mounted as one prologue layer: slot 0's island glide,
+        // slot 1's rewind, and slot 21's loop. The world is the opening probe's own island — the
+        // same build the loop lands on — so the seam is one terrain, not two. The film's HUD stays
+        // above this layer; the prologue owns only the picture under it.
+        //
+        // The layer is transparent outside its three windows: slot 0 and slot 1 paint their own
+        // opaque ground (the world below must not leak), slot 21 starts transparent so the reveal's
+        // curve remains the line the island arrives on, then paints its sky as the canopy opens.
+        import * as THREE from "/assets/lib/three.module.js";
+        import { FILM, frameOf } from "/film/timing.js";
+        import { PALETTE, rgba } from "/film/systems/tokens.js";
+        import { makeSky, drawSky } from "/film/systems/void.js";
+        import { mountLayer } from "/film/systems/layer.js";
+        import { buildSet } from "/film/devices/opening/set.js";
+        import { islandModel } from "/film/devices/island-model.js";
+        import { makeIslandView } from "/film/devices/island-view.js";
+        import { makeRig } from "/film/devices/opening/rig.js";
+        import { poseAt as poseS00 } from "/film/devices/opening/pose-s00.js";
+        import { poseAt as poseS01, headPark, SLOT_TIMES } from "/film/devices/opening/pose-s01.js";
+        import { poseAt as poseS21 } from "/film/devices/opening/pose-s21.js";
+
+        const S00_END = 64;
+        const S01_END = 112;
+        const S21_START = 2688;
+        const S01_DURATION = (S01_END - S00_END) / FILM.fps;
+        const S01_HEAD_IN = (72 - S00_END) / FILM.fps;
+        const S01_HEAD_PARK = (90 - S00_END) / FILM.fps;
+        const { T_TAIL, T_HOLD } = SLOT_TIMES;
+        const SLAB_F0 = 68;
+        const SLAB_F1 = 80;
+        const SLAB_T0 = (SLAB_F0 - S00_END) / FILM.fps;
+        const SLAB_T1 = (SLAB_F1 - S00_END) / FILM.fps;
+
+        const root = document.getElementById("layer-prologue");
+        const bgCtx = document.getElementById("prologue-bg").getContext("2d");
+        const starCanvas = document.getElementById("prologue-stars");
+        const starCtx = starCanvas.getContext("2d");
+        const fxCtx = document.getElementById("prologue-fx").getContext("2d");
+
+        let currentPose = poseS00;
+        const rig = makeRig(THREE, (t) => currentPose(t));
+        const sky = makeSky(rig);
+        // Stage 5's island, at its own block size: the disc at the top of the J is the film's world,
+        // not the probe's smaller copy (stage6/C43, stage5/K10). The model is turned half about so its
+        // landing rim faces the opening camera, as one-world turns it on its way out.
+        const island = makeIslandView(THREE, islandModel(), {
+          scale: 0.5,
+          births: () => -1000,
+        });
+        island.object.rotation.y = -(20 * Math.PI) / 180;
+        const set = buildSet(THREE, island);
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas: document.getElementById("prologue-world"),
+          antialias: true,
+          alpha: true,
+        });
+        renderer.setSize(FILM.width, FILM.height, false);
+        renderer.setPixelRatio(1);
+        renderer.setClearColor(0x000000, 0);
+
+        const scene = new THREE.Scene();
+        scene.add(set.island.object);
+        scene.add(set.head);
+        scene.add(set.beam);
+        scene.add(set.slab);
+
+        // The line under the disc: the beam's line at rest, the same thin solid the probes use.
+        const line = new THREE.Mesh(
+          new THREE.BoxGeometry(0.09, 42, 0.09),
+          new THREE.MeshBasicMaterial({ color: PALETTE.beamPink }),
+        );
+        line.position.set(0, -41, 0);
+        scene.add(line);
+
+        // The probe's camera stood on a 12.5-unit disc; stage 5's is 15. The poses are the probe's
+        // path at the film's island: one factor keeps the screen measure and the same world.
+        const CAMERA_SCALE = 1.2;
+        const scalePose = (pose, y = 0) => ({
+          ...pose,
+          position: new THREE.Vector3(
+            pose.position.x * CAMERA_SCALE,
+            pose.position.y + y,
+            pose.position.z * CAMERA_SCALE,
+          ),
+          target: new THREE.Vector3(
+            pose.target.x * CAMERA_SCALE,
+            pose.target.y + y,
+            pose.target.z * CAMERA_SCALE,
+          ),
+        });
+        // The island's own canopy is lower than the stand-in's: the glide sits at eye height over
+        // the landing plain, not above it (C31's slits are stage 5's, but the stand is ours).
+        const EYE = -1.6;
+        const park = headPark();
+        const UP = new THREE.Vector3(0, 1, 0);
+        const ease = (p) => {
+          const k = Math.min(Math.max(p, 0), 1);
+          return k * k * (3 - 2 * k);
+        };
+        const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+
+        // Slot 1's backward star streaks: segments of the star field along the head's reversed path,
+        // one direction, seeded once and read by the instant only.
+        const STREAKS = (() => {
+          let seed = 1950;
+          const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+          return Array.from({ length: 34 }, () => ({
+            x: chance() * FILM.width,
+            y: chance() * FILM.height,
+            len: 14 + chance() * 22,
+            alpha: 0.28 + chance() * 0.32,
+            speed: 42 + chance() * 40,
+          }));
+        })();
+        const STREAK_DIR = { x: -0.514, y: -0.857 };
+
+        const GLOW = 18;
+        const glowSprite = (() => {
+          const c = document.createElement("canvas");
+          c.width = c.height = 64;
+          const g = c.getContext("2d");
+          const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grad.addColorStop(0, PALETTE.core);
+          grad.addColorStop(0.1, PALETTE.core);
+          grad.addColorStop(0.32, rgba(PALETTE.ember, 0.85));
+          grad.addColorStop(1, rgba(PALETTE.ember, 0));
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 64, 64);
+          return c;
+        })();
+
+        function drawGlow(x, y, radius, alpha) {
+          fxCtx.save();
+          fxCtx.translate(x, y);
+          fxCtx.scale(radius / GLOW, radius / GLOW);
+          fxCtx.globalAlpha = alpha;
+          fxCtx.drawImage(glowSprite, -GLOW, -GLOW, 2 * GLOW, 2 * GLOW);
+          fxCtx.restore();
+          fxCtx.globalAlpha = 1;
+        }
+
+        const headAt = (t) => {
+          const out = new THREE.Vector3(1.5, 0.4, 0);
+          if (t < S01_HEAD_IN) return out;
+          if (t < S01_HEAD_PARK) {
+            const u = ease((t - S01_HEAD_IN) / (S01_HEAD_PARK - S01_HEAD_IN));
+            return out.lerp(park, u);
+          }
+          const leave = clamp01((t - T_HOLD) / (S01_DURATION - T_HOLD));
+          return park.clone().add(new THREE.Vector3(-0.16 * leave, -0.13 * leave, 0));
+        };
+
+        const skyS00 = (t) => {
+          const k = clamp01((t - 45 / FILM.fps) / (57 / FILM.fps - 45 / FILM.fps));
+          const u = k * k * (3 - 2 * k);
+          return { mixed: new THREE.Color(PALETTE.sky).lerp(new THREE.Color(PALETTE.void), u), u };
+        };
+
+        const skyS21 = (t) => {
+          const k = clamp01((t - 12 / FILM.fps) / (24 / FILM.fps - 12 / FILM.fps));
+          const w = k * k * (3 - 2 * k);
+          return {
+            mixed: new THREE.Color(PALETTE.void).lerp(new THREE.Color(PALETTE.sky), w),
+            w,
+            v: 1 - w,
+          };
+        };
+
+        function skyOf(color, frame) {
+          const sky = typeof color === "string" ? color : `#${color.getHexString()}`;
+          island.setSky(sky, sky, sky);
+          island.setFrame(frame);
+        }
+
+        function clear() {
+          bgCtx.clearRect(0, 0, FILM.width, FILM.height);
+          starCtx.clearRect(0, 0, FILM.width, FILM.height);
+          fxCtx.clearRect(0, 0, FILM.width, FILM.height);
+          root.style.opacity = "0";
+          set.island.object.visible = false;
+          set.head.visible = false;
+          set.beam.visible = false;
+          set.slab.visible = false;
+          line.visible = false;
+        }
+
+        function drawStars(t, opacity) {
+          starCanvas.style.opacity = opacity.toFixed(3);
+          if (opacity > 0) drawSky(starCtx, sky, t);
+          else starCtx.clearRect(0, 0, FILM.width, FILM.height);
+        }
+
+        function drawS00(t, frame) {
+          currentPose = poseS00;
+          const pose = scalePose(poseS00(t), EYE);
+          const look = skyS00(t);
+          skyOf(look.mixed, frame);
+
+          bgCtx.clearRect(0, 0, FILM.width, FILM.height);
+          bgCtx.fillStyle = `#${look.mixed.getHexString()}`;
+          bgCtx.fillRect(0, 0, FILM.width, FILM.height);
+          drawStars(t, look.u);
+
+          set.island.object.visible = true;
+          line.visible = true;
+          set.head.visible = false;
+          set.beam.visible = false;
+          set.slab.visible = false;
+          root.style.opacity = "1";
+          rig.applyPose(rig.lens, pose);
+          renderer.render(scene, rig.lens);
+        }
+
+        function drawS01(t, frame) {
+          currentPose = poseS01;
+          const pose = poseS01(t);
+          const shot = t <= T_TAIL ? scalePose(pose, EYE) : pose;
+          skyOf(PALETTE.void, frame);
+
+          bgCtx.clearRect(0, 0, FILM.width, FILM.height);
+          bgCtx.fillStyle = PALETTE.void;
+          bgCtx.fillRect(0, 0, FILM.width, FILM.height);
+
+          starCtx.clearRect(0, 0, FILM.width, FILM.height);
+          drawSky(starCtx, sky, t);
+          starCtx.strokeStyle = PALETTE.paper;
+          starCtx.lineCap = "butt";
+          for (const s of STREAKS) {
+            const off = (s.speed * t) % FILM.height;
+            const x = (((s.x + STREAK_DIR.x * off) % FILM.width) + FILM.width) % FILM.width;
+            const y = (((s.y + STREAK_DIR.y * off) % FILM.height) + FILM.height) % FILM.height;
+            starCtx.globalAlpha = s.alpha;
+            starCtx.lineWidth = 2;
+            starCtx.beginPath();
+            starCtx.moveTo(x, y);
+            starCtx.lineTo(x - STREAK_DIR.x * s.len, y - STREAK_DIR.y * s.len);
+            starCtx.stroke();
+          }
+          starCtx.globalAlpha = 1;
+          starCanvas.style.opacity = "1";
+
+          const inTail = t < T_TAIL;
+          set.island.object.visible = inTail;
+          line.visible = false;
+          const headWorld = headAt(t);
+          const headOn = t >= S01_HEAD_IN;
+          set.head.visible = headOn;
+          if (headOn) {
+            set.head.position.copy(headWorld);
+            set.head.quaternion.setFromUnitVectors(UP, pose.up);
+            const swell = 1 + 0.35 * ease(clamp01((t - S01_HEAD_PARK) / (T_HOLD - S01_HEAD_PARK)));
+            set.head.scale.set(swell, swell, swell);
+          }
+          set.beam.visible = !inTail;
+          if (!inTail) {
+            set.beam.position.copy(park);
+            set.beam.quaternion.setFromUnitVectors(UP, pose.up);
+          }
+
+          const slabOn = t >= SLAB_T0 && t <= SLAB_T1;
+          set.slab.visible = slabOn;
+          if (slabOn) {
+            const u = ease((t - SLAB_T0) / (SLAB_T1 - SLAB_T0));
+            set.slab.position.set(1.3 - 2.6 * u, 0.5, -1.5);
+            set.slab.rotation.set(-0.25, 0.22 - 0.44 * u, 0.06 * (u - 0.5));
+            const bell = Math.sin(Math.PI * u);
+            set.slab.traverse((child) => {
+              if (child.material) {
+                child.material.opacity = (child.material.userData.baseOpacity ?? 1) * bell;
+              }
+            });
+          }
+
+          root.style.opacity = "1";
+          rig.applyPose(rig.lens, shot);
+          renderer.render(scene, rig.lens);
+
+          fxCtx.clearRect(0, 0, FILM.width, FILM.height);
+          const project = rig.projectorAt(t);
+          const headScreen = project(headWorld.x, headWorld.y, headWorld.z);
+          if (headOn && headScreen.front) {
+            const swell = 1 + 0.35 * ease(clamp01((t - S01_HEAD_PARK) / (T_HOLD - S01_HEAD_PARK)));
+            fxCtx.globalCompositeOperation = "lighter";
+            drawGlow(headScreen.x, headScreen.y, GLOW * Math.sqrt(pose.zoom) * swell, 0.9);
+            fxCtx.globalCompositeOperation = "source-over";
+          }
+        }
+
+        function drawS21(t, frame) {
+          currentPose = poseS21;
+          const level = Math.min(Math.max((t - 0.8) / (1.6667 - 0.8), 0), 1);
+          const base = scalePose(poseS21(t), EYE * ease(level));
+          // The loop does not cut to a centred wide: it takes the reveal's disc where it stood, at
+          // the top of the J, and trucks back to the wide over the first six frames. The shift is the
+          // camera's own, in its screen plane, so the island keeps its place through the cut.
+          const settle = 1 - ease(clamp01(t / 0.2));
+          let pose = base;
+          if (settle > 0) {
+            const lens = new THREE.PerspectiveCamera(FILM.fov, FILM.width / FILM.height, 0.1, 1e3);
+            rig.applyPose(lens, base);
+            const right = new THREE.Vector3().setFromMatrixColumn(lens.matrixWorld, 0).normalize();
+            const up = new THREE.Vector3().setFromMatrixColumn(lens.matrixWorld, 1).normalize();
+            pose = {
+              ...base,
+              position: base.position.clone(),
+              target: base.target
+                .clone()
+                .addScaledVector(right, -49.8 * settle)
+                .addScaledVector(up, -84.4 * settle),
+              up: base.up.clone(),
+            };
+          }
+          const look = skyS21(t);
+          skyOf(look.mixed, frame);
+
+          bgCtx.clearRect(0, 0, FILM.width, FILM.height);
+          bgCtx.fillStyle = `#${look.mixed.getHexString()}`;
+          bgCtx.fillRect(0, 0, FILM.width, FILM.height);
+          drawStars(t, look.v);
+
+          set.island.object.visible = true;
+          line.visible = true;
+          set.head.visible = false;
+          set.beam.visible = false;
+          set.slab.visible = false;
+          // The reveal's curve is the set before this cut, not a layer under the island; the loop
+          // opens on black and the disc, as the slot's probe does.
+          root.style.opacity = "1";
+          rig.applyPose(rig.lens, pose);
+          renderer.render(scene, rig.lens);
+        }
+
+        mountLayer("layer-prologue", (t) => {
+          const frame = frameOf(t);
+          clear();
+          if (frame < S00_END) {
+            drawS00(t, frame);
+            return;
+          }
+          if (frame < S01_END) {
+            drawS01((frame - S00_END) / FILM.fps, frame);
+            return;
+          }
+          if (frame >= S21_START) {
+            drawS21((frame - S21_START) / FILM.fps, frame);
+          }
+        });
+      </script>
+    </template>
+  </body>
+</html>

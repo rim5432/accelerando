@@ -39,7 +39,7 @@
         // is the world's; this layer projects through the camera's pose for the same instant and so
         // does not depend on which layer is drawn first.
         import * as THREE from "/assets/lib/three.module.js";
-        import { FILM, HUD_EXIT, frameOf } from "/film/timing.js";
+        import { FILM, HUD_EXIT, frameOf, nodeAtFrame } from "/film/timing.js";
         import { mountLayer } from "/film/systems/layer.js";
         import { PIXEL, makeCameraSystem } from "/film/systems/camera.js";
         import { makeBeam } from "/film/systems/beam.js";
@@ -52,6 +52,9 @@
         const GLOW = 56; // the glow's radius on the film's canvas at a station, in pixels
         const FLARE = 0.6; // the share of that radius a note's lift adds as a second pass: a glow's alpha is held at one, so a light past it is drawn again rather than brighter (stage2/C94)
         const REACH = 1500; // px: past this the shockwave's band has left the frame
+        // The opening, rewind and loop own the head's light while they are on screen: their probes
+        // draw the glow and the leave's burst, and a second head here would double both.
+        const PROLOGUE = new Set(["s00", "s01", "s21"]);
 
         // The shock of an arrival is a band of the head's own light, drawn round it where it strikes.
         function drawImpact(t) {
@@ -154,6 +157,7 @@
         }
         mountLayer("layer-beam", (t) => {
           ctx.clearRect(0, 0, FILM.width, FILM.height);
+          if (PROLOGUE.has(nodeAtFrame(frameOf(t))?.id)) return;
           const light = beam.lightAt(t);
           // The words' beat alone: the head at its own light, lifted by the note (stage2/C94). The
           // arrival's own flare is not doubled — the burst already draws the head white.

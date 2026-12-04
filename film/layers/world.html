@@ -53,6 +53,8 @@
         import { journeyAt } from "/film/systems/journey.js";
         import { makeBeam } from "/film/systems/beam.js";
         import { makeWake } from "/film/systems/wake.js";
+        import { islandModel } from "/film/devices/island-model.js";
+        import { makeIslandView } from "/film/devices/island-view.js";
         import {
           makeCurveTrail,
           makeCurveTube,
@@ -100,6 +102,19 @@
         // behind the head, so the line runs off-screen to it and the world curve stays withheld.
         const curveTube = makeCurveTube(THREE, rig.curve);
         scene.add(curveTube);
+
+        // The reveal's last node (stage 6 · C41): the island disc at the top of the J, the same
+        // stage-5 island the loop lands in, stood on the curve's end and held for the reveal only.
+        const TOP_DISC = makeIslandView(THREE, islandModel({ radius: 30 }), {
+          scale: 0.6,
+          births: () => -1000,
+        });
+        TOP_DISC.object.position.set(160, 240, 0);
+        TOP_DISC.object.rotation.y = (-20 * Math.PI) / 180;
+        TOP_DISC.object.visible = false;
+        TOP_DISC.setFrame(0);
+        TOP_DISC.setSky(PALETTE.void, PALETTE.void, PALETTE.void);
+        scene.add(TOP_DISC.object);
         // Slot 9's trail (stage4/C68): the ridden stretch as light — laid behind the head as it races in, then
         // running back along the curve to the frame's edge once it has struck — in place of the tube's thread.
         const trail = makeCurveTrail(THREE, rig.curve, paramOf(NODES.find((n) => n.id === "s09")));
@@ -431,6 +446,10 @@
         // Everything of one instant, posed: the camera, the head, the devices' knock.
         function stand(t) {
           rig.applyPose(camera, rig.poseAt(t));
+          // The reveal's last node stands at the curve's end from the reveal's first frame; the
+          // loop layer takes the picture from f2688 and the disc is not drawn under it.
+          const atFrame = Math.round(t * FILM.fps);
+          TOP_DISC.object.visible = atFrame >= 2528 && atFrame < 2688;
           const light = Math.max(beam.lightAt(t), 0.05);
           // The curve's window follows the head: the ridden stretch behind it shows, the stretch ahead
           // stays clipped until the reveal slot, when the whole tube draws as built. Once the head has

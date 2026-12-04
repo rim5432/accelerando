@@ -66,6 +66,25 @@
           letter-spacing: 0.08em;
         }
 
+        /* Slot 0's year is the world's own title: low, large, left, over the island rather than
+           over the sky. The probe's measure, kept on mount (stage6/T1.4). */
+        #layer-hud-date.s00-date {
+          top: auto;
+          bottom: 236px;
+          left: 96px;
+          width: auto;
+          height: 132px;
+          font-size: 132px;
+          line-height: 132px;
+          letter-spacing: 0.02em;
+          text-align: left;
+          text-shadow: 0 2px 6px rgb(0 0 0 / 35%);
+        }
+
+        #layer-hud-date.s00-date .reel {
+          --step: 132px;
+        }
+
         #layer-hud-title {
           top: 500px;
           height: 80px;
@@ -194,7 +213,9 @@
           const hud = hudAt(t);
           drawHud(hud);
           applyNotePlace(hud.notePlace);
-          applyCard(nodeAtFrame(frameOf(t))?.id);
+          const nodeId = nodeAtFrame(frameOf(t))?.id;
+          applyCard(nodeId);
+          fields.date.classList.toggle("s00-date", nodeId === "s00");
           root.style.opacity = hud.opacity;
           fields["line-1"].style.opacity = hud.first;
           fields["line-2"].style.opacity = hud.first;

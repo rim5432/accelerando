@@ -5,29 +5,14 @@ where the open items are. The stage holds the film's frame — the state the loo
 travel that lands there — five windows of one batch: frames 0–112 and 2432–2739, 419 frames /
 13.9667 s.
 
-**Now (2026-12-05).** The five windows are probed on stand-in content (`L1`–`L16`; five probe
-folders, 507 files). The mount batch opened 2026-12-02
-([`design/policy.md`](design/policy.md) · P2, [`design/choices.md`](design/choices.md) · C33) in
-the stage worktree `films/wt1` (branch `stage/6`, opened from trunk `7473387`): slots 19 and 20 are
-**landed on the trunk at `adf10f1`** — the credit's two typed lines, the reveal's curve as its own
-device, `curve-axis.js`, the camera as key poses on `STORYBOARD.md`'s camera lines, and the head's
-exit. The branch's four conflicts with stage 5's land were resolved before the land; the generated
-tables were regrown on the trunk and were not carried from the branch (`L21`, `L24`). Their clips
-stand on the shelf: `work/stage6/s19-20/s19-20-v2.mp4` (f2432–2687, 256 f, 1,984,030 B, sha1
-`22b52109d6dfe535e2904b6bd63c3dabe7c20499`) and
-`work/stage6/s19-20/seam-18-19-v1.mp4` (f2400–2459, 60 f, 616,743 B), with their side-by-sides
-(`L19`–`L20`). Slots 0, 1 and 21 are **probe only, not mounted**; their mounts are payable now that
-stage 5's island has landed (`C43`), and slot 21's path still holds the reveal's rest pose. The seam
-into the credit is broken on the trunk at f2432 — slot 18's field is cut without a clear — a
-stage-18 debt (`C42`, `L20`), its numbers read on the pre-P6 slot 18 (`C44`). No acceptance read has
-been made: the person has not watched the act at speed.
+**Now (2026-12-05).** The five windows stand on the trunk. Slots 19–20 landed at `adf10f1`; slots 0, 1 and 21 were mounted in the main tree (`C48`, `L27`), not in a worktree: a new `layer-prologue` (`film/layers/prologue.html`, hosted by `index.html`) carries the opening, the rewind and the loop on stage 5's own island, `film/devices/opening/` carries their poses, the film's beam is gated off across the three windows, and the s00 year is read low and large. The reveal's last node — the island disc at the top of the J — is stood in `film/layers/world.html` (`TOP_DISC`) for f2528–2688, so `C41` is paid. The loop opens on the opaque void and lands on slot 0's pose; slot 1's pull-back tail carries the island out lit and the one ring burst stays the film's own at slot 2. `C25`, `C26`, `C27`, `C29`, `C32`, `C38`, `C39`, `C40` and `C41` close on the three windows. What remains open is stage 18's seam (`C42`, `C44`), the island's lattice slits (`C31`), and the act's acceptance read: the person has not watched the delivered picture at speed.
 
 ## Layers
 
 | layer | where | state |
 |---|---|---|
-| probes | `probes/` | five draft windows on stand-in content — `s00`, `s01`, `s19`, `s20`, `s21`; committed; the design record for the five sets and cameras (`L1`–`L16`) |
-| worktree | `films/wt1/` (branch `stage/6`) | slots 19–20 **landed** at `adf10f1` — `film/layers/{beam,hud,world}.html`, `film/systems/{camera,curve,hud,void}.js`, `film/devices/curve-axis.js` and its readers; the four stage-5 conflicts resolved in `ca372f2`; the sandbox removed after the land (`C33`, `L24`). The generated tables were regrown on the trunk, not carried (`L21`) |
+| probes | `probes/` | five draft windows on stand-in content — `s00`, `s01`, `s19`, `s20`, `s21`; committed; the design record for the five sets and cameras (`L1`–`L16`). The three island slots' probes are now evidence, not the picture |
+| main tree | `film/`, `index.html` | slots 0, 1 and 21 **mounted** 2026-12-05 (`C48`, `L27`): `film/layers/prologue.html`, its host in `index.html`, `film/devices/opening/` (seven modules), the s00 date override in `film/layers/hud.html`, the prologue gate in `film/layers/beam.html`, and the reveal's `TOP_DISC` in `film/layers/world.html`. No worktree was opened; the work is on `main` |
 | shelf | `work/stage6/s19-20/` | the two clips and their side-by-sides, Git-ignored; the readings are the log's (`L19`–`L20`) |
 | stage dossier | [`reference/nodes/stage6/`](../../reference/nodes/stage6/README.md) | the act's space in the index page, and one folder per slot — `node0`, `node1`, `node19`, `node20`, `node21`, each with `README.md`, `space.md`, `camera.md`, `evidence.md` and `numbers.csv` |
 | records | `design/`, `runtime/log.md` | plan, constraints, choices, rationale, the look page, the content register, the policy sheet, the exit ledger (`scaffold.md` · `C46`); log `L1`–`L25`; stills `runtime/snapshots/` |
@@ -36,13 +21,15 @@ No slot is frozen as a baseline; the log's rows are the record, not a freeze.
 
 ## What exists now
 
-- **Slot 0 · the opening (f0–64).** Probe only — not mounted: the glide forward and the drop back to
-  the disc; the disc stand measures 51.9 % against the design's 52.7 % (`L6`–`L7`, `L16`). Its world
-  path is not yet posed (`C17`), and the mount is payable now that stage 5's island has landed
-  (`C43`).
-- **Slot 1 · the rewind (f64–112).** Probe only — not mounted: the tail carries in lit — masked
-  luma 66.2 against 66.4 on slot 0's f63 — the year rolls 2026 → 1950, one reversed slab passes and
-  one burst opens (`L9`–`L10`). Its mount is payable now that the island has landed (`C43`).
+- **Slot 0 · the opening (f0–64).** **Mounted on the trunk** 2026-12-05 (`C48`, `L27`): the
+  stage-5 island stands in `layer-prologue` from f0; the glide runs at player height and the drop
+  back holds the disc on its line with the year low at the left; the disc's measured width at f63
+  reads inside the design's 52.7 % band, and its f63 pose is the loop's own seam pose.
+- **Slot 1 · the rewind (f64–112).** **Mounted on the trunk** 2026-12-05 (`C48`, `L27`): the
+  stage-5 island carries out lit over f64–66, the set's head, beam and one reversed slab stand in
+  the void, the odometer rolls 2026 → 1950, and the film's one ring burst opens at slot 2 rather
+  than twice (`T2.3`). The head parks at the probe's measured place and the beam's line carries
+  through the black.
 - **Slot 19 · the credit (f2432–2528).** **Landed on the trunk** at `adf10f1`: the two lines type a
   glyph a frame — line 1 f2436–2483, line 2 f2484–2523; the head parks at (227, 998) = 21.0 % W /
   52.0 % H, held f2446–2452, against the reference's 21.0 % / 52.0 %; the slide holds the frame's
@@ -52,9 +39,11 @@ No slot is frozen as a baseline; the log's rows are the record, not a freeze.
   26.0 % H, the curve's box 21.0–79.0 % W and 26.0–75.0 % H at 711.0 units, the dates along the
   bottom at 77.3 % H; the curve's top is back in the frame about f2567 against the original's f2576
   (`L17`, `L19`). Clip: `s19-20-v2.mp4`.
-- **Slot 21 · the loop (f2688–2739).** Probe only — not mounted: the loop lands on slot 0's pose to
-  the digit in position and in speed, its tail pairs sit inside the opening's own band, and the
-  joint is one strip (`L12`–`L14`). Its mount is payable now that the island has landed (`C43`).
+- **Slot 21 · the loop (f2688–2739).** **Mounted on the trunk** 2026-12-05 (`C48`, `L27`): the
+  loop opens on the opaque void with the island small and on its line, dives through the canopy,
+  levels out and lands on slot 0's first frame in position and in speed. The reveal's own curve is
+  not drawn under it (the loop's black is opaque), so the picture is one island again, not a second
+  world.
 - **The seam into the credit.** At f2432 the frame holds slot 18's field — s18's voxel terrain, the
   lower ~45 % of the frame — and at f2432 it is gone, one camera pose across it (`L20`). The
   reference has nothing cut before f2400. The row is stage 18's (`C42`).
@@ -81,8 +70,9 @@ none (`K19`, `K20`).
 
 ## Boundaries
 
-- Stage 6 commits are path-scoped to `stages/stage6/**`; the mount writes `film/` only in
-  `films/wt1` until the land, and then only the shared modules the frame needs (`C33`).
+- Stage 6 commits are path-scoped to `stages/stage6/**` plus the frame's own files it mounts.
+  Slots 19–20 wrote `film/` in `films/wt1` and landed at `adf10f1`; slots 0, 1 and 21 were mounted
+  directly on `main` (`C48`), since stage 7 onward the film is refined on the trunk.
 - Stage 4's film work, stage 5's `films/wt1`, the root `index.html` and
   `stages/stage5/probes/_device-contract/` are other sessions' dirty files; they are not stage 6's.
 - The one GPU lane is `snapshots/lane.ps1`. One render at a time.
@@ -90,8 +80,7 @@ none (`K19`, `K20`).
 
 ## Order of work
 
-The probes (T1, T2, T5) are done; the credit and the reveal (T3, T4) are landed at `adf10f1`; the
-hand-off rows (T6) are drafted. Next: slots 0, 1 and 21 — probe only, not mounted — now that the
-island has landed (`C43`); the seam `C42` re-taken (`C44`) before it is paid; then the act watched
-at speed — the plan's *Done means* line answers only after that, and until then the record keeps
-saying it is open.
+The five windows are mounted: T3–T4 at `adf10f1`, T1–T2 and T5 in the main tree (`C48`, `L27`).
+Next: the seam `C42` re-taken (`C44`) before it is paid, the island's lattice slits (`C31`) left
+with their owner, and the act watched at speed — the plan's *Done means* line answers only after
+that, and until then the record keeps saying it is open.

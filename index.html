@@ -11,9 +11,10 @@
         1. void — 2D canvas: the sky, black with stars at infinity
         2. world — one three.js scene and one camera: the curve, the stations, the red head, the
                    device on stage
-        3. beam — 2D canvas: the head's glow, band and smear at its projected place
-        4. gate  — full-frame hard-cut rectangle, colour and frames from GATES
-        5. hud   — the node's date, title and subtitle; it never moves. Above the gate because the
+        3. prologue — Stage 6's opening, rewind and loop, transparent outside their three windows
+        4. beam — 2D canvas: the head's glow, band and smear at its projected place
+        5. gate  — full-frame hard-cut rectangle, colour and frames from GATES
+        6. hud   — the node's date, title and subtitle; it never moves. Above the gate because the
                    date crosses the black (frame.md); it steps out of the white itself
       The root owns no pixels and no system. Each layer is mounted from the film's tree, and every
       layer reads the one table, film/timing.js. One draw path only: each layer draws
@@ -53,16 +54,20 @@
         z-index: 1;
       }
 
-      #layer-beam {
+      #layer-prologue {
         z-index: 2;
       }
 
-      #layer-gate {
+      #layer-beam {
         z-index: 3;
       }
 
-      #layer-hud {
+      #layer-gate {
         z-index: 4;
+      }
+
+      #layer-hud {
+        z-index: 5;
       }
     </style>
   </head>
@@ -99,13 +104,24 @@
         data-height="1920"
       ></div>
       <div
+        id="layer-prologue"
+        class="clip"
+        data-composition-id="layer-prologue"
+        data-composition-src="film/layers/prologue.html"
+        data-start="0"
+        data-duration="91.3"
+        data-track-index="2"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
         id="layer-beam"
         class="clip"
         data-composition-id="layer-beam"
         data-composition-src="film/layers/beam.html"
         data-start="0"
         data-duration="91.3"
-        data-track-index="2"
+        data-track-index="3"
         data-width="1080"
         data-height="1920"
       ></div>
@@ -116,7 +132,7 @@
         data-composition-src="film/layers/gate.html"
         data-start="0"
         data-duration="91.3"
-        data-track-index="3"
+        data-track-index="4"
         data-width="1080"
         data-height="1920"
       ></div>
@@ -127,7 +143,7 @@
         data-composition-src="film/layers/hud.html"
         data-start="0"
         data-duration="91.3"
-        data-track-index="4"
+        data-track-index="5"
         data-width="1080"
         data-height="1920"
       ></div>
