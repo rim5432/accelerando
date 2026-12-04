@@ -6,7 +6,7 @@
 |---|---|
 | Reference | idx 19 · f2370–2484 · 79.000–82.800 s |
 | Ours | s19 · f2432–2528 · 81.067–84.267 s |
-| Status | mounted, unlanded |
+| Status | landed |
 | HUD | 2026.09.27 · (credit line) Frames rendered in real time by code written by Claude Opus 5.5 · "by YZ" |
 | Device | the beam with its red head and the label 'Claude Opus 5.5' |
 | Verb | sign |
@@ -17,8 +17,7 @@
 - [`space.md`](space.md) — the set: station, geometry, extent, depth band, light, support, what it affords.
 - [`camera.md`](camera.md) — the camera: shot, angle, height, lens, path, states, focus.
 - [`evidence.md`](evidence.md) — the measured correspondence: arrival, hold, departure, still, set observed, camera measured, difference, status.
-- [
-umbers.csv`](numbers.csv) — the anchors and change steps.
+- [`numbers.csv`](numbers.csv) — the anchors and change steps.
 
 The expression stays in the stage's one look page:
 [`stages/stage6/design/aesthetic.md`](../../../../stages/stage6/design/aesthetic.md) · Slot 19.

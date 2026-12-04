@@ -6,7 +6,7 @@
 |---|---|
 | Reference | idx 1 · f60–105 · 2.000–3.500 s |
 | Ours | s01 · f64–112 · 2.133–3.733 s |
-| Status | designed |
+| Status | probe only — not mounted |
 | HUD | 2026 -> 1950 · Rewind · "" |
 | Device | the island leaving the shot; backward star streaks; the beam's red head |
 | Verb | rewind |
@@ -17,8 +17,7 @@
 - [`space.md`](space.md) — the set: station, geometry, extent, depth band, light, support, what it affords.
 - [`camera.md`](camera.md) — the camera: shot, angle, height, lens, path, states, focus.
 - [`evidence.md`](evidence.md) — the measured correspondence: arrival, hold, departure, still, set observed, camera measured, difference, status.
-- [
-umbers.csv`](numbers.csv) — the anchors and change steps.
+- [`numbers.csv`](numbers.csv) — the anchors and change steps.
 
 The expression stays in the stage's one look page:
 [`stages/stage6/design/aesthetic.md`](../../../../stages/stage6/design/aesthetic.md) · Slot 1.

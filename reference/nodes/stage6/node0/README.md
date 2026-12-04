@@ -6,7 +6,7 @@
 |---|---|
 | Reference | idx 0 · f0–60 · 0.000–2.000 s |
 | Ours | s00 · f0–64 · 0.000–2.133 s |
-| Status | designed |
+| Status | probe only — not mounted |
 | HUD | 2026 · World · "" |
 | Device | voxel island: green block hills, block trees, sandy cliffs, a cone of strata below |
 | Verb | reveal |
@@ -17,8 +17,7 @@
 - [`space.md`](space.md) — the set: station, geometry, extent, depth band, light, support, what it affords.
 - [`camera.md`](camera.md) — the camera: shot, angle, height, lens, path, states, focus.
 - [`evidence.md`](evidence.md) — the measured correspondence: arrival, hold, departure, still, set observed, camera measured, difference, status.
-- [
-umbers.csv`](numbers.csv) — the anchors and change steps.
+- [`numbers.csv`](numbers.csv) — the anchors and change steps.
 
 The expression stays in the stage's one look page:
 [`stages/stage6/design/aesthetic.md`](../../../../stages/stage6/design/aesthetic.md) · Slot 0.

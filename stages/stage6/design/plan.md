@@ -8,12 +8,13 @@
 > stage 5's v38 island was unlanded when this pass opened. It landed at `3e6e965` (`stage5/L98`),
 > so the three slots that waited on it wait no longer ([`choices.md`](choices.md) · C43). The 2026-11-27
 > pass probed the five slots on stand-in content and mounted nothing in `film/`; the mount batch
-> writes `film/` in this stage's worktree `films/wt1` (branch `stage/6`) for f0–112 and
-> f2432–2739, the shared modules only where the frame needs them, the table only through the
-> clock generator, and no terrain (`stage5/K10`) (`C33`). Slots 19–20 first — the void slots,
-> they stand on nothing unbuilt; slots 0, 1 and 21 wait for the island (`C41`) — payable since it
-> landed (`C43`) — and slot 21's path holds the reveal's rest pose meanwhile. Each thing left undone is a row of
-> [`choices.md`](choices.md) naming the stage that pays it.
+> wrote `film/` in this stage's worktree `films/wt1` (branch `stage/6`) for f0–112 and f2432–2739,
+> the shared modules only where the frame needs them, the table only through the clock generator,
+> and no terrain (`stage5/K10`) (`C33`). Slots 19–20 landed first — the void slots, they stand on
+> nothing unbuilt — at `adf10f1` after the four stage-5 conflicts were resolved (`L24`); slots 0, 1
+> and 21 are still probe only, not mounted, and wait on the island (`C41`) — payable since it
+> landed (`C43`) — while slot 21's path holds the reveal's rest pose. Each thing left undone is a row
+> of [`choices.md`](choices.md) naming the stage that pays it.
 
 > **The one question.** Are the beginning and the end one object?
 
@@ -102,7 +103,9 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 0 names; its world pose reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 0 · *The path curve*.
 
-**Status.** Done — L1–L8 and L16: the probe renders the whole slot, `T1.5` reads its three phases, and the disc stand measures 51.9 % against the design's 52.7 %. Its mount is payable now that Stage 5's island has landed — [`choices.md`](choices.md) · C43.
+**Status.** Probe done — not mounted. L1–L8 and L16: the probe renders the whole slot, `T1.5`
+reads its three phases, and the disc stand measures 51.9 % against the design's 52.7 %. Its mount
+is payable now that Stage 5's island has landed — [`choices.md`](choices.md) · C43.
 
 ### T2 · The rewind
 
@@ -119,7 +122,10 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 1; the move starts before the node's window; the path
   reads [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 1 · *The path curve*.
 
-**Status.** Done — L9–L10: the tail carries in lit (masked luma 66.2 against 66.4 on slot 0's f63), the year rolls 2026 → 1950, one slab passes and one burst opens; what is stand-in is `C32`'s. Its mount is payable now that Stage 5's island has landed — [`choices.md`](choices.md) · C43.
+**Status.** Probe done — not mounted. L9–L10: the tail carries in lit (masked luma 66.2 against
+66.4 on slot 0's f63), the year rolls 2026 → 1950, one slab passes and one burst opens; what is
+stand-in is `C32`'s. Its mount is payable now that Stage 5's island has landed —
+[`choices.md`](choices.md) · C43.
 
 ### T3 · The credit
 
@@ -138,7 +144,14 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 19; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 19 · *The path curve*.
 
-**Status.** Mounted in the worktree — unlanded ([`choices.md`](choices.md) · C33): the two lines type from the clear a glyph a frame, line 1 f2436–2483 and line 2 f2484–2523; the head parks at (227, 998) = 21.0 % W / 52.0 % H, held f2446–2452, against the reference's 21.0 % / 52.0 %; the slide holds the frame's centre (540, 960) from f2470 to the seam; the exit splits, the lines over its first half and the year over all of it (C36, L17). The land is owed its merge: `git merge-tree HEAD stage/6` reads four conflicts with the trunk's stage-5 land (`3e6e965`) — `film/layers/beam.html`, `film/layers/world.html`, `film/systems/curve.js`, `film/systems/void.js` (`L22`).
+**Status.** **Landed on the trunk** at `adf10f1` ([`choices.md`](choices.md) · C33,
+[`../runtime/log.md`](../runtime/log.md) · L24): the two lines type from the clear a glyph a frame,
+line 1 f2436–2483 and line 2 f2484–2523; the head parks at (227, 998) = 21.0 % W / 52.0 % H, held
+f2446–2452, against the reference's 21.0 % / 52.0 %; the slide holds the frame's centre (540, 960)
+from f2470 to the seam; the exit splits, the lines over its first half and the year over all of it
+(C36, L17). The four conflicts with the trunk's stage-5 land were resolved in `ca372f2` — the
+trunk's island return and pen logic stay, the credit gate and heat window are added — and the
+generated tables were regrown on the trunk, not carried from the branch (`L21`, `L24`).
 
 ### T4 · The reveal
 
@@ -164,7 +177,12 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 20; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 20 · *The path curve*.
 
-**Status.** Mounted in the worktree — unlanded ([`choices.md`](choices.md) · C33): the rush peaks 23.58 u/f at f2564 and falls to 0 by f2592; the rest from f2588 — head (854, 499) = 79.0 % W / 26.0 % H, the curve's box 21.0–79.0 % W and 26.0–75.0 % H at 711.0 units, the dates along the bottom at 77.3 % H; the curve's top is back in the frame about f2567 against the original's f2576; what still differs is the node folder's [`evidence.md`](../../../reference/nodes/stage6/README.md) (L17, L19).
+**Status.** **Landed on the trunk** at `adf10f1` ([`choices.md`](choices.md) · C33,
+[`../runtime/log.md`](../runtime/log.md) · L24): the rush peaks 23.58 u/f at f2564 and falls to 0
+by f2592; the rest from f2588 — head (854, 499) = 79.0 % W / 26.0 % H, the curve's box
+21.0–79.0 % W and 26.0–75.0 % H at 711.0 units, the dates along the bottom at 77.3 % H; the
+curve's top is back in the frame about f2567 against the original's f2576; what still differs is
+the node folder's [`evidence.md`](../../../reference/nodes/stage6/README.md) (L17, L19).
 
 ### T5 · The dive and the loop
 
@@ -183,7 +201,10 @@ landing, so it is fixed first; the travel that lands in it is built towards it.
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 21; the path reads
   [`camera.md`](../../../reference/nodes/stage6/README.md) · Slot 21 · *The path curve*.
 
-**Status.** Done — L12–L14: the loop lands on slot 0's pose to the digit in position and in speed, its tail pairs sit inside the opening's own band, and the joint is one strip. Its mount is payable now that Stage 5's island has landed — [`choices.md`](choices.md) · C43; slot 21's path holds the reveal's rest pose meanwhile.
+**Status.** Probe done — not mounted. L12–L14: the loop lands on slot 0's pose to the digit in
+position and in speed, its tail pairs sit inside the opening's own band, and the joint is one
+strip. Its mount is payable now that Stage 5's island has landed — [`choices.md`](choices.md) ·
+C43; slot 21's path holds the reveal's rest pose meanwhile.
 
 ### T6 · Hand-off
 
