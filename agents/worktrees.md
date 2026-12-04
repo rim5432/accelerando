@@ -3,12 +3,17 @@
 A stage's code is worked in its own worktree at `stages/stage<N>/films/wtN` (`wt1` by default;
 `wt2` for a second line), on branch `stage/<N>` — or `stage/<N>-<tag>` when the stage works a
 named period, the tag read from `wt.tag<N>` (`git config wt.tag3 s3b`; `wt.py new 3 -Tag s3b`).
-Its records do not leave the main tree. One rule for every stage
+Its records do not leave the main tree. One rule for stages 0–6
 (`stage3/C33`): a stage that edits `film/` on the main tree is out of it, and `python tools/wt.py
 doctor` lists the stages with no `films/wtN`; `tools/stage_check.py` rule `P` reports a stage folder
 that carries its bench beside its records. The split is the one
 the stage system already makes: `film/` is what the film is, `stages/` is what the build did. A
 worktree isolates the first; it does not duplicate the second.
+
+**From stage 7 on there is no worktree.** A stage after the frame — 7, 8, 9 and the lock — is
+worked in the main tree: no `films/wtN`, no `stage/<N>` branch, no land, and `wt.py doctor` asks it
+for no workspace. It carries a function, not a period, so it has nothing to land; the trunk's own
+history is its record (`stage1/C90`; first written in `stage8/C6`).
 
 The path is stage-native for one reason: a worktree is a copy of the tree, and a copy parked beside
 the repository belongs to no stage. Put it under the stage that owns the code and its lifetime is

@@ -167,7 +167,7 @@ its record; what it builds is written into `film/` while it is open.
 | `runtime/` | `log.md`, and what runs produced: measurements, sheets of frames, verdicts |
 | `tools/` | The stage's own scripts that take a run — the temp track, the face, the snapshot, a measurement — and their instruments: for a line, which frames at which moments |
 | `probes/` | Compositions and experiments that will not ship. A composition under a stage is a probe; nothing there is promoted to `film/` |
-| `films/wtN/` | The stage's code worktree — `wt1`, or `wt2` for a second line — a copy of the tree Git never carries; created before the first code edit and removed at land; its branch is `stage/<N>`, tagged `stage/<N>-<period>` when the stage works one (`wt.tag<N>`) ([`../AGENTS.md`](../AGENTS.md) · *Worktrees*, [`../agents/worktrees.md`](../agents/worktrees.md)) |
+| `films/wtN/` | The stage's code worktree for stages 0–6 — `wt1`, or `wt2` for a second line — a copy of the tree Git never carries; created before the first code edit and removed at land; its branch is `stage/<N>`, tagged `stage/<N>-<period>` when the stage works one (`wt.tag<N>`) ([`../AGENTS.md`](../AGENTS.md) · *Worktrees*, [`../agents/worktrees.md`](../agents/worktrees.md)). From stage 7 on the row does not apply: the code is worked on the trunk (`stage1/C90`) |
 
 A stage folder is not a bin: it holds the records, the probe sources and the results a run names; a
 build output — `.hyperframes/`, `renders/`, `export/` or `export-*`, `node_modules/`, an mp4, a copy of the
@@ -434,11 +434,12 @@ The history is the build's narrative, and each stage reads its own part of it by
 - **Cite, do not restate.** The body names the records the commit produced or changed —
   `stages/stage3/runtime/log.md · L14`, `stages/stage3/design/choices.md · C3` — and any
   constraint it keeps or changes.
-- **Worktrees:** a stage's code may be worked in one or more workspaces at
-  `stages/stage<N>/films/wtN` (`wt1` default); its records stay on trunk and land with the code.
+- **Worktrees:** stages 0–6 work their code in one or more workspaces at
+  `stages/stage<N>/films/wtN` (`wt1` default); their records stay on trunk and land with the code.
   The rule and its runner are `stage0/C75`, `C76`; the stage-native path and the
   empty-after-land rule are `stage0/C86`; [`../agents/worktrees.md`](../agents/worktrees.md) is
-  the day.
+  the day. **From stage 7 on there is no worktree:** the stage is worked on the trunk, with no
+  branch and no land, because it carries a function and not a period (`stage1/C90`).
 - **A stage's story:** `git log --grep '^stage0/' --reverse`.
 
 ## Working a stage

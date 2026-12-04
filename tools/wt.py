@@ -3,7 +3,8 @@
 
 A stage's code is worked in ``stages/stage<N>/films/wt<N>`` on branch ``stage/<N>`` (or
 ``stage/<N>-wt<N>`` for a second workspace). Its records stay in the main tree and are committed
-there. A stage branch carries code and evidence only; the pre-commit hook refuses a stage record
+there. Stages 0–6 only: from stage 7 the code is worked on the trunk, with no worktree and no
+branch (``stage1/C90``). A stage branch carries code and evidence only; the pre-commit hook refuses a stage record
 or a generated table on it. ``land`` removes the sandbox after the code and the record are
 committed, so a landed workspace leaves no worktree behind.
 
@@ -273,6 +274,8 @@ def cmd_init(_args):
 
 
 def cmd_new(args):
+    if int(args.stage) >= 7:
+        raise WtError("from stage 7 the code is worked on the trunk; no worktree (stage1/C90)")
     if getattr(args, "tag", None):
         if not re.fullmatch(r"[a-z0-9]+", args.tag):
             raise WtError("a tag is lower-case letters and digits (s3b)")
@@ -578,6 +581,8 @@ def cmd_doctor(_args):
     stages = sorted((ROOT / "stages").glob("stage*"))
     no_wt = []
     for stage in stages:
+        if int(stage.name[5:] or 0) >= 7:  # stage1/C90: from stage 7 on, the code is worked on the trunk
+            continue
         plan = stage / "design" / "plan.md"
         if not plan.is_file():
             continue

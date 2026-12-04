@@ -168,11 +168,16 @@ expression. Keep the two apart.
 
 ## Worktrees
 
-A stage's **code** is worked in its own worktree; its **records** stay on trunk. One rule for every
-stage: one or more code workspaces, each at `stages/stage<N>/films/wtN` — `wt1` by default, `wt2`
+A stage's **code** is worked in its own worktree; its **records** stay on trunk. One rule for stages
+0–6: one or more code workspaces, each at `stages/stage<N>/films/wtN` — `wt1` by default, `wt2`
 for a second line — with branch `stage/<N>` for `wt1` and `stage/<N>-wtN` for a later workspace.
 A stage that works a named period tags its branch: `wt.tag<N>` (`git config wt.tag3 s3b`) makes
 `wt1`'s branch read `stage/<N>-<tag>` — `stage/3-s3b` — while the folder stays `films/wtN`.
+
+**From stage 7 on there is no worktree.** A stage after the frame — 7, 8, 9 and the lock — is
+worked in the main tree: no `films/wtN`, no `stage/<N>` branch, no land. It carries a function,
+not a period, so it has nothing to land, and the trunk's own history is its record
+(`stage1/C90`, first recorded in `stage8/C6`). `wt.py doctor` asks no such stage for a workspace.
 The worktree lives under the stage that owns the code, nowhere else: not beside the repository,
 not in `_scratch`, not in a hand-named folder. The branch carries `film/**`, the film's root design
 files (`STORYBOARD.md`, `frame.md`, `BRIEF.md`), and the stage's `probes/**` and runtime JSON. It
@@ -195,9 +200,10 @@ spare. `rm` is for an abandoned line. `wt.ps1` is a four-line forwarder for Powe
 memory; it holds no logic. Read [`agents/worktrees.md`](agents/worktrees.md) before the first one:
 it is the day, the path table and the rules. The split between stages is `stage3/C18`; the
 worktree rule and its runner are `stage0/C75`, `C76`; the stage-native path and the
-empty-after-land rule are `stage0/C86`; the one rule for every stage is `stage3/C33` — `tools/stage_check.py`
+empty-after-land rule are `stage0/C86`; the rule for stages 0–6 is `stage3/C33` — `tools/stage_check.py`
 rule `P` reports a stage folder that carries its bench beside its records, and `python tools/wt.py doctor`
-lists the stages with no `films/wtN`. This changes where code is edited, not who owns which file.
+lists the stages with no `films/wtN` — while from stage 7 the trunk rule is `stage1/C90`. This changes
+where code is edited, not who owns which file.
 
 ## Commands
 

@@ -1,18 +1,23 @@
 # Stage 8 · Polish — the whole film, one thing to a pass
 
-> Not open. Its design-time files are written: its tasks, what it works under, what its design
-> already rests on, and why.
+> Not open. Its design was updated on the person's word of 2026-12-05 — the lens is this stage's
+> (`C4`), its order (`C5`), the trunk (`C6`), its brief (`C7`). Its tasks are cut to lines below,
+> the policy's line holds them ([`policy.md`](policy.md) · P1), and the exits are booked
+> ([`scaffold.md`](scaffold.md)). It opens when the film reads as one take (`stage7/K6`).
 
 > **The one question.** Where is it still weak?
 
+Policy: [`policy.md`](policy.md) — the line and its admission, not a page.
+Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task; `E15` books the shelf.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A line is finished
-when it has a row in the log. Each line is worked as
+when it has a row in the log; each task carries one **Status** line. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
 This stage is worked on the trunk: no `stage/8` branch and no worktree
-([`constraints.md`](constraints.md) · K7; [`choices.md`](choices.md) · C6). It carries a function,
-not a period — its passes are open, and one may be worked beside another's.
+([`constraints.md`](constraints.md) · K7; [`choices.md`](choices.md) · C6; the rule is
+[`stage1`](../stage1/design/choices.md) · C90). It carries a function, not a period — its passes
+are open, and one may be worked beside another's.
 
 No look page, but for the lens. Polish works a weakness the pages of stages 0–6 already name: what
 is weak is read against their *The imagery*, *The camera language* and *The expression*, and a change
@@ -67,10 +72,14 @@ The passes, in this order ([`choices.md`](choices.md) · C2, C5).
   one property, and its list is empty.
 - **T1.2** Each hold: still where the design says still, and moving where it says moving.
 
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
 ### T2 · The camera
 
 - **T2.1** One pass with the copy off: each move earns its keep, or goes. A move that is kept has its
   motive in the plan of its node.
+
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T3 · The devices
 
@@ -79,11 +88,15 @@ The passes, in this order ([`choices.md`](choices.md) · C2, C5).
 - **T3.3** Each device against the one before it, in time order, on one sheet: its generality not
   below the one before it, read as [`roadmap.md`](../../roadmap.md) says of *Scale rises*.
 
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
 ### T4 · Copy and type
 
 - **T4.1** Each string at its size, on its own ground (`K4`).
 - **T4.2** Each decode and each typed beat on a strip: a glyph a frame where the design says so, and
   nothing smeared that is to be read at that moment.
+
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T5 · Light and material
 
@@ -91,6 +104,8 @@ The passes, in this order ([`choices.md`](choices.md) · C2, C5).
   film.
 - **T5.2** Each material family against its one model, as `frame.md` names it: wireframes, voxels,
   tubes, lit boards, panels.
+
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T6 · The lens
 
@@ -107,12 +122,16 @@ the transfer is one and every frame carries it.
   equals the frame played in order.
 - **T6.4** The fringe: a slight chromatic aberration at the frame's edge, and nowhere else.
 
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
 ### T7 · Sampling
 
 - **T7.1** The shutter's instants each carry a sub-pixel offset, so N instants are N samples of the
   picture and not N copies of one. *Comes to:* an edge on a hold, measured, against the same edge
   at one instant.
 - **T7.2** `stage0/C54` paid: the accumulation path's fix chosen and measured at delivery quality.
+
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T8 · Light
 
@@ -124,6 +143,8 @@ the transfer is one and every frame carries it.
 - **T8.3** Contact occlusion: baked where a surface is built — the continent's openness is the first
   — and a ground darkening under each body that touches a floor.
 
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
 ### T9 · Surface and the dark side
 
 - **T9.1** The terminator: a lit solid's shadow side falls to a low floor, and the floor is low
@@ -134,11 +155,15 @@ the transfer is one and every frame carries it.
 - **T9.4** A flat fill is a lit solid: a `MeshBasicMaterial` that stands for matter gives way to
   `film/systems/materials.js`. *Comes to:* the count of flat fills in `film/`, before and after.
 
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
 ### T10 · Line weight
 
 - **T10.1** `line()` draws a line with a width in pixels — a strip, round-capped, a core and a halo
   — in place of the one pixel GL gives. *Comes to:* no `LineBasicMaterial` left in `film/`, and the
   widest and the thinnest line in the film named in `frame.md`.
+
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T11 · Glow that lights
 
@@ -146,16 +171,22 @@ the transfer is one and every frame carries it.
   head's spill already is (`film/systems/materials.js`). *Comes to:* the count of additive
   materials in `film/`, before and after, and each one left names why it is not a light.
 
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
 ### T12 · Depth blur
 
 - **T12.1** The gather's taps: enough of them to carry the radius without the shutter's help, and
   the near band bleeds over what is in focus. The radius law stays one (`film/layers/world.html` ·
   `dofAt`); only the gather changes.
 
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
 ### T13 · The deltas
 
 - **T13.1** Each delta recorded in the design, one to a line: closed, or re-recorded as deliberate
   (`K3`). The lens passes raise deltas of their own; they are on this list.
+
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T14 · Cost
 
@@ -163,7 +194,11 @@ the transfer is one and every frame carries it.
   seconds per frame, by scene, in the log, beside stage 7's number, and the lens's share of the
   difference named.
 
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+
 ### T15 · Hand-off
 
 - **T15.1** The *hands on* rows of [`constraints.md`](constraints.md), each with its row in
   [`rationale.md`](rationale.md); the sheet of T5.1 under `runtime/`, named in the log.
+
+**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
