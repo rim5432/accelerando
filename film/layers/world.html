@@ -82,6 +82,7 @@
         import { makeSelfBuild } from "/film/devices/self-build.js";
         import { makeWorldSeed } from "/film/devices/world-seed.js";
         import { makeEquationFlow } from "/film/devices/equation-flow.js";
+        import { makeCurveAxis } from "/film/devices/curve-axis.js";
         import { ISLAND_RETURN, makeOneWorld } from "/film/devices/one-world.js";
 
         const canvas = document.getElementById("layer-world-canvas");
@@ -132,6 +133,7 @@
           ["s14", makeWorldSeed],
           ["s15", makeOneWorld],
           ["s18", makeEquationFlow],
+          ["s20", makeCurveAxis],
         ].map(([id, make]) => {
           const node = NODES.find((n) => n.id === id);
           const { object, park, play, pass, pen, sharp, flat, soft, speed, knock, follow, reads } =
@@ -370,7 +372,9 @@
         // The rows the mount batch added stand only inside their node's window: one slot's world may
         // not leak into the next (see the gate in `stand`). A device that needs to outlive its window
         // — the carried s07 — is not in this set and keeps its own entrance and exit in `play`.
-        const SLOT_GATED = new Set(["s11", "s12", "s13", "s14", "s15", "s18"]);
+        const CREDIT = NODES.find((node) => node.id === "s19").f0;
+        const HEAT = 0.006; // of the clock the cut is carried past the end: clear of the heat's 0.0045
+        const SLOT_GATED = new Set(["s11", "s12", "s13", "s14", "s15", "s18", "s20"]);
         // A slot whose line stands lit up to the curve's end from its first frame, before the head has ridden there:
         // its set is in the picture as the window opens, and the dot races up the line to the dock (stage5 · slot 18, K13).
         const LINE_TO_END = { s18: 1 };
@@ -448,6 +452,18 @@
             if (standNode.id === "s10") {
               curveTube.setWindow(journeyAt(t).s, false, 0);
               trail.set(journeyAt(t).s, since, 0);
+            } else if (frame >= CREDIT) {
+              // From the credit the whole tube stands as built: the line the head signs on is the curve's
+              // own last stretch (stage 6, slot 19). Its heat gives up along that stretch over the HUD's
+              // exit — the cut moves past the end, where no ring stands — as the stub's did in three once
+              // the head had parked (C52).
+              const { f0, f1 } = HUD_EXIT;
+              curveTube.setWindow(
+                journeyAt(t).s + (HEAT * Math.max(0, frame - f0)) / (f1 - f0),
+                false,
+                1,
+              );
+              trail.set(journeyAt(t).s, since, 0);
             } else if (frame >= HUD_EXIT.f0) curveTube.setWindow(journeyAt(t).s, true);
             else if (tunnel) {
               curveTube.setWindow(journeyAt(t).s, false, 0);
@@ -472,6 +488,9 @@
               );
             trail.set(journeyAt(t).s, since, tunnel ? off : 0);
           };
+          // The head is off from the end of the HUD's exit (stage 6, K17): it has left the film with the
+          // warp's rush, and nothing of it stands at the top of the curve when the top comes back.
+          head.visible = frame < HUD_EXIT.f1;
           head.position.copy(rig.headHere(t));
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
           head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
@@ -577,6 +596,10 @@
             // carry their own entrances and exits inside `play`; the mount batch's rows are gated here
             // instead, so a slot cannot inherit its neighbour's world — before this gate, the s15 island
             // and the s14 cloud stood in s16's paper, s17's black and s18's field (stage5 · mount).
+            // A slot's device stands only inside its own window. The act's earlier devices (s02–s10)
+            // carry their own entrances and exits inside `play`; the mount batch's rows are gated here
+            // instead, so a slot cannot inherit its neighbour's world — before this gate, the s15 island
+            // and the s14 cloud stood in s16's paper, s17's black and s18's field (stage5 · mount).
             // Slot 15's island is born inside slot 14's window, from the rim under its stand — the ground its
             // camera comes down onto (Frame 14's join) — and stands through slots 16 and 17: its light washing the
             // frame to the white gate, then out of the white again, the world slot 17's camera falls out of, until
@@ -587,6 +610,10 @@
             const opens = again ? ISLAND_RETURN : island ? 1676 : node.f0;
             const closes = again ? FILM.frames : island ? BLACK_GATE.f0 : node.f1;
             if (SLOT_GATED.has(node.id)) object.visible = frame >= opens && frame < closes;
+            // From the credit no device stands in the world but the reveal's own axis (stage 6, slots
+            // 19–20): the curve is the only thing left, and the stations' tiny grey bulk is not its markers.
+            // (The island's stage-5 return otherwise stands through slot 18's last state to the film's end.)
+            if (node.id !== "s20" && frame >= CREDIT) object.visible = false;
             if (!object.visible) continue;
             object.position.copy(rest);
             object.quaternion.copy(facing);

@@ -64,6 +64,10 @@ const FADE = {
   // scatter of faint specks, the last node's ground (stage5/A39).
   s17: { keep: 0, light: 0 },
   s18: { keep: 0.25, light: 0.6 },
+  // The frame's two void slots (stage 6): a sparse sky of small dots, as the reference's credit and its
+  // reveal hold, the soft discs all but gone (`soft`, the share they keep beside the bands').
+  s19: { keep: 0.3, light: 0.9, soft: 0.08 },
+  s20: { keep: 0.25, soft: 0.08 },
 };
 const FADE_IN = 8; // frames
 // The rain (stage4/C41): where the reference draws a layer of streaks while a device arrives or leaves
@@ -255,10 +259,11 @@ function rainAt(node, frame) {
   );
 }
 
-const WHOLE = { keep: 1, light: 1 };
+const WHOLE = { keep: 1, light: 1, soft: 1 };
 const mix = (a, b, u) => ({
   keep: a.keep + (b.keep - a.keep) * u,
   light: a.light + (b.light - a.light) * u,
+  soft: (a.soft ?? 1) + ((b.soft ?? 1) - (a.soft ?? 1)) * u,
 });
 const over = (frame, from) => Math.min(1, Math.max(0, (frame - from) / FADE_IN));
 // What the sky keeps at an instant: a slot that fades takes its share from FADE_IN frames into its
@@ -306,6 +311,7 @@ export function drawSky(ctx, sky, t) {
   // magnification, so the light a frame carries is the same at every stand, in fewer, brighter stars.
   const fade = fadingOf(frameOf(t));
   const share = Math.min(1, sky.rig.moveAt(t).zoom ** 2) * fade.keep;
+  const soft = share * (fade.soft ?? 1);
   for (const { size, alpha, stars, depth, pow } of sky.bands) {
     const { x0, y0, x1, y1 } = seen(depth[1]);
     for (let shade = 0; shade < SHADES.length; shade++)
@@ -348,7 +354,7 @@ export function drawSky(ctx, sky, t) {
   const near = seen(TWINKLE.depth[1]);
   for (const spark of sky.sparks) {
     if (
-      spark.keep >= share ||
+      spark.keep >= soft ||
       spark.x < near.x0 ||
       spark.x > near.x1 ||
       spark.y < near.y0 ||
@@ -363,7 +369,7 @@ export function drawSky(ctx, sky, t) {
   const room = seen(BOKEH.depth[1]);
   for (const star of sky.soft) {
     if (
-      star.keep >= share ||
+      star.keep >= soft ||
       star.x < room.x0 ||
       star.x > room.x1 ||
       star.y < room.y0 ||
@@ -373,7 +379,7 @@ export function drawSky(ctx, sky, t) {
     if (!now(star.x, star.y, star.z, b).front) continue;
     ctx.globalAlpha = star.alpha * fade.light;
     const moved = was && was(star.x, star.y, star.z, a).front && Math.hypot(b.x - a.x, b.y - a.y);
-    if (star.keep * Math.sqrt(Math.max(1, moved / star.r)) >= share) continue;
+    if (star.keep * Math.sqrt(Math.max(1, moved / star.r)) >= soft) continue;
     if (!moved) {
       ctx.drawImage(sky.sprite, b.x - star.r, b.y - star.r, 2 * star.r, 2 * star.r);
       continue;

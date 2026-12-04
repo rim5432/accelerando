@@ -39,7 +39,7 @@
         // is the world's; this layer projects through the camera's pose for the same instant and so
         // does not depend on which layer is drawn first.
         import * as THREE from "/assets/lib/three.module.js";
-        import { FILM } from "/film/timing.js";
+        import { FILM, HUD_EXIT, frameOf } from "/film/timing.js";
         import { mountLayer } from "/film/systems/layer.js";
         import { PIXEL, makeCameraSystem } from "/film/systems/camera.js";
         import { makeBeam } from "/film/systems/beam.js";
@@ -166,7 +166,8 @@
           // The glow is drawn at every instant of the exposure: a smear where the head moves, a halo
           // where it does not. Each instant is measured at its own depth — a dash changes it from one
           // end of the smear to the other.
-          for (const time of instants) {
+          // The head is off from the end of the HUD's exit, in the world and here (stage 6, K17).
+          for (const time of frameOf(t) < HUD_EXIT.f1 ? instants : []) {
             const at = rig.projectAt(time, rig.headHere(time));
             if (!at.front) continue;
             const radius = GLOW * Math.sqrt(glowZoom(time)) * (1 + 0.12 * (light - 1));

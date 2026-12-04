@@ -17,7 +17,9 @@ const ELEVATION = (9 * Math.PI) / 180; // of the camera, above it
 const CROSSING = (20 * Math.PI) / 180; // of the curve's tangent at the first node, rising to the right
 const LEAN = 0.25; // of the tangent's turn past the first node that the camera's up follows
 const STATION_AT = 0.57; // of the frame's height the station sits at: the HUD over it, the device on it
-export const LENS = { fov: 38, near: 0.05, far: 500 };
+// The reveal's stand is seven hundred units off the curve's plane (stage 6, slot 20); the depth
+// buffer's precision is the near plane's, so the farther far costs the nearer stands nothing.
+export const LENS = { fov: 38, near: 0.05, far: 1200 };
 const FRAME_HEIGHT = 2 * DISTANCE * Math.tan((LENS.fov * Math.PI) / 360); // world units, at the station
 const AIM_ABOVE = (STATION_AT - 0.5) * FRAME_HEIGHT; // the camera aims this far above the station
 // A pixel of the film at a station's depth, in world units: a device is sized in the picture's terms.

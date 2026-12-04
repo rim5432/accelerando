@@ -13,6 +13,7 @@ export const RISE = 240; // world units
 const TUBE_RADIUS = 1.5; // px of the film, at every depth: a 3 px line with a 2 px core inside it (frame.md · Materials)
 
 export const heightAt = (s) => (Math.exp(STEEPNESS * s) - 1) / (Math.exp(STEEPNESS) - 1);
+export const shadeAt = (y) => 0.55 + 0.45 * Math.min(Math.max(y / RISE, 0), 1); // of the tube's colour: the last years brightest
 export const paramAtHeight = (y) =>
   Math.log(1 + (y / RISE) * (Math.exp(STEEPNESS) - 1)) / STEEPNESS; // heightAt, read the other way
 export const paramOf = (node) => (node.at - CLOCK.base) / CLOCK.span;
@@ -39,7 +40,6 @@ export function makeCurveTube(THREE, curve, segments = 320) {
     Array.from({ length: 161 }, (_, i) => curve.pointAt(i / 160)),
   );
   const SIDES = 9; // vertices to a ring of the tube
-  const shadeAt = (y) => 0.55 + 0.45 * Math.min(Math.max(y / RISE, 0), 1);
   const tubes = [];
   // The ring's clock place, read back off its own height: the tube is built on an arc-length spline,
   // whose run and height both bunch up near the steep end, so neither the ring's x nor its index

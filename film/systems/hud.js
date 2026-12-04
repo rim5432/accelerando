@@ -1,7 +1,7 @@
 // The HUD's three fields (stage2/K6, K11): the year, the title and the subtitle, each a still of
 // what its window's strings have done by an instant. Every value is a function of the instant
 // (stage2/A10).
-import { FILM, HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/film/timing.js";
+import { CHANGE, FILM, HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/film/timing.js";
 import { STEPS, changeAt } from "/film/systems/change.js";
 import { NOTES } from "/film/notes.js";
 
@@ -27,6 +27,22 @@ function noteRing(note, node, at) {
   return { glow: 1 - age / RING, age };
 }
 const endOf = (node) => node.dateTo ?? node.date; // the date a window leaves the year on
+const EXIT_HALF = Math.round((HUD_EXIT.f1 - HUD_EXIT.f0) / 2); // frames the lines take of the HUD's exit
+
+// The credit's two lines are typed, a glyph a frame from the old copy's clear, the second after the
+// first (stage 6 · T3.2): `shown` counts a line's glyphs, as a decoding title's does.
+function typedLines(node, frame) {
+  let from = (node.change ? node.change.clearEnd : node.f0 + CHANGE.clearFor) - 1;
+  return (node.lines ?? []).map((text, i) => {
+    if (i) from += [...node.lines[i - 1]].length;
+    return {
+      key: String(i),
+      text,
+      opacity: 1,
+      shown: Math.min(Math.max(frame - from, 0), [...text].length),
+    };
+  });
+}
 
 // A number's reels, the most significant first, each at its place in digit-steps: a reel turns only
 // while the reel below it is in its last step.
@@ -122,7 +138,7 @@ export function hudAt(t) {
       ...held("old", before?.sub, 1 - step.clear),
       ...held("new", node.sub, clamp((step.decoded - 1) / STEPS.subFor)),
     ],
-    lines: (node.lines ?? []).map((text, i) => ({ key: String(i), text, opacity: 1 })),
+    lines: typedLines(node, at),
     // A note is the device's own line (stage2/A8–A9): in and out by opacity across its
     // frames, in the dot's own red, and carrying the head's answering flare. The note's beat is
     // when it is in; in this stage's two notes no strike falls inside the words' window.
@@ -154,6 +170,8 @@ export function hudAt(t) {
     })(),
     notePlace: NOTES[node.id]?.place ?? null,
     opacity: at === frame ? 1 : 1 - (frame - HUD_EXIT.f0 + 1) / (HUD_EXIT.f1 - HUD_EXIT.f0),
+    // Through the exit the lines go first and the year last, each over its own share of its frames.
+    first: at === frame ? 1 : clamp((HUD_EXIT.f0 + EXIT_HALF - frame) / EXIT_HALF),
     gate: gateAtFrame(frame)?.kind ?? null,
   };
 }
