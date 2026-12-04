@@ -5,7 +5,7 @@ where the open items are. The stage holds the film's frame — the state the loo
 travel that lands there — five windows of one batch: frames 0–112 and 2432–2739, 419 frames /
 13.9667 s.
 
-**Now (2026-12-05).** The five windows stand on the trunk. Slots 19–20 landed at `adf10f1`; slots 0, 1 and 21 were mounted in the main tree (`C48`, `L27`), not in a worktree: a new `layer-prologue` (`film/layers/prologue.html`, hosted by `index.html`) carries the opening, the rewind and the loop on stage 5's own island, `film/devices/opening/` carries their poses, the film's beam is gated off across the three windows, and the s00 year is read low and large. The reveal's last node — the island disc at the top of the J — is stood in `film/layers/world.html` (`TOP_DISC`) for f2528–2688, so `C41` is paid. The loop opens on the opaque void and lands on slot 0's pose; slot 1's pull-back tail carries the island out lit and the one ring burst stays the film's own at slot 2. `C25`, `C26`, `C27`, `C29`, `C32`, `C38`, `C39`, `C40` and `C41` close on the three windows. What remains open is stage 18's seam (`C42`, `C44`), the island's lattice slits (`C31`), and the act's acceptance read: the person has not watched the delivered picture at speed.
+**Now (2026-12-05).** The five windows stand on the trunk. Slots 19–20 landed at `adf10f1`; slots 0, 1 and 21 were mounted in the main tree (`C48`, `L27`), not in a worktree: a new `layer-prologue` (`film/layers/prologue.html`, hosted by `index.html`) carries the opening, the rewind and the loop on stage 5's own island, `film/devices/opening/` carries their poses, the film's beam is gated off across the three windows, and the s00 year is read low and large. The reveal's last node — the island disc at the top of the J — is stood in `film/layers/world.html` (`TOP_DISC`) for f2528–2688, so `C41` is paid. The loop opens on the opaque void and lands on slot 0's pose; slot 1's pull-back tail carries the island out lit and the one ring burst stays the film's own at slot 2. `C25`, `C26`, `C27`, `C29`, `C32`, `C38`, `C39`, `C40`, `C41` and `C49` close the mount batch: the picture is whole f0–f2739 and the batch is sealed. The person's word of 2026-12-05 closes the act's read — the whole film is done (`C51`) — so stage 6 closes. The f2432 join (`C42`, `C44`) is stage 7's first task, not missing picture. The island's lattice slits stay with stage 5 (`C31`).
 
 ## Layers
 
@@ -15,7 +15,7 @@ travel that lands there — five windows of one batch: frames 0–112 and 2432�
 | main tree | `film/`, `index.html` | slots 0, 1 and 21 **mounted** 2026-12-05 (`C48`, `L27`): `film/layers/prologue.html`, its host in `index.html`, `film/devices/opening/` (six runtime modules), the s00 date override in `film/layers/hud.html`, the prologue gate in `film/layers/beam.html`, and the reveal's `TOP_DISC` in `film/layers/world.html`. No worktree was opened; the work is on `main` |
 | shelf | `work/stage6/s19-20/` | the two clips and their side-by-sides, Git-ignored; the readings are the log's (`L19`–`L20`) |
 | stage dossier | [`reference/nodes/stage6/`](../../reference/nodes/stage6/README.md) | the act's space in the index page, and one folder per slot — `node0`, `node1`, `node19`, `node20`, `node21`, each with `README.md`, `space.md`, `camera.md`, `evidence.md` and `numbers.csv` |
-| records | `design/`, `runtime/log.md` | plan, constraints, choices, rationale, the look page, the content register, the policy sheet, the exit ledger (`scaffold.md` · `C46`); log `L1`–`L25`; stills `runtime/snapshots/` |
+| records | `design/`, `runtime/log.md` | plan, constraints, choices, rationale, the look page, the content register, the policy sheet, the exit ledger (`scaffold.md` · `C46`); log `L1`–`L28`; stills `runtime/snapshots/` |
 
 No slot is frozen as a baseline; the log's rows are the record, not a freeze.
 
@@ -74,13 +74,14 @@ none (`K19`, `K20`).
   Slots 19–20 wrote `film/` in `films/wt1` and landed at `adf10f1`; slots 0, 1 and 21 were mounted
   directly on `main` (`C48`), since stage 7 onward the film is refined on the trunk.
 - Stage 4's film work, stage 5's `films/wt1`, the root `index.html` and
-  `stages/stage5/probes/_device-contract/` are other sessions' dirty files; they are not stage 6's.
+  `stages/stage5/probes/_device-contract/` are other sessions' files; they are not stage 6's.
+  The mount's own edits are committed on `main` (`46dcd00`, `716a589`) and the tree is clean.
 - The one GPU lane is `snapshots/lane.ps1`. One render at a time.
 - The s18 → s19 boundary is stage 18's to clear (`C42`); this stage reads it and does not cut it.
 
 ## Order of work
 
-The five windows are mounted: T3–T4 at `adf10f1`, T1–T2 and T5 in the main tree (`C48`, `L27`).
-Next: the seam `C42` re-taken (`C44`) before it is paid, the island's lattice slits (`C31`) left
-with their owner, and the act watched at speed — the plan's *Done means* line answers only after
-that, and until then the record keeps saying it is open.
+The five windows are mounted and the mount batch is sealed (`C49`): T3–T4 at `adf10f1`, T1–T2 and
+T5 in the main tree (`C48`, `L27`). The picture is whole f0–f2739, and the person's word closes the
+act's read (`C51`): stage 6 is done. Stage 7 starts with the f2432 join (`C42`, `C44`); the island's
+lattice slits stay with stage 5 (`C31`).

@@ -1,10 +1,10 @@
 # Stage 6 · The frame — the opening, the credit, the reveal, the loop
 
-> Open — on the person's instruction of 2026-11-27, "不计数量并发大量专家推stage6，专注，只渲染和
+> Done — opened on the person's instruction of 2026-11-27, "不计数量并发大量专家推stage6，专注，只渲染和
 > 调优stage6设计的片段", given in the conversation, and carried forward on the instruction of
 > 2026-12-02, "现在stage5目前做到这里，你把stage6着手做起来如何？", which lifts `C21`'s probe-only
-> split for the frame's mount batch ([`choices.md`](choices.md) · `C33`). Stage 6 is open here, and it is the
-> only stage this pass opens; stages 0–5 stay open, stage 2's C79/C80 closed at `L28`, and
+> split for the frame's mount batch ([`choices.md`](choices.md) · `C33`). Stage 6 was opened here, and it was the
+> only stage that pass opened; stages 0–5 stayed open, stage 2's C79/C80 closed at `L28`, and
 > stage 5's v38 island landed at `3e6e965` (`stage5/L98`), so the three slots that waited on it no
 > longer wait ([`choices.md`](choices.md) · C43). Slots 19–20 landed first — the void slots, they
 > stand on nothing unbuilt — at `adf10f1` after the four stage-5 conflicts were resolved (`L24`).
@@ -12,8 +12,10 @@
 > `L27`): `film/layers/prologue.html` carries the opening, the rewind and the loop on the stage-5
 > island, `film/devices/opening/` carries the three poses, and the reveal's last node — the island
 > disc at the top of the J — stands in `film/layers/world.html` (`C41` paid). The film's table stays
-> the clock generator's; no terrain is built here (`stage5/K10`). Each thing left undone is a row of
-> [`choices.md`](choices.md) naming the stage that pays it.
+> the clock generator's; no terrain is built here (`stage5/K10`). The mount batch is sealed
+> (`C49`): the picture is whole f0–f2739. Each thing left undone is a row of
+> [`choices.md`](choices.md) naming the stage that pays it; the stage closes on the person's word
+> that the whole film is done (`C51`).
 
 > **The one question.** Are the beginning and the end one object?
 

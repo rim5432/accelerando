@@ -157,8 +157,7 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
   so a highlight slides when the camera moves. The law becomes one chunk in `film/systems/` — key,
   fill, terminator, gloss, rim and spill — and every lit shader reads it (`C13`, `A23`): the
   material's own, the copies in `film/devices/chain.js` and `film/devices/racks.js`, and the
-  uniforms of `film/devices/voxel-world.js`, `film/devices/opening/island.js` and
-  `film/devices/groot-body.js`. The island's and the continent's sun becomes that key. *Comes to:*
+  uniforms of two more (`film/devices/voxel-world.js` and `film/devices/groot-body.js`). The island's and the continent's sun becomes that key. *Comes to:*
   the grep of `KEY`, `keyDir` and `uSun` over `film/` reading one chunk (`K9`).
 - **T8.2** The key casts, where a body stands on a floor: one depth pass of the chunk's own for each
   family that has a lit solid standing on something, sampled in the chunk (`C14`, `A25`). Not

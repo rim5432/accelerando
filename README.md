@@ -97,9 +97,15 @@ every join. Acceptance looks at the same cuts, seams included.
 - Stage 5 · The proof: open, and its continent hookup has landed as `2503a67`; the current cut —
   f1668–2224, 18.6 s — is `renders/stage5/final-check5-share.mp4`, and the owner's read is pending
   ([`stages/stage5/README.md`](stages/stage5/README.md)). The worktree is gone.
-- Stage 6 · The frame: open; slots 19–20 landed at `adf10f1`, slots 0, 1 and 21 stand as probes only,
-  and the s18 → s19 seam is broken on the trunk at f2432 — a re-take before its answers are put
-  ([`stages/stage6/README.md`](stages/stage6/README.md)). No acceptance read has been made.
+- Stage 6 · The frame: the five windows stand on the trunk — slots 19–20 at `adf10f1`, slots 0, 1
+  and 21 mounted 2026-12-05 (`C48`, `L27`) — and the picture is whole from f0 to f2739. The
+  mount batch is sealed (`C49`); the one broken join is s18 → s19 at f2432, re-based by `C44`
+  and handed to stage 7. The last node, the island disc at the top of the J, is stood. The person's
+  word of 2026-12-05 closes the act's read — the whole film is done (`C51`) — so stage 6 is done.
+- The **whole picture** — all 22 nodes, f0–f2739 — is built and assembled through stage 6. Stages
+  7–10 are post, not missing content: the seams, the lens, the sound and the lock. The current
+  full-film master is still stage 10's; the last whole-film encode is the 2026-11-27 skeleton at
+  `renders/stage2-whole.mp4`, and stages 3–6 supersede its spans.
 - Stages 7–10: design only, none open.
 - The sound is still the temp track, `assets/audio/temp/track.wav`; the Csound orchestra under
   `film/audio/` is stage 9's bench, unwired until that stage opens.

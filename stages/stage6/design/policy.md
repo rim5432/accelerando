@@ -20,11 +20,11 @@ joined into one strip (`L14`). Nothing was mounted in `film/`; the split is `C21
 is P2's (`C33`). The probes' stills of slots 19 and 20 are evidence read toward P2, where those two
 tasks' build lands, not a build of their own. The hand-off rows (`K10`–`K12`) were drafted with the
 design, each with its rationale row. Sealed at the person's word of 2026-12-02 that began the mount
-batch: the probes stay evidence, and none is re-rendered. It compresses T1–T2, T5–T6.
+batch: the probes stay evidence, and none is re-rendered. It compresses T6.
 
 **P2 · The frame's mount batch** — opened 2026-12-02 by the person's instruction, "现在stage5目前做到
 这里，你把stage6着手做起来如何？", which lifted `C21`'s probe-only split for the frame's mount batch
-([`choices.md`](choices.md) · C33). **State: open.** The admission is the five slots; the two that
+([`choices.md`](choices.md) · C33). **State: sealed.** The admission is the five slots; the two that
 stand on nothing unbuilt mounted first. The batch mounted in the stage worktree `films/wt1`
 (branch `stage/6`, opened from the trunk `7473387` with `python tools/wt.py new 6`), writing
 `film/` there and no file on the trunk until the land. Slots 19 and 20 are **landed on the trunk at
@@ -36,8 +36,10 @@ rolled off its design and the generator was corrected, the three lines and the t
 `seam-18-19-v1.mp4` (60 f), with their side-by-sides (`L19`–`L20`). The work was committed in the
 worktree at `600bcf1`; its land resolved four conflicts with the trunk's stage-5 land in `ca372f2`
 and was squashed to `adf10f1`, the generated tables regrown on the trunk and not carried from the
-branch (`L21`, `L24`). What the batch still owes: slots 0, 1 and 21, the island having landed
-(`C43`); and the s18 → s19 seam, whose numbers the P6 rebuild moved (`C44`). It compresses T3–T4.
+branch (`L21`, `L24`). Slots 0, 1 and 21 were mounted in the **main tree** on 2026-12-05 (`C48`,
+`L27`), so the five windows stand and the picture is whole from f0 to f2739; the seal is `C49`.
+What remains beside the batch is the f2432 join (`C42`, `C44`, stage 7's), the island's lattice
+slits (`C31`, stage 5's); the act's read is sealed on the person's word (`C51`). It compresses T1–T5.
 
 ## The line
 
@@ -51,18 +53,19 @@ set it.
 
 | Scope | Status | Plan | In | Out | Pointer | Reason |
 |---|---|---|---|---|---|---|
-| The five probes | **sealed** · P1 | T1–T2, T5–T6 | The five windows as draft probes on stand-in content — the disc stand, the rewind's tail, the reveal's rest, the loop's joint — with the copy guard, the joint strip, and the hand-off rows drafted with them | A second probe before a batch; the film's layers, copy, beam, effects, sound events and mounts — debts with named payers (`C27`) | [`constraints.md`](constraints.md) · K1–K21; [`../runtime/log.md`](../runtime/log.md) · L1–L16 | C22 |
-| The mount batch | **open** · P2 | T1–T5 | Slots 19–20 **landed** at `adf10f1`; slots 0, 1 and 21 **mounted in the main tree** on 2026-12-05 (`C48`, `L28`) — the prologue layer, the three poses, the s00 date, the prologue gates, and the island disc at the top of the J | The s18 → s19 seam (`C42`, `C44`), a re-take first; the island's lattice slits (`C31`); the acceptance read | [`choices.md`](choices.md) · C33–C41, C48; [`../runtime/log.md`](../runtime/log.md) · L17–L28 | C33 |
-| The act's read | **open** · P2 | — | The five windows watched at speed against the temp track, and the person's read of them | The read treated as passed while a debt stands | [`plan.md`](plan.md) · *Done means*; [`../runtime/log.md`](../runtime/log.md) | C33 |
+| The five probes | **sealed** · P1 | T6 | The five windows as draft probes on stand-in content — the disc stand, the rewind's tail, the reveal's rest, the loop's joint — with the copy guard, the joint strip, and the hand-off rows drafted with them | A second probe before a batch; the film's layers, copy, beam, effects, sound events and mounts — debts with named payers (`C27`) | [`constraints.md`](constraints.md) · K1–K21; [`../runtime/log.md`](../runtime/log.md) · L1–L16 | C22 |
+| The mount batch | **sealed** · P2 | T1–T5 | Slots 19–20 **landed** at `adf10f1`; slots 0, 1 and 21 **mounted in the main tree** on 2026-12-05 (`C48`, `L27`) — the prologue layer, the three poses, the s00 date, the prologue gates, and the island disc at the top of the J | The s18 → s19 seam (`C42`, `C44`), a re-take first; the island's lattice slits (`C31`); the acceptance read | [`choices.md`](choices.md) · C33–C41, C48–C49; [`../runtime/log.md`](../runtime/log.md) · L17–L28 | C49 |
+| The act's read | **sealed** · P2 | — | The five windows delivered, the last node watched, and the person's word of 2026-12-05: the whole film is done | The read treated as passed while a debt stands | [`plan.md`](plan.md) · *Done means*; [`../runtime/log.md`](../runtime/log.md) · L28 | C51 |
 
 ## Standing
 
-Judged today, 2026-12-05: two periods — the probes sealed at P1, the mount batch open at P2 —
-and six tasks: T1–T5 mounted, T3 and T4 at `adf10f1`, T1–T2 and T5 in the main tree (`C48`,
-`L27`), T6 done. All five windows stand; the probes are evidence, not the picture. The trunk's
-s18 → s19 seam is broken independently of this mount, and its 2026-12-02 numbers were read on the
-pre-P6 slot 18 (`C42`, `C44`). The direction is the person's: the seam re-taken before its answers
-are put (`C44`), the island's lattice slits with stage 5, then the act watched at speed.
+Judged today, 2026-12-05: two periods — the probes sealed at P1, the mount batch sealed at P2
+(`C49`) — and six tasks: T1–T5 mounted, T3 and T4 at `adf10f1`, T1–T2 and T5 in the main tree
+(`C48`, `L27`), T6 done. All five windows stand and the picture is whole f0–f2739; the probes are
+evidence, not the picture. The trunk's s18 → s19 join is broken independently of this mount, and
+its 2026-12-02 numbers were read on the pre-P6 slot 18 (`C42`, `C44`); it is stage 7's first
+re-take. The island's lattice slits stay with stage 5, and the act's read is sealed on the
+person's word: the whole film is done (`C51`). Stage 6 closes.
 
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.
