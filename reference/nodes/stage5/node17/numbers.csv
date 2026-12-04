@@ -1,4 +1,4 @@
-metric,value,unit,frames,source,note
+﻿metric,value,unit,frames,source,note
 reference_idx,17,,f1908,reference/07_timeline/nodes.csv,
 reference_t0,63.6,s,f1908,reference/07_timeline/nodes.csv,
 reference_t1,64.8,s,f1944,reference/07_timeline/nodes.csv,
@@ -7,11 +7,12 @@ ours_t0,68.267,s,f2048,film/timing.js s17,
 ours_t1,73.600,s,f2208,film/timing.js s17,exclusive
 ours_frames,160,frame,f2048,film/timing.js s17,
 clip_frames,191,frame,f2017–2207,work/stage5/s17/s17-v4.mp4,includes lead-in; SHA1 951D711166A5659B15029C051F70005F1A96A8C8
-camera_poses,52,count,f2048–,stages/stage5/runtime/log.md L96,
-camera_travel,23304.3,table px,f2048–2205,stages/stage5/runtime/log.md L96,
-camera_view_turn_cumulative,105.33,degree,f2048–2205,stages/stage5/runtime/log.md L96,
-camera_view_turn_direct,84.22,degree,f2048–2205,stages/stage5/runtime/log.md L96,
-camera_peak_speed,660.84,table px/f,f2195–2205,stages/stage5/runtime/log.md L96,under the black gate
+camera_poses,53,count,f2048–,tools/line15.mjs poses17,
+camera_drop,335,u,f2048–f2174,tools/line15.mjs fall,current line
+camera_turn,135.96,u,f2174–f2196,tools/line15.mjs fall,
+camera_end_speed,5.32,u/f,f2174,tools/line15.mjs fall,
+camera_min_clear,17.66,u,f2193,tools/line15.mjs fall,
+camera_max_view_step,4.72,deg/f,f2048–f2196,tools/line15.mjs fall,PITCH 0.35
 last_lit_frame,2192,frame,f2192,stages/stage5/runtime/log.md L96,
 black_from,2193,frame,f2193,stages/stage5/runtime/log.md L96,
 gate_g02_f0,2196,frame,f2196,film/timing.js s17 GATES,

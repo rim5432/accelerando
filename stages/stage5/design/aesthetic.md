@@ -18,9 +18,10 @@ act's nodes sound like and what the bed does there.
 reads it, and it decides nothing by itself.
 
 No agreed still exists yet. The motion grammar this page reads is [`frame.md`](../../../frame.md)
-· *Motion look*; the probe's real-island build and fly-through are [`plan.md`](plan.md) · T1.1,
-T1.2. The stills and strips named in each *failure / the check* are owed to the gate; none is
-looked at yet.
+· *Motion look*; the island's real build and fly-through are [`plan.md`](plan.md) · T1.1,
+T1.2, and the continent's contract is T6.4. The stills and strips named in each *failure / the
+check* are owed to the gate; the continent's v4 960 and 3840 stills are review copies, not gate
+stills, and the hookup has no accepted cut still.
 
 The reference is evidence, not a model. Its reading is
 [`reference/11_aesthetics/imagery/readings.md`](../../../reference/11_aesthetics/imagery/readings.md)
@@ -120,13 +121,27 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 | # | Clause | Decided |
 |---|---|---|
-| A27 | The world is the act's only made landscape: a floating island built once from a seed — plains round the start, woods of oak, birch and spruce, a river out of a pond, a snowy mountain, small caves — born column by column; its blocks, its water and its sky carry the act's palette. It floats in slots 14–15; from slot 16 it is the ground, and its underside never enters the frame. | C67, C74 |
-| A28 | The birth is the show: blocks rise out of step with their neighbours, the far half quicker and from deeper, the white spreading light on the start block and newborn blocks only — generation seen in progress, not a finished continent uncovered. | C68 |
+| A27 | The world is the act's only made landscape: a floating island built once from a seed — plains round the start, woods of oak, birch and spruce, a river out of a pond, a snowy mountain, small caves — born column by column; it floats in slots 14–15, and from slot 16 it is the ground, its underside never in frame; it opens onto a continent of the same world at ten times the radius, and its blocks, water and sky carry the act's palette. | C67, C74 |
+| A28 | The birth is the show: the island's blocks rise out of step with their neighbours, the far half quicker and from deeper, the white spreading light on the start block and newborn blocks only — generation seen in progress, not a finished continent uncovered. At continent scale the birth is spent before the world is shown: the continent stands whole at f1712, so the cut's generation is the island's, and the continent is not a second uncovered world. | C68 |
 | A29 | There is no in-world prompt in this slot: the card `One sentence, one world.` / `A single prompt builds a playable block world.` is HUD copy at 59.0, stage 1's, owed to the mount. | C67, C24 |
-| A30 | The verb is *generate*: the camera is the event — the descent onto the plain, the low glide toward the pond, the lift turning right, the beat of all sky with the sun's pass, the pull-back to the island whole, broadside from its start's side, the head above it and the trail hanging under it, shown at the lift. | C70, C69 |
+| A30 | The verb is *generate*: the camera is the event — the entry on the raised descent over the island, the bridge down to the continent's shore, the climb of the continent's river from the shore through the lake and the gorge to the col, the lift there at f1875; the head above it and the trail hanging under it, shown at the lift. | C70, C69 |
 | A31 | The look is built in linear light: a tile atlas read in its own colour space, sun and sky ambient in the mesh's own frame, shadows baked per block, water its own translucent pass, a dark edge line at the faces — clear block gloss, no fog, no depth blur, no veil. | C71 |
-| A32 | The daylight reads on the brightest sky, and our HUD carries its own contrast; white is spent only at the gates, never before them — the island's end is its own light swelling toward the gate, not a white. | C71, K5, K6 |
+| A32 | The daylight reads on the brightest sky, and our HUD carries its own contrast (smoke rows set with a 1 px / 0.22 shade over lit ground); white is spent only at the gates, never before them — the world's end is its own light swelling toward the gate, not a white; the gate's share peaks 22.2 % before it and 100 % only inside f2039–2047. | C71, K5, K6 |
 | A33 | The demo status is in the card; the image does not grade the world: the model behind the demo, the line count and whether the world holds up stay withheld. | C67 |
+
+**The continent — A27–A33 read at world scale.** The clauses above carry the island's terms; slot 15 now opens that island onto a continent: the same clauses hold at the larger radius, and the world keeps one birth, one light, one edge. The continent adds no A item and moves no clock; the object page carries its contract and v4 measure ([`reference/nodes/stage5/node15/space.md`](../../../reference/nodes/stage5/node15/space.md) · The continent).
+
+| # | Continent reading | Same decision |
+|---|---|---|
+| A27 | The world stays one floating world: the island plus the continent it opens onto — no sea; beyond the rim is air, the land ends in cliffs and a broken keel, water only in rivers, lakes and falls. Its regions are a climate field, not wedges — meadow, forest, birch, taiga, snow, dry, cherry, rock — with long transitions and an irregular rim of headlands and bays. Its blocks, trees and sky are the cut island's own, at a larger radius. | C67 |
+| A28 | The continent is the same generation continuing, but its front is spent before it is shown: it stands whole at f1712, and the cut's on-screen birth is the island's. The continent is not a second uncovered world, and its columns are not a comb. | C68 |
+| A29 | No in-world prompt; the HUD card remains the only copy, and the continent adds none. | C67, C24 |
+| A30 | The verb stays *generate*: s15's camera enters over the island toward its far shore, climbs the continent's river through the lake and gorge to the col, and lifts at f1875; the continent is the ground the cut's own line crosses. The 10 s probe line is the probe's proof, not the slot's camera. | C70, C69 |
+| A31 | The look is the cut's linear light at continent scale: the island's tile atlas read per face, the same sun and sky ambient, baked block shadows, a dark edge line; no fog, no haze, no depth blur, no sea pass. Water is rivers, lakes and falls only. | C71 |
+| A32 | The daylight reads on the brightest sky; white is still spent only at the gates, never in the world. The continent's sky is the cut's day sky, and its rim is read against air, not a sea horizon. | C71, K5, K6 |
+| A33 | The demo status stays in the card; the image does not grade the world. The continent withholds the model, the line count and whether the world holds up, exactly as the cut does. | C67 |
+
+**The continent's failure / the check.** The failure is a sea ring, a round disc, a pie of soft biome wedges, a flat-colour surface, a comb of columns under the rim, and a finished continent uncovered. The check: the 3/4 still shows a floating rim, a broken underside and air beyond it; the top-down shows an irregular continent, not a circle; the surface is the island's tile atlas, not flat colour; the field reads as regions with long transitions, not eight patches. The v4 stills (three 960, three 3840) are review copies, not gate stills; the final cut's entry at f1728 shows the continent whole, no newborn comb; the cut hookup is uncommitted.
 
 ### Slot 16 · The white gate · 2026.06
 
@@ -134,11 +149,11 @@ decides it or the object page that carries it. Its job is the meaning the code c
 
 | # | Clause | Decided |
 |---|---|---|
-| A34 | This is an erasure, not a new gate performer: no dedicated device is added; slot 15's island stands, and the camera makes one move — the tail's speed carried into a swing over the island to a top-down rest at f1996. | C15, C73, C74 |
-| A35 | What the white covers is slot 15's island and the HUD; the gate sits below the HUD and above the beam, and under the white the HUD steps out itself rather than print illegibly. | C15, C73 |
-| A36 | The island's own light washes it to `paper`; the halo is the island's own bloom, not a ring — its shape is the island's silhouette, its source the island's own light, not a screen-space falloff — and the gate holds its nine frames as a hard step, no dissolve, no ramp; the camera rests at f1996, then the light does it. Before the gate the wash may carry the island's ghost and the beam; at the gate both are gone. | C15, C71, C73, C74, K6 |
-| A37 | The white marks a completion: the gate's nine frames carry no object and no copy, and take slot 15's world away whole; slot 17 opens on its rest frame with the island hanging from above. | C15, C74 |
-| A38 | Slot 17 begins on the rest white, not on a whip: the island hangs whole, its wash sinks back into colour, and the first move is the drop. | C15, C74 |
+| A34 | This is an erasure, not a new gate performer: no dedicated device is added; slot 15's world stands, and the camera makes one move — the tail's speed carried into a climb over the continent to a top-down rest at f1996. | C15, C73, C74 |
+| A35 | What the white covers is slot 15's world and the HUD; the gate sits below the HUD and above the beam, and under the white the HUD steps out itself rather than print illegibly. | C15, C73 |
+| A36 | The world's own light washes it to `paper`; the halo is the world's own bloom, not a ring — its shape is the world's silhouette, its source the world's own light, not a screen-space falloff — and the gate holds its nine frames as a hard step, no dissolve, no ramp; the camera rests at f1996, then the light does it. Before the gate the wash may carry the world's ghost and the beam; at the gate both are gone. | C15, C71, C73, C74, K6 |
+| A37 | The white marks a completion: the gate's nine frames carry no object and no copy, and take slot 15's world away whole; slot 17 opens on its rest frame with the continent hanging from above. | C15, C74 |
+| A38 | Slot 17 begins on the rest white, not on a whip: the continent hangs whole, its wash sinks back into colour, and the first move is the drop. | C15, C74 |
 
 ### Slot 17 · The fall to black · 2026.06 → 09
 
@@ -147,9 +162,9 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | # | Clause | Decided |
 |---|---|---|
 | A39 | This is the second erasure: a dive out of the world, not a device; after the dive the station band is empty and the void band is black space with the origin at the centre. | C16, C74 |
-| A40 | The fall is a dive and not a fade: the camera drops over the island's centre, turns level over the peak and off the far rim, the ground streaming down the picture; motion to the last lit frame, then black. No whip, no roll. | C16, C74, K7 |
-| A41 | The island is the only surface the drop reads against; the black has no surface, no streak field and no cloud. | C16, C29, C74 |
-| A42 | The lower band carries the island's ground streaming down the picture as the camera pitches up to the turn; it is the world itself, not a blurred terrain pass. | C29, C74 |
+| A40 | The fall is a dive and not a fade: the camera drops over the continent's centre, turns level over the ridge and off its north edge, the ground streaming down the picture; motion to the last lit frame, then black. No whip, no roll. | C16, C74, K7 |
+| A41 | The continent is the only surface the drop reads against; the black has no surface, no streak field and no cloud. | C16, C29, C74 |
+| A42 | The lower band carries the continent's ground streaming down the picture as the camera pitches up to the turn; it is the world itself, not a blurred terrain pass. | C29, C74 |
 | A43 | What crosses the black is the date: `paper` on `dip` passes, the subtitle does not; the head is held at the centre in black space, the only place the date reads in the dark. | C16, C74 |
 | A44 | The world is left by travel, not cut away; the held black is what the next node opens on. | C16 |
 
@@ -182,8 +197,8 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | # | Clause | Decided |
 |---|---|---|
 | A55 | The camera holds while the device works; a move is named only where the set's affordance entails it, one named move per node inside the grammar's band, with roll only where the camera row names it. | C8, K14, K15 |
-| A56 | The act holds far more than it travels: four stations perform while the camera reads them, one world is flown through and left from above, and the last three nodes spend three moves — s16's swing, s17's drop, s18's pull-back — with no cut. | C8, C15, C16, C74 |
-| A57 | The act's only fly-through is slot 15's; s16's swing and s17's drop are the island's own releases, and s18's pull-back is the last travel. There is no sideways track in the last act and no roll in it. | C14, C16, C17, C74 |
+| A56 | The act holds far more than it travels: five stations perform while the camera reads them, one world is flown through and left from above, and the last act spends three moves — s16's climb, s17's drop, s18's pull-back — with no cut. | C8, C15, C16, C74 |
+| A57 | The act's only fly-through is slot 15's; s16's climb and s17's drop are the world's own releases, and s18's pull-back is the last travel. There is no sideways track in the last act, and no roll in it; the old slot-17 roll is retired with `C74`. | C14, C16, C17, C74 |
 | A58 | The camera has one approach to a station: a held station may end in a single release — the swing, the drop, the pull-back — and no second push follows the release. | C8, C11, C74 |
 
 The camera's numbers — shot size, angle, height, lens, speed, zoom, roll, focus — stay in
@@ -439,17 +454,17 @@ We borrow the seed's mechanics frame by frame, the ring in the air and the dawn.
 
 **The content.** 2026.06 · `One sentence, one world.` · `A single prompt builds a playable block world.` The reference card is Chinese; ours is the English equivalent. There is no in-world prompt in this slot; the card is the only copy here, and it is owed to the mount batch (stage 1's strings).
 
-**The imagery.** The floating island from seed 1728: plains round the start, woods of oak, birch and spruce, a river out of a pond, a snowy mountain, small caves — born column by column, whole before the camera lifts. Drawn in linear light: the atlas read in its own colour space, sun and cool sky ambient in the mesh's own frame, shadows baked per block, a broad sun sheen and a grazing sky sheen, a dark edge line at the faces; water its own translucent pass with wave trains and a sky reflection; the birth's rings of light on the start block and newborn blocks only (“尽量用涟漪纹理这种”). The set is [`space.md`](space.md) · Slot 15.
+**The imagery.** The floating island from seed 1728: plains round the start, woods of oak, birch and spruce, a river out of a pond, a snowy mountain, small caves — born column by column, whole before the camera lifts. From f1712 the same mount carries the continent it opens onto: the cut's blocks and trees at ten times the radius, no sea, cliffs and a broken keel, water in rivers, lakes and falls — the ground the slot's line now crosses. Drawn in linear light: the atlas read in its own colour space, sun and cool sky ambient in the mesh's own frame, shadows baked per block, a broad sun sheen and a grazing sky sheen, a dark edge line at the faces; water its own translucent pass with wave trains and a sky reflection; the birth's rings of light on the start block and newborn blocks only (“尽量用涟漪纹理这种”). The set is [`space.md`](space.md) · Slot 15 and *The continent*.
 
 **The sky and the light.** The sky quad paints the day: a dark brown dawn, a dusk held over the paving, a clear blue by the landing, pale as the sun crosses, dark slate as the island recedes, near-black at the end; the sun disc's pass over the all-sky beat. The island takes no depth blur and no fog; the bloom is the island's own light swelling toward the gate — flood and aura, not a veil and not a white (K6).
 
-**The animation language.** The verb is *generate*. The grammar is descent → glide → lift → sky beat → pull-back: the camera is the event, and the generation it shows is the island's own paving-in, read in progress. The reveal of the head and the hanging trail is the lift's (`C69`).
+**The animation language.** The verb is *generate*. The grammar is the cut's line: entry over the island toward its far shore, the continent's river climb through the lake and the gorge to the col, the lift there. The camera is the event, and the generation it shows is the world's own birth, read in progress; the continent is the same generation at the larger radius. The reveal of the head and the hanging trail is the lift's (`C69`).
 
-**The camera language.** One generated curve across s14–s15 (`C70`): the descent onto the plain, the low glide toward the pond, the lift off the plain turning right, the beat of all sky, the pull-back to the island whole, broadside from its start's side. The states and the measured peaks are in [`camera.md`](camera.md) · Slot 15. The showing is the camera's own smooth motion — the owner's ask (“就全靠镜头的丝滑移动搞定展现”).
+**The camera language.** One generated curve across s14–s15 (`C70`): Frame 14's descent continued over the pixel island, the river climb from the shore through the lake and gorge to the col, the lift that begins the rise; the lens opens 38°→66° over the entry (`f1728–1764`), no roll; s16 takes the rise to its top-down rest. The old island-local descent, glide, lift, sky beat and pull-back table is history, not the hookup; the hookup's speeds and clearance are owed to its check. The showing is the camera's own smooth motion — the owner's ask (“就全靠镜头的丝滑移动搞定展现”).
 
 **The sound.** The arrival carries the accent and the transient; the card's decode is free of the grid. The reference's full section carries the daylight world ([`reference/07_timeline/rhythm.md`](../../../reference/07_timeline/rhythm.md) § 2, F); our bed is the placeholder. The departure transient leads into the white gate's step.
 
-**The expression.** The imagery gives the world its colours and its birth, the animation gives generation a witness, the camera walks the viewer through it then hands them the whole island from its start's side, the sound keeps the bed under the daylight. Together they carry the card: one sentence, one world; a single prompt builds a playable block world. The demo status is in the card; the image does not grade the world. What is withheld: the model behind the demo, the line count, whether the world holds up. The viewer must bring the game; the picture shows a world being born and then whole.
+**The expression.** The imagery gives the world its colours and its birth, the animation gives generation a witness, the camera takes the viewer over the island and through the continent's river to the col, then hands the rise to slot 16's top-down rest, the sound keeps the bed under the daylight. Together they carry the card: one sentence, one world; a single prompt builds a playable block world. The demo status is in the card; the image does not grade the world. What is withheld: the model behind the demo, the line count, whether the world holds up. The viewer must bring the game; the picture shows a world being born and then whole.
 
 **What we borrow, what we change.**
 
@@ -457,15 +472,15 @@ We borrow the seed's mechanics frame by frame, the ring in the air and the dawn.
 |---|---|---|---|
 | Copy | Chinese card `一句话，一个世界` / `一句提示词，生成一个能玩的方块世界` | English equivalent `One sentence, one world.` / `A single prompt builds a playable block world.` | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 15 |
 | World text | in-world prompt `做一个我的世界` at the opening (the reference's) | no in-world prompt anywhere in our film; s14's caret is a placeholder | [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 14; [`choices.md`](choices.md) · C66 |
-| Device | voxel terrain in daylight; low glide, climb, all sky, disc top-down | the floating island born column by column; descent, glide, lift, sky beat, pull-back broadside | [`choices.md`](choices.md) · C67, C68, C70 |
+| Device | voxel terrain in daylight; low glide, climb, all sky, disc top-down | the floating island born column by column, opening onto the continent; entry over the island, river climb, lift at the col | [`choices.md`](choices.md) · C67, C68, C70 |
 | Light | sun glow; HUD washes out on white, no scrim | daylight in linear light; the HUD reads on the brightest sky (the small line currently low — open); no white before the gate | [`frame.md`](../../../frame.md) · *Light*; [`choices.md`](choices.md) · C71 |
 | Window | nodes.csv idx 15 (57.5–63.3) | timing.js s15 (57.600–62.933, 160 f) | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 15; [`film/timing.js`](../../../film/timing.js) · s15 |
 
-We borrow the made landscape, the ground-level read and the climb to a whole-world view. We change the island to one built from a seed and seen in birth, the look to linear light with water its own pass, and the reveal from a top-down disc to the broadside pull-back. The cost: the world can read as a generic voxel demo without the card; the pull-back can read as a departure if the trail and head are not read at the lift; the daylight can overwhelm the HUD if K5's contrast pass is not held (the small line is open).
+We borrow the made landscape, the ground-level read and the climb to a whole-world view. We change the island to one built from a seed and seen in birth, the look to linear light with water its own pass, and the reveal from a top-down disc to the river climb and the lift, with the top-down handed to slot 16. The cost: the world can read as a generic voxel demo without the card; the lift can read as a departure if the trail and head are not read there; the daylight can overwhelm the HUD if K5's contrast pass is not held (the small line is open).
 
 **The curve.** The window holds 2026.06's ten pulses with the nodes around it on the clock ([`film/timing.js`](../../../film/timing.js) · s14–s17; [`stage2/design/constraints.md`](../../stage2/design/constraints.md) · K16). 2026.06 holds through this node and the two erasures; the same date holds the world, the white and the black at the same length. This is the act's broadest frame before the erasure; the scale peaks here, then the gates remove the picture.
 
-**The failure / the check.** The failure is a finished continent uncovered, a fog over the blocks, a veil at the end, a dot pulled into the glide's frame. The check: a hold still shows the lit island and its water; a strip across the window shows the descent, the glide, the lift, the sky beat and the pull-back; the head and trail appear at the lift; the contrast pass read on the brightest sky (K5, the small line open); the still is set beside *The imagery* and *The camera language* at the gate (K12).
+**The failure / the check.** The failure is a finished continent uncovered, a fog over the blocks, a veil at the end, a dot pulled into the entry's frame. The check: a still at the entry shows the lit island and its water; a strip across the window shows the entry over the island, the river climb through the lake and gorge, the lift at the col; the head and trail appear at the lift; the contrast pass read on the brightest sky (K5, the small line open); the still is set beside *The imagery* and *The camera language* at the gate (K12). The cut hookup has no accepted still yet.
 
 ## Slot 16 · The white gate · 2026.06
 
@@ -474,30 +489,42 @@ We borrow the made landscape, the ground-level read and the climb to a whole-wor
 **The content.** No copy. The year holds 2026.06. The gate layer holds the last nine frames of the
 slot (`g01`, [`film/timing.js`](../../../film/timing.js) · s16, `GATES`;
 [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 16; [`stage1/design/choices.md`](../../stage1/design/choices.md)
-· C23). No dedicated gate device is added and no new verb is written: slot 15's island stands, and
+· C23). No dedicated gate device is added and no new verb is written: slot 15's world stands, and
 the film's own world and layer do the taking-away (P6, `C74`).
 
-**The imagery.** What the white covers: slot 15's island, and the HUD. The HUD's ink on
+**The imagery.** What the white covers: slot 15's world — the whole continent, the pixel island at
+its foot — and the HUD. The HUD's ink on
 the white gate does not clear, so the film covers the date rather than print it illegibly
 ([`frame.md`](../../../frame.md) · *Type*, *The gates*; the ratios are measured there). The gate
 sits below the HUD and above the beam; under the white the HUD steps out itself
 ([`stage2/design/choices.md`](../../stage2/design/choices.md) · C16). No gate device performs:
-the island's own light washes it to the gate's `paper` (P6, `C74`), and the layer's own
+the world's own light washes it to the gate's `paper` (P6, `C74`), and the layer's own
 act is still the film's one white. The set row is [`space.md`](space.md) · Slot 16.
 
-**The animation language.** The verb is the light's, not a device's: the island's bloom swells,
-its blocks bleach toward `paper`, its halo spreads; at `g01` the gate layer steps to full `paper`
+**The animation language.** The verb is the light's, not a device's: the world's bloom swells,
+its blocks bleach toward `paper`, its halo — fitted to the continent's body — spreads; at `g01`
+the gate layer steps to full `paper`
 and holds its nine frames, a hard step, no dissolve, no ramp
 ([`stage1/design/choices.md`](../../stage1/design/choices.md) · C39; [`constraints.md`](constraints.md)
-· K6). The camera's tail carries into a swing over the island and comes to rest at f1996, then
-the light does it; slot 17 opens on that rest frame, the island hanging from above.
+· K6). The camera's tail carries into a climb over the continent and comes to rest at 460 u
+by f1996, then
+the light does it; slot 17 opens on that rest frame, the white continent hanging from above.
 
-**The camera language.** One move: the pull-back's tail finishes into a swing over the island to
-a top-down rest at f1996, 17,179 table px and a 52.80° view turn, no roll; the gate layer is the
-change. The reference's flash is an overexposure of one object with corners still black
+**The camera language.** One move: the lift's tail finishes into a climb over the continent to
+a 460 u top-down rest at f1996, 420.6 u and a peak 6.58 u/f, no roll; the gate layer is the
+change; the lens stays 66° through the gate, and 38° closes only in slot 17 under black.
+The reference's flash is an overexposure of one object with corners still black
 ([`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) E7a); ours is the gate
 at full `paper` for its held frames, a step on the layer. The camera row is
 [`camera.md`](camera.md) · Slot 16.
+
+**The survey (trial).** Between the climb's last second and the light, a 32-block macro-chunk
+band crosses the finished continent from the south rim to the north (f1960–2004, z 40 → −300), a
+diagonal row of tiles that lights and closes its seam as it passes; no vertex moves, so no column,
+wall or hole is added (`C76`, [`plan.md`](plan.md) · T7.4). The water takes the seam only. The band
+ends at f2004, the flood's first frame, so it never fights the wash. On `scan-preview5.mp4` the
+band reads at 66.4–66.8 s with the lakes still blue; `final-check5.mp4` carries it in the cut,
+sent 2026-12-04; the hookup is uncommitted and the owner's read is pending.
 
 **The sound.** The gate event: a step, no ramp ([`STORYBOARD.md`](../../../STORYBOARD.md) · front
 matter, *sound_map*, `gate`). The reference's flash carries a grace note and an accented bass on
@@ -514,12 +541,12 @@ whole. What is withheld: any transition into the next node; the white carries no
 
 | Element | Reference (node 16) | Ours (slot 16) | Where |
 |---|---|---|---|
-| Device | the disc blows out from its right side; most pixels above white at the peak, a physical event | the island's own light washes it to the gate's white; the gate holds its last frames at full `paper` | [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) E7a; [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 16 |
-| Camera | none; the whip begins before the white has gone | the pull-back's tail into a swing to a top-down rest (f1888–1996), then none; slot 17 opens on the rest | [`camera.md`](camera.md) · Slot 16; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2, row G |
+| Device | the disc blows out from its right side; most pixels above white at the peak, a physical event | the world's own light washes it to the gate's white; the gate holds its last frames at full `paper` | [`reference/08_notes/effects.md`](../../../reference/08_notes/effects.md) E7a; [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 16 |
+| Camera | none; the whip begins before the white has gone | the lift's tail into a climb to a 460 u top-down rest (f1888–1996), then none; slot 17 opens on the rest | [`camera.md`](camera.md) · Slot 16; [`reference/08_notes/camera.md`](../../../reference/08_notes/camera.md) § 2, row G |
 | Copy | no title; the year stays 2026.06 | no copy; the year holds 2026.06, covered under the gate | [`frame.md`](../../../frame.md) · *Type* |
 | Window | nodes.csv idx 16 | timing.js s16; `g01` | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 16; [`film/timing.js`](../../../film/timing.js) · s16, `GATES` |
 
-We borrow the blow-out as the world's own light leaving the frame, and the island's hang through
+We borrow the blow-out as the world's own light leaving the frame, and the world's hang through
 the seam before the white clears. We change the event from a brief overexposure with a green edge to a held hard
 step on the gate layer, and we cover the HUD rather than let it wash out. The cost: held at its
 length the white can read as a cut rather than an erasure if the blow-out before it is too short;
@@ -548,27 +575,28 @@ last frames of the slot (`g02`, [`film/timing.js`](../../../film/timing.js) · s
 
 **The imagery.** What the black allows to cross: the date. `paper` on `dip` passes, and the
 subtitle does not; there is none here ([`frame.md`](../../../frame.md) · *Type*; the ratio is
-measured there). The island hangs out of the white, its wash sinking back into colour; the camera
-drops over its centre, the ground streams down the picture, and the origin sits at the frame's
-centre with the head held there in black space. The gate sits below the HUD and above the beam;
-whether the head's glow shows above the black for its held frames is the open debt `stage2/C17`
-hands to this stage. What has no device: no solid, no cloud, no streak field — the island is the
-last surface, and the black is the next scene's ground. The set row is [`space.md`](space.md) ·
-Slot 17.
+measured there). The white continent hangs out of the white, its wash sinking back into colour;
+the camera drops over its centre, the ground streams down the picture, and the origin sits at
+the frame's centre with the head held there in black space. The gate sits below the HUD and above
+the beam; whether the head's glow shows above the black for its held frames is the open debt
+`stage2/C17` hands to this stage. What has no device: no solid, no cloud, no streak field — the
+continent is the last surface, and the black is the next scene's ground. The set row is
+[`space.md`](space.md) · Slot 17.
 
-**The animation language.** The verb is none. The island comes out of the white, hangs, then the
-camera drops over its centre, turns level over the peak and off the far rim; the ground streams
-down the picture and the frame goes black, the head at the centre
+**The animation language.** The verb is none. The continent comes out of the white, hangs, then
+the camera drops over its centre, turns level over the ridge and off its north edge; the ground
+streams down the picture and the frame goes black, the head at the centre
 ([`STORYBOARD.md`](../../../STORYBOARD.md) Frame 17). The fall is a dive and not a fade: motion to
 the last lit frame, then black ([`constraints.md`](constraints.md) · K7). The date crosses the
 dark while the ground passes.
 
-**The camera language.** One drop over the island's centre, a turn to level over the peak and a
-stand under the black gate, the head at the centre of black space. The path is the generated
-line: 23,304 table px, 105.33° cumulative turn, peak 660.84 table px/f on the last swing under
-the gate, r 0. The phases are named and measured in
-[`camera.md`](camera.md) · Slot 17. The act has no whip and no roll here; the drop is the
-island's own release ([`frame.md`](../../../frame.md) · *Motion look*, *Roll*).
+**The camera language.** One drop over the continent's centre at 66°, a turn to level over the
+ridge and a stand under the black gate, the head at the centre of black space; the lens closes
+to 38° only under the black (f2197–f2205). The path is the generated line: 335 u drop over 126 f,
+end 5.32 u/f, turn 135.96 u, minClear 17.66 at f2193, largest view step 4.72° a frame, r 0. The
+phases are named and measured in [`camera.md`](camera.md) · Slot 17. The old whip and its roll are
+retired; the act has no roll exception here ([`frame.md`](../../../frame.md) · *Motion look*,
+*Roll*).
 
 **The sound.** The gate event: a step, no ramp. The date's roll to 09 has no event of its own on the
 map. The reference's fall sits in the full section
@@ -585,8 +613,8 @@ What is withheld: the world after the fall; the black carries no scene.
 
 | Element | Reference (node 17) | Ours (slot 17) | Where |
 |---|---|---|---|
-| Device | the disc recedes; terrain smears past; black at 64.8, a thin beam | the island out of white; the ground streams past; black, the origin at centre | [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 13b; [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 17 |
-| Camera | whip with roll, three swings, peak speed and roll; hold on black, head at centre | drop over the island's centre, a turn to level, a stand; no roll | [`camera.md`](camera.md) · Slot 17; [`evidence.md`](evidence.md) · row 17 |
+| Device | the disc recedes; terrain smears past; black at 64.8, a thin beam | the continent out of white; the ground streams past; black, the origin at centre | [`reference/06_script/script.md`](../../../reference/06_script/script.md) § 13b; [`STORYBOARD.md`](../../../STORYBOARD.md) Frame 17 |
+| Camera | whip with roll, three swings, peak speed and roll; hold on black, head at centre | drop over the continent's centre, a turn to level, a stand; no roll | [`camera.md`](camera.md) · Slot 17; [`evidence.md`](evidence.md) · row 17 |
 | HUD | date 2026.09 at the top through the fall | date 2026.06 → 2026.09 crosses the black; no subtitle | [`frame.md`](../../../frame.md) · *Type*; [`film/timing.js`](../../../film/timing.js) · s17 |
 | Gate | black shortly after the dive | gate `dip` at full, last frames, `g02` | [`frame.md`](../../../frame.md) · *The gates*; [`constraints.md`](constraints.md) · K7 |
 | Window | nodes.csv idx 17 | timing.js s17; `g02` | [`reference/07_timeline/nodes.csv`](../../../reference/07_timeline/nodes.csv) idx 17; [`film/timing.js`](../../../film/timing.js) · s17, `GATES` |

@@ -7,10 +7,10 @@
 |---|---|
 | Reference | idx 14 · f1626–1725 · 54.2–57.5 s |
 | Ours | s14 · f1568–1728 · 52.267–57.600 s |
-| Mark | built · landed |
+| Mark | built · landed; raised overlook +18 u in the worktree (uncommitted); current cut `_review/final-check5.mp4` (`final-check4.mp4` is the pre-survey twin), sent 2026-12-04, owner's read pending |
 | HUD | no copy; the year holds 2026.06 |
-| Set | Volume — the world-seed |
-| Move | stand, crane to the overlook, hold, leave into the descent |
+| Set | Volume — the world-seed, and the world it opens onto |
+| Move | stand, crane to the raised overlook, hold, leave into the descent |
 
 ## Files
 

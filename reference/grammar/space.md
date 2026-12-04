@@ -63,6 +63,9 @@ holds); *inferred* for the void's parallax rule (`stars.csv` plus camera.md § 3
   part of the object.
 - **Ground.** Only the two world sets have ground: a terrain plane the camera can be at eye height
   over. Everywhere else the bottom of the frame is black or empty sky.
+- **The world's edge.** A world's ground ends at its own cliff or shore; beyond it is `void`, not a
+  water plane. The cut's island and the continent it opens onto both obey this; the no-sea rule is
+  a reading of the family, not a new set.
 - **Void.** The default background is black, with stars as dots and dust as a field. It is a *place*
   only when the axis curve uses it as one (82.3–91.3).
 - **Consequence for us.** A node's first frame shows its set: the set is present from the frame the

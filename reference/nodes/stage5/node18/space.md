@@ -30,8 +30,8 @@
   - terrain, f2300 (76.67 s): bbox (0, 215)–(479, 851), 99.8 % width, 74.6 % height;
     `obj_n` 109,503, luma 50.3.
 - **Ours, built (`C74`, `L96`).** The equation is written at the stand; the grains gather into
-  the loaf; the loaf draws onto the head; the orb bursts; the island begins to rise at f2380 and
-  stands whole at f2414. The island is slot 15's — same token set, same water, same sky — and it
+  the loaf; the loaf draws onto the head; the orb bursts; the island begins to rise at f2372 and
+  stands whole at f2412. The island is slot 15's — same token set, same water, same sky — and it
   returns as the world's answer to the proof, not as the reference's grey terrain.
 - **Light / material.** Type flat; dust additive and clamped; the orb emissive `core`; the
   island's own materials, its water its own pass, the sky quad filling the far band.

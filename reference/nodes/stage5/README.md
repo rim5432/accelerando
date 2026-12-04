@@ -29,10 +29,10 @@ source wherever they disagree.
 | 11 | **Volume** | the search tree: `wire` links, one lit path, the head at the path's front | none — `void` |
 | 12 | **Paper** | the beam-drawn plane figure: circles, chords, secants, points A–P as staging | none — `void` |
 | 13 | **Volume** | the self-building lineage: one polyhedron family weaving, emitting, knitting a bowl, pouring, sealing into the next denser self | none — `void` |
-| 14 | **Volume** | the world-seed: the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the bare caret; the island paving in from its corner from f1688 | none — `void` until the island paves in |
-| 15 | **World** | the floating island from seed 1728: block terrain born column by column, water its own pass, the sky quad and the sun's pass; the only made landscape of the history | the island's own ground; the sky quad fills the far band |
-| 16 | **Void** | no set of its own: slot 15's island standing, the swing over it to a top-down rest, washed by its own light to the gate's `paper` | none |
-| 17 | **Void** | no set: the island hangs out of the white, the camera drops through its centre, the ground streams past and the frame goes black; the origin at the frame's centre | none |
+| 14 | **Volume** | the world-seed: the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the bare caret; the island paving in from its corner from f1688, and the continent standing beyond it whole at f1712 | none — `void` until the island paves in |
+| 15 | **World** | the floating island from seed 1728: block terrain born column by column, water its own pass, the sky quad and the sun's pass; the only made landscape of the history. From f1712 the same mount carries the continent it opens onto — no sea, cliffs and a broken keel, the cut's atlas, v4 probe measure 181,003 + 1,251 columns and 5,123 trees — the ground the slot's line crosses; the continent is whole when it enters, the camera enters 18 u high on s14's raised descent, and the hookup is in the worktree, uncommitted | the island's own ground and the continent's; the sky quad fills the far band |
+| 16 | **Void** | no set of its own: slot 15's world standing, the climb over the continent to a 460 u top-down rest, washed by its own light to the gate's `paper`; 66° through the gate | none |
+| 17 | **Void** | no set: the white continent hangs out of the white, the camera dives through its centre at 66°, the ground streams past and the frame goes black; the origin at the frame's centre; 38° closes only under the black | none |
 | 18 | **Flat station → Volume (dust) → Volume (orb) → World (the island)** | four states in one node, handed off without a cut: typed equation, dust loaf, orb, the island returning whole | none until the island rises; the island's own ground |
 
 The four world tokens (`leaf`, `loam`, `water`, `sky`) appear in slot 15 and in slot 18's return,
@@ -51,9 +51,9 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
 | 12 | the figure and its point labels | star field behind the ink | year, title, subtitle | the beam as pen |
 | 13 | the working column — the self, its bowl and the falling leftovers | star dots behind the wire; the void's fade keeps a scatter (`void.js` · FADE s13) | year, title, subtitle (the card sits high, the reference's own measure); no model label | the device's own exposure smear; the head away |
 | 14 | the seed, its two dots and the wire ring; then the island paving in | star dots behind the wire (`void.js` · FADE s14) | date only (2026.05 → 06); the bare caret mid-right | the beam's line through the island's centre, the head above it |
-| 15 | the island's blocks, its water, its sky quad | the sky quad fills the far band; no stars | year, title, subtitle; the HUD card at 59.0; no in-world prompt | the beam's line through the island's centre; the head above it, shown at the lift |
-| 16 | slot 15's island standing, swinging over to a top-down rest, washing out under its own light | stars gone with the wash | the HUD hides itself under the white gate | the beam's last light |
-| 17 | the island hanging out of white, then empty after the drop | black space; the origin at centre | the date crosses `dip`; no subtitle | the beam's line, the head at centre |
+| 15 | the island's blocks, its water, its sky quad; the continent's body, river, lake and gorge | the sky quad fills the far band; no stars | year, title, subtitle; the HUD card at 59.0; no in-world prompt | the beam's line through the island's centre; the head above it, shown at the lift |
+| 16 | slot 15's world standing, climbing over the continent to a 460 u top-down rest, washing out under its own light | stars gone with the wash | the HUD hides itself under the white gate | the beam's last light |
+| 17 | the white continent hanging out of white, then empty after the drop | black space; the origin at centre | the date crosses `dip`; no subtitle | the beam's line, the head at centre |
 | 18 | the four states in turn, then the island whole | star dots behind the equation and the loaf | year, title, subtitle | the beam's line through all four |
 
 ### Set rhymes held in this act
@@ -71,6 +71,9 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
 
 - No floor under slots 11–14 and 16–17; the only ground in the act is slot 15's terrain and
   slot 18's late rise.
+- No sea around a world: beyond the rim is `void`, not a water plane. The cut's island floats
+  in air, and the continent it opens onto keeps that edge at its larger radius; a sea ring is a
+  misread, not a set.
 - No room, no enclosure; no set encloses the camera in this act.
 - No scale reference: no hands, no desks, no people. Every size is relative to the station
   beside it; the station's fraction of frame width is the only ruler
@@ -83,8 +86,8 @@ Ours keeps the grammar's three bands and the overlay ([`reference/grammar/space.
 
 The act holds far more than it travels: five stations perform while the camera reads them, one
 world is flown through and left from above, and two erasures spend motion, not cuts — the white
-gate follows a swing over the island to a top-down rest, and the fall is one drop through the
-island to black. The act's only sideways track is slot 18's, opening the dust loaf; its only
+gate follows a climb over the continent to a top-down rest, and the fall is one drop through the
+continent to black. The act's only sideways track is slot 18's, opening the dust loaf; its only
 fly-through is slot 15's; its one exceptional roll is gone — no roll stands in the act after P6
 (`frame.md` · *Motion look*, *Roll*). Speeds below are the reference's measured rows on the
 480 × 852 capture (px/s, %/s, °/s); our design bands are the grammar's
@@ -129,16 +132,16 @@ fly-through is slot 15's; its one exceptional roll is gone — no roll stands in
 | 11 → 12 | warp | the tree, vertical streaks | the figure, point A; head out bottom and back up |
 | 12 → 13 | warp (rain) | the figure, up-left | the shell pair's first shell; head out bottom-right and back up |
 | 13 → 14 | hand-off, no cut | the open bowl over the third ball, the entering tip below | the lineage's swap point `EXIT` — bowl 3 closes into ball 4; the seed's core ignites there |
-| 14 → 15 | descent | the stand leaves the overlook mid-move, the island paving toward the upper right | the same descent onto the same ground — one curve across the seam (`C70`) |
-| 15 → 16 | white gate (P6, `C74`) | the island stands whole through the seam — s15's world closes at the gate's `f0`, not black at f1888 — and its own light washes it to the gate (`BLOOM` from f1872, the wash to `paper`) | the held white; the swing over the island to f1996 |
-| 16 → 17 | rest to fall | the island hangs out of the white; the camera drops through its centre | the ground streams past; black from f2193 |
+| 14 → 15 | descent | the stand leaves the raised overlook mid-move, the island paving toward the upper right and the continent standing beyond | the same descent carried from 18 u above the island, then bridged to the continent's river — one curve across the seam (`C70`) |
+| 15 → 16 | white gate (P6, `C74`) | the world stands whole through the seam — s15's world closes at the gate's `f0`, not black at f1888 — and its own light washes it to the gate (`BLOOM` from f1872, the wash to `paper`) | the held white; the climb over the continent to f1996 |
+| 16 → 17 | rest to fall | the continent hangs out of the white; the camera drops through its centre | the ground streams past; black from f2193 |
 | 17 → 18 | black hold | the island's last lit frame f2192, already gone | the equation is written on black; the head parks at the right edge |
 | 18 → 19 | climb up the beam | the terrain falls away below | the credit's two lines |
 
 ### What this camera never does
 
 No cut inside a node. No roll anywhere in the act: slots 14–15's generated lines carry none, r 0
-on every key (`C70`), and P6's s16 swing and s17 drop carry none (`C74`). No push past ×1.42
+on every key (`C70`), and P6's s16 climb and s17 drop carry none (`C74`). No push past ×1.42
 inside a node. No travel sideways except a named glide or track. No move of the HUD.
 No second camera, no lens change, no rack focus outside a node's declared focus move
 (`reference/grammar/camera.md` · *What this camera never does*).
@@ -197,6 +200,7 @@ the row is complete, the build was not yet on the trunk. After P6 every built no
 | The reference's per-node sets and phases | [`reference/06_script/script.md`](../../06_script/script.md) § 10–14 |
 | Our copy, device, verb, joins | [`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 11–18; [`stage1/design/choices.md`](../../../stages/stage1/design/choices.md) · C18–C25 |
 | The palettes, materials, light and gates | [`frame.md`](../../../frame.md) · *Palette*, *Light*, *Materials*, *The gates* |
+| The continent's set and v4 measure | [`node15/space.md`](node15/space.md) · The continent |
 | Contact sheets for the act | [`evidence.md`](README.md#the-acts-evidence-notes) · `work/evidence/` `s5-11` … `s5-18` (gitignored) |
 
 ### Camera

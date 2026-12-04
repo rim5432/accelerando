@@ -66,6 +66,26 @@ stay on the shelf (`L96`–`L98`). P6 stays open on the named polish, not on the
 ledger for s17/s18, the s18 HUD overlap at 81.099 s, and the s16 halo's bounding-box outline.
 It compresses T8–T9; its s16-v2 replaces the v1 under P5's task, not as a new task.
 
+**P7 · The continent hookup** — opened 2026-12-04 by the owner's instruction to grow slot 15's
+island into a floating continent and let it run through s15–s18 (“你全面更新一下，你做吧” carries
+the close). **State: open, uncommitted.** Slot 15's R 30 island is grown into a v3 R 300 world
+(601², no sea, the cut's atlas and silhouettes) mounted under slot 14's world-seed; it stands
+whole at f1712 after a birth spent from f1620, and one generated line carries f1728–1888 over it.
+The entry is raised 18 u on Frame 14's crane (f1677–f1701), the bridge is 76.8 u (f1728–1790.8),
+the cut is 275.8 u / 160 f (peak 2.39 u/f at f1835). Slot 16 climbs to a 460 u rest and holds 66°
+through the gate; the halo is fitted to the continent's body (`WASH.continent`). Slot 17 dives
+335 u / 126 f at PITCH 0.35 (4.72° a frame, minClear 17.66 at f2193) and closes to 38° only under
+black. The HUD's smoke rows carry a 1 px / 0.22 shade. The cut f1668–2224 is rendered in
+`_review/final-check5.mp4` (558 f / 18.600 s, 0 page errors, four continuous seams); the old
+`series.mp4` is the pre-raise cut and not the final. The survey trial (`C76`, T7.4) lays a
+32-block macro-chunk band over the finished continent f1960–2004 with no vertex moved; its
+preview is `_review/scan-preview5.mp4`; the cut re-render `final-check5` was sent to the owner
+on 2026-12-04, and the owner's read stays out of this period's In. P7
+supersedes P6's swing and its bounding-box halo; P6's s17/s18 pixel ledger and the s18 HUD
+overlap at 81.099 s stay open. It compresses T12.
+The subtask edits inside T5.2, T6.2, T6.4, T7.2 and T8.1–T8.2 are carried by that task, not
+claimed as a second period.
+
 ## The line
 
 The `Plan` column is the admission, by the plan's own numbers — named, never restated. A period
@@ -84,6 +104,7 @@ what decides it. Each status names the period that set it.
 | The rebuild of slots 13–15 | **sealed** · P4 | T4–T6 | The three slots rebuilt to the person's rulings — the lineage device, the world-seed and its island born from its corner, the camera as one generated curve, the look in linear light — built in the stage worktree, committed `bfcbcce`, landed (`L85`–`L88`, `L90`) | Reopening the structure without a new period row (`C72`); the HUD card copy and dates, stage 1's at the mount (`C24`) | [`choices.md`](choices.md) · C65–C72; [`../runtime/log.md`](../runtime/log.md) · L85–L88 | R95 |
 | The build of slot 16 | **superseded** · P5 | T7 | Slot 16 v1 built in the film in the stage worktree — the pull-back's tail to rest, the island's own light washing to the gate, the gate's nine frames, the clip, `K6`, the seek test | A second probe; reopening slots 13–15's structure; the land without the owner's word; the seam into slot 17 (T8's) | [`choices.md`](choices.md) · C73; [`../runtime/log.md`](../runtime/log.md) · L91–L93 | R96 |
 | The first cut of the last act | **open** · P6 | T8–T9 | In: s16-v2 as P5's slot 16 rebuilt, s17-v4 and s18-v3 built in the stage worktree and landed (`3e6e965`) — the swing to top-down, the drop to black, the island's return; the three clips, their camera lines, and the records pass | Out: P6's seal; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the s16 halo's bounding-box outline; a second device for slots 17–18 | [`choices.md`](choices.md) · C74; [`../runtime/log.md`](../runtime/log.md) · L96–L98 | R97 |
+| The continent hookup | **open** · P7 | T12 | In: slot 15's island grown to a v3 R 300 continent, born before entry and whole at f1712; the entry raised 18 u; 76.8 u bridge; 275.8 u / peak 2.39 at f1835; 460 u rest; 66° gate; body-fitted halo; s17 PITCH 0.35; HUD shade; current cut `final-check5` rendered (558 f / 18.600 s, 72,614,054 B, survey over f1960–2004) and sent 2026-12-04; the survey trial (`C76`, `T7.4`) — a 32-block macro-chunk band over the finished continent f1960–2004, no geometry moved | Out: the owner's read of the cut and the survey; the commit; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the raised entry's framing | [`../runtime/log.md`](../runtime/log.md) · L96–L107; [`../../probes/s15-continent/README.md`](../../probes/s15-continent/README.md) | R98 |
 | The mount batch | **in part** · P3 | T11 | The audit half ran: the reconciles and stills, the nine mount reports, the two segments and the continuous block (`L51`–`L58`); the mount half stands for slots 11–18 — the eight devices in the trunk's `film/` (`L88`, `L90`, `L98`) — and what is left is the exits: the stand-ins, the pose functions, the copy, the beam, the effects and the seams; the gate proof ran at P5 (`L93`) | A hunk another stage holds uncommitted; the sound events, stage 9's (`C24`) | [`choices.md`](choices.md) · C21, C23, C24; [`constraints.md`](constraints.md) · K23; [`scaffold.md`](scaffold.md) · E1–E9, E11 | R47 |
 | The act's read | **open** · P3 | — | The act watched at speed against the temp track, and the person's read of it | The read treated as passed while an exit stands | [`plan.md`](plan.md) · *Done means*; [`scaffold.md`](scaffold.md) | R11 |
 
@@ -110,14 +131,14 @@ The three devices of slots 13–15 stand in `film/devices/` on the trunk, commit
 landed (`L90`); the records carry their truth (`L89`–`L90`). Nothing the probes hold ships. The direction is the person's: the records brought to this
 state, then their word on slot 16.
 
-Judged today, 2026-12-03: seven scopes — the probes and the two segments sealed at P1, the code
+Judged today, 2026-12-04: eight scopes — the probes and the two segments sealed at P1, the code
 read sealed at P2, the mount batch in part at P3 (its mount half begun for slots 13–15, committed
-and landed), the rebuild of slots 13–15 sealed at P4, the build of slot 16 superseded at P6, and
-the first cut of the last act open at P6 — and eleven tasks: nine built in the probes, one read,
-the middle run's three built and sealed at P4, slots 16–18 built at P6 and landed (`3e6e965`),
-and the mount batch carried in two halves, its mount half begun for the middle run. Nothing the
-probes hold ships. The land is done; what remains is the owner's read of P6's three polish items
-and the act's acceptance.
+and landed), the rebuild of slots 13–15 sealed at P4, the build of slot 16 superseded at P6, the
+first cut of the last act open at P6, and the continent hookup open at P7 — and eleven tasks:
+nine built in the probes, one read, the middle run's three built and sealed at P4, slots 16–18
+built at P6 and landed (`3e6e965`), and the mount batch carried in two halves, its mount half
+begun for the middle run. Nothing the probes hold ships. The land is done; what remains is the
+owner's read of P7's raised cut and P6's remaining polish, and the act's acceptance.
 
 ## Reopen
 
