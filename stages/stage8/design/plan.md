@@ -9,6 +9,8 @@
 
 Policy: [`policy.md`](policy.md) — the line and its admission, not a page.
 Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to a task; `E15` books the shelf.
+Look and expression: [`aesthetic.md`](aesthetic.md) — the lens's page; it sets no look, and its
+`A` clauses are what the code cites.
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A line is finished
 when it has a row in the log; each task carries one **Status** line. Each line is worked as
@@ -19,12 +21,13 @@ This stage is worked on the trunk: no `stage/8` branch and no worktree
 [`stage1`](../stage1/design/choices.md) · C90). It carries a function, not a period — its passes
 are open, and one may be worked beside another's.
 
-No look page, but for the lens. Polish works a weakness the pages of stages 0–6 already name: what
-is weak is read against their *The imagery*, *The camera language* and *The expression*, and a change
-to a look there is a row of [`choices.md`](choices.md) that names the page it changes. The lens
-passes are the exception: they read the picture against [`frame.md`](../../../frame.md) itself —
-*Light*, *Materials, six families*, *Motion look* — and every change they make to the look is a
-change to `frame.md`, recorded as one (`stage1/K10`).
+A look page, for the lens only ([`aesthetic.md`](aesthetic.md) · `C9`). Polish works a weakness the
+pages of stages 0–6 already name: what is weak is read against their *The imagery*, *The camera
+language* and *The expression*, and a change to a look there is a row of
+[`choices.md`](choices.md) that names the page it changes. The lens passes read the picture against
+[`frame.md`](../../../frame.md) itself — *Light*, *Materials, six families*, *Motion look* — through
+the page's clauses, which carry no number; every change they make to the look is a change to
+`frame.md`, recorded as one (`stage1/K10`, `K8`).
 
 ## Its object
 

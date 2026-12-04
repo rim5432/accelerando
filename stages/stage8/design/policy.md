@@ -29,7 +29,7 @@ set it.
 | Scope | Status | Plan | In | Out | Pointer | Reason |
 |---|---|---|---|---|---|---|
 | The polish | **not open** · P1 | T1–T5, T13–T15 | Every pass but the lens — rhythm and easing, the camera, the devices, copy and type, light and material, the deltas, cost, hand-off: the film as designed, made good | Content; a node, a layer, a device or a beat; a look invented outside `frame.md` | [`constraints.md`](constraints.md) · K1–K7; [`plan.md`](plan.md) · *Tasks* | C1, C2 |
-| The lens | **not open** · P1 | T6–T12 | The frame's response, sampling, light, surface and the dark side, line weight, glow that lights, depth blur: the picture given the camera that looks at it | A second look — every setting lands in `frame.md`, recorded as a change (K8) | [`constraints.md`](constraints.md) · K8; [`plan.md`](plan.md) · T6–T12 | C4 |
+| The lens | **not open** · P1 | T6–T12 | The frame's response, sampling, light, surface and the dark side, line weight, glow that lights, depth blur: the picture given the camera that looks at it | A second look — every setting lands in `frame.md`, recorded as a change (K8) | [`constraints.md`](constraints.md) · K8; [`aesthetic.md`](aesthetic.md); [`plan.md`](plan.md) · T6–T12 | C4 |
 
 ## Standing
 
