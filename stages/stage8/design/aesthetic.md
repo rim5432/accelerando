@@ -11,13 +11,13 @@ its type, its gates, its motion look. This page adds no second look; what it rea
 thing stage 8 is allowed to change, the lens: what a camera does to what it is given.
 
 **Reached from** [`plan.md`](plan.md) · T5.1–T5.2, T6–T12, T13.1, T14.1. **Decided by**
-[`choices.md`](choices.md) · C4, C5, C7, C9, C10. **Bound by** [`constraints.md`](constraints.md) ·
-K4, K5, K8. **Answers to** [`rationale.md`](rationale.md) · C4, C9, C10, K8.
+[`choices.md`](choices.md) · C4, C5, C7, C9, C10, C11. **Bound by** [`constraints.md`](constraints.md) ·
+K4, K5, K8. **Answers to** [`rationale.md`](rationale.md) · C4, C9, C10, C11, K8.
 
 ## The film as it stands
 
-The film is a diagram drawn in space: one camera, one palette, six families of matter, a beam that
-is the pen and the path. That is its constitution, and the acts built it exactly so. What they did
+The film's subject is a diagram; its form is a camera. One take, one palette, six families of
+matter, a beam that is the pen and the path. That is its constitution, and the acts built it exactly so. What they did
 not build is the thing between the diagram and the eye. Every surface is shaded in the camera's own
 frame, so a highlight sits still while the camera moves. Nothing casts a shadow, so nothing stands
 on anything. Every line is one pixel wide, because that is what GL gives a line. Every glow is added
@@ -27,6 +27,25 @@ The picture is correct. It does not read as photographed. That is the weakness t
 2026-12-05 (`C7`): far from a filmed one, and some materials thin and plastic. The page's job is to
 say what "filmed" means here — not as a style, as a set of properties — and to hold every lens task
 to one of them.
+
+## Not motion graphics
+
+The person's word of 2026-12-05 is that this is not motion graphics: it is cinema whose subject
+happens to be a diagram. The film is one take, in a camera, with a shutter and a depth; what it
+shows is a drawing. That difference is not a grade — it is four facts, and each of them is a fault
+the film has now.
+
+A sheet with no side is a decal, and a line with no width is a hair. A surface with no dark side is
+a fill — and a gloss that spreads across a face, with a rim that wraps the whole edge, is light from
+everywhere and so from nowhere. Light that only adds brightens the frame and darkens nothing near
+it; in the world, light and occlusion are one thing. And a frame whose weight is all at the bright
+end has no mass to fall against.
+
+Cinema's tells are those same four, taken as properties: a side (`A20`), a dark side (`A8`–`A10`),
+paired light (`A19`), and weight at the dark end (`A21`). Motion graphics' cheapest tells are
+exactly the film's current ones — the one-pixel line, the flat fill, the additive glow, the
+full-edge rim. So the medium's word is not a style applied at the end; it is what `T9`–`T11` are
+for.
 
 ## The reference, read backwards
 
@@ -116,7 +135,8 @@ family.
 ## A glow is a light, and distance is a falloff
 
 A glow added over the picture (`T11.1`) is a sticker: it brightens the frame, not the thing near
-it. A glow that lights the surface nearest it is a source — the head's spill already works this
+it. Writing no depth, it is also exempt from the gather — it floats above the depth of field and
+occludes nothing. A glow that lights the surface nearest it is a source — the head's spill already works this
 way (`materials.js`), and every additive material left after the pass names why it is not a light.
 The same argument in depth (`T12.1`): the near band softens first and the far band never, and the
 radius law stays one — only the gather changes, so a skim across a board reads as a skim and not
@@ -175,6 +195,9 @@ comment cites `stage8/A<n>`, never the page directly.
 | A16 | A law that cannot hold at delivery quality is not taken: the cost is part of the look. | K5 |
 | A17 | A sample is a projection, never a longer shutter: jitter moves the pixel grid and not the instant, and a hold is not softened to buy resolution. | C10 |
 | A18 | The floor is calibrated last and is invisible: the response and the falloff first, the grain and the fringe only after the light and the surfaces are final, and a floor that reads as an effect is a fault. | C10, K8 |
+| A19 | Light is paired: what brightens also darkens what it is near, and an additive with no occluder is a screen, not a light. | C11 |
+| A20 | A sheet that stands in space shows a side: a plate or a line carries a darker side wall, and a sheet with no side is a decal. | C11 |
+| A21 | Weight is carried at the dark end: the frame keeps its large dark grounds and the bright end stays thin, so mass and not brightness carries the picture. | C11 |
 
 ## The plan's tasks, one to a clause
 
@@ -184,14 +207,14 @@ all; `T15` is the hand-off.
 
 | Task | What it changes in the picture | Clauses |
 |---|---|---|
-| T5.1–T5.2 | The film's light curve and six families read as one sheet; the audit names where the look breaks before the lens moves | A6–A11, A15 |
+| T5.1–T5.2 | The film's light curve and six families read as one sheet; the audit names where the look breaks before the lens moves | A6–A11, A15, A21 |
 | T6.1–T6.2 | One response and its falloff, at the head of the lens | A1–A3 |
 | T6.3–T6.4 | Grain and fringe, calibrated after `T12` | A4–A5, A18 |
 | T7.1–T7.2 | The shutter's instants become samples, and the accumulation's fix is chosen and measured | A1, A16, A17 |
 | T8.1–T8.3 | The key, its shadows, its occlusion | A6–A7 |
-| T9.1–T9.4 | The dark side, the gloss, the rim, the flat fills | A8–A11 |
-| T10.1 | Line weight | A12 |
-| T11.1 | A glow that lights | A13 |
+| T9.1–T9.4 | The dark side, the gloss, the rim, the flat fills, the sheet's side | A8–A11, A20, A21 |
+| T10.1 | Line weight | A12, A20 |
+| T11.1 | A glow that lights | A13, A19 |
 | T12.1 | The gather and the near band | A14 |
 | T13.1 | The look's deltas, closed or re-recorded | A15 |
 | T14.1 | The cost at delivery quality | A16 |

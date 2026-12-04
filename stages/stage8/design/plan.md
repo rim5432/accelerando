@@ -106,7 +106,8 @@ The passes, in this order ([`choices.md`](choices.md) · C2, C5).
 - **T5.1** One still from the middle of every node, as one sheet: the curve of light over the whole
   film.
 - **T5.2** Each material family against its one model, as `frame.md` names it: wireframes, voxels,
-  tubes, lit boards, panels.
+  tubes, lit boards, panels. *Comes to:* each family against its model, and the frame's value
+  weight at the dark end read against `A21`.
 
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
@@ -161,23 +162,26 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
   ridges rather than across a face. The broad lobe is what reads as plastic.
 - **T9.3** The rim is one-sided: it belongs to the side the key is on, not to the whole edge.
 - **T9.4** A flat fill is a lit solid: a `MeshBasicMaterial` that stands for matter gives way to
-  `film/systems/materials.js`. *Comes to:* the count of flat fills in `film/`, before and after.
+  `film/systems/materials.js`, and a sheet that stands in space shows its side (`A20`). *Comes to:*
+  the count of flat fills in `film/`, before and after, and the sheets that still have no side.
 
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T10 · Line weight
 
 - **T10.1** `line()` draws a line with a width in pixels — a strip, round-capped, a core and a halo
-  — in place of the one pixel GL gives. *Comes to:* no `LineBasicMaterial` left in `film/`, and the
-  widest and the thinnest line in the film named in `frame.md`.
+  — in place of the one pixel GL gives, and the width is the line's side (`A20`). *Comes to:* no
+  `LineBasicMaterial` left in `film/`, and the widest and the thinnest line in the film named in
+  `frame.md`.
 
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T11 · Glow that lights
 
 - **T11.1** A glow that is added over the picture becomes a light on the surface nearest it, as the
-  head's spill already is (`film/systems/materials.js`). *Comes to:* the count of additive
-  materials in `film/`, before and after, and each one left names why it is not a light.
+  head's spill already is (`film/systems/materials.js`); nothing brightens without darkening what it
+  is near (`A19`). *Comes to:* the count of additive materials in `film/`, before and after, and
+  each one left names why it is not a light.
 
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
