@@ -102,3 +102,11 @@ every join. Acceptance looks at the same cuts, seams included.
   starts.
   [`stages/stage2/runtime/log.md`](stages/stage2/runtime/log.md) says what is done and
   [`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) what is in progress.
+
+## License
+
+The code and original text in this repository are MIT-licensed; see [`LICENSE`](LICENSE). The
+third-party reference evidence under [`reference/`](reference/) is not covered by that licence: its
+capture, stills and quoted audience material remain their authors' and are kept as research
+evidence, not as redistributable assets. [`reference/README.md`](reference/README.md) says what may
+and may not ship.
