@@ -79,29 +79,30 @@ every join. Acceptance looks at the same cuts, seams included.
 
 ## Now
 
-- Stage 0: open; its proofs are in (the ride, the moves, the follow), and the design's
-  twenty-two rows have been run on its table (T7.7). Its scaffold preview ran and answered over
-  HTTP (L55), and the gate's index of artifacts is assembled
-  ([`stages/stage0/runtime/gate-index.md`](stages/stage0/runtime/gate-index.md)); the gate is the
-  package, not a sign-off. Its policy is new
-  ([`stages/stage0/design/policy.md`](stages/stage0/design/policy.md) · P2): the stack is sealed,
-  and the tools are the one scope in hand. The film itself moved on 2026-11-26: its root mounts
-  stage 2's compositions and reads the table the generator writes.
+- Stage 0: open; its proofs are in (the ride, the moves, the follow), and the design's twenty-two
+  rows have run on its table (T7.7). Its policy keeps the stack sealed and the tools the one scope
+  in hand ([`stages/stage0/design/policy.md`](stages/stage0/design/policy.md) · P2); its gate is the
+  package, not a sign-off.
 - Stage 1: open; its design and deliverables are in — `BRIEF.md`, `STORYBOARD.md`, `frame.md`, the
-  roadmap, and the plans of stages 2–6; the gate package is prepared
-  ([`stages/stage1/runtime/gate-index.md`](stages/stage1/runtime/gate-index.md)), and the one-line
-  thesis is adopted (C38); the gate is a record, not a sign-off.
-- Stage 2: open since 2026-11-26. Every line has its row (L1–L23): the slice is built end to end —
-  the odometer and the decoder, the head leading and gathering speed into the crash, the shutter,
-  two devices that perform, the change read from one row — and `renders/stage2-slice.mp4` is the
-  clip, `renders/stage2-whole.mp4` the whole film as it stands; two probes price the film's hardest
-  moves. The gate package is assembled
-  ([`stages/stage2/runtime/gate-index.md`](stages/stage2/runtime/gate-index.md)) and was read on
-  2026-11-27 under the person's delegation (C57): the gate is a record, not a sign-off, and the
-  expression is theirs when they choose (C42). Stage 3 is the next container, opened when its work
-  starts.
-  [`stages/stage2/runtime/log.md`](stages/stage2/runtime/log.md) says what is done and
-  [`stages/stage2/design/plan.md`](stages/stage2/design/plan.md) what is in progress.
+  roadmap, and the plans of stages 2–10; the one-line thesis is adopted (C38), and its gate is a
+  record, not a sign-off.
+- Stage 2: open since 2026-11-26; the slice is built end to end and was read on 2026-11-27 under the
+  person's delegation (C57) — `renders/stage2-slice.mp4` is the clip, `renders/stage2-whole.mp4` the
+  whole film as it stood. The slice set the bar the acts are held to; they have since outgrown it.
+- Stage 3 · Our games: open; the slice covers slots 2–3 at final quality, and the act builds 4–5 on
+  the stack it proved.
+- Stage 4 · The field: open, and its five windows are in the film — the five devices, the systems
+  they changed and the HUD's note landed at `d3f1b1f`; it still owes the act's draft played against
+  the temp track, and the person's read ([`stages/stage4/README.md`](stages/stage4/README.md)).
+- Stage 5 · The proof: open, and its continent hookup has landed as `2503a67`; the current cut —
+  f1668–2224, 18.6 s — is `renders/stage5/final-check5-share.mp4`, and the owner's read is pending
+  ([`stages/stage5/README.md`](stages/stage5/README.md)). The worktree is gone.
+- Stage 6 · The frame: open; slots 19–20 landed at `adf10f1`, slots 0, 1 and 21 stand as probes only,
+  and the s18 → s19 seam is broken on the trunk at f2432 — a re-take before its answers are put
+  ([`stages/stage6/README.md`](stages/stage6/README.md)). No acceptance read has been made.
+- Stages 7–10: design only, none open.
+- The sound is still the temp track, `assets/audio/temp/track.wav`; the Csound orchestra under
+  `film/audio/` is stage 9's bench, unwired until that stage opens.
 
 ## License
 
