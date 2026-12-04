@@ -141,7 +141,7 @@ decides it or the object page that carries it. Its job is the meaning the code c
 | A32 | The daylight reads on the brightest sky; white is still spent only at the gates, never in the world. The continent's sky is the cut's day sky, and its rim is read against air, not a sea horizon. | C71, K5, K6 |
 | A33 | The demo status stays in the card; the image does not grade the world. The continent withholds the model, the line count and whether the world holds up, exactly as the cut does. | C67 |
 
-**The continent's failure / the check.** The failure is a sea ring, a round disc, a pie of soft biome wedges, a flat-colour surface, a comb of columns under the rim, and a finished continent uncovered. The check: the 3/4 still shows a floating rim, a broken underside and air beyond it; the top-down shows an irregular continent, not a circle; the surface is the island's tile atlas, not flat colour; the field reads as regions with long transitions, not eight patches. The v4 stills (three 960, three 3840) are review copies, not gate stills; the final cut's entry at f1728 shows the continent whole, no newborn comb; the cut hookup is uncommitted.
+**The continent's failure / the check.** The failure is a sea ring, a round disc, a pie of soft biome wedges, a flat-colour surface, a comb of columns under the rim, and a finished continent uncovered. The check: the 3/4 still shows a floating rim, a broken underside and air beyond it; the top-down shows an irregular continent, not a circle; the surface is the island's tile atlas, not flat colour; the field reads as regions with long transitions, not eight patches. The v4 stills (three 960, three 3840) are review copies, not gate stills; the final cut's entry at f1728 shows the continent whole, no newborn comb; the cut hookup landed as `2503a67`.
 
 ### Slot 16 · The white gate · 2026.06
 
@@ -524,7 +524,7 @@ diagonal row of tiles that lights and closes its seam as it passes; no vertex mo
 wall or hole is added (`C76`, [`plan.md`](plan.md) · T7.4). The water takes the seam only. The band
 ends at f2004, the flood's first frame, so it never fights the wash. On `scan-preview5.mp4` the
 band reads at 66.4–66.8 s with the lakes still blue; `final-check5.mp4` carries it in the cut,
-sent 2026-12-04; the hookup is uncommitted and the owner's read is pending.
+sent 2026-12-04; the hookup landed as `2503a67`; the owner's read is pending.
 
 **The sound.** The gate event: a step, no ramp ([`STORYBOARD.md`](../../../STORYBOARD.md) · front
 matter, *sound_map*, `gate`). The reference's flash carries a grace note and an accented bass on

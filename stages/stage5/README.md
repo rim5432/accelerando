@@ -5,12 +5,12 @@ where the open items are. The mount batch's audit ran (`L51`–`L58`); its bench
 reports, rehearsal mirrors and the reconciles — left with the period (`C45`), and the numbers it
 produced stay in the log.
 
-**Now (2026-12-04).** The proof act's continent hookup has a current cut: f1668–2224, 558 f /
-18.600 s, 0 page errors, four continuous seams at f1728 / 1888 / 2048 / 2208. It is
-`_review/final-check5.mp4` (1080 × 1920, 30 fps, 72,614,054 B), with the 32-block survey at
-f1960–2004; `_review/final-check4.mp4` (72,633,731 B) is the pre-survey twin, same camera and
-light. The earlier `work/stage5/s15-continent/series.mp4` (1080p, 69,031,566 B) is the pre-raise
-cut and is superseded; its 540p companion was removed in the 2026-12-04 cleanup. This pass raised s14's
+**Now (2026-12-05).** The proof act's continent hookup has a current cut: f1668–2224, 558 f /
+18.600 s, 0 page errors, four continuous seams at f1728 / 1888 / 2048 / 2208. The 12,101,748 B share encode is archived at
+`../../renders/stage5/final-check5-share.mp4` (1080 × 1920, 30 fps, 558 f), with the 32-block survey at
+f1960–2004; `final-check4.mp4` (72,633,731 B) was the pre-survey twin, same camera and light. The
+pre-raise `series.mp4` (1080p, 69,031,566 B) was on the sandbox shelf and was removed with the
+2026-12-05 land, together with its 540p companion; this cut supersedes it. This pass raised s14's
 crane and overlook 18 u on a smoothstep (f1677–f1701), carried s15's first frame with it, so
 f1728 takes the descent from above the island and bridges down to the continent. The other
 fixes: the sky plane's depth moved to 0.999999 so the far continent and the pixel island are
@@ -30,9 +30,10 @@ macro-chunk survey: a 14 u lit band crosses it from the south rim to the north o
 (z 40 → −300), a dark seam at each chunk and a per-chunk tone, the water seam only. No vertex
 moves — no column, wall or hole; the band ends on f2004, the flood's first frame. The preview
 `_review/scan-preview4.mp4` was sent to the owner's Feishu self-chat; `scan-preview5.mp4`
-(51 f / 1.700 s, 7,341,596 B) is the local water-fixed check, and the full cut `final-check5.mp4`
-(558 f / 18.600 s, 72,614,054 B) carries the survey at f1960–2004. The cut was sent on 2026-12-04
-as the 12,101,748 B share encode; the owner's read is pending.
+(51 f / 1.700 s, 7,341,596 B) was on the sandbox shelf and was removed with the 2026-12-05 land;
+the full cut `final-check5` (558 f / 18.600 s, 72,614,054 B master) carries the survey at
+f1960–2004. The 12,101,748 B share encode is archived at `../../renders/stage5/final-check5-share.mp4`;
+the cut was sent on 2026-12-04 and the owner's read is pending.
 
 **The continent, in the cut.** `probes/s15-continent` grows the cut's island into a
 floating continent ten times its radius — no sea, the cut's atlas and tree silhouettes, a
@@ -74,9 +75,10 @@ No slot is frozen as a baseline; the log's audit rows are the acceptance record,
   10.6667 s) and their side-by-side (`L88`); `s16/s16-v2.mp4` (194 f / 6.4667 s),
   `s17/s17-v4.mp4` (191 f / 6.3667 s), `s18/s18-v3.mp4` (224 f / 7.4667 s) and the joined
   `s18/s17-18-v4.mp4` (395 f / 13.1333 s) (`L96`–`L97`). The current cut is
-  `_review/final-check5.mp4` (558 f / 18.600 s; `final-check4.mp4` is its pre-survey twin), and
-  the only standing work shelf is `work/stage5/s15-continent/` with the continent probe,
-  `series.mp4` (pre-raise, superseded) and the review stills.
+  `final-check5` (558 f / 18.600 s; `final-check4.mp4` is its pre-survey twin; share archived at
+  `../../renders/stage5/final-check5-share.mp4`), and
+  the only local copy is the share archive at `../../renders/stage5/final-check5-share.mp4`; the
+  pre-raise `series.mp4` and the review stills were removed with the 2026-12-05 land.
 - Every slot still carries an open row in the audit: s11 fan, s12 16 stations, s13 exposure, s14
   band silhouette, s15 detail scale, s16 halo outline, s17's pixel ledger, s18's HUD overlap at
   81.099 and its pixel ledger. The 85.05–88.30 s dead stretch belongs to slot 20, not this act.

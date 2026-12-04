@@ -20,7 +20,7 @@
   f1960–2004 (z 40 → −300), a dark seam at each chunk and a per-chunk tone, the water seam only.
   No vertex moves — no column, wall or hole; the band ends on f2004, the flood's first frame. The
   screen reads the river, lake and mountains under a moving block grid, not a second birth.
-  The current cut `_review/final-check5.mp4` carries it; it was sent on 2026-12-04, and the
+  The current cut `final-check5` carries it; it was sent on 2026-12-04, and the
   owner's read is pending.
 - **What still applies.** The screen band: the HUD steps out itself under the gate rather than
   print illegibly (`frame.md` · *Type*, *The gates*; `stage2/design/choices.md` · C16). The

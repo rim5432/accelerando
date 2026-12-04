@@ -7,7 +7,7 @@
 |---|---|
 | Reference | idx 15 · f1725–1899 · 57.5–63.3 s |
 | Ours | s15 · f1728–1888 · 57.600–62.933 s |
-| Mark | built · continent hookup in the worktree (uncommitted); current cut `_review/final-check5.mp4` (`final-check4.mp4` is the pre-survey twin), sent 2026-12-04, owner's read pending |
+| Mark | built · continent hookup landed as `2503a67`; current cut `final-check5` (`final-check4.mp4` is the pre-survey twin), sent 2026-12-04, owner's read pending |
 | HUD | 2026.06 · One sentence, one world. · "A single prompt builds a playable block world." |
 | Set | World — the floating island and the continent it opens onto |
 | Move | generated curve: entry over the island, river climb through the lake and gorge, lift at the col |

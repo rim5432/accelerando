@@ -7,7 +7,7 @@
 |---|---|
 | Reference | idx 17 · f1908–1944 · 63.6–64.8 s |
 | Ours | s17 · f2048–2208 · 68.267–73.600 s; clip `s17-v4` 191 f including the lead-in, no longer on the shelf; the current cut `final-check5` carries the window |
-| Mark | built · `s17-v4` landed; continent hookup and PITCH 0.35 in the worktree (uncommitted); current cut `_review/final-check5.mp4` (`final-check4.mp4` is the pre-survey twin), sent 2026-12-04, owner's read pending |
+| Mark | built · `s17-v4` landed; continent hookup and PITCH 0.35 landed as `2503a67`; current cut `final-check5` (`final-check4.mp4` is the pre-survey twin), sent 2026-12-04, owner's read pending |
 | HUD | no copy; the year runs 2026.06 → 2026.09 |
 | Set | Void — the white continent hangs out of the white, the ground streams past, then black |
 | Move | 66° dive through the white, a turn/pitch to level, 38° only under the black gate, a stand |

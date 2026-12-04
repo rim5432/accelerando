@@ -1,19 +1,20 @@
 # Probe s15-continent · the continent (v4)
 
-Status (2026-12-04): **the cut hookup has a current segment, f1668–2224, 558 f / 18.600 s, in
-`work/stage5/s15-continent/_review/final-check5.mp4` (1080 × 1920, 30 fps, 72,614,054 B);
-`final-check4.mp4` (72,633,731 B) is the pre-survey twin, same camera and light, and its K6
+Status (2026-12-05): **the continent cut has a current segment, f1668–2224, 558 f / 18.600 s, in
+the 12,101,748 B share encode archived at `../../../../renders/stage5/final-check5-share.mp4`
+(1080 × 1920, 30 fps, 558 f); the 72,614,054 B master was on the sandbox shelf and was removed
+with the land. `final-check4` was the pre-survey twin, same camera and light, and its K6
 readings stand.** The entry was re-rendered after s14's crane and overlook were raised 18 u. The
 continent is mounted by `one-world.js` from f1712 and is whole when it enters: `BIRTH.first` 1620,
 front 0–30 f, jitter 2 plus a one-block max filter, so f1728 has no newborn comb; walls wait for
 the later of their two columns. s15's line is re-authored from the shore to the col and the lift,
-entered 18 u high on s14's raised descent and bridged over the island; the pre-raise cut stands in
-`work/stage5/s15-continent/series.mp4` (1080p, 69,031,566 B) and is superseded; its 540p companion
-was removed in the 2026-12-04 cleanup. The hookup is uncommitted; `final-check5` was sent to the
+entered 18 u high on s14's raised descent and bridged over the island; the pre-raise cut (1080p,
+69,031,566 B) was on the sandbox shelf and is superseded; it and its 540p companion were removed
+with the 2026-12-05 land. The hookup landed as `2503a67`; `final-check5` was sent to the
 owner's Feishu self-chat on 2026-12-04, and the owner's read is pending. The survey trial
 (`C76`, `plan.md` · T7.4) adds a 32-block macro-chunk band over the finished continent
-(f1960–2004, z 40 → −300, no vertex moved); its preview is `_review/scan-preview5.mp4`, and the
-rendered cut carries it.
+(f1960–2004, z 40 → −300, no vertex moved); its `scan-preview5.mp4` preview was on the sandbox shelf and is not carried into the trunk; the
+rendered cut carries the survey.
 The look is
 [`../../design/aesthetic.md`](../../design/aesthetic.md) · Slot 15, A27–A33 continent reading; the measure and the
 open list are [`../../../../reference/nodes/stage5/node15/space.md`](../../../../reference/nodes/stage5/node15/space.md) ·
@@ -35,10 +36,11 @@ hillside keeps its west face.
 
 ## The cut's segment
 
-f1668–2224, 558 f / 18.600 s; the current render is 1080 × 1920, 30 fps, 72,614,054 B, at
-`_review/final-check5.mp4`; `final-check4.mp4` is the pre-survey twin (72,633,731 B). The
-pre-raise render is 1080p `series.mp4` 69,031,566 B, 556 f / 18.533 s and superseded; its 540p
-companion was removed in the 2026-12-04 cleanup. The four seams
+f1668–2224, 558 f / 18.600 s; the 72,614,054 B master was on the sandbox shelf and was removed
+with the land; the 12,101,748 B share encode is archived at
+`../../../../renders/stage5/final-check5-share.mp4`; `final-check4` was the pre-survey twin
+(72,633,731 B). The pre-raise render (1080p, 69,031,566 B, 556 f / 18.533 s) was on the sandbox
+shelf and is superseded; it and its 540p companion were removed with the 2026-12-05 land. The four seams
 f1728 / 1888 / 2048 / 2208 are continuous; 0 page errors on the final segment. K6: 22.2 % before
 the gate at f2038, 100 % paper f2039–2047, 23.4 % at f2048; f2036 keeps 0.9 % pure paper. The
 segment's own line: 275.8 u over 160 f, peak 2.39 u/f (71.8 u/s) at f1835, entered
@@ -147,15 +149,15 @@ npx hyperframes render . --format png-sequence --fps 1 --resolution landscape-4k
 ## Open
 
 1. **The owner's read of the cut.** The current segment (f1668–2224, 558 f / 18.600 s) is
-   rendered at 1080p in `_review/final-check5.mp4` and was sent on 2026-12-04; `final-check4.mp4`
-   is the pre-survey twin. The pre-raise 540p cut was removed. The questions put to them:
+   archived as the 12,101,748 B share encode at `../../../../renders/stage5/final-check5-share.mp4` and was sent on 2026-12-04; `final-check4`
+   was the pre-survey twin. The pre-raise 540p cut was removed. The questions put to them:
    does the 18 u rise read as a smooth crane, is the f1728 island framing too close, is the
    460 u rest the right scale, does the s17 end hold its edge after the 0.35 pitch, does the
    HUD smoke row read cleanly on the lit ground, and does the 32-block survey read as a wave.
 2. **The cut copy.** `film/devices/continent/` carries the same field, atlas, mesh, shade, view and birth; `one-world.js`
    mounts it from f1712. The probe's `modules/` stays the R&D copy; the two must not drift.
-3. **The hookup into slot 15.** The mount is in the worktree, uncommitted. The slot's 5.33 s line is re-authored from
-   the shore to the col at f1875, entered 18 u high on s14's raised descent and bridged over the island; the lens opens from 38° to 66° and s16 climbs to the 460 u rest. Owed: the commit and the owner's read. The four seams are checked; the pre-raise
+3. **The hookup into slot 15.** The mount is landed on the trunk as `2503a67`. The slot's 5.33 s line is re-authored from
+   the shore to the col at f1875, entered 18 u high on s14's raised descent and bridged over the island; the lens opens from 38° to 66° and s16 climbs to the 460 u rest. Owed: the owner's read. The four seams are checked; the pre-raise
    cut has 0 page errors.
 4. **The far side.** From below the base level the last frame shows the cliffs, the keel and the peaks, not the land;
    a rest that showed both would sit higher and farther.

@@ -15,7 +15,7 @@
 >
 > Read with [`space.md`](../../../stages/stage5/design/space.md) · Slots 13–15, [`camera.md`](../../../stages/stage5/design/camera.md) · Slots 13–15,
 > [`aesthetic.md`](../../../stages/stage5/design/aesthetic.md) · Slots 13–15, [`plan.md`](../../../stages/stage5/design/plan.md) · T4–T6 and
-> [`STORYBOARD.md`](../../../stages/stage5/films/wt1/STORYBOARD.md) · Frames 13–15.
+> [`STORYBOARD.md`](../../../STORYBOARD.md) · Frames 13–15.
 
 ## Clock
 

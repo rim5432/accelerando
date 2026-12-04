@@ -1,10 +1,10 @@
 # s15-continent · field 模块返工交付报告
 
-> **Historical record.** This report covers an earlier field-rework round; `tools/field-check.mjs`,
-> `tools/preview-map.mjs`, `decor.js` and `macro.html` are no longer in the probe. The current
+> **Historical record.** This report covers an earlier field-rework round; the field-check and
+> preview-map scripts, `decor.js` and `macro.html`, are no longer in the probe. The current
 > state and commands are in [`README.md`](README.md).
 
-范围：只改了 `modules/field.js`、`tools/field-check.mjs`、`tools/preview-map.mjs`。
+范围：只改了 `modules/field.js` 与两个已经退场的检查脚本。
 `config.js / mesh.js / atlas.js / view.js / index.html / path.js / decor.js / macro.html / tools/macro*` 未触碰；未跑 GPU 快照。第二轮只动形态（轮廓/半岛/走廊安全），群系、材质、树逻辑未返工。
 
 ## 1. 实测原文 `node tools/field-check.mjs 150`
