@@ -83,6 +83,10 @@
           font-size: 38px;
           line-height: 52px;
           color: var(--smoke);
+
+          /* The smoke is set over lit ground on the continent's river and gorge: one soft pixel of
+             shade keeps the stroke readable without giving the line a box or moving it. */
+          text-shadow: 0 1px 2px rgb(0 0 0 / 22%);
         }
 
         #layer-hud-line-2 {
@@ -165,7 +169,15 @@
         // aligned against it (stage4/C87).
         function applyNotePlace(place) {
           const field = fields.note;
-          for (const prop of ["top", "height", "textAlign", "paddingRight", "fontSize", "lineHeight", "letterSpacing"])
+          for (const prop of [
+            "top",
+            "height",
+            "textAlign",
+            "paddingRight",
+            "fontSize",
+            "lineHeight",
+            "letterSpacing",
+          ])
             field.style[prop] = "";
           if (!place) return;
           field.style.top = `${place.top}px`;

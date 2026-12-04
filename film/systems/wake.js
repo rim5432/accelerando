@@ -33,10 +33,14 @@ const RING_HOLD = 6; // frames the head-side rings hold past the tail's cool-out
 const WIDEST = 7; // px, the ribbon's half-width at its widest: a burst's tight stand must not draw a stick
 
 export function makeWake(THREE, rig, beam, camera) {
-  const reach = FILM.height / 2 / Math.tan((LENS.fov * Math.PI) / 360); // px a world unit at depth 1
-  const station = PIXEL * reach; // world units to a station's px (systems/camera.js · DISTANCE)
+  // The lens beats: a px at a depth is `depth / reach` at the lens the frame holds, so both
+  // conversions read the camera's own fov — applyPose sets it before this update — not the default.
+  const reachAt = () => FILM.height / 2 / Math.tan(((camera.fov ?? LENS.fov) * Math.PI) / 360);
   // A width named in px, as the world sees it where the point stands: a px at a depth, softened.
-  const pxAt = (depth) => Math.pow(station / Math.max(depth, 1e-3), EYE) * (depth / reach);
+  const pxAt = (depth) => {
+    const reach = reachAt();
+    return Math.pow((PIXEL * reach) / Math.max(depth, 1e-3), EYE) * (depth / reach);
+  };
 
   // The ribbon's buffers stand once; every instant rewrites them. Two vertices a ring (the band's
   // two sides), the ring's own light, and the strip's triangles. The colour runs pink at the tail
@@ -95,11 +99,9 @@ export function makeWake(THREE, rig, beam, camera) {
   sparks.setAttribute("position", new THREE.BufferAttribute(slit, 3));
   sparks.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
   sparks.setAttribute("alpha", new THREE.BufferAttribute(alphas, 1));
-  const embers = new THREE.Points(
-    sparks,
-    new THREE.ShaderMaterial({
-      uniforms: { reach: { value: reach } },
-      vertexShader: `
+  const emberMaterial = new THREE.ShaderMaterial({
+    uniforms: { reach: { value: reachAt() } },
+    vertexShader: `
         attribute float size;
         attribute float alpha;
         uniform float reach;
@@ -110,7 +112,7 @@ export function makeWake(THREE, rig, beam, camera) {
           gl_PointSize = size * reach / -mv.z;
           gl_Position = projectionMatrix * mv;
         }`,
-      fragmentShader: `
+    fragmentShader: `
         varying float vAlpha;
         void main() {
           vec2 c = gl_PointCoord - vec2(0.5);
@@ -119,11 +121,11 @@ export function makeWake(THREE, rig, beam, camera) {
           gl_FragColor = vec4(vec3(0.95, 0.86, 0.84), vAlpha * (1.0 - 2.0 * r)); // pale beads on the thread, as the reference has them (C53)
           #include <colorspace_fragment>
         }`,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const embers = new THREE.Points(sparks, emberMaterial);
   embers.frustumCulled = false;
 
   const group = new THREE.Group();
@@ -138,6 +140,7 @@ export function makeWake(THREE, rig, beam, camera) {
   const tint = new THREE.Color();
 
   function update(t) {
+    emberMaterial.uniforms.reach.value = reachAt();
     const trail = beam.trailAt(t);
     const dust = beam.sparksAt(t);
     group.visible = Boolean(trail) || dust.length > 0;

@@ -1,46 +1,41 @@
-// Stage 5 · slot 15 · the world whole, at the slot's own read — and slot 14's island, born. The terrain is
-// the block world of devices/island-model.js — a Minecraft-style floating island built once from a seed, pure
-// data — drawn here through devices/island-view.js at half a unit a block, a disc of edge radius DISC_R, turned
-// half about inside the mount and turned so its corner stands on the dot. It rises column by column from that
-// corner, each at its own time (island-birth.js): a front across the whole island from f1688 while the camera
-// holds its overlook — the dot at the frame's lower left, the ground paving itself in toward the upper right —
-// the near ground in place before the camera lands on it, the last column in place by f1786, before the lift.
+// Stage 5 · slots 14–18 · one world. Two terrains stand in the same mount: slot 14's pixel island, born from its
+// corner from f1688 and whole by f1786 (island-model.js, island-view.js, island-birth.js); and the continent, a
+// 601 × 601 Minecraft-style world at half a unit a block — eight biomes, twenty materials, an r 300 block rim,
+// broken keel and islets — built once from seed 1728 (devices/continent/). The continent is born under the island's
+// overlook from f1620 and stands whole when it enters at f1712; its shore is the island's far shore, so the cut
+// never shows a second birth. The island keeps its own square tiles; the continent's 20 tiles carry 15 copied
+// pixel-for-pixel from the island and five new ones.
 //
-// The camera is the table's path (STORYBOARD · Frame 15): the stand through the implosion, a crane up and back
-// to an overlook over the start edge that holds while the near ground paves itself in, a descent onto the plain,
-// a glide over it toward the pond, a lift off it, turning right, to a beat of sky as the sun crosses, then a
-// pull-back to the island seen whole, broadside from its start's side — the film's curve through its centre, the
-// head above it, the trail hanging under it, all there since the head's return (systems/curve.js, kept lit
-// through slots 14–16). The island is never out of focus and never fogged: its blocks are sharp to the last frame.
+// The camera is the table's path (STORYBOARD · Frames 14–17). Slot 14 keeps the stand through the lineage's last
+// cycles, cranes up and back to an overlook off the island's corner while the island paves itself in, then lifts
+// 18 u into the join and holds there. Slot 15 takes that lift mid-move over the island — the island whole under
+// the craft, its underside and skyline readable, the lens opening from 38° to 66° — and descends to the continent's
+// river mouth; from there it is the probe's own line, up the river through the lake and the gorge to the col
+// (f1790–f1875), then lifts off it and climbs to a 460 u rest above the range's north side. Slot 16 holds that
+// top-down rest with the whole continent and the island at its foot, the land's own light gathering after the
+// world has been seen, and carries the open lens through the white gate. Slot 17 drops out of the white over the
+// continent's north slope and turns under black to the stand slot 18 opens on; the lens closes to 38° there. Slot
+// 18 raises the same pixel island, whole, under the proof's last state — no second terrain.
 //
-// The sky's stages are the capture's, read off the decoder, cool throughout: a dark brown dawn as the island is
-// born, a dusk held while it paves so the generation's light reads against it, a clear blue through the glide, pale
-// as the sun crosses the all-sky beat, dark slate as the island recedes, black space round it in the hold. The bloom
-// is the island's own light: a glow that swells from it toward the gate — a gradient, not a speckle (K6).
-//
-// Slot 16 is the same island under a rising camera: the pull-back's tail swings up and over the island to a top-down
-// rest, and the light gathers through the rise and does the rest — the wash (stage5/A35, A37). The share of the window
-// gone by, eased in, bleaches the blocks to the gate's own paper, the rim first and the middle last, and lights a halo
-// about the island's outline, measured in the island's own radii. It stops short of the gate's white — the frame's
-// corners are still dark on the frame before the gate, and the gate carries the peak (K6).
-//
-// Slot 17 falls out of that island: out of the white the wash sinks back to a rim of light and the camera drops through
-// the frame's own picture-up, over the peak and off the far rim, to the black gate (stage5/A39–A44).
-//
-// Slot 18 raises it again, whole, under the proof's last state: as the camera is thrown back from the burst the island
-// rises from below to the place it never left and the beam stands on it — the terrain the reference raises at its last
-// node is this island, and there is no second terrain (world-seed.js; the owner's word, 2026-12-03). It comes back
-// drained, as slot 17 left it — no veil on its blocks; the sky quad stays out, and the void's stars are the sky it
-// rises under.
+// The sky is one sky for both bodies: dark brown over the island's birth, blue through the continent's flight,
+// pale as the light gathers, white at the gate, black space round the island's return. The bloom is the world's
+// own light: a gradient, not a speckle (K6); the halo is fitted to the continent's body after f2004, not to a
+// bounding box, so the step out of the white is the world in a rim of light with the corners dark.
 //
 // The mount contract is film/layers/world.html: object, park, play, sharp, flat, soft, facts.
 // `play(since)` takes frames since the arrival pulse and is a closed form of `since` alone
-// (K2, K8); it also sets the island's sky and light for that instant. Nothing carries state from
+// (K2, K8); it also sets the world's sky and light for that instant. Nothing carries state from
 // the frame before. Every random value is seeded arithmetic on integers — no Math.random, no clock.
 import { BIRTH_CENTRE, BIRTH_FRAME, DOT_Y, GROUND_Y, headAbove } from "/film/devices/world-seed.js";
 import { islandModel } from "/film/devices/island-model.js";
 import { birthOf, birthSpan, paceOf, settleSpan } from "/film/devices/island-birth.js";
 import { makeIslandView } from "/film/devices/island-view.js";
+import { BLOCK as CONTINENT_BLOCK } from "/film/devices/continent/config.js";
+import { birthTimes } from "/film/devices/continent/birth.js";
+import { buildWorld } from "/film/devices/continent/field.js";
+import { bakeShade } from "/film/devices/continent/shade.js";
+import { makeWorldView } from "/film/devices/continent/view.js";
+import { BIRTH as CONTINENT_BIRTH, PLACE } from "/film/devices/continent/place.js";
 import { LENS, makeCameraSystem } from "/film/systems/camera.js";
 import { FILM, GATES, NODES } from "/film/timing.js";
 
@@ -92,9 +87,12 @@ const HOLD = NODES.find((n) => n.id === "s16");
 const GATE = GATES.find((gate) => gate.kind === "white");
 const WASH = {
   power: 1.6,
-  bloom: { until: 0.8, end: 1.3 },
-  bleach: [0.62, 0.96],
+  bloom: { until: 0.8, end: 1.05 },
+  bleach: [0.86, 1.02],
   halo: { from: 0.4, power: 3, width: [0.12, 0.6] },
+  // the continent's halo (one-world.js · fitHaloToContinent): its outline so many of the land's spread about its
+  // centre, its tail so many island-radii wide at the full — a glow about the body, short of the frame's corners
+  continent: { spread: 1.5, tail: 4 },
 };
 // Out of the white, over slot 17 (stage5/A37): the wash sinks back — the blocks take their colour again, the bloom
 // eases and the halo draws in to the rim of light the island hangs in; then, through the drop, the light drains
@@ -106,6 +104,20 @@ const SETTLE = { frames: 18, flood: 0.12, bloom: [0.7, 0.25], halo: [0.55, 0.22]
 // place it starts, and the light it carries there (`bloom` the glow about its blocks, `flood` the light in them).
 const RETURN = { f0: 2372, till: 2412, drop: 16, bloom: 0.2, flood: 0.1 };
 export const ISLAND_RETURN = RETURN.f0; // the mount's gate reads it (film/layers/world.html)
+// The light that swells out of the land (stage5 · slot 16): with the continent under the line the whole world is
+// seen in its colours through the climb and at the rest, and the light gathers from the rest to the gate — over the
+// frames the wash takes to reach the land's rim, so the two arrive together.
+const LIGHT = { from: 2004, over: 28 };
+// The survey (stage5/T12 trial): after slot 16 settles, a diagonal wave of 32-block macro-chunks crosses the
+// continent from north to south. It is light and seam only — the land never moves — so it cannot bring back the
+// birth's columns or holes; it ends before the wash takes the frame.
+const SCAN = { f0: 1960, f1: 2004, z0: 40, z1: -300 };
+const scanAt = (frame) => {
+  const p = Math.min(Math.max((frame - SCAN.f0) / (SCAN.f1 - SCAN.f0), 0), 1);
+  const ramp = Math.min(Math.max((frame - SCAN.f0) / 8, 0), 1);
+  const fade = Math.min(Math.max((SCAN.f1 - frame) / 8, 0), 1);
+  return [SCAN.z0 + (SCAN.z1 - SCAN.z0) * p, ramp * fade];
+};
 const BLACK = GATES.find((gate) => gate.kind === "black");
 const between = (a, b, u) => a + (b - a) * u;
 
@@ -253,7 +265,7 @@ export function makeOneWorld(THREE) {
         varying vec2 vUv;
         void main() {
           vUv = uv;
-          gl_Position = vec4(position.xy, 0.9999, 1.0);
+          gl_Position = vec4(position.xy, 0.999999, 1.0); // at the far plane: a nearer value hides all that stands beyond 333 u
         }
       `,
       fragmentShader: /* glsl */ `
@@ -296,6 +308,17 @@ export function makeOneWorld(THREE) {
     const now = skyAt(frame);
     view.setFrame(frame); // the birth: each block at its own frame, the water's waves on the same clock
     view.setSky(now.top, now.mid, now.bot); // the water mirrors the sky over it
+    // The continent, from its first frame to the black gate — through slot 17's fall, out with the island as
+    // the camera throws them both off the picture, and the gate covers.
+    continent.visible = frame >= PLACE.from && frame < BLACK.f0;
+    if (continent.visible) {
+      if (!continentView) buildContinent();
+      continentView.birth(frame - CONTINENT_BIRTH.first);
+      const [scanZ, scanAmt] = scanAt(frame);
+      continentView.setScan(scanZ, scanAmt);
+      continentView.setSky(now.top, now.mid, now.bot); // the one sky: its water mirrors what the island's does
+    }
+    lastSince = since;
     // The wash: the share of slot 16 gone by to the gate, eased in.
     const gone = Math.min(Math.max((frame - HOLD.f0) / (GATE.f0 - HOLD.f0), 0), 1);
     const wash = gone ** WASH.power;
@@ -305,7 +328,9 @@ export function makeOneWorld(THREE) {
     const off = smooth01((frame - FALL.f0 - SETTLE.frames) / (SETTLE.gone - SETTLE.frames));
     // `again`: how far the island has risen back under slot 18, from below its place to rest in it.
     const again = quintic((frame - RETURN.f0) / (RETURN.till - RETURN.f0));
-    view.setBloom(
+    const light = smooth01((frame - LIGHT.from) / LIGHT.over); // 1 from LIGHT's end on: slots 17 and 18 as before
+    const bloomAt =
+      light *
       between(
         between(
           between(
@@ -319,18 +344,21 @@ export function makeOneWorld(THREE) {
         ),
         RETURN.bloom,
         again,
-      ),
+      );
+    const floodAt = between(
+      between(smooth01((wash - bleach[0]) / (bleach[1] - bleach[0])), SETTLE.flood, back),
+      RETURN.flood,
+      again,
     );
-    view.setFlood(
-      between(
-        between(smooth01((wash - bleach[0]) / (bleach[1] - bleach[0])), SETTLE.flood, back),
-        RETURN.flood,
-        again,
-      ),
-    );
+    view.setBloom(bloomAt);
+    view.setFlood(floodAt);
+    if (continentView) {
+      continentView.setBloom(bloomAt); // the island's own wash (stage5/A36), the same value this instant
+      continentView.setFlood(floodAt);
+    }
     const spread = Math.min(Math.max((wash - halo.from) / (1 - halo.from), 0), 1) ** halo.power;
     sky.material.uniforms.glow.value.set(
-      between(between(halo.width[0], halo.width[1], spread), SETTLE.halo[1], back),
+      between(between(halo.width[0], halo.width[1], spread), SETTLE.halo[1], back) * haloScale,
       between(smooth01(spread / 0.35), SETTLE.halo[0], back) * (1 - off),
       spread,
     );
@@ -356,13 +384,52 @@ export function makeOneWorld(THREE) {
   const island = new THREE.Group();
   island.rotation.y = Math.PI;
   island.add(view.object);
+
+  // The continent under slot 15's line (place.js): the world, its light, its meshes and its view are seconds of
+  // work, so they stand up on the first instant of their own and no earlier frame — no span start, no load —
+  // pays for them. From then on the continent is a pure function of the instant (K2, K8). The birth law is
+  // CONTINENT_BIRTH's front from the site; the pace is the island's own (island-birth.js · RISE, LIFT, FAR),
+  // which is what view.js defaults to. The wash (stage5/A36) reaches it through the same values the island's
+  // takes, in and out — slot 16's swell and bleach, slot 17's sink back and drain — and its water reads the
+  // island's sky, so there is one sky over the one world.
+  const LAW = {
+    start: PLACE.site,
+    axis: CONTINENT_BIRTH.axis,
+    front: CONTINENT_BIRTH.front,
+    jitter: CONTINENT_BIRTH.jitter,
+    seed: CONTINENT_BIRTH.seed,
+  };
+  let continentView = null;
+  let lastSince = -1744; // the last instant play ran at, frames since the pulse: `pass` feeds the view with it
+  const buildContinent = () => {
+    const world = buildWorld({ R: 300 });
+    world.birth = birthTimes(world, LAW); // before meshing: the mesh bakes the birth to a byte
+    continentView = makeWorldView(THREE, world, bakeShade(world), { sky: false, clouds: false });
+    // A block b stands at centre + Ry(phi)·(b − site)·CONTINENT_BLOCK: the view scales by the block itself
+    // (makeWorldView), so it is offset by the site at that block and the group stays at the island's unit.
+    continentView.object.position.set(
+      -PLACE.site[0] * CONTINENT_BLOCK,
+      0,
+      -PLACE.site[1] * CONTINENT_BLOCK,
+    );
+    continent.add(continentView.object);
+    fitHaloToContinent(world); // the halo leaves the island's small box: it rings the whole continent from here on
+  };
+  const continent = new THREE.Group();
+  continent.position.set(PLACE.centre[0], PLACE.y0, PLACE.centre[1]);
+  continent.rotation.y = PLACE.phi;
+  continent.visible = false;
+  island.add(continent);
+
   const object = new THREE.Group();
   object.add(sky, island);
 
-  // The halo's frame: the island's outline as the camera sees it at slot 16's rest — its blocks' box on that picture, the
-  // world point at the box's centre and a world unit at the island's depth — fitted once from the table's resting pose
+  // The halo's frame: the subject's outline as the camera sees it at slot 16's rest — its box on that picture, the
+  // world point at the box's centre and a world unit at its depth — fitted from the table's resting pose
   // and the mount's own placement (film/layers/world.html). As the sky is drawn the centre is carried to the picture
-  // again through the live camera, so the halo stands on the island wherever the camera is.
+  // again through the live camera, so the halo stands on its subject wherever the camera is. The island's blocks fit
+  // it until the continent stands; the rest holds the whole continent with the island small at its foot, so the fit
+  // is then taken again from the continent's own box — the glow rings what the wash bleaches (stage5 · slot 16).
   const rest = rig.poseAt((HOLD.camera.path.poses.at(-1).f - 1) / FILM.fps + 1e-6);
   object.quaternion.setFromRotationMatrix(flat.basis);
   object.position.copy(flat.origin).sub(park.clone().applyQuaternion(object.quaternion));
@@ -384,23 +451,61 @@ export function makeOneWorld(THREE) {
   }
   depth /= count;
   const tan = Math.tan((LENS.fov * Math.PI) / 360);
-  const half = new THREE.Vector2((box.max.x - box.min.x) / 2, (box.max.y - box.min.y) / 2);
-  const centre = object.worldToLocal(
-    new THREE.Vector3(half.x + box.min.x, half.y + box.min.y, 0.5)
-      .unproject(lens)
-      .sub(lens.position)
-      .normalize()
-      .multiplyScalar(depth)
-      .add(lens.position),
-  );
+  const centre = new THREE.Vector3();
   const halo = sky.material.uniforms;
-  halo.extent.value.set(half.x * depth * tan * (FILM.width / FILM.height), half.y * depth * tan);
+  let haloScale = 1; // the width is named in the island's radii: a wider subject keeps it a width of the world
+  const fitHalo = (half, at) => {
+    centre.copy(
+      object.worldToLocal(
+        new THREE.Vector3(at.x, at.y, 0.5)
+          .unproject(lens)
+          .sub(lens.position)
+          .normalize()
+          .multiplyScalar(depth)
+          .add(lens.position),
+      ),
+    );
+    halo.extent.value.set(half.x * depth * tan * (FILM.width / FILM.height), half.y * depth * tan);
+  };
+  fitHalo(
+    new THREE.Vector2((box.max.x - box.min.x) / 2, (box.max.y - box.min.y) / 2),
+    box.getCenter(new THREE.Vector2()),
+  );
+  // The continent's re-fit: the land's own columns through the same rest pose — its centre where they are centred
+  // on the picture, its outline WASH.continent.spread of their spread about that (the body: its box would take the
+  // whole frame), its depth their mean.
+  const fitHaloToContinent = (world) => {
+    continentView.object.updateWorldMatrix(true, false);
+    const sum = new THREE.Vector2();
+    const square = new THREE.Vector2();
+    depth = 0;
+    let count = 0;
+    for (let i = 0; i < world.inside.length; i += 3) {
+      if (!world.inside[i] && !world.isle[i]) continue;
+      read.set(world.xOf(i), world.heights[i], world.zOf(i));
+      continentView.object.localToWorld(read);
+      depth -= read.clone().applyMatrix4(lens.matrixWorldInverse).z;
+      read.project(lens);
+      sum.x += read.x;
+      sum.y += read.y;
+      square.x += read.x * read.x;
+      square.y += read.y * read.y;
+      count++;
+    }
+    depth /= count;
+    const at = sum.divideScalar(count);
+    const spread = square.divideScalar(count).sub(at.clone().multiply(at));
+    spread.set(Math.sqrt(spread.x), Math.sqrt(spread.y)); // Vector2 has no map: a throw here leaves the build's frame empty
+    fitHalo(spread.multiplyScalar(WASH.continent.spread), at);
+    haloScale = (WASH.continent.tail * DISC_R) / halo.extent.value.x; // a land's rim is a broader light than an isle's
+  };
   sky.onBeforeRender = (renderer, scene, camera) => {
     const at = object.localToWorld(read.copy(centre));
     const far = -at.clone().applyMatrix4(camera.matrixWorldInverse).z;
     at.project(camera);
     halo.centre.value.set(((at.x + 1) / 2) * FILM.width, ((1 - at.y) / 2) * FILM.height);
-    halo.unit.value = FILM.height / 2 / (tan * far);
+    halo.unit.value =
+      FILM.height / 2 / (Math.tan(((camera.fov ?? LENS.fov) * Math.PI) / 360) * far); // the lens the table names this instant
   };
 
   const sharp = new THREE.Vector3(...BIRTH);
@@ -434,6 +539,11 @@ export function makeOneWorld(THREE) {
     object,
     park,
     play,
+    // The continent's view reads the eye once its pose stands (as the probe's update does): the camera is
+    // world, `t` the instant's seconds — the water's waves and nothing else move on it.
+    pass: (_renderer, camera) => {
+      if (continentView) continentView.update(camera, lastSince / FILM.fps);
+    },
     pen: (since) => (since + 1744 >= BLACK.f0 ? null : headAbove(rig)), // from slot 18 the head is the rig's own
     sharp,
     flat: true,

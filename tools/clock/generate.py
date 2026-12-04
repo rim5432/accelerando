@@ -150,9 +150,9 @@ def parse_claim(claim: str, lines: list[str]) -> dict:
 
 # The named beats of a slot's own path (stage3/C10, C12; stage4/C39 adds the head's own): each a state
 # of the one rig, its boundary frames and magnitudes read from the storyboard's camera line, never
-# typed in a layer.
+# typed in a layer. A `lens` beat is beside those states: it names the lens, not a pose.
 BEAT_WORDS = ("arrive", "drop", "push", "dive", "skim", "macro", "rise", "lift", "leave", "hold",
-              "glide", "climb", "fall")
+              "glide", "climb", "fall", "lens")
 
 
 def parse_camera(line: str) -> dict:
@@ -252,12 +252,16 @@ def parse_camera(line: str) -> dict:
     beats = []
     for segment in beat_line.split(";"):
         word = next((w for w in BEAT_WORDS if re.search(rf"\b{w}\b", segment)), None)
-        frames = re.search(r"f(\d+)\s*[–-]\s*(\d+)", segment)
+        frames = re.search(r"f(\d+)\s*[–-]\s*f?(\d+)", segment)
         if not word or not frames:
             continue
         beat = {"name": word, "f0": int(frames.group(1)), "f1": int(frames.group(2))}
         if m := re.search(r"×\s*(\d+(?:\.\d+)?)(?!\d)", segment):
             beat["zoom"] = number(m[1])
+        # The lens the beat opens to, vertical field of view in degrees at its f1, held until a later
+        # beat names another: the rig reads it beside the pose, so a path window takes it too.
+        if m := re.search(r"\blens\s+f\d+\s*[–-]\s*f?\d+\s+([−+\-]?\d+(?:\.\d+)?)\s*°", segment):
+            beat["lens"] = number(m[1])
         if m := re.search(r"roll\s*([−+\-]\d+(?:\.\d+)?)", segment):
             beat["roll"] = number(m[1])
         if m := re.search(r"([−+\-]?\d+(?:\.\d+)?)\s*px/s", segment):

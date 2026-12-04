@@ -1,0 +1,119 @@
+<!doctype html>
+<!--
+  Stage 5 probe · slot s15-continent · the continent as a renderable three.js scene.
+
+  One composition, 1920 × 1080, 30 fps, 10 s — the shuttle's line. The world is assembled by `modules/view.js` from
+  what `modules/field.js` grows and `modules/mesh.js` bakes: the land and its keel in chunks, the merged tree cells,
+  the water, the falls off the rim, the clouds and the sky sphere. There is no sea, no water ring, no haze ring and no
+  horizon veil; no textures are loaded, no real-time lights, no fog over the blocks. The frame is the stills' (16:9):
+  this is the fly-through of the finished world, not the film's portrait slot. After the flight the same page holds three
+  still cameras for a second each (`tools/macro-cam.js`): the high three-quarter, the low one under the keel, the
+  top-down.
+
+  Camera: the closed-form `path.js` line is the single writer of the camera transform. `poseAt(t)` returns position /
+  target / up (rolled) / fov; the page drops them straight into the camera. The runtime seeks: every frame is drawn
+  from its time alone through the hf-seek path; the timeline only declares the duration.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage 5 probe · s15-continent</title>
+    <script src="./assets/lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #a6bedc;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #a6bedc;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="probe-s15-continent"
+      data-start="0"
+      data-duration="13"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <canvas id="world" width="1920" height="1080"></canvas>
+    </div>
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { buildWorld } from "./modules/field.js";
+      import { makePath, DURATION } from "./path.js";
+      import { bakeShade } from "./modules/shade.js";
+      import { makeWorldView } from "./modules/view.js";
+      import { SKY } from "./modules/config.js";
+      import { poseAt as stillPose, STILLS } from "./tools/macro-cam.js";
+
+      const WIDTH = 1920;
+      const HEIGHT = 1080;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("world"),
+        antialias: true,
+        alpha: false,
+      });
+      renderer.setSize(WIDTH, HEIGHT, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(new THREE.Color(SKY.bot), 1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(62, WIDTH / HEIGHT, 0.1, 9000);
+
+      const world = buildWorld({ R: 300 });
+      const shade = bakeShade(world);
+      const view = makeWorldView(THREE, world, shade);
+      scene.add(view.object);
+      const path = makePath(world);
+      window.__built = { ...view.stats, line: path.facts };
+
+      // Perf ledger: every renderAt ticks frames; calls and tris are the last frame's renderer figures.
+      window.__perf = { frames: 0, calls: 0, tris: 0 };
+
+      function renderAt(t) {
+        const pose = t < DURATION ? path.poseAt(t) : stillPose(t - DURATION, world);
+        camera.position.fromArray(pose.position);
+        camera.up.fromArray(pose.up);
+        camera.lookAt(pose.target[0], pose.target[1], pose.target[2]);
+        camera.fov = pose.fov;
+        camera.updateProjectionMatrix();
+
+        view.update(camera, t);
+        renderer.render(scene, camera);
+
+        const perf = window.__perf;
+        perf.frames += 1;
+        perf.calls = renderer.info.render.calls;
+        perf.tris = renderer.info.render.triangles;
+      }
+
+      // One draw path: hf-seek. The timeline only declares the duration.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DURATION + STILLS }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["probe-s15-continent"] = tl;
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

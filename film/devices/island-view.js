@@ -234,10 +234,13 @@ const BLOCK = /* glsl */ `
     col *= 1.0 - 0.2 * (1.0 - smoothstep(0.0, 0.07, e)) * (1.0 - smoothstep(0.15, 0.4, w));
     col *= 1.0 + 0.15 * (1.0 - vN.w);
     // the generation's light, never the whole block white: the front's rings across the island, and on a
-    // newborn block's own faces the same rings for its first four frames
+    // newborn block's own faces the same rings for its first four frames. Up close the rings pull back so
+    // newborn blocks read as blocks, not snow; the crest stays on the tops, the walls carry less.
     float g = (1.0 - smoothstep(0.0, 4.0, vA.w)) * step(0.0, vA.w);
     float rings = 0.5 + 0.5 * cos(9.0 * length(vUv - 0.5) - 2.2 * vA.w);
-    float light = max(vA.z, 0.6 * g * rings);
+    float near = mix(0.3, 1.0, smoothstep(4.0, 50.0, length(vV)));
+    float upright = 1.0 - min(abs(n.y), 1.0);
+    float light = max(vA.z, 0.6 * g * rings) * (1.0 - 0.55 * upright) * near;
     col = mix(col, vec3(1.0), 0.55 * light) + 0.08 * light;
     // the island's own light: added, so the blocks flood to white from the middle out and never grey into a veil
     col += uBloom * uBloom * (0.9 - 0.45 * smoothstep(0.0, 16.0, length(vP.xz))) * vec3(1.0, 0.98, 0.94);

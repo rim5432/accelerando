@@ -52,7 +52,7 @@ export const kick = (p) => {
 // the nearest the camera comes. The head rides low through the lead; from SWEEP_FROM the aim crosses
 // onto the device. On the pulse the head stops and the device is knocked; the camera recoils to the
 // station over REVEAL, holds BREATH, then attends by a close-up push or the hold's own travel. Every
-// magnification is a dolly, so perspective and parallax hold.
+// magnification is a dolly, so perspective and parallax hold; the lens moves only where a beat names it.
 const TIGHT = 5; // the stand a burst opens from: the head fills the frame
 const WIDE = 0.3; // the framing a dash travels in: twenty units of the run across the frame
 const WIDE_LEAST = 0.15; // and no wider, on the longest dashes: the head keeps its glow
@@ -316,6 +316,31 @@ export function makeCameraSystem(THREE) {
     }
     const last = beats[beats.length - 1];
     return { name: last.name, ...prev, shake };
+  }
+
+  // The lens a frame holds, degrees of vertical field: a beat's `lens` names the value it has reached
+  // at its f1, eased from the value the lens beats before it left across f0→f1 on the beat's own ease,
+  // then held. It is read beside the pose, not of it — a path window's transform is the path's — so it
+  // follows the node whose window holds the frame and carries past it until a later beat names
+  // another; before any lens beat it is LENS.fov.
+  function lensCarry(node) {
+    for (let s = node.slot - 1; s >= 0; s--) {
+      const named = (NODES[s].camera?.beats ?? []).filter((b) => b.lens !== undefined);
+      if (named.length) return named.at(-1).lens;
+    }
+    return LENS.fov;
+  }
+  function lensAt(node, frame) {
+    let prev = lensCarry(node);
+    for (const b of node.camera?.beats ?? []) {
+      if (b.lens === undefined) continue;
+      if (frame < b.f0) return prev;
+      const lens =
+        prev + (b.lens - prev) * (b.kick ? kick : within)((frame - b.f0) / (b.f1 - b.f0));
+      if (frame < b.f1) return lens;
+      prev = b.lens;
+    }
+    return prev;
   }
 
   // The head's travel in a hold, px of the film at the stand (stage4/C39): the reference's Transformer
@@ -782,11 +807,13 @@ export function makeCameraSystem(THREE) {
   function poseAt(t, bare = false, noNext = false) {
     const journey = journeyAt(t);
     const node = journey.node;
+    const fov = lensAt(node, t * FILM.fps);
     const own = pathAt(t, journey, bare, noNext);
-    if (own) return pathPose(own.node, own.path, t * FILM.fps);
-    if (node.change && node.camera?.arrive && changeAt(node, t).since < 0) return crossing(node, t);
+    if (own) return { ...pathPose(own.node, own.path, t * FILM.fps), fov };
+    if (node.change && node.camera?.arrive && changeAt(node, t).since < 0)
+      return { ...crossing(node, t), fov };
     const law = standPose(t, journey, bare, noNext);
-    if (!node.change || moveAt(t, journey, bare, noNext).kind !== "dash") return law;
+    if (!node.change || moveAt(t, journey, bare, noNext).kind !== "dash") return { ...law, fov };
     // A dash leaves exactly where the window before came to rest (stage4/C73). Its law carries that
     // window's zoom and aim; what it does not carry — a stand's elevation, its roll, a tremor not yet
     // dead — is the offset between the rest and the law's own first pose, paid out over the draw-back.
@@ -804,6 +831,7 @@ export function makeCameraSystem(THREE) {
         .add(rest.position.clone().sub(first.position).multiplyScalar(left)),
       up: law.up.applyAxisAngle(law.target.clone().sub(law.position).normalize(), turn * left),
       target: law.target,
+      fov,
     };
   }
 
@@ -879,6 +907,10 @@ export function makeCameraSystem(THREE) {
     camera.position.copy(pose.position);
     camera.up.copy(pose.up);
     camera.lookAt(pose.target);
+    if (pose.fov !== undefined && camera.fov !== pose.fov) {
+      camera.fov = pose.fov;
+      camera.updateProjectionMatrix();
+    }
     camera.updateMatrixWorld();
   }
 
