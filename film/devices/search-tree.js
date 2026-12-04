@@ -211,14 +211,34 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
       base: new THREE.Color(tint),
     };
   }
-  const wireTips = makeTips(wireSegs.filter((s) => nodes[s.child].dot), PALETTE.paper, JOINT_WIRE);
-  const ghostTips = makeTips(litSegs.filter((s) => nodes[s.child].dot), PALETTE.paper, JOINT_WIRE);
-  const litTips = makeTips(litSegs.filter((s) => nodes[s.child].dot), PALETTE.beamPink, JOINT_LIT, 0);
+  const wireTips = makeTips(
+    wireSegs.filter((s) => nodes[s.child].dot),
+    PALETTE.paper,
+    JOINT_WIRE,
+  );
+  const ghostTips = makeTips(
+    litSegs.filter((s) => nodes[s.child].dot),
+    PALETTE.paper,
+    JOINT_WIRE,
+  );
+  const litTips = makeTips(
+    litSegs.filter((s) => nodes[s.child].dot),
+    PALETTE.beamPink,
+    JOINT_LIT,
+    0,
+  );
 
   const object = new THREE.Group();
   // Every part is rewritten each frame from baked data; a bound taken at the zeroed first frame
   // would cull the points out of the hold (the tree's root sits at the frame's bottom edge).
-  for (const part of [wireRib.mesh, ghostRib.mesh, litRib.mesh, wireTips.points, ghostTips.points, litTips.points]) {
+  for (const part of [
+    wireRib.mesh,
+    ghostRib.mesh,
+    litRib.mesh,
+    wireTips.points,
+    ghostTips.points,
+    litTips.points,
+  ]) {
     part.frustumCulled = false;
   }
   object.add(wireRib.mesh);
@@ -354,7 +374,17 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
     const mesh = new THREE.Mesh(geo, mat);
     mesh.frustumCulled = false;
     object.add(mesh);
-    return { geo, pos, mesh, mat, col, base: new THREE.Color(tint), cum: data.cum, pts: data.pts, total: data.total };
+    return {
+      geo,
+      pos,
+      mesh,
+      mat,
+      col,
+      base: new THREE.Color(tint),
+      cum: data.cum,
+      pts: data.pts,
+      total: data.total,
+    };
   }
   const wrongTrail = makeTrail(wrongPathData, PALETTE.paper, 0.85);
   const yesTrail = makeTrail(yesPathData, PALETTE.paper, 0.9);
@@ -590,11 +620,31 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
       const span = trail.cum[k + 1] - trail.cum[k] || 1;
       const g = clamp01((d - trail.cum[k]) / span);
       const j = k * 36;
-      writeQuad(trail.pos, j, a[0], a[1], a[2], a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g, a[2], TRAIL_HALF);
+      writeQuad(
+        trail.pos,
+        j,
+        a[0],
+        a[1],
+        a[2],
+        a[0] + (b[0] - a[0]) * g,
+        a[1] + (b[1] - a[1]) * g,
+        a[2],
+        TRAIL_HALF,
+      );
       // The far half of the link stays degenerate: the trail is one quad per link, and the quad's
       // far end is the head. (The second six vertices still have to be written, or the buffer keeps
       // last frame's link.)
-      writeQuad(trail.pos, j + 18, a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g, a[2], a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g, a[2], TRAIL_HALF);
+      writeQuad(
+        trail.pos,
+        j + 18,
+        a[0] + (b[0] - a[0]) * g,
+        a[1] + (b[1] - a[1]) * g,
+        a[2],
+        a[0] + (b[0] - a[0]) * g,
+        a[1] + (b[1] - a[1]) * g,
+        a[2],
+        TRAIL_HALF,
+      );
       // The wake is a comet, not a painted path: the head's own link is full white, and the trail
       // dims back along the branch it came by (the reference's star-point tail, 34.6 s).
       const behind = d - trail.cum[k];
@@ -691,7 +741,8 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
       } else if (secs < SEARCH.waitEnd) {
         wrongU = 1;
       } else if (secs < SEARCH.backEnd) {
-        wrongU = 1 - (1 - forkFrac) * smooth((secs - SEARCH.waitEnd) / (SEARCH.backEnd - SEARCH.waitEnd));
+        wrongU =
+          1 - (1 - forkFrac) * smooth((secs - SEARCH.waitEnd) / (SEARCH.backEnd - SEARCH.waitEnd));
       } else {
         wrongU = forkFrac;
       }
@@ -733,11 +784,15 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
     const land = 1 - smooth(clamp01((secs - SEARCH.answerEnd) / 0.28));
     yesTrail.mat.opacity = 0.9 * land * trailFade;
 
-    const cur = yesU > 0 && secs >= SEARCH.backEnd ? trailPoint(yesTrail, yesU) : trailPoint(wrongTrail, wrongU);
+    const cur =
+      yesU > 0 && secs >= SEARCH.backEnd
+        ? trailPoint(yesTrail, yesU)
+        : trailPoint(wrongTrail, wrongU);
     if (cursor) {
       const fadeIn = smooth(clamp01((secs - SEARCH.start) / 0.14));
       const fadeOut = 1 - smooth(clamp01((secs - SEARCH.answerEnd) / 0.22));
-      const breath = secs >= SEARCH.waitEnd && secs < SEARCH.backEnd ? 1 + 0.1 * Math.sin(secs * 12.5) : 1;
+      const breath =
+        secs >= SEARCH.waitEnd && secs < SEARCH.backEnd ? 1 + 0.1 * Math.sin(secs * 12.5) : 1;
       cursor.position.set(cur[0], cur[1], cur[2]);
       cursor.material.opacity = live ? 0.92 * fadeIn * fadeOut * trailFade : 0;
       cursor.scale.setScalar(JOINT_LIT * 1.9 * breath);

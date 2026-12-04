@@ -311,7 +311,10 @@ export function makeCameraSystem(THREE) {
       .add(new THREE.Vector3(0, 0, DISTANCE * Math.cos(AZIMUTH) * Math.cos(ELEVATION)));
     // The drop carries the whole stand down the world's vertical to the slab's stone level, the
     // same rigid translation the rig's picture-up boom uses; the aim still parks the board.
-    const position = target.clone().addScaledVector(view, 1 / zoom).add(new THREE.Vector3(0, -drop, 0));
+    const position = target
+      .clone()
+      .addScaledVector(view, 1 / zoom)
+      .add(new THREE.Vector3(0, -drop, 0));
     return { position, up: along, target };
   }
 

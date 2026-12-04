@@ -55,6 +55,13 @@ export default [
   },
   { files: ["**/*.html"], plugins: { html } },
   {
+    // A probe's headless tools run in node, not in a page: they measure the world before a
+    // browser opens it. The root `probe-*.mjs` entry scripts are headless too; the probe's
+    // browser modules stay on the browser globals above.
+    files: ["stages/**/probes/**/tools/**/*.{js,mjs}", "stages/**/probes/*.{js,mjs}"],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  {
     files: film,
     ignores: ["**/probes/**"],
     rules: {

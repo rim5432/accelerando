@@ -19,9 +19,21 @@ globalThis.document = {
 };
 
 const PALETTE = Object.freeze({
-  void: "#06070B", dip: "#000000", panel: "#1C1F26", paper: "#F5F2EC", smoke: "#ACB1BB",
-  wire: "#C9CDD4", core: "#FFF1EE", beamPink: "#F2A7B8", ember: "#E8483F", amber: "#E9B44C",
-  strand: "#EDEAE2", dust: "#D8D2C4", leaf: "#7CBF5A", loam: "#B98A63", water: "#4E7FA8",
+  void: "#06070B",
+  dip: "#000000",
+  panel: "#1C1F26",
+  paper: "#F5F2EC",
+  smoke: "#ACB1BB",
+  wire: "#C9CDD4",
+  core: "#FFF1EE",
+  beamPink: "#F2A7B8",
+  ember: "#E8483F",
+  amber: "#E9B44C",
+  strand: "#EDEAE2",
+  dust: "#D8D2C4",
+  leaf: "#7CBF5A",
+  loam: "#B98A63",
+  water: "#4E7FA8",
   sky: "#B7C5D3",
 });
 registerHooks({
@@ -46,7 +58,7 @@ const THREE = await import(url("/assets/lib/three.module.js"));
 const { PIXEL, makeCameraSystem } = await import(url("/film/systems/camera.js"));
 const { makeMaterials } = await import(url("/film/systems/materials.js"));
 const { makePerceptron } = await import(url("/film/devices/perceptron.js"));
-const { NODES, CHANGE } = await import(url("/film/timing.js"));
+const { NODES } = await import(url("/film/timing.js"));
 
 const rig = makeCameraSystem(THREE);
 const materials = makeMaterials(THREE);
@@ -60,9 +72,14 @@ object.updateMatrixWorld(true);
 
 // Find the rule group and its meshes by walking the mount once.
 const slab = object.children[0];
-const rule = slab.children.find((c) => c.type === "Group" && c.children.some((m) => m.geometry?.type === "BoxGeometry"));
+const rule = slab.children.find(
+  (c) => c.type === "Group" && c.children.some((m) => m.geometry?.type === "BoxGeometry"),
+);
 const bar = rule.children.find((m) => m.geometry?.type === "BoxGeometry");
-const barGlow = rule.children.find((m) => m.geometry?.type === "PlaneGeometry" && Math.abs(m.geometry.parameters.width / PIXEL - 36) < 1);
+const barGlow = rule.children.find(
+  (m) =>
+    m.geometry?.type === "PlaneGeometry" && Math.abs(m.geometry.parameters.width / PIXEL - 36) < 1,
+);
 const wall = rule.children.find((m) => m.geometry?.type === "PlaneGeometry" && m !== barGlow);
 
 function screen(local, mesh) {
@@ -96,7 +113,8 @@ for (const frameNo of frames) {
   const axisVs = [60, 80, 90, 100, 110, 120, 129.6, 137.6, 150];
   const edgeA = fmt(corners.TL);
   const edgeB = fmt(corners.TR);
-  const edgeAtX = (x) => edgeA[1] + ((edgeB[1] - edgeA[1]) * (x - edgeA[0])) / (edgeB[0] - edgeA[0]);
+  const edgeAtX = (x) =>
+    edgeA[1] + ((edgeB[1] - edgeA[1]) * (x - edgeA[0])) / (edgeB[0] - edgeA[0]);
   const axisSamples = axisVs.map((v) => {
     const p = rig.projectAt(t, bar.localToWorld(new THREE.Vector3(0, v * PIXEL, 0)));
     return { v, xy: fmt(p), outside: Math.round(edgeAtX(p.x) - p.y, 1) };
@@ -105,7 +123,10 @@ for (const frameNo of frames) {
   const headScreen = rig.projectAt(t, rig.headAt(t));
   // Wall fin corners in rule-local space (plane rotated x=pi/2, raised z=11).
   const wallCorners = [
-    [146, 0, 22], [-146, 0, 22], [146, 0, 0], [-146, 0, 0],
+    [146, 0, 22],
+    [-146, 0, 22],
+    [146, 0, 0],
+    [-146, 0, 0],
   ].map(([x, y, z]) => {
     const v = wall.localToWorld(new THREE.Vector3(x * PIXEL, y * PIXEL, z * PIXEL));
     return fmt(rig.projectAt(t, v));
@@ -117,7 +138,7 @@ for (const frameNo of frames) {
     JSON.stringify({
       frame: frameNo,
       since,
-      ruleAngleDeg: Math.round((rule.rotation.z * 180) / Math.PI * 10) / 10,
+      ruleAngleDeg: Math.round(((rule.rotation.z * 180) / Math.PI) * 10) / 10,
       barTop: fmt(ends.barTop),
       barBottom: fmt(ends.barBottom),
       glowTop: fmt(ends.glowTop),

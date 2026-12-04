@@ -139,7 +139,9 @@ export function hudAt(t) {
       const ring = note.flare === false ? { glow: 0 } : noteRing(note, node, at);
       // A note is one line at the subtitle's row; a note with lines is set as a stack, each line
       // carrying its offset in the field the place moves (stage4/C87).
-      const lines = note.lines ? note.lines.map((text) => ({ text })) : [{ text: note.text, parts: note.parts }];
+      const lines = note.lines
+        ? note.lines.map((text) => ({ text }))
+        : [{ text: note.text, parts: note.parts }];
       return lines.map((line, i) => ({
         key: `${i}:${line.text}`,
         text: line.text,

@@ -246,7 +246,10 @@ export function makeSiteDust(THREE, { count = SITE_DUST_COUNT, width = 1080, hei
   const ringDots = new THREE.Points(
     ringDotGeo,
     new THREE.ShaderMaterial({
-      uniforms: { dust: { value: new THREE.Color(PALETTE.strand) }, gain: { value: PARTICLE_GAIN } },
+      uniforms: {
+        dust: { value: new THREE.Color(PALETTE.strand) },
+        gain: { value: PARTICLE_GAIN },
+      },
       vertexShader: `
         attribute float aSize;
         attribute float aBright;

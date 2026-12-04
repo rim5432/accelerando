@@ -10,7 +10,7 @@ import { S10_TRACE } from "/film/devices/chain-trace.js";
 const N = 1200; // rings along the chain — the traced centreline carries 1,130 points, so every loop of the fold is read as a curved tube, not chords
 const SIDES = 32; // vertices to a ring of the tube: the lit edge turns as a circle, not a prism
 const RADIUS = 14; // px at 1080P: the tube's radius; the reference's strands measure 16 px across at 480, i.e. 34 px here
-const FOLD_LUMINANCE = [0.20, 0.30]; // A54: high-curvature segments gain 20–30% luminance on the tube's own light.
+const FOLD_LUMINANCE = [0.2, 0.3]; // A54: high-curvature segments gain 20–30% luminance on the tube's own light.
 const FOLD_RIM_PX = 1.5; // A54: the curved fold carries a 1.5 px rim on the same material.
 const EMBER_FOR = 6; // A54: the compression holds its ember edge for six frames.
 const CAP_PX = [2, 3]; // A55: each free end closes with a 2–3 px paper cap.

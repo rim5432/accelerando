@@ -348,8 +348,12 @@ export function makeColumn(THREE) {
         // The band does not climb smoothly: it stutters and wobbles up the weave, so the current reads
         // as a discharge fighting its way along the threads rather than as a painted stripe.
         const band =
-          top - SPAN - SURGE_H * 0.5 + pass * (SPAN + SURGE_H) +
-          26 * Math.sin(k * 1.9 + d * 2.4) + 13 * Math.sin(k * 3.7 + d * 1.1);
+          top -
+          SPAN -
+          SURGE_H * 0.5 +
+          pass * (SPAN + SURGE_H) +
+          26 * Math.sin(k * 1.9 + d * 2.4) +
+          13 * Math.sin(k * 3.7 + d * 1.1);
         const fade =
           within((k - SURGE_W[0]) / 4) *
           within((SURGE_W[2] - k) / 5) *

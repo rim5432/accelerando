@@ -486,8 +486,9 @@ say(
 // 13b · the flare again on the road (C80, A67): the dot bursts a second time mid-glide, at the head, and
 // is spent before the hold.
 const near = (k) =>
-  of(stand(k), "sparks").filter((d) => d.at.distanceTo(deviceHead((PULSE + k) / FILM.fps + 1e-6)) < 160)
-    .length;
+  of(stand(k), "sparks").filter(
+    (d) => d.at.distanceTo(deviceHead((PULSE + k) / FILM.fps + 1e-6)) < 160,
+  ).length;
 say(
   near(47) - near(44) >= 60 && near(60) <= near(44) + 6,
   `the dot flares a second time: ${near(47) - near(44)} more sparks about the head at k47 than at k44 (from 60), all spent by k60 (${near(60)} about it, the road's own ${near(44)})`,
@@ -606,7 +607,13 @@ say(
     racks.material.vertexShader.includes("instanceMatrix * vec4(position") &&
     within >= 300 &&
     mid.things.length <=
-      count.comet + count.discs + count.motes + count.air + count.vapour + count.sparks + count.heart,
+      count.comet +
+        count.discs +
+        count.motes +
+        count.air +
+        count.vapour +
+        count.sparks +
+        count.heart,
   `the racks are lit by the system's solid — the clone shares its head's light and takes each instance's matrix — and the motes ride inside the tunnel (${within} of ${count.motes} drawn before the camera at k50, from 300; the dust's ${mid.things.length} within the device's whole count)`,
 );
 

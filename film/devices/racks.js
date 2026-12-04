@@ -31,7 +31,6 @@ const LIT = 1.45; // of the panel's albedo: a face lands where the reference's d
 const EVEN = [0.84, 0.04]; // of the solid's tone: what a face keeps without the key, and of the key's own — the ring is lit all round, the key's off-side included (stage4/C68)
 const BORDER = 2; // px in from a face's edge: its rim (stage4/A42)
 const BORDER_TONE = 0.07; // of the fill the rim drops to, 6–8 % under it: the box reads with an edge, not a lit slab (stage4/A42)
-const WIRE_FULL = 1.0; // of the first wire's ink: full paper (stage4/A43)
 const WIRE_DIM = 0.7; // of the other three wires' ink (stage4/A43)
 const WIRE_WANDER = [3, 6]; // px a wire swings either side of its lane along the run (stage4/A43)
 const WIRE_BREAKS = [1, 3]; // times a wire breaks along its run, to the rack's own seed (stage4/A43)
@@ -386,7 +385,13 @@ export function makeRacks(THREE, materials) {
   // The core (A27, A67): the tunnel's heart hangs at its dark far end — a kernel of fine dust, dense at the
   // centre and loose to its edge, turning slowly on itself, never resolving. It stands still while the
   // courses are carried out of the dark past it, so the end the staves run out of carries a depth.
-  const HEART = { count: 6200, z: [FAR + 60, FAR + 2200], reach: 1450, size: [0.5, 2.0], alpha: [0.05, 0.22] };
+  const HEART = {
+    count: 6200,
+    z: [FAR + 60, FAR + 2200],
+    reach: 1450,
+    size: [0.5, 2.0],
+    alpha: [0.05, 0.22],
+  };
   const heart = Array.from({ length: HEART.count }, () => {
     const r = HEART.reach * chance() ** 2.4;
     const a = chance() * Math.PI * 2;
@@ -489,7 +494,16 @@ export function makeRacks(THREE, materials) {
   // carried it, so the flight is one pulse, a long carry, and a second flare - not one pulse and then
   // nothing. Its throws run further than the arrival's and cool in the same three tones, and it is
   // spent well before the tear.
-  const AGAIN = { count: 84, at: 46, reach: 0.6, life: [6, 9], light: 1.0, white: 2.4, cap: 0.62, run: 1.2 };
+  const AGAIN = {
+    count: 84,
+    at: 46,
+    reach: 0.6,
+    life: [6, 9],
+    light: 1.0,
+    white: 2.4,
+    cap: 0.62,
+    run: 1.2,
+  };
   const ARRIVE_JETS = Math.round(SPARK.burst * SPARK.jets);
   const AGAIN_JETS = Math.round(AGAIN.count * SPARK.jets);
   const sparks = Array.from({ length: SPARK.burst + SPARK.stream + AGAIN.count }, (_, i) => {
@@ -525,7 +539,13 @@ export function makeRacks(THREE, materials) {
   const dust = makeSprites(
     THREE,
     inksOf(THREE),
-    comet.length + discs.length + motes.length + air.length + vapour.length + sparks.length + heart.length,
+    comet.length +
+      discs.length +
+      motes.length +
+      air.length +
+      vapour.length +
+      sparks.length +
+      heart.length,
     THREE.AdditiveBlending,
     4,
   );
@@ -692,7 +712,10 @@ export function makeRacks(THREE, materials) {
       const depth = eyeAt.z - z;
       const index = comet.length + discs.length + motes.length + i;
       if (depth < 140 || outside([p.x, p.y, z])) return hidden(index);
-      const size = Math.min(AIR.size[1], Math.max(AIR.size[0] * 0.5, p.size * (6000 / depth) ** 0.7));
+      const size = Math.min(
+        AIR.size[1],
+        Math.max(AIR.size[0] * 0.5, p.size * (6000 / depth) ** 0.7),
+      );
       dust.streak(
         index,
         [p.x, p.y, z],

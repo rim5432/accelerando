@@ -169,8 +169,7 @@ export function makePanel(THREE) {
 
     // The voice pass: while the question is being spoken the sheet breathes colour, and it lets go
     // as the question lifts (A62, A63).
-    const voice =
-      clamp((since - Q_START + 2) / 6) * clamp((LIFT_START + 6 - since) / 8);
+    const voice = clamp((since - Q_START + 2) / 6) * clamp((LIFT_START + 6 - since) / 8);
 
     // The face: a dark glass, thin enough for the stars to read through it, with one diagonal
     // specular sheet, a cold inner bevel and a wash of colour that drifts while the voice runs
@@ -355,7 +354,6 @@ export function makePanel(THREE) {
         ctx.font = `${barTextSize}px "Film Latin"`;
       }
       const textW = ctx.measureText(text).width;
-      const caretX = barCanvasX + BAR.pad + textW;
       // The voice pass: three rings leave the insertion point and run out through the field while
       // the question is spoken, clipped to the bar so they read as the field's own breath (A62).
       if (voice > 0.02 && qGlyphs > 0) {
@@ -447,12 +445,26 @@ export function makePanel(THREE) {
             const hot = cell.gi >= REPLY_EMBER_AT;
             if (hot && !run) run = { x: cell.x, w: 0 };
             if (run && hot) run.w = cell.x + cell.w - run.x;
-            if (run && !hot) { roundedRect(ctx, run.x - 6, row.y - REPLY.line / 2 + 8, run.w + 12, REPLY.line - 16, 8); ctx.fill(); run = null; }
+            if (run && !hot) {
+              roundedRect(
+                ctx,
+                run.x - 6,
+                row.y - REPLY.line / 2 + 8,
+                run.w + 12,
+                REPLY.line - 16,
+                8,
+              );
+              ctx.fill();
+              run = null;
+            }
           }
-          if (run) { roundedRect(ctx, run.x - 6, row.y - REPLY.line / 2 + 8, run.w + 12, REPLY.line - 16, 8); ctx.fill(); }
+          if (run) {
+            roundedRect(ctx, run.x - 6, row.y - REPLY.line / 2 + 8, run.w + 12, REPLY.line - 16, 8);
+            ctx.fill();
+          }
         }
       }
-      rows.forEach((row, i) => {
+      rows.forEach((row) => {
         for (const cell of row.cells) {
           const hot = cell.gi >= REPLY_EMBER_AT;
           ctx.fillStyle = hot
@@ -499,7 +511,7 @@ export function makePanel(THREE) {
     // The card turns two and a half degrees and rises three px across its whole stay: the plane is read
     // from slightly off its normal and its lit left edge comes forward, never a wobble (A19, A20).
     const turn = within(clamp(since / LEAVE));
-    body.rotation.y = (2.5 * Math.PI) / 180 * turn;
+    body.rotation.y = ((2.5 * Math.PI) / 180) * turn;
     body.position.set(0, px(3 * turn), 0);
     if (ride) body.position.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()));
     mesh.material.opacity = (0.85 + 0.15 * born) * (1 - leave);

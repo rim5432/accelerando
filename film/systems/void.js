@@ -81,7 +81,13 @@ const RAIN = {
   // Slots 13 and 14 (stage5 · slot 13's device), in frames about each arrival pulse: the trails of the hand-over
   // into 13, the rain on its two sink pulses (40–70 streaks plainly read at 3x, the second the lighter), and
   // 14's rain under the seed down to the dive.
-  s13: { windows: [[-22, 6, 2], [66, 76, 3.4], [114, 124, 2.2]] },
+  s13: {
+    windows: [
+      [-22, 6, 2],
+      [66, 76, 3.4],
+      [114, 124, 2.2],
+    ],
+  },
   s14: { windows: [[-24, 108]] },
 };
 const RAIN_COUNT = 44;
@@ -242,8 +248,9 @@ function rainAt(node, frame) {
   const since = frame - node.change.arrive;
   return Math.max(
     0,
-    ...slot.windows.map(([from, to, gain = 1]) =>
-      gain * Math.min((since - from) / RAIN_FADE[0], (to - since) / RAIN_FADE[1]),
+    ...slot.windows.map(
+      ([from, to, gain = 1]) =>
+        gain * Math.min((since - from) / RAIN_FADE[0], (to - since) / RAIN_FADE[1]),
     ),
   );
 }

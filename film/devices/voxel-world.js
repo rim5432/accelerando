@@ -401,11 +401,9 @@ export function buildIsland(THREE) {
   const soft = (frame) => {
     const { a, b, c, fB0, fC0, ramp } = DOF;
     if (frame < fB0 - ramp / 2) return a;
-    if (frame < fB0 + ramp / 2)
-      return a + (b - a) * smooth01((frame - (fB0 - ramp / 2)) / ramp);
+    if (frame < fB0 + ramp / 2) return a + (b - a) * smooth01((frame - (fB0 - ramp / 2)) / ramp);
     if (frame < fC0 - ramp / 2) return b;
-    if (frame < fC0 + ramp / 2)
-      return b + (c - b) * smooth01((frame - (fC0 - ramp / 2)) / ramp);
+    if (frame < fC0 + ramp / 2) return b + (c - b) * smooth01((frame - (fC0 - ramp / 2)) / ramp);
     return c;
   };
 
