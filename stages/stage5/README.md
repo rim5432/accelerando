@@ -22,7 +22,7 @@ s16's aim turns under itself by f1926, so the climb no longer opens on half a fr
 the s17 pitch-up starts at PITCH 0.35 of the turn, reducing the largest view step from 6.10°
 to 4.72° a frame; HUD smoke rows carry a 1 px / 0.22 shade. K6 on the pre-survey twin: f2036 keeps
 0.9 % pure paper, f2038 peaks at 22.2 %, f2039–2047 are 100 % paper, f2048 is 23.4 % with
-black corners. The worktree is uncommitted; the cut was sent to the owner's Feishu self-chat on
+black corners. The worktree is gone — the continent hookup landed as `2503a67`; the cut was sent to the owner's Feishu self-chat on
 2026-12-04, and the owner's read is pending.
 
 **The survey (trial, `C76`).** On the owner's ask, the finished continent takes a 32-block
@@ -40,7 +40,7 @@ floating continent ten times its radius — no sea, the cut's atlas and tree sil
 height + climate field and a 10 s probe line. Its v4 measure is standing: R 300 blocks, 601²,
 181,003 continent columns + 1,251 islets, peak 140, keel −116, 50 lakes, 5,123 trees, eight
 biomes, 1,188,289 quads / 131 MB. `film/devices/continent/` is mounted by `one-world.js` from
-f1712; the hookup is in the worktree, uncommitted; the 43.733 s clock and s15's 160 f stand.
+f1712; the hookup is landed (`2503a67`); the 43.733 s clock and s15's 160 f stand.
 The continent is whole at entry: `BIRTH.first` 1620, front 0–30 f, jitter 2 plus a one-block max
 filter, so the birth is not on screen; walls wait for the later of their two columns.
 Look [`design/aesthetic.md`](design/aesthetic.md) · Slot 15, A27–A33 continent reading; set
@@ -54,7 +54,7 @@ in the plan.
 |---|---|---|
 | probes | `probes/` | the eight cut devices are complete and committed; `s15-continent` is the continent's v4 R&D record, its code now copied into the cut |
 | slice | `snapshots/slice-s12/` | one 144-frame vertical slice for s12; evidence, not the accepted shot (`C47`) |
-| worktree | `films/wt1/` (branch `stage/5`, synced to the trunk at `L99`) | the rebuilt middle run and the P6 proof act — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the P6 build committed `1557993` (kept on `archive/stage5-1557993`) and landed (`C74`; `3e6e965`, `L98`); the continent hookup is uncommitted |
+| worktree | `films/wt1/` (branch `stage/5`) — gone | the rebuilt middle run and the P6 proof act — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the P6 build committed `1557993` (kept on `archive/stage5-1557993`) and landed (`C74`; `3e6e965`, `L98`); the continent hookup landed as `2503a67`; the branch and worktree were removed with the land (`L108`) |
 | stage dossier | [`reference/nodes/stage5/`](../../reference/nodes/stage5/README.md) | act index, eight node folders and the copy/sequence records — set, camera, evidence, numbers; moved from `design/` 2026-12-02 |
 
 No slot is frozen as a baseline; the log's audit rows are the acceptance record, not a freeze.
@@ -75,13 +75,21 @@ No slot is frozen as a baseline; the log's audit rows are the acceptance record,
   10.6667 s) and their side-by-side (`L88`); `s16/s16-v2.mp4` (194 f / 6.4667 s),
   `s17/s17-v4.mp4` (191 f / 6.3667 s), `s18/s18-v3.mp4` (224 f / 7.4667 s) and the joined
   `s18/s17-18-v4.mp4` (395 f / 13.1333 s) (`L96`–`L97`). The current cut is
-  `final-check5` (558 f / 18.600 s; `final-check4.mp4` is its pre-survey twin; share archived at
-  `../../renders/stage5/final-check5-share.mp4`), and
-  the only local copy is the share archive at `../../renders/stage5/final-check5-share.mp4`; the
+  `final-check5` (558 f / 18.600 s; `final-check4.mp4` is its pre-survey twin); the only local
+  copy is the share archive at `../../renders/stage5/final-check5-share.mp4`; the
   pre-raise `series.mp4` and the review stills were removed with the 2026-12-05 land.
 - Every slot still carries an open row in the audit: s11 fan, s12 16 stations, s13 exposure, s14
   band silhouette, s15 detail scale, s16 halo outline, s17's pixel ledger, s18's HUD overlap at
   81.099 and its pixel ledger. The 85.05–88.30 s dead stretch belongs to slot 20, not this act.
+
+**Hand-off note (2026-12-05).** The stage is landed; `films/wt1` and branch `stage/5` are gone.
+The log keeps each row's then-state: `uncommitted` there is history, not today. The stage's old
+work shelf is gone; any path into it in the log or plan is historical provenance,
+not a live file. The current cut's share and cover are under `renders/stage5/`;
+`s17-v4.mp4` is archived at `renders/stage5/s17-v4.mp4`; `stage5-full-act.mp4` is the 43.733 s
+pre-final full-act preview, not the current cut. The probe render folders under
+`probes/*/renders` remain because `L3`, `L11` and `L29` cite their clips; they are the stage's
+one open `stage_house` exception, and should not be cleared before those citations move.
 
 ## s11 · the only slot in the single-scene loop
 
@@ -105,7 +113,7 @@ combined hold under 1.6× of 039. Against 038 (12.9) v15 reads 15.4 (1.19×). Th
 | what stands in each slot | [`reference/nodes/stage5`](../../reference/nodes/stage5/README.md#the-acts-space) | set design, per node |
 | how each slot is shot | [`reference/nodes/stage5`](../../reference/nodes/stage5/README.md#the-acts-camera) | camera design, per node |
 | how it should look | [`design/aesthetic.md`](design/aesthetic.md) | look brief |
-| the continent | [`design/aesthetic.md`](design/aesthetic.md) · Slot 15, A27–A33 continent reading | look; hookup uncommitted |
+| the continent | [`design/aesthetic.md`](design/aesthetic.md) · Slot 15, A27–A33 continent reading | look; hookup landed (`2503a67`) |
 | the continent's set measure and open list | [`reference/nodes/stage5/node15/space.md`](../../reference/nodes/stage5/node15/space.md) · The continent | dimensions; current build |
 | the continent's commands and v4 state | [`probes/s15-continent/README.md`](probes/s15-continent/README.md) | operational note |
 | correspondence with the original | [`reference/nodes/stage5`](../../reference/nodes/stage5/README.md#the-acts-evidence-notes) | design-time reading, per node |
