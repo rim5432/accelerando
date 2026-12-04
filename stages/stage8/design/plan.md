@@ -10,16 +10,27 @@ Why: [`rationale.md`](rationale.md). Results: [`log.md`](../runtime/log.md). A l
 when it has a row in the log. Each line is worked as
 [`agents/guides/rebuild-stage.md`](../../../agents/guides/rebuild-stage.md) says.
 
-No look page. Polish works a weakness the pages of stages 0–6 already name: what is weak is read
-against their *The imagery*, *The camera language* and *The expression*, and a change to a look
-there is a row of [`choices.md`](choices.md) that names the page it changes. This pass keeps no
-reading of its own.
+This stage is worked on the trunk: no `stage/8` branch and no worktree
+([`constraints.md`](constraints.md) · K7; [`choices.md`](choices.md) · C6). It carries a function,
+not a period — its passes are open, and one may be worked beside another's.
+
+No look page, but for the lens. Polish works a weakness the pages of stages 0–6 already name: what
+is weak is read against their *The imagery*, *The camera language* and *The expression*, and a change
+to a look there is a row of [`choices.md`](choices.md) that names the page it changes. The lens
+passes are the exception: they read the picture against [`frame.md`](../../../frame.md) itself —
+*Light*, *Materials, six families*, *Motion look* — and every change they make to the look is a
+change to `frame.md`, recorded as one (`stage1/K10`).
 
 ## Its object
 
 The film, continuous, made good. No content is added and none is taken away
 ([`choices.md`](choices.md) · C1). Each pass looks at the whole film for one thing, and changes
 only that. It is the fine cut: what stands between a film that works and one that is finished.
+
+The lens is part of making it good. The film as designed is a diagram drawn in space; what this
+stage also owes it is the camera that looks at it — one response, a light that casts, a surface with
+a dark side, a line with weight ([`choices.md`](choices.md) · C4). Weight, not realism: the look
+stays the constitution's.
 
 **Takes from** a film that reads as one take (`stage7/K6`). **Hands on** a film ready to lock:
 `K6` of [`constraints.md`](constraints.md).
@@ -30,6 +41,10 @@ only that. It is the fine cut: what stands between a film that works and one tha
 - The curve of light over the whole film matches the design's intent: dark where it is dark, lit
   where it presents a device, white only at the gates.
 - Scale only rises, read as generality, from the first node to the last.
+- One response over the whole film: the sheet of T5.1 reads as one camera — one transfer, one
+  falloff, one grain.
+- The dark side stands: every lit solid has a terminator and a ground, and nothing floats.
+- Line weight belongs to the line, not to the device that draws it.
 - The person's notes have each been answered, in the film or by a row in `choices.md`.
 - `npm run check` is clean.
 - Every debt is a row of `choices.md`, naming the stage that pays it.
@@ -37,12 +52,12 @@ only that. It is the fine cut: what stands between a film that works and one tha
 ## Debts this stage pays
 
 - `stage0/C54` — the accumulation path's missing MSAA: every shutter frame at N≥1 is accumulated
-  into a single-sample target, so its edges are not antialiased. This stage's final-quality render
-      chooses the fix — supersampling the accumulation or resolving it with MSAA — and measures it.
+  into a single-sample target, so its edges are not antialiased. T7 chooses the fix — supersampling
+  the accumulation or resolving it with MSAA — and measures it at delivery quality.
 
 ## Tasks, in order
 
-The passes, in this order ([`choices.md`](choices.md) · C2).
+The passes, in this order ([`choices.md`](choices.md) · C2, C5).
 
 ### T1 · Rhythm and easing
 
@@ -77,17 +92,78 @@ The passes, in this order ([`choices.md`](choices.md) · C2).
 - **T5.2** Each material family against its one model, as `frame.md` names it: wireframes, voxels,
   tubes, lit boards, panels.
 
-### T6 · The deltas
+### T6 · The lens
 
-- **T6.1** Each delta recorded in the design, one to a line: closed, or re-recorded as deliberate
-  (`K3`).
+The frame's response, once, over the whole film: what a camera does to what it is given. It is taken
+in the full-screen pass that already averages the shutter's instants (`film/systems/post.js`), so
+the transfer is one and every frame carries it.
 
-### T7 · Cost
+- **T6.1** The response: a soft shoulder and a toe over the whole picture, and one exposure, in place
+  of the transfer each shader takes for itself. *Comes to:* two stills of one node, at its brightest
+  and its darkest ground, read as one camera.
+- **T6.2** The falloff: the frame's corners darken, by a law named in `frame.md` · *Motion look*.
+- **T6.3** The grain: seeded from the frame index, never from chance, and it dithers the gradients
+  the encode would band. *Comes to:* the seek test over a blurred window — the frame sought alone
+  equals the frame played in order.
+- **T6.4** The fringe: a slight chromatic aberration at the frame's edge, and nowhere else.
 
-- **T7.1** The whole film costed again at delivery quality, after the passes (`K5`). *Comes to:*
-  seconds per frame, by scene, in the log, beside stage 7's number.
+### T7 · Sampling
 
-### T8 · Hand-off
+- **T7.1** The shutter's instants each carry a sub-pixel offset, so N instants are N samples of the
+  picture and not N copies of one. *Comes to:* an edge on a hold, measured, against the same edge
+  at one instant.
+- **T7.2** `stage0/C54` paid: the accumulation path's fix chosen and measured at delivery quality.
 
-- **T8.1** The *hands on* rows of [`constraints.md`](constraints.md), each with its row in
+### T8 · Light
+
+- **T8.1** The key becomes the world's: fixed in the scene, with only the fill following the camera,
+  so a highlight slides when the camera moves. `film/systems/materials.js` shades in the camera's
+  frame today, and this is the row that changes it.
+- **T8.2** The key casts: one shadow map for each family that has a lit solid, and every solid
+  stands on something.
+- **T8.3** Contact occlusion: baked where a surface is built — the continent's openness is the first
+  — and a ground darkening under each body that touches a floor.
+
+### T9 · Surface and the dark side
+
+- **T9.1** The terminator: a lit solid's shadow side falls to a low floor, and the floor is low
+  enough that a body has a dark side.
+- **T9.2** Gloss is narrow and broken: a tight lobe whose width a seeded noise varies, on edges and
+  ridges rather than across a face. The broad lobe is what reads as plastic.
+- **T9.3** The rim is one-sided: it belongs to the side the key is on, not to the whole edge.
+- **T9.4** A flat fill is a lit solid: a `MeshBasicMaterial` that stands for matter gives way to
+  `film/systems/materials.js`. *Comes to:* the count of flat fills in `film/`, before and after.
+
+### T10 · Line weight
+
+- **T10.1** `line()` draws a line with a width in pixels — a strip, round-capped, a core and a halo
+  — in place of the one pixel GL gives. *Comes to:* no `LineBasicMaterial` left in `film/`, and the
+  widest and the thinnest line in the film named in `frame.md`.
+
+### T11 · Glow that lights
+
+- **T11.1** A glow that is added over the picture becomes a light on the surface nearest it, as the
+  head's spill already is (`film/systems/materials.js`). *Comes to:* the count of additive
+  materials in `film/`, before and after, and each one left names why it is not a light.
+
+### T12 · Depth blur
+
+- **T12.1** The gather's taps: enough of them to carry the radius without the shutter's help, and
+  the near band bleeds over what is in focus. The radius law stays one (`film/layers/world.html` ·
+  `dofAt`); only the gather changes.
+
+### T13 · The deltas
+
+- **T13.1** Each delta recorded in the design, one to a line: closed, or re-recorded as deliberate
+  (`K3`). The lens passes raise deltas of their own; they are on this list.
+
+### T14 · Cost
+
+- **T14.1** The whole film costed again at delivery quality, after the passes (`K5`). *Comes to:*
+  seconds per frame, by scene, in the log, beside stage 7's number, and the lens's share of the
+  difference named.
+
+### T15 · Hand-off
+
+- **T15.1** The *hands on* rows of [`constraints.md`](constraints.md), each with its row in
   [`rationale.md`](rationale.md); the sheet of T5.1 under `runtime/`, named in the log.

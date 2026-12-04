@@ -30,6 +30,8 @@ The rows the stages before handed on are cited as `stage0/K2`; the rest are this
 | K3 | Each change answers one of the person's notes or closes one recorded delta | Each commit's body names the note or the delta |
 | K4 | Small type reads at its size on its darkest and its brightest ground | `npm run check`'s contrast pass is clean, and a still of the daylight scene is looked at |
 | K5 | The whole film is costed at delivery quality before the stage closes | A row in the log: seconds per frame, by scene |
+| K7 | This stage is worked on the trunk: no `stage/8` branch and no worktree | `git worktree list` carries no `stage/8`, and no branch `stage/8` exists |
+| K8 | The lens passes read the picture against `frame.md`, and no pass adds a look of its own | Each lens commit names the `frame.md` clause it changes, and that change is recorded in `frame.md` |
 
 ## Hands on
 
