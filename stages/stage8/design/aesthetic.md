@@ -5,14 +5,14 @@
 This is the look page of stage 8, beside [`plan.md`](plan.md) (what is built),
 [`choices.md`](choices.md) (what was decided), [`rationale.md`](rationale.md) (why) and
 [`constraints.md`](constraints.md) (how it is checked). It decides nothing by itself: a decision it
-names is a row in [`choices.md`](choices.md); `C9` is the row that admits the page. The film's
+names is a row in [`choices.md`](choices.md); `C9` admits the page and `C10` the floor's clock and the sample. The film's
 look is [`frame.md`](../../../frame.md) — its palette, its light model, its six material families,
 its type, its gates, its motion look. This page adds no second look; what it reads is the one
 thing stage 8 is allowed to change, the lens: what a camera does to what it is given.
 
 **Reached from** [`plan.md`](plan.md) · T5.1–T5.2, T6–T12, T13.1, T14.1. **Decided by**
-[`choices.md`](choices.md) · C4, C5, C7, C9. **Bound by** [`constraints.md`](constraints.md) ·
-K4, K5, K8. **Answers to** [`rationale.md`](rationale.md) · C4, C9, K8.
+[`choices.md`](choices.md) · C4, C5, C7, C9, C10. **Bound by** [`constraints.md`](constraints.md) ·
+K4, K5, K8. **Answers to** [`rationale.md`](rationale.md) · C4, C9, C10, K8.
 
 ## The film as it stands
 
@@ -68,6 +68,14 @@ band, and it is read as film only where the encode would otherwise band. A fring
 edge's own colour error, and it lives at the edge and nowhere else; no type takes it, because type
 with a fringe reads as a mistake, not as a lens.
 
+## The floor's clock
+
+The four laws are not taken at one time. The response and the falloff go
+first, because every later pass is judged through them; the grain and the fringe go last, after the
+light and the surfaces are final, because both are measured against the picture's final noise floor
+and its final contrast. A grain set before the key is a grain that has to be set again after it
+(`A18`).
+
 ## Light that falls
 
 Every lit solid is shaded in the camera's frame today, so the key is wherever the camera is
@@ -114,6 +122,15 @@ The same argument in depth (`T12.1`): the near band softens first and the far ba
 radius law stays one — only the gather changes, so a skim across a board reads as a skim and not
 as a stack of blurs.
 
+## A sample is a projection
+
+The shutter already renders N instants; `T7.1` gives each instant a
+sub-pixel offset of the projection, so the N instants become N samples and not N copies. It is not a
+longer shutter: the instant does not move, only the pixel grid does, so a hold is not softened to
+buy resolution — and a hold earns little from it anyway, because MSAA already covers its edges. The
+samples are free only where the picture moves; where it is still, they are paid for and mostly
+wasted (`A17`).
+
 ## What is withheld
 
 No lens dirt, no bloom, no bokeh balls, no anamorphic streak, no film emulation LUT, no second
@@ -156,6 +173,8 @@ comment cites `stage8/A<n>`, never the page directly.
 | A14 | The near band softens first and the far band never; the radius law stays one and only the gather changes. | C4 |
 | A15 | Weight, not realism: no lens dirt, no bloom, no bokeh balls, no film emulation, no second palette; the six families and the one red stand. | C4, K8 |
 | A16 | A law that cannot hold at delivery quality is not taken: the cost is part of the look. | K5 |
+| A17 | A sample is a projection, never a longer shutter: jitter moves the pixel grid and not the instant, and a hold is not softened to buy resolution. | C10 |
+| A18 | The floor is calibrated last and is invisible: the response and the falloff first, the grain and the fringe only after the light and the surfaces are final, and a floor that reads as an effect is a fault. | C10, K8 |
 
 ## The plan's tasks, one to a clause
 
@@ -166,8 +185,9 @@ all; `T15` is the hand-off.
 | Task | What it changes in the picture | Clauses |
 |---|---|---|
 | T5.1–T5.2 | The film's light curve and six families read as one sheet; the audit names where the look breaks before the lens moves | A6–A11, A15 |
-| T6.1–T6.4 | One response — transfer, falloff, grain, fringe | A1–A5 |
-| T7.1–T7.2 | The shutter's instants become samples, and the accumulation's fix is chosen and measured | A1, A16 |
+| T6.1–T6.2 | One response and its falloff, at the head of the lens | A1–A3 |
+| T6.3–T6.4 | Grain and fringe, calibrated after `T12` | A4–A5, A18 |
+| T7.1–T7.2 | The shutter's instants become samples, and the accumulation's fix is chosen and measured | A1, A16, A17 |
 | T8.1–T8.3 | The key, its shadows, its occlusion | A6–A7 |
 | T9.1–T9.4 | The dark side, the gloss, the rim, the flat fills | A8–A11 |
 | T10.1 | Line weight | A12 |

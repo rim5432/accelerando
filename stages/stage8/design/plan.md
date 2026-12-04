@@ -125,13 +125,18 @@ the transfer is one and every frame carries it.
   equals the frame played in order.
 - **T6.4** The fringe: a slight chromatic aberration at the frame's edge, and nowhere else.
 
+**The clock.** `T6.3` and `T6.4` are calibrated last, after `T12`: the grain is set against the
+picture's final noise floor and the fringe against its final contrast, so neither is taken before
+the light and the surfaces are final (`C10`, `A18`). The response and the falloff go first
+(`T6.1`–`T6.2`), because every later pass is judged through them. The task numbers do not move.
+
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
 
 ### T7 · Sampling
 
 - **T7.1** The shutter's instants each carry a sub-pixel offset, so N instants are N samples of the
-  picture and not N copies of one. *Comes to:* an edge on a hold, measured, against the same edge
-  at one instant.
+  picture and not N copies of one. It is a projection offset, never a longer shutter (`A17`).
+  *Comes to:* an edge on a hold, measured, against the same edge at one instant.
 - **T7.2** `stage0/C54` paid: the accumulation path's fix chosen and measured at delivery quality.
 
 **Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
