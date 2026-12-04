@@ -30,7 +30,7 @@ been made: the person has not watched the act at speed.
 | worktree | `films/wt1/` (branch `stage/6`) | slots 19–20 **landed** at `adf10f1` — `film/layers/{beam,hud,world}.html`, `film/systems/{camera,curve,hud,void}.js`, `film/devices/curve-axis.js` and its readers; the four stage-5 conflicts resolved in `ca372f2`; the sandbox removed after the land (`C33`, `L24`). The generated tables were regrown on the trunk, not carried (`L21`) |
 | shelf | `work/stage6/s19-20/` | the two clips and their side-by-sides, Git-ignored; the readings are the log's (`L19`–`L20`) |
 | stage dossier | [`reference/nodes/stage6/`](../../reference/nodes/stage6/README.md) | the act's space in the index page, and one folder per slot — `node0`, `node1`, `node19`, `node20`, `node21`, each with `README.md`, `space.md`, `camera.md`, `evidence.md` and `numbers.csv` |
-| records | `design/`, `runtime/log.md` | plan, constraints, choices, rationale, the look page, the content register, the policy sheet; log `L1`–`L24`; stills `runtime/snapshots/` |
+| records | `design/`, `runtime/log.md` | plan, constraints, choices, rationale, the look page, the content register, the policy sheet, the exit ledger (`scaffold.md` · `C46`); log `L1`–`L25`; stills `runtime/snapshots/` |
 
 No slot is frozen as a baseline; the log's rows are the record, not a freeze.
 

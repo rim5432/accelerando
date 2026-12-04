@@ -493,7 +493,7 @@ evidence, and `black-whip.js` is retired.
 slot 16's 460 u rest, dives at 66°: 335 u drop / 126 f, end speed 5.32 u/f, turn 135.96 u,
 minClear 17.66 at f2193; the view's pitch-up starts at PITCH 0.35 of the turn (was 0.5), so the
 largest per-frame view step is 4.72° (was 6.10°); lens 38° only f2197–f2205 under the black gate.
-The clip `work/stage5/s17/s17-v4.mp4` (f2017–2207, 191 frames including 31 lead-in, 1080 × 1920,
+The clip `renders/stage5/s17-v4.mp4` (f2017–2207, 191 frames including 31 lead-in, 1080 × 1920,
 30 fps, 15,646,317 B, sha1
 `951D711166A5659B15029C051F70005F1A96A8C8`) rendered the pre-hookup window; it is no longer on
 the shelf; the final cut is 558 f / 18.600 s and is `final-check5` in the work shelf. The first cut builds no device: slot 15's continent is
