@@ -88,14 +88,14 @@ const WASH = {
   halo: { from: 0.4, power: 3, width: [0.12, 0.6] },
   // the continent's halo (one-world.js · fitHaloToContinent): its outline so many of the land's spread about its
   // centre, its tail so many island-radii wide at the full — a glow about the body, short of the frame's corners
-  continent: { spread: 1.5, tail: 4 },
+  continent: { spread: 1.25, tail: 1.7 },
 };
 // Out of the white, over slot 17 (stage5/A37): the wash sinks back — the blocks take their colour again, the bloom
 // eases and the halo draws in to the rim of light the island hangs in; then, through the drop, the light drains
 // (`bloom`, `halo`: as it hangs and as the camera nears the ground; `gone`: the frame the rim is out by), so the
 // ground opens clear under the camera with no veil on it (stage5/A31).
 const FALL = NODES.find((n) => n.id === "s17");
-const SETTLE = { frames: 18, flood: 0.12, bloom: [0.7, 0.25], halo: [0.55, 0.22], gone: 48 };
+const SETTLE = { frames: 18, flood: 0.12, bloom: [0.7, 0.25], halo: [0.42, 0.16], gone: 48 };
 // The return under slot 18: the frame the island is back in the picture, the frame it is at rest by, how far below its
 // place it starts, and the light it carries there (`bloom` the glow about its blocks, `flood` the light in them).
 const RETURN = { f0: 2330, till: 2400, drop: 16, bloom: 0.2, flood: 0.1 };

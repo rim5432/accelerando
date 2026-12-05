@@ -38,11 +38,23 @@
         const fill = document.getElementById("layer-gate-fill");
 
         mountLayer("layer-gate", (t) => {
-          const gate = gateAtFrame(frameOf(t));
-          fill.style.background = gate
-            ? `var(--${gate.kind === "white" ? "paper" : "dip"})`
-            : "none";
-          fill.style.opacity = gate ? "1" : "0";
+          const frame = frameOf(t);
+          const gate = gateAtFrame(frame);
+          if (!gate) {
+            fill.style.opacity = "0";
+            return;
+          }
+          fill.style.opacity = "1";
+          if (gate.kind !== "white") {
+            fill.style.background = "var(--dip)";
+            return;
+          }
+          // The white bursts out of the island's middle (stage5/T14.4): the paper comes from the
+          // centre of the frame, where the island stands under the lens, and the corners stay dark
+          // — the reference's white is a burst, not a door.
+          const u = (frame - gate.f0) / Math.max(gate.f1 - gate.f0 - 1, 1);
+          const reach = 46 + 28 * u; // % of the way to the farthest corner
+          fill.style.background = `radial-gradient(circle at 50% 50%, var(--paper) ${reach - 6}%, transparent ${reach + 8}%)`;
         });
       </script>
     </template>
