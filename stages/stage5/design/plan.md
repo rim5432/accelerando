@@ -662,7 +662,7 @@ the reference does in each of the seven windows, what ours does, and the number 
   any window outside 15–21.
 - *Comes to:* `L112` and the rows after it.
 
-**Status.** `T14.1` done — `L112` (`C98`); `T14.2` done — `L114` (`C100`); `T14.3` done — `L113` (`C99`); `T14.4`–`T14.6` open.
+**Status.** `T14.1` done — `L112` (`C98`); `T14.2` done — `L114` (`C100`); `T14.3` done — `L113` (`C99`); `T14.6` part — `L115` (`C101`), the reveal's node; the head's measured path open; `T14.4`–`T14.5` open.
 
 ## Staging and camera
 

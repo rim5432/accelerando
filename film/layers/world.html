@@ -120,6 +120,27 @@
         TOP_DISC.setFrame(0);
         TOP_DISC.setSky(PALETTE.void, PALETTE.void, PALETTE.void);
         scene.add(TOP_DISC.object);
+        // The disc's own clock (stage6/T14.6): it comes up the line as a white spark from the stretch
+        // below the head, whitens out of the bloom into its own colours as it climbs, stands whole on
+        // the curve's end as the camera settles, and grows on the tip through the hold — the hold is
+        // the island's, not a still.
+        const TIP_Y = rig.curve.pointAt(1).y;
+        const DISC = {
+          f0: 2534,
+          colour: 2550,
+          tip: 2589,
+          f1: 2688,
+          below: -0.3,
+          above: 0.24,
+          spark: 0.035,
+          whole: 1.25,
+          grow: 0.35,
+        };
+        const discAim = new THREE.Vector3();
+        const discEase = (u) => {
+          const x = Math.min(Math.max(u, 0), 1);
+          return x * x * (3 - 2 * x);
+        };
         // Slot 9's trail (stage4/C68): the ridden stretch as light — laid behind the head as it races in, then
         // running back along the curve to the frame's edge once it has struck — in place of the tube's thread.
         const trail = makeCurveTrail(THREE, rig.curve, paramOf(NODES.find((n) => n.id === "s09")));
@@ -452,7 +473,27 @@
           // The reveal's last node stands at the curve's end from the reveal's first frame; the
           // loop layer takes the picture from f2688 and the disc is not drawn under it.
           const atFrame = Math.round(t * FILM.fps);
-          TOP_DISC.object.visible = atFrame >= 2528 && atFrame < 2688;
+          TOP_DISC.object.visible = atFrame >= DISC.f0 && atFrame < DISC.f1;
+          if (TOP_DISC.object.visible) {
+            // The spark rides the frame, not the clock: it sits a little under the frame's centre
+            // while the camera's aim leaves the head, and climbs to the tip as the aim swings back —
+            // so it is in the picture at every frame of the pull-back, and its size is read off the
+            // frame's own height, the way the reference's ball is.
+            const climb = discEase((atFrame - DISC.f0) / (DISC.tip - DISC.f0));
+            camera.getWorldDirection(discAim);
+            const reach = camera.position.z / Math.max(-discAim.z, 1e-3);
+            const centreY = camera.position.y + discAim.y * reach;
+            const span = 2 * reach * Math.tan((camera.fov * Math.PI) / 360);
+            const want = centreY + span * (DISC.below + (DISC.above - DISC.below) * climb);
+            const y = Math.min(Math.max(want + (TIP_Y - want) * climb, 0), TIP_Y);
+            TOP_DISC.object.position.copy(rig.curve.pointAt(paramAtHeight(y)));
+            const hold = discEase((atFrame - DISC.tip) / (DISC.f1 - DISC.tip));
+            const spark = (span * DISC.spark) / 60; // the island's own diameter is 60 units
+            TOP_DISC.object.scale.setScalar(
+              spark + (DISC.whole - spark) * climb + DISC.grow * hold,
+            );
+            TOP_DISC.setBloom(1 - discEase((atFrame - DISC.colour) / (DISC.tip - DISC.colour)));
+          }
           const light = Math.max(beam.lightAt(t), 0.05);
           // The curve's window follows the head: the ridden stretch behind it shows, the stretch ahead
           // stays clipped until the reveal slot, when the whole tube draws as built. Once the head has
