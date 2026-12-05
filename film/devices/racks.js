@@ -1,4 +1,4 @@
-// Stage 4 · slot 9 · Aurora, 2023: the tunnel of racks the camera looks up from below (stage4/T5.1). Clauses:
+// Stage 4 · slot 9 · Aurora, 2023: the tunnel of racks the camera looks up from below. Clauses:
 // stage4/A26–A30, A35–A41. Authored in the station's frame (`systems/camera.js`): the origin on the tunnel's
 // axis where the stand looks, z toward the camera along its ray; a length is in film px at the station's depth.
 // Every state is a function of the instant.
@@ -11,7 +11,7 @@ import { OPEN, PALETTE } from "/film/systems/tokens.js";
 // set apart by dark channels and laid one course behind another up the axis, the seams staggered. The
 // camera stands on the axis through the hold, under the curve and looking up it, so no stave comes nearer
 // than the frame's edge: the flight is the courses streaming out of the dark far end and past the lens,
-// and the far end is never reached (A26, A28, A36).
+// and the far end is never reached (stage4/A26, A28, A36).
 const RADIUS = 1300; // px from the axis to a stave's face
 const STAVES = 40; // round one course
 const WIDTH = ((2 * Math.PI * RADIUS) / STAVES) * 0.74; // a stave across; the rest of its share is the channel
@@ -32,18 +32,18 @@ const EVEN = [0.84, 0.04]; // of the solid's tone: what a face keeps without the
 const BORDER = 2; // px in from a face's edge: its rim (stage4/A42)
 const BORDER_TONE = 0.07; // of the fill the rim drops to, 6–8 % under it: the box reads with an edge, not a lit slab (stage4/A42)
 const WIRE_DIM = 0.7; // of the other three wires' ink (stage4/A43)
-const WIRE_WANDER = [3, 6]; // px a wire swings either side of its lane along the run (stage4/A43)
-const WIRE_BREAKS = [1, 3]; // times a wire breaks along its run, to the rack's own seed (stage4/A43)
-const WIRE_GAP = [6, 18]; // px a broken gap runs for (stage4/A43)
+const WIRE_WANDER = [3, 6]; // px a wire swings either side of its lane along the run
+const WIRE_BREAKS = [1, 3]; // times a wire breaks along its run, to the rack's own seed
+const WIRE_GAP = [6, 18]; // px a broken gap runs for
 const EMBER_LINE = 2; // px: the warm rack's powered edge along its top (stage4/A46)
 const WARM_WIRE = 0.6; // of a warm rack's wires (stage4/A46)
-const MOTES = 1600; // dust motes filling the tunnel, on the conveyor (space.md · Slot 9)
+const MOTES = 1600; // dust motes filling the tunnel, on the conveyor (stage4/A27)
 const AIR = { count: 80, size: [22, 40], alpha: [0.02, 0.04], pace: [8, 14] }; // faint discs between the lens and the near staves, on the conveyor, never resolving (stage4/A44)
 
 const NODE = NODES.find((node) => node.id === "s09");
 const DOCK = NODE.change.arrive;
-// The window before this one turns to vapour from the frame before its slab begins to drop (devices/panel.js ·
-// LEAVE, f833): the device is on the film from there (A35).
+// The window before this one turns to vapour from the frame after the card's dim begins (devices/panel.js ·
+// LEAVE, f830; the vapour is on from f831): the device is on the film from there (stage4/A35).
 const SEND = 833 - DOCK - 2;
 const BORN = -23; // from here the tunnel wipes in from its far end over the camera's swing up into it
 const WIPE_FOR = 12;
@@ -313,7 +313,7 @@ export function makeRacks(THREE, materials) {
   wall.rotation.x = Math.PI / 2;
   wall.position.z = px(FAR - 100 + (SPAN + 2200) / 2);
   // The dark draws before the head's wake (order 0, systems/wake.js) and the curve's tube: painted
-  // after them, it would cover the trail, which this slot keeps (A37).
+  // after them, it would cover the trail, which this slot keeps (stage4/A37).
   wall.renderOrder = -1;
   world.add(wall);
   const end = new THREE.Mesh(
@@ -324,7 +324,7 @@ export function makeRacks(THREE, materials) {
   end.renderOrder = -2;
   world.add(end);
 
-  // The dust (A27, A37): the comet — what the window gave off, gathered to the head's lower right and kept
+  // The dust (stage4/A27, A37): the comet — what the window gave off, gathered to the head's lower right and kept
   // there through the flight: fine specks, dense at the heart and loose to its edge, turning slowly on
   // itself, and soft discs adrift about it; at the tear it flies past the lens. And the motes that fill
   // the tunnel and ride the conveyor: a far one a point, a near one a soft disc, a fast one a streak.
@@ -367,8 +367,6 @@ export function makeRacks(THREE, materials) {
       tw: 1.5 + 2.5 * chance(),
     };
   });
-  // A44: the tunnel's own air, in front of the wall — faint discs riding the conveyor between the lens
-  // and the near staves, never resolving into anything.
   const air = Array.from({ length: AIR.count }, () => {
     const r = RADIUS * 0.55 * Math.sqrt(chance());
     const a = chance() * Math.PI * 2;
@@ -382,7 +380,7 @@ export function makeRacks(THREE, materials) {
       tw: 1.5 + 2.5 * chance(),
     };
   });
-  // The core (A27, A67): the tunnel's heart hangs at its dark far end — a kernel of fine dust, dense at the
+  // The core (stage4/A27, A67): the tunnel's heart hangs at its dark far end — a kernel of fine dust, dense at the
   // centre and loose to its edge, turning slowly on itself, never resolving. It stands still while the
   // courses are carried out of the dark past it, so the end the staves run out of carries a depth.
   const HEART = {
@@ -406,11 +404,11 @@ export function makeRacks(THREE, materials) {
       spin: 0.04 + 0.12 * chance(),
     };
   });
-  // The window's particles (A35, C68): what its face gives off as it goes — a few clean dots and no cloud —
+  // The window's particles (stage4/A35, C68): what its face gives off as it goes — a few clean dots and no cloud —
   // faster than the head and into the tunnel ahead of it. Each lifts off the face where the window stood,
   // climbs its own up, bends once for the axis and gathers with the rest toward the tunnel's throat, and
   // is gone as it reaches it: nothing of it stays inside to stand against the tunnel's own dust. A dot's
-  // tail is capped short — a hint of its run, never a line (C67, A40).
+  // tail is capped short — a hint of its run, never a line (stage4/C67, A40).
   const VAPOUR = {
     count: 260,
     for: 6, // frames births are spread over, while the slab has hardly begun to drop
@@ -440,12 +438,10 @@ export function makeRacks(THREE, materials) {
       ink: u < 0.86 ? PAPER : MOTE,
     };
   });
-  // The head's sparks (C68): a burst on the pulse — born over the dash's last frame so it stands on the
-  // pulse frame itself, a star of streaks about the dot, brightest a frame or two in, decelerating hard
-  // and cooling white → amber → ember, gone by about k16 — then a stream through the hold, thrown along
-  // the trail up the picture's upper left, each a short streak of its own run, white near the head and
-  // cooling as it goes, carried a little toward the lens with the tunnel's air. Part of the burst flies
-  // as jets: long, fast spikes that clear the arrival ring while that ring is still tight about the dot.
+  // The head's sparks (stage4/C68): a burst on the pulse — born over the dash's last frame so it
+  // stands on the pulse frame itself, cooling white → amber → ember, gone by about k16 — a stream
+  // through the hold thrown along the trail up the picture's upper left, and jets: long, fast spikes
+  // that clear the arrival ring while it is still tight about the dot.
   const SPARK = {
     burst: 140,
     jets: 0.3, // of the burst
@@ -490,10 +486,8 @@ export function makeRacks(THREE, materials) {
       [0.35, 0.5],
     ],
   };
-  // A second burst on the way down the tunnel (stage4/A68): the dot flares again where the glide has
-  // carried it, so the flight is one pulse, a long carry, and a second flare - not one pulse and then
-  // nothing. Its throws run further than the arrival's and cool in the same three tones, and it is
-  // spent well before the tear.
+  // A second burst on the way down the tunnel (stage4/A68): a longer run than the arrival's at a
+  // shorter reach, the same three tones, spent well before the tear.
   const AGAIN = {
     count: 84,
     at: 46,
@@ -603,7 +597,7 @@ export function makeRacks(THREE, materials) {
     frame.value.copy(object.matrixWorld).invert();
     eyeZ.value = eyeAt.z;
     // The tunnel wipes in from its far end over the camera's swing into it, its dark arriving with the
-    // courses so nothing floats over the sky (A36), and all of it goes at the tear.
+    // courses so nothing floats over the sky (stage4/A36), and all of it goes at the tear.
     // The far half of the tunnel is in by a third of the wipe: the throat is there to receive the vapour.
     wipe.value = CORNER * within((k - BORN) / WIPE_FOR) ** 0.5;
     fade.value = within((k - BORN) / WIPE_FOR) * (1 - within((k - TEAR) / 4));
@@ -725,8 +719,7 @@ export function makeRacks(THREE, materials) {
         MOTE,
       );
     });
-    // The core at the far end: it does not ride the conveyor — it holds where it stands and turns on
-    // itself, its light uneven so it never settles into a shape (A27).
+    // The core at the far end (stage4/A27): it does not ride the conveyor.
     heart.forEach((p, i) => {
       const index =
         comet.length + discs.length + motes.length + air.length + vapour.length + sparks.length + i;
@@ -793,11 +786,10 @@ export function makeRacks(THREE, materials) {
         p.ink,
       );
     });
-    // The sparks: where a throw with its drag has carried each — its line bending while it spends itself —
-    // and the tunnel's air with it. The streak runs back over `run` frames of the spark's own path, capped
-    // at `cap` px, so it holds whole under the shutter's samples; the light peaks a frame or two after
-    // birth, and cools white → amber → ember as the spark ages. The HUD's year and title band keeps only
-    // a third of a spark's light, so it stays legible.
+    // The sparks: where a throw with its drag has carried each — its line bending while it spends
+    // itself — and the tunnel's air with it. The streak runs back over the spark's own path, capped,
+    // so it holds whole under the shutter's samples. The HUD's year and title band keeps only a
+    // third of a spark's light, so it stays legible.
     const filmPx = (seat) => {
       const d = Math.max(eyeAt.z - seat[2], 1);
       return [

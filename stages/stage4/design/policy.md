@@ -22,6 +22,15 @@ rule `stage3/C33`. The eight probes ran on a copy of the film's rig, five header
 their slots, and the bench and the code stood on the main tree; all three were taken at `T7`, in one
 worktree and one land ([`../runtime/log.md`](../runtime/log.md) · L34). It compresses T7.
 
+**P3 · The code, read a second time** (S4c) — opened 2026-12-05 by the person's word — “现有代码质
+量和注释累计的有些多了，你看怎么优化”, then “派专家优化，然后显示提交”. **State: open** until
+`T8.2` lands. The five devices' comments — `column.js`, `panel.js`, `racks.js`, `chain.js`,
+`transformer.js` — read again against `stage1/K20` and `stage1/K21` and paid comments-only, no code
+line moved; the dead names and their owners follow (`T8.2`). Out: any change to what a frame shows;
+a module or export a reader still has; a file another session had uncommitted when the pass was
+cut; a slot's
+delivery; the gate. It compresses T8.
+
 ## The line
 
 The `Plan` column is the admission, by the plan's own numbers — named, never restated; a period
@@ -43,6 +52,7 @@ the `R` that argues the status, its *Answers* naming the row;
 | The exits — the eight probes' copies, the five headers, the bench | **P2** | T7 | The eight probes as their own projects — `index.html`, `probe.json`, no `film/` subtree, no byte-identical module (`stage1/C84`) — and the five headers cut to citations of `A6`–`A34` (`stage1/C89`); the bench on `work/stage4/` and the code in `stages/stage4/films/wt1` (`stage3/C33`) | A probe left on a copy of the film; a header retelling a setting a page carries; a stage folder carrying bench | [`scaffold.md`](scaffold.md) · E1–E7; [`../runtime/log.md`](../runtime/log.md) · L33, L34; [`../../stage1/design/choices.md`](../../stage1/design/choices.md) · C84, C86, C89; [`../../stage3/design/choices.md`](../../stage3/design/choices.md) · C33 | R71 |
 | The act's gate | **P1** | — | The act from its entry to its exit, played at speed against the temp track, and the person's read of it | The gate read as passed while a slot's delivery or an `E` row is open | [`plan.md`](plan.md) · *Done means*; [`scaffold.md`](scaffold.md) | R38 |
 | The film's files, and the batch that mounts them | **P1** | — | — | Not this stage's: the mount takes the film's own files for its length and hands them back with rows of its own (`C30`); the beam, the effects, the sound events, the copy and dates wait for it | [`choices.md`](choices.md) · C19, C20, C30 | R50 |
+| The code, read a second time | **P3** | T8 | The five devices' comments read against `stage1/K20`–`K21` and paid comments-only, no frame moved; then the dead names and their owners (`T8.2`) | Any change to what a frame shows; a module or export a reader still has; a file another session had uncommitted when the pass was cut; a slot's delivery; the gate | [`choices.md`](choices.md) · C90; [`scaffold.md`](scaffold.md) · E8; [`../runtime/log.md`](../runtime/log.md) · L72 | R106 |
 
 ## Standing
 
@@ -51,6 +61,11 @@ Judged today: nine rows — seven on the plan's tasks, one the gate, one out —
 `T5` `L5`; `T6` `L7`, `L10`), and `T7` done at `L34`. The five windows' own reads close at `L69`
 (slot 10's coin printed, its note set) and the person's word of 2026-12-03 reads them done (`L70`,
 `C89`). One thing is still not closed: the gate is not recorded. `P2` is sealed and the exits are retired in it; a new scope is a period row, not a task.
+
+Judged today, 2026-12-05, `P3`: ten rows — eight on the plan's tasks, one the gate, one out — and
+eight tasks, `T8` the new one: `T8.1` done at `L72` (`C90`), `T8.2` in work, the period open on it.
+The five devices' comments are paid comments-only against `stage1/K20`–`K21`, `E8` retired; nothing
+but comments moved, and the gate is still the one row not recorded.
 
 ## Focus
 
@@ -62,3 +77,6 @@ Judged today: nine rows — seven on the plan's tasks, one the gate, one out —
   period is `P2` (`C52`, `L34`); the sheet and its standard stay stage 1's (`C48`).
 - The record system is not on this line: it changes by a `system` row in whatever stage is open, and
   the periods, the line and its reasons are stage 1's (`stage1/C81`–`C83`), applied here.
+- `P3` reads the five devices' comments a second time (`T8`): paid comments-only against
+  `stage1/K20`–`K21` (`C90`, `E8`, `L72`), the period open on `T8.2` — the dead names and their
+  owners.

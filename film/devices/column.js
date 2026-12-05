@@ -1,4 +1,4 @@
-// Stage 4 · slot 7 · GPT-3: the spiral column (stage4/T3.1–T3.3). Clauses: stage4/A13–A18. Authored in
+// Stage 4 · slot 7 · GPT-3: the spiral column. Clauses: stage4/A13–A18. Authored in
 // the device's frame (`systems/camera.js` · deviceFrame), the origin at the head's park; a length is in
 // film px at the park's depth. Every state is a function of the instant.
 import { NODES } from "/film/timing.js";
@@ -43,9 +43,9 @@ const GAP = [640, 64]; // px the mouth trails the head as the chase opens, and a
 const CHASE = 12; // frames the chase takes to close them
 const FLOW = [0.022, 0.09, 0.03]; // turns a frame the threads flow up the axis: seated, chasing, docked
 const COMETS = 480; // lights that run up the threads, staggered across the eighteen — stage4/A49
-const COMET_PX = [90, 160]; // px a frame a light rises along its thread, standing — stage4/A49
-const COMET_W = [3, 5]; // px a light is across — stage4/A49
-const PAPER_SHARE = 0.3; // of the lights that read paper; the rest the ember core — stage4/A49
+const COMET_PX = [90, 160]; // px a frame a light rises along its thread, standing
+const COMET_W = [3, 5]; // px a light is across
+const PAPER_SHARE = 0.3; // of the lights that read paper; the rest the ember core
 const LIGHT_PHASE = 1.35; // the lights' thread phase offset, grown 35 % so the texture's 0.022 revolution a frame reads as flow — stage4/A50
 const PASSES = 60; // streaks that sweep past the lens through the chase's end
 const PASS = [LIFT + 6, 16, 3]; // window frames: the first of them, the span of their starts, one's length
@@ -53,13 +53,13 @@ const STORMS = 48; // and as the column is blown, tearing past the lens with the
 const STORM = [LAUNCH, 8, 4]; // window frames: the first of them, the span of their starts, one's length
 const FLARES = 48;
 const COLLAR = 180; // short streaks the mouth's collar adds to the weave — stage4/A51
-const COLLAR_PITCH = 10; // px apart along the collar's threads, against the field's STEP of 14 — stage4/A51
-const COLLAR_DEPTH = 420; // px of weave toward the mouth the collar wraps — stage4/A51
+const COLLAR_PITCH = 10; // px apart along the collar's threads, against the field's STEP of 14
+const COLLAR_DEPTH = 420; // px of weave toward the mouth the collar wraps
 const QUICK = 24; // px a frame: past it a dot is drawn as its run, as a bead on its thread under it
 const OUT = [30, 110]; // px a frame a blown dot leaves the axis
 const DOWN = [30, 110]; // px a frame it is carried down the axis
 const TRAIL = { foot: -2600, top: 1900, light: 0.9 };
-const SURGE = 96; // sparks that ride the bands' leading edges — stage4/A59
+const SURGE = 96; // sparks that ride the bands' leading edges — stage4/A60
 const BANDS = 2; // currents in flight at once, half a climb apart, so the red never leaves the weave
 const RIBS = STRANDS * 3 * BANDS; // ribbons: three runs of a strand, per band
 const HOT = STRANDS * BANDS; // pale filaments at the crest of each band, so the current runs white-hot
@@ -67,7 +67,7 @@ const ARCS = 34; // strokes that jump thread to thread inside the bands
 const SURGE_W = [20, 22, 78]; // window frames: the first climb's, one climb's length, its last
 const SURGE_H = 620; // px of the axis a band is deep
 const GLOW = 24; // soft discs that carry the bands' bloom across their fronts
-const WORD = "Scaling Law"; // the storm's one piece of lettering — stage4/A60
+const WORD = "Scaling Law"; // the storm's one piece of lettering — stage4/A61
 const WORD_SIZE = 50; // px, in the film's own face
 const WORD_W = [40, 8, 74]; // window frames: its first, its reveal, its last
 const WORD_S = 840; // px down the axis from the mouth the plane hangs
@@ -139,9 +139,8 @@ export function makeColumn(THREE) {
 
   // `k` is a window frame; `travel` the head's own travel in the hold, px of the film, as the rig gives
   // it; `eye(out)` the camera's place in this frame, in px, for the passes that come close to the lens.
-  // The storm’s one piece of lettering (A60): the law the column is, set in the ember’s red on a plane
-  // that faces the plate. The ink is baked in the film’s own face at twice its size, as every word of the
-  // act is, so the type holds the device’s frame and trembles with it.
+  // The ink is baked in the film’s own face at twice its size, so the type holds the device’s frame
+  // and trembles with it (stage4/A61).
   const bake = (text, size, tint) => {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -205,8 +204,8 @@ export function makeColumn(THREE) {
     if (!shown) return;
     const live = Math.min(k, LAUNCH);
     const top = topAt(live);
-    // The words land on a pulse of the whole weave (A60): the column brightens for the frames it takes
-    // the name to come up, then settles back under its own light.
+    // The words land on a pulse of the whole weave (stage4/A61): the column brightens for the frames
+    // it takes the name to come up, then settles back under its own light.
     const wordPulse = within((k - WORD_W[0]) / 3) * (1 - within((k - WORD_W[0] - 3) / 5));
     const light = 0.85 + 0.45 * gatherAt(k) + 0.2 * wordPulse;
     const fade = (1 - blown) ** 2;
@@ -332,7 +331,7 @@ export function makeColumn(THREE) {
       );
     }
 
-    // The storm's charge (A59): two currents, half a climb apart, so the red is never off the weave —
+    // The storm's charge (stage4/A60): two currents, half a climb apart, so the red is never off the weave —
     // while the column stands there is always a band coming up the threads, and each band's own height
     // runs the foot to the mouth. The runs are drawn on the strands the column already is; between them
     // a few strokes jump thread to thread, and a soft bloom sits over the bands' front faces.
@@ -360,8 +359,8 @@ export function makeColumn(THREE) {
           within(pass * 6) *
           within((1 - pass) * 6);
         for (let b = 0; b < STRANDS; b++) {
-          // Each thread sits a little off the same shell and each run keeps its own strength and reach:
-          // the band is a ragged tongue of discharge, bright in patches, never a painted stripe.
+          // Each thread sits a little off the same shell and each run keeps its own strength and reach,
+          // so the band frays and brightens in patches.
           const shell = 1.04 + 0.08 * Math.sin(b * 1.7 + d * 2.1);
           for (let j = 0; j < 3; j++) {
             const q = slat[d * STRANDS * 3 + b * 3 + j];
@@ -525,8 +524,7 @@ export function makeColumn(THREE) {
     }
 
     // The trail's own line, drawn through the column from the top of the picture to its foot.
-    // The law’s name, held on the storm’s own body: it comes up as the storm settles, and is gone
-    // before the head is fired (A60).
+    // The law’s name comes up as the storm settles and is gone before the head is fired (stage4/A61).
     const show = within((k - WORD_W[0]) / WORD_W[1]) * (1 - within((k - WORD_W[2]) / 6));
     const rise = 30 * (1 - within((k - WORD_W[0]) / WORD_W[1]));
     wordPlane.visible = show > 0.002;

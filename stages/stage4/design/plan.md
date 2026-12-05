@@ -10,7 +10,9 @@
 > (`stage0/C28`). The exits those copies leave were the stage's last task, `T7`, after the slots and before the
 gate, and are taken ([`../runtime/log.md`](../runtime/log.md) · L34; [`choices.md`](choices.md) · C52). The copy, the beam, the effects, the sound events, the seams between windows
 > and the mounts into `film/` are not in this pass; each thing left undone is a row of
-> [`choices.md`](choices.md) naming the stage that pays it.
+> [`choices.md`](choices.md) naming the stage that pays it. On the person's word of 2026-12-05 a
+> third period opened, `P3` ([`policy.md`](policy.md) · P3; [`choices.md`](choices.md) · C90):
+> `T8`, the code read a second time — `T8.1` done at `L72`, `T8.2` in work.
 
 > **The one question.** Does each node stand?
 
@@ -334,6 +336,25 @@ in the middle band, folds once without a knot or a late expansion, holds as a bu
 **Status.** Done ([`../runtime/log.md`](../runtime/log.md) · L34): `T7.1` and `T7.2` landed with `T7.3`, in one worktree
 (the stage's worktree `wt1`) and one land — the eight probes are their own projects, the five headers
 citations, and the bench is on `work/stage4/`. The six exits are `retired` in [`scaffold.md`](scaffold.md).
+
+### T8 · The code read a second time
+
+- **T8.1** The five devices — `film/devices/column.js`, `panel.js`, `racks.js`, `chain.js`,
+  `transformer.js` — read again against `stage1/K20` and `stage1/K21`, from the standing reading's
+  findings: the clause retellings cut to their `stage4/A<n>` addresses (several cited the wrong
+  clause and were re-aimed by reading it), the task ids in the headers out, and the stale counts
+  corrected to the code's own numbers — the four bands that are five, the eight-px cast, the ring
+  start at f785, the bars over the button, the second near shell that never existed; the review's
+  false measures corrected among them. 658 → 624
+  comment lines, comments only, no code line moved (`C90`; `E8`; `L72`).
+- **T8.2** The dead and the owners: the unused names and the helpers with several definitions the
+  reading found, each paid or entered as a debt with the stage that pays it. In work; its row
+  follows.
+- Out of scope: any change to what a frame shows; a module or export a reader still has; a slot's
+  delivery or the gate; the slots' own reads (`T2`–`T6`).
+- *Comes to:* `E8` retired and `L72`; then `T8.2`'s.
+
+**Status.** `T8.1` done — `L72` (`C90`, `R106`); `T8.2` in work.
 
 ## The act's nodes
 

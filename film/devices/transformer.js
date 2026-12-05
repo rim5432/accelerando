@@ -1,5 +1,5 @@
-// Stage 4 · slot 6 · Transformer: the sentence's places, and the attention drawn over them
-// (stage4/T2.1). Clauses: stage4/A6–A12. Authored flat, in the frame `world.html` · stand sets,
+// Stage 4 · slot 6 · Transformer: the sentence's places, and the attention drawn over them.
+// Clauses: stage4/A6–A12. Authored flat, in the frame `world.html` · stand sets,
 // the origin at the query word's node; a length is in film px at the station's depth.
 // Every state is a function of the instant.
 import { FILM } from "/film/timing.js";
@@ -44,7 +44,7 @@ const RING_FOR = 8;
 const FAR = 3; // steps from the query a word must be for its link to read as long-range
 const SHOW = [-17, 112]; // `since` between which the device is in the world: its window, the fling that follows, and no other
 
-// The return (C46). A node leaves its star RETURN frames before it lands and lands between the frame
+// The return (stage4/C46). A node leaves its star RETURN frames before it lands and lands between the frame
 // before the pulse and SEAT[1], the first word first; a row's dot hangs about its seat and lands
 // between the half-frame before the pulse and ROW_LAND[1]. They land once the camera is still: the
 // crossing's last pan smears whatever is seated under it. A node runs PAST px beyond its seat and is
@@ -63,16 +63,16 @@ const FEED_FOR = 70;
 const FEED_TRAVEL = [6, 11];
 const FLARES = 64; // the swallowings drawn at once, beside the values' own places
 const FLARE_FOR = 2;
-// A47: when a word asks it takes STARS_A_WORD of the air's own stars to its strongest link; each
+// stage4/A47: when a word asks it takes STARS_A_WORD of the air's own stars to its strongest link; each
 // crosses to that arc's crown over CROSS frames as a CROSS_HEAD px paper comet with a CROSS_TAIL px
 // streak, and sits there while the arc stands — the compute travels, it does not vanish.
-const STARS_A_WORD = 24; // stars one querying word takes from the air (A47)
-const CROSS = 14; // frames the crossing to the crown takes (A47)
-const CROSS_HEAD = 3; // px: the comet's lit head (A47)
-const CROSS_TAIL = 18; // px: the streak the comet leaves behind (A47)
+const STARS_A_WORD = 24; // stars one querying word takes from the air
+const CROSS = 14; // frames the crossing to the crown takes
+const CROSS_HEAD = 3; // px: the comet's lit head
+const CROSS_TAIL = 18; // px: the streak the comet leaves behind
 const CROWN = 0.5; // the crown on the arc's quadratic, its halfway point
 
-// A56: the query lands, and the air in front of the lens is taken in — a vortex of motes, each begun
+// stage4/A56: the query lands, and the near air in front of the lens is taken in — a vortex of motes, each begun
 // off-screen at a radius and a depth of its own, each bending the same way round the ember, each
 // accelerating as it reaches it. Depth is this set's business: k is the plane's distance against the
 // mote's, so two is half the way to the lens and eleven is a hair off it; the px it takes and the way
@@ -83,8 +83,6 @@ const CROWN = 0.5; // the crown on the arc's quadratic, its halfway point
 const DEST = [612, 1085]; // the ember's place at 1080x1920, where the near air is taken in
 const NEAR_AIM = [-80, 134]; // the camera's axis, in the device's px, at the station's stand
 // A shell: how many motes, how far out they begin, how wide that band is, and when the ring closes.
-// Two of them, the first the frame's own rim and the second half of it, so the ember is seen to be
-// taking the room around it twice over.
 const NEAR_SHELLS = [
   { n: 10, r: 520, spread: 120, at: 2, for: 16, k: [1.4, 2.1], size: 0.95, alpha: 0.46 },
 ];
@@ -106,7 +104,7 @@ const NEAR_SWIRL = NEAR_SHELLS.flatMap((shell, s) =>
     };
   }),
 );
-// The lens's own dust (A56): specks so far in front of the plane that nothing is left of them but
+// The lens's own dust (stage4/A56): specks so far in front of the plane that nothing is left of them but
 // their blur. Each is one soft disc of a tenth of ink or less, drifting a few px across the frame
 // through the segment, and none of them carries an event: what they say is that the shot was taken
 // through glass, not drawn on a page.
@@ -172,9 +170,9 @@ const alphaOf = (w) => clamp((w - SHOWN) / 0.45);
 const weaveOf = (w) => 0.24 + 0.76 * clamp(w / 1.1) ** 0.7;
 // The ember is held at five px whatever its weight: the node's one accent is the long-range link itself.
 // An arc's half-width at the 1080 frame runs HALF by its weight, floor to crown, the weight read as
-// thickness (A48, A7); the heaviest crown carries a BLOOM px wash of the arc's own ink, no second colour.
-const HALF = [1, 6]; // px half-width at 1080, floor to crown by weight (A48, A7)
-const BLOOM = [1, 2]; // px: extra ink at the heaviest crown, same ink (A48)
+// thickness (stage4/A48, A7); the heaviest crown carries a BLOOM px wash of the arc's own ink, no second colour.
+const HALF = [1, 6]; // px half-width at 1080, floor to crown by weight
+const BLOOM = [1, 2]; // px: extra ink at the heaviest crown, same ink
 const widthOf = (a) => (a === HERO ? 5 : mix(HALF[0], HALF[1], (Math.min(a.w, 2) / 2) ** 0.7));
 const ribOf = (w) => mix(HALF[0], HALF[1], clamp(w / 2) ** 0.7);
 const paperOf = (w) => 0.5 * clamp((w - 0.4) / 1.2);
@@ -350,8 +348,7 @@ const crownAt = (m, u) =>
   );
 
 // The intake: once the query has landed on `it`, the five words it attends most each give a stream
-// of small motes, and each stream runs that word's own arc home to the ember. Only the words it truly
-// reads feed it, so the motion says what the answer is made of; the air is never a battery.
+// of small motes, and each stream runs that word's own arc home to the ember.
 const SUCK_WORDS = arcs
   .filter((a) => a.q === query)
   .sort((a, b) => b.w - a.w)
@@ -507,7 +504,7 @@ export function makeTransformer(THREE) {
     assembly.add(mesh);
     return mesh;
   };
-  // The wash under each arc: 2.2x its half width at 0.18, a wide draw rather than a post bloom (A56).
+  // The wash under each arc: 2.2x its half width at 0.18, a wide draw rather than a post bloom (stage4/A58).
   arcPass(2.2, 0.18, THREE.AdditiveBlending, 1);
   arcPass(1, 1, THREE.NormalBlending, 2);
 
@@ -587,10 +584,8 @@ export function makeTransformer(THREE) {
     mesh.userData.inkW = ink.w;
     return mesh;
   });
-  // The shot adds one piece of lettering and only one: the ember reads a word, so twelve frames of small
-  // type at the crown of that arc name the read — `it means animal`, in the ember's own red, the way the
-  // act's earlier notes speak. It states the link the arc is, enters no subtitle band and makes no claim
-  // beyond the resolution the sentence shows (A56, A58).
+  // The shot's one piece of added lettering: `it means animal`, twelve frames of small type at the
+  // crown of the ember arc, in the ember's own red (stage4/A58).
   const KEY = words.findIndex((w) => w === "animal");
   const keyArc = arcs.find((a) => a.q === query && a.k === KEY);
   const noteInk = KEY >= 0 && keyArc ? bake("it means animal", 32) : null;
@@ -666,9 +661,8 @@ export function makeTransformer(THREE) {
     suck.clear();
     glow.clear();
     const sky = ramp(s, [SHOW[0], SHOW[0] + 1]) * (1 - ramp(s, [SHOW[1] - 6, SHOW[1]]));
-    // A read is a pulse, not a breath: the frame a question is asked every arc gains 15% of its light
-    // and gives it back in three frames, and the ember's halo swells for six. The instrument marks
-    // that it looked; it never looks animate.
+    // A read is a pulse, not a breath: the frame a question is asked every arc gains 15% of its
+    // light and gives it back in three frames, and the ember's halo swells for six (stage4/A57).
     const tick3 = (at) => Math.max(0, 1 - (s - at) / 3);
     const tick6 = (at) => Math.max(0, 1 - (s - at) / 6) ** 1.4;
     const hung = (j, m) =>
@@ -701,8 +695,6 @@ export function makeTransformer(THREE) {
       if (p < 0) hung(v, m);
       // A dot of the row goes home as a point of light: two hundred streaks at once would be a band.
       else if (p < 1) point(v, mixAt(m.from, m.seat, within(p)), 0.85);
-      // The row reads as a dotted line, as the reference's does: a dot every seventeen px of the oval,
-      // taking each pass's light.
       else
         stars.put(v, m.seat, 3, 0.8 * (1 + Math.min(1.5, glowAt(j / (DOTS - 1)))), PAPER, SQUARE);
     });
@@ -750,7 +742,7 @@ export function makeTransformer(THREE) {
         }
       }
     });
-    // The near air (A56): the film's only things in front of the arcs, each on a curve of its own and
+    // The near air (stage4/A56): the film's only things in front of the arcs, each on a curve of its own and
     // at a depth of its own. Their place is solved back from the curve, so the px they take and the
     // way they part from the camera's axis are one law.
     const nearAt = (m, v) => {
@@ -808,8 +800,8 @@ export function makeTransformer(THREE) {
       const ramped = Math.min(1, (s + 16) / 10);
       near.put(NEAR_MOTES.length * 2 + i, p, b.r / b.k, b.a * ramped * sky, PAPER, DISC, 1 / b.k);
     });
-    // The intake: a mote rides its word's arc, slow at first and fast as it closes, and its last third
-    // is what reads as drawn in rather than as passing by. It dies at the ember, not under it.
+    // The intake: a mote rides its word's arc, slow then fast (the same easing), and dies at the
+    // ember, not under it.
     SUCK.forEach((m, i) => {
       const u = (s - m.leave) / m.for;
       if (u <= 0 || u >= 1) return;
@@ -934,8 +926,7 @@ export function makeTransformer(THREE) {
       const edge = Math.min(1, u / 0.12, (1 - u) / 0.12);
       lit.put(i, quad(PATHS[a.index], 1 - u), 10 + 14 * clamp(a.w / 1.2), edge, inkOf(a));
     });
-    // The heaviest crown carries the bloom: BLOOM px of the arc's own ink, where that pair's answer
-    // stands — a wash on the crown, no second colour (A48).
+    // The heaviest crown's bloom, where that pair's answer stands (stage4/A48).
     const heavyAnswer =
       HEAVY.q === query ? ramp(s, ANSWER) : ramp(s, [asks[HEAVY.q] + 4, asks[HEAVY.q] + RESOLVE]);
     if (heavyAnswer > 0)

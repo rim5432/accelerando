@@ -1,4 +1,4 @@
-// Stage 4 · slot 10 · AlphaFold, 2024.10: the chain that folds by itself (stage4/T6.1). Clauses:
+// Stage 4 · slot 10 · AlphaFold, 2024.10: the chain that folds by itself. Clauses:
 // stage4/A31–A34. Authored in the station's frame (`systems/camera.js`), the origin at the bundle's
 // centre; a length is in film px at the station's depth. Every state is a function of the frame's
 // time alone.
@@ -9,29 +9,23 @@ import { S10_TRACE } from "/film/devices/chain-trace.js";
 
 const N = 1200; // rings along the chain — the traced centreline carries 1,130 points, so every loop of the fold is read as a curved tube, not chords
 const SIDES = 32; // vertices to a ring of the tube: the lit edge turns as a circle, not a prism
-const RADIUS = 14; // px at 1080P: the tube's radius; the reference's strands measure 16 px across at 480, i.e. 34 px here
-const FOLD_LUMINANCE = [0.2, 0.3]; // A54: high-curvature segments gain 20–30% luminance on the tube's own light.
-const FOLD_RIM_PX = 1.5; // A54: the curved fold carries a 1.5 px rim on the same material.
-const EMBER_FOR = 6; // A54: the compression holds its ember edge for six frames.
-const CAP_PX = [2, 3]; // A55: each free end closes with a 2–3 px paper cap.
+const RADIUS = 14; // px at 1080P: the tube's radius — 28 px across at the station's zoom ×1
+const FOLD_LUMINANCE = [0.2, 0.3]; // high-curvature segments' lift on the tube's own light — stage4/A54
+const FOLD_RIM_PX = 1.5; // the curved fold's rim, px
+const EMBER_FOR = 6; // frames the compression holds its ember edge
+const CAP_PX = [2, 3]; // each free end closes with a 2–3 px paper cap — stage4/A55
 const CAP_WIDTH = (CAP_PX[0] + CAP_PX[1]) / 2;
 
-// The node's own window, frames since the arrival pulse: f0 − arrive … f1 − arrive. The mount
-// skips a device whose outer object is hidden before `play` runs, and a seek jumps straight to the
-// target frame, so the outer object stays visible for the whole composition; the window gate lives
-// on the inner body group instead (the racks/panel pattern).
+// The node's own window, frames since the arrival pulse: f0 − arrive … f1 − arrive.
 const NODE = NODES.find((node) => node.id === "s10");
-// The camera crosses into the slot through the strand itself until it lands; the body stands only
-// once it has, so the entrance is the dash and the strand is already in place when it arrives
-// (stage4/C84).
+// The camera crosses into the slot through the strand itself until it lands, so the body stands
+// only once it has: the entrance is the dash (stage4/A33, C84).
 const WINDOW_IN = 12;
 const WINDOW_OUT = NODE.f1 - NODE.change.arrive;
 
-// Fold anchors in local frames k = f − 976 (the window's own clock). The zigzag stands on k0; the
-// arrival pulse is k16; the fold is quick — the reference goes from the standing S to the bundle
-// inside a second, around k43 — and the bundle then holds to the window's end. The shot's exit is
-// the head's own climb, not a leave of the mass (A70): nothing drops out, so the window's last frame
-// is the tangle still standing.
+// Fold anchors in local frames k = f − 976 (the window's own clock): the zigzag stands on k0, the
+// arrival pulse is k16, the fold is quick — the reference goes from the standing S to the bundle
+// inside a second — and the bundle then holds to the window's end.
 const K_ARRIVE = 16;
 const K_BUNDLE = 62;
 // k = since + K_ARRIVE, so the window's last frame is k = WINDOW_OUT + K_ARRIVE.
@@ -151,8 +145,8 @@ const RAMP = [
 // footprint instead of swapping ends through the centre.
 function buildAnchors() {
   const zig = resample(A_CTRL, N);
-  // The standing S is the reference's own size, not the generator's: at 30.2 s its zigzag measures
-  // 400 x 665 of that 480 x 852 picture — 83 %W by 78 %H — and sits on the frame's centre line.
+  // The standing S is the reference's own size: at 30.2 s its zigzag measures 83 %W by 78 %H of
+  // that 480 x 852 picture, and sits on the frame's centre line.
   // No per-ring scatter: the strand is a tube lying in the picture plane, so a scatter in z is a
   // tilt of every ring and reads as a caterpillar outline. Three corner passes round the spline.
   const aCx = 37;
@@ -520,8 +514,7 @@ export function makeChain(THREE) {
   }
 
   function play(since, ride) {
-    // The window gate lives on the inner body: outside f0..f1 the body does not draw, while the
-    // outer object stays visible so the mount keeps the device mounted through a seek.
+    // The window gate lives on the inner body: outside f0..f1 the body does not draw.
     body.visible = since >= WINDOW_IN && since < WINDOW_OUT;
     if (!body.visible) return;
 
@@ -550,8 +543,8 @@ export function makeChain(THREE) {
     body.rotation.y = turn;
 
     // The bundle does not leave the frame: it holds to the window's end, so the shot's exit is the
-    // head's own climb (A70) and the last image is the tangle still standing. Nothing dissolves and
-    // nothing drops out; the slow turn above is the whole of the bundle's motion from the hold on.
+    // head's own climb (stage4/A70) and the last image is the tangle still standing. Nothing
+    // dissolves and nothing drops out; the slow turn above is the whole of the bundle's motion.
     body.position.set(0, 0, 0);
     // The strand does not ride in with the head (stage4/C84): the window opens on it standing, in place,
     // so the slot begins with a cut and not with a slide. `ride` is taken by the slots that want it.
@@ -560,13 +553,12 @@ export function makeChain(THREE) {
     mat.uniforms.opacity.value = 1;
   }
 
-  // The bundle does not slide: the only thing leaving the frame is the head, and its own slide is
-  // the camera's (systems/camera.js · headSlideAt), not the device's (A70).
+  // The device's own slide is zero: the head's is the camera's (systems/camera.js · headSlideAt).
   function speed() {
     return 0;
   }
 
-  // Park hidden before the first seek, mirroring the other self-gated devices.
+  // Park hidden before the first seek.
   play(-100);
 
   // The park: the bundle's centre, the station's origin.

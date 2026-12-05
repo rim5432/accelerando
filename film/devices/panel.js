@@ -1,4 +1,4 @@
-// Stage 4 · slot 8 · ChatGPT, 2022.11: the film's first flat UI (stage4/T4.1). Clauses:
+// Stage 4 · slot 8 · ChatGPT, 2022.11: the film's first flat UI. Clauses:
 // stage4/A19–A25. Authored in the station's frame (`systems/camera.js`), the origin at the panel's
 // middle; the caret's point is the local `caret`; a length is in film px at the station's depth.
 // Every state is a function of the frames since the head arrived; nothing reads a clock.
@@ -6,28 +6,25 @@ import { PIXEL } from "/film/systems/camera.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 import { EMBER, RING as HOOP, inksOf, makeSprites } from "/film/systems/sprites.js";
 
-// Layout, px of the station frame. The hold projects to 76.5 %W × 56.3 %H at the settled ×1.07
-// push (reference · panel 367×480 px @480P, ×2.25 = 826×1080 @1080P); station size is that screen
-// extent divided by the push, so the plane floats clear of all four edges.
+// Layout, px of the station frame: the hold's screen extent at the settled push, divided by that
+// push, so the plane floats clear of all four edges.
 const PANEL = { w: 797, h: 1045, radius: 20 };
 const BAR = { inset: 52, h: 88, bottom: 82, pad: 92, sendR: 30 };
 const BUBBLE = { top: 224, pad: 28, text: 38 };
 const REPLY = { top: 372, dot: 18, gap: 26, text: 34, line: 54 };
-// The panel's centre sits this many px above the head dock. Calibrated to the reference hold:
-// the REF card centre lands at ≈54 %H (y 232–695 / 852), and the head's own projection onto the
-// station pose is camera-owned (systems/camera.js, read-only), so the absolute centre is resolved
-// here against the dock rather than from the bar's inset. The card's top edge (25 %H) sits under
-// our HUD's subtitle (34 %H) because our HUD is taller than the reference's; clearing it is a
-// head-park and HUD-band question, not a panel offset, and is recorded as an open row.
+// The panel's centre sits this many px above the head dock: the head's own projection onto the
+// station pose is camera-owned (systems/camera.js), so the absolute centre is resolved here
+// against the dock rather than from the bar's inset. The card's top edge riding under the HUD's
+// subtitle is the taller HUD's, not this offset's to fix.
 const PARK_ABOVE = 68;
 
-// The world's question, the page's own string (stage4/aesthetic.md · Slot 8). The reply carries the
+// The world's question, the slot's own string. The reply carries the
 // node's own claim — the s08 subtitle in film/timing.js · NODES s08, reused in its own words; no
 // copy is invented here.
 const QUESTION = "Why is this happening so fast?";
 const REPLY_TEXT = "A chat window puts the model in anyone's hands.";
 // The claim's last words are the picture's one emphasis: typed in ember, under a faint warm wash,
-// so the window's meaning lands red without a second claim (A65).
+// so the window's meaning lands red without a second claim (stage4/A65).
 const REPLY_EMBER = "anyone's hands.";
 const REPLY_EMBER_AT = REPLY_TEXT.indexOf(REPLY_EMBER);
 
@@ -37,19 +34,19 @@ const REPLY_EMBER_AT = REPLY_TEXT.indexOf(REPLY_EMBER);
 const WIN = { start: 720 - 736, end: 848 - 736 };
 const RAMP_FOR = 4; // frames the standing card settles its opacity after the pulse
 const Q_START = 4; // the first question glyph lands
-const Q_EVERY = 1; // frames a question glyph holds before the next: 31 glyphs by f770
-const LIFT_START = Q_START + (QUESTION.length - 1) * Q_EVERY + 2; // the question lifts to its bubble (f772)
-const RING_FOR = 4; // frames the send ring lives after the lift, then it is gone (A52)
-const RING_FROM = 46; // px across the hoop opens at, about the send arrow (A52)
-const RING_TO = 62; // px across the hoop opens to over those four frames (A52)
-const RING_ALPHA = 0.95; // ember alpha while the ring lives; no capability word joins it (A52, A25)
-const R_START = LIFT_START + 14; // the reply starts beside the avatar dot (f776)
+const Q_EVERY = 1; // frames a question glyph holds before the next
+const LIFT_START = Q_START + (QUESTION.length - 1) * Q_EVERY + 2; // the question lifts to its bubble (f771)
+const RING_FOR = 4; // frames the send ring lives after the lift, then it is gone (stage4/A52)
+const RING_FROM = 46; // px across the hoop opens at, about the send arrow
+const RING_TO = 62; // px across the hoop opens to over those four frames
+const RING_ALPHA = 0.95; // ember alpha while the ring lives; no capability word joins it (stage4/A25)
+const R_START = LIFT_START + 14; // the reply starts beside the avatar dot (f785)
 const R_EVERY = 0.55; // under two glyphs a frame: the full line stands from f811 to the leave
-const SETTLE_FOR = 2; // frames a glyph settles from full opacity to its held shade (A53)
-const SETTLE_TO = 0.85; // held glyph opacity after the settle; the edge itself stays unfiltered (A53)
-const LEAVE = 830 - 736; // the card begins to dim at f830; the camera takes it from there (A22)
+const SETTLE_FOR = 2; // frames a glyph settles from full opacity to its held shade (stage4/A53)
+const SETTLE_TO = 0.85; // held glyph opacity after the settle; the edge itself stays unfiltered (stage4/A53)
+const LEAVE = 830 - 736; // the card begins to dim at f830; the camera takes it from there (stage4/A22)
 const LEAVE_FOR = 10; // frames the card dims over before it is gone
-const CARET_FROM = 50; // frames after the pulse the head has landed: it is the caret from here on (A21)
+const CARET_FROM = 50; // frames after the pulse the head has landed: it is the caret from here on (stage4/A21)
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(Math.max(v, lo), hi);
 const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
@@ -60,7 +57,7 @@ const barLeft = -PANEL.w / 2 + BAR.inset;
 const barRight = PANEL.w / 2 - BAR.inset;
 const barY = -PANEL.h / 2 + BAR.bottom + BAR.h / 2;
 const CARET = [barLeft + BAR.pad, barY, 0];
-const SEND = [barRight - BAR.h / 2, barY, 0]; // the send arrow's centre, where the ring opens (A52)
+const SEND = [barRight - BAR.h / 2, barY, 0]; // the send arrow's centre, where the ring opens (stage4/A52)
 
 function roundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -130,9 +127,9 @@ export function makePanel(THREE) {
   mesh.renderOrder = 2;
   body.add(mesh);
 
-  // The panel's body in the void: a hard cast six px off its lower-right — a second flat plane cut to
-  // the same round, no blur, no gradient — so the card stands in front of the dark instead of being a
-  // hole in it (A19, A20).
+  // The panel's body in the void: a hard cast eight px off its lower-right — a second flat plane cut
+  // to the same round, no blur, no gradient — so the card stands in front of the dark instead of
+  // being a hole in it (stage4/A19, A20).
   const cast = document.createElement("canvas");
   cast.width = PANEL.w;
   cast.height = PANEL.h;
@@ -159,7 +156,7 @@ export function makePanel(THREE) {
     ctx.clearRect(0, 0, PANEL.w, PANEL.h);
 
     // A glyph lands at full opacity and settles to the held shade over SETTLE_FOR frames, then holds
-    // flat; no ramp touches its edge after that (A53).
+    // flat; no ramp touches its edge after that (stage4/A53).
     const glyphAlpha = (land) => {
       const age = since - land;
       if (age < 0) return 0;
@@ -168,12 +165,11 @@ export function makePanel(THREE) {
     };
 
     // The voice pass: while the question is being spoken the sheet breathes colour, and it lets go
-    // as the question lifts (A62, A63).
+    // as the question lifts (stage4/A62).
     const voice = clamp((since - Q_START + 2) / 6) * clamp((LIFT_START + 6 - since) / 8);
 
-    // The face: a dark glass, thin enough for the stars to read through it, with one diagonal
-    // specular sheet, a cold inner bevel and a wash of colour that drifts while the voice runs
-    // (A19, A20, A62).
+    // The face: a dark glass the stars read through; the specular sheet, the cold bevel and the
+    // voice's wash follow (stage4/A19, A20, A62).
     roundedRect(ctx, 0, 0, PANEL.w, PANEL.h, PANEL.radius);
     ctx.fillStyle = rgba(PALETTE.panel, 0.72);
     ctx.fill();
@@ -199,8 +195,8 @@ export function makePanel(THREE) {
       ctx.fillStyle = g;
       ctx.fillRect(cx - glow, cy - glow, glow * 2, glow * 2);
     }
-    // The sheet's own light: a wide diagonal specular from the top-left corner and a cooler return
-    // at the bottom right — the two readings of one glass face (A19, A20).
+    // The sheet's own light: a diagonal specular from the top-left corner and a cooler return at
+    // the bottom right (stage4/A20).
     const sheen = ctx.createLinearGradient(0, 0, PANEL.w, PANEL.h);
     sheen.addColorStop(0, "rgba(206, 228, 255, 0.11)");
     sheen.addColorStop(0.16, "rgba(206, 228, 255, 0.03)");
@@ -210,8 +206,8 @@ export function makePanel(THREE) {
     sheen.addColorStop(1, "rgba(226, 238, 255, 0.055)");
     ctx.fillStyle = sheen;
     ctx.fillRect(0, 0, PANEL.w, PANEL.h);
-    // The colour the voice puts in the glass: four wide bands crossing the sheet, each on its own
-    // hue and its own speed, at a low alpha so the type keeps its edge (A62).
+    // The colour the voice puts in the glass: five wide bands crossing the sheet, each its own hue
+    // a phase apart, at a low alpha so the type keeps its edge (stage4/A62).
     const hue = (since * 3.4) % 360;
     for (let i = 0; i < 5; i++) {
       const x = ((since * 7 + i * (PANEL.w / 2.4)) % (PANEL.w + 340)) - 170;
@@ -234,14 +230,14 @@ export function makePanel(THREE) {
     ctx.lineWidth = 2;
     ctx.strokeStyle = rgba(PALETTE.wire, 0.14 + 0.05 * voice * (0.5 + 0.5 * Math.sin(since * 0.4)));
     ctx.stroke();
-    // A cold bevel just inside the wire: the glass has an edge, not only a line (A20).
+    // A cold bevel just inside the wire: the glass has an edge, not only a line (stage4/A20).
     roundedRect(ctx, 5, 5, PANEL.w - 10, PANEL.h - 10, PANEL.radius - 5);
     ctx.lineWidth = 1;
     ctx.strokeStyle = "rgba(210, 232, 255, 0.10)";
     ctx.stroke();
 
     // The head's own light on the card: 1.5 px of ember along the top and left edges, in five flat
-    // stops over 200 px, so the plane has a lit side and a dark side and no bloom (A20, A19).
+    // stops over 200 px, so the plane has a lit side and a dark side and no bloom (stage4/A20).
     const litFor = 200;
     const litSteps = [0.14, 0.105, 0.07, 0.042, 0.018];
     ctx.lineWidth = 2;
@@ -271,13 +267,13 @@ export function makePanel(THREE) {
     ctx.stroke();
 
     // The voice button: a socket at the field's left end, standing there before the head comes —
-    // a ring, three ticks and a mic. The seat reads as built for the dot that later takes it (A64).
+    // a ring, three ticks and a mic. The seat reads as built for the dot that later takes it (stage4/A64).
     const micX = barCanvasX + BAR.h / 2;
     const micY = barCanvasY;
     const micR = 29;
     const land = clamp((since - 46) / 3) * clamp((LEAVE + 6 - since) / 6);
     // The resonance: once the red run has landed, the socket and the red letters beat together —
-    // three equal pulses of six frames, ending on a zero before the card goes (A66).
+    // three equal pulses of six frames, ending on a zero before the card goes (stage4/A66).
     const grip = since - (R_START + (REPLY_TEXT.length - 1) * R_EVERY);
     const beat = grip > 0 && grip < 18 ? Math.max(0, Math.sin((grip / 6) * Math.PI * 2)) : 0;
     ctx.beginPath();
@@ -285,7 +281,7 @@ export function makePanel(THREE) {
     ctx.fillStyle = rgba(PALETTE.smoke, 0.16);
     ctx.fill();
     // On the beat the socket's hoop thickens and comes up, so the dot inside it swells with the same
-    // breath the red letters take — one light, two places (A66).
+    // breath the red letters take — one light, two places (stage4/A66).
     ctx.lineWidth = 2 + 1.2 * beat;
     ctx.strokeStyle = rgba(PALETTE.ember, 0.26 + 0.42 * land + 0.3 * beat);
     ctx.stroke();
@@ -324,7 +320,6 @@ export function makePanel(THREE) {
     ctx.lineWidth = 2;
     ctx.strokeStyle = rgba(PALETTE.wire, 0.5);
     ctx.stroke();
-    // The up-arrow in the send circle: two strokes, wire on the smoke field.
     ctx.strokeStyle = rgba(PALETTE.wire, 0.7);
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -337,7 +332,7 @@ export function makePanel(THREE) {
 
     ctx.textBaseline = "middle";
     // Once the card is leaving, its copy is gone: the plane dims into the dark, no re-typed text
-    // is left to smear as the camera pulls away (A22).
+    // is left to smear as the camera pulls away (stage4/A22).
     if (since >= LEAVE) {
       texture.needsUpdate = true;
       return;
@@ -355,7 +350,7 @@ export function makePanel(THREE) {
       }
       const textW = ctx.measureText(text).width;
       // The voice pass: three rings leave the insertion point and run out through the field while
-      // the question is spoken, clipped to the bar so they read as the field's own breath (A62).
+      // the question is spoken, clipped to the bar so they read as the field's own breath (stage4/A62).
       if (voice > 0.02 && qGlyphs > 0) {
         for (let k = 0; k < 3; k++) {
           const age = since - Q_START - k * 4;
@@ -374,7 +369,7 @@ export function makePanel(THREE) {
         ctx.fillText(text[i], cursor, barCanvasY);
         cursor += ctx.measureText(text[i]).width;
       }
-      // The voice's own meter: nine thin bars over the insertion point, breathing with the pass (A62).
+      // The voice's own meter: nine thin bars over the button, breathing with the pass (stage4/A62).
       if (voice > 0.02 && qGlyphs > 0) {
         const baseY = barCanvasY - BAR.h / 2 - 26;
         for (let i = 0; i < 9; i++) {
@@ -426,7 +421,7 @@ export function makePanel(THREE) {
 
       const textX = avatarX + REPLY.dot + REPLY.gap;
       // The emphasis: a low wash under the run of glyphs that make the last words, laid before the
-      // type so the red letters sit on their own light and not on the glass alone (A65).
+      // type so the red letters sit on their own light and not on the glass alone (stage4/A65).
       const rows = lines.map((line) => {
         let x = textX;
         const cells = line.map((gi) => {
@@ -495,7 +490,7 @@ export function makePanel(THREE) {
     // 4-frame opacity settle after the pulse, never an absence. Through the dash it rides the head
     // off its park (`ride` is zero from the pulse on), so the body comes in with the incoming head
     // instead of waiting at the off-frame station. At the leave its copy clears and the plane dims
-    // where it stands over LEAVE_FOR frames, so the camera takes it out (A22).
+    // where it stands over LEAVE_FOR frames, so the camera takes it out (stage4/A22).
     const leave = within(between(since, LEAVE, LEAVE + LEAVE_FOR));
     const born = within(between(since, 0, RAMP_FOR));
 
@@ -509,15 +504,13 @@ export function makePanel(THREE) {
     if (!body.visible) return;
     body.scale.setScalar(1);
     // The card turns two and a half degrees and rises three px across its whole stay: the plane is read
-    // from slightly off its normal and its lit left edge comes forward, never a wobble (A19, A20).
+    // from slightly off its normal and its lit left edge comes forward, never a wobble.
     const turn = within(clamp(since / LEAVE));
     body.rotation.y = ((2.5 * Math.PI) / 180) * turn;
     body.position.set(0, px(3 * turn), 0);
     if (ride) body.position.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()));
     mesh.material.opacity = (0.85 + 0.15 * born) * (1 - leave);
 
-    // The send ring opens with the question's own lift frame, grows RING_FROM → RING_TO over its
-    // three frames, and is put away after them; it carries no capability copy (A52, A25).
     ring.clear();
     const ringAge = since - LIFT_START;
     if (ringAge >= 0 && ringAge < RING_FOR) {
@@ -525,7 +518,7 @@ export function makePanel(THREE) {
       ring.put(
         0,
         SEND,
-        // The row states the hoop across; the sprite's width is half of it (A52).
+        // The row states the hoop across; the sprite's width is half of it (stage4/A52).
         (RING_FROM + (RING_TO - RING_FROM) * u) / 2,
         RING_ALPHA,
         EMBER,
@@ -540,7 +533,7 @@ export function makePanel(THREE) {
     draw(qGlyphs, rGlyphs, lifted, since);
   }
 
-  // Start hidden before the first seek, mirroring the other self-gated devices.
+  // Start hidden before the first seek.
   play(-100);
 
   // The placement anchor is the panel's middle, parked PARK_ABOVE above the station head; the dock
