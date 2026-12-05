@@ -1,4 +1,4 @@
-// The look's materials (frame.md · Light and Materials). A lit solid is shaded in the camera's frame,
+// The look's materials (frame.md · Light; Materials). A lit solid is shaded in the camera's frame,
 // so the key from above-left and the fill, a third of it, from the right hold through every camera
 // move; a face is one tone, and a solid's albedo is a palette token. The head's glow spills onto the
 // surface nearest it, inside about 40 px. A drawn line that is not the beam is `wire`.
@@ -18,8 +18,7 @@ export function makeMaterials(THREE) {
   // A solid's albedo is a palette token, or a colour mixed from tokens where a design page names the mix.
   // A solid may also name how much of the key it *catches*: `gloss` is a tight lobe of the key's own
   // light on it — a turned or polished thing holding a highlight — and `rim` the grazing light on its
-  // edge, which is what a body is read by when its face is one tone. Both are off unless a device asks
-  // for them (stage2/C111: the chessboard's pieces are matter, not diagrams).
+  // edge, which is what a body is read by when its face is one tone. Both are off unless a device asks.
   const solid = (tone, { gloss = 0, rim = 0 } = {}) => {
     const key = `${typeof tone === "string" ? tone : tone.getHexString()}|${gloss}|${rim}`;
     if (!solids.has(key)) {

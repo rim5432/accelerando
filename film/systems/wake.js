@@ -1,22 +1,18 @@
-// The wake: the trail the head leaves through a dash, and the embers off it, in the world rather
-// than on the picture (stage3/T3.3 · C26). The beam layer's trail was drawn at the head's projected
-// place — a ribbon whose width was an index ramp in picture px — so it measured the same whether the
-// stretch stood near the camera or far behind the board: at the slot 5 arrival the line ran across
-// the board's face, over the year, and its sparks sat at one size on top of both, and the shot read
-// flat. A trail is a thing of the world: the set cuts it off where the set stands in front of it,
-// and its thickness answers to its depth.
+// The wake: the trail the head leaves through a dash and the embers off it, drawn in the world,
+// not on the picture (stage3/C27) — the set cuts it off where the set stands in front of it, and
+// its thickness answers to its depth.
 //
 // Both come from the stretch `systems/beam.js` already names (`trailAt`, `sparksAt`):
 //   - the ribbon: a camera-facing band along the head's last TRAIL seconds, a hair at its tail and
 //     full at the head, `beam-pink` at the tail and `core` at the head, its light falling away once
-//     the head has struck (the band is the motion, the line the light's wake — C107);
+//     the head has struck (the band is the motion, the line the light's wake — stage2/C107);
 //   - the embers: the sparks as points of the world, dropped where the head was, each with its own
 //     size, the ones further off smaller and the board in front of them hiding them.
 //
 // Widths are named in picture px at a station's depth and brought to the world where the point
 // stands (a station's px is `PIXEL`; a px at any depth is `depth / reach`). The attenuation is
 // softened by `EYE` — a light's trail reads at a hair's width through a dash, and a thickness that
-// fell off with the full inverse of depth vanished at the whip (stage3/C26).
+// fell off with the full inverse of depth vanished at the whip.
 import { FILM } from "/film/timing.js";
 import { LENS, PIXEL } from "./camera.js";
 import { PALETTE } from "./tokens.js";
@@ -27,7 +23,7 @@ const TAIL_PX = 0; // the same at its tail: the ribbon narrows to a point, it le
 const TAIL_BEND = 1.3; // the taper's shape: the tail thins faster than it runs
 const EYE = 0.45; // of the inverse depth the width answers to: 1 is a world of true thickness, 0 a picture's
 const HEAD_CORE = 0.8; // of the ribbon's length where the head's white has taken the band
-const WAKE_LIGHT = 0.15; // how much of the ribbon's light stands once the head has struck (the line), for the six frames it is given (C52)
+const WAKE_LIGHT = 0.15; // how much of the ribbon's light stands once the head has struck (the line), for the six frames it is given (stage3/C52)
 const WAKE = 6; // frames the trail takes to cool once the head stops (mirrors beam.js · WAKE)
 const RING_HOLD = 6; // frames the head-side rings hold past the tail's cool-out: the stretch cools end to end, not as one dimming pass (stage2/C131 · sys-09)
 const WIDEST = 7; // px, the ribbon's half-width at its widest: a burst's tight stand must not draw a stick
@@ -48,7 +44,7 @@ export function makeWake(THREE, rig, beam, camera) {
   const positions = new Float32Array(RINGS * 2 * 3);
   const colours = new Float32Array(RINGS * 2 * 3);
   const lights = new Float32Array(RINGS * 2);
-  // The streak the head lays is red and the road it leaves is pale (C53): ember at its tail, the head
+  // The streak the head lays is red and the road it leaves is pale (stage3/C53): ember at its tail, the head
   // hot toward core, so the seam between the two is where the red has already gone out.
   const ember = new THREE.Color(PALETTE.ember);
   const shades = [ember.clone(), ember.clone().lerp(new THREE.Color(PALETTE.core), 0.3)];
@@ -155,7 +151,7 @@ export function makeWake(THREE, rig, beam, camera) {
       const holdFor = hold ?? RING_HOLD;
       const standFor = lightOf ?? WAKE_LIGHT;
       const last = points.length - 1;
-      // The band is the motion and the line the wake (C107): while the dash lasts the band burns at
+      // The band is the motion and the line the wake (stage2/C107): while the dash lasts the band burns at
       // its own light, and once the head has struck only the line's faint light stands and cools.
       const light = fade * (standFor + (1 - standFor) * live);
       for (let k = 0; k <= last; k++) {
@@ -183,8 +179,7 @@ export function makeWake(THREE, rig, beam, camera) {
         tint
           .copy(shades[0])
           .lerp(shades[1], Math.min(1, Math.max(0, (u - (1 - HEAD_CORE)) / HEAD_CORE)));
-        // The tail lets go first: the head-side rings hold a short band past it, so the stretch
-        // The ring is the head-side of the wake (C107): its beads stand past the tail and cool with it,
+        // The ring is the head-side of the wake (stage2/C107): its beads stand past the tail and cool with it,
         // a window long the line, and a quarter of it the ring — while the band is the motion, and at
         // the hold the line alone (stage4/C46). The ring's light carries the line's own, so the wake's
         // brightest moment is its shortest, at the strike, and every frame of the cool has its own.
@@ -204,8 +199,7 @@ export function makeWake(THREE, rig, beam, camera) {
       geometry.attributes.colour.needsUpdate = true;
       geometry.attributes.light.needsUpdate = true;
     }
-    // The embers: their places are of the world, their sizes of the world, so a spark behind the board
-    // is hidden and one further off is smaller. Their sideways reach is beam.js's, in station px.
+    // The embers: their sideways reach is beam.js's, in station px, brought to the world at the depth.
     for (let i = 0; i < SPARKS; i++) {
       const spark = dust[i];
       if (!spark) {
@@ -226,7 +220,7 @@ export function makeWake(THREE, rig, beam, camera) {
       slit[v + 1] = at.y + left.y * offset;
       slit[v + 2] = at.z + left.z * offset;
       sizes[i] = pxAt(depth) * spark.size;
-      alphas[i] = 0.3 * spark.left; // a shimmer on the thread, not beads beside it (C53)
+      alphas[i] = 0.3 * spark.left; // a shimmer on the thread, not beads beside it (stage3/C53)
     }
     sparks.attributes.position.needsUpdate = true;
     sparks.attributes.size.needsUpdate = true;

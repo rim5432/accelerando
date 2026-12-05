@@ -1,17 +1,16 @@
-// The shutter (stage2/T9.1; frame.md · Motion look): the instants a frame is drawn at. The stars and
-// the head's glow are segments on their own layers, drawn between the ends of the exposure; the world
-// is drawn at every instant of the exposure and averaged. A tier per move, by how far the world slides
-// in a frame: nothing in a hold, four samples through a dash, a draw-back or a push, eight in a whip.
-// The exposure is the look's (`tokens.js` · `OPEN`). The HUD is never smeared (K6).
+// The shutter (frame.md · Motion look): the instants a frame is drawn at, spaced by the exposure's
+// `OPEN` (tokens.js). The stars and the head's glow are segments on their own layers, drawn between
+// the ends of the exposure; the world is drawn at every instant and averaged. The HUD is never smeared
+// (stage2/K6).
 import { FILM, frameOf, nodeAtFrame } from "/film/timing.js";
 import { paramOf } from "./curve.js";
 import { OPEN } from "./tokens.js";
 
-export { OPEN }; // the probes that draw through the shutter import it from here
+export { OPEN }; // the sealed stage-2 handoff probe imports it from here
 const MOST = 8;
 const TIERS = [8, 120]; // px a frame of the world's slide at the station's depth: under the first, one instant; under the second, four; above, eight
-// The exit's smear is the shutter's top tier over its last frames (K8: two to three frames, then
-// dark, never a fade): the leave/rise beat's last frames take MOST regardless of the slide.
+// The exit's smear is the shutter's top tier over its last frames (stage3/K8): the leave/rise
+// beat's last frames take MOST regardless of the slide.
 const EXIT_TAIL = 3;
 
 // The instants of a frame, the last the frame itself, and how many there are. `travel` is a device's

@@ -61,7 +61,7 @@ const POSITION = [
   [5, 7, "bishop", false],
   [7, 7, "rook", false],
 ];
-// The three plies the hold plays, keyed by the square a piece starts on: one square of travel each, a
+// The three plies the hold plays, keyed by the square a piece starts on: one leg each, a
 // pulse to the move. The bishop goes out to f5 and is taken there; the rook runs the empty e-file and
 // takes the queen on e7.
 const MOVES = {
@@ -73,8 +73,7 @@ const MOVES = {
 // the queen on e7.
 const TAKEN = { "6,5": 1, "4,6": 2 };
 // The rings, one to a move that lands on the board: paper for the machine's, wire for the champion's. The
-// square f5 takes two in a row — the bishop's landing and the pawn that takes it — the second opening a
-// frame after the first has closed.
+// square f5 takes two in a row — the bishop's landing and the pawn that takes it.
 const MARKS = [
   { at: [5, 4], on: 0, white: true },
   { at: [5, 4], on: 1, white: false },
@@ -156,8 +155,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   satin.position.z = px(3.2);
   board.add(satin);
 
-  // The rim takes the key (stage2/A24): its top edge a line of light, so the board reads a
-  // thing with a face and not a diagram laid on the void.
+  // The rim takes the key (stage2/A24).
   const side = across / 2 + RIM;
   board.add(
     new THREE.LineSegments(
@@ -357,9 +355,8 @@ export function makeDeepBlue(THREE, { solid, line }) {
       [torus(3, PALETTE.wire, 1, 6), 1],
     ],
   };
-  // The light a move leaves on its square (stage2/A23): a soft disc, opening with the ring
-  // and staying after it, so the machine's path is read on the board by the win; the champion's moves
-  // leave none of it.
+  // The light a move leaves on its square (stage2/A23): opening with the ring and staying after
+  // it; the champion's moves leave none.
   const sprite = document.createElement("canvas");
   sprite.width = sprite.height = 128;
   const ctx = sprite.getContext("2d");
@@ -520,8 +517,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
       token.position.copy(
         squareOf([from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u]),
       );
-      // The strike's wave (stage2/A34): the piece's rank hops in its turn, the far rank — under the
-      // head's park — first, so the board is struck like a table and not swung like a card.
+      // The strike's wave (stage2/A34).
       const lag = (since - (FILES - 1 - from[1]) * HOP.delay) / HOP.frames;
       const hop = lag > 0 && lag < 1 ? 2 * HOP.px * Math.sin(Math.PI * lag) * (1 - lag) : 0;
       token.position.z = px(LIFT * Math.sin(carried * Math.PI) + hop);
@@ -533,7 +529,6 @@ export function makeDeepBlue(THREE, { solid, line }) {
         token.scale.setScalar(1 - 0.5 * leaving);
       }
       // Its shade stays on the square, thinning as the piece rises, and goes with the piece.
-      // The captured piece's seat keeps a faint contact on its square after the leave: a place held.
       const lifted = Math.min(Math.max(token.position.z / px(LIFT), 0), 1);
       const gone = taken !== undefined && leaving >= 1;
       if (gone) {
@@ -558,7 +553,6 @@ export function makeDeepBlue(THREE, { solid, line }) {
         mesh.scale.setScalar(lit > 0 ? 1 : 0.001);
       });
     }
-    // A taken piece's burst: its dust up and falling, and the ring opening on its square.
     for (const { at, taken, queen, grains, geo, points, ring } of bursts) {
       const age = since - pulse(taken);
       const up = age >= 0 && age < BURST.air;
@@ -617,8 +611,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   }
 
   // Where the hold is sharp (stage2/A27): the square the machine's moves land on most, f5, lifted by
-  // half a carried piece's rise — so a piece in the air over it is as sharp as one standing on it, the
-  // near rank softens first and the far rank never (stage2/A27).
+  // half a carried piece's rise, so a piece in the air over it is as sharp as one standing on it.
   board.updateMatrixWorld(true);
   const sharp = board.localToWorld(squareOf([4.75, 4]).setZ(px(LIFT / 2)));
   return { object, park, sharp, play };

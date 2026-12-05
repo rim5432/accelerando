@@ -1,5 +1,5 @@
 // The Perceptron's device: a dark grid slab with two ring clusters, a magazine of inputs and the rule
-// that learns (stage2/T12.1). Authored in the station's frame (systems/camera.js): x across, y up,
+// that learns. Authored in the station's frame (systems/camera.js): x across, y up,
 // z toward the camera, origin at the head's park — the middle of the slab's lower edge, where the beam
 // docks; lengths are film px at the station's depth.
 //
@@ -26,16 +26,15 @@ const CORRECTIONS = [
   { lit: FIRST + 40, swing: FIRST + 54 },
 ];
 const LINE = [-30, -10, 8].map((d) => (d * Math.PI) / 180); // the line's lean: at the crash, after each swing
-const RIM = 63; // slab-local y where the off-face rule meets the board's top silhouette on screen (C133, measured)
+const RIM = 63; // slab-local y where the off-face rule meets the board's top silhouette on screen (stage2/C133, measured)
 const WIRE = [0.13, 0.24, 0.36]; // the web's even light, as each correction leaves it
 const PATH = 0.34; // the light a trial's own path carries over the web
 const INTAKE = 0.12; // one light step the web's input-side links take while a chip feeds the root
 const DUST_REST = 0.2; // the strike's grains that settle on the face instead of finishing the flight
 const RESIDUE = 0.1; // the settled grains' faint tone on the face, held to the verdict
 // The line learns when the second swing has landed: its angle is the last one, and the square it
-// leans on sorts. The beat after it is the machine's own — the line goes green for a moment and the
-// face answers with a ring (stage2/C79, C80).
-const LEARN = CORRECTIONS[1].swing + SWING; // 76: the second swing's last frame
+// leans on sorts.
+const LEARN = CORRECTIONS[1].swing + SWING; // the second swing's last frame
 const GREEN = 12; // frames the green holds before the white wave takes the frame
 // The magazine: a stack of inputs at the slab's lower corner, one drawn in each trial. A chip is a
 // square of the film's own ink; the tray under it is a solid, so the stack reads as a thing the
@@ -44,9 +43,7 @@ const CHIPS = 8;
 const TRAY = { x: -WIDTH / 2 + 34, y: -HEIGHT / 2 + 26, gap: 22 };
 const FEED = 4; // frames a chip takes from the stack to the wires' root
 const ROOT = [-120, 0, 44]; // where the wires begin, in the slab's units
-// The strike (stage2/C103): a front of light runs out over the grid from the park — a soft ring on
-// the face, and the grid lines lit as it crosses them — and the impact kicks up dust that falls back
-// on the face. Both are spent before the hold attends.
+// The strike (stage2/A20): both are spent before the hold attends.
 const WAKE_FOR = 11; // frames the front takes to the slab's far corner
 const WAKE_BAND = 28; // px: half the width of the ring of light on the face
 const WAKE_REST = 10; // frames the lit grid takes to settle once the front is gone
@@ -85,8 +82,8 @@ const RINGS = [
 const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
 const between = (s, from, to) => clamp((s - from) / (to - from));
-// A correction is a weight that has jumped, not a rule that leans (stage2/C111): the swing covers most
-// of its angle at once and settles the rest — read as a step, not as a slide.
+// A correction is a step, not a slide (stage2/A19): the swing covers most of its angle at once and
+// settles the rest.
 
 export function makePerceptron(THREE, { solid, line }) {
   const px = (n) => n * PIXEL;
@@ -182,8 +179,7 @@ export function makePerceptron(THREE, { solid, line }) {
   };
   drawn(lattice, 0.75);
   // The face's own grain: a half-cell lattice under the cell lines, and the crossings of the cell
-  // lines as the grid's own points. A face of one tone with one lattice reads as a hole cut in the
-  // sky; these three tiers give the eye something to measure the surface by (stage2/C79).
+  // lines as the grid's own points (stage2/A16).
   const half = [];
   for (let i = 1; i < 24; i++) {
     const x = -WIDTH / 2 + (i * WIDTH) / 24;
@@ -216,17 +212,16 @@ export function makePerceptron(THREE, { solid, line }) {
   // The top edge takes the key: a second line of the edge's light, so the slab reads as a thing with
   // a face rather than a silhouette.
   drawn([-WIDTH / 2, HEIGHT / 2, 9, WIDTH / 2, HEIGHT / 2, 9], 0.42);
-  // The grid's own answer at the learn: the cell lines take the verdict's green for a moment, so the
-  // bench itself is seen to understand and not only the rule on it (stage2/C79).
+  // The grid's own answer at the learn: the cell lines take the verdict's green for a moment
+  // (stage2/A17).
   const flush = drawn(
     lattice.map((value, i) => (i % 3 === 2 ? value + 0.04 : value)),
     0,
     PALETTE.leaf,
   );
-  // The strike's front (stage2/C103): a ring of light on the face, running out from the park, and the
-  // lattice once more behind it, each vertex carrying its reach from the park, lit where the front is
-  // passing and dimly behind it. The front's place and the grid's rest are the instant's, so a frame
-  // sought alone is the frame played to.
+  // The strike's front (stage2/A20): the lattice lit where the front passes and dimly behind it,
+  // each vertex carrying its reach from the park. The front's place and the grid's rest are the
+  // instant's, so a frame sought alone is the frame played to.
   const wake = { front: { value: px(-WAKE_BAND) }, rest: { value: 0 } };
   const inkOf = { value: new THREE.Color(PALETTE.paper) };
   const wave = new THREE.Mesh(
@@ -378,16 +373,14 @@ export function makePerceptron(THREE, { solid, line }) {
   slab.add(dust);
 
   // A halo is light with no edge: one white gradient, tinted per use, so a ring's light can follow its
-  // ring from ink to amber to white without a texture per state. A shape that carries its own edge
-  // instead — the bar's old box, the rings' old second torus — reads as a second object beside the
-  // first, which is what the close-up showed (stage2/L28).
+  // ring from ink to amber to white without a texture per state.
   const gradient = (() => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 128;
     const ctx = canvas.getContext("2d");
     const glow = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
     // No knee anywhere in the falloff: a radial gradient with a mid stop reads as a second outline
-    // around the shape it lights, which is exactly the "second object" this halo replaced.
+    // around the shape it lights.
     const stops = [
       [0, 1],
       [0.12, 0.66],
@@ -437,12 +430,9 @@ export function makePerceptron(THREE, { solid, line }) {
     return new THREE.CanvasTexture(canvas);
   })();
 
-  // The rings, scattered at the crash — each with a halo of its own light, so a node reads at the
-  // close-up and the board does not go flat between the pulses; a wire from every small ring's slot to
-  // every large one's, one line each, so a trial can light the path it runs instead of the whole web;
-  // the line that divides, with its own light swung with it; a pulse that goes into the root and out
-  // along a wire as each trial opens — the wires' own colour lit: amber is a failed guess's, and
-  // nothing else on the slab wears it (stage2/C59, C68, C72).
+  // The rings scattered at the crash, each with its halo; a wire from every small ring's slot to every
+  // large one's, so a trial lights the path it runs instead of the whole web; the pulse that rides it.
+  // Amber is a failed guess's, and nothing else on the slab wears it (stage2/A10).
   const rings = RINGS.map(({ r, from }) => {
     const mesh = new THREE.Mesh(
       new THREE.TorusGeometry(px(r), px(r * 0.21), 20, 48),
@@ -450,8 +440,8 @@ export function makePerceptron(THREE, { solid, line }) {
     );
     const lit = halo(r * 3.8, r * 3.8);
     lit.position.z = px(-3);
-    // A second, wider pool under the first: what the reference's cells have and a clean torus lacks is
-    // a spill past its own edge — the bloom that makes a node read as lit matter instead of a shape.
+    // A second, wider pool under the first: the spill past a ring's own edge is what makes it read
+    // as lit matter instead of a shape.
     const spill = halo(r * 6.4, r * 6.4);
     spill.position.z = px(-3.4);
     mesh.add(lit, spill);
@@ -508,16 +498,13 @@ export function makePerceptron(THREE, { solid, line }) {
     slab.add(mesh);
     return mesh;
   });
-  // The bar is the weights, and its light must swing with it: the old glow was a box that stayed
-  // upright while the rule leaned, and the close-up read it as a grey column beside the line.
+  // The bar is the weights, and its light must swing with it.
   const rule = new THREE.Group();
   rule.position.z = px(46);
   slab.add(rule);
-  // The rule's two ends run out of ink (stage2/C133). The outer end fades to 0 just inside the
-  // slab's rim over ~8 px, so it never hangs past the edge in the air; the inner end only softens
-  // the capsule's hard cap over 2–3 px, its reach kept. The fade rides the bar's own material as an
-  // end alpha on the existing geometry — no new part, layer or token; brightness, colour, the reach
-  // on the board and the position keep their measured values.
+  // The rule's two ends run out of ink (stage2/C133): the outer fades to 0 just inside the slab's
+  // rim over ~8 px, so it never hangs past the edge in the air; the inner only softens the capsule's
+  // hard cap, its reach kept.
   const END = {
     outerZero: { value: px(RIM) },
     outerRamp: { value: px(8) },
@@ -566,9 +553,8 @@ export function makePerceptron(THREE, { solid, line }) {
   barGlow.position.z = px(-1);
   rule.add(barGlow);
   // The rule's ridge (stage2/C103): the line's light stands off the slab as a low sheet — bright at
-  // the face, gone at its top and at its ends — and swings with the bar. It keeps no place behind it
-  // (stage2/C111): the weights are one line, and the board shows the one it holds now, not the path
-  // it learned by.
+  // the face, gone at its top and at its ends — and swings with the bar. One line, and it keeps no
+  // place behind it (stage2/A18).
   const sheet = (() => {
     const canvas = document.createElement("canvas");
     canvas.width = 32;
@@ -603,8 +589,7 @@ export function makePerceptron(THREE, { solid, line }) {
   rule.add(wall);
   // A failed guess returns to the rule (stage2/C103): from each hero ring the guess lit, an amber bead
   // runs to the nearest point of the line and is gone into it as the line swings for that ring — the
-  // error is what moves the weight. It gathers speed as it goes, and the line takes its colour while
-  // it swings.
+  // error is what moves the weight.
   const beads = RINGS.flatMap(({ from, fix }) => {
     if (fix === undefined) return [];
     const mesh = new THREE.Mesh(
@@ -634,9 +619,8 @@ export function makePerceptron(THREE, { solid, line }) {
   ripple.position.z = px(43);
   slab.add(ripple);
 
-  // The magazine: a tray along the slab's own lower edge, its inputs stood in it in a row — the
-  // machine is fed from a place, and the place is on the board, not floating beside it. A trial draws
-  // the leftmost of what is left into the wires' root, and it is gone into the pulse it becomes.
+  // A trial draws the leftmost of what is left into the wires' root, and the chip is gone into the
+  // pulse it becomes.
   const trayWidth = (CHIPS - 1) * TRAY.gap + 24;
   const tray = new THREE.Mesh(new THREE.BoxGeometry(px(trayWidth), px(24), px(5)), solid("panel"));
   tray.add(new THREE.LineSegments(new THREE.EdgesGeometry(tray.geometry), line(0.55)));
@@ -666,9 +650,8 @@ export function makePerceptron(THREE, { solid, line }) {
       between(since, LEARN - 1, LEARN + 1) * (1 - between(since, LEARN + 2, LEARN + GREEN));
     rule.rotation.z = LINE[0] + (LINE[1] - LINE[0]) * swung[0] + (LINE[2] - LINE[1]) * swung[1];
     // The outer ink-out rides the line's own lean: where the bar crosses the slab's rim in this
-    // pose, it ends a hair inside it over the 8 px before the edge (stage2/C133). RIM is the
-    // slab-local y where the off-face bar (z=46) meets the board's top silhouette on screen — the
-    // rim itself sits at z=8 under the station's tilt, so the plain half-height overhangs the face.
+    // pose, it ends a hair inside it over the 8 px before the edge. The rim sits at z=8 under the
+    // station's tilt, so the plain half-height overhangs the face (stage2/C133).
     const th = rule.rotation.z;
     const vTop = RIM / Math.max(Math.cos(th), 0.2);
     const vSide = WIDTH / 2 / Math.max(Math.abs(Math.sin(th)), 0.3);
@@ -715,8 +698,6 @@ export function makePerceptron(THREE, { solid, line }) {
         .lerp(white, Math.max(wave, contact * 0.6));
       mesh.scale.setScalar(1 + 0.4 * Math.max(wrong, wave, contact * 0.4));
     });
-    // The strike (stage2/C103): the front runs out over the grid and the grid settles behind it;
-    // the dust it kicked up falls back on the face and lies there as it fades.
     const waking = since >= 0 && since < WAKE_FOR + WAKE_REST;
     wakeGeo.setDrawRange(0, waking ? Infinity : 0);
     wave.scale.setScalar(waking ? 1 : 0.001);
@@ -783,8 +764,7 @@ export function makePerceptron(THREE, { solid, line }) {
     });
     bar.material.color.copy(white).lerp(quiet, green);
     // The rule's light (stage2/C103): amber while it takes an error and swings for it, green at the
-    // verdict; the wall wears what the bar's light wears. No place behind it (stage2/C111): a perceptron
-    // holds one line, so the swing is the whole of the correction and nothing of it stays.
+    // verdict; the wall wears what the bar's light wears.
     const warm = 0.6 * Math.max(Math.sin(Math.PI * swung[0]), Math.sin(Math.PI * swung[1]));
     barGlow.material.color.copy(white).lerp(amber, warm).lerp(quiet, green);
     wall.material.color.copy(barGlow.material.color);
@@ -802,7 +782,7 @@ export function makePerceptron(THREE, { solid, line }) {
     });
     flush.material.opacity = 0.3 * green;
     barGlow.material.opacity = 0.26 + 0.12 * Math.sin(travel * Math.PI) + 0.36 * green;
-    // The answer runs out from the rule in green, over the face, and is gone before the wave answers.
+    // Gone before the wave of white answers.
     const ru = between(since, LEARN, LEARN + 14);
     ripple.visible = since >= LEARN && ru < 1;
     if (ripple.visible) {
@@ -813,9 +793,7 @@ export function makePerceptron(THREE, { solid, line }) {
     slab.rotation.y = 0.22 + 0.1 * clamp(since / 96); // the slab turns a little through the hold
   }
 
-  // Where the hold is sharp (stage2/C106): the rule, a little below its middle. The slab's face tilts to
-  // the camera, so its far half is crisp and the near band — the tray, the struck edge — softens first,
-  // the rings on the face staying sharp.
+  // Where the hold is sharp (stage2/A21): the rule, a little below its middle.
   slab.updateMatrixWorld(true);
   const sharp = slab.localToWorld(new THREE.Vector3(0, px(-30), px(46)));
   return { object, park: new THREE.Vector3(), sharp, play };

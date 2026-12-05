@@ -2,8 +2,10 @@
 
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
 > ([`choices.md`](choices.md) · C8). The work T1 to T25 is finished, each with its row; `P7`
-> and `P8` have no open line, and `P9` is open on `T26` — the bench this stage left beside its
-> folder. The plan stays open for the person's own read ([`policy.md`](policy.md) · P1; `C42`).
+> and `P8` have no open line, `P9` is open on `T26` — the bench this stage left beside its
+> folder, its record row waiting — and `P10` is open on `T27`, the code read a second time
+> (`T27.1` done at `L70`, `T27.2` in work). The plan stays open for the person's own read
+> ([`policy.md`](policy.md) · P1; `C42`).
 > The periods after P1 are period rows in `choices.md`, not tasks.
 
 > **The one question.** Does the grammar hold?
@@ -536,3 +538,23 @@ and the board is matter; no other frame moved.
   tools/stage_check.py` zero for this stage.
 
 **Status.** Open — `E26` retired; all four named benches are absent on 2026-12-05, so `T26.2` has nothing left to delete and `T26.3` has no worktree; `T26.4` waits for its row.
+
+### T27 · The code read a second time
+
+- **T27.1** This stage's twelve `film/` files — the nine systems, `notes.js`, and the two devices —
+  read again against `stage1/K20` and `stage1/K21`, from the standing reading's findings: the
+  stand-ins of the record, the process narration, the stale sentences and the bare `C`/`K`/`A`
+  rows paid — several cited the wrong row and were re-aimed by reading the clause — and the local
+  why, the unit, the order and the pitfall kept; the review's eight false or stale statements
+  corrected among them. 1,000 → 897 comment lines, comments only, no code line moved
+  (`C137`; `E27`; `L70`).
+- **T27.2** The dead and the owners: the unused names and the helpers with several definitions the
+  reading found, each paid or entered as a debt with the stage that pays it. In work; its row
+  follows.
+- Out of scope: any change to what a frame shows; a module or export a reader still has; the four
+  layer files this pass did not read — `world.html`, `beam.html`, `hud.html`, `index.html` —
+  owed as `C138`; the four unmounted devices, which are stage 5's reading; anything the grammar
+  proof's `Out` names.
+- *Comes to:* the debts' rows, `E27` retired and `L70`; then `T27.2`'s.
+
+**Status.** `T27.1` done — `L70` (`C137`, `R173`); `T27.2` in work.

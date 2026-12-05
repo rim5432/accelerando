@@ -1,6 +1,6 @@
 // The HUD's three fields (stage2/K6, K11): the year, the title and the subtitle, each a still of
 // what its window's strings have done by an instant. Every value is a function of the instant
-// (stage2/A10).
+// (stage0/K2).
 import { CHANGE, FILM, HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/film/timing.js";
 import { STEPS, changeAt } from "/film/systems/change.js";
 import { NOTES } from "/film/notes.js";
@@ -29,8 +29,7 @@ function noteRing(note, node, at) {
 const endOf = (node) => node.dateTo ?? node.date; // the date a window leaves the year on
 const EXIT_HALF = Math.round((HUD_EXIT.f1 - HUD_EXIT.f0) / 2); // frames the lines take of the HUD's exit
 
-// The credit's two lines are typed, a glyph a frame from the old copy's clear, the second after the
-// first (stage 6 · T3.2): `shown` counts a line's glyphs, as a decoding title's does.
+// The credit's two lines are typed, a glyph a frame from the old copy's clear, the second after the first.
 function typedLines(node, frame) {
   let from = (node.change ? node.change.clearEnd : node.f0 + CHANGE.clearFor) - 1;
   return (node.lines ?? []).map((text, i) => {
@@ -59,7 +58,7 @@ function places(value, count) {
 // What the year shows at a frame: held; or rolled to the date its claim types or rolls it to, across
 // its window; or, at the standard change, rolled from the date before it where the two are one shape,
 // and where they are not — a year against a month — the old one leaving with the old copy and the new
-// one coming in after it, so no frame pairs a year with the title before it (stage4/C74).
+// one coming in after it, so no frame pairs a year with the title before it.
 //
 // A claim dated over days (`dateTo` with `dateTill`) rolls its day reel to the frame it names and holds there: the
 // count lands on its own event, not on the window's last frame.
@@ -141,7 +140,7 @@ export function hudAt(t) {
     lines: typedLines(node, at),
     // A note is the device's own line (stage2/A8–A9): in and out by opacity across its
     // frames, in the dot's own red, and carrying the head's answering flare. The note's beat is
-    // when it is in; in this stage's two notes no strike falls inside the words' window.
+    // when it is in.
     note: (() => {
       const note = NOTES[node.id];
       if (!note) return [];
@@ -183,8 +182,6 @@ const span = (cls, text) => {
   return el;
 };
 
-// A line's kind, by what it carries: a title part-way through its decode (`shown` counts its
-// glyphs), a date's reels (from the number `from` to its own by `roll`), else a string held.
 const kind = ({ shown, from }) =>
   shown !== undefined ? "glyphs" : from !== undefined ? "reels" : "text";
 
@@ -195,7 +192,7 @@ const kind = ({ shown, from }) =>
 function build(line) {
   const el = span("line");
   if (line.padTop !== undefined) {
-    // The stack of an inscription: the field owns the place, the line owns its step in it (C87).
+    // The stack of an inscription: the field owns the place, the line owns its step in it (stage4/C87).
     el.style.inset = "auto";
     el.style.left = "0";
     el.style.right = "0";
@@ -226,7 +223,6 @@ function build(line) {
 
 // What a line shows at the instant, set whole: its glyphs' opacities, its reels' places, its own
 // — and, for a note, the light the head's shock puts in it (stage2/A9).
-// A title is not yet a line to read while it decodes, and the layout's checks are told so.
 function update(el, { text, from, roll = 1, shown, opacity, glow }) {
   if (shown !== undefined) {
     for (const [i, glyph] of [...el.children].entries())

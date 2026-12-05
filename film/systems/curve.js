@@ -129,9 +129,7 @@ export function makeCurveTube(THREE, curve, segments = 320) {
     tubes.push(mesh);
     return mesh;
   };
-  // The road is a pale thread, not a pink rule (C53): at the reference's 2017 dash the stretch
-  // behind the dot is a near-white hair with a warm cast (206/183/180 at 480), and the red belongs to
-  // the streak the head has just laid, not to the road. The pink stays in the cast.
+  // The road is a pale thread, not a pink rule (stage3/C53); the pink stays in the cast.
   const core = new THREE.Color(PALETTE.core);
   const pink = new THREE.Color(PALETTE.beamPink).lerp(core, 0.6);
   const group = new THREE.Group();
@@ -152,18 +150,14 @@ export function makeCurveTube(THREE, curve, segments = 320) {
   return group;
 }
 
-// The trail behind a dock (stage4/C68): the stretch of the curve the head has ridden, drawn as light rather
-// than as the tube's thread — a filament with a hot root: a bright core inside a soft warm glow that gathers
-// at the head and thins toward the frame's edge, and pulses of light that stream back along it. A ribbon
-// that faces the film: each ring is the curve's own point at a clock place, a twenty-thousandth of the clock
-// apart where the head docks, so the ring past the cut slides back onto it and the trail leaves the head
-// itself.
-//   trail.set(cut, since, off): `cut` the head's place; `since` the frames since the arrival pulse, negative
-//   through the dash; `off` how far the head is off its dock and riding. The trail is lit back to the frame's
-//   edge from the moment the head rides and through the slot; the pulses stream from the pulse. The law's
-//   `flow` and `stream` are still zero through the dash, so a pulse is pinned to the line instead: each
-//   stands a third of a life behind the dock, lights as the fresh trail reaches it, and the ride slides the
-//   line back across it until the phase takes over at the hold — the pulses already run in the dash.
+// The trail behind a dock (stage4/C68): the stretch of the curve the head has ridden, drawn as light
+// rather than as the tube's thread — a ribbon that faces the film, each ring the curve's own point at
+// a clock place, a twenty-thousandth of the clock apart where the head docks, so the ring past the
+// cut slides back onto it and the trail leaves the head itself.
+//   trail.set(cut, since, off): `cut` the head's place; `since` the frames since the arrival pulse,
+//   negative through the dash; `off` how far the head is off its dock and riding. Through the dash
+//   the law's `flow` and `stream` are still zero, so a pulse is pinned to the line: it lights as the
+//   fresh trail reaches it, and the ride slides the line back across it until the phase takes over.
 export function makeCurveTrail(THREE, curve, at) {
   const NEAR = 0.0065; // of the clock behind the dock at the fine step: as far as the frame sees
   const FAR = 0.03; // of the clock: where the ribbon ends, well past the frame's edge

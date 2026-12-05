@@ -14,10 +14,12 @@ const LEAN = (14 * Math.PI) / 180; // of the ellipse's long axis from the pictur
 const LIFE = 3; // frames the band is drawn for: long enough to cross the frame at a stand on the head
 const SPEED = [0.78, 0.4, 1.35]; // world units: the front's radius is the first, plus the second times the age in frames to the third
 const YAW = (42 * Math.PI) / 180; // the rings are turned from the camera by this: seen as an ellipse three-quarters wide
-const TRAIL = 0.12; // s of the head's path the trail covers: the reference's hair is about this long at its whip (C52)
+const TRAIL = 0.12; // s of the head's path the trail covers: the reference's hair is about this long at its whip (stage3/C52)
 const SAMPLES = 40;
-const WAKE = 6; // frames the trail takes to cool once the head stops: the line dies with the motion, as the reference's does (C52)
-const BAND_REST = 4; // frames after the strike that the band about the line takes to fold into it (C52): the band is the motion, the line the light's wake
+const WAKE = 6; // frames the trail takes to cool once the head stops: the line dies with the motion, as the reference's does (stage3/C52)
+// frames after the strike that the band about the line takes to fold into it (stage3/C52): the band
+// is the motion, the line the light's wake
+const BAND_REST = 4;
 const SPARKS = 56;
 const SPARK = { life: [4, 9], off: [1, 6], size: [1.4, 2.8] }; // a spark's frames alive, its reach off the line in px of the film, its px
 
@@ -64,11 +66,9 @@ export function makeBeam(rig) {
     return FLICKER[low] + (FLICKER[low + 1] - FLICKER[low]) * (x - low);
   }
 
-  // The shockwave: a ring upright in the picture of the boom, turned YAW from the camera, so it is
-  // seen as an ellipse three-quarters wide. Its rings are a thin annulus at the front, the ones behind
-  // the front within an eighth of it — a wire brush's edge, not rings across the whole disc — and the
-  // front leaves the head already at the frame's size, faster each frame; it stays where it was
-  // emitted while the camera travels on, and the caller projects it as it stands.
+  // The shockwave (stage2/A3): a ring upright in the picture of the boom, turned YAW from the camera
+  // and so seen as an ellipse three-quarters wide; its rings hold a thin annulus at the front. It
+  // stays where it was emitted while the camera travels on, and the caller projects it as it stands.
   function burstAt(t) {
     if (!burst) return null;
     const age = t * FILM.fps - burst.f0 - BOOM;
@@ -81,8 +81,8 @@ export function makeBeam(rig) {
     const depth = sight.multiplyScalar(Math.sin(YAW)).addScaledVector(across, Math.cos(YAW));
     const radius = SPEED[0] + SPEED[1] * age ** SPEED[2];
     const rings = Array.from({ length: RINGS }, (_, i) => i / (RINGS - 1)).map((k) => ({
-      scale: 1 - (1 - BAND) * k, // a thin annulus at the front, not rings across the whole disc: a shockwave at its own edge
-      alpha: 0.78 * (0.45 + 0.55 * k) * (1 - 0.45 * (age / LIFE)), // and thins as it leaves
+      scale: 1 - (1 - BAND) * k, // of the front's radius: the rings hold between BAND of it and the front
+      alpha: 0.78 * (0.45 + 0.55 * k) * (1 - 0.45 * (age / LIFE)),
     }));
     // The flash at the head for the first frames, and the spokes the front throws as it leaves: a
     // shockwave is read by its burst of light and the lines it drags, not by the ring alone.
@@ -99,14 +99,11 @@ export function makeBeam(rig) {
     return { origin, up: turn[0], depth: turn[1], radius, rings, age, flash, spokes };
   }
 
-  // The stretch of the head's own path in the last TRAIL seconds, oldest first, and how much of it
-  // is still lit. Each ring is the head where it stood at that instant — station plus its hold travel,
-  // the dock ride itself — so the trail's last ring lands on the head and bends in with it when the
-  // head parks; a point on the curve would stay behind on the ride. Through a dash that stretch is
-  // live: the camera follows the head, so the head's own places on the film would fold into one, and
-  // the stretch is of the world, projected as it stands. Once the head has struck, only a short run
-  // behind the dock remains and cools there: a light's wake, a hairline behind the head while the
-  // board is read.
+  // The stretch of the curve the head has ridden in the last TRAIL seconds, oldest first, and how
+  // much of it is still lit. Each ring is the curve's own point at that instant, so through a dash —
+  // the camera following the head — the stretch is of the world, projected as it stands; it does not
+  // follow the head's own hold travel. Once the head has struck, only a short run behind the dock
+  // remains and cools there: a light's wake, a hairline behind the head while the board is read.
   function trailAt(t) {
     const node = nodeAtFrame(frameOf(t));
     const since = changeAt(node, t).since; // frames since the arrival, negative through the dash

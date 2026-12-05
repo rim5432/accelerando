@@ -72,6 +72,16 @@ them, the worktree's two dirty files decided first, the folders deleted. Out: th
 benches, the machine's caches, `tmp/shell/`, a render's span, any `film/` file, any number, the
 tools. It compresses `T26`.
 
+**P10 · The code, read a second time** — 2026-12-05 → open. **State: open** until `T27.2` lands.
+Opened by the person's word of 2026-12-05 — “现有代码质量和注释累计的有些多了，你看怎么优化”,
+then “派专家优化，然后显示提交”. In: this stage's twelve `film/` files read against
+`stage1/K20` and `stage1/K21` and paid without a code line moving — the stand-ins of the record,
+the process narration, the stale sentences and the bare rows, the review's eight corrections among
+them — then the dead names and their
+owners (`T27.2`). Out: any change to what a frame shows; a module or export a reader still has;
+the four layer files this pass did not read (`C138`); the four unmounted devices, stage 5's
+reading; anything the grammar proof's `Out` names. It compresses `T27`.
+
 The periods were numbered `S2` to `S2f` until the record system moved to `P` ([`choices.md`](choices.md) ·
 C115): `S2` is P1, and each later letter keeps its place — `S2b` P2, `S2c` P3, `S2d` P4, `S2e` P5,
 `S2f` P6. The index is the sheet's own: `P<n>` numbers this stage's periods, and a status or a
@@ -90,7 +100,7 @@ decides it. Each status names the period that set it. A later period that moves 
 move as `P<n> ← P<m>` and adds its reason to the chain, so the row belongs to both periods and
 neither link is dropped.
 
-Eleven scopes: eight sealed at `P1`–`P8`, two open at `P1` and `P9`, one frozen. What separates the sealed ones is not status but
+Twelve scopes: eight sealed at `P1`–`P8`, three open at `P1`, `P9` and `P10`, one frozen. What separates the sealed ones is not status but
 use: what a later reader may take from them, and where the live version of it now sits.
 
 | Scope | Status | Plan | In | Out | Pointer | Reason |
@@ -104,6 +114,7 @@ use: what a later reader may take from them, and where the live version of it no
 | The slice's matter, second pass | **sealed** · P7 ← P4 | T20, T21, T22, T23, T24 | Matter and light on the two devices' own parts and their light; the film-wide pile read that decided what to add, kept as a shelf until its batches land; amended 2026-11-29: the shared pieces the two slots wear — the dash and the comet, the sky's depth, the hold's depth blur, the arrival's pool | A new device, layer, node or beat; a camera move or change step; a new colour or token; the HUD's stillness; the gates; anything the grammar proof's `Out` names — amended 2026-11-29: the clause charging `film/systems/*` to stage 4 is withdrawn, the round being narrowed; the shared pieces add only to an existing system's own part or light | C129, C130, C131, C132, C133; [`scaffold.md`](scaffold.md) · E20, E21, E22, E23, E24 | R165, R166, R167, R168, R169 |
 | The shelf's exit | **sealed** · P8 | T25 | The eight composed artifacts moved to `renders/stage2-review/` and indexed by bytes and hash, the shelf's working files, its six directories and `work/stage2/` deleted, the sheet's two `work/aes*` paths dropped | Any `film/` file, `timing.js`, any number, device or beat; the two probes; the tools; the worktree's own residue | C135; [`scaffold.md`](scaffold.md) · E25 | R171 |
 | The bench beside the folder | **open** · P9 | T26 | This stage's three benches outside its folder — the `C94` look bench at `tmp/s2-c94/`, the comparison sheets at `tmp/cmp/`, `ref/`, `record2/`, `rigprobe/`, `p7-crops/`, `feishu-s2e/`, `s3b-*/`, the attribution bench at `_scratch/attr/` and its worktree — read against the record and deleted, the worktree's two dirty files decided first | The later stages' benches, the machine's caches, `tmp/shell/`, a render's span, any `film/` file, any number, the tools | C136; [`scaffold.md`](scaffold.md) · E26; [`../../stage0/runtime/log.md`](../../stage0/runtime/log.md) · L72 | R172 |
+| The code, read a second time | **open** · P10 | T27 | This stage's twelve `film/` files — the nine systems, `notes.js` and the two devices — read against `stage1/K20`–`K21` and paid comments-only, no frame moved; then the dead names and their owners (`T27.2`) | Any change to what a frame shows; a module or export a reader still has; the four layer files this pass did not read (`C138`); the four unmounted devices | `C137`–`C141`; [`scaffold.md`](scaffold.md) · E27; [`../runtime/log.md`](../runtime/log.md) · L70 | R173–R177 |
 | Expression read | **open** · P1 | — | The person watches the whole and the slice; one to three expression questions | New build to satisfy the read | [`choices.md`](choices.md) · C42; [`../runtime/gate-index.md`](../runtime/gate-index.md) | R150 |
 | Later acts | **frozen** · P1 | — | Build on the slice's grammar | Widening the slice, or adding elaboration before the read | [`constraints.md`](constraints.md) · K9–K13 | R151 |
 
@@ -135,6 +146,14 @@ Judged today, 2026-12-01, `P9`: eleven scopes — eight sealed at `P1`–`P8`, t
 `E26` stands until it is gone. The later stages' benches beside the tree are theirs to name, and
 the machine's caches are nobody's.
 
+Judged today, 2026-12-05, `P10`: twelve scopes — eight sealed at `P1`–`P8`, three open at `P1`,
+`P9` and `P10`, one frozen at `P1` — and twenty-seven tasks, every one with its row. `P10` carries
+one line, `T27`: the code read a second time, paid comments-only against `stage1/K20`–`K21` with
+the proof a machine can read — token streams identical to the trunk, `5dab541`, onto which the
+pass was re-based with none of its files changed in between — and the period stays open on
+`T27.2`, the dead names and their owners. The four layer files the pass did not read are
+owed, not paid (`C138`); the review's dead-name findings are booked beside them (`C139`–`C141`).
+
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.
 
@@ -165,6 +184,10 @@ exit ledger and this sheet stay true by `tools/stage_check.py` and
 - `P9` names the bench this stage left outside its folder — `tmp/s2-c94/`, the comparison sheets,
   `_scratch/attr/` — as one row, `E26`, deleted to `T26`; the later stages' benches beside the
   tree are theirs, and the machine's caches are nobody's.
+- `P10` reads this stage's code a second time (`T27`): the twelve files paid comments-only against
+  `stage1/K20`–`K21` (`C137`, `E27`, `L70`), the period open on `T27.2` — the dead names and their
+  owners — the four unread layer files owed as `C138`, and the review's dead-name findings booked
+  as `C139`–`C141`.
 
 ## Verdicts
 

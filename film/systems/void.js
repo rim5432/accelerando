@@ -51,28 +51,21 @@ const FADE = {
   // vapour (`from`, a film frame in that window) and comes back over its tear (`till`) — else its stars show
   // between the near courses and fill the film once the tunnel is flung (stage4/C68).
   s09: { keep: 0, light: 0, from: 834, till: 968 },
-  // Slot 11 (stage5/design/space.md · Slot 11): the reference's field is a scatter of fine specks
-  // behind the wire, not the act's bokeh fog — the tree is the only bright thing at the hold, so
-  // the sky keeps a fifth of its stars at four fifths of their light.
   s11: { keep: 0.22, light: 0.78 },
-  // Slots 13 and 14 (stage5 · slot 13's device): the reference's sky there is black — sampled (1,1,1) at
-  // f1425 and f1600 — with a scatter of faint specks behind the wire; the wire is the only thing alight.
   s13: { keep: 0.08, light: 0.4 },
   s14: { keep: 0.08, light: 0.55 },
-  // Slot 17 falls out of the island into the black gate (stage5 · slot 17): no star shows on the frame before the
-  // gate, so the step is the gate's alone; slot 18 opens on the gate's black and the sky comes back to it as a
-  // scatter of faint specks, the last node's ground (stage5/A39).
+  // The gate's black keeps no stars (stage5/A39, A41); slot 18 opens on that black (stage5/A44)
+  // and its stars come back over it.
   s17: { keep: 0, light: 0 },
   s18: { keep: 0.25, light: 0.6 },
-  // The frame's two void slots (stage 6): a sparse sky of small dots, as the reference's credit and its
-  // reveal hold, the soft discs all but gone (`soft`, the share they keep beside the bands').
+  // The frame's two void slots: `soft` is the share the soft discs keep beside the bands'.
   s19: { keep: 0.3, light: 0.9, soft: 0.08 },
   s20: { keep: 0.25, soft: 0.08 },
 };
 const FADE_IN = 8; // frames
 // The rain (stage4/C41): where the reference draws a layer of streaks while a device arrives or leaves
 // under a still camera, keyed by slot as the clearing is, in frames about the arrival pulse. A streak
-// is a thing of the seeded sky — its place, speed and length are drawn once — and its fall is the
+// is a thing of the seeded sky — its place, speed and length are drawn once.
 const RAIN = {
   s06: {
     windows: [
@@ -82,9 +75,6 @@ const RAIN = {
   },
   // Slot 7's runs through the horn's life and out of its launch: a few more streaks.
   s07: { windows: [[-4, 120]], count: 80 },
-  // Slots 13 and 14 (stage5 · slot 13's device), in frames about each arrival pulse: the trails of the hand-over
-  // into 13, the rain on its two sink pulses (40–70 streaks plainly read at 3x, the second the lighter), and
-  // 14's rain under the seed down to the dive.
   s13: {
     windows: [
       [-22, 6, 2],
@@ -245,7 +235,6 @@ export function makeSky(rig) {
   return { rig, bands, soft, sparks, wet, sprite: disc() };
 }
 
-// How hard it rains at an instant: the openest of the node's windows.
 function rainAt(node, frame) {
   const slot = node?.change && RAIN[node.id];
   if (!slot) return 0;
@@ -346,11 +335,8 @@ export function drawSky(ctx, sky, t) {
         ctx.stroke();
       }
   }
-  // A soft disc is drawn along its trail as the same disc stretched.
   ctx.globalCompositeOperation = "lighter";
-  // The twinkle, one star at a time: each breathes on its own phase and rate, low enough that the
-  // frame never whitens. These are points, and their trail is left to the bands — a stretched point
-  // reads as a scratch on the glass.
+  // The twinkle leaves its trail to the bands: a stretched point reads as a scratch on the glass.
   const near = seen(TWINKLE.depth[1]);
   for (const spark of sky.sparks) {
     if (
@@ -390,7 +376,6 @@ export function drawSky(ctx, sky, t) {
     ctx.drawImage(sky.sprite, -star.r, -star.r, moved + 2 * star.r, 2 * star.r);
     ctx.restore();
   }
-  // The rain: streaks of the film's own pixels, falling down it through the windows a node names.
   const node = nodeAtFrame(frameOf(t));
   const wet = rainAt(node, frameOf(t));
   if (wet > 0) {
@@ -417,10 +402,6 @@ export function drawSky(ctx, sky, t) {
       ctx.stroke();
     }
   }
-  // The air thins where the frame is showing something: the sky's ink is taken away over the device
-  // and its neighbourhood, so the field reads sparser about the subject and the subject reads. It is
-  // a cosine bell, not a plate with a rim — the ink goes at the middle and comes back at the edge with
-  // no line where it stops, and the frame's corners keep their stars.
   const clearing = clearingOf(sky, t, now);
   if (clearing) {
     const { x, y, rx, ry, least, open } = clearing;

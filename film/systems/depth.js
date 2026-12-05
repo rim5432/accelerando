@@ -10,9 +10,8 @@
  * are read from the live camera and drawing buffer at each call, so a resize or a lens change
  * takes effect without rebuilding the effect.
  *
- * The THREE namespace is injected by the caller so this module has no three import of its own:
- * the same file is copied byte-identical into a probe folder, where the three vendor files sit
- * beside it (stages/stage0/snapshots/copies.json).
+ * The THREE namespace is injected by the caller so this module has no three import of its own;
+ * probes carry their own copies of this file, under stages/stage5/probes/.
  */
 
 /** Center + two rings of six: a small fixed disc, no per-pattern randomness to seed. */
@@ -26,10 +25,9 @@ const TAP_COUNT = 13;
 export const DOF_RADIUS_MAX = 26;
 
 /**
- * CoC radius, device px, on Slot 4's lift. The halftone cat is the slot's subject: the gather must
- * soften the near band without wiping its eyes and dots, so the still still reads the cat sliced
- * to the ranking bars (plan.md · T2.6; space.md · Slot 4, the stacked assembly). Slot 5's skim and
- * macro keep DOF_RADIUS_MAX, where the stones-as-bodies reading wants the near rank soft.
+ * CoC radius, device px, on Slot 4's lift: softens the near band without wiping the subject's
+ * own dots. Slot 5's skim and macro keep DOF_RADIUS_MAX, where the stones-as-bodies reading
+ * wants the near rank soft.
  */
 export const DOF_RADIUS_LIFT = 6;
 
@@ -41,7 +39,7 @@ export const DOF_RADIUS_LIFT = 6;
  * station's own depth, not the camera's absolute distance. Calibrated to Slot 4's photo plane
  * (devices/alexnet.js · PHOTO.z = 34) and Slot 5's near rank over the board tilt
  * (devices/alphago.js · board rotation −0.85): the near rank and the photo soften, the mid and far
- * planes stay sharp (space.md · Slot 4, Slot 5, the depth band).
+ * planes stay sharp (stage3/A11).
  */
 export const DOF_SOFT_PX = 60;
 
@@ -286,8 +284,6 @@ export function createDepthGather(THREE, { renderer, scene, camera }) {
       type: THREE.HalfFloatType,
       depthBuffer: true,
       stencilBuffer: false,
-      // MSAA off on the target that owns the depth texture: a multisampled depth buffer cannot be
-      // tapped as one texture by the gather (stage0/L16).
       samples: 0,
     });
     const depth = new THREE.DepthTexture(w, h);
