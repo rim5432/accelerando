@@ -35,16 +35,20 @@ and the face's own answer taking it for twelve frames (`stage2/C79`).
 
 ## Light
 
-One model per family, six, and nothing lit two ways at once.
+One model per family, seven, and nothing lit two ways at once.
 
-- **The lit solid** (slabs, boards, columns, racks, a body's parts). One key from above-left at
-  about 45°, one fill at a third of it from the right, no rim. Faces are flat: one tone per plane,
+- **The lit solid** (slabs, boards, columns, racks, a body's parts). One key fixed in the world —
+  the film's one sun — which reads as above-left at about 45° at the rig's standard stand, so a
+  highlight slides where the camera travels or rolls ([`aesthetic.md`](stages/stage8/design/aesthetic.md)
+  · A6, A23); one fill at a third of it from the right, no rim. Faces are flat: one tone per plane,
   a plane's edge a single pixel darker. One exception, and it is matter rather than paint: the
   chessboard's pieces and squares catch a lobe of the key and a grazing rim, because the person
   asked the board to have substance (`stage2/C113`); and the 2016 Go board's face and its 35 stones
   take a sheen of their own — gloss 0.10 on the face, 0.03 on the side, 0.18 on the black stones and
   0.14 on the white, a rim of 0.045–0.06 — because the person asked for the grain and the stones'
   polish (`stage3/C47`). Every other lit solid keeps this bullet as written.
+- **The terrain** (the island's and the continent's blocks). Its sun is that same key, and its
+  ambient and sky weights stay its own ([`aesthetic.md`](stages/stage8/design/aesthetic.md) · A23).
 - **The instanced field and the particles** (dust, cloud, the 240,000 grains, the burst). No
   shadow casting, one term: colour scaled by the normal's angle to the key. Additive, with a
   clamp so a thick cloud saturates to `dust` and never to white.

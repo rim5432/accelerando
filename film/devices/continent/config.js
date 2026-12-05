@@ -229,9 +229,6 @@ export const FOREST = {
 // The day sky of `one-world.js` at s15's f1762: zenith, horizon, and below the horizon. The air
 // beyond the rim is this sky and nothing else: no haze ring, no sea, no horizon line.
 export const SKY = { top: "#5E8AC6", mid: "#84A6D0", bot: "#A6BEDC" };
-// The sun, in the world's frame (x east, y up, z south): in the east-south-east, high enough that a
-// hillside is lit on its west face too and only the range and the cliffs throw shadows.
-export const SUN = [0.68, 0.83, 0.3];
 
 // The macro-layout, in radii (heights in blocks at x10): the range's lobes, the rim's headlands
 // and bays by bearing (degrees: 0 south, 90 east, 180 north), the islets in the air about the rim

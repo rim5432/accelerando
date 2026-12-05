@@ -48,6 +48,7 @@
         import { buildSet } from "/film/devices/opening/set.js";
         import { islandModel } from "/film/devices/island-model.js";
         import { makeIslandView } from "/film/devices/island-view.js";
+        import { keyAboutY } from "/film/systems/lit.js";
         import { makeRig } from "/film/devices/opening/rig.js";
         import { poseAt as poseS00 } from "/film/devices/opening/pose-s00.js";
         import { poseAt as poseS01, headPark, SLOT_TIMES } from "/film/devices/opening/pose-s01.js";
@@ -76,12 +77,16 @@
         const sky = makeSky(rig);
         // Stage 5's island, at its own block size: the disc at the top of the J is the film's world,
         // not the probe's smaller copy (stage6/C43, stage5/K10). The model is turned half about so its
-        // landing rim faces the opening camera, as one-world turns it on its way out.
-        const island = makeIslandView(THREE, islandModel(), {
+        // landing rim faces the opening camera, as one-world turns it on its way out. The mount has no
+        // half-turn wrapper of one-world's, so the key's two turns are one-world's swapped: the view
+        // reads it at the heading alone, the bake at the heading plus the half-turn (systems/lit.js).
+        const TURN = -(20 * Math.PI) / 180;
+        const island = makeIslandView(THREE, islandModel({ sun: keyAboutY(Math.PI + TURN) }), {
           scale: 0.5,
           births: () => -1000,
+          sun: keyAboutY(TURN),
         });
-        island.object.rotation.y = -(20 * Math.PI) / 180;
+        island.object.rotation.y = TURN;
         const set = buildSet(THREE, island);
 
         const renderer = new THREE.WebGLRenderer({

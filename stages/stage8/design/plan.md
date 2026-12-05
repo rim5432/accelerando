@@ -6,6 +6,9 @@
 > are cut to lines below,
 > the policy's line holds them ([`policy.md`](policy.md) · P1), and the exits are booked
 > ([`scaffold.md`](scaffold.md)). It opens when the film reads as one take (`stage7/K6`).
+> One task has landed ahead of that line, on the person's word of 2026-12-05: `T8.1`, the lit law
+> as one chunk and one sun (`C17`), its direction A (`C18`); `T8.2`, `T8.3` and the rest of the
+> stage are not started.
 
 > **The one question.** Where is it still weak?
 
@@ -167,7 +170,7 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
 - **T8.3** Contact occlusion: baked where a surface is built — the continent's openness is the first
   — and a ground darkening under each body that touches a floor.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** T8.1 landed 2026-12-05, ahead of the line, on the person's word ([`choices.md`](choices.md) · C17, C18; [`log.md`](../runtime/log.md) · L6). T8.2, T8.3 not started — the line opens with P1 ([`policy.md`](policy.md)).
 
 ### T9 · Surface and the dark side
 

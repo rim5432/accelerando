@@ -14,6 +14,7 @@
 // stand-in numbers owed to the mount batch, stage5/T11. The beam head's glow here is the probe's
 // own stand-in — the beam's real head waits for the mount; it parks where the last part joins.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
+import { CHUNK } from "/film/systems/lit.js";
 
 const VOXEL = 0.24; // voxel pitch, station units (centre-to-centre spacing)
 const CUBE = VOXEL * 1.04; // cube side: 4 % over pitch so shared faces meet and close the shell
@@ -171,16 +172,15 @@ function planBody(seed) {
   };
 }
 
-// The lit-solid material: flat faces, one tone step per plane, no specular, no texture. The key
-// is above-left at about 45°, a third fill from the right; depth fogs to the void (stage5/A18).
+// The lit-solid material: flat faces, one tone step per plane, no specular, no texture; the key
+// and the fill are the chunk's, a floor of the token under them (stage8/K9); depth fogs to the
+// void (stage5/A18).
 function litSolidMaterial(THREE) {
   return new THREE.ShaderMaterial({
     uniforms: {
       fogColor: { value: new THREE.Color(PALETTE.void) },
       fogNear: { value: FOG_NEAR },
       fogFar: { value: FOG_FAR },
-      keyDir: { value: new THREE.Vector3(-0.55, 0.72, 0.43).normalize() },
-      fillDir: { value: new THREE.Vector3(0.8, -0.1, 0.35).normalize() },
     },
     vertexShader: /* glsl */ `
       varying vec3 vColor;
@@ -199,8 +199,7 @@ function litSolidMaterial(THREE) {
       uniform vec3 fogColor;
       uniform float fogNear;
       uniform float fogFar;
-      uniform vec3 keyDir;
-      uniform vec3 fillDir;
+      ${CHUNK}
       varying vec3 vColor;
       varying vec3 vNormal;
       varying float vDepth;
@@ -208,9 +207,8 @@ function litSolidMaterial(THREE) {
         vec3 n = normalize(vNormal);
         // Island's lit-solid floor: the base plane keeps 0.82 of the token, the key and the
         // right fill only step it up; shaded faces stay solid, they do not fall to a dark gap.
-        float key = 0.82 + 0.18 * max(dot(n, keyDir), 0.0);
-        float fill = 0.16 * max(dot(n, fillDir), 0.0);
-        vec3 lit = vColor * (key + fill);
+        float key = 0.82 + 0.18 * litSun(n);
+        vec3 lit = vColor * key;
         float fog = smoothstep(fogNear, fogFar, vDepth);
         gl_FragColor = vec4(mix(lit, fogColor, fog), 1.0);
       }

@@ -24,9 +24,10 @@
 
 import { ATLAS_COLS, ATLAS_HEIGHT, ATLAS_WIDTH, buildAtlas } from "./atlas.js";
 import { BIRTH_SPAN } from "./birth.js";
-import { CELL_PX, SKY, SUN, TILE_PX } from "./config.js";
+import { CELL_PX, SKY, TILE_PX } from "./config.js";
 import { buildFalls, buildSolidChunk, buildTreeChunk, buildWater, chunkGrid, CH } from "./mesh.js";
 import { makeNoise } from "./noise.js";
+import { CHUNK, KEY_WORLD } from "/film/systems/lit.js";
 
 const TREE_SUPER = 4; // chunks a side whose trees go into one merged mesh
 const STRIDE = 12; // bytes a vertex carries beside its place
@@ -115,6 +116,7 @@ const NORMAL = /* glsl */ `
 `;
 
 const BLOCK = /* glsl */ `
+  ${CHUNK}
   uniform sampler2D uAtlas;
   uniform vec2 uAtlasSize;
   uniform float uCell;
@@ -154,7 +156,7 @@ const BLOCK = /* glsl */ `
     vec3 albedo = tex.a < 0.5 ? tex.rgb * pow(vTint, vec3(2.2)) * 1.24 : tex.rgb;
     // the sky's cool light from above, the sun's warm light where a face looks to it and nothing stands between, and
     // the cloud sea under the world throwing its own up at whatever faces it
-    float lit = max(dot(n, uSun), 0.0) * vLight.y;
+    float lit = litDay(n, uSun) * vLight.y;
     vec3 col = albedo * vLight.x * (0.46 * (0.62 + 0.38 * n.y) * vec3(0.8, 0.87, 1.0) + 0.7 * lit * vec3(1.0, 0.96, 0.88) + 0.55 * max(-n.y, 0.0) * vec3(0.93, 0.96, 1.0));
     // a plane's edge a single pixel darker, gone before a block is too small on the screen to hold one
     float e = min(min(vUv.x, vUv.y), min(1.0 - vUv.x, 1.0 - vUv.y));
@@ -213,6 +215,7 @@ const BLOCK = /* glsl */ `
 // view and the sun's glint broken up by them; then what the cut had not — a face where a river steps (rapids), and a
 // fall's sheet, streaked down its length and thinning to spray.
 const WATER = /* glsl */ `
+  ${CHUNK}
   uniform float uT;
   uniform float uBlock;
   uniform vec3 uSun;
@@ -248,7 +251,7 @@ const WATER = /* glsl */ `
       float band = smoothstep(0.0, 0.3, rush) * (1.0 - smoothstep(0.5, 1.0, rush));
       float edge = smoothstep(0.0, 0.12, vUv.x) * smoothstep(0.0, 0.12, 1.0 - vUv.x);
       float fade = (1.0 - smoothstep(0.3, 1.0, vUv.y)) * smoothstep(0.0, 0.06, vUv.y);
-      vec3 col = mix(uDeep * 1.5, vec3(1.0), 0.3 + 0.35 * band + 0.3 * vUv.y) * (0.82 + 0.18 * max(dot(n, uSun), 0.0));
+      vec3 col = mix(uDeep * 1.5, vec3(1.0), 0.3 + 0.35 * band + 0.3 * vUv.y) * (0.82 + 0.18 * litDay(n, uSun));
       col += uBloom * uBloom * 0.9 * vec3(1.0, 0.98, 0.94);
       col = mix(col, uPaper, uFlood);
       gl_FragColor = vec4(col, (0.2 + 0.42 * band) * edge * fade);
@@ -296,6 +299,7 @@ const WATER = /* glsl */ `
 // A cloud's faces by their turn: the top white in the sun, the underside the sky's own grey-blue; thinning with
 // distance so the deck has no far edge.
 const CLOUD = /* glsl */ `
+  ${CHUNK}
   uniform vec3 uSun;
   uniform vec3 uSky;
   uniform vec3 uCam;
@@ -306,7 +310,7 @@ const CLOUD = /* glsl */ `
   varying vec3 vWorld;
   void main() {
     ${NORMAL}
-    float lit = max(dot(n, uSun), 0.0);
+    float lit = litDay(n, uSun);
     float under = max(-n.y, 0.0);
     vec3 col = vec3(1.0) * (0.84 + 0.16 * lit);
     col = mix(col, uSky * 1.08, under * 0.62 + (1.0 - max(n.y, 0.0)) * 0.14);
@@ -325,6 +329,7 @@ const SKY_VERTEX = /* glsl */ `
   }
 `;
 const SKY_FRAGMENT = /* glsl */ `
+  ${CHUNK}
   uniform vec3 uTop;
   uniform vec3 uMid;
   uniform vec3 uBot;
@@ -333,7 +338,7 @@ const SKY_FRAGMENT = /* glsl */ `
   void main() {
     vec3 d = normalize(vDir);
     vec3 col = d.y >= 0.0 ? mix(uMid, uTop, smoothstep(0.0, 0.6, d.y)) : mix(uMid, uBot, smoothstep(0.0, -0.4, d.y));
-    float s = max(dot(d, uSun), 0.0);
+    float s = litDay(d, uSun);
     float disc = smoothstep(0.99988, 0.99994, s);
     float halo = 0.5 * pow(s, 220.0) + 0.14 * pow(s, 12.0);
     gl_FragColor = vec4(mix(col, vec3(1.0), disc) + halo * vec3(1.0, 0.97, 0.9), 1.0);
@@ -451,7 +456,7 @@ export function makeWorldView(THREE, world, shade, options = {}) {
   atlasTex.flipY = false;
   atlasTex.needsUpdate = true;
 
-  const sun = new THREE.Vector3(...SUN).normalize();
+  const sun = new THREE.Vector3(...KEY_WORLD).normalize(); // the film's one sun, fixed in the world (systems/lit.js)
   const far = law?.far ?? FAR; // blocks past which the rise lengthens, frames and blocks a block, and the caps
   const shared = {
     uSun: { value: sun },

@@ -5,8 +5,7 @@
 // where the shadow ends. A face at height y over a column is lit in proportion to how far it stands above that point —
 // soft at the edge, where the sun's disc is half taken. `skyOpen` is how much sky a face sees straight up, a pit's
 // floor less than a ridge's, for the cool light. No timer, no chance: the same heightmap bakes the same light.
-
-import { SUN } from "./config.js";
+// The sun is the film's one key (systems/lit.js), in this grid's own axes — the mount turns it once.
 
 const NB4 = [
   [1, 0],
@@ -19,13 +18,13 @@ const NB4 = [
   [0, -2],
 ];
 
-export function bakeShade(world) {
+export function bakeShade(world, sun) {
   const R = world.scale.R;
   const N = world.N;
   const { heights, inside } = world;
-  const run = Math.hypot(SUN[0], SUN[2]);
-  const dir = [SUN[0] / run, SUN[2] / run];
-  const climb = SUN[1] / run;
+  const run = Math.hypot(sun[0], sun[2]);
+  const dir = [sun[0] / run, sun[2] / run];
+  const climb = sun[1] / run;
   const reach = Math.round((world.stats.peak + 24) / climb);
   const shadowTop = new Float32Array(N * N);
   const skyOpen = new Float32Array(N * N).fill(1);

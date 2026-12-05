@@ -8,7 +8,8 @@
 // between them, tapering to a jagged root with caves in its side. The island is generated from one corner
 // (island-birth.js): the rim column `start`, the block the seed came down on, which stands on the film's curve;
 // the model is turned about it at the mount so its body lies toward the camera's upper right. Each block carries
-// the sun's verdict on its faces (SUN, litFrom): block shadows are baked here, where the whole solid is known.
+// the sun's verdict on its faces (litFrom, under the mount's key — systems/lit.js): block shadows are baked
+// here, where the whole solid is known.
 
 export const MATERIALS = [
   "grass",
@@ -26,9 +27,6 @@ export const MATERIALS = [
   "chalk",
   "shale",
 ];
-// The way to the sun, in this frame: high, ahead of the gliding camera and to its right, so the fronts the camera
-// meets are in shade and the tops lit.
-export const SUN = [0.42, 0.76, -0.5];
 const [
   GRASS,
   DIRT,
@@ -69,7 +67,7 @@ const noise = (x, z, seed) => {
   return a + (b - a) * ax + (c - a) * az + (a - b - c + d) * ax * az;
 };
 
-export function islandModel({ seed = 1728, radius = 30 } = {}) {
+export function islandModel({ seed = 1728, radius = 30, sun } = {}) {
   const R = radius;
   const solid = new Map(); // "x,y,z" → material
   const trunkOf = new Map(); // a wood block's key → its trunk's xz, so a tree rises with one birth
@@ -84,9 +82,9 @@ export function islandModel({ seed = 1728, radius = 30 } = {}) {
   const litFrom = (x, y, z, n) => {
     const p = [x + 0.5 + 0.5 * n[0], y + 0.5 + 0.5 * n[1], z + 0.5 + 0.5 * n[2]];
     const c = p.map(Math.floor);
-    const step = SUN.map(Math.sign);
-    const delta = SUN.map((v) => Math.abs(1 / v));
-    const tMax = SUN.map((v, i) => ((v > 0 ? c[i] + 1 : c[i]) - p[i]) / v);
+    const step = sun.map(Math.sign);
+    const delta = sun.map((v) => Math.abs(1 / v));
+    const tMax = sun.map((v, i) => ((v > 0 ? c[i] + 1 : c[i]) - p[i]) / v);
     for (let i = 0; i < 80; i++) {
       const a = tMax[0] < tMax[1] ? (tMax[0] < tMax[2] ? 0 : 2) : tMax[1] < tMax[2] ? 1 : 2;
       c[a] += step[a];

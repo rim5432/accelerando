@@ -30,7 +30,7 @@ const FOCAL = FILM.height / 2 / Math.tan((LENS.fov * Math.PI) / 360); // the len
 const CORNER = Math.hypot(FILM.width, FILM.height) / 2 + 150; // the wipe is whole once it passes the frame's corners
 const WARM = 0.08; // of the staves: an amber rack
 const LIT = 1.45; // of the panel's albedo: a face lands where the reference's does where the key reaches it
-const EVEN = [0.84, 0.04]; // of the solid's tone: what a face keeps without the key, and of the key's own — the ring is lit all round, the key's off-side included (stage4/C68)
+const EVEN = [0.84, 0.04]; // of the law's lit share (systems/lit.js): what a face keeps without the key, and of the key's own — the ring is lit all round, the key's off-side included (stage4/C68)
 const BORDER = 2; // px in from a face's edge: its rim (stage4/A42)
 const BORDER_TONE = 0.07; // of the fill the rim drops to, 6–8 % under it: the box reads with an edge, not a lit slab (stage4/A42)
 const WIRE_DIM = 0.7; // of the other three wires' ink (stage4/A43)
@@ -154,8 +154,10 @@ function rackMaterial(THREE, materials, wipe, eyeZ) {
     ],
     // A face is lit much the same all round the ring, as the reference's are, and the key only models it;
     // the end a stave turns to the camera is an edge of the wall, not a face the key is turned to.
-    ["float tone = 0.12 +", `float tone = (${EVEN[0]} + ${EVEN[1]} * (`],
-    ["/ 3.0;", "/ 3.0)) * (vFace > 0.5 ? 0.5 : 1.0);"],
+    [
+      "float tone = litTone(n);",
+      `float tone = (${EVEN[0]} + ${EVEN[1]} * litSun(n)) * (vFace > 0.5 ? 0.5 : 1.0);`,
+    ],
     [
       "gl_FragColor = vec4(warmed * tone + ember * pool + vec3(lobe) + warmed * edge, 1.0);",
       `float wireInk = 0.0;

@@ -26,6 +26,8 @@
 // are stand-in numbers owed to the mount batch, stage5/T11. The stand-in camera distance and
 // height live in modules/pose.js, owed to the slot's own camera line.
 
+import { CHUNK } from "/film/systems/lit.js";
+
 const LAYOUT = {
   voxel: 0.5, // cube side, world units; one size for every instance
   rx: 12, // island half-extent along x, world units
@@ -95,13 +97,11 @@ function strataShade(depthU) {
   return STRATA[STRATA.length - 1].shade;
 }
 
-// The field shader: instance token colour, one key term by normal angle, a third fill from
-// the right, and a depth tone toward the sky so the far band reads as atmosphere.
+// The field shader: instance token colour over the chunk's key and fill by normal angle
+// (stage8/K9), and a depth tone toward the sky so the far band reads as atmosphere.
 function fieldMaterial(THREE) {
   return new THREE.ShaderMaterial({
     uniforms: {
-      keyDir: { value: new THREE.Vector3(-0.45, 0.8, 0.4).normalize() },
-      fillDir: { value: new THREE.Vector3(0.5, 0.2, -0.6).normalize() },
       fogColor: { value: new THREE.Color(SKY_TONE) },
       fogNear: { value: 24 },
       fogFar: { value: 95 },
@@ -121,11 +121,10 @@ function fieldMaterial(THREE) {
       }
     `,
     fragmentShader: /* glsl */ `
-      uniform vec3 keyDir;
-      uniform vec3 fillDir;
       uniform vec3 fogColor;
       uniform float fogNear;
       uniform float fogFar;
+      ${CHUNK}
 
       varying vec3 vColor;
       varying vec3 vNormal;
@@ -135,11 +134,10 @@ function fieldMaterial(THREE) {
         vec3 n = normalize(vNormal);
         // An ambient floor keeps the relief side faces out of shadow on the top-down reveal:
         // the key/fill alone leave every wall dark, the read as a close-up instead of the disc.
-        float key = 0.85 + 0.15 * max(dot(n, keyDir), 0.0);
-        float fill = 0.25 * max(dot(n, fillDir), 0.0);
+        float key = 0.85 + 0.15 * litSun(n);
         float amb = 0.46;
         float fog = smoothstep(fogNear, fogFar, vDepth);
-        vec3 col = vColor * (amb + key * 0.55 + fill);
+        vec3 col = vColor * (amb + key * 0.55);
         col = mix(col, fogColor, fog);
         gl_FragColor = vec4(col, 1.0);
       }

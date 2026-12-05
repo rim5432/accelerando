@@ -1,7 +1,7 @@
 // Stage 5 · the block world drawn: one instanced mesh of cubes with Minecraft's tiles on their faces — grass green on
 // top and dirt at the sides with a green rim, stone below, bark and rings on a log, banded rock — and water as its own
 // translucent pass. Everything is lit in linear light: a sun and the sky, the block shadows the model baked
-// (island-model.js · SUN), the sun's sheen sliding over a face as the camera passes, and a dark line where faces meet so
+// (island-model.js · litFrom, under the film's one key), the sun's sheen sliding over a face as the camera passes, and a dark line where faces meet so
 // every block counts. The water shows the ground through it, the sky's colour by the angle of view, and the sun's glint
 // broken up by waves that run on the frame. Each block lifts into place at its birth (island-birth.js: column by
 // column, each at its own time), a breath brighter while it moves; a newborn block carries the generation's light for
@@ -12,10 +12,10 @@
 // pixels stay, mipmapped and anisotropic far off, so a field is a colour and not a speckle.
 
 import { LIFT, RISE } from "/film/devices/island-birth.js";
-import { MATERIALS, SUN } from "/film/devices/island-model.js";
+import { MATERIALS } from "/film/devices/island-model.js";
+import { CHUNK } from "/film/systems/lit.js";
 
 const WATER = MATERIALS.indexOf("water");
-const SUN_HERE = SUN.map((v, i) => (i === 1 ? v : -v)); // the model is turned half about on its way out
 const S = 16; // a tile's pixels
 const CELL = 32; // its cell in the atlas: the margin repeats the edge
 const TILES = [
@@ -203,6 +203,7 @@ const VERTEX = /* glsl */ `
 `;
 
 const BLOCK = /* glsl */ `
+  ${CHUNK}
   uniform sampler2D uAtlas;
   uniform vec3 uSun;
   uniform vec3 uSky;
@@ -220,7 +221,7 @@ const BLOCK = /* glsl */ `
     vec2 cell = vec2(mod(vP.w, 4.0), floor(vP.w / 4.0));
     vec3 tex = texture2D(uAtlas, (cell * 32.0 + 8.0 + vec2(vUv.x, 1.0 - vUv.y) * 16.0) / 128.0).rgb;
     // the sky's cool light from above and the sun's warm light where a face looks to it and nothing stands between
-    float lit = max(dot(n, uSun), 0.0) * vA.y;
+    float lit = litDay(n, uSun) * vA.y;
     vec3 col = tex * vA.x * (0.42 * (0.62 + 0.38 * n.y) * vec3(0.8, 0.87, 1.0) + 0.7 * lit * vec3(1.0, 0.96, 0.88));
     // the sheen: the sun's broad glint where a face's mirror takes it to the eye, and the sky's on a top seen flat
     vec3 V = normalize(vV);
@@ -253,6 +254,7 @@ const BLOCK = /* glsl */ `
 `;
 
 const WATER_SHADER = /* glsl */ `
+  ${CHUNK}
   uniform float uF;
   uniform vec3 uSun;
   uniform vec3 uTop;
@@ -334,10 +336,10 @@ const AURA_FRAGMENT = /* glsl */ `
   }
 `;
 
-// makeIslandView(THREE, model, { births, pace, scale }) → { object, mesh, setFrame(f), setSky(top, mid, bot),
+// makeIslandView(THREE, model, { births, pace, scale, sun }) → { object, mesh, setFrame(f), setSky(top, mid, bot),
 // setBloom(u), setFlood(u) }. `births` a block's birth frame; `pace` its [frames to rise, blocks it rises, how evenly];
-// `scale` the world units a block takes.
-export function makeIslandView(THREE, model, { births, pace, scale = 1 } = {}) {
+// `scale` the world units a block takes; `sun` the film's key in this frame's own axes (the mount turns it once).
+export function makeIslandView(THREE, model, { births, pace, scale = 1, sun } = {}) {
   const solid = model.blocks.filter((b) => b.m !== WATER);
   const wet = model.blocks.filter((b) => b.m === WATER);
   const texture = new THREE.CanvasTexture(paintAtlas());
@@ -348,7 +350,7 @@ export function makeIslandView(THREE, model, { births, pace, scale = 1 } = {}) {
   texture.flipY = false;
   const shared = {
     uF: { value: -1e3 },
-    uSun: { value: new THREE.Vector3(...SUN_HERE).normalize() },
+    uSun: { value: new THREE.Vector3(...sun).normalize() },
     uCam: { value: new THREE.Vector3() },
     uSky: { value: new THREE.Color("#8FA0B8") },
     uTop: { value: new THREE.Color("#7690B4") },

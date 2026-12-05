@@ -26,6 +26,7 @@ import { buildWorld } from "/film/devices/continent/field.js";
 import { bakeShade } from "/film/devices/continent/shade.js";
 import { makeWorldView } from "/film/devices/continent/view.js";
 import { BIRTH as CONTINENT_BIRTH, PLACE } from "/film/devices/continent/place.js";
+import { keyAboutY } from "/film/systems/lit.js";
 import { LENS, makeCameraSystem } from "/film/systems/camera.js";
 import { lerp } from "/film/systems/math.js";
 import { lcg } from "/film/systems/random.js";
@@ -211,14 +212,17 @@ export function makeOneWorld(THREE) {
   const BIRTH = toIsland([BIRTH_CENTRE[0], DOT_Y, BIRTH_CENTRE[1]]);
 
   // The island at the disc's footprint, every block DISC_R / radius units: its start block's top on the dot, its
-  // heading TURN inside the mount's frame — the camera line is written in the island's own frame.
-  const model = islandModel();
+  // heading TURN inside the mount's frame — the camera line is written in the island's own frame. The sun is the
+  // film's key (systems/lit.js), turned once into the frame each consumer reads: the model's bake walks it as the
+  // model lies (the half-turn out and the heading compose to TURN), the view takes it in the view's own axes.
+  const model = islandModel({ sun: keyAboutY(TURN) });
   const BLOCK = DISC_R / model.radius;
   const UP = new THREE.Vector3(0, 1, 0);
   const view = makeIslandView(THREE, model, {
     scale: BLOCK,
     births: (b) => birthOf(b, model, { start: BIRTH_FRAME }),
     pace: (b) => paceOf(b, model),
+    sun: keyAboutY(Math.PI + TURN),
   });
   const place = (x, y, z) =>
     new THREE.Vector3(x, y, z).multiplyScalar(BLOCK).applyAxisAngle(UP, TURN);
@@ -397,7 +401,7 @@ export function makeOneWorld(THREE) {
   const buildContinent = () => {
     const world = buildWorld({ R: 300 });
     world.birth = birthTimes(world, LAW); // before meshing: the mesh bakes the birth to a byte
-    continentView = makeWorldView(THREE, world, bakeShade(world), {
+    continentView = makeWorldView(THREE, world, bakeShade(world, keyAboutY(Math.PI + PLACE.phi)), {
       law: LAW,
       sky: false,
       clouds: false,

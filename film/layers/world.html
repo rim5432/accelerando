@@ -55,6 +55,7 @@
         import { makeWake } from "/film/systems/wake.js";
         import { islandModel } from "/film/devices/island-model.js";
         import { makeIslandView } from "/film/devices/island-view.js";
+        import { keyAboutY } from "/film/systems/lit.js";
         import {
           makeCurveTrail,
           makeCurveTube,
@@ -104,13 +105,17 @@
         scene.add(curveTube);
 
         // The reveal's last node (stage6/C41): the island disc at the top of the J — the same island
-        // the loop lands in — stood on the curve's end and held for the reveal only.
-        const TOP_DISC = makeIslandView(THREE, islandModel({ radius: 30 }), {
-          scale: 0.6,
-          births: () => -1000,
-        });
+        // the loop lands in — stood on the curve's end and held for the reveal only. No half-turn
+        // wrapper over it, so the key's two turns are the opening's: the view reads it at the heading
+        // alone, the bake at the heading plus the half-turn (stage8/A23).
+        const DISC_TURN = (-20 * Math.PI) / 180;
+        const TOP_DISC = makeIslandView(
+          THREE,
+          islandModel({ radius: 30, sun: keyAboutY(Math.PI + DISC_TURN) }),
+          { scale: 0.6, births: () => -1000, sun: keyAboutY(DISC_TURN) },
+        );
         TOP_DISC.object.position.set(160, 240, 0);
-        TOP_DISC.object.rotation.y = (-20 * Math.PI) / 180;
+        TOP_DISC.object.rotation.y = DISC_TURN;
         TOP_DISC.object.visible = false;
         TOP_DISC.setFrame(0);
         TOP_DISC.setSky(PALETTE.void, PALETTE.void, PALETTE.void);

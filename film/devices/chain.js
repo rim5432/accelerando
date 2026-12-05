@@ -6,6 +6,7 @@ import { PIXEL } from "/film/systems/camera.js";
 import { FILM, NODES } from "/film/timing.js";
 import { clamp01, ease01, progress } from "/film/systems/math.js";
 import { PALETTE } from "/film/systems/tokens.js";
+import { CHUNK } from "/film/systems/lit.js";
 import { S10_TRACE } from "/film/devices/chain-trace.js";
 
 const N = 1200; // rings along the chain — the traced centreline carries 1,130 points, so every loop of the fold is read as a curved tube, not chords
@@ -290,6 +291,7 @@ export function makeChain(THREE) {
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
+      ${CHUNK}
       uniform float opacity;
       uniform vec3 ember;
       uniform float emberEdge;
@@ -299,22 +301,17 @@ export function makeChain(THREE) {
       varying vec3 vShade;
       varying vec3 vView;
       varying float vFold;
-      // The lit solid's law (systems/materials.js): key from above-left, a third of it from the
-      // right, no rim, no specular gloss. The chain is a deep cobalt tube, so its ambient floor
-      // sits low and the key carries further, the way the reference's tube goes near-black on the
-      // underside and bright pale blue along its lit top edge.
-      const vec3 KEY = vec3(-0.447, 0.744, 0.496);
-      const vec3 FILL = vec3(0.937, 0.141, 0.328);
       void main() {
         vec3 n = normalize(vNormal);
         vec3 eye = normalize(-vView);
         float fold = clamp(vFold, 0.0, 1.0);
-        // The reference's tube spans a wide range — p10 is near-black, p97 a pale blue — so the key
-        // carries further than the general law's solid: still a plain lambert term, no gloss added.
-        float key = max(dot(n, KEY), 0.0);
-        // A third of the key's weight from the right (systems/materials.js): one light flattens the
+        // The law's key and fill (systems/lit.js), on the tube's own tone: the reference's tube
+        // spans a wide range — p10 is near-black, p97 a pale blue — so the key carries further
+        // than the general solid's, a plain lambert term, no gloss added.
+        float key = max(dot(n, litKey()), 0.0);
+        // A third of the key's weight from the right (systems/lit.js): one light flattens the
         // tube to a band; the second side is what makes a round solid read round.
-        float fill = max(dot(n, FILL), 0.0);
+        float fill = max(dot(n, LIT_FILL), 0.0);
         float tone = 0.50 + 3.4 * key + 1.1 * fill + 2.6 * pow(key, 5.0);
         tone *= 1.0 + mix(foldLift.x, foldLift.y, fold);
         // The reference's tube carries a pale blue edge along its whole lit side — an edge light, not a
