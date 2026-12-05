@@ -11,7 +11,7 @@
 // the generation against it. Everything stays in block units; the view scales the lot by BLOCK.
 
 import { BIRTH_SPAN } from "./birth.js";
-import { FACE_TILES, MAT, TILE, TREE, TREE_KINDS, roll } from "./config.js";
+import { FACE_TILES, MAT, TILE, TREE, TREE_KINDS } from "./config.js";
 import { NONE } from "./field.js";
 import { hash2, makeNoise } from "./noise.js";
 import { sunAt } from "./shade.js";
@@ -105,19 +105,18 @@ function rockTile(x, y, z) {
 }
 
 // The side of a wall block `below` blocks under its column's surface (1 is the surface block itself).
-function wallTile(m, below, x, y, z) {
-  // Two to four blocks of soil at a cliff's lip, two on bare dirt: a six-block brown face at this scale read as a
-  // monument rather than a cut. Below that the wall is the rock band.
-  const soil = m === MAT.dirt ? 2 : 2 + Math.floor(2.99 * roll(x, z, 1728 + 51));
+function wallTile(m, below) {
+  // The surface block keeps its own lip; under it the wall is one warm cliff tone (stage5/C99) — the reference's orange
+  // faces, and the film's law that a face is one tone and the planes differ only by the light. The rock bands stay on
+  // the keel and the underside, where the geology shows.
   if (below === 1) {
     if (m === MAT.grass) return TILE.grass_side;
     if (m === MAT.snow) return TILE.snow;
     if (m === MAT.snowy_stone) return TILE.snow_side;
+    if (m === MAT.sand) return TILE.sand;
+    if (m === MAT.gravel) return TILE.gravel;
   }
-  if (m === MAT.sand && below <= 2 + Math.floor(2.99 * roll(x, z, 1728 + 53))) return TILE.sand;
-  if (m === MAT.gravel && below <= 2) return TILE.gravel;
-  if ((m === MAT.grass || m === MAT.snow || m === MAT.dirt) && below <= soil) return TILE.dirt;
-  return rockTile(x, y, z);
+  return TILE.cliff;
 }
 
 // One 1×1 side block on a bearing, between y (lower) and y1 (upper).
@@ -197,7 +196,7 @@ export function buildSolidChunk(world, shade, cx, cz) {
             d,
             y,
             y + 1,
-            wallTile(m, h - y, x, y, z),
+            wallTile(m, h - y),
             byte((grain(x, y, z) / 255) * (0.8 + 0.2 * open)),
             sunAt(shade, world, over, y),
           );

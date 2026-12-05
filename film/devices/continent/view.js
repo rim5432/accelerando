@@ -156,7 +156,10 @@ const BLOCK = /* glsl */ `
     vec3 albedo = tex.a < 0.5 ? tex.rgb * pow(vTint, vec3(2.2)) * 1.24 : tex.rgb;
     // the sky's cool light from above, the sun's warm light where a face looks to it and nothing stands between, and
     // the cloud sea under the world throwing its own up at whatever faces it
-    float lit = litDay(n, uSun) * vLight.y;
+    // three tones a face (stage5/C99): a plane takes one step of the sun, never a gradient across it — the top the
+    // brightest, the walls that look to the sun the middle tone, the walls that turn from it the darkest
+    float d = dot(n, uSun);
+    float lit = (d > 0.67 ? 1.0 : (d > 0.0 ? 0.6 : 0.15)) * vLight.y;
     vec3 col = albedo * vLight.x * (0.46 * (0.62 + 0.38 * n.y) * vec3(0.8, 0.87, 1.0) + 0.7 * lit * vec3(1.0, 0.96, 0.88) + 0.55 * max(-n.y, 0.0) * vec3(0.93, 0.96, 1.0));
     // a plane's edge a single pixel darker, gone before a block is too small on the screen to hold one
     float e = min(min(vUv.x, vUv.y), min(1.0 - vUv.x, 1.0 - vUv.y));

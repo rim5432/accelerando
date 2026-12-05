@@ -92,22 +92,23 @@ export const TILES = [
   "spruce_log", // 17
   "spruce_leaves", // 18
   "cherry_leaves", // 19
+  "cliff", // 20  the land's own wall: every terrain block's side, one warm tone under its top (stage5/C99)
 ];
 export const TILE = Object.fromEntries(TILES.map((n, i) => [n, i]));
 
 // A material's tiles: [top, side, bottom]. Water is its own pass and has none.
 export const FACE_TILES = [
-  [0, 1, 2], // grass
-  [2, 2, 2], // dirt
-  [3, 3, 3], // stone
-  [4, 4, 4], // sand
-  [5, 5, 5], // gravel
-  [6, 6, 6], // snow
-  [6, 7, 3], // snowy_stone
-  [8, 8, 8], // andesite
-  [9, 9, 9], // tuff
-  [10, 10, 10], // chalk
-  [11, 11, 11], // shale
+  [0, 20, 2], // grass
+  [2, 20, 2], // dirt
+  [3, 20, 3], // stone
+  [4, 20, 4], // sand
+  [5, 20, 5], // gravel
+  [6, 20, 6], // snow
+  [6, 20, 3], // snowy_stone
+  [8, 20, 8], // andesite
+  [9, 20, 9], // tuff
+  [10, 20, 10], // chalk
+  [11, 20, 11], // shale
   [13, 12, 13], // oak_log
   [14, 14, 14], // oak_leaves
   [13, 15, 13], // birch_log
@@ -141,6 +142,7 @@ export const BASE = {
   spruce_leaves: "#2F5A2C",
   cherry_leaves: "#F0A9CF",
   cherry_dark: "#D27FB2",
+  cliff: "#C8793C", // the land's wall: warm against the green tops and the grey keel (stage5/C99)
 };
 
 // The grass of each region, sRGB — Minecraft's own biome colours, the meadow being the cut's
