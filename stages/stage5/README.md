@@ -41,8 +41,12 @@ height + climate field and a 10 s probe line. Its v4 measure is standing: R 300 
 181,003 continent columns + 1,251 islets, peak 140, keel −116, 50 lakes, 5,123 trees, eight
 biomes, 1,188,289 quads / 131 MB. `film/devices/continent/` is mounted by `one-world.js` from
 f1712; the hookup is landed (`2503a67`); the 43.733 s clock and s15's 160 f stand.
-The continent is whole at entry: `BIRTH.first` 1620, front 0–30 f, jitter 2 plus a one-block max
-filter, so the birth is not on screen; walls wait for the later of their two columns.
+The continent arrives in front of the camera (`C77`, 2026-12-05): a radial front out of the site, which
+stands in the void 75 blocks off the nearest land, so it opens at the shore at f1756 — the first frame
+the coast is in view — keyed 85–108 blocks ahead of the camera that flies it, far rim at f1912; a column
+draws as `wire` lines alone from 18 f before its birth, fills at birth and keeps the grid for 8 f; odd
+columns come 3 f late, so the leading edge is a checkerboard; faces are flat, one tone a tile, no sheen;
+walls wait for the later of their two columns.
 Look [`design/aesthetic.md`](design/aesthetic.md) · Slot 15, A27–A33 continent reading; set
 measure [`reference/nodes/stage5/node15/space.md`](../../reference/nodes/stage5/node15/space.md)
 · The continent; operational note [`probes/s15-continent/README.md`](probes/s15-continent/README.md). T6.4
