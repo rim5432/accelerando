@@ -10,6 +10,7 @@
 // `bottom` up to `heights`, its top face at `heights`; water, where there is any, stands to
 // `waterY`. Nothing reads a clock, and nothing rolls outside the seeded noise.
 
+import { easeRange } from "/film/systems/math.js";
 import {
   BIOME,
   FOREST,
@@ -21,6 +22,7 @@ import {
   TREE,
   TREE_KINDS,
   X10,
+  hex,
   roll,
   scaleOf,
 } from "./config.js";
@@ -29,11 +31,7 @@ import { makeRoute } from "./route.js";
 
 export const NONE = -32768;
 
-const smooth = (a, b, v) => {
-  const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
-const linear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
+const linear = (h) => hex(h).map((v) => (v / 255) ** 2.2);
 const mix3 = (a, b, t) => [
   a[0] + (b[0] - a[0]) * t,
   a[1] + (b[1] - a[1]) * t,
@@ -231,11 +229,11 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
         // cliffs north and west, shores south and east: the range meets a wall of air, the warm
         // side comes down to sand
         const bias =
-          0.6 * smooth(0.15, 0.75, -z / R) -
-          0.6 * smooth(0.2, 0.8, z / R) +
-          0.45 * smooth(0.15, 0.75, -x / R) -
-          0.3 * smooth(0.2, 0.8, x / R);
-        cliffF[i] = smooth(-0.25, 0.45, fbm(cx * 0.7 + 61.3, cz * 0.7 - 9.8, 2) + bias);
+          0.6 * easeRange(0.15, 0.75, -z / R) -
+          0.6 * easeRange(0.2, 0.8, z / R) +
+          0.45 * easeRange(0.15, 0.75, -x / R) -
+          0.3 * easeRange(0.2, 0.8, x / R);
+        cliffF[i] = easeRange(-0.25, 0.45, fbm(cx * 0.7 + 61.3, cz * 0.7 - 9.8, 2) + bias);
       }
       inside[i] = m > 0 ? 1 : 0;
     }
@@ -258,10 +256,10 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
         2.5 * fbm(x / 21 + 5.5, z / 21 + 9.9, 3) + 1.0 * fbm(x / 6.5 - 30.2, z / 6.5 + 14.8, 2);
       if (isle[i]) {
         const lump = 8 * (0.5 + 0.5 * fbm(x / 16 + isle[i] * 3.3, z / 16 - isle[i] * 5.1, 2));
-        hf[i] = 3.5 + (lump + detail) * smooth(0, 16, d);
+        hf[i] = 3.5 + (lump + detail) * easeRange(0, 16, d);
         continue;
       }
-      const regional = smooth(-0.1, 0.45, fbm(x / (170 * K) + 7.3, z / (170 * K) - 3.9, 2));
+      const regional = easeRange(-0.1, 0.45, fbm(x / (170 * K) + 7.3, z / (170 * K) - 3.9, 2));
       const hills =
         (6 + 34 * regional) * (0.45 + 0.55 * fbm(x / (64 * K) + 21.9, z / (64 * K) + 13.3, 4));
       const c = fbm(x / (250 * K) + 100.3, z / (250 * K) + 71.1, 3);
@@ -271,19 +269,19 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
         const gz = (z - l.z * R) / (l.sz * R);
         g = Math.max(g, l.w * Math.exp(-(gx * gx + gz * gz)));
       }
-      const mt = smooth(-0.08, 0.5, 0.75 * c + 1.05 * g - 0.25);
+      const mt = easeRange(-0.08, 0.5, 0.75 * c + 1.05 * g - 0.25);
       const rg = ridged(x / (78 * K) + 7.7, z / (78 * K) - 3.1, 4);
       // the range stands on a high floor and the ridges rise from it: no bowl inside it, only crests and the
       // notches between them
       const mount = mt ** 1.3 * 0.46 * R * (0.55 + 0.45 * rg ** 1.4);
       const h = 5 + (1 - mt) * hills + detail + mount;
-      const rimH = 3.5 + cliffF[i] * (9 + 0.5 * hills + 22 * smooth(0, 0.5, mt));
+      const rimH = 3.5 + cliffF[i] * (9 + 0.5 * hills + 22 * easeRange(0, 0.5, mt));
       // the cliff's foot wanders: buttresses and recesses, not one turned wall
       const foot =
         (82 - 70 * cliffF[i]) *
         K *
         (0.55 + 0.9 * (0.5 + 0.5 * fbm(x / 23 + 80.1, z / 23 - 12.6, 2)));
-      hf[i] = rimH + (h - rimH) * smooth(0, foot, d);
+      hf[i] = rimH + (h - rimH) * easeRange(0, foot, d);
     }
   }
 
@@ -350,11 +348,11 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
     for (let z = -R; z <= R; z++) {
       const i = at(x, z);
       if (!inside[i]) continue;
-      const keel = smooth(0, 26 * K * (isle[i] ? 0.45 : 1), dist[i]);
+      const keel = easeRange(0, 26 * K * (isle[i] ? 0.45 : 1), dist[i]);
       // the depth follows ridges, so the underside is roots and gullies and not one turned cone
       const roots = 0.72 + 0.5 * ridged(x / (95 * K) + 11.3, z / (95 * K) - 7.7, 3);
       const lump = (0.62 + 0.36 * fbm(x / (150 * K) + 9.4, z / (150 * K) + 77.7, 3)) * roots;
-      const crag = smooth(0.15, 0.6, keel) * 7 * fbm(x / 38 + 3.3, z / 38 - 44.1, 2);
+      const crag = easeRange(0.15, 0.6, keel) * 7 * fbm(x / 38 + 3.3, z / 38 - 44.1, 2);
       let b = -(3 + keel * (9 + 1.45 * Math.max(0, hb[i])) * lump) + crag;
       if (!isle[i])
         for (const s of LAYOUT.spires) {
@@ -589,7 +587,7 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
         const o =
           Math.min(5, 0.8 + 0.9 * w) *
           Math.sin((k * 6.283) / lam + phase) *
-          smooth(0, 10, Math.min(k, n - 1 - k));
+          easeRange(0, 10, Math.min(k, n - 1 - k));
         ox[k] = (-tz / tl) * o;
         oz[k] = (tx / tl) * o;
       }
@@ -720,13 +718,13 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
         0.5 +
           0.9 * fbm(x / (200 * K) - 44, z / (200 * K) + 28.5, 3) +
           (toWater[i] < 18 ? 0.35 : 0) -
-          0.45 * smooth(snow - 30, snow, h),
+          0.45 * easeRange(snow - 30, snow, h),
       ),
     );
-    let colour = mix3(G.meadow, G.forest, smooth(0.42, 0.72, humid));
-    colour = mix3(colour, G.taiga, 1 - smooth(0.2, 0.4, temp));
-    colour = mix3(colour, G.dry, smooth(0.62, 0.84, temp) * (1 - smooth(0.3, 0.5, humid)));
-    colour = mix3(colour, G.cold, smooth(snow - 24, snow - 8, h));
+    let colour = mix3(G.meadow, G.forest, easeRange(0.42, 0.72, humid));
+    colour = mix3(colour, G.taiga, 1 - easeRange(0.2, 0.4, temp));
+    colour = mix3(colour, G.dry, easeRange(0.62, 0.84, temp) * (1 - easeRange(0.3, 0.5, humid)));
+    colour = mix3(colour, G.cold, easeRange(snow - 24, snow - 8, h));
     const grain = 0.96 + 0.08 * roll(x, z, seed + 3);
     tint[i * 3] = colour[0] * grain;
     tint[i * 3 + 1] = colour[1] * grain;
@@ -763,7 +761,7 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
     const forest = FOREST[biome];
     const grove =
       biome === BIOME.FOREST || biome === BIOME.BIRCH || biome === BIOME.TAIGA
-        ? 0.35 + 1.3 * smooth(-0.22, 0.28, fbm(x / 46 + 77.7, z / 46 - 33.1, 2))
+        ? 0.35 + 1.3 * easeRange(-0.22, 0.28, fbm(x / 46 + 77.7, z / 46 - 33.1, 2))
         : 1;
     // a crest of the hash gives none touching and none in rows — one tree in nine columns at
     // most — and a second roll thins the crests to the biome's density
@@ -793,13 +791,12 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
 
   const depth = new Int16Array(size);
   for (const i of land) depth[i] = heights[i] - bottom[i];
-  const round = (v) => Math.round(v);
-  const inGridR = (x, z) => inGrid(round(x), round(z));
+  const inGridR = (x, z) => inGrid(Math.round(x), Math.round(z));
 
   // The surface a camera clears at a point: the ground, the water over it, or nothing over the void.
   const groundAt = (x, z) => {
     if (!inGridR(x, z)) return -1e3;
-    const i = at(round(x), round(z));
+    const i = at(Math.round(x), Math.round(z));
     return inside[i] ? Math.max(heights[i], waterY[i]) : -1e3;
   };
   const rimAt = (deg) => {
@@ -808,7 +805,7 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
     for (let q = 0; q <= R; q += 0.5) {
       if (
         !inGridR(Math.sin(a) * q, Math.cos(a) * q) ||
-        !inside[at(round(Math.sin(a) * q), round(Math.cos(a) * q))]
+        !inside[at(Math.round(Math.sin(a) * q), Math.round(Math.cos(a) * q))]
       )
         break;
       r = q;
@@ -839,9 +836,9 @@ export function buildWorld({ R = X10, seed = SEED } = {}) {
     falls,
     route,
     at,
-    heightAt: (x, z) => (inGridR(x, z) ? heights[at(round(x), round(z))] : -1e3),
-    matAt: (x, z) => (inGridR(x, z) ? mats[at(round(x), round(z))] : 0),
-    biomeAt: (x, z) => (inGridR(x, z) ? biomes[at(round(x), round(z))] : 0),
+    heightAt: (x, z) => (inGridR(x, z) ? heights[at(Math.round(x), Math.round(z))] : -1e3),
+    matAt: (x, z) => (inGridR(x, z) ? mats[at(Math.round(x), Math.round(z))] : 0),
+    biomeAt: (x, z) => (inGridR(x, z) ? biomes[at(Math.round(x), Math.round(z))] : 0),
     groundAt,
     rimAt,
     xOf,

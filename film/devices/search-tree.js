@@ -13,10 +13,9 @@
 //
 // The head itself is not this module's: `film/systems/beam.js` draws it at `park`.
 import { PALETTE } from "/film/systems/tokens.js";
+import { clamp01, smoothstep } from "/film/systems/math.js";
 import { FILM } from "/film/timing.js";
 import { SEARCH_TREE_LAYOUT as LAYOUT } from "./search-tree-layout.js";
-
-export const SEARCH_TREE_SEED = 1133;
 
 // The mount hands `play` the frames since the arrival pulse (layers/world.html · `changeAt`);
 // the device's own growth clock is seconds from the window's first frame. The entrance starts on
@@ -35,9 +34,6 @@ const RIB_HALF = 0.018;
 const JOINT_WIRE = 0.125;
 const JOINT_LIT = 0.15;
 const ROOT_GLOW = 0.38;
-
-const clamp01 = (p) => Math.min(Math.max(p, 0), 1);
-const smooth = (p) => p * p * (3 - 2 * p);
 
 // A round, glowing joint: a radial sprite, white at the middle, nothing at the rim. Baked once;
 // a headless read gets no map and draws square points (only the geometry matters there).
@@ -726,23 +722,24 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
     if (secs >= SEARCH.start) {
       live = true;
       if (secs < SEARCH.tryEnd) {
-        wrongU = smooth((secs - SEARCH.start) / (SEARCH.tryEnd - SEARCH.start));
+        wrongU = smoothstep((secs - SEARCH.start) / (SEARCH.tryEnd - SEARCH.start));
       } else if (secs < SEARCH.waitEnd) {
         wrongU = 1;
       } else if (secs < SEARCH.backEnd) {
         wrongU =
-          1 - (1 - forkFrac) * smooth((secs - SEARCH.waitEnd) / (SEARCH.backEnd - SEARCH.waitEnd));
+          1 -
+          (1 - forkFrac) * smoothstep((secs - SEARCH.waitEnd) / (SEARCH.backEnd - SEARCH.waitEnd));
       } else {
         wrongU = forkFrac;
       }
       const pAnswer = clamp01((secs - SEARCH.backEnd) / (SEARCH.answerEnd - SEARCH.backEnd));
-      yesU = secs < SEARCH.waitEnd ? 0 : smooth(pAnswer);
+      yesU = secs < SEARCH.waitEnd ? 0 : smoothstep(pAnswer);
     }
     writeRibs(litRib.pos, litSegs, t, q);
     writeRibs(ghostRib.pos, litSegs, t, q);
     litRib.geo.attributes.position.needsUpdate = true;
     ghostRib.geo.attributes.position.needsUpdate = true;
-    const gates = answerGates(yesU, q, smooth(clamp01((secs - SEARCH.backEnd) / 0.2)));
+    const gates = answerGates(yesU, q, smoothstep(clamp01((secs - SEARCH.backEnd) / 0.2)));
     // The ghost is painted out exactly where the pink arrives, link by link, so the spine never
     // reads as pink-on-grey (which saturates to white under additive light).
     const wireC = wireColor;
@@ -766,11 +763,11 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
     const trailFade = clamp01(1 - q * 1.4);
     // The wrong branch's ink is cleared by the answer: the walk back erases the branch, and the
     // shared prefix is repainted by the spine itself.
-    const clear = smooth(clamp01((secs - SEARCH.backEnd) / 0.3));
+    const clear = smoothstep(clamp01((secs - SEARCH.backEnd) / 0.3));
     wrongTrail.mat.opacity = 0.85 * (1 - clear) * trailFade;
     // The pencil line fades the moment it lands, leaving the verified spine lit (the reference's
     // hold has no white line, only the beam's path and the head).
-    const land = 1 - smooth(clamp01((secs - SEARCH.answerEnd) / 0.28));
+    const land = 1 - smoothstep(clamp01((secs - SEARCH.answerEnd) / 0.28));
     yesTrail.mat.opacity = 0.9 * land * trailFade;
 
     const cur =
@@ -778,8 +775,8 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
         ? trailPoint(yesTrail, yesU)
         : trailPoint(wrongTrail, wrongU);
     if (cursor) {
-      const fadeIn = smooth(clamp01((secs - SEARCH.start) / 0.14));
-      const fadeOut = 1 - smooth(clamp01((secs - SEARCH.answerEnd) / 0.22));
+      const fadeIn = smoothstep(clamp01((secs - SEARCH.start) / 0.14));
+      const fadeOut = 1 - smoothstep(clamp01((secs - SEARCH.answerEnd) / 0.22));
       const breath =
         secs >= SEARCH.waitEnd && secs < SEARCH.backEnd ? 1 + 0.1 * Math.sin(secs * 12.5) : 1;
       cursor.position.set(cur[0], cur[1], cur[2]);
@@ -787,12 +784,12 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
       cursor.scale.setScalar(JOINT_LIT * 1.9 * breath);
     }
     if (wait) {
-      const appear = smooth(clamp01((secs - (SEARCH.tryEnd - 0.02)) / 0.18));
-      const leave = 1 - smooth(clamp01((secs - SEARCH.waitEnd) / 0.16));
+      const appear = smoothstep(clamp01((secs - (SEARCH.tryEnd - 0.02)) / 0.18));
+      const leave = 1 - smoothstep(clamp01((secs - SEARCH.waitEnd) / 0.16));
       wait.material.opacity = 0.94 * appear * leave * trailFade;
     }
     if (verdict) {
-      const appear = smooth(clamp01((secs - (SEARCH.answerEnd - 0.06)) / 0.18));
+      const appear = smoothstep(clamp01((secs - (SEARCH.answerEnd - 0.06)) / 0.18));
       const pop = 0.95 + 0.05 * appear;
       verdict.material.opacity = 0.96 * appear * trailFade;
       verdict.scale.set(1.82 * pop, 0.75 * pop, 1);
@@ -800,7 +797,7 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
 
     for (const sprite of rootGlows) {
       const age = secs;
-      const k = age < 0 ? 0 : smooth(Math.min(age / 0.12, 1)) * clamp01(1 - q * 1.2);
+      const k = age < 0 ? 0 : smoothstep(Math.min(age / 0.12, 1)) * clamp01(1 - q * 1.2);
       sprite.material.opacity = sprite.userData.alpha * k;
     }
   }
@@ -814,25 +811,6 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
     pose(secs);
   }
 
-  // The lit path's current tip at time t.
-  function frontAt(t, out3 = new THREE.Vector3()) {
-    for (let k = litChain.length - 1; k >= 1; k--) {
-      const child = nodes[litChain[k]];
-      const g = clamp01((t - child.birth) / GROW_LEN);
-      if (g > 0) {
-        const parent = nodes[child.parent].p;
-        out3.set(
-          parent[0] + (child.p[0] - parent[0]) * g,
-          parent[1] + (child.p[1] - parent[1]) * g,
-          parent[2] + (child.p[2] - parent[2]) * g,
-        );
-        return out3;
-      }
-    }
-    out3.set(...nodes[0].p);
-    return out3;
-  }
-
   const sharp = park.clone();
 
   return {
@@ -843,7 +821,6 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
     flat: false,
     soft: undefined,
     facts,
-    frontAt,
     count: segments.length,
     byKind: {
       wire: segments.length,

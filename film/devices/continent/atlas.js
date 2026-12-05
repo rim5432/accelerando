@@ -8,9 +8,7 @@
 // Layout: 8 columns × 3 rows, 32 px a cell, a 16 px picture with an 8 px margin that repeats the edge, so a mip never
 // bleeds one tile into its neighbour.
 
-import { BASE, CELL_PX, TILE_COLS, TILE_PX, TILES } from "./config.js";
-
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+import { BASE, CELL_PX, TILE_COLS, TILE_PX, TILES, hex } from "./config.js";
 
 // Grass as light alone: the cut's own multiplier, over its top of 1.24, stored as sRGB so the sampler gives back k/1.24.
 const TINT = 64;
@@ -30,7 +28,7 @@ function tilePixels(name) {
 }
 
 export const ATLAS_COLS = TILE_COLS;
-export const ATLAS_ROWS = Math.ceil(TILES.length / TILE_COLS);
+const ATLAS_ROWS = Math.ceil(TILES.length / TILE_COLS);
 export const ATLAS_WIDTH = ATLAS_COLS * CELL_PX;
 export const ATLAS_HEIGHT = ATLAS_ROWS * CELL_PX;
 

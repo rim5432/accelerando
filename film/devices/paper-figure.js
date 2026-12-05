@@ -18,6 +18,8 @@
 // every stroke is a closed form of the absolute time `t`, and a seek draws the frame from its
 // time alone.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
+import { clamp01, ease01 } from "/film/systems/math.js";
+import { lcg } from "/film/systems/random.js";
 import { FILM } from "/film/timing.js";
 
 const CIRCLE_SEGMENTS = 144;
@@ -105,12 +107,6 @@ const STATIONS = [
   ["N", 0, 2.5, 0.2, 0.02, 1.1],
   ["P", 2.231, 1.55, 0.02, 0.24, 2.4],
 ];
-
-const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
-const smooth = (p) => {
-  const q = clamp01(p);
-  return q * q * (3 - 2 * q);
-};
 
 // The ink is a ribbon, not a one-pixel line: a stroke is a strip of quads on the plane, `width`
 // world units wide and easing to `TAPER` of it by its end (a hand letting off as it finishes).
@@ -308,8 +304,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
 
   // Star field behind the ink: the void band behind the figure. Seeded
   // LCG, laid out once; the points do not move with the figure.
-  let seed = STAR_SEED;
-  const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const chance = lcg(STAR_SEED);
   const starPos = new Float32Array(STAR_COUNT * 3);
   for (let k = 0; k < STAR_COUNT; k++) {
     starPos[3 * k] = (chance() - 0.5) * 14;
@@ -438,11 +433,11 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     if (next === null) {
       // after the last stroke: back to A, then rest there
       const last = PEN[PEN.length - 1];
-      const q = smooth((secs - last.el.t1) / RETURN);
+      const q = ease01((secs - last.el.t1) / RETURN);
       return [last.end[0] + (A[0] - last.end[0]) * q, last.end[1] + (A[1] - last.end[1]) * q];
     }
     if (prev === null) return [A[0], A[1]];
-    const q = smooth((secs - prev.el.t1) / Math.max(next.el.t0 - prev.el.t1, 0.001));
+    const q = ease01((secs - prev.el.t1) / Math.max(next.el.t0 - prev.el.t1, 0.001));
     return [
       prev.end[0] + (next.start[0] - prev.end[0]) * q,
       prev.end[1] + (next.start[1] - prev.end[1]) * q,
@@ -482,10 +477,10 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
       if (t <= 0 || t >= end) continue;
       const e =
         t < p.rise
-          ? smooth(t / p.rise)
+          ? ease01(t / p.rise)
           : t < p.rise + p.hold
             ? 1
-            : 1 - smooth((t - p.rise - p.hold) / p.fall);
+            : 1 - ease01((t - p.rise - p.hold) / p.fall);
       h = Math.max(h, p.amp * RES_CAP * e);
     }
     return h;
@@ -498,7 +493,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
       for (let vi = 0; vi < attr.count; vi++) {
         const idx = Math.min(el.segments - 1, Math.floor(vi / el.vps));
         const age = secs - (el.t0 + (idx / el.segments) * span);
-        const cool = 1 - smooth(Math.min(1, Math.max(0, age / COOL)));
+        const cool = 1 - ease01(Math.min(1, Math.max(0, age / COOL)));
         const h = Math.max(res, cool);
         // The freshest ink and the ring's crest go white-hot before they settle.
         const lift = Math.max(0, h - 0.72) / 0.28;
@@ -601,8 +596,8 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     built.opacity = 0.6 + 0.38 * res;
 
     for (const st of stations) {
-      const dotP = smooth((secs - st.land) / 0.1);
-      const labelP = smooth((secs - st.land - 0.08) / 0.16);
+      const dotP = ease01((secs - st.land) / 0.1);
+      const labelP = ease01((secs - st.land - 0.08) / 0.16);
       st.dot.visible = dotP > 0;
       st.dot.scale.setScalar(0.5 + 0.5 * dotP);
       st.label.visible = labelP > 0;
@@ -617,11 +612,11 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     // the station framing. Exit (beat C): the figure enlarges and slides off up-left;
     // the stars do not follow. No roll (stage5/A15).
     if (seg === "A") {
-      const q = smooth(secs / A_END);
+      const q = ease01(secs / A_END);
       figure.scale.setScalar(1 + 0.05 * (1 - q));
       figure.position.set(0, 0, 0);
     } else if (seg === "C") {
-      const q = smooth((secs - C_START) / (C_END - C_START));
+      const q = ease01((secs - C_START) / (C_END - C_START));
       figure.scale.setScalar(1 + 0.3 * q);
       figure.position.set(-0.55 * q, 0.35 * q, 0);
     } else {

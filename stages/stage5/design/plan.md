@@ -35,14 +35,15 @@
 > “派专家优化，然后显示提交” — opened the eighth period, [`policy.md`](policy.md) · P8
 > ([`choices.md`](choices.md) · C88): the stage's eight device modules read a second time against
 > `stage1/K20` and `stage1/K21` and paid comments-only, no code line moved (`T13.1`, `L110`);
-> the dead names and their owners are `T13.2`, in work.
+> the dead names and their owners are `T13.2`, landed at `L111`, the period sealed on its lines'
+> landing.
 
 > **The one question.** Does each node stand?
 
 Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
 Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to one exit contract; `E<n>` is a
 task's base row and `E<n>.<k>` a second. `E1`, `E2`, `E3.2`, `E4` and `E5` stand; `E6`–`E9`,
-`E11` and `E12` are none; `E10` and `E13` are retired (`C40`, `stage2/C128`; `C88`).
+`E11`, `E12` and `E13.2` are none; `E10` and `E13` are retired (`C40`, `stage2/C128`; `C88`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md) — its
 numbered `A` clauses, the page's citable form (`C41`). Stations: [`reference/nodes/stage5`](../../../reference/nodes/stage5/README.md#the-acts-space). Camera:
@@ -614,12 +615,21 @@ ledger and s18's HUD overlap at 81.099 s stay open.
   `shakeAt`, read by stage 4's tunnel snapshot (`C90`); the review's findings, owed beside them
   (`C91`, `C92`).
 - **T13.2** The dead and the owners: the unused names and the exports without readers the reading
-  found, each paid or entered as a debt with the stage that pays it. In work; its row follows.
+  found, each paid or entered as a debt with the stage that pays it — the names nothing reads
+  removed (`SEARCH_TREE_SEED`, `WOODY`, `BIOME_NAMES`, `ROUTE_PTS`, `starAlphaAt`), `ATLAS_ROWS`
+  and `frontAge` unexported, the aliases inlined, the twice-built `geodesic` given one owner in
+  the new `film/systems/icosphere.js` (`T13.2`'s one new module) read by `self-build.js` and
+  `world-seed.js`, the continent's
+  hex parse one owner in `continent/config.js`, and the local clamps and eases of eight files
+  replaced by the shared ones; thirteen files, 256 lines written and 408 removed, every frame
+  byte-identical; the findings the line could not pay owed as `C93`–`C97`
+  (`C88`; `E13.2`; `L111`).
 - Out of scope: any change to what a frame shows; a module or export a reader still has; the
   owner's read of P7's cut; the mount half of `T11`; the slots' own reads (`T4`–`T9`).
-- *Comes to:* the debts' rows, `E13` retired and `L110`; then `T13.2`'s.
+- *Comes to:* the debts' rows, `E13` retired and `L110`; then `T13.2`'s — `E13.2`, `L111`.
 
-**Status.** `T13.1` done — `L110` (`C88`, `R101`); `T13.2` in work.
+**Status.** `T13.1` done — `L110` (`C88`, `R101`); `T13.2` done — `L111` (`C88`, `C93`–`C97`,
+`E13.2`).
 
 ## Staging and camera
 

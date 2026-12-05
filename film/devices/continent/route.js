@@ -3,12 +3,9 @@
 // marked on it. The field carves the valley, the lake basin and the river along it; the camera
 // flies it. Pure geometry: no grid, no clock.
 
+import { easeRange } from "/film/systems/math.js";
 import { LAYOUT } from "./config.js";
 
-const smooth = (a, b, v) => {
-  const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
 // Catmull-Rom through four values, 0.5 tension.
 const cr = (p0, p1, p2, p3, t) =>
   0.5 *
@@ -16,8 +13,6 @@ const cr = (p0, p1, p2, p3, t) =>
     (-p0 + p2) * t +
     (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t +
     (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3);
-
-export const ROUTE_PTS = LAYOUT.route;
 
 export function makeRoute(R, K = 1) {
   const P = LAYOUT.route.map(([x, z, y]) => [x * R, z * R, y * K]);
@@ -77,7 +72,7 @@ export function makeRoute(R, K = 1) {
   const lakeTo = at(controlU[LAYOUT.lake[1]]).s;
   // 0 → 1 across the gorge, from the valley's head to the col; the lake's place along the line,
   // as 0 → 1 → 0 across its own length, -1 off it.
-  const gorge = (u) => smooth(controlU[LAYOUT.gorge[0]], controlU[LAYOUT.gorge[1]], u);
+  const gorge = (u) => easeRange(controlU[LAYOUT.gorge[0]], controlU[LAYOUT.gorge[1]], u);
   const lakeV = (s) => (s > lakeFrom && s < lakeTo ? (s - lakeFrom) / (lakeTo - lakeFrom) : -1);
   return { pts, total, count, kCol, controlU, lakeFrom, lakeTo, gorge, lakeV };
 }

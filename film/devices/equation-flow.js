@@ -20,6 +20,8 @@
 //
 // The mount contract is film/layers/world.html: object, park, play, sharp, flat, soft, facts.
 import { CHANGE, NODES } from "/film/timing.js";
+import { clamp01 } from "/film/systems/math.js";
+import { lcg } from "/film/systems/random.js";
 import { PALETTE } from "/film/systems/tokens.js";
 
 const NODE = NODES.find((n) => n.id === "s18");
@@ -130,17 +132,10 @@ const GLYPHS = {
   "²": { w: 0.4, strokes: [[0.06, 1.2, 0.18, 1.26, 0.3, 1.2, 0.32, 1.1, 0.08, 0.9, 0.36, 0.9]] },
 };
 
-const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
 const smoother = (v) => {
   const u = clamp01(v);
   return u * u * u * (u * (u * 6 - 15) + 10);
 };
-
-// A seeded LCG (stage0/film convention): the layout is reproducible from the seed, never from Math.random.
-function seeded(seed) {
-  let s = seed;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
 
 // Catmull–Rom through a stroke's points, eight to a span.
 function curve(points, straight) {
@@ -253,7 +248,7 @@ const WIRE_FRAGMENT = /* glsl */ `
 // The wire's geometry: every span of every stroke a quad of the wire's width, lengthened half a width at each end so
 // the joints close; each vertex carries its glyph, its place in the glyph's writing order and the span's seed.
 function wireOf(THREE, glyphs, seed) {
-  const chance = seeded(seed);
+  const chance = lcg(seed);
   const position = [];
   const glyph = [];
   const along = [];
@@ -300,7 +295,7 @@ function wireOf(THREE, glyphs, seed) {
 // The dust's layout: a grain to every so much of the strokes' length, at even arc spacing with a jitter, each with its
 // seed and the ray it will burst along — tilted to the picture's plane, so the burst reads as rays from the front.
 function dustOf(glyphs, seed) {
-  const chance = seeded(seed);
+  const chance = lcg(seed);
   const total = glyphs.reduce(
     (sum, g) => sum + g.strokes.reduce((s, stroke) => s + stroke.along.at(-1), 0),
     0,

@@ -27,6 +27,8 @@ import { bakeShade } from "/film/devices/continent/shade.js";
 import { makeWorldView } from "/film/devices/continent/view.js";
 import { BIRTH as CONTINENT_BIRTH, PLACE } from "/film/devices/continent/place.js";
 import { LENS, makeCameraSystem } from "/film/systems/camera.js";
+import { lerp } from "/film/systems/math.js";
+import { lcg } from "/film/systems/random.js";
 import { FILM, GATES, NODES } from "/film/timing.js";
 
 const DISC_R = 15; // the island's edge radius, world units: half a unit a block, the camera line set on it
@@ -109,7 +111,6 @@ const scanAt = (frame) => {
   return [SCAN.z0 + (SCAN.z1 - SCAN.z0) * p, ramp * fade];
 };
 const BLACK = GATES.find((gate) => gate.kind === "black");
-const between = (a, b, u) => a + (b - a) * u;
 
 const smooth01 = (u) => {
   const v = Math.min(Math.max(u, 0), 1);
@@ -152,11 +153,10 @@ export function skyAt(frame) {
   };
 }
 
-// Seeded star field, film px: fixed positions and weights; the sky canvas draws them at the
-// alpha `starAlphaAt` gives. Screen-fixed — the sky is at infinity, no parallax.
+// Seeded star field, film px: fixed positions and weights. Screen-fixed — the sky is at
+// infinity, no parallax.
 export const STARS = (() => {
-  let s = 1999;
-  const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const rand = lcg(1999);
   const field = [];
   for (let i = 0; i < 130; i++)
     field.push({
@@ -167,10 +167,6 @@ export const STARS = (() => {
     });
   return field;
 })();
-
-export function starAlphaAt(frame) {
-  return smooth01((frame - 1846) / 10);
-}
 
 // The sun disc's place and strength at the instant, film px; null when the sun is out.
 export function sunAt(frame) {
@@ -321,9 +317,9 @@ export function makeOneWorld(THREE) {
     const light = smooth01((frame - LIGHT.from) / LIGHT.over); // 1 from LIGHT's end on: slots 17 and 18 as before
     const bloomAt =
       light *
-      between(
-        between(
-          between(
+      lerp(
+        lerp(
+          lerp(
             BLOOM.to * smooth01((since - BLOOM.from) / BLOOM.ramp) +
               (bloom.end - BLOOM.to) * smooth01(wash / bloom.until),
             SETTLE.bloom[0],
@@ -335,8 +331,8 @@ export function makeOneWorld(THREE) {
         RETURN.bloom,
         again,
       );
-    const floodAt = between(
-      between(smooth01((wash - bleach[0]) / (bleach[1] - bleach[0])), SETTLE.flood, back),
+    const floodAt = lerp(
+      lerp(smooth01((wash - bleach[0]) / (bleach[1] - bleach[0])), SETTLE.flood, back),
       RETURN.flood,
       again,
     );
@@ -348,8 +344,8 @@ export function makeOneWorld(THREE) {
     }
     const spread = Math.min(Math.max((wash - halo.from) / (1 - halo.from), 0), 1) ** halo.power;
     sky.material.uniforms.glow.value.set(
-      between(between(halo.width[0], halo.width[1], spread), SETTLE.halo[1], back) * haloScale,
-      between(smooth01(spread / 0.35), SETTLE.halo[0], back) * (1 - off),
+      lerp(lerp(halo.width[0], halo.width[1], spread), SETTLE.halo[1], back) * haloScale,
+      lerp(smooth01(spread / 0.35), SETTLE.halo[0], back) * (1 - off),
       spread,
     );
     sky.material.uniforms.top.value.set(now.top);

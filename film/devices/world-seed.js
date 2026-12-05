@@ -17,6 +17,8 @@
 // left it, s13's dock, and the device parks that dock's offset; the lineage draws its own exposure (`pass`).
 // facts carries the mount and hand-off numbers for the camera line and slot 15.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
+import { ease01, lerp, progress } from "/film/systems/math.js";
+import { geodesic } from "/film/systems/icosphere.js";
 import { EXIT, makeLineage } from "/film/devices/self-build.js";
 import { makeCameraSystem } from "/film/systems/camera.js";
 import { frontAt } from "/film/devices/island-birth.js";
@@ -101,111 +103,7 @@ export function headAbove(rig, rise = HEAD_RISE) {
   return rig.curve.pointAt((a + b) / 2);
 }
 
-const clamp01 = (p) => Math.min(Math.max(p, 0), 1);
-const smooth = (p) => {
-  const x = clamp01(p);
-  return x * x * (3 - 2 * x);
-};
-const seg = (f, a, b) => clamp01((f - a) / (b - a));
-const lerp = (a, b, u) => a + (b - a) * u;
-
 // ── geodesic shells ──────────────────────────────────────────────────────────────────────────
-const ICO_T = (1 + Math.sqrt(5)) / 2;
-
-function geodesic(n) {
-  const raw = [
-    [-1, ICO_T, 0],
-    [1, ICO_T, 0],
-    [-1, -ICO_T, 0],
-    [1, -ICO_T, 0],
-    [0, -1, ICO_T],
-    [0, 1, ICO_T],
-    [0, -1, -ICO_T],
-    [0, 1, -ICO_T],
-    [ICO_T, 0, -1],
-    [ICO_T, 0, 1],
-    [-ICO_T, 0, -1],
-    [-ICO_T, 0, 1],
-  ];
-  const verts = raw.map(([x, y, z]) => {
-    const l = Math.hypot(x, y, z) || 1;
-    return [x / l, y / l, z / l];
-  });
-  const faces = [
-    [0, 11, 5],
-    [0, 5, 1],
-    [0, 1, 7],
-    [0, 7, 10],
-    [0, 10, 11],
-    [1, 5, 9],
-    [5, 11, 4],
-    [11, 10, 2],
-    [10, 7, 6],
-    [7, 1, 8],
-    [3, 9, 4],
-    [3, 4, 2],
-    [3, 2, 6],
-    [3, 6, 8],
-    [3, 8, 9],
-    [4, 9, 5],
-    [2, 4, 11],
-    [6, 2, 10],
-    [8, 6, 7],
-    [9, 8, 1],
-  ];
-  const byKey = new Map();
-  const pts = [];
-  const id = (v) => {
-    const k = `${v[0].toFixed(5)},${v[1].toFixed(5)},${v[2].toFixed(5)}`;
-    let i = byKey.get(k);
-    if (i === undefined) {
-      i = pts.length;
-      byKey.set(k, i);
-      pts.push(v);
-    }
-    return i;
-  };
-  const edges = new Map();
-  const link = (a, b) => {
-    const k = a < b ? `${a},${b}` : `${b},${a}`;
-    if (!edges.has(k)) edges.set(k, [a, b]);
-  };
-  for (const [ai, bi, ci] of faces) {
-    const A = verts[ai];
-    const B = verts[bi];
-    const C = verts[ci];
-    const grid = [];
-    for (let i = 0; i <= n; i++) {
-      grid[i] = [];
-      for (let j = 0; j <= n - i; j++) {
-        const k = n - i - j;
-        const v = [
-          (A[0] * i + B[0] * j + C[0] * k) / n,
-          (A[1] * i + B[1] * j + C[1] * k) / n,
-          (A[2] * i + B[2] * j + C[2] * k) / n,
-        ];
-        const l = Math.hypot(v[0], v[1], v[2]) || 1;
-        grid[i][j] = id([v[0] / l, v[1] / l, v[2] / l]);
-      }
-    }
-    for (let i = 0; i < n; i++) {
-      for (let j = 0; j < n - i; j++) {
-        const a = grid[i][j];
-        const b = grid[i + 1][j];
-        const c = grid[i][j + 1];
-        link(a, b);
-        link(b, c);
-        link(c, a);
-        if (i + j <= n - 2) {
-          const d = grid[i + 1][j + 1];
-          link(b, d);
-          link(d, c);
-        }
-      }
-    }
-  }
-  return { pts, edges: [...edges.values()] };
-}
 
 // LineSegments positions for a unit wire sphere.
 function linePositions(pts, edges) {
@@ -437,12 +335,13 @@ export function makeWorldSeed(THREE, materials = {}) {
   function seedState(f) {
     const R =
       1.35 +
-      0.28 * smooth(seg(f, 1621, 1628)) +
-      0.43 * smooth(seg(f, 1628, 1646)) -
-      0.34 * smooth(seg(f, 1646, 1652)) -
-      0.38 * smooth(seg(f, 1652, 1666)) -
-      0.67 * smooth(seg(f, SPIRAL_0, SPIRAL_END));
-    const fogA = 0.18 * smooth(seg(f, 1608, 1618)) * (1 - smooth(seg(f, SPIRAL_0, SPIRAL_END)));
+      0.28 * ease01(progress(f, 1621, 1628)) +
+      0.43 * ease01(progress(f, 1628, 1646)) -
+      0.34 * ease01(progress(f, 1646, 1652)) -
+      0.38 * ease01(progress(f, 1652, 1666)) -
+      0.67 * ease01(progress(f, SPIRAL_0, SPIRAL_END));
+    const fogA =
+      0.18 * ease01(progress(f, 1608, 1618)) * (1 - ease01(progress(f, SPIRAL_0, SPIRAL_END)));
     return { R, fogA };
   }
 
@@ -463,26 +362,24 @@ export function makeWorldSeed(THREE, materials = {}) {
     // The core: absent until it ignites abruptly at f1616–1618; the seed's centre through the
     // growth; the upper dot at the implosion's end, standing at the ring's centre while the island
     // rises round it; fading at ground level by the seam.
-    const igniteA = smooth(seg(f, IGNITE, IGNITE + 1));
-    const toDot = smooth(seg(f, SPIRAL_END - 2, SPIRAL_END + 1));
-    const rise = smooth(seg(f, 1675, 1680));
+    const igniteA = ease01(progress(f, IGNITE, IGNITE + 1));
+    const toDot = ease01(progress(f, SPIRAL_END - 2, SPIRAL_END + 1));
+    const rise = ease01(progress(f, 1675, 1680));
     const coreX = lerp(lerp(SEED.centre[0], DOTS.upper[0], toDot), CORE_TOP[0], rise);
     const coreY = lerp(lerp(SEED.centre[1], DOTS.upper[1], toDot), CORE_TOP[1], rise);
-    const coreY2 = coreY;
-    const coreX2 = coreX;
     // Visible radii: the growth's core ≈28 capture px, the dot ≈17.
     const visR = lerp(0.22, DOTS.rUpper, toDot);
-    const coreA = igniteA * (1 - seg(f, CORE_FADE_0, CORE_GONE));
+    const coreA = igniteA * (1 - progress(f, CORE_FADE_0, CORE_GONE));
     core.visible = coreA > 0.01;
     if (core.visible) {
-      core.position.set(coreX2, coreY2, -0.45 * rise);
+      core.position.set(coreX, coreY, -0.45 * rise);
       const S = (2 * visR) / 0.3; // sprite half-width for a 0.3 bright fraction
       core.scale.set(S, S * 0.91, 1);
       core.material.opacity = Math.max(coreA, 0.95 * igniteA);
     }
     // The lower dot of the stacked pair, bright at the spiral's end, gone as the ring opens.
     const lowerA =
-      smooth(seg(f, DOTS_FRAME - 2, DOTS_FRAME + 1)) * (1 - smooth(seg(f, 1678, 1680)));
+      ease01(progress(f, DOTS_FRAME - 2, DOTS_FRAME + 1)) * (1 - ease01(progress(f, 1678, 1680)));
     dotLower.visible = lowerA > 0.01;
     if (dotLower.visible) {
       dotLower.position.set(DOTS.lower[0], DOTS.lower[1], 0);
@@ -492,11 +389,11 @@ export function makeWorldSeed(THREE, materials = {}) {
     }
 
     // The earlier selves hang below the seed and sink out of the frame through the growth.
-    const selfA = 0.8 * smooth(seg(f, 1646, 1656));
+    const selfA = 0.8 * ease01(progress(f, 1646, 1656));
     SELVES.forEach((s, i) => {
       const mesh = selves[i];
       const y = s.y0 - s.sink * Math.max(0, f - GROW_0);
-      const a = selfA * (1 - smooth(seg(f, s.fade0, s.fade0 + 10)));
+      const a = selfA * (1 - ease01(progress(f, s.fade0, s.fade0 + 10)));
       mesh.visible = a > 0.01 && y + s.r > FRAME_BOTTOM;
       if (!mesh.visible) return;
       mesh.position.set(s.x, y, 0.2);
@@ -505,20 +402,22 @@ export function makeWorldSeed(THREE, materials = {}) {
     });
 
     // The small bars glyph beside the line, left of the dots at the spiral's end.
-    const barA = 0.6 * smooth(seg(f, 1584, 1596)) * (1 - smooth(seg(f, 1690, 1700)));
+    const barA = 0.6 * ease01(progress(f, 1584, 1596)) * (1 - ease01(progress(f, 1690, 1700)));
     bar.visible = barA > 0.01;
     if (bar.visible) {
-      bar.position.set(-0.31, -1.54 - 0.2 * smooth(seg(f, GROW_0, SPIRAL_END)), 0.2);
+      bar.position.set(-0.31, -1.54 - 0.2 * ease01(progress(f, GROW_0, SPIRAL_END)), 0.2);
       bar.material.opacity = barA;
     }
 
     // The lattice folds onto the ring as the mesh implodes; the ring widens past the newborn ground, thins
     // to a hairline and fades as the camera cranes up over the rim.
     const ringR =
-      lerp(RING.r0, RING.r1, smooth(seg(f, RING_0, RING_FULL))) +
+      lerp(RING.r0, RING.r1, ease01(progress(f, RING_0, RING_FULL))) +
       0.1 * Math.min(18, Math.max(0, f - RING_FULL));
     const ringA =
-      0.9 * smooth(seg(f, RING_0 - 3, RING_0 - 1)) * (1 - smooth(seg(f, RING_FADE_0, RING_GONE)));
+      0.9 *
+      ease01(progress(f, RING_0 - 3, RING_0 - 1)) *
+      (1 - ease01(progress(f, RING_FADE_0, RING_GONE)));
     ring.visible = ringA > 0.01;
     halo.visible = ring.visible;
     if (ring.visible) {
@@ -526,20 +425,21 @@ export function makeWorldSeed(THREE, materials = {}) {
       halo.position.set(RING.x, RING_Y, RING_Z);
       halo.scale.setScalar(ringR);
       halo.material.opacity = 0.5 * ringA;
-      ringMat.uniforms.fold.value = smooth(seg(f, SPIRAL_END, RING_0 + 2));
+      ringMat.uniforms.fold.value = ease01(progress(f, SPIRAL_END, RING_0 + 2));
       ringMat.uniforms.radius.value = ringR;
       ringMat.uniforms.band.value =
-        lerp(0.22, 0.05, smooth(seg(f, RING_0, RING_0 + 10))) *
-        (1 - 0.7 * seg(f, RING_0 + 10, RING_GONE));
+        lerp(0.22, 0.05, ease01(progress(f, RING_0, RING_0 + 10))) *
+        (1 - 0.7 * progress(f, RING_0 + 10, RING_GONE));
       ringMat.uniforms.alpha.value = ringA;
     }
 
     // The bare caret, blinking, typed f1678–1698, faded by f1726.
     const caretA =
-      smooth(seg(f, CARET_0, CARET_0 + 2)) * (1 - smooth(seg(f, CARET_FADE_0, CARET_GONE)));
+      ease01(progress(f, CARET_0, CARET_0 + 2)) *
+      (1 - ease01(progress(f, CARET_FADE_0, CARET_GONE)));
     caret.visible = caretA > 0.01;
     if (caret.visible) {
-      caret.position.set(lerp(1.32, 1.62, seg(f, 1692, 1700)), 1.49, 1.2);
+      caret.position.set(lerp(1.32, 1.62, progress(f, 1692, 1700)), 1.49, 1.2);
       caret.material.opacity = caretA * (Math.sin(f * 0.9) > -0.2 ? 1 : 0.25);
     }
 
@@ -563,11 +463,10 @@ export function makeWorldSeed(THREE, materials = {}) {
     return headLocal.copy(headAbove(rig)).applyMatrix4(group.matrixWorld.clone().invert());
   }
 
-  const ramp = smooth;
   function soft(frame) {
     if (frame < IGNITE) return 12;
     if (frame < PEN_0 + 1) return 0;
-    if (frame < 1665) return 12 * ramp((frame - PEN_0 - 1) / 8);
+    if (frame < 1665) return 12 * ease01((frame - PEN_0 - 1) / 8);
     if (frame < RING_0 + 6) return 16;
     return 0; // the overlook reads the generation crisply: a blur over the newborn field hazed every block
   }

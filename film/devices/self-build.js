@@ -33,6 +33,8 @@
 
 import { FILM, NODES } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
+import { clamp01, ease01, lerp, progress } from "/film/systems/math.js";
+import { geodesic } from "/film/systems/icosphere.js";
 
 // The seam state at f1568, screen units (u = film px / 180 from the dock, y up). `bowl` is the sphere the open
 // bowl is the lower part of: its centre, the radius of its rim, and the rim's height above the equator as a
@@ -132,13 +134,7 @@ const TILES = COPIES * SUB;
 const EXPOSURE = { step: 0.25, damp: 0.85 }; // frames between copies; a copy's light against the one newer
 const SLIDE_LIGHT = 0.7; // the slide lights the lattice: this much more at a pulse's steepest — the original's smear holds four times its still's light
 
-const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
-const within = (p) => {
-  const u = clamp01(p);
-  return u * u * (3 - 2 * u);
-};
-const lerp = (a, b, u) => a + (b - a) * u;
-const phase = (w, t) => clamp01((t - w[0]) / (w[1] - w[0]));
+const phase = (w, t) => progress(t, w[0], w[1]);
 // A table of [frame, value] read with a smooth step between neighbours, flat outside.
 const ramp = (f, keys) => {
   const i = keys.findIndex(([k]) => f < k);
@@ -146,7 +142,7 @@ const ramp = (f, keys) => {
   if (i === 0) return keys[0][1];
   const [a, va] = keys[i - 1];
   const [b, vb] = keys[i];
-  return lerp(va, vb, within((f - a) / (b - a)));
+  return lerp(va, vb, ease01((f - a) / (b - a)));
 };
 // The pulses' ease: a smootherstep displacement, whose peak rate is 1.875× the mean — the reference's bell
 // (peak 51–56 capture px a frame on a 262 px step over 9 f).
@@ -160,125 +156,6 @@ const hash = (i) => {
   return s - Math.floor(s);
 };
 const DEG = Math.PI / 180;
-
-// ── Icosphere: base ico, each face split into an n×n barycentric grid, projected back onto the unit sphere;
-// vertices and edges deduplicated once. `up` stands a vertex at the top first, so the latitudes are rings and
-// a wall rising from the bottom climbs them in order.
-const ICO_T = (1 + Math.sqrt(5)) / 2;
-const ICO_VERTS = [
-  [-1, ICO_T, 0],
-  [1, ICO_T, 0],
-  [-1, -ICO_T, 0],
-  [1, -ICO_T, 0],
-  [0, -1, ICO_T],
-  [0, 1, ICO_T],
-  [0, -1, -ICO_T],
-  [0, 1, -ICO_T],
-  [ICO_T, 0, -1],
-  [ICO_T, 0, 1],
-  [-ICO_T, 0, -1],
-  [-ICO_T, 0, 1],
-];
-const ICO_FACES = [
-  [0, 11, 5],
-  [0, 5, 1],
-  [0, 1, 7],
-  [0, 7, 10],
-  [0, 10, 11],
-  [1, 5, 9],
-  [5, 11, 4],
-  [11, 10, 2],
-  [10, 7, 6],
-  [7, 1, 8],
-  [3, 9, 4],
-  [3, 4, 2],
-  [3, 2, 6],
-  [3, 6, 8],
-  [3, 8, 9],
-  [4, 9, 5],
-  [2, 4, 11],
-  [6, 2, 10],
-  [8, 6, 7],
-  [9, 8, 1],
-];
-const unit = (v) => {
-  const l = Math.hypot(v[0], v[1], v[2]) || 1;
-  return [v[0] / l, v[1] / l, v[2] / l];
-};
-
-// The rotation taking unit `v` to unit `w`, as a map on points (Rodrigues).
-function rotor(v, w) {
-  const k = [v[1] * w[2] - v[2] * w[1], v[2] * w[0] - v[0] * w[2], v[0] * w[1] - v[1] * w[0]];
-  const s = Math.hypot(...k);
-  const c = v[0] * w[0] + v[1] * w[1] + v[2] * w[2];
-  if (s < 1e-9) return (p) => [...p];
-  const [x, y, z] = k.map((e) => e / s);
-  return ([px, py, pz]) => {
-    const d = (x * px + y * py + z * pz) * (1 - c);
-    return [
-      px * c + (y * pz - z * py) * s + x * d,
-      py * c + (z * px - x * pz) * s + y * d,
-      pz * c + (x * py - y * px) * s + z * d,
-    ];
-  };
-}
-
-function geodesic(n, up) {
-  const stand = up ? rotor(unit(ICO_VERTS[0]), [0, 1, 0]) : (p) => p;
-  const verts = ICO_VERTS.map((v) => stand(unit(v)));
-  const byKey = new Map();
-  const pts = [];
-  const id = (v) => {
-    const k = `${v[0].toFixed(5)},${v[1].toFixed(5)},${v[2].toFixed(5)}`;
-    let i = byKey.get(k);
-    if (i === undefined) {
-      i = pts.length;
-      byKey.set(k, i);
-      pts.push(v);
-    }
-    return i;
-  };
-  const edges = new Map();
-  const link = (a, b) => {
-    const k = a < b ? `${a},${b}` : `${b},${a}`;
-    if (!edges.has(k)) edges.set(k, [a, b]);
-  };
-  for (const [ai, bi, ci] of ICO_FACES) {
-    const A = verts[ai];
-    const B = verts[bi];
-    const C = verts[ci];
-    const grid = [];
-    for (let i = 0; i <= n; i++) {
-      grid[i] = [];
-      for (let j = 0; j <= n - i; j++) {
-        const k = n - i - j;
-        grid[i][j] = id(
-          unit([
-            (A[0] * i + B[0] * j + C[0] * k) / n,
-            (A[1] * i + B[1] * j + C[1] * k) / n,
-            (A[2] * i + B[2] * j + C[2] * k) / n,
-          ]),
-        );
-      }
-    }
-    for (let i = 0; i < n; i++) {
-      for (let j = 0; j < n - i; j++) {
-        const a = grid[i][j];
-        const b = grid[i + 1][j];
-        const c = grid[i][j + 1];
-        link(a, b);
-        link(b, c);
-        link(c, a);
-        if (i + j <= n - 2) {
-          const d = grid[i + 1][j + 1];
-          link(b, d);
-          link(d, c);
-        }
-      }
-    }
-  }
-  return { pts, edges: [...edges.values()] };
-}
 
 // A sphere's edges by the height of their lower end, and its vertices by the lowest end of the edges they join: a
 // wall of height `h` is the edges whose lower end it has passed, each whole — so the band it is climbing stands as a
@@ -727,7 +604,7 @@ export function makeLineage(THREE, slot) {
     const rise = 3 + hash(i * 2 + 2) * 6; // frames the climb to the cloud takes
     const takeAt = round.take[0] + hash(i + 3) * (round.take[1] - round.take[0]);
     const feed = 5 + hash(i + 41) * 5;
-    const light = within(age / 3) * (1 - within((f - takeAt - feed * 0.55) / (feed * 0.45)));
+    const light = ease01(age / 3) * (1 - ease01((f - takeAt - feed * 0.55) / (feed * 0.45)));
     if (light <= 0.01) return null;
     const from = [
       round.from[0] + (hash(i + 17) - 0.5) * 0.9,
@@ -783,7 +660,7 @@ export function makeLineage(THREE, slot) {
       angle: 90 + (hash(i + 71) - 0.5) * 70 + (hash(i + 73) - 0.5) * 30 * Math.sin(age * 0.3), // steep, swaying
       depth: Math.sin(hash(i + 79) * 6.28 + age * 0.4),
       rest: 0.1 + hash(i + 83) * 0.14, // u of lattice it is a piece of
-      light: light * (1 - 0.3 * within(phase(round.wall, f))),
+      light: light * (1 - 0.3 * ease01(phase(round.wall, f))),
     };
   }
 
@@ -809,16 +686,16 @@ export function makeLineage(THREE, slot) {
 
     // ── self 1: weaves in whole a sphere's width above its place and drops into it already turning; after
     // pulse 1 it sits at the bottom edge as a crown — flickering a moment — until pulse 2 carries it under
-    const gone1 = within(phase([1502, 1528], f));
+    const gone1 = ease01(phase([1502, 1528], f));
     wall(
       f,
       solids.ico,
       G1[0],
-      G1[1] + 1.5 * (1 - within(phase(TL.drop1, f))) - 0.25 * gone1 + bob(f, 1),
-      R1 * lerp(0.4, 1, within(phase(TL.weave1, f))),
+      G1[1] + 1.5 * (1 - ease01(phase(TL.drop1, f))) - 0.25 * gone1 + bob(f, 1),
+      R1 * lerp(0.4, 1, ease01(phase(TL.weave1, f))),
       lerp(-1, 1.01, phase(TL.weave1, f)),
-      within((f - TL.weave1[0]) / 2) *
-        (1 - within(phase([1544, 1552], f))) *
+      ease01((f - TL.weave1[0]) / 2) *
+        (1 - ease01(phase([1544, 1552], f))) *
         (f >= 1502 && f < 1512 ? 0.55 + 0.45 * (hash(Math.floor(f) * 3.7) > 0.45 ? 1 : 0.15) : 1),
       turn(TURNS.ico, f),
       weight,
@@ -827,30 +704,30 @@ export function makeLineage(THREE, slot) {
       f,
       solids.tip,
       TIP[0],
-      TIP[1] + 0.11 * within(phase(TL.tip, f)),
+      TIP[1] + 0.11 * ease01(phase(TL.tip, f)),
       R_TIP,
       1,
-      0.8 * within(phase(TL.tip, f)),
+      0.8 * ease01(phase(TL.tip, f)),
       turn(TURNS.tip, f),
       weight,
     );
 
     // ── self 2: bowl #1's wall rises from the bottom of the sphere above the icosahedron and closes over — a
     // thump — and pulse 1 lands it at the working place with another; it settles there until pulse 2 carries it on
-    const settled = within(phase([1500, 1537], f));
+    const settled = ease01(phase([1500, 1537], f));
     wall(
       f,
       solids.two,
       BALL2[0] + SETTLE2[0] * settled,
       BALL2[1] + SETTLE2[1] * settled + bob(f, 2),
       lerp(
-        lerp(BOWL1_R[0], BOWL1_R[1], within(phase([1456, 1468], f))),
+        lerp(BOWL1_R[0], BOWL1_R[1], ease01(phase([1456, 1468], f))),
         R2[1],
-        within(phase([1484, 1492], f)),
+        ease01(phase([1484, 1492], f)),
       ) *
         (1 + thump(f, TL.wallA[1], 0.05) + thump(f, 1494.2)),
       lerp(-1, 1.01, phase(TL.wallA, f)),
-      within((f - TL.wallA[0]) / 4) * (1 - within(phase([1547, 1549.5], f))),
+      ease01((f - TL.wallA[0]) / 4) * (1 - ease01(phase([1547, 1549.5], f))),
       turn(TURNS.two, f),
       weight,
     );
@@ -863,9 +740,9 @@ export function makeLineage(THREE, slot) {
       BALL3[0],
       BALL3[1] + bob(f, 3),
       lerp(
-        lerp(BOWL2_R[0], BOWL2_R[1], within(phase([1512, 1521], f))),
+        lerp(BOWL2_R[0], BOWL2_R[1], ease01(phase([1512, 1521], f))),
         R3[1],
-        within(phase([1540, 1552], f)),
+        ease01(phase([1540, 1552], f)),
       ) *
         (1 + thump(f, TL.wallB[1], 0.05) + thump(f, 1543.2)),
       f < 1518
@@ -873,7 +750,7 @@ export function makeLineage(THREE, slot) {
         : f < 1520
           ? lerp(-0.48, 0, phase([1518, 1520], f))
           : lerp(0, 1.01, phase([1520, 1533], f)),
-      within((f - 1511) / 4),
+      ease01((f - 1511) / 4),
       turn(TURNS.three, f),
       weight,
     );
@@ -886,7 +763,7 @@ export function makeLineage(THREE, slot) {
       BOWL3[1] + bob(f, 4),
       lerp(BOWL3_R[0], BOWL3_R[1], phase([1556, 1566], f)) * (1 + thump(f, 1577, 0.05)),
       lerp(-1, 1.01, phase([1555, 1577], f)),
-      within((f - 1555) / 4),
+      ease01((f - 1555) / 4),
       turn(TURNS.bowl, f),
       weight,
     );
@@ -908,7 +785,7 @@ export function makeLineage(THREE, slot) {
       BALL3[1] - 0.9 * sunk3,
       R3[1] * (1 + thump(f, 1584)),
       1.01,
-      1 - within(phase([1596, 1606], f)),
+      1 - ease01(phase([1596, 1606], f)),
       turn(TURNS.three, f),
       weight,
     );
@@ -920,12 +797,12 @@ export function makeLineage(THREE, slot) {
       BALL4[1] - sunk4 + bob(f, 4) * (1 - sunk4),
       BOWL3_R[1] * (1 + thump(f, TL.wallC[1], 0.05) + thump(f, 1617.5)),
       lerp(-1, 1.01, phase(TL.wallC, f)),
-      within((f - TL.wallC[0]) / 4) * (1 - within(phase([1622, 1636], f))),
+      ease01((f - TL.wallC[0]) / 4) * (1 - ease01(phase([1622, 1636], f))),
       turn(TURNS.four, f),
       weight,
     );
     // the seed: its bowl grows over ball 4 and closes; pulse 4 lands it at the working place; its core lights
-    const lit = (1 + SEED_LIGHT * within(phase(TL.ignite, f))) * (1 - within(phase(TL.spiral, f)));
+    const lit = (1 + SEED_LIGHT * ease01(phase(TL.ignite, f))) * (1 - ease01(phase(TL.spiral, f)));
     wall(
       f,
       solids.seed,
@@ -933,7 +810,7 @@ export function makeLineage(THREE, slot) {
       SEED4[1] + bob(f, 5),
       ramp(f, SEED_R) * (1 + thump(f, TL.wallD[1], 0.05)),
       lerp(-1, 1.01, phase(TL.wallD, f)),
-      within((f - TL.wallD[0]) / 4) * lit,
+      ease01((f - TL.wallD[0]) / 4) * lit,
       turn(TURNS.seed, f),
       weight,
     );
@@ -942,10 +819,10 @@ export function makeLineage(THREE, slot) {
       f,
       solids.tip,
       TIP[0],
-      TIP[1] + 0.11 * within(phase(TL.tip, f)),
+      TIP[1] + 0.11 * ease01(phase(TL.tip, f)),
       R_TIP,
       1,
-      0.8 * within(phase(TL.tip, f)),
+      0.8 * ease01(phase(TL.tip, f)),
       turn(TURNS.tip, f),
       weight,
     );
@@ -957,7 +834,7 @@ export function makeLineage(THREE, slot) {
       TIP2[1] - 1.4 * thrown5,
       R_TIP,
       1,
-      0.8 * within(phase(TL.tip2, f)) * (1 - within(phase([1620, 1626], f))),
+      0.8 * ease01(phase(TL.tip2, f)) * (1 - ease01(phase([1620, 1626], f))),
       turn(TURNS.tip, f),
       weight,
     );
@@ -1051,9 +928,9 @@ export function makeLineage(THREE, slot) {
   }
 
   function soft(frame) {
-    if (frame < node.f0 + 8) return 12 * within((frame - node.f0) / 8);
+    if (frame < node.f0 + 8) return 12 * ease01((frame - node.f0) / 8);
     if (frame < node.change.arrive) return 12;
-    return 12 * (1 - within((frame - node.change.arrive) / 8));
+    return 12 * (1 - ease01((frame - node.change.arrive) / 8));
   }
 
   const park = new THREE.Vector3(0, 0, 0);

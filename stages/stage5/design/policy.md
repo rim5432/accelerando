@@ -88,15 +88,15 @@ overlap at 81.099 s stay open. It compresses T12.
 The subtask edits inside T5.2, T6.2, T6.4, T7.2 and T8.1–T8.2 are carried by that task, not
 claimed as a second period.
 
-**P8 · The code, read a second time** — opened 2026-12-05 by the person's word — “现有代码质量和注
-释累计的有些多了，你看怎么优化”, then “派专家优化，然后显示提交”. **State: open** until `T13.2`
-lands. The eight device modules' comments read again against `stage1/K20` and `stage1/K21` and paid
+**P8 · The code, read a second time** — opened and sealed 2026-12-05. **State: sealed** on its lines' landing — `T13.1` landed as `stage5/T13.1` and `T13.2` as `stage5/T13.2`, each its own trunk commit squashed from the stage's sandbox `stages/stage5/films/wt1` (branch `stage/5-p8`) by `python tools/wt.py land 5`, with the record written in the main tree at land ([`../../../agents/worktrees.md`](../../../agents/worktrees.md)). Opened by the person's word —
+“现有代码质量和注
+释累计的有些多了，你看怎么优化”, then “派专家优化，然后显示提交”. The eight device modules' comments read again against `stage1/K20` and `stage1/K21` and paid
 comments-only — no code line moved; P2's seal held, and what left is what piled since it: the
 stand-ins of the record, the process narration, the stale sentences, the bare rows. Then the dead
-names and their owners (`T13.2`). Read and owed, not paid here: the four devices no mounted module
+names and their owners, paid (`T13.2`). Read and owed, not paid here: the four devices no mounted module
 imports (`C89`); `shakeAt`, read by stage 4's tunnel snapshot (`C90` — its `guideXAt` half checked
 by the review and found readerless, re-booked at `stage2/C141`); the review's findings
-(`C91`, `C92`). Out: any change to what a
+(`C91`, `C92`); the code line's own findings (`C93`–`C97`). Out: any change to what a
 frame shows; a module or export a reader still has; the owner's read of P7's cut; the mount half
 (`P3`). It compresses `T13`.
 
@@ -120,7 +120,7 @@ what decides it. Each status names the period that set it.
 | The first cut of the last act | **open** · P6 | T8–T9 | In: s16-v2 as P5's slot 16 rebuilt, s17-v4 and s18-v3 built in the stage worktree and landed (`3e6e965`) — the swing to top-down, the drop to black, the island's return; the three clips, their camera lines, and the records pass | Out: P6's seal; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the s16 halo's bounding-box outline; a second device for slots 17–18 | [`choices.md`](choices.md) · C74; [`../runtime/log.md`](../runtime/log.md) · L96–L98 | R97 |
 | The continent hookup | **open** · P7 | T12 | In: slot 15's island grown to a v3 R 300 continent; since `C77` (2026-12-05) it grows out of the site from f1716 and is whole at f1912, flat faces and the generation grid; the entry raised 18 u; 76.8 u bridge; 275.8 u / peak 2.39 at f1835; 460 u rest; 66° gate; body-fitted halo; s17 PITCH 0.35; HUD shade; current cut `final-check5` rendered (558 f / 18.600 s, 72,614,054 B, survey over f1960–2004) and sent 2026-12-04; the survey trial (`C76`, `T7.4`) — a 32-block macro-chunk band over the finished continent f1960–2004, no geometry moved | Out: the owner's read of the cut and the survey; the owner's read of `C77`'s generation; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the raised entry's framing | [`../runtime/log.md`](../runtime/log.md) · L96–L107; [`../probes/s15-continent/README.md`](../probes/s15-continent/README.md) | R98 |
 | The continent hookup | **open** · P7 | T12 | In: slot 15's island grown to a v3 R 300 continent, born before entry and whole at f1712; the entry raised 18 u; 76.8 u bridge; 275.8 u / peak 2.39 at f1835; 460 u rest; 66° gate; body-fitted halo; s17 PITCH 0.35; HUD shade; current cut `final-check5` rendered (558 f / 18.600 s, 72,614,054 B, survey over f1960–2004) and sent 2026-12-04; the survey trial (`C76`, `T7.4`) — a 32-block macro-chunk band over the finished continent f1960–2004, no geometry moved | Out: the owner's read of the cut and the survey; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the raised entry's framing | [`../runtime/log.md`](../runtime/log.md) · L96–L107; [`../probes/s15-continent/README.md`](../probes/s15-continent/README.md) | R98 |
-| The code, read a second time | **open** · P8 | T13 | In: the eight device modules' comments read against `stage1/K20`–`K21` and paid comments-only, no frame moved (`C88`); the four unmounted devices owed (`C89`); `shakeAt`'s reader stands (`C90`), its `guideXAt` half re-booked at `stage2/C141`; the review's findings owed (`C91`, `C92`) | Out: the owner's read of P7's cut; the mount half (`P3`); a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s | [`choices.md`](choices.md) · C88–C92; [`scaffold.md`](scaffold.md) · E13; [`../runtime/log.md`](../runtime/log.md) · L110 | R101–R105 |
+| The code, read a second time | **sealed** · P8 | T13 | In: the eight device modules' comments read against `stage1/K20`–`K21` and paid comments-only, no frame moved (`C88`); then the dead and the owners, paid (`T13.2`) | Out: the owner's read of P7's cut; the mount half (`P3`); a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s | [`choices.md`](choices.md) · C88–C97; [`scaffold.md`](scaffold.md) · E13, E13.2; [`../runtime/log.md`](../runtime/log.md) · L110, L111 | R101–R110 |
 | The mount batch | **in part** · P3 | T11 | The audit half ran: the reconciles and stills, the nine mount reports, the two segments and the continuous block (`L51`–`L58`); the mount half stands for slots 11–18 — the eight devices in the trunk's `film/` (`L88`, `L90`, `L98`) — and what is left is the exits: the stand-ins, the pose functions, the copy, the beam, the effects and the seams; the gate proof ran at P5 (`L93`) | A hunk another stage holds uncommitted; the sound events, stage 9's (`C24`) | [`choices.md`](choices.md) · C21, C23, C24; [`constraints.md`](constraints.md) · K23; [`scaffold.md`](scaffold.md) · E1–E9, E11 | R47 |
 | The act's read | **open** · P3 | — | The act watched at speed against the temp track, and the person's read of it | The read treated as passed while an exit stands | [`plan.md`](plan.md) · *Done means*; [`scaffold.md`](scaffold.md) | R11 |
 
@@ -156,12 +156,15 @@ built at P6 and landed (`3e6e965`), and the mount batch carried in two halves, i
 begun for the middle run. Nothing the probes hold ships. The land is done; what remains is the
 owner's read of P7's raised cut and P6's remaining polish, and the act's acceptance.
 
-Judged today, 2026-12-05, `P8`: ten scopes — the nine above, and the code read a second time open
-at `P8` — and twelve tasks, `T13` the new one: `T13.1` done at `L110` (`C88`), `T13.2` in work, the
-period open on it. P2's seal held: what cited a look clause (`stage5/A<n>`) stands, and what left
-is what piled since it — the stand-ins of the record, the process narration, the stale sentences,
-the bare rows. The four devices no mounted module imports and the still-read exports are owed with
-payers (`C89`, `C90`), not paid here. Nothing the probes hold ships.
+Judged today, 2026-12-05, `P8`: ten scopes — the nine above, and the code read a second time
+sealed at `P8` — and twelve tasks, `T13` the new one, both its halves landed: `T13.1` at `L110`
+(`C88`), `T13.2` at `L111`, the period sealed on their landing. P2's seal held: what cited a look
+clause (`stage5/A<n>`) stands, and what left is what piled since it — the stand-ins of the record,
+the process narration, the stale sentences, the bare rows — then the dead names, the unexported
+data and the twice-built `geodesic`, one owner in `film/systems/icosphere.js` (`L111`), the 114
+stills byte-identical to the trunk's own. The four devices no mounted module imports and the one
+still-read export are owed with payers (`C89`, `C90`), as are the review's findings and the code
+line's own (`C91`–`C97`). Nothing the probes hold ships.
 
 ## Reopen
 

@@ -39,7 +39,6 @@ export const BIOME = {
   CHERRY: 6,
   ROCK: 7,
 };
-export const BIOME_NAMES = ["meadow", "forest", "birch", "taiga", "snow", "dry", "cherry", "rock"];
 
 // The surface and wall materials, ids frozen: field, mesh and atlas all read this list.
 export const MATERIALS = [
@@ -154,6 +153,9 @@ export const GRASS = {
   dry: "#C6BC5E",
   cold: "#86B783",
 };
+
+// `#rrggbb` to its channels, [r, g, b] in 0–255.
+export const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
 // The trees: the cut island's silhouettes block for block. `t` is the trunk's height in blocks;
 // `crown` is [dy below the trunk's top, radius], and `crown()` culls every corner block at a

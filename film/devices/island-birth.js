@@ -44,7 +44,7 @@ function walk(by, value) {
   return FRONT[FRONT.length - 1][1 - by];
 }
 // The frames after the first lift at which the front reaches `along` blocks.
-export const frontAge = (along) => walk(0, along);
+const frontAge = (along) => walk(0, along);
 // How far along the axis, in blocks, the front has reached `age` frames after the first lift.
 export const frontAt = (age) => walk(1, age);
 

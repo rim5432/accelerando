@@ -26,7 +26,6 @@ export const MATERIALS = [
   "chalk",
   "shale",
 ];
-export const WOODY = new Set([5, 6, 7, 8, 9, 10]);
 // The way to the sun, in this frame: high, ahead of the gliding camera and to its right, so the fronts the camera
 // meets are in shade and the tops lit.
 export const SUN = [0.42, 0.76, -0.5];
