@@ -103,8 +103,8 @@
         const curveTube = makeCurveTube(THREE, rig.curve);
         scene.add(curveTube);
 
-        // The reveal's last node (stage 6 · C41): the island disc at the top of the J, the same
-        // stage-5 island the loop lands in, stood on the curve's end and held for the reveal only.
+        // The reveal's last node (stage6/C41): the island disc at the top of the J — the same island
+        // the loop lands in — stood on the curve's end and held for the reveal only.
         const TOP_DISC = makeIslandView(THREE, islandModel({ radius: 30 }), {
           scale: 0.6,
           births: () => -1000,
@@ -127,9 +127,9 @@
         scene.add(wake.object);
 
         // The look's materials, and the devices — one to a node — in the world from the first frame, each
-        // set so that the point its head parks on (stage2/T7.1) stands on the station where the beam
-        // arrives, facing as the station's frame does: the camera's travel is what brings each into the
-        // picture. Each plays its verb from the arrival pulse, and is knocked on it (stage2/C34).
+        // set so that the point its head parks on stands on the station where the beam arrives, facing
+        // as the station's frame does: the camera's travel is what brings each into the picture. Each
+        // plays its verb from the arrival pulse, and is knocked on it (stage2/K7).
         const KNOCK = { px: 22, turn: (5 * Math.PI) / 180, frames: 10 };
         const materials = makeMaterials(THREE);
         const devices = [
@@ -160,7 +160,7 @@
           // A window that takes no standard change (s16, s18) has no arrival pulse for the dock
           // to read: the standard change is synthesized on its first frame, so the dock sits at
           // `f0 + CHANGE.arrive`. Taking plain `f0` put the device on the window BEFORE it — still on
-          // that window's travel, below the camera — and the slot rendered empty (stage5 · mount s18).
+          // that window's travel, below the camera — and the slot rendered empty.
           const dock = node.change ? node.change.arrive : node.f0 + CHANGE.arrive;
           const frame = flat ? rig.deviceFrame(node) : rig.stationFrameAt((dock + 1) / FILM.fps);
           // The device parks its own parts in its local frame — the board hangs `park` below and behind
@@ -202,7 +202,7 @@
             device.reads && devices.find((other) => other.node.id === device.reads)?.object;
 
         // The head: a capsule along the beam, its glow the beam layer's, drawn where the head projects.
-        // Its light lengthens it — at a boom it is a streak (stage2/C43).
+        // Its light lengthens it — at a boom it is a streak (stage2/C44).
         const UP = new THREE.Vector3(0, 1, 0);
         const head = new THREE.Mesh(
           new THREE.CapsuleGeometry(8 * PIXEL, 6 * PIXEL, 6, 16),
@@ -211,11 +211,9 @@
         scene.add(head);
         head.renderOrder = 1;
 
-        // s10's hair (stage4 · A70, C83, C85): the bulb stands off the tangle's right flank, and the thread of
-        // light that hangs out of the frame's bottom, the reference's filament. The head barely moves
-        // along it, so a comet of dots would draw nothing (A63 needs speed); the thread itself is the
-        // trail — it leaves the bulb down the picture's own vertical, leans back against the head's
-        // drift, and is cut where a tube stands in front of it.
+        // s10's hair (stage4/A70, C83, C85): the head barely moves along the strand's filament, so a
+        // comet of dots would draw nothing (stage4/A63 needs speed) — the thread itself is the trail,
+        // leaning back against the head's drift, cut where a tube stands in front of it.
         const threadTex = (() => {
           const canvas = document.createElement("canvas");
           canvas.width = 64;
@@ -261,15 +259,15 @@
         const HAIR_PX = 5.2; // its width, px of the film
         const HAIR_LONG = 0.26; // its length at full draw: half the frame on screen, and only on the climb
 
-        // s10's medal (stage4 · C86): the chemistry Nobel, small, in the picture's lower-right. Real
-        // geometry — a thin cylinder, so the edge exists and a turn reads as a turn rather than a card
-        // slid across the frame; the relief is struck once into a canvas, because this film's light is
-        // baked. Nothing lights it: it is engraved gold, and at ninety pixels a lit metal would boil.
+        // s10's medal (stage4/C86): the chemistry Nobel. Real geometry — a thin cylinder, so the edge
+        // exists and a turn reads as a turn rather than a card slid across the frame; the relief is
+        // struck once into a canvas, because this film's light is baked. Nothing lights it: it is
+        // engraved gold, and at this size a lit metal would boil.
         const medalFaceTex = (() => {
           // The face the medal carries: the reference's own strike, printed once onto the medal's
           // metal rail (tools/nobel_face.py) and read here as bytes, so it is there on the first
           // frame - no loader, no wait. At a thumb's width a hand-drawn engraving is a smudge; a
-          // printed strike still reads, and the object the film names is a specific medal (C87).
+          // printed strike still reads, and the object the film names is a specific medal (stage4/C87).
           const { size, data } = NOBEL_FACE;
           const cv = document.createElement("canvas");
           cv.width = cv.height = size;
@@ -321,7 +319,7 @@
           opacity: 0,
         });
         // A coin, not a card: two struck faces and the struck band between them, so the turn shows an
-        // edge. The faces are circles \u2014 their uv is the plain one, upright in the lens's own frame \u2014
+        // edge. The faces are circles — their uv is the plain one, upright in the lens's own frame —
         // where a cylinder's cap maps the texture onto the far side of an axis and came out mirrored.
         const medalFaceGeo = new THREE.CircleGeometry(1, 64);
         const medalBandGeo = new THREE.CylinderGeometry(1, 1, 0.105, 64, 1, true);
@@ -342,7 +340,7 @@
         const MEDAL_AT = { x: 0.752, y: -0.688, z: 0.62 }; // bottom-right, in the lens's own ndc
 
         // The head's own wake in a hold (stage4/A63): a leg is not a translation, so the dot carries
-        // a short comet of ember behind it \u2014 the world's, like the dash's wake, built once and posed
+        // a short comet of ember behind it — the world's, like the dash's wake, built once and posed
         // per instant from the head's own past. Only a slot with a camera.head shows it.
         const dotCanvas = document.createElement("canvas");
         dotCanvas.width = dotCanvas.height = 64;
@@ -378,25 +376,25 @@
         const gather = createDepthGather(THREE, { renderer, scene, camera });
         const headWorld = new THREE.Vector3();
 
-        // The depth-of-field windows (plan.md · T2.5, T3.5; space.md · Slot 4 / Slot 5, the depth
-        // band: near band softens first, far band never; frame.md · Motion look, Depth blur). The
-        // two arrivals pull focus from soft to sharp over arrive → focusEnd; the slot 5 skim and
-        // macro hold the near band at the full radius; the slot 4 lift damps to DOF_RADIUS_LIFT so
-        // the cat still reads. Every other frame of the act holds sharp. The focus distance is the
-        // live camera's to the device's own sharp point — a pure function of the pose.
-        // The rows the mount batch added stand only inside their node's window: one slot's world may
-        // not leak into the next (see the gate in `stand`). A device that needs to outlive its window
-        // — the carried s07 — is not in this set and keeps its own entrance and exit in `play`.
+        // The depth-of-field windows (stage3/A11): the two arrivals pull focus from soft to sharp
+        // over arrive → focusEnd; the slot 5 skim and macro hold the near band at the full radius;
+        // the slot 4 lift damps to DOF_RADIUS_LIFT so the cat still reads; every other frame holds
+        // sharp. The focus distance is the live camera's to the device's own sharp point — a pure
+        // function of the pose. The gated rows stand only inside their node's window: one slot's
+        // world may not leak into the next (see the gate in `stand`). A device that needs to outlive
+        // its window — the carried s07 — is not in this set and keeps its own entrance and exit in
+        // `play`.
         const CREDIT = NODES.find((node) => node.id === "s19").f0;
-        const HEAT = 0.006; // of the clock the cut is carried past the end: clear of the heat's 0.0045
+        // Of s: how far the cut is carried past the curve's end — beyond the tube's heat band,
+        // 0.0045 (systems/curve.js), so its rim never shows.
+        const HEAT = 0.006;
         const SLOT_GATED = new Set(["s11", "s12", "s13", "s14", "s15", "s18", "s20"]);
         // A slot whose line stands lit up to the curve's end from its first frame, before the head has ridden there:
-        // its set is in the picture as the window opens, and the dot races up the line to the dock (stage5 · slot 18, K13).
+        // its set is in the picture as the window opens, and the dot races up the line to the dock (stage5/K13).
         const LINE_TO_END = { s18: 1 };
         const BLACK_GATE = GATES.find((gate) => gate.kind === "black");
         const DOF_NODES = new Set(["s02", "s03", "s04", "s05", "s13", "s14", "s15"]);
-        // The slice's holds wear the look's depth blur (stage2/C106): the near band soft, the far never
-        // — the tray and the struck edge at the slab, the near rank at the board — opened over the
+        // The slice's holds wear the look's depth blur (stage2/C106, A21, A27), opened over the
         // draw-back from the arrival, since nothing arrives out of focus (stage2/K7).
         const DOF_HOLD = { s02: 4, s03: 12 };
         const DOF_OPEN = 16; // frames from the arrival pulse that the blur takes to open
@@ -421,8 +419,8 @@
           let radius = 0;
           // A node that names an `arrive` beat has declared its own entrance: the plate is cut in
           // soft and pulls sharp by the hold's first frame, not by the clock's generic focusFor
-          // window (stage3, slot 5 — the reference's hold is sharp at f379 while its arrival is
-          // still blurred). Nodes without that beat keep the clock's arrive → focusEnd window.
+          // window (stage3 · slot 5). Nodes without that beat keep the clock's arrive → focusEnd
+          // window.
           const beats = node.camera?.beats ?? [];
           const arriveBeat = beats.find((b) => b.name === "arrive");
           const holdBeat = beats.find((b) => b.name === "hold");
@@ -453,11 +451,10 @@
           const light = Math.max(beam.lightAt(t), 0.05);
           // The curve's window follows the head: the ridden stretch behind it shows, the stretch ahead
           // stays clipped until the reveal slot, when the whole tube draws as built. Once the head has
-          // struck and parked on the device, the stub it rode in on is let go with it — three frames
-          // and out (C52), so it does not hang in the empty frame beside the dot like a scratch (C91).
-          // A dash opens with the head still on its dock, so the stretch behind it is a bare stroke in
-          // the void with nothing it belongs to (stage2/C111): the line comes in only once the head is
-          // off the dock and riding it, and it cools out after the strike as before.
+          // struck and parked, the stub it rode in on is let go in three frames (stage3/C52), so it does
+          // not hang beside the dot like a scratch (stage2/C91); a dash's line comes in only once the
+          // head is off the dock — until then the stretch would be a bare stroke (stage2/C111) — and
+          // cools out after the strike as before.
           const frame = frameOf(t);
           const standNode = nodeAtFrame(frame);
           const since = changeAt(standNode, t).since;
@@ -473,9 +470,9 @@
               trail.set(journeyAt(t).s, since, 0);
             } else if (frame >= CREDIT) {
               // From the credit the whole tube stands as built: the line the head signs on is the curve's
-              // own last stretch (stage 6, slot 19). Its heat gives up along that stretch over the HUD's
+              // own last stretch (stage6 · slot 19). Its heat gives up along that stretch over the HUD's
               // exit — the cut moves past the end, where no ring stands — as the stub's did in three once
-              // the head had parked (C52).
+              // the head had parked (stage3/C52).
               const { f0, f1 } = HUD_EXIT;
               curveTube.setWindow(
                 journeyAt(t).s + (HEAT * Math.max(0, frame - f0)) / (f1 - f0),
@@ -507,14 +504,14 @@
               );
             trail.set(journeyAt(t).s, since, tunnel ? off : 0);
           };
-          // The head is off from the end of the HUD's exit (stage 6, K17): it has left the film with the
+          // The head is off from the end of the HUD's exit (stage6/K17): it has left the film with the
           // warp's rush, and nothing of it stands at the top of the curve when the top comes back.
           head.visible = frame < HUD_EXIT.f1;
           head.position.copy(rig.headHere(t));
           head.quaternion.setFromUnitVectors(UP, rig.tangentAt(t));
           head.scale.set(Math.min(light, 1.25), light, Math.min(light, 1.25));
           head.getWorldPosition(headWorld);
-          // s10's hair is a wake, not a fixture (stage4 · C85): the bulb stands bare on the flank, and
+          // s10's hair is a wake, not a fixture (stage4/C85): the bulb stands bare on the flank, and
           // the thread only grows once the head is actually climbing — its opacity and its length both
           // read the head's own rise in px a frame, so the stand has none and the climb draws it out.
           {
@@ -525,8 +522,9 @@
               const px = (2 * Math.tan((camera.fov * Math.PI) / 360) * dist) / FILM.height;
               const back = rig.headHere(t - 6 / FILM.fps);
               const drift = rig.headHere(t).sub(back).dot(right) / px; // px a frame, across
-              // Keyed to the leave's own clock, not to a speed estimate: the bulb stands, is thrown and
-              // drifts bare, and only once the climb is under it does the tail draw out behind it (C85).
+              // Keyed to the leave's own clock, not to a speed estimate: the bulb stands, is thrown
+              // and drifts bare, and only once the climb is under it does the tail draw out behind
+              // it (stage4/C85).
               const drawn = smooth((frame - 1094) / 6) * smooth((1114 - frame) / 8);
               thread.visible = drawn > 0.002;
               const lean = Math.max(-0.05, Math.min(0.05, -drift * 0.02));
@@ -539,15 +537,12 @@
               thread.visible = false;
             }
           }
-          // s10's medal (stage4 · C86): struck, not lit. Small, in the picture's lower-right corner,
-          // its face turned a little off the lens so the edge exists, swinging a few degrees across the
-          // slot. It hangs in the lens's own frame — a corner is a place in the picture, not in the
-          // world — because unprojecting the camera while it was still settling into the stand put the
-          // coin half a frame high, twice.
+          // The medal hangs in the lens's own frame, not unprojected from the camera: unprojecting
+          // while the camera was still settling into the stand put the coin half a frame high, twice.
           if (standNode.id === "s10") {
             // It arrives while the camera is still settling into the stand and leaves under the
             // leave: the long in, the shorter out, and both carried by a settling scale and a few
-            // pixels of rise, so the corner fills instead of a disc switching on (A73).
+            // pixels of rise, so the corner fills instead of a disc switching on (stage4/A73).
             const age = frame - 1004;
             const inward = smooth((frame - 992) / 58);
             const outward = smooth((1114 - frame) / 26);
@@ -571,7 +566,7 @@
             medal.visible = false;
           }
           // The hold's comet: sixteen dots at the head's own past instants, their light falling
-          // with age and with speed, so the swoop is drawn behind the dot and not as a smear (A63).
+          // with age and with speed, so the swoop is drawn behind the dot and not as a smear (stage4/A63).
           {
             const held = nodeAtFrame(frame);
             const speed = rig.headSlideAt(t);
@@ -612,22 +607,21 @@
             read,
           } of devices) {
             // A slot's device stands only inside its own window. The act's earlier devices (s02–s10)
-            // carry their own entrances and exits inside `play`; the mount batch's rows are gated here
-            // instead, so a slot cannot inherit its neighbour's world — before this gate, the s15 island
-            // and the s14 cloud stood in s16's paper, s17's black and s18's field (stage5 · mount).
-            // Slot 15's island is born inside slot 14's window, from the rim under its stand — the ground its
-            // camera comes down onto (Frame 14's join) — and stands through slots 16 and 17: its light washing the
-            // frame to the white gate, then out of the white again, the world slot 17's camera falls out of, until
-            // the black gate covers it; and it rises again under slot 18's last state, from the frame the island names,
-            // and stands on (stage5 · slots 16–18).
+            // carry their own entrances and exits inside `play`; the SLOT_GATED rows take this gate,
+            // so a slot cannot inherit its neighbour's world — without it, the s15 island and the s14
+            // cloud stood in s16's paper, s17's black and s18's field.
+            // Slot 15's island is born inside slot 14's window — the rim under its stand, the ground
+            // its camera comes down onto — and stands through slots 16 and 17 until the black gate
+            // covers it; it rises again under slot 18's last state and stands until the credit
+            // (stage5 · slots 16–18).
             const island = node.id === "s15";
-            const again = island && frame >= ISLAND_RETURN; // its return under slot 18: from that frame it stands on
+            const again = island && frame >= ISLAND_RETURN; // its return under slot 18: from that frame it stands again, to the credit
             const opens = again ? ISLAND_RETURN : island ? 1676 : node.f0;
             const closes = again ? FILM.frames : island ? BLACK_GATE.f0 : node.f1;
             if (SLOT_GATED.has(node.id)) object.visible = frame >= opens && frame < closes;
-            // From the credit no device stands in the world but the reveal's own axis (stage 6, slots
-            // 19–20): the curve is the only thing left, and the stations' tiny grey bulk is not its markers.
-            // (The island's stage-5 return otherwise stands through slot 18's last state to the film's end.)
+            // From the credit no device stands in the world but the reveal's own axis (stage6 · slots
+            // 19–20): the curve is the only thing left, and the stations' tiny grey bulk is not its
+            // markers. (The island's return, windowed above to the film's end, is cut here at the credit.)
             if (node.id !== "s20" && frame >= CREDIT) object.visible = false;
             if (!object.visible) continue;
             object.position.copy(rest);
@@ -640,8 +634,8 @@
             const eye = (out) => object.worldToLocal(out.copy(camera.position)).divideScalar(PIXEL);
             play(since, ride, rig.travelAt(t), eye, read);
             // A device that names a pen hands its stroke's point to the film's own head, so the ember
-            // draws the ink instead of waiting on its park (stage5 · slot 12, C50). The head is posed
-            // before this loop; a pen returns null once its leave starts and the rig's own path stands.
+            // draws the ink instead of waiting on its park (stage5/C50). The head is posed before this
+            // loop; a pen returns null once its leave starts and the rig's own path stands.
             if (pen) {
               const point = pen(since);
               if (point) {
@@ -689,14 +683,14 @@
         mountLayer("layer-world", (t) => {
           // The world is drawn at every instant of the exposure and averaged (systems/post.js).
           // On a blurred window each instant is gathered by its own depth before it goes into the
-          // shutter's bound target (order A, stage0/L16); a sharp window renders straight through.
+          // shutter's bound target (stage0/L16); a sharp window renders straight through.
           // A device's own slide is the shutter's with the world's (stage4/C39).
           const device = devices.find((d) => d.node.id === nodeAtFrame(frameOf(t))?.id);
           const travel = device?.speed
             ? device.speed(changeAt(device.node, t).since) * rig.moveAt(t).zoom
             : 0;
           // The frame's own blur caps the shutter's tier: the gather already carries the softness, so a
-          // blurred frame never also compounds the top smear (post.js · shutterAt; post-depth.md · P10).
+          // blurred frame never also compounds the top smear (systems/post.js · shutterAt).
           // The radius is this device's own, from the one depth law (`dofAt`) at the frame time — the
           // same number the gather consumes, not a second derivation.
           const { radius: frameRadius } = dofAt(t, device?.focus, device?.soft);

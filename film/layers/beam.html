@@ -70,7 +70,7 @@
           }
         }
 
-        // A white-hot core inside a red halo: `core` and `ember` are light, not paint (frame.md).
+        // A white-hot core inside a red halo — light, not paint (frame.md · Palette).
         const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, GLOW);
         glow.addColorStop(0, PALETTE.core);
         glow.addColorStop(0.1, PALETTE.core);
@@ -93,7 +93,7 @@
         // target, which a keyed path breaks: the path's target is an aim point a short way under a
         // camera standing a station's height above the plate, so its ratio reads near seven where the
         // plate is at a station's scale, and the halo came out 2.6 times its width over the year
-        // (stage3/C27). Where the path drives the stand, the measure is taken off the projector: the
+        // (stage3/C28). Where the path drives the stand, the measure is taken off the projector: the
         // head, and the same point a hundredth of a unit to the picture's right.
         const STATION_SCALE = 1 / PIXEL; // px a world unit takes at a station
         function glowZoom(t) {
@@ -112,9 +112,8 @@
         // set it stands behind and thinned by its own depth, stands in the world layer with the head.
         // Nothing of it is drawn here, where a width would be a picture's and not a thing's.
 
-        // The shockwave's rings are of the world: each is projected as it stands at this instant. The
-        // burst reads as three things at once — the flash at the head, the rings the front drags, and
-        // the spokes along the front's rim — so a boom is not a ring alone (stage2/C68).
+        // The shockwave's rings are of the world: each is projected as it stands at this instant
+        // (stage2/C44, A3).
         function drawBurst(t) {
           const burst = beam.burstAt(t);
           if (!burst) return;
@@ -145,7 +144,6 @@
           }
           ctx.lineWidth = 2;
           for (const { angle, length, alpha } of spokes) {
-            // Each call takes the projector's one object, so both ends are read before the next one.
             const { x: fromX, y: fromY } = at(radius * 1.02, angle);
             const { x: toX, y: toY } = at(radius * (1 + length), angle);
             ctx.strokeStyle = rgba(PALETTE.paper, alpha);
@@ -170,7 +168,7 @@
           // The glow is drawn at every instant of the exposure: a smear where the head moves, a halo
           // where it does not. Each instant is measured at its own depth — a dash changes it from one
           // end of the smear to the other.
-          // The head is off from the end of the HUD's exit, in the world and here (stage 6, K17).
+          // The head is off from the end of the HUD's exit, in the world and here (stage6/K17).
           for (const time of frameOf(t) < HUD_EXIT.f1 ? instants : []) {
             const at = rig.projectAt(time, rig.headHere(time));
             if (!at.front) continue;

@@ -6,19 +6,11 @@
     <title>accelerando</title>
     <link rel="icon" href="data:," />
     <!--
-      Stack order, bottom → top. The hosts below are mounted in this order, and the z-index rules
-      match it:
-        1. void — 2D canvas: the sky, black with stars at infinity
-        2. world — one three.js scene and one camera: the curve, the stations, the red head, the
-                   device on stage
-        3. prologue — Stage 6's opening, rewind and loop, transparent outside their three windows
-        4. beam — 2D canvas: the head's glow, band and smear at its projected place
-        5. gate  — full-frame hard-cut rectangle, colour and frames from GATES
-        6. hud   — the node's date, title and subtitle; it never moves. Above the gate because the
-                   date crosses the black (frame.md); it steps out of the white itself
-      The root owns no pixels and no system. Each layer is mounted from the film's tree, and every
-      layer reads the one table, film/timing.js. One draw path only: each layer draws
-      from the time of its `hf-seek` event.
+      Stack order, bottom → top: void, world, prologue, beam, gate, hud — the z-index rules and
+      the hosts below follow it. The HUD stands above the gate because the date crosses the black
+      (frame.md · Type); it steps out of the white itself. The root owns no pixels and no system:
+      each layer is mounted from the film's tree, reads the one table, film/timing.js, and draws
+      only from the time of its `hf-seek` event.
     -->
     <script src="/assets/lib/gsap.min.js"></script>
     <style>
@@ -147,7 +139,7 @@
         data-width="1080"
         data-height="1920"
       ></div>
-      <!-- The temp track: one generated file, mounted once at 0. Stage 9 replaces it. -->
+      <!-- The temp track: one generated file, mounted once at 0. -->
       <audio
         id="temp-track"
         data-start="0"
@@ -158,7 +150,6 @@
     <script type="module">
       import { FILM } from "/film/timing.js";
 
-      // The root declares the film's length and draws nothing.
       const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: FILM.duration }, 0);
       window.__timelines["main"] = tl;

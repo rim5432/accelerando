@@ -3,9 +3,9 @@
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
 > ([`choices.md`](choices.md) · C8). The work T1 to T25 is finished, each with its row; `P7`
 > and `P8` have no open line, `P9` is open on `T26` — the bench this stage left beside its
-> folder, its record row waiting — and `P10` is open on `T27`'s third line, the code read a second
+> folder, its record row waiting — and `P10` is sealed on `T27`'s landing, the code read a second
 > time (`T27.1` at `L70`, `T27.2` at `L71` — landed in two commits, the last after `stage4/T8.2`,
-> `T27.3` in work — `C138`'s payer). The plan
+> `T27.3` at `L72`). The plan
 > stays open for the person's own read ([`policy.md`](policy.md) · P1; `C42`).
 > The periods after P1 are period rows in `choices.md`, not tasks.
 
@@ -559,13 +559,14 @@ and the board is matter; no other frame moved.
 - **T27.3** The four layer files `C138` named — `film/layers/world.html`, `beam.html`,
   `hud.html`, and the root `index.html` — read against `stage1/K20` and `stage1/K21`, the debt's
   payer: the same classes the first line paid, on the files the pass could not then touch — the
-  stand-ins of the record, the stale and false sentences, the dead pointer, the bare rows — with
-  the audit's keeps kept. In work; its row follows.
+  task ids and the process narration, the record retellings, the stale and false sentences, the
+  dead pointer, and the bare rows re-aimed by reading each clause — with the audit's keeps kept.
+  251 → 231 comment lines, comments only, no code line moved (`C138`; `E27`; `L72`).
 - Out of scope: any change to what a frame shows; a module or export a reader still has; a file
   another session had uncommitted when the pass was cut; the four unmounted devices, which are
   stage 5's reading; anything the grammar proof's `Out` names.
 - *Comes to:* the debts' rows, `E27` retired and `L70`; then `T27.2`'s — `E27.2`, `L71`; then
-  `T27.3`'s.
+  `T27.3`'s — `L72`.
 
 **Status.** `T27.1` done — `L70` (`C137`, `R173`); `T27.2` done — `L71` (`C137`, `E27.2`), landed
-in two commits, the last after `stage4/T8.2`; `T27.3` in work — `C138`'s payer.
+in two commits, the last after `stage4/T8.2`; `T27.3` done — `L72` (`C138`, `E27`).
