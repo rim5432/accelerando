@@ -8,6 +8,8 @@
 // white again. Two swings, each clearing what the pulses before it lit. Every state is a function of
 // the frames since the head arrived; no history.
 import { PIXEL } from "/film/systems/camera.js";
+import { clamp01, ease01, progress } from "/film/systems/math.js";
+import { lcg } from "/film/systems/random.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
 const WIDTH = 440;
@@ -79,15 +81,12 @@ const RINGS = [
   { r: LARGE, from: [-40, -80], to: [95, 46], fix: 1 },
   { r: LARGE, from: [-170, 70], to: [145, 46], fix: 1 },
 ];
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
-const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
-const between = (s, from, to) => clamp((s - from) / (to - from));
 // A correction is a step, not a slide (stage2/A19): the swing covers most of its angle at once and
 // settles the rest.
 
 export function makePerceptron(THREE, { solid, line }) {
   const px = (n) => n * PIXEL;
-  const snap = (p) => 1 - (1 - clamp(p)) ** 3;
+  const snap = (p) => 1 - (1 - clamp01(p)) ** 3;
   const ink = new THREE.Color(PALETTE.wire);
   const amber = new THREE.Color(PALETTE.amber);
   const white = new THREE.Color(PALETTE.paper);
@@ -293,8 +292,7 @@ export function makePerceptron(THREE, { solid, line }) {
   // The impact's dust: square `dust` sprites in pixels of the film (frame.md · Materials), each a
   // closed form of the frames since the strike — thrown up off the struck edge, falling back on the
   // face and lying there until it fades. Their throws are laid out once from a seed.
-  let seed = 1958;
-  const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const chance = lcg(1958);
   const grains = Array.from({ length: GRAINS }, () => {
     const angle = (0.15 + chance() * 0.7) * Math.PI; // up the slab, off its struck edge
     const run = 1.5 + chance() * 5.5;
@@ -640,14 +638,14 @@ export function makePerceptron(THREE, { solid, line }) {
   function play(since) {
     const trial = Math.floor((since - FIRST) / TRIAL); // under way; below zero before the first
     const s = since - FIRST - trial * TRIAL; // frames into it
-    const swung = CORRECTIONS.map(({ swing }) => snap(between(since, swing, swing + SWING)));
-    const contact = 1 - between(since, 0, 6); // the rings light where the head strikes
-    const travel = trial >= 0 ? between(s, 4, 9) : 0; // the input runs the wires after it is drawn in
-    const feed = trial >= 0 ? within(between(s, 0, FEED)) : 0; // the chip drawing in over the feed frames
+    const swung = CORRECTIONS.map(({ swing }) => snap(progress(since, swing, swing + SWING)));
+    const contact = 1 - progress(since, 0, 6); // the rings light where the head strikes
+    const travel = trial >= 0 ? progress(s, 4, 9) : 0; // the input runs the wires after it is drawn in
+    const feed = trial >= 0 ? ease01(progress(s, 0, FEED)) : 0; // the chip drawing in over the feed frames
     // The verdict: the line goes green as it settles, holds a breath, and is the weights' white again
     // by the time the rings answer.
     const green =
-      between(since, LEARN - 1, LEARN + 1) * (1 - between(since, LEARN + 2, LEARN + GREEN));
+      progress(since, LEARN - 1, LEARN + 1) * (1 - progress(since, LEARN + 2, LEARN + GREEN));
     rule.rotation.z = LINE[0] + (LINE[1] - LINE[0]) * swung[0] + (LINE[2] - LINE[1]) * swung[1];
     // The outer ink-out rides the line's own lean: where the bar crosses the slab's rim in this
     // pose, it ends a hair inside it over the 8 px before the edge. The rim sits at z=8 under the
@@ -660,7 +658,7 @@ export function makePerceptron(THREE, { solid, line }) {
     // far it is lit for a failed guess, and where the wave's crest is at it.
     const sorted = ({ from, to, fix }, order) => {
       const gathered =
-        fix === undefined ? within(between(since, GATHER[0], GATHER[1])) : swung[fix];
+        fix === undefined ? ease01(progress(since, GATHER[0], GATHER[1])) : swung[fix];
       const crest = s - 9 - order * 0.5;
       return {
         x: px(from[0] + (to[0] - from[0]) * gathered),
@@ -669,9 +667,9 @@ export function makePerceptron(THREE, { solid, line }) {
         wrong:
           fix === undefined
             ? 0
-            : between(since, CORRECTIONS[fix].lit, CORRECTIONS[fix].lit + 2) * (1 - gathered),
+            : progress(since, CORRECTIONS[fix].lit, CORRECTIONS[fix].lit + 2) * (1 - gathered),
         // Once it sorts, every pulse is answered with a wave of white, small rings first.
-        wave: trial >= 4 ? between(crest, 0, 1) * (1 - between(crest, 3, 5)) : 0,
+        wave: trial >= 4 ? progress(crest, 0, 1) * (1 - progress(crest, 3, 5)) : 0,
       };
     };
     rings.forEach((mesh, k) => {
@@ -702,15 +700,15 @@ export function makePerceptron(THREE, { solid, line }) {
     wakeGeo.setDrawRange(0, waking ? Infinity : 0);
     wave.scale.setScalar(waking ? 1 : 0.001);
     if (waking) {
-      wake.front.value = px(Math.hypot(WIDTH / 2, HEIGHT) * within(since / WAKE_FOR));
-      wake.rest.value = 1 - between(since, WAKE_FOR, WAKE_FOR + WAKE_REST);
+      wake.front.value = px(Math.hypot(WIDTH / 2, HEIGHT) * ease01(since / WAKE_FOR));
+      wake.rest.value = 1 - progress(since, WAKE_FOR, WAKE_FOR + WAKE_REST);
     }
     const inAir = since >= 0 && since < AIR;
     dustGeo.setDrawRange(0, since >= 0 ? Infinity : 0);
     if (since >= 0) {
       // A fifth of the grains settle on the face: their age parks at where the flight landed, and the
       // residue holds to the verdict, thinning as the green flush takes the lattice.
-      const restHold = 1 - between(since, LEARN, LEARN + GREEN);
+      const restHold = 1 - progress(since, LEARN, LEARN + GREEN);
       grains.forEach((grain, k) => {
         const age = grain.rest && since >= AIR ? AIR : since;
         const lift = Math.max(0, grain.vz * age - (FALL / 2) * age * age);
@@ -728,7 +726,7 @@ export function makePerceptron(THREE, { solid, line }) {
       // The input goes in at the root and out along the wire it has weight on: half the run to the
       // small ring's slot, half along the wire to the large one's.
       const half = travel < 0.4 ? 0 : 1;
-      const u = within(travel < 0.4 ? travel / 0.4 : (travel - 0.4) / 0.6);
+      const u = ease01(travel < 0.4 ? travel / 0.4 : (travel - 0.4) / 0.6);
       const from = new THREE.Vector3(px(ROOT[0]), px(ROOT[1]), px(ROOT[2]));
       mesh.position
         .copy(half ? mesh.userData.went : from)
@@ -737,7 +735,7 @@ export function makePerceptron(THREE, { solid, line }) {
     });
     chips.forEach((chip, k) => {
       const start = FIRST + TRIAL * k; // the trial that draws this chip in
-      const u = within(between(since, start, start + FEED));
+      const u = ease01(progress(since, start, start + FEED));
       chip.visible = since < start + FEED;
       if (!chip.visible) return;
       const from = [TRAY.x + k * TRAY.gap, TRAY.y];
@@ -770,7 +768,7 @@ export function makePerceptron(THREE, { solid, line }) {
     wall.material.color.copy(barGlow.material.color);
     wall.material.opacity = 0.5 + 0.16 * Math.sin(travel * Math.PI) + 0.3 * green;
     beads.forEach(({ mesh, from, to, fix }) => {
-      const u = between(since, CORRECTIONS[fix].swing - RETURN, CORRECTIONS[fix].swing);
+      const u = progress(since, CORRECTIONS[fix].swing - RETURN, CORRECTIONS[fix].swing);
       const run = u * u; // it gathers speed into the line
       mesh.scale.setScalar(u > 0 && u < 1 ? 1 : 0.001);
       mesh.position.set(
@@ -783,14 +781,14 @@ export function makePerceptron(THREE, { solid, line }) {
     flush.material.opacity = 0.3 * green;
     barGlow.material.opacity = 0.26 + 0.12 * Math.sin(travel * Math.PI) + 0.36 * green;
     // Gone before the wave of white answers.
-    const ru = between(since, LEARN, LEARN + 14);
+    const ru = progress(since, LEARN, LEARN + 14);
     ripple.visible = since >= LEARN && ru < 1;
     if (ripple.visible) {
       ripple.scale.setScalar(0.16 + 0.84 * ru);
       ripple.material.opacity = 0.5 * (1 - ru) * (1 - ru);
     }
     pool.material.opacity = 0.1 + 0.16 * Math.sin(travel * Math.PI);
-    slab.rotation.y = 0.22 + 0.1 * clamp(since / 96); // the slab turns a little through the hold
+    slab.rotation.y = 0.22 + 0.1 * clamp01(since / 96); // the slab turns a little through the hold
   }
 
   // Where the hold is sharp (stage2/A21): the rule, a little below its middle.

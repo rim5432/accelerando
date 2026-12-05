@@ -2,6 +2,7 @@
 // each frame; the nearest are out of focus. A star is drawn between the exposure's open and close,
 // so its trail is the camera's speed. Places are seeded; nothing here reads a clock.
 import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
+import { lcg } from "/film/systems/random.js";
 import { LENS, PIXEL, skyBox } from "./camera.js";
 import { OPEN, PALETTE, rgba } from "./tokens.js";
 
@@ -183,8 +184,7 @@ function disc() {
 }
 
 export function makeSky(rig) {
-  let seed = 1950;
-  const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const chance = lcg(1950);
   const between = ([low, high]) => low + chance() * (high - low);
   const bands = BANDS.map((band) => {
     const box = skyBox(band.depth[0]); // the nearest of the band sees the least of it

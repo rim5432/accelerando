@@ -3,11 +3,10 @@
 // (stage0/K2).
 import { CHANGE, FILM, HUD_EXIT, frameOf, gateAtFrame, nodeAtFrame } from "/film/timing.js";
 import { STEPS, changeAt } from "/film/systems/change.js";
+import { clamp01, smoothstep } from "/film/systems/math.js";
 import { NOTES } from "/film/notes.js";
 
 const ROWS = "01234567890"; // a reel's strip: the ten digits, and nought again for the carry
-const smooth = (p) => p * p * (3 - 2 * p);
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
 const digitsOf = (text) => Number(text.replace(/\D/g, ""));
 const shapeOf = (text) => text.replace(/\d/g, "#");
 
@@ -79,7 +78,7 @@ function segmentOf(node, frame) {
 }
 function dateLines(node, before, frame, step) {
   if (!node.date) return [];
-  const opacity = node.dateAt === null ? 1 : clamp((frame - node.dateAt + 1) / STEPS.showFor);
+  const opacity = node.dateAt === null ? 1 : clamp01((frame - node.dateAt + 1) / STEPS.showFor);
   const first = node.dateAt ?? node.f0;
   const seg = segmentOf(node, frame);
   if (seg) {
@@ -95,7 +94,7 @@ function dateLines(node, before, frame, step) {
         key: "date",
         text: node.dateTo,
         from: digitsOf(node.date),
-        roll: clamp((frame - first) / ((node.dateTill ?? node.f1 - 1) - first)),
+        roll: clamp01((frame - first) / ((node.dateTill ?? node.f1 - 1) - first)),
         opacity,
       },
     ];
@@ -110,7 +109,7 @@ function dateLines(node, before, frame, step) {
       {
         key: "date",
         text: node.date,
-        opacity: clamp((frame - clearEnd + 1) / STEPS.showFor),
+        opacity: clamp01((frame - clearEnd + 1) / STEPS.showFor),
       },
     ];
   return endOf(before) ? [{ key: "old", text: endOf(before), opacity: 1 - step.clear }] : [];
@@ -135,7 +134,7 @@ export function hudAt(t) {
     ],
     sub: [
       ...held("old", before?.sub, 1 - step.clear),
-      ...held("new", node.sub, clamp((step.decoded - 1) / STEPS.subFor)),
+      ...held("new", node.sub, clamp01((step.decoded - 1) / STEPS.subFor)),
     ],
     lines: typedLines(node, at),
     // A note is the device's own line (stage2/A8–A9): in and out by opacity across its
@@ -146,9 +145,9 @@ export function hudAt(t) {
       if (!note) return [];
       // A note that holds a long ramp is eased, so an inscription fades up the way light does and
       // not as a straight line through a switch (stage4/C87); the short notes keep their frames.
-      const ramp = (p) => (note.ease ? smooth(p) : p);
-      const inAt = ramp(clamp((at - note.from + 1) / (note.in ?? 4)));
-      const outAt = ramp(clamp((note.to - at) / (note.out ?? 4)));
+      const ramp = (p) => (note.ease ? smoothstep(p) : p);
+      const inAt = ramp(clamp01((at - note.from + 1) / (note.in ?? 4)));
+      const outAt = ramp(clamp01((note.to - at) / (note.out ?? 4)));
       const opacity = inAt * outAt;
       if (!(opacity > 0)) return [];
       const ring = note.flare === false ? { glow: 0 } : noteRing(note, node, at);
@@ -170,7 +169,7 @@ export function hudAt(t) {
     notePlace: NOTES[node.id]?.place ?? null,
     opacity: at === frame ? 1 : 1 - (frame - HUD_EXIT.f0 + 1) / (HUD_EXIT.f1 - HUD_EXIT.f0),
     // Through the exit the lines go first and the year last, each over its own share of its frames.
-    first: at === frame ? 1 : clamp((HUD_EXIT.f0 + EXIT_HALF - frame) / EXIT_HALF),
+    first: at === frame ? 1 : clamp01((HUD_EXIT.f0 + EXIT_HALF - frame) / EXIT_HALF),
     gate: gateAtFrame(frame)?.kind ?? null,
   };
 }
@@ -226,10 +225,10 @@ function build(line) {
 function update(el, { text, from, roll = 1, shown, opacity, glow }) {
   if (shown !== undefined) {
     for (const [i, glyph] of [...el.children].entries())
-      glyph.style.opacity = clamp((shown - i) / STEPS.glyphFor);
+      glyph.style.opacity = clamp01((shown - i) / STEPS.glyphFor);
     el.toggleAttribute("data-layout-ignore", shown < [...text].length - 1 + STEPS.glyphFor);
   } else if (from !== undefined) {
-    const value = from + (digitsOf(text) - from) * smooth(roll);
+    const value = from + (digitsOf(text) - from) * smoothstep(roll);
     const reels = places(value, text.replace(/\D/g, "").length);
     for (const strip of el.querySelectorAll(".strip"))
       strip.style.setProperty("--at", reels.shift());

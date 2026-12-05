@@ -3,6 +3,7 @@
 // place. The arrival is the row's own (systems/change.js).
 import { FILM, NODES, frameOf, nodeAtFrame } from "/film/timing.js";
 import { changeAt } from "/film/systems/change.js";
+import { lcg } from "/film/systems/random.js";
 import { NOTES } from "/film/notes.js";
 import { journeyAt } from "./journey.js";
 
@@ -29,8 +30,7 @@ export function makeBeam(rig) {
   // The comet's sparks, laid out once from a seed: each is dropped where the head is and scatters
   // off one side of the line. Its age turns over on the frame clock, so a frame drawn alone finds
   // every spark where a run would (stage0/K2).
-  let seed = 1950;
-  const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const chance = lcg(1950);
   const between = ([from, to]) => from + chance() * (to - from);
   const sparks = Array.from({ length: SPARKS }, () => ({
     life: between(SPARK.life),

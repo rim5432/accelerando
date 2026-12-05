@@ -6,6 +6,8 @@
 // solids, flat, one tone to a plane, no gloss (frame.md · Materials); the board is paper and smoke.
 // Every state is a function of the frames since the head arrived.
 import { PIXEL } from "/film/systems/camera.js";
+import { ease01, progress } from "/film/systems/math.js";
+import { lcg } from "/film/systems/random.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 
 const FILES = 8;
@@ -94,9 +96,6 @@ const HOP = { px: 8, delay: 1.2, frames: 14 }; // the strike's wave through the 
 const WAKE = { wide: 16, live: 0.6, rest: 0.24 }; // a move's path: its width, its light while the piece is carried and after
 const BURST = { grains: [110, 180], air: 22, fall: 0.35 }; // a taken piece's dust: a piece's and the queen's, the frames it is up, its fall
 const LIT = { mark: 0.22, rest: 0.1, win: 0.22 }; // a machine's move on its square: under the ring, left after it, and the win's left after it
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
-const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
-const between = (s, from, to) => clamp((s - from) / (to - from));
 
 export function makeDeepBlue(THREE, { solid, line }) {
   const px = (n) => n * PIXEL;
@@ -424,8 +423,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
   // A taken piece leaves as a burst (stage2/A25): dust — square sprites in pixels, each a closed
   // form of the frames since the take, throws seeded — and a ring of paper light on its square; the
   // queen's is the larger, because it is the win.
-  let seed = 1997;
-  const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const chance = lcg(1997);
   const bursts = pieces
     .filter(({ taken }) => taken !== undefined)
     .map(({ way, on, taken, kind }) => {
@@ -511,9 +509,10 @@ export function makeDeepBlue(THREE, { solid, line }) {
       // The legs done, then the one under way: a piece stands at the end of every leg before it.
       const starts = on.map((k) => pulse(k));
       const done = starts.filter((start) => since >= start + CARRY).length;
-      const carried = done < starts.length ? between(since, starts[done], starts[done] + CARRY) : 0;
+      const carried =
+        done < starts.length ? progress(since, starts[done], starts[done] + CARRY) : 0;
       const [from, to] = [way[done], way[done + 1] ?? way[done]];
-      const u = within(carried);
+      const u = ease01(carried);
       token.position.copy(
         squareOf([from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u]),
       );
@@ -522,7 +521,9 @@ export function makeDeepBlue(THREE, { solid, line }) {
       const hop = lag > 0 && lag < 1 ? 2 * HOP.px * Math.sin(Math.PI * lag) * (1 - lag) : 0;
       token.position.z = px(LIFT * Math.sin(carried * Math.PI) + hop);
       const leaving =
-        taken === undefined ? 0 : between(since, pulse(taken) + LEAVE, pulse(taken) + LEAVE + GONE);
+        taken === undefined
+          ? 0
+          : progress(since, pulse(taken) + LEAVE, pulse(taken) + LEAVE + GONE);
       token.visible = leaving < 1;
       if (leaving > 0) {
         token.position.z = px(TAKE * leaving);
@@ -542,7 +543,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
         shade.scale.setScalar(leaving < 1 ? 1 + 0.3 * lifted : 0.001);
       }
       wakes.forEach((mesh, leg) => {
-        const run = between(since, starts[leg], starts[leg] + CARRY);
+        const run = progress(since, starts[leg], starts[leg] + CARRY);
         const lit =
           run > 0 && run < 1
             ? WAKE.live * Math.sin(Math.PI * run) + WAKE.rest * run
@@ -574,7 +575,7 @@ export function makeDeepBlue(THREE, { solid, line }) {
       );
       geo.attributes.position.needsUpdate = true;
       points.material.uniforms.fade.value = (1 - age / BURST.air) ** 2;
-      const open = between(age, 0, 9);
+      const open = progress(age, 0, 9);
       ring.scale.setScalar(open < 1 ? (queen ? 0.5 : 0.4) + (queen ? 1.6 : 1.1) * open : 0.001);
       ring.material.opacity = (queen ? 0.8 : 0.6) * (1 - open) ** 1.5;
     }
@@ -584,9 +585,9 @@ export function makeDeepBlue(THREE, { solid, line }) {
     for (const white of [true, false])
       for (const [mesh, strength] of rings[white]) {
         const mine = mark?.white === white;
-        const opens = mine ? between(since, pulse(mark.on) - RING, pulse(mark.on)) : 0;
+        const opens = mine ? progress(since, pulse(mark.on) - RING, pulse(mark.on)) : 0;
         const closes = mine
-          ? between(since, pulse(mark.on) + CARRY, pulse(mark.on) + CARRY + RING)
+          ? progress(since, pulse(mark.on) + CARRY, pulse(mark.on) + CARRY + RING)
           : 1;
         if (mine) {
           mesh.position.x = squareOf(mark.at).x;
@@ -598,8 +599,8 @@ export function makeDeepBlue(THREE, { solid, line }) {
     // The light of each of the machine's marks on its square: opened with its ring, and left standing —
     // the quietest where the champion has since taken, the win's own the brightest.
     MARKS.forEach(({ at, on, white }, m) => {
-      const opens = between(since, pulse(on) - RING, pulse(on));
-      const closes = between(since, pulse(on) + CARRY, pulse(on) + CARRY + RING);
+      const opens = progress(since, pulse(on) - RING, pulse(on));
+      const closes = progress(since, pulse(on) + CARRY, pulse(on) + CARRY + RING);
       const pool = pools[m];
       pool.position.x = squareOf(at).x;
       pool.position.y = squareOf(at).y;

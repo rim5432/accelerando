@@ -3,6 +3,7 @@
 // camera; a 2D layer projects through the same pose without touching the world's camera.
 import { FILM, CHANGE, NODES, nodeAtFrame } from "/film/timing.js";
 import { changeAt } from "/film/systems/change.js";
+import { ease01, smoothstep } from "/film/systems/math.js";
 import { RISE, RUN, makeCurve, paramOf } from "./curve.js";
 import { journeyAt } from "./journey.js";
 
@@ -91,7 +92,7 @@ const S11 = {
   head: 80, // px below the frame's centre: 55 % of the height
 };
 function s11Move(since) {
-  const z = (a, b) => ease(Math.min(Math.max((since - a) / (b - a), 0), 1));
+  const z = (a, b) => ease01((since - a) / (b - a));
   let zoom;
   if (since < S11.pull[1]) zoom = S11.open + (0.8 - S11.open) * z(S11.pull[0], S11.pull[1]);
   else if (since < S11.punch[0]) zoom = 0.8;
@@ -107,11 +108,9 @@ function s11Move(since) {
         : S11.aim;
   return { kind: "hold", zoom, x, y: S11.head };
 }
-const ease = (p) => p * p * (3 - 2 * p);
-const within = (p) => ease(Math.min(Math.max(p, 0), 1));
 const out = (p) => 1 - (1 - p) ** 3; // a draw-back: quick out of the crash, settling
 // How a crossing leaves and settles (stage4/C39): onto a hold, out; a fling, in and out.
-const CROSS_EASE = { out, in: (p) => p ** 3, "in and out": within };
+const CROSS_EASE = { out, in: (p) => p ** 3, "in and out": ease01 };
 
 // The act's own beats (stage3/C9, C10, C12): states of this same rig after the arrival, each read
 // from the node's table row (`camera.beats`, storyboard camera line → generator → timing.js). The
@@ -283,7 +282,7 @@ export function makeCameraSystem(THREE) {
       };
       if (frame < b.f1) {
         // A beat that `kick`s takes its distance on that speed instead of in and out.
-        const u = (b.kick ? kick : within)((frame - b.f0) / (b.f1 - b.f0));
+        const u = (b.kick ? kick : ease01)((frame - b.f0) / (b.f1 - b.f0));
         return {
           name: b.name,
           zoom: prev.zoom + (end.zoom - prev.zoom) * u,
@@ -324,7 +323,7 @@ export function makeCameraSystem(THREE) {
       if (b.lens === undefined) continue;
       if (frame < b.f0) return prev;
       const lens =
-        prev + (b.lens - prev) * (b.kick ? kick : within)((frame - b.f0) / (b.f1 - b.f0));
+        prev + (b.lens - prev) * (b.kick ? kick : ease01)((frame - b.f0) / (b.f1 - b.f0));
       if (frame < b.f1) return lens;
       prev = b.lens;
     }
@@ -370,7 +369,7 @@ export function makeCameraSystem(THREE) {
           // Across leads and along falls: one ease for each axis, so a leg is a swoop into its point
           // and not a straight slide (stage4/A63).
           const p = (frame - leg.f0) / (leg.f1 - leg.f0);
-          x += (leg.x - x) * within(p);
+          x += (leg.x - x) * ease01(p);
           y += (leg.y - y) * p * p;
         }
         break;
@@ -464,7 +463,7 @@ export function makeCameraSystem(THREE) {
       const dive = Math.min(Math.max((p - DIVE_FROM) / (1 - DIVE_FROM), 0), 1);
       // The head bolts to LEAD ahead of the frame; the camera, up to speed, draws back to LOOK, looking
       // past the head to what it nears, before it swings on past it.
-      const lead = LEAD - (LEAD - LOOK) * within((p - LEAD_FOR) / (DIVE_FROM - LEAD_FOR));
+      const lead = LEAD - (LEAD - LOOK) * ease01((p - LEAD_FOR) / (DIVE_FROM - LEAD_FOR));
       // Where a slot or the window before it names a stand's elevation, the dash takes the next one over
       // its draw-back: it leaves exactly where the window before came to rest, and its dive runs in on the
       // ray this stand looks along (stage4/C61). Every other dash keeps the station's own.
@@ -477,21 +476,21 @@ export function makeCameraSystem(THREE) {
         // crash frame, where the camera stops with the head.
         zoom:
           p < DIVE_FROM
-            ? from.zoom * (wide / from.zoom) ** within((p - PULL_FROM) / (DIVE_FROM - PULL_FROM))
+            ? from.zoom * (wide / from.zoom) ** ease01((p - PULL_FROM) / (DIVE_FROM - PULL_FROM))
             : wide * (Z_CRASH / wide) ** (dive * dive),
-        x: (from.x + (-lead - from.x) * within(p / LEAD_FOR)) * (1 - past) + SWEEP * past,
+        x: (from.x + (-lead - from.x) * ease01(p / LEAD_FOR)) * (1 - past) + SWEEP * past,
         y:
           from.y +
-          (LOW - from.y) * within(p / 0.3) +
-          (CRASH_AIM - LOW) * within((p - 0.5) / 0.5) -
-          enter * (1 - within(p)),
+          (LOW - from.y) * ease01(p / 0.3) +
+          (CRASH_AIM - LOW) * ease01((p - 0.5) / 0.5) -
+          enter * (1 - ease01(p)),
         elevDeg: named
           ? fromElev +
-            (framing(node).elev - fromElev) * within((p - PULL_FROM) / (DIVE_FROM - PULL_FROM))
+            (framing(node).elev - fromElev) * ease01((p - PULL_FROM) / (DIVE_FROM - PULL_FROM))
           : STATION_ELEV_DEG,
         // A roll the window before ended with decays over the dash: the picture arrives at the
         // crash upright, from wherever the last hold left it (stage5 · s13 → s14).
-        rollDeg: (from.rollDeg ?? 0) * (1 - within(p)),
+        rollDeg: (from.rollDeg ?? 0) * (1 - ease01(p)),
       };
     }
     return holdAt(node, t);
@@ -526,9 +525,9 @@ export function makeCameraSystem(THREE) {
         since < b.f1 - node.change.arrive,
     );
     const pushFrom = holdBeat ? holdBeat.f0 - node.change.arrive : since;
-    const pushed = within((pushFrom - REVEAL - BREATH) / pushFor);
+    const pushed = ease01((pushFrom - REVEAL - BREATH) / pushFor);
     const carried = cam.slide && !beat ? pushed : 0;
-    const glided = beat ? within((since - REVEAL - BREATH - pushFor) / beat.frames) : 0;
+    const glided = beat ? ease01((since - REVEAL - BREATH - pushFor) / beat.frames) : 0;
     // The node's own park aim (table `camera.aim`) rides the station baseline from the reveal; the
     // pushed term above carries only the close-up's own move onto the device's centre.
     const aimX = cam.aim?.x ?? 0;
@@ -768,7 +767,7 @@ export function makeCameraSystem(THREE) {
   function axesAt(journey, rollDeg = 0) {
     // The frame's roll turns evenly from the station's tangent to the next's; it does not follow
     // the head's kick. A beat may add its own roll — the slot 5 dive's, and no other beat's.
-    const turning = journey.from + (journey.s - journey.from) * ease(journey.progress);
+    const turning = journey.from + (journey.s - journey.from) * smoothstep(journey.progress);
     const roll =
       anchor + LEAN * (tangentAngle(turning) - anchor) - CROSSING + (rollDeg * Math.PI) / 180;
     return {
@@ -800,7 +799,7 @@ export function makeCameraSystem(THREE) {
     // A dash leaves exactly where the window before came to rest (stage4/C61). Its law carries that
     // window's zoom and aim; what it does not carry — a stand's elevation, its roll, a tremor not yet
     // dead — is the offset between the rest and the law's own first pose, paid out over the draw-back.
-    const left = 1 - within((journey.progress - PULL_FROM) / (DIVE_FROM - PULL_FROM));
+    const left = 1 - ease01((journey.progress - PULL_FROM) / (DIVE_FROM - PULL_FROM));
     if (!left) return law;
     const rest = restBefore(node);
     const first = standPose(node.f0 / FILM.fps, journeyAt(node.f0 / FILM.fps), true);
