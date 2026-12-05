@@ -10,6 +10,8 @@
 // Every state is a pure function of the film's frame: no clock, no chance, nothing kept between frames.
 import { PIXEL } from "/film/systems/camera.js";
 import { DOF_RADIUS_MAX } from "/film/systems/depth.js";
+import { clamp01, ease01 } from "/film/systems/math.js";
+import { lcg } from "/film/systems/random.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import { NODES } from "/film/timing.js";
 
@@ -156,12 +158,6 @@ const KEY_GROW = [
   [434, 1],
 ];
 
-const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
-const smooth = (p) => {
-  const u = clamp01(p);
-  return u * u * (3 - 2 * u);
-};
-
 // One curve over the frames: the value at each key, eased between them — zero slope at no key but the first
 // and the last, so a fall accelerates and a spread never stops dead.
 function curve(keys) {
@@ -170,7 +166,7 @@ function curve(keys) {
     for (let i = 0; i < keys.length - 1; i++) {
       const [f0, v0] = keys[i];
       const [f1, v1] = keys[i + 1];
-      if (f <= f1) return v0 + (v1 - v0) * smooth((f - f0) / (f1 - f0));
+      if (f <= f1) return v0 + (v1 - v0) * ease01((f - f0) / (f1 - f0));
     }
     return keys[keys.length - 1][1];
   };
@@ -591,8 +587,7 @@ export function makeAlphaGo(THREE, materials) {
   const moteCount = seats5.length * DUST_KICK + DUST_KEY + DUST_AMBIENT;
   let moteUniforms = null;
   {
-    let seed = 2016;
-    const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const chance = lcg(2016);
     const seat = new Float32Array(moteCount * 2);
     const lands = new Float32Array(moteCount);
     const delay = new Float32Array(moteCount);

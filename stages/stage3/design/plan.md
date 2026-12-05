@@ -12,8 +12,8 @@
 
 > **The plan stays open.** The policy line seals T1; T2 and T3 are open, and from `S3b` on both
 > pile material of our own on the structure the gate read (`C34`); slots 2–3 and the acts after are
-> out. A task outside the `In` is a period row, not a task. `P3` is open on `T4`, the code read a
-> second time — `T4.1` done at `L43`, `T4.2` in work ([`policy.md`](policy.md) · P3).
+> out. A task outside the `In` is a period row, not a task. `P3` is sealed on `T4`'s landing, the
+> code read a second time — `T4.1` at `L43`, `T4.2` at `L44` ([`policy.md`](policy.md) · P3).
 >
 > The act's branch landed on the trunk on 2026-11-30 (`C54`); the one law it was measured to is `constraints.md` · K22.
 
@@ -289,13 +289,16 @@ rendered as one span for the gate (`runtime/log.md` · L25). The gate was read b
   resting-cache determinism note and the local whys kept. 104 → 101 comment lines, comments only,
   no code line moved (`C55`; `E4`; `L43`).
 - **T4.2** The dead and the owners: the unused names and the helpers with several definitions the
-  reading found, each paid or entered as a debt with the stage that pays it. In work; its row
-  follows.
+  reading found, each paid or entered as a debt with the stage that pays it — `alexnet.js`'s local
+  `clamp` and `within` by the shared `clamp01` and `ease01`, `alphago.js`'s local `clamp01` and
+  `smooth` likewise and its 16807 closure by the shared `lcg`; two files, 19 lines written and 28
+  removed, every frame byte-identical; the inert range bounds at `alexnet.js`'s radius line owed
+  as `C56` (`C55`; `E4.2`; `L44`).
 - Out of scope: any change to what a frame shows; a module or export a reader still has; the act's
   material and structure; the slots' own reads (`T2`, `T3`).
-- *Comes to:* `E4` retired and `L43`; then `T4.2`'s.
+- *Comes to:* `E4` retired and `L43`; then `T4.2`'s — `E4.2`, `L44`.
 
-**Status.** `T4.1` done — `L43` (`C55`, `R75`); `T4.2` in work.
+**Status.** `T4.1` done — `L43` (`C55`, `R75`); `T4.2` done — `L44` (`C55`, `C56`, `E4.2`).
 
 ## The act's nodes
 

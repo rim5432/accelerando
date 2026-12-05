@@ -17,6 +17,7 @@
 // (systems/post.js), so a material that summed would come out of it multiplied by its own alpha: a
 // dot or a line is a tone laid over what is behind it, at an opacity.
 import { PIXEL } from "/film/systems/camera.js";
+import { clamp01, ease01 } from "/film/systems/math.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import { PICTURE } from "./alexnet-picture.js";
 
@@ -73,12 +74,7 @@ const SINK = { at: 10, frames: 36, px: 1147 };
 const DROP = { at: 48, frames: 16, px: 200 };
 const LEAVE = { at: 57, frames: 7, px: 2700, lag: 1 };
 
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
-const within = (p) => {
-  const u = clamp(p);
-  return u * u * (3 - 2 * u);
-};
-const out = (p) => 1 - (1 - clamp(p)) ** 3;
+const out = (p) => 1 - (1 - clamp01(p)) ** 3;
 
 // The print as the generator wrote it: four bytes a cell, row by row from the top left.
 const bytes = Uint8Array.from(atob(PICTURE.data), (c) => c.charCodeAt(0));
@@ -137,7 +133,7 @@ function stackAt(since) {
   let top = 0;
   let speed = 0;
   return LINKS.map((link) => {
-    const p = clamp((since - link.birth) / link.rise);
+    const p = clamp01((since - link.birth) / link.rise);
     const full = GAP + link.h;
     top += full * out(p);
     speed += p > 0 && p < 1 ? (3 * full * (1 - p) ** 2) / link.rise : 0;
@@ -150,7 +146,7 @@ function stackAt(since) {
 function leaveAt(since, k) {
   const q = (since - LEAVE.at - (LINKS.length - 1 - k) * LEAVE.lag) / LEAVE.frames;
   return {
-    gone: LEAVE.px * clamp(q) ** 2,
+    gone: LEAVE.px * clamp01(q) ** 2,
     rising: q > 0 && q < 1 ? (2 * LEAVE.px * q) / LEAVE.frames : 0,
   };
 }
@@ -288,7 +284,7 @@ export function makeAlexNet(THREE) {
   // their area: radius ∝ √tone so the cell's printed area follows its tone, anchored at the mean.
   const shot = printOf(PICTURE.cols, PICTURE.rows, PAPER.w, PAPER.h);
   for (let m = 0; m < shot.count; m++)
-    shot.rad[m] = clamp(Math.sqrt(shot.tone[m] / RAD_ANCHOR), RAD_MIN, RAD_MAX);
+    shot.rad[m] = clamp01(Math.sqrt(shot.tone[m] / RAD_ANCHOR), RAD_MIN, RAD_MAX);
   framed(paper, PAPER.w, PAPER.h, -1, 0.5);
   Object.assign(shot, dots(shot, paper, 0.78));
   let resting = true; // whether the card holds the photograph, not the screen it opens as
@@ -430,20 +426,20 @@ export function makeAlexNet(THREE) {
   crest.add(spark);
 
   function play(since) {
-    const sink = clamp((since - SINK.at) / SINK.frames);
-    const drop = clamp((since - DROP.at) / DROP.frames);
+    const sink = clamp01((since - SINK.at) / SINK.frames);
+    const drop = clamp01((since - DROP.at) / DROP.frames);
     // The stack's own travel in px a frame, down positive: a sink that eases in and out, and the
     // photograph's drop after it, which is the photograph's alone — the echoes stand on it.
     const sinking = ((6 * SINK.px) / SINK.frames) * sink * (1 - sink);
     const dropping = ((6 * DROP.px) / DROP.frames) * drop * (1 - drop);
-    const sunk = SINK.px * within(sink);
+    const sunk = SINK.px * ease01(sink);
     stack.position.y = px(-sunk);
-    paper.position.y = px(mid[1] - sunk - DROP.px * within(drop));
+    paper.position.y = px(mid[1] - sunk - DROP.px * ease01(drop));
 
     // The photograph: its screen settles into the print; its streaks run with its own travel. The
     // screen is written from the print's own data whenever the card does not hold the photograph,
     // so a frame sought from anywhere finds the same picture.
-    const settle = within(since / RESOLVE);
+    const settle = ease01(since / RESOLVE);
     if (since < RESOLVE || !resting) {
       resting = settle === 1;
       for (let m = 0; m < shot.count; m++) {
@@ -475,9 +471,9 @@ export function makeAlexNet(THREE) {
       group.scale.setScalar(state.born ? 1 : 0.001);
       const smear = Math.min(
         TRAIL * Math.abs(sinking - state.speed + rising),
-        link.h * (1 + 2 * clamp(rising / ((2 * LEAVE.px) / LEAVE.frames))),
+        link.h * (1 + 2 * clamp01(rising / ((2 * LEAVE.px) / LEAVE.frames))),
       );
-      const born = clamp((since - link.birth) / (0.4 * link.rise));
+      const born = clamp01((since - link.birth) / (0.4 * link.rise));
       // same coverage compensation as the print's: gain = dot/(dot+smear)
       sheet.light.uniforms.gain.value = born * Math.min(1, sheet.dot / (sheet.dot + smear));
       streaked(sheet, (sheet.dot + smear) / 2, link.h);
@@ -488,7 +484,7 @@ export function makeAlexNet(THREE) {
       strands.material.opacity = 0.6 * thin;
       const foot = -link.h / 2;
       // The first echo's strands reach the photograph, which drops on after the stack has stopped.
-      const open = Math.max(0, state.top - link.h) + (k === 0 ? DROP.px * within(drop) : 0);
+      const open = Math.max(0, state.top - link.h) + (k === 0 ? DROP.px * ease01(drop) : 0);
       [0.16, 0.3].forEach((x, m) =>
         strut(
           strands,
@@ -508,7 +504,7 @@ export function makeAlexNet(THREE) {
     crest.scale.setScalar(state.born ? 1 : 0.001);
     board.material.opacity = 0.3 * (READOUT.h / (READOUT.h + TRAIL * rising));
     const flight = Math.min(TRAIL * rising, 2 * READOUT.h);
-    rows.light.uniforms.gain.value = clamp((since - READOUT.birth) / (0.4 * READOUT.rise));
+    rows.light.uniforms.gain.value = clamp01((since - READOUT.birth) / (0.4 * READOUT.rise));
     streaked(rows, (rows.dot + Math.min(TRAIL * rising, READOUT.h)) / 2, READOUT.h);
     bars.forEach(({ spec, body, head }) => {
       const g = out((since - spec.at) / spec.frames);
@@ -526,7 +522,7 @@ export function makeAlexNet(THREE) {
     // The class layer's written label: `cat` sits a beat after the readout is born and is gone
     // before the crest leaves, so the note below has the row to itself; the red eye blinks twice
     // as the bar's head lands.
-    label.material.opacity = 0.95 * out((since - 46) / 3) * (1 - within((since - 55) / 3));
+    label.material.opacity = 0.95 * out((since - 46) / 3) * (1 - ease01((since - 55) / 3));
     spark.material.opacity =
       since >= 52 && since < 56 ? (Math.floor(since - 52) % 2 === 0 ? 1 : 0.12) : 0;
   }
