@@ -669,13 +669,13 @@ def copies(t: dict) -> dict[Path, list[tuple[str, object, int]]]:
             edits.append((rf"^\| {slot} \| \d+–\d+ · \d+ f \|", lambda m, n=n: f"| {n['slot']} | {n['f0']}–{n['f1']} · {n['f1'] - n['f0']} f |", 1))
         out[ROOT / "stages" / f"stage{stage}" / "design" / "plan.md"] = edits
     # The root and each layer declare the span they are mounted for. The clock owns that number
-    # too: a retime cannot leave a host at the old length. The root carries five hosts and the
+    # too: a retime cannot leave a host at the old length. The root carries six hosts and the
     # temp track; each layer carries its own.
     duration = f"{FRAMES / FPS:g}"
-    mounts = [(ROOT / "index.html", 7)]
+    mounts = [(ROOT / "index.html", 8)]
     mounts += [
         (ROOT / "film" / "layers" / f"{name}.html", 1)
-        for name in ("void", "world", "beam", "gate", "hud")
+        for name in ("void", "world", "prologue", "beam", "gate", "hud")
     ]
     for path, count in mounts:
         out[path] = [(r'data-duration="[\d.]+"', f'data-duration="{duration}"', count)]
