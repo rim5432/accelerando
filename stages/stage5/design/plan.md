@@ -631,6 +631,39 @@ ledger and s18's HUD overlap at 81.099 s stay open.
 **Status.** `T13.1` done — `L110` (`C88`, `R101`); `T13.2` done — `L111` (`C88`, `C93`–`C97`,
 `E13.2`).
 
+### T14 · The rebuild of slots 15–21
+
+Opened by the owner's review of 2026-12-05 and their word on the two structural rulings, "按你的
+意思来，go code" (`C98`, `C99`). The review's measurement is `work/rebuild-15-21/DIAGNOSIS.md`: what
+the reference does in each of the seven windows, what ours does, and the number between them.
+
+- **T14.1** The clock. `tools/clock/generate.py` · `RESERVES` pins slots 16 and 17 at 80 f each and
+  raises slot 18 from 224 f to 384 f; the thirteen free slots keep their sizes exactly, so speed
+  stays 2.165221 and the sum 2,739. The three camera lines of `STORYBOARD.md` · Frames 16–18 are
+  re-keyed to the new windows, and `one-world.js` (`BLOOM`, `SETTLE`, `LIGHT`, `SCAN`, `RETURN`) and
+  `equation-flow.js` (`BEAT`) with them. The two `dustOf`/`wireOf` seeds are seeds, not frames, and
+  stay.
+- **T14.2** Slot 15's generation. The camera flies low over land the lens has not seen built: the
+  front runs at the lens's nose and not 75 blocks off a shore, the wire draws in the air at the
+  terrain's own height before the blocks fill, and the rise is a stack — `place.js` · `BIRTH.rise`
+  and `lift` — not a settle.
+- **T14.3** Slot 15's faces and light. `continent/atlas.js` · `FLAT` gives the land's sides a warm
+  cliff tone and `continent/view.js` gives each face one of three tones by its normal against the
+  sun — no texture, no specular (`C99`).
+- **T14.4** Slots 16–17. The white opens from the centre out, the disc hangs whole in black with its
+  rim of light and recedes, the dive smears it; the grey vignette goes.
+- **T14.5** Slot 18. The strokes' dust is a tilted slab the beam passes through, not a comet; it
+  draws onto the head into an orb, the orb bursts radially, the field hangs with its labels along the
+  beam, and the world that rises under it is the one the camera left, at its own scale.
+- **T14.6** Slots 19–21. The head's measured path — in from the top along the diagonal, the stop, the
+  one step right, the stop — the island as the curve's own node rising to its tip, the flat arm lying
+  in depth with its year marks, and the dive that lands on the opening terrain.
+- *Out:* a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the mount half of `T11`;
+  any window outside 15–21.
+- *Comes to:* `L112` and the rows after it.
+
+**Status.** `T14.1` done — `L112` (`C98`); `T14.2`–`T14.6` open.
+
 ## Staging and camera
 
 The eight slots, in time order. The set task builds what [`space.md`](space.md) names; the camera
@@ -722,9 +755,9 @@ voxels.
 | 13 | 1408–1568 · 160 f | 2026.02 → 03 → 04 · "AI begins building itself" | "A new model helps debug its own training and deployment." | The self-building lineage — one polyhedron family, its crown emitting, its bowl pouring, the next denser self sealing; verb *build* | A crossing onto the stand, then the frame holds still; the head away |
 | 14 | 1568–1728 · 160 f | 2026.05 → 06 (06 at 55.13) · — | No HUD copy; the in-world prompt is a bare caret | The world-seed — the lineage's last two cycles, the seed imploding to two dots, the shell's lattice folding onto a wire ring; the island paving in from its corner; verb *hatch* | The stand held; a crane to the overlook; the hold while the ground paves in; the descent begins |
 | 15 | 1728–1888 · 160 f | 2026.06 · "One sentence, one world." | "A single prompt builds a playable block world." | The floating island from seed 1728, born column by column, drawn in linear light, water its own pass; the continent it opens onto from f1712 (R 300, no sea, the cut's art; whole at entry); the sky quad and the sun's pass; the bloom toward the gate; no in-world prompt; the HUD card at 59.0; verb *generate* | An entry over the island; a river climb through the lake and gorge to the col at f1875; a lift there; the lens opens 66° over the entry |
-| 16 | 1888–2048 · 160 f | 2026.06 · — | No copy; the year holds. | Slot 15's world standing, washed by its own light; the gate holds its nine frames; 66° through the gate | The lift's tail into a climb to a 460 u top-down rest at f1996, then none |
-| 17 | 2048–2208 · 160 f | 2026.06 → 09 · — | No copy; the year holds. | The white continent out of the white, then the ground streaming past into black; the gate holds its last frames | A 66° dive, a turn to level, 38° under the black gate, then the stand |
-| 18 | 2208–2432 · 224 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a dust loaf, an orb, the island returning; verb *prove* | A stand; a sway; a locked centre; a pull-back to the island |
+| 16 | 1888–1968 · 80 f | 2026.06 · — | No copy; the year holds. | Slot 15's world standing, washed by its own light; the gate holds its nine frames; 66° through the gate | The lift's tail into a climb to a 460 u top-down rest at f1936, then none |
+| 17 | 1968–2048 · 80 f | 2026.06 → 09 · — | No copy; the year holds. | The white continent out of the white, then the ground streaming past into black; the gate holds its last frames | A 66° dive, a turn to level, 38° under the black gate, then the stand |
+| 18 | 2048–2432 · 384 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a dust loaf, an orb, the island returning; verb *prove* | A stand; a sway; a locked centre; a pull-back to the island |
 
 The act is built in four batches, in time order: 11–12 line, tree and figure; 13 the self-building
 lineage; 14–17 the world-seed and its island, then the white, then the black; 18 the proof's

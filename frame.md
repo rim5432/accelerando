@@ -105,7 +105,7 @@ paints.
 
 | Gate | Where | Frames | What it is |
 |---|---|---|---|
-| white | the end of slot 16 | last 9 of the slot, f2039–f2047 | `paper` at full, the film's only white; the HUD is under it |
+| white | the end of slot 16 | last 9 of the slot, f1959–f1967 | `paper` at full, the film's only white; the HUD is under it |
 | black | the end of slot 17 | last 12 of the slot, f2196–f2207 | `dip` at full, the film's only black |
 | HUD fade | the start of slot 20 | first 21 of the slot, f2528–f2548 | the year and the two lines leave |
 

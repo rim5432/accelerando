@@ -32,14 +32,14 @@ const DOCK = NODE.f0 + CHANGE.arrive; // a window that takes no standard change 
 // is thrown back and the island rises under it (one-world.js · RETURN).
 const BEAT = {
   write: DOCK,
-  written: 2262,
-  brighten: 2268,
-  scatter: 2282,
-  contract: 2336,
-  whiten: 2352,
-  burst: 2358,
-  thin: 2368,
-  gone: 2406,
+  written: 2134,
+  brighten: 2140,
+  scatter: 2154,
+  contract: 2270,
+  whiten: 2314,
+  burst: 2320,
+  thin: 2330,
+  gone: 2400,
 };
 const WRITE = 18; // frames the dust takes to leave the strokes
 const CONTRACT = 20; // frames the cloud takes to draw onto the head

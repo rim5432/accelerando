@@ -68,7 +68,7 @@ const SKY = [
 // its blocks flood with light from the middle and a glow gathers about its silhouette (island-view.js · setBloom): a
 // gradient of light about the blocks, never a grid of cubes and never a sheet laid over the frame. The wash
 // stops below the gate's white at the window's last frame (stage5/K6); the gate carries the peak.
-const BLOOM = { from: 128, ramp: 16, to: 0.9 };
+const BLOOM = { from: 48, ramp: 16, to: 0.9 };
 
 // The wash over slot 16, from its first frame to the gate's: one share of the window gone by, eased in (`power`: slow
 // to gather, quick to close). The island's own bloom swells through the rise (`bloom`: until which share, from BLOOM.to
@@ -92,19 +92,19 @@ const WASH = {
 // (`bloom`, `halo`: as it hangs and as the camera nears the ground; `gone`: the frame the rim is out by), so the
 // ground opens clear under the camera with no veil on it (stage5/A31).
 const FALL = NODES.find((n) => n.id === "s17");
-const SETTLE = { frames: 18, flood: 0.12, bloom: [0.7, 0.25], halo: [0.55, 0.22], gone: 110 };
+const SETTLE = { frames: 18, flood: 0.12, bloom: [0.7, 0.25], halo: [0.55, 0.22], gone: 48 };
 // The return under slot 18: the frame the island is back in the picture, the frame it is at rest by, how far below its
 // place it starts, and the light it carries there (`bloom` the glow about its blocks, `flood` the light in them).
-const RETURN = { f0: 2372, till: 2412, drop: 16, bloom: 0.2, flood: 0.1 };
+const RETURN = { f0: 2330, till: 2400, drop: 16, bloom: 0.2, flood: 0.1 };
 export const ISLAND_RETURN = RETURN.f0; // the mount's gate reads it (film/layers/world.html)
 // The light that swells out of the land (stage5 · slot 16): with the continent under the line the whole world is
 // seen in its colours through the climb and at the rest, and the light gathers from the rest to the gate — over the
 // frames the wash takes to reach the land's rim, so the two arrive together.
-const LIGHT = { from: 2004, over: 28 };
+const LIGHT = { from: 1940, over: 19 };
 // The survey: after slot 16 settles, a diagonal wave of 32-block macro-chunks crosses the
 // continent from north to south. It is light and seam only — the land never moves — so it cannot bring back the
 // birth's columns or holes; it ends before the wash takes the frame.
-const SCAN = { f0: 1960, f1: 2004, z0: 40, z1: -300 };
+const SCAN = { f0: 1936, f1: 1958, z0: 40, z1: -300 };
 const scanAt = (frame) => {
   const p = Math.min(Math.max((frame - SCAN.f0) / (SCAN.f1 - SCAN.f0), 0), 1);
   const ramp = Math.min(Math.max((frame - SCAN.f0) / 8, 0), 1);

@@ -100,6 +100,19 @@ by the review and found readerless, re-booked at `stage2/C141`); the review's fi
 frame shows; a module or export a reader still has; the owner's read of P7's cut; the mount half
 (`P3`). It compresses `T13`.
 
+**P9 · The rebuild of slots 15–21** — opened 2026-12-05 by the owner's visual review of the act's last
+seven windows — "stage5和stage6做的，关于node15到node21这一块，对原品还原我觉得挺烂的，设计也处处
+充满问题，原片的动态捕捉没有把握到精髓，还有特效还原和模型还原也一堆问题，本来不要求完全还原
+形态的，我们需要有自己的风格" — and their word on the two structural rulings the review's plan carried,
+"按你的意思来，go code". The review's measurement is `work/rebuild-15-21/DIAGNOSIS.md`. **State: open.**
+In: the clock's rebalance — `tools/clock/generate.py` · `RESERVES` pins slots 16 and 17 at 80 f each and
+raises slot 18 from 224 f to 384 f, the thirteen free slots keep their sizes exactly (speed 2.165221,
+sum 2,739) — with the three camera lines of Frames 16–18 and the two devices re-keyed to the new
+windows; then the seven windows' own language: slot 15's generation in front of the lens, its cliff
+faces and its light, the white gate's bloom from the centre out, the slab and the orb of slot 18, and
+the island as the curve's own node in slots 19–21. Out: a full pixel ledger for s17/s18; the s18 HUD
+overlap at 81.099 s; the mount half (`P3`); any window outside 15–21. It compresses `T14`.
+
 ## The line
 
 The `Plan` column is the admission, by the plan's own numbers — named, never restated. A period
@@ -121,6 +134,7 @@ what decides it. Each status names the period that set it.
 | The continent hookup | **open** · P7 | T12 | In: slot 15's island grown to a v3 R 300 continent; since `C77` (2026-12-05) it grows out of the site from f1716 and is whole at f1912, flat faces and the generation grid; the entry raised 18 u; 76.8 u bridge; 275.8 u / peak 2.39 at f1835; 460 u rest; 66° gate; body-fitted halo; s17 PITCH 0.35; HUD shade; current cut `final-check5` rendered (558 f / 18.600 s, 72,614,054 B, survey over f1960–2004) and sent 2026-12-04; the survey trial (`C76`, `T7.4`) — a 32-block macro-chunk band over the finished continent f1960–2004, no geometry moved | Out: the owner's read of the cut and the survey; the owner's read of `C77`'s generation; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the raised entry's framing | [`../runtime/log.md`](../runtime/log.md) · L96–L107; [`../probes/s15-continent/README.md`](../probes/s15-continent/README.md) | R98 |
 | The continent hookup | **open** · P7 | T12 | In: slot 15's island grown to a v3 R 300 continent, born before entry and whole at f1712; the entry raised 18 u; 76.8 u bridge; 275.8 u / peak 2.39 at f1835; 460 u rest; 66° gate; body-fitted halo; s17 PITCH 0.35; HUD shade; current cut `final-check5` rendered (558 f / 18.600 s, 72,614,054 B, survey over f1960–2004) and sent 2026-12-04; the survey trial (`C76`, `T7.4`) — a 32-block macro-chunk band over the finished continent f1960–2004, no geometry moved | Out: the owner's read of the cut and the survey; a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the raised entry's framing | [`../runtime/log.md`](../runtime/log.md) · L96–L107; [`../probes/s15-continent/README.md`](../probes/s15-continent/README.md) | R98 |
 | The code, read a second time | **sealed** · P8 | T13 | In: the eight device modules' comments read against `stage1/K20`–`K21` and paid comments-only, no frame moved (`C88`); then the dead and the owners, paid (`T13.2`) | Out: the owner's read of P7's cut; the mount half (`P3`); a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s | [`choices.md`](choices.md) · C88–C97; [`scaffold.md`](scaffold.md) · E13, E13.2; [`../runtime/log.md`](../runtime/log.md) · L110, L111 | R101–R110 |
+| The rebuild of slots 15–21 | **open** · P9 | T14 | In: the clock rebalanced — slots 16 and 17 pinned at 80 f, slot 18 raised 224 → 384 f, the thirteen free slots unmoved (speed 2.165221, sum 2,739) — with Frames 16–18's camera lines and `one-world.js` / `equation-flow.js` re-keyed; then slot 15's generation, faces and light, slots 16–17's white and fall, slot 18's slab and orb, slots 19–21's head, curve node and dive | Out: a full pixel ledger for s17/s18; the s18 HUD overlap at 81.099 s; the mount half (`P3`); any window outside 15–21 | [`choices.md`](choices.md) · C98, C99; [`../runtime/log.md`](../runtime/log.md) · L112 | R111, R112 |
 | The mount batch | **in part** · P3 | T11 | The audit half ran: the reconciles and stills, the nine mount reports, the two segments and the continuous block (`L51`–`L58`); the mount half stands for slots 11–18 — the eight devices in the trunk's `film/` (`L88`, `L90`, `L98`) — and what is left is the exits: the stand-ins, the pose functions, the copy, the beam, the effects and the seams; the gate proof ran at P5 (`L93`) | A hunk another stage holds uncommitted; the sound events, stage 9's (`C24`) | [`choices.md`](choices.md) · C21, C23, C24; [`constraints.md`](constraints.md) · K23; [`scaffold.md`](scaffold.md) · E1–E9, E11 | R47 |
 | The act's read | **open** · P3 | — | The act watched at speed against the temp track, and the person's read of it | The read treated as passed while an exit stands | [`plan.md`](plan.md) · *Done means*; [`scaffold.md`](scaffold.md) | R11 |
 
