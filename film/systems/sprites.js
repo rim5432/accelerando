@@ -22,16 +22,8 @@ export const inksOf = (THREE) => ({
   mote: { value: new THREE.Color(PALETTE.dust) },
 });
 
-// A device's stars are seeded, so their places are the film's from the first frame and never
-// chance's; each breathes on its own phase and rate, read off the frames since its node's pulse.
-export function seeded(seed) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+// A thing breathes on its own phase and rate, read off the frames since its node's pulse; its
+// seeded place comes from systems/random.js.
 export const breathOf = (m, s) =>
   0.5 + 0.5 * Math.sin(2 * Math.PI * (m.rate * (s / FILM.fps) + m.phase));
 

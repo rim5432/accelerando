@@ -3,9 +3,9 @@
 > Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
 > ([`choices.md`](choices.md) · C8). The work T1 to T25 is finished, each with its row; `P7`
 > and `P8` have no open line, `P9` is open on `T26` — the bench this stage left beside its
-> folder, its record row waiting — and `P10` is open on `T27` — `T27.1` at `L70`, `T27.2`'s first
-> commit at `L71` with its last step, `sprites.js`, waiting on `stage4/T8.2`, `T27.3` in work —
-> `C138`'s payer. The plan
+> folder, its record row waiting — and `P10` is open on `T27`'s third line, the code read a second
+> time (`T27.1` at `L70`, `T27.2` at `L71` — landed in two commits, the last after `stage4/T8.2`,
+> `T27.3` in work — `C138`'s payer). The plan
 > stays open for the person's own read ([`policy.md`](policy.md) · P1; `C42`).
 > The periods after P1 are period rows in `choices.md`, not tasks.
 
@@ -553,9 +553,9 @@ and the board is matter; no other frame moved.
   reading found, each paid or entered as a debt with the stage that pays it — the 16807 closures
   by the shared `lcg`, the local clamps and eases by the shared `math.js`, `seeded` moved to its
   one owner `random.js`, two new modules the devices read; ten files, 100 lines written and 87
-  removed, every frame byte-identical. Landed as two commits: the first, nine files
-  (`L71`), and the last — `sprites.js` — after `stage4/T8.2` re-points `seeded`'s three readers
-  (`C137`; `E27.2`; `L71`).
+  removed, every frame byte-identical. Landed as two commits: the first, nine files, and the
+  last — `sprites.js`, whose `seeded`'s three readers are stage 4's — after `stage4/T8.2`
+  re-pointed them (`C137`; `E27.2`; `L71`).
 - **T27.3** The four layer files `C138` named — `film/layers/world.html`, `beam.html`,
   `hud.html`, and the root `index.html` — read against `stage1/K20` and `stage1/K21`, the debt's
   payer: the same classes the first line paid, on the files the pass could not then touch — the
@@ -567,6 +567,5 @@ and the board is matter; no other frame moved.
 - *Comes to:* the debts' rows, `E27` retired and `L70`; then `T27.2`'s — `E27.2`, `L71`; then
   `T27.3`'s.
 
-**Status.** `T27.1` done — `L70` (`C137`, `R173`); `T27.2` in work — its first commit landed at
-`L71`, its last step, `sprites.js`, follows `stage4/T8.2`'s re-point; `T27.3` in work — `C138`'s
-payer.
+**Status.** `T27.1` done — `L70` (`C137`, `R173`); `T27.2` done — `L71` (`C137`, `E27.2`), landed
+in two commits, the last after `stage4/T8.2`; `T27.3` in work — `C138`'s payer.

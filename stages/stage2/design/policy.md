@@ -72,7 +72,7 @@ them, the worktree's two dirty files decided first, the folders deleted. Out: th
 benches, the machine's caches, `tmp/shell/`, a render's span, any `film/` file, any number, the
 tools. It compresses `T26`.
 
-**P10 · The code, read a second time** — 2026-12-05 → open. **State: open** until `T27.3` lands — `T27.1` landed as `stage2/T27.1` and `T27.2`'s first commit is landed, each its own trunk commit squashed from the stage's sandbox `stages/stage2/films/wt1` (branch `stage/2-p10`) by `python tools/wt.py land 2`, with the record written in the main tree at land ([`../../../agents/worktrees.md`](../../../agents/worktrees.md)); `T27.2`'s last step — `sprites.js`, whose `seeded`'s three readers are stage 4's devices — waits on `stage4/T8.2`; the third line, `T27.3` — `C138`'s four layer files — in work. Opened by the person's word of
+**P10 · The code, read a second time** — 2026-12-05 → open. **State: open** until `T27.3` lands — `T27.1` landed as `stage2/T27.1`, and `T27.2` landed as two trunk commits squashed from the stage's sandbox `stages/stage2/films/wt1` (branch `stage/2-p10`) by `python tools/wt.py land 2` — its first, nine files, and its last, `sprites.js`, after `stage4/T8.2` re-pointed `seeded`'s three readers — with the record written in the main tree at land ([`../../../agents/worktrees.md`](../../../agents/worktrees.md)); the third line, `T27.3` — `C138`'s four layer files — in work. Opened by the person's word of
 2026-12-05 — “现有代码质量和注释累计的有些多了，你看怎么优化”,
 then “派专家优化，然后显示提交”. In: this stage's twelve `film/` files read against
 `stage1/K20` and `stage1/K21` and paid without a code line moving — the stand-ins of the record,
@@ -112,7 +112,7 @@ use: what a later reader may take from them, and where the live version of it no
 | The slice's matter, second pass | **sealed** · P7 ← P4 | T20, T21, T22, T23, T24 | Matter and light on the two devices' own parts and their light; the film-wide pile read that decided what to add, kept as a shelf until its batches land; amended 2026-11-29: the shared pieces the two slots wear — the dash and the comet, the sky's depth, the hold's depth blur, the arrival's pool | A new device, layer, node or beat; a camera move or change step; a new colour or token; the HUD's stillness; the gates; anything the grammar proof's `Out` names — amended 2026-11-29: the clause charging `film/systems/*` to stage 4 is withdrawn, the round being narrowed; the shared pieces add only to an existing system's own part or light | C129, C130, C131, C132, C133; [`scaffold.md`](scaffold.md) · E20, E21, E22, E23, E24 | R165, R166, R167, R168, R169 |
 | The shelf's exit | **sealed** · P8 | T25 | The eight composed artifacts moved to `renders/stage2-review/` and indexed by bytes and hash, the shelf's working files, its six directories and `work/stage2/` deleted, the sheet's two `work/aes*` paths dropped | Any `film/` file, `timing.js`, any number, device or beat; the two probes; the tools; the worktree's own residue | C135; [`scaffold.md`](scaffold.md) · E25 | R171 |
 | The bench beside the folder | **open** · P9 | T26 | This stage's three benches outside its folder — the `C94` look bench at `tmp/s2-c94/`, the comparison sheets at `tmp/cmp/`, `ref/`, `record2/`, `rigprobe/`, `p7-crops/`, `feishu-s2e/`, `s3b-*/`, the attribution bench at `_scratch/attr/` and its worktree — read against the record and deleted, the worktree's two dirty files decided first | The later stages' benches, the machine's caches, `tmp/shell/`, a render's span, any `film/` file, any number, the tools | C136; [`scaffold.md`](scaffold.md) · E26; [`../../stage0/runtime/log.md`](../../stage0/runtime/log.md) · L72 | R172 |
-| The code, read a second time | **open** · P10 | T27 | This stage's twelve `film/` files — the nine systems, `notes.js` and the two devices — read against `stage1/K20`–`K21` and paid comments-only, no frame moved; then the dead names and their owners, their first commit landed and their last step waiting on `stage4/T8.2` (`T27.2`); then the four layer files `C138` named, read under the same standard (`T27.3`) | Any change to what a frame shows; a module or export a reader still has; a file another session had uncommitted when the pass was cut; the four unmounted devices | `C137`–`C141`; [`scaffold.md`](scaffold.md) · E27, E27.2; [`../runtime/log.md`](../runtime/log.md) · L70, L71 | R173–R177 |
+| The code, read a second time | **open** · P10 | T27 | This stage's twelve `film/` files — the nine systems, `notes.js` and the two devices — read against `stage1/K20`–`K21` and paid comments-only, no frame moved; then the dead names and their owners, paid in two commits, the last after `stage4/T8.2` re-pointed `seeded`'s three readers (`T27.2`); then the four layer files `C138` named, read under the same standard (`T27.3`) | Any change to what a frame shows; a module or export a reader still has; a file another session had uncommitted when the pass was cut; the four unmounted devices | `C137`–`C141`; [`scaffold.md`](scaffold.md) · E27, E27.2; [`../runtime/log.md`](../runtime/log.md) · L70, L71 | R173–R177 |
 | Expression read | **open** · P1 | — | The person watches the whole and the slice; one to three expression questions | New build to satisfy the read | [`choices.md`](choices.md) · C42; [`../runtime/gate-index.md`](../runtime/gate-index.md) | R150 |
 | Later acts | **frozen** · P1 | — | Build on the slice's grammar | Widening the slice, or adding elaboration before the read | [`constraints.md`](constraints.md) · K9–K13 | R151 |
 
@@ -148,11 +148,12 @@ Judged today, 2026-12-05, `P10`: twelve scopes — eight sealed at `P1`–`P8`, 
 `P9` and `P10`, one frozen at `P1` — and twenty-seven tasks, every one with its row. `P10` carries
 one line, `T27`, in three halves: `T27.1` the comments landed (`L70`) — token streams identical to
 the trunk, `5dab541`, onto which the pass was re-based with none of its files changed in between;
-`T27.2`'s first commit is landed (`L71`) — the closures by the shared `lcg`, the local clamps and
-eases by the shared `math.js` and `random.js`, which exports `seeded` and `lcg` from that commit —
-and its last step, `sprites.js`, waits on `stage4/T8.2`'s re-point of `seeded`'s three readers;
-`T27.3` — the four layer files `C138` named, its payer — is in work, and the period is open on it.
-The review's dead-name findings are booked beside the debt (`C139`–`C141`).
+`T27.2` the dead and the owners landed (`L71`) in two commits — the closures by the shared `lcg`,
+the local clamps and eases by the shared `math.js` and `random.js`, and the 114 stills
+byte-identical to the trunk's own, its last commit (`sprites.js`) following `stage4/T8.2`'s
+re-point of `seeded`'s three readers; `T27.3` — the four layer files `C138` named, its payer — is
+in work, and the period is open on it. The review's dead-name findings are booked beside the debt
+(`C139`–`C141`).
 
 A later period that judges this differently writes its own paragraph below, stamped with its `P`;
 none is deleted.
@@ -185,10 +186,10 @@ exit ledger and this sheet stay true by `tools/stage_check.py` and
   `_scratch/attr/` — as one row, `E26`, deleted to `T26`; the later stages' benches beside the
   tree are theirs, and the machine's caches are nobody's.
 - `P10` reads this stage's code a second time (`T27`): the twelve files paid comments-only against
-  `stage1/K20`–`K21` (`C137`, `E27`, `L70`), `T27.2`'s first commit landed (`E27.2` standing on
-  stage 4's re-point, `L71`) with its last step — `sprites.js` — waiting on `stage4/T8.2`, and the
-  four layer files `C138` named now being read as `T27.3`; the review's dead-name findings booked
-  as `C139`–`C141`.
+  `stage1/K20`–`K21` (`C137`, `E27`, `L70`), the dead names and their owners paid
+  (`T27.2`, `E27.2`, `L71` — two commits, the last after `stage4/T8.2`), and the four layer files
+  `C138` named now being read as `T27.3`, the period open on it; the review's dead-name findings
+  booked as `C139`–`C141`.
 
 ## Verdicts
 
