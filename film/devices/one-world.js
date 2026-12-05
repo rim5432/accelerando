@@ -1,10 +1,11 @@
 // Stage 5 · slots 14–18 · one world. Two terrains stand in the same mount: slot 14's pixel island, born from its
 // corner from f1688 and whole by f1786 (island-model.js, island-view.js, island-birth.js); and the continent, a
 // 601 × 601 Minecraft-style world at half a unit a block — eight biomes, twenty materials, an r 300 block rim,
-// broken keel and islets — built once from seed 1728 (devices/continent/). The continent is born under the island's
-// overlook from f1620 and stands whole when it enters at f1712; its shore is the island's far shore, so the cut
-// never shows a second birth. The island keeps its own square tiles; the continent's 20 tiles carry 15 copied
-// pixel-for-pixel from the island and five new ones.
+// broken keel and islets — built once from seed 1728 (devices/continent/). The continent grows out of the island's far
+// shore from f1756 — the site itself stands in the void, 75 blocks off the nearest land — its front keyed to stay
+// 85–108 blocks ahead of the camera that flies it, and is whole by f1912 (stage5/C77); its shore is the island's far
+// shore, so the cut never shows a second birth. The island keeps its own square tiles; the continent's faces are flat,
+// one tone a tile, the generation grid over them.
 //
 // The camera is the table's path (STORYBOARD · Frames 14–17). Slot 14 keeps the stand through the lineage's last
 // cycles, cranes up and back to an overlook off the island's corner while the island paves itself in, then lifts
@@ -388,23 +389,34 @@ export function makeOneWorld(THREE) {
   // The continent under slot 15's line (place.js): the world, its light, its meshes and its view are seconds of
   // work, so they stand up on the first instant of their own and no earlier frame — no span start, no load —
   // pays for them. From then on the continent is a pure function of the instant (K2, K8). The birth law is
-  // CONTINENT_BIRTH's front from the site; the pace is the island's own (island-birth.js · RISE, LIFT, FAR),
-  // which is what view.js defaults to. The wash (stage5/A36) reaches it through the same values the island's
-  // takes, in and out — slot 16's swell and bleach, slot 17's sink back and drain — and its water reads the
-  // island's sky, so there is one sky over the one world.
+  // CONTINENT_BIRTH's: the world grows out of the site in every direction, the front keyed to stay ahead of the
+  // camera that flies it, one pace for the whole land and the generation grid's own lead and fade (stage5/C77).
+  // The wash (stage5/A36) reaches it through the same values the island's takes, in and out — slot 16's swell and
+  // bleach, slot 17's sink back and drain — and its water reads the island's sky, so there is one sky over the one
+  // world.
   const LAW = {
     start: PLACE.site,
     axis: CONTINENT_BIRTH.axis,
+    radial: CONTINENT_BIRTH.radial,
     front: CONTINENT_BIRTH.front,
     jitter: CONTINENT_BIRTH.jitter,
+    checker: CONTINENT_BIRTH.checker,
     seed: CONTINENT_BIRTH.seed,
+    rise: CONTINENT_BIRTH.rise,
+    lift: CONTINENT_BIRTH.lift,
+    far: CONTINENT_BIRTH.far,
+    grid: CONTINENT_BIRTH.grid,
   };
   let continentView = null;
   let lastSince = -1744; // the last instant play ran at, frames since the pulse: `pass` feeds the view with it
   const buildContinent = () => {
     const world = buildWorld({ R: 300 });
     world.birth = birthTimes(world, LAW); // before meshing: the mesh bakes the birth to a byte
-    continentView = makeWorldView(THREE, world, bakeShade(world), { sky: false, clouds: false });
+    continentView = makeWorldView(THREE, world, bakeShade(world), {
+      law: LAW,
+      sky: false,
+      clouds: false,
+    });
     // A block b stands at centre + Ry(phi)·(b − site)·CONTINENT_BLOCK: the view scales by the block itself
     // (makeWorldView), so it is offset by the site at that block and the group stays at the island's unit.
     continentView.object.position.set(

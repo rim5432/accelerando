@@ -376,9 +376,12 @@ is pending. At the P4 seal slot 16 was unbuilt and the window's end met black at
 **Continent status (2026-12-04).** v4 is the standing measure: 181,003 continent columns + 1,251
 islets, peak 140 / keel −116, 50 lakes (5,466 columns), river 1,521, 4 falls, 5,123 trees, eight
 biomes; mesh 1,188,289 quads / 131 MB, 0 faults; the 10 s probe line is 547 u at 71.6 u/s. The
-earlier v2 numbers are withdrawn. `one-world.js` mounts the continent from f1712; its front is
-spent before entry (`BIRTH.first` 1620, 0–30 f, jitter 2 + one-block max filter), so the world
-stands whole at f1712 and f1728 has no comb. s15's line is re-authored over the shore → lake →
+earlier v2 numbers are withdrawn. `one-world.js` mounts the continent from f1712; since `C77`
+(2026-12-05) the world grows out of the island's far shore — the front opens at f1756, the first frame
+the coast is in view, keyed to the camera's own distance from the site plus an 85–108-block lead, far
+rim at f1912, rise 20 f, lift 6 blocks, jitter 4, a 3-frame checkerboard on odd columns — and a column
+draws as `wire` lines alone from 18 f before its birth, fills at birth and keeps the grid for 8 f; the
+faces are flat, one tone a tile, no sheen. s15's line is re-authored over the shore → lake →
 gorge → col: 275.8 u / 160 f, peak 2.39 u/f (71.8 u/s) at f1835, entered 18 u high on s14's
 raised descent (76.8 u bridge, f1728–1790.8). The final cut is f1668–2224, 558 f /
 18.600 s, 0 page errors, four seams continuous; K6 22.2 % before the gate (f2038),
@@ -573,8 +576,9 @@ line for what is still owed. The plan carries it so the exits have a line to nam
 
 - **T12.1** The continent. Slot 15's R 30 island grown into the v3 R 300 world it opens onto:
   `../../../film/devices/continent/` (config, field, noise, atlas, mesh, shade, view, birth, place, route), mounted by
-  `one-world.js` from f1712, born from f1620 so it stands whole at entry. No sea; cliffs, a broken
-  keel, rivers, lakes and falls; the cut's 15 tiles copied bit for bit. The v4 measure on the same
+  `one-world.js` from f1712; since `C77` it grows out of the island's far shore from f1756 and is whole at f1912, its faces flat and
+  its generation grid drawn. No sea; cliffs, a broken
+  keel, rivers, lakes and falls; one tone a tile. The v4 measure on the same
   world is the contract, not a second device: 181,003 land columns + 1,251 islets, 5,123 trees,
   1,188,289 quads.
 - **T12.2** The cut. Frame 14's crane raised 18 u on a smoothstep f1677–f1701; s15 enters f1728

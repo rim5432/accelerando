@@ -130,7 +130,7 @@ export const BASE = {
   sand: "#DED6A3",
   gravel: "#9A9488",
   gravel_dark: "#75706A",
-  snow: "#F3F6F6",
+  snow: "#D6E0E6", // the world's snow stays clear of `paper`, the film's only white
   andesite: "#7D807D",
   tuff: "#6C6D62",
   chalk: "#E4E1DA",

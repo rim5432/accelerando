@@ -47,6 +47,7 @@ const VERTEX = /* glsl */ `
   uniform float uBorn;
   uniform vec2 uBirthOrigin;
   uniform vec2 uBirthDir;
+  uniform float uBirthRadial; // 1: the front is the straight distance from the origin; 0: its projection on the direction
   uniform vec4 uBirthRise; // frames a rise takes near the start, a block past the far start, its cap, where the far rule begins
   uniform vec4 uBirthLift; // blocks a column stands down near the start, a block past the far start, its cap, -
   varying vec2 vUv;
@@ -66,7 +67,7 @@ const VERTEX = /* glsl */ `
     vFlag = aFlag;
     vRad = length(position.xz);
     float age = uBorn - aBirth * ${(BIRTH_SPAN / 255).toFixed(6)};
-    float along = dot(position.xz - uBirthOrigin, uBirthDir);
+    float along = uBirthRadial > 0.5 ? length(position.xz - uBirthOrigin) : dot(position.xz - uBirthOrigin, uBirthDir);
     float beyond = max(0.0, along - uBirthRise.w);
     float rise = min(uBirthRise.z, uBirthRise.x + beyond * uBirthRise.y);
     float lift = min(uBirthLift.z, uBirthLift.x + beyond * uBirthLift.y);
@@ -130,6 +131,9 @@ const BLOCK = /* glsl */ `
   uniform float uBloom;
   uniform float uFlood;
   uniform vec3 uPaper;
+  uniform vec3 uWire; // the generation grid's own line: every drawn line that is not the beam
+  uniform float uGridLead; // frames a column's wire stands over the void before it is born
+  uniform float uGridFade; // frames the wire stays on a filled face
   varying vec2 vUv;
   varying vec3 vTile;
   varying vec2 vLight;
@@ -140,7 +144,7 @@ const BLOCK = /* glsl */ `
   varying float vRing;
   varying float vRad;
   void main() {
-    if (vAge < 0.0) discard; // the column is not born: nothing of it is drawn, sky reads through
+    if (vAge < -uGridLead) discard; // the column is not yet a blueprint: nothing of it is drawn, sky reads through
     ${NORMAL}
     // the normal picks top, side or bottom from the tile triple; the uv maps onto the 16 px picture in its cell
     float tileId = n.y > 0.5 ? vTile.x : (n.y < -0.5 ? vTile.z : vTile.y);
@@ -152,16 +156,21 @@ const BLOCK = /* glsl */ `
     // the cloud sea under the world throwing its own up at whatever faces it
     float lit = max(dot(n, uSun), 0.0) * vLight.y;
     vec3 col = albedo * vLight.x * (0.46 * (0.62 + 0.38 * n.y) * vec3(0.8, 0.87, 1.0) + 0.7 * lit * vec3(1.0, 0.96, 0.88) + 0.55 * max(-n.y, 0.0) * vec3(0.93, 0.96, 1.0));
-    // the sheen: the sun's broad glint where a face's mirror takes it to the eye, and the sky's on a top seen flat
-    vec3 V = normalize(uCam - vWorld);
-    float lustre = 0.4 + 0.6 * dot(albedo, vec3(0.3, 0.5, 0.2)); // a bright texel glints more: the tile shimmers in it
-    float sun = pow(max(dot(n, normalize(uSun + V)), 0.0), 10.0) * 0.3 * vLight.y;
-    float sky = pow(1.0 - max(dot(n, V), 0.0), 3.0) * 0.3 * max(n.y, 0.0);
-    col += (sun * vec3(1.0, 0.96, 0.9) + sky * uSky) * lustre;
-    // a dark line where faces meet, gone before a block is too small on the screen to hold one
+    // a plane's edge a single pixel darker, gone before a block is too small on the screen to hold one
     float e = min(min(vUv.x, vUv.y), min(1.0 - vUv.x, 1.0 - vUv.y));
     float w = fwidth(vUv.x) + fwidth(vUv.y);
-    col *= 1.0 - 0.2 * (1.0 - smoothstep(0.0, 0.07, e)) * (1.0 - smoothstep(0.07, 0.22, w));
+    float hold = 1.0 - smoothstep(0.07, 0.22, w);
+    col *= 1.0 - 0.2 * (1.0 - smoothstep(0.0, 0.07, e)) * hold;
+    // the generation grid: the block's own wire. A column wears it from uGridLead frames before its birth — the
+    // blueprint, the wire alone over the void — and for uGridFade frames after the fill, thinning as the world settles.
+    float grid = (1.0 - smoothstep(0.015, 0.085, e)) * hold;
+    if (vAge < 0.0) {
+      if (grid < 0.5) discard;
+      gl_FragColor = vec4(uWire, 1.0);
+      #include <colorspace_fragment>
+      return;
+    }
+    col = mix(col, uWire, grid * (1.0 - smoothstep(0.0, uGridFade, vAge)));
     // the survey (stage5/T12 trial): a diagonal wave of 32-block macro-chunks crossing the land from north to
     // south. The whole continent stays put; the wave is light on the top faces and a dark seam on the chunk
     // edges, so it reads as blocks being laid without a column rising or a hole opening.
@@ -215,6 +224,9 @@ const WATER = /* glsl */ `
   uniform float uBloom;
   uniform float uFlood;
   uniform vec3 uPaper;
+  uniform vec3 uWire;
+  uniform float uGridLead;
+  uniform float uGridFade;
   uniform float uScanChunk;
   uniform float uScanZ;
   uniform float uScanAmt;
@@ -225,7 +237,7 @@ const WATER = /* glsl */ `
   varying vec3 vWorld;
   varying float vAge;
   void main() {
-    if (vAge < 0.0) discard; // the column is not born
+    if (vAge < -uGridLead) discard; // the column is not yet a blueprint: nothing of it is drawn, sky reads through
     vec3 V = normalize(uCam - vWorld);
     ${NORMAL}
     float fall = step(1.5, vFlag);
@@ -243,28 +255,20 @@ const WATER = /* glsl */ `
       #include <colorspace_fragment>
       return;
     }
-    vec3 top = vec3(step(0.5, n.y)) * (1.0 - rapids);
-    float t = uT * 0.13;
-    vec2 p = vWorld.xz / uBlock;
-    vec3 c = vec3(
-      cos(dot(p, vec2(0.9, 0.44)) * 3.7 + t * 1.3),
-      cos(dot(p, vec2(-0.6, 0.8)) * 5.6 - t * 1.9),
-      cos(dot(p, vec2(0.2, -1.0)) * 8.5 + t * 2.6)
-    );
-    vec3 tilt = vec3(0.9 * c.x - 0.6 * c.y + 0.2 * c.z, 0.0, 0.44 * c.x + 0.8 * c.y - c.z);
-    // the surface leans gently for the sky it shows and steeply for the sun it throws back: the glint breaks
-    // into sparkles that travel
-    vec3 nrm = normalize(n + top * tilt * 0.12);
-    vec3 ns = normalize(n + top * tilt * 0.45);
-    float fres = 0.2 + 0.8 * pow(1.0 - max(dot(nrm, V), 0.0), 2.5); // read as water before it is physical
-    vec3 R = reflect(-V, nrm);
-    float up = clamp(R.y, 0.0, 1.0);
-    vec3 sky = mix(uBot, uMid, smoothstep(0.0, 0.3, up));
-    sky = mix(sky, uTop, smoothstep(0.3, 1.0, up));
-    float towards = max(dot(reflect(-V, ns), uSun), 0.0);
-    float glint = 1.8 * pow(towards, 160.0) + 0.16 * pow(towards, 24.0);
-    float white = rapids * smoothstep(0.55, 1.0, sin(vUv.y * 230.0 - uT * 9.0 + c.x * 2.0));
-    vec3 col = mix(uDeep * (0.85 + 0.15 * c.x * c.y), sky, fres) + glint * vec3(1.0, 0.97, 0.9) * vLight.y + white * 0.5;
+    // the water: one flat tone of the world's own blue, a step lighter where a river steps, and the generation
+    // grid over it as on the land — the blueprint before the fill, the wire thinning after it
+    float e = min(min(vUv.x, vUv.y), min(1.0 - vUv.x, 1.0 - vUv.y));
+    float w = fwidth(vUv.x) + fwidth(vUv.y);
+    float hold = 1.0 - smoothstep(0.07, 0.22, w);
+    float grid = (1.0 - smoothstep(0.015, 0.085, e)) * hold;
+    if (vAge < 0.0) {
+      if (grid < 0.5) discard;
+      gl_FragColor = vec4(uWire, 1.0);
+      #include <colorspace_fragment>
+      return;
+    }
+    vec3 col = uDeep * (1.0 + 0.35 * rapids);
+    col = mix(col, uWire, grid * (1.0 - smoothstep(0.0, uGridFade, vAge)));
     col += uBloom * uBloom * 0.9 * vec3(1.0, 0.98, 0.94);
     col = mix(col, uPaper, uFlood);
     // the survey crosses the water too: the same macro-chunks, a paler sheet and a dark seam at their edges
@@ -284,7 +288,7 @@ const WATER = /* glsl */ `
       col = mix(col, vec3(1.0, 0.96, 0.84), 0.01 * uScanAmt + band * (0.02 + 0.06 * tone) + 0.02 * crest);
       col = mix(col, vec3(0.05, 0.15, 0.26), seam * (0.03 * uScanAmt + 0.12 * band));
     }
-    gl_FragColor = vec4(col, clamp(mix(0.62, 1.0, max(fres, vLight.x)) + glint + white * 0.4, 0.0, 1.0));
+    gl_FragColor = vec4(col, 0.86);
     #include <colorspace_fragment>
   }
 `;
@@ -458,8 +462,13 @@ export function makeWorldView(THREE, world, shade, options = {}) {
     uBorn: { value: 1e4 },
     uBirthOrigin: { value: new THREE.Vector2(...(law?.start ?? [0, 0])) },
     uBirthDir: { value: new THREE.Vector2(...(law?.axis ?? [0, -1])) },
+    uBirthRadial: { value: law?.radial ? 1 : 0 },
     uBirthRise: { value: new THREE.Vector4(law?.rise ?? 40, far[1], far[3], far[0]) },
     uBirthLift: { value: new THREE.Vector4(law?.lift ?? 10, far[2], far[4], 0) },
+    // the generation grid (stage5/C77): the block's own wire, from the blueprint before the fill to its fade after
+    uWire: { value: new THREE.Color("#C9CDD4") }, // every drawn line that is not the beam
+    uGridLead: { value: law?.grid?.lead ?? 10 },
+    uGridFade: { value: law?.grid?.fade ?? 40 },
     // the survey: macro-chunks lit as a wave, no geometry moved
     uScanChunk: { value: 16 },
     uScanZ: { value: 0 },
@@ -494,7 +503,7 @@ export function makeWorldView(THREE, world, shade, options = {}) {
       uTop: { value: new THREE.Color(SKY.top) },
       uMid: { value: new THREE.Color(SKY.mid) },
       uBot: { value: new THREE.Color(SKY.bot) },
-      uDeep: { value: new THREE.Color("#1D55C8") },
+      uDeep: { value: new THREE.Color("#4E7FA8") }, // the world's water token: one water for the island's ponds and the continent's lakes
     },
   );
   // the cloud deck takes the plain vertex: no birth ever moves it; the sky exists only when asked for

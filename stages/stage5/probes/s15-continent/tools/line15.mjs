@@ -201,6 +201,24 @@ if (mode === "place") {
   process.exit(0);
 }
 
+if (mode === "front") {
+  // The camera's place on the continent's blocks, for keying the birth's front to the camera: `d` along the
+  // birth axis from the site, `r` the straight distance from it, `y` the height. Read with place.js · BIRTH.
+  const { BIRTH: CONTINENT_BIRTH } = await import(`${root}/film/devices/continent/place.js`);
+  const [ax, az] = CONTINENT_BIRTH.axis;
+  const rows = [];
+  for (let f = 1704; f <= 1904; f += 4) {
+    const b = toContinent(P(f));
+    const dx = b.x - SITE.x;
+    const dz = b.z - SITE.z;
+    rows.push(
+      `${f} d=${(dx * ax + dz * az).toFixed(1)} r=${Math.hypot(dx, dz).toFixed(1)} y=${b.y.toFixed(1)}`,
+    );
+  }
+  console.log(rows.join("\n"));
+  process.exit(0);
+}
+
 if (mode === "facts") {
   const f = (n) => n.toFixed(2);
   console.log(

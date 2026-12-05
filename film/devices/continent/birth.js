@@ -43,7 +43,8 @@ export function birthTimes(world, law) {
   for (let x = -R; x <= R; x++)
     for (let z = -R; z <= R; z++) {
       const j = law.jitter ? law.jitter * noise.fbm(x / 2.4 + 71.1, z / 2.4 - 33.7, 2) : 0;
-      const d = (x - sx) * ax + (z - sz) * az;
+      // `radial`: the world grows out of the site in every direction; otherwise it is paved along one axis
+      const d = law.radial ? Math.hypot(x - sx, z - sz) : (x - sx) * ax + (z - sz) * az;
       out[world.at(x, z)] = Math.max(0, frontAt(law.front, d) + j);
     }
   // A column waits for the latest land within one block: the front is a sheet, not a comb of single
@@ -64,6 +65,16 @@ export function birthTimes(world, law) {
             if (world.inside[j]) t = Math.max(t, src[j]);
           }
         out[i] = t;
+      }
+  }
+  // The front's leading edge is a checkerboard of blocks, the way the reference's island arrives: odd columns come a
+  // few frames after their even neighbours, so the edge reads as a dither and not as a line. Applied after the sheet
+  // filter, so the two do not fight.
+  if (law.checker) {
+    for (let x = -R; x <= R; x++)
+      for (let z = -R; z <= R; z++) {
+        const i = world.at(x, z);
+        if (world.inside[i] && (x + z) & 1) out[i] += law.checker;
       }
   }
   return out;
