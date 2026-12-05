@@ -1,7 +1,7 @@
 # Stage 8 · Polish — the whole film, one thing to a pass
 
 > Open since 2026-12-05, on the person's word, beside stage 7 and with no order between them
-> (`C19`; `stage1/C96`). Its design was updated on the person's word of 2026-12-05 — the lens is
+> (`C19`; `stage0/C61`). Its design was updated on the person's word of 2026-12-05 — the lens is
 > this stage's (`C4`), its order (`C5`), the trunk (`C6`), its brief (`C7`), its reach (`C12`),
 > its law (`C13`),
 > its shadows (`C14`), the devices' own surfaces (`C15`) and the cost's baseline (`C16`). Its tasks

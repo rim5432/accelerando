@@ -10,7 +10,7 @@ neither a page nor a constraint.
 ## Period
 
 **P1 · The polish** — designed 2026-11-26; updated 2026-12-05. **State: open — opened 2026-12-05 on the
-person's word, beside stage 7 and with no order between them** (`C19`; `stage1/C96`;
+person's word, beside stage 7 and with no order between them** (`C19`; `stage0/C61`;
 [`plan.md`](plan.md) · *Takes from*). The person's word of
 2026-12-05 added the lens to the stage (`C4`), put its passes after *Light and material* (`C5`),
 ruled that the stages after stage 6 are worked on the trunk (`C6`), and named the lens's brief in
