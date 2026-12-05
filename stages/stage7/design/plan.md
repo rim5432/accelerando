@@ -1,7 +1,9 @@
 # Stage 7 · The seams — the whole film, one shot
 
-> Not open. Its design was rewritten on 2026-12-03 at the person's word: the film is refined as
-> the build advances, the polish is nearly done, and no second viewing is run to hunt for
+> Open since 2026-12-05, on the person's word, beside stage 8 and with no order between them
+> (`choices.md` · C6; [`stage1/design/choices.md`](../stage1/design/choices.md) · C96). Its design was
+> rewritten on 2026-12-03 at the person's word: the film is refined as the build advances, the
+> polish is nearly done, and no second viewing is run to hunt for
 > defects — the list is the open records' own, and the one viewing is the person's.
 
 > **The one question.** Is the whole film one shot?

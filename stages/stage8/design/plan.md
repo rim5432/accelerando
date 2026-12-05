@@ -1,12 +1,14 @@
 # Stage 8 · Polish — the whole film, one thing to a pass
 
-> Not open. Its design was updated on the person's word of 2026-12-05 — the lens is this stage's
-> (`C4`), its order (`C5`), the trunk (`C6`), its brief (`C7`), its reach (`C12`), its law (`C13`),
+> Open since 2026-12-05, on the person's word, beside stage 7 and with no order between them
+> (`C19`; `stage1/C96`). Its design was updated on the person's word of 2026-12-05 — the lens is
+> this stage's (`C4`), its order (`C5`), the trunk (`C6`), its brief (`C7`), its reach (`C12`),
+> its law (`C13`),
 > its shadows (`C14`), the devices' own surfaces (`C15`) and the cost's baseline (`C16`). Its tasks
 > are cut to lines below,
 > the policy's line holds them ([`policy.md`](policy.md) · P1), and the exits are booked
-> ([`scaffold.md`](scaffold.md)). It opens when the film reads as one take (`stage7/K6`).
-> One task has landed ahead of that line, on the person's word of 2026-12-05: `T8.1`, the lit law
+> ([`scaffold.md`](scaffold.md)). `stage7/K6` is stage 7's close and no longer opens this line.
+> One task landed before the line opened, on the person's word of 2026-12-05: `T8.1`, the lit law
 > as one chunk and one sun (`C17`), its direction A (`C18`); `T8.2`, `T8.3` and the rest of the
 > stage are not started.
 
@@ -45,7 +47,8 @@ stage also owes it is the camera that looks at it — one response, a light that
 a dark side, a line with weight ([`choices.md`](choices.md) · C4). Weight, not realism: the look
 stays the constitution's.
 
-**Takes from** a film that reads as one take (`stage7/K6`). **Hands on** a film ready to lock:
+**Takes from** the film as it stands, read beside stage 7's take, with no order between them
+(`C19`). **Hands on** a film ready to lock:
 `K6` of [`constraints.md`](constraints.md).
 
 ## Done means
@@ -81,14 +84,14 @@ before `T10`, and the task numbers do not move.
   one property, and its list is empty.
 - **T1.2** Each hold: still where the design says still, and moving where it says moving.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T2 · The camera
 
 - **T2.1** One pass with the copy off: each move earns its keep, or goes. A move that is kept has its
   motive in the plan of its node.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T3 · The devices
 
@@ -97,7 +100,7 @@ before `T10`, and the task numbers do not move.
 - **T3.3** Each device against the one before it, in time order, on one sheet: its generality not
   below the one before it, read as [`roadmap.md`](../../roadmap.md) says of *Scale rises*.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T4 · Copy and type
 
@@ -105,7 +108,7 @@ before `T10`, and the task numbers do not move.
 - **T4.2** Each decode and each typed beat on a strip: a glyph a frame where the design says so, and
   nothing smeared that is to be read at that moment.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T5 · Light and material
 
@@ -115,7 +118,7 @@ before `T10`, and the task numbers do not move.
   tubes, lit boards, panels. *Comes to:* each family against its model, and the frame's value
   weight at the dark end read against `A21`.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T6 · The lens
 
@@ -143,7 +146,7 @@ picture's final noise floor and the fringe against its final contrast, so neithe
 the light and the surfaces are final (`C10`, `A18`). The response and the falloff go first
 (`T6.1`–`T6.2`), because every later pass is judged through them. The task numbers do not move.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T7 · Sampling
 
@@ -152,7 +155,7 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
   *Comes to:* an edge on a hold, measured, against the same edge at one instant.
 - **T7.2** `stage0/C54` paid: the accumulation path's fix chosen and measured at delivery quality.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T8 · Light
 
@@ -170,7 +173,7 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
 - **T8.3** Contact occlusion: baked where a surface is built — the continent's openness is the first
   — and a ground darkening under each body that touches a floor.
 
-**Status.** T8.1 landed 2026-12-05, ahead of the line, on the person's word ([`choices.md`](choices.md) · C17, C18; [`log.md`](../runtime/log.md) · L6). T8.2, T8.3 not started — the line opens with P1 ([`policy.md`](policy.md)).
+**Status.** T8.1 landed 2026-12-05, before the line opened, on the person's word ([`choices.md`](choices.md) · C17, C18; [`log.md`](../runtime/log.md) · L6). T8.2, T8.3 not started — P1 is open (`C19`).
 
 ### T9 · Surface and the dark side
 
@@ -186,7 +189,7 @@ the light and the surfaces are final (`C10`, `A18`). The response and the fallof
   count of flat fills in `film/`, before and after, each one left naming why it is not matter, and
   the sheets that still have no side.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T16 · The devices' own surfaces
 
@@ -218,7 +221,7 @@ are.
   `LineBasicMaterial` left in `film/`, and the widest and the thinnest line in the film named in
   `frame.md`.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T11 · Glow that lights
 
@@ -229,7 +232,7 @@ are.
   *Comes to:* the count of additive materials in `film/`, before and after, each one left naming why
   it is not a light, and what the beam layer does with the head's glow.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T12 · Depth blur
 
@@ -237,14 +240,14 @@ are.
   the near band bleeds over what is in focus. The radius law stays one (`film/layers/world.html` ·
   `dofAt`); only the gather changes.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T13 · The deltas
 
 - **T13.1** Each delta recorded in the design, one to a line: closed, or re-recorded as deliberate
   (`K3`). The lens passes raise deltas of their own; they are on this list.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T14 · Cost
 
@@ -253,11 +256,11 @@ are.
   beside the measurement taken when this stage opens until it does (`C16`), and the lens's share of
   the difference named.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.
 
 ### T15 · Hand-off
 
 - **T15.1** The *hands on* rows of [`constraints.md`](constraints.md), each with its row in
   [`rationale.md`](rationale.md); the sheet of T5.1 under `runtime/`, named in the log.
 
-**Status.** Not started — the line opens with P1 ([`policy.md`](policy.md)); no log row.
+**Status.** Not started — the line is open since 2026-12-05 (`C19`); no log row.

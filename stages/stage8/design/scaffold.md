@@ -25,7 +25,7 @@ row is owed.
 | E12 | T12 | None — the gather is the film's post code; its taps are measured, not staged. | — | `C8` | — | none | — |
 | E13 | T13 | None — a delta is a row of `choices.md` or a change in the film, not a temporary. | — | `C8` | — | none | — |
 | E14 | T14 | None — the cost's seconds per frame are a row in the log; the runs' bench is `work/stage8/`, which is `E15`'s. | — | `C8` | — | none | — |
-| E15 | T15 | **Bench** — `work/stage8/`, the stage's one shelf: the audits, strips, stills and cost runs of every pass, and any trial a pass keeps while its law is chosen. Kept: the T5.1 sheet and the hand-off filed under `runtime/`. | `T15.1`, the hand-off that files the sheet and clears the shelf | `C8` | — | standing — stage 8 pays at T15.1 | `test -d work/stage8` |
+| E15 | T15 | **Bench** — `work/stage8/`, the stage's one shelf: the audits, strips, stills and cost runs of every pass, and any trial a pass keeps while its law is chosen. Kept: the T5.1 sheet and the hand-off filed under `runtime/`. | `stage8/T15.1`, the hand-off that files the sheet and clears the shelf | `C8` | — | standing — stage 8 pays at T15.1 | `test -d work/stage8` |
 | E16 | T16 | None — a device's surface is the film's material, and the stills that read it are evidence; a trial a pass keeps while a surface is chosen is booked under the stage's shelf (`E15`). | — | `C15` | — | none | — |
 
 ## Reading the ledger
