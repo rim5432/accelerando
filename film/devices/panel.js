@@ -3,6 +3,7 @@
 // middle; the caret's point is the local `caret`; a length is in film px at the station's depth.
 // Every state is a function of the frames since the head arrived; nothing reads a clock.
 import { PIXEL } from "/film/systems/camera.js";
+import { clamp, ease01, progress } from "/film/systems/math.js";
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 import { EMBER, RING as HOOP, inksOf, makeSprites } from "/film/systems/sprites.js";
 
@@ -47,10 +48,6 @@ const SETTLE_TO = 0.85; // held glyph opacity after the settle; the edge itself 
 const LEAVE = 830 - 736; // the card begins to dim at f830; the camera takes it from there (stage4/A22)
 const LEAVE_FOR = 10; // frames the card dims over before it is gone
 const CARET_FROM = 50; // frames after the pulse the head has landed: it is the caret from here on (stage4/A21)
-
-const clamp = (v, lo = 0, hi = 1) => Math.min(Math.max(v, lo), hi);
-const within = (p) => clamp(p) * clamp(p) * (3 - 2 * clamp(p));
-const between = (s, from, to) => clamp((s - from) / (to - from));
 
 // Local frame: origin at the panel's middle. The caret sits in the input field's left end.
 const barLeft = -PANEL.w / 2 + BAR.inset;
@@ -491,8 +488,8 @@ export function makePanel(THREE) {
     // off its park (`ride` is zero from the pulse on), so the body comes in with the incoming head
     // instead of waiting at the off-frame station. At the leave its copy clears and the plane dims
     // where it stands over LEAVE_FOR frames, so the camera takes it out (stage4/A22).
-    const leave = within(between(since, LEAVE, LEAVE + LEAVE_FOR));
-    const born = within(between(since, 0, RAMP_FOR));
+    const leave = ease01(progress(since, LEAVE, LEAVE + LEAVE_FOR));
+    const born = ease01(progress(since, 0, RAMP_FOR));
 
     const qGlyphs = clamp(Math.floor((since - Q_START) / Q_EVERY) + 1, 0, QUESTION.length);
     const lifted = since >= LIFT_START;
@@ -505,7 +502,7 @@ export function makePanel(THREE) {
     body.scale.setScalar(1);
     // The card turns two and a half degrees and rises three px across its whole stay: the plane is read
     // from slightly off its normal and its lit left edge comes forward, never a wobble.
-    const turn = within(clamp(since / LEAVE));
+    const turn = ease01(clamp(since / LEAVE));
     body.rotation.y = ((2.5 * Math.PI) / 180) * turn;
     body.position.set(0, px(3 * turn), 0);
     if (ride) body.position.add(ride.clone().applyQuaternion(object.quaternion.clone().invert()));

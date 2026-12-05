@@ -4,6 +4,8 @@
 // Every state is a function of the instant.
 import { FILM } from "/film/timing.js";
 import { PIXEL } from "/film/systems/camera.js";
+import { clamp01, ease01, progress } from "/film/systems/math.js";
+import { seeded } from "/film/systems/random.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import {
   DISC,
@@ -16,7 +18,6 @@ import {
   breathOf,
   inksOf,
   makeSprites,
-  seeded,
   tailOf,
 } from "/film/systems/sprites.js";
 import { ATTENTION } from "./transformer-attention.js";
@@ -166,23 +167,18 @@ const RUN = [1, 3.6, 6.2, 8.8, 11.4, 14];
 // stand are the sentence to be read. When every word asks the shell is whole: each pair's arc is held
 // at no less than a floor of ink, so the weave has no holes, and is as bright as the weight.
 const SHOWN = 0.25;
-const alphaOf = (w) => clamp((w - SHOWN) / 0.45);
-const weaveOf = (w) => 0.24 + 0.76 * clamp(w / 1.1) ** 0.7;
+const alphaOf = (w) => clamp01((w - SHOWN) / 0.45);
+const weaveOf = (w) => 0.24 + 0.76 * clamp01(w / 1.1) ** 0.7;
 // The ember is held at five px whatever its weight: the node's one accent is the long-range link itself.
 // An arc's half-width at the 1080 frame runs HALF by its weight, floor to crown, the weight read as
 // thickness (stage4/A48, A7); the heaviest crown carries a BLOOM px wash of the arc's own ink, no second colour.
 const HALF = [1, 6]; // px half-width at 1080, floor to crown by weight
 const BLOOM = [1, 2]; // px: extra ink at the heaviest crown, same ink
 const widthOf = (a) => (a === HERO ? 5 : mix(HALF[0], HALF[1], (Math.min(a.w, 2) / 2) ** 0.7));
-const ribOf = (w) => mix(HALF[0], HALF[1], clamp(w / 2) ** 0.7);
-const paperOf = (w) => 0.5 * clamp((w - 0.4) / 1.2);
+const ribOf = (w) => mix(HALF[0], HALF[1], clamp01(w / 2) ** 0.7);
+const paperOf = (w) => 0.5 * clamp01((w - 0.4) / 1.2);
 
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
-const within = (p) => {
-  const q = clamp(p);
-  return q * q * (3 - 2 * q);
-};
-const ramp = (s, [from, to]) => within((s - from) / (to - from));
+const ramp = (s, [from, to]) => ease01(progress(s, from, to));
 // A triangular pulse: nothing at `at`, full at `at + for / 2`, nothing at `at + for`.
 const bump = (s, at, forFrames) =>
   Math.max(0, 1 - (2 * Math.abs(s - at - forFrames / 2)) / forFrames);
@@ -320,7 +316,7 @@ const feed = Array.from({ length: FEED }, () => {
 const homing = (m, seat, p) => {
   const far = seat.map((c, k) => c - m.from[k]);
   const past = (PAST * bump(p, 0.72, 0.28)) / Math.max(1, Math.hypot(...far));
-  return far.map((c, k) => m.from[k] + c * (within(p) + past));
+  return far.map((c, k) => m.from[k] + c * (ease01(p) + past));
 };
 // A star's way into its arc: it hangs, then falls the faster the nearer it comes.
 const falling = (m, u) =>
@@ -686,7 +682,7 @@ export function makeTransformer(THREE) {
           i,
           homing(m, at(i), p),
           homing(m, at(i), Math.max(p - 0.06, 0)),
-          mix(m.alpha, 0.95, within(p)),
+          mix(m.alpha, 0.95, ease01(p)),
         );
     });
     dots.forEach((m, j) => {
@@ -694,7 +690,7 @@ export function makeTransformer(THREE) {
       const p = (s - m.leave) / (m.land - m.leave);
       if (p < 0) hung(v, m);
       // A dot of the row goes home as a point of light: two hundred streaks at once would be a band.
-      else if (p < 1) point(v, mixAt(m.from, m.seat, within(p)), 0.85);
+      else if (p < 1) point(v, mixAt(m.from, m.seat, ease01(p)), 0.85);
       else
         stars.put(v, m.seat, 3, 0.8 * (1 + Math.min(1.5, glowAt(j / (DOTS - 1)))), PAPER, SQUARE);
     });
@@ -703,7 +699,7 @@ export function makeTransformer(THREE) {
       const u = (s - m.leave) / m.for;
       if (u < 0) hung(v, m);
       else if (u < 1) {
-        const w = clamp(u - 0.3 / m.for);
+        const w = clamp01(u - 0.3 / m.for);
         flight(v, falling(m, u), falling(m, w), mix(m.alpha, 0.95, u * u));
       } else if (s < m.arrive + FLARE_FOR) {
         const age = (s - m.arrive) / FLARE_FOR; // 0 to 1: the swallowing's flare
@@ -725,7 +721,7 @@ export function makeTransformer(THREE) {
       else {
         const head = crownAt(m, Math.min(u, 1));
         const was = crownAt(m, Math.max(u - 0.06, 0));
-        const alpha = mix(m.alpha, 0.95, within(Math.min(u, 1)));
+        const alpha = mix(m.alpha, 0.95, ease01(Math.min(u, 1)));
         if (u < 1) {
           flies.streak(
             3 * THINGS + j,
@@ -746,7 +742,7 @@ export function makeTransformer(THREE) {
     // at a depth of its own. Their place is solved back from the curve, so the px they take and the
     // way they part from the camera's axis are one law.
     const nearAt = (m, v) => {
-      const w = clamp(v);
+      const w = clamp01(v);
       // A crosser grows to its nearest point at mid-path and shrinks again: that is what reads as
       // something passing the lens rather than as something placed in the dome.
       const k = m.peak
@@ -773,7 +769,7 @@ export function makeTransformer(THREE) {
       // Taken in, the mote also shrinks, so its last frames are a point of light going out at the
       // ember rather than a streak sliding under it. A crosser does the opposite: its soft body is
       // widest where it is nearest the lens, and that width is the whole depth cue.
-      const shrink = m.pull ? 1 - 0.7 * clamp((u - 0.78) / 0.22) : 1;
+      const shrink = m.pull ? 1 - 0.7 * clamp01((u - 0.78) / 0.22) : 1;
       const halo = m.halo || 5.2;
       near.streak(2 * j, head.p, was.p, m.size * shrink, m.alpha * fade, PAPER, head.f);
       near.put(
@@ -907,8 +903,8 @@ export function makeTransformer(THREE) {
       flat.put(
         words.length + i,
         node,
-        mix(14, i === query ? 110 : 96, within(age)),
-        age > 0 && age < 1 ? 1 - within(age) : 0,
+        mix(14, i === query ? 110 : 96, ease01(age)),
+        age > 0 && age < 1 ? 1 - ease01(age) : 0,
         i === query ? EMBER : PAPER,
         HOOP,
       );
@@ -924,7 +920,7 @@ export function makeTransformer(THREE) {
       if (s >= RESOLVED) u = frac((s - RESOLVED) / VALUE);
       if (u < 0) return;
       const edge = Math.min(1, u / 0.12, (1 - u) / 0.12);
-      lit.put(i, quad(PATHS[a.index], 1 - u), 10 + 14 * clamp(a.w / 1.2), edge, inkOf(a));
+      lit.put(i, quad(PATHS[a.index], 1 - u), 10 + 14 * clamp01(a.w / 1.2), edge, inkOf(a));
     });
     // The heaviest crown's bloom, where that pair's answer stands (stage4/A48).
     const heavyAnswer =
@@ -933,7 +929,7 @@ export function makeTransformer(THREE) {
       lit.put(
         values.length + FLARES,
         crownOf(HEAVY),
-        mix(BLOOM[0], BLOOM[1], clamp(HEAVY.held / 2)),
+        mix(BLOOM[0], BLOOM[1], clamp01(HEAVY.held / 2)),
         0.5 * heavyAnswer,
         inkOf(HEAVY),
       );

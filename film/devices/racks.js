@@ -4,7 +4,9 @@
 // Every state is a function of the instant.
 import { LENS, PIXEL, STATION_AIM } from "/film/systems/camera.js";
 import { FILM, NODES } from "/film/timing.js";
-import { EMBER, MOTE, PAPER, inksOf, makeSprites, seeded, tailOf } from "/film/systems/sprites.js";
+import { ease01 } from "/film/systems/math.js";
+import { seeded } from "/film/systems/random.js";
+import { EMBER, MOTE, PAPER, inksOf, makeSprites, tailOf } from "/film/systems/sprites.js";
 import { OPEN, PALETTE } from "/film/systems/tokens.js";
 
 // The tunnel: courses of racks — a stave whose face is turned to the axis, lit wires along its length —
@@ -61,16 +63,12 @@ const SPEED = [
   [78, 26, 35],
   [TEAR, 3, 1500],
 ];
-const within = (p) => {
-  const q = Math.min(Math.max(p, 0), 1);
-  return q * q * (3 - 2 * q);
-};
 const runOf = (u, span) =>
   u <= 0 ? 0 : u >= span ? u - span / 2 : u ** 3 / span ** 2 - u ** 4 / (2 * span ** 3);
 const flow = (k) =>
   SPEED.reduce((sum, [from, span, step]) => sum + step * runOf(k - from, span), 0);
 const speed = (k) =>
-  SPEED.reduce((sum, [from, span, step]) => sum + step * within((k - from) / span), 0);
+  SPEED.reduce((sum, [from, span, step]) => sum + step * ease01((k - from) / span), 0);
 
 // The wipe, in a shader: a thing stands only while its own ring on the film — its radius from the axis,
 // px at its depth — is narrower than `wipe`, so the tunnel wipes in from its far end outward wherever the
@@ -599,19 +597,19 @@ export function makeRacks(THREE, materials) {
     // The tunnel wipes in from its far end over the camera's swing into it, its dark arriving with the
     // courses so nothing floats over the sky (stage4/A36), and all of it goes at the tear.
     // The far half of the tunnel is in by a third of the wipe: the throat is there to receive the vapour.
-    wipe.value = CORNER * within((k - BORN) / WIPE_FOR) ** 0.5;
-    fade.value = within((k - BORN) / WIPE_FOR) * (1 - within((k - TEAR) / 4));
+    wipe.value = CORNER * ease01((k - BORN) / WIPE_FOR) ** 0.5;
+    fade.value = ease01((k - BORN) / WIPE_FOR) * (1 - ease01((k - TEAR) / 4));
     const phi = flow(k);
     const run = speed(k) * OPEN;
 
     staves.forEach((s, n) => {
       const along = (s.course * PITCH + phi) % SPAN;
       const start = TEAR + 3 * s.tear[0];
-      const torn = within((k - start) / 6);
+      const torn = ease01((k - start) / 6);
       const r = RADIUS + DEPTH / 2 + s.set[2] + torn * torn * (1400 + 1600 * s.tear[1]);
       const theta = s.theta + torn * (s.tear[2] - 0.5) * 0.5;
       const gone = k >= start + 5 || FAR + along > eyeAt.z + 100;
-      fades[n] = gone ? 0 : within(along / RIM) * (1 - within((k - start) / 5));
+      fades[n] = gone ? 0 : ease01(along / RIM) * (1 - ease01((k - start) / 5));
       if (gone) {
         m.makeScale(0, 0, 0);
       } else {
@@ -630,12 +628,12 @@ export function makeRacks(THREE, materials) {
     geometry.attributes.fade.needsUpdate = true;
 
     const t = k / FILM.fps;
-    const lunge = within((k - TEAR) / 6);
+    const lunge = ease01((k - TEAR) / 6);
     // At the tear the dust flies past the lens: a thing runs from where it stood at the shutter's earlier
     // instant to where the lunge has carried it, a streak the length of that run.
     const flung = (z, by) => z + by * by * (eyeAt.z - z - 60);
     const near = (z) => Math.max(eyeAt.z - z, 60);
-    const was = within((k - OPEN - TEAR) / 6); // the lunge at the shutter's earlier instant
+    const was = ease01((k - OPEN - TEAR) / 6); // the lunge at the shutter's earlier instant
     // Dust shows with the tunnel: a thing stands only once its own ring on the film is inside the wipe, as a
     // course is; `hidden` writes it out.
     const hidden = (i) => dust.put(i, [0, 0, 0], 0, 0, MOTE);
@@ -782,7 +780,7 @@ export function makeRacks(THREE, materials) {
         seat,
         tailOf(seat, along(p, Math.max(0, a - OPEN / 2)), VAPOUR.tail),
         p.size * (1 + 0.3 * x) * (6000 / depth) ** 0.7,
-        p.alpha * Math.min(1, a / 2) * (1 - within((x - 0.5) / 0.5)), // at its light to the middle of its flight, then fading into the throat
+        p.alpha * Math.min(1, a / 2) * (1 - ease01((x - 0.5) / 0.5)), // at its light to the middle of its flight, then fading into the throat
         p.ink,
       );
     });
@@ -825,7 +823,7 @@ export function makeRacks(THREE, materials) {
         p.alpha *
           Math.min(1, a / p.ramp) *
           hot *
-          within((depth - 260) / 520) *
+          ease01((depth - 260) / 520) *
           fade.value *
           (banded(seat) ? 0.35 : 1),
         a < p.white ? PAPER : a < p.life * 0.45 ? MOTE : EMBER,

@@ -12,7 +12,8 @@ gate, and are taken ([`../runtime/log.md`](../runtime/log.md) · L34; [`choices.
 > and the mounts into `film/` are not in this pass; each thing left undone is a row of
 > [`choices.md`](choices.md) naming the stage that pays it. On the person's word of 2026-12-05 a
 > third period opened, `P3` ([`policy.md`](policy.md) · P3; [`choices.md`](choices.md) · C90):
-> `T8`, the code read a second time — `T8.1` done at `L72`, `T8.2` in work.
+> `T8`, the code read a second time, sealed on its lines' landing — `T8.1` at `L72`, `T8.2` at
+> `L73`.
 
 > **The one question.** Does each node stand?
 
@@ -348,13 +349,18 @@ citations, and the bench is on `work/stage4/`. The six exits are `retired` in [`
   false measures corrected among them. 658 → 624
   comment lines, comments only, no code line moved (`C90`; `E8`; `L72`).
 - **T8.2** The dead and the owners: the unused names and the helpers with several definitions the
-  reading found, each paid or entered as a debt with the stage that pays it. In work; its row
-  follows.
+  reading found, each paid or entered as a debt with the stage that pays it — `column.js`,
+  `racks.js` and `transformer.js` reading `seeded` from its one owner `random.js`, their local
+  `within`/`clamp`/`between` replaced by the shared `ease01`/`clamp01`/`progress`
+  (`transformer.js`'s `ramp` a one-line wrapper over `ease01(progress(…))`), `panel.js`'s
+  three-argument `clamp` by the shared `clamp`, `chain.js`'s local clamp, ease and progress
+  replaced; five files, 61 lines written and 88 removed, every frame byte-identical; the inert arc
+  bounds owed as `C94` (`C90`; `E8.2`; `L73`).
 - Out of scope: any change to what a frame shows; a module or export a reader still has; a slot's
   delivery or the gate; the slots' own reads (`T2`–`T6`).
-- *Comes to:* `E8` retired and `L72`; then `T8.2`'s.
+- *Comes to:* `E8` retired and `L72`; then `T8.2`'s — `E8.2`, `L73`.
 
-**Status.** `T8.1` done — `L72` (`C90`, `R106`); `T8.2` in work.
+**Status.** `T8.1` done — `L72` (`C90`, `R106`); `T8.2` done — `L73` (`C90`, `C94`, `E8.2`).
 
 ## The act's nodes
 

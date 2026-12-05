@@ -4,6 +4,7 @@
 // time alone.
 import { PIXEL } from "/film/systems/camera.js";
 import { FILM, NODES } from "/film/timing.js";
+import { clamp01, ease01, progress } from "/film/systems/math.js";
 import { PALETTE } from "/film/systems/tokens.js";
 import { S10_TRACE } from "/film/devices/chain-trace.js";
 
@@ -30,13 +31,6 @@ const K_ARRIVE = 16;
 const K_BUNDLE = 62;
 // k = since + K_ARRIVE, so the window's last frame is k = WINDOW_OUT + K_ARRIVE.
 const K_HOLD_END = WINDOW_OUT + K_ARRIVE;
-
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
-const within = (p) => {
-  const q = clamp(p);
-  return q * q * (3 - 2 * q);
-};
-const between = (s, from, to) => clamp((s - from) / (to - from));
 
 // Moving-average corner cutting: eases the control polygon before the spline resample so no sharp
 // chord-to-chord corner survives into the tube axis. Endpoints are held.
@@ -354,7 +348,7 @@ export function makeChain(THREE) {
       const [t1, c1] = rampColors[s + 1];
       if (t <= t1) {
         const u = (t - t0) / (t1 - t0);
-        return out.copy(c0).lerp(c1, clamp(u));
+        return out.copy(c0).lerp(c1, clamp01(u));
       }
     }
     return out.copy(rampColors[rampColors.length - 1][1]);
@@ -393,10 +387,10 @@ export function makeChain(THREE) {
   const C0 = C.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]).map((v) => v / N);
   function pointsAt(k) {
     // The fold's own progress, whole-strand: the strand tightens into the box while it curls.
-    const pull = 1 - 0.92 * within(between(k, FOLD_START, FOLD_END));
+    const pull = 1 - 0.92 * ease01(progress(k, FOLD_START, FOLD_END));
     for (let i = 0; i < N; i++) {
-      const g = within(
-        between(
+      const g = ease01(
+        progress(
           k,
           FOLD_START + (i / (N - 1)) * FOLD_STAGGER,
           FOLD_START + FOLD_SPAN + (i / (N - 1)) * FOLD_STAGGER,
@@ -439,7 +433,7 @@ export function makeChain(THREE) {
       const dot = v1x * v2x + v1y * v2y;
       const rc = area2 > 1e-3 ? (la * lc * lb) / (2 * area2) : 1e9;
       ww[i] = Math.max(0.88, Math.min(1, rc / (RADIUS * 1.6)));
-      curve[i] = clamp(Math.atan2(2 * area2, dot) / 0.35);
+      curve[i] = clamp01(Math.atan2(2 * area2, dot) / 0.35);
     }
     for (let pass = 0; pass < 2; pass++) {
       const nextW = new Float32Array(N);
@@ -536,10 +530,10 @@ export function makeChain(THREE) {
     }
 
     fillTube();
-    mat.uniforms.emberEdge.value = within(between(k, K_BUNDLE, K_BUNDLE + EMBER_FOR));
+    mat.uniforms.emberEdge.value = ease01(progress(k, K_BUNDLE, K_BUNDLE + EMBER_FOR));
 
     // The bundle turns slowly only after it has formed; the station frame itself holds still.
-    const turn = between(k, K_BUNDLE, K_HOLD_END) * 0.12;
+    const turn = progress(k, K_BUNDLE, K_HOLD_END) * 0.12;
     body.rotation.y = turn;
 
     // The bundle does not leave the frame: it holds to the window's end, so the shot's exit is the

@@ -22,11 +22,11 @@ rule `stage3/C33`. The eight probes ran on a copy of the film's rig, five header
 their slots, and the bench and the code stood on the main tree; all three were taken at `T7`, in one
 worktree and one land ([`../runtime/log.md`](../runtime/log.md) · L34). It compresses T7.
 
-**P3 · The code, read a second time** (S4c) — opened 2026-12-05 by the person's word — “现有代码质
-量和注释累计的有些多了，你看怎么优化”, then “派专家优化，然后显示提交”. **State: open** until
-`T8.2` lands. The five devices' comments — `column.js`, `panel.js`, `racks.js`, `chain.js`,
+**P3 · The code, read a second time** (S4c) — opened and sealed 2026-12-05. **State: sealed** on its lines' landing — `T8.1` landed as `stage4/T8.1` and `T8.2` as `stage4/T8.2`, each its own trunk commit squashed from the stage's sandbox `stages/stage4/films/wt1` (branch `stage/4-p3`) by `python tools/wt.py land 4`, with the record written in the main tree at land ([`../../../agents/worktrees.md`](../../../agents/worktrees.md)). Opened by the person's word —
+“现有代码质
+量和注释累计的有些多了，你看怎么优化”, then “派专家优化，然后显示提交”. The five devices' comments — `column.js`, `panel.js`, `racks.js`, `chain.js`,
 `transformer.js` — read again against `stage1/K20` and `stage1/K21` and paid comments-only, no code
-line moved; the dead names and their owners follow (`T8.2`). Out: any change to what a frame shows;
+line moved; the dead names and their owners paid (`T8.2`), `seeded` re-owned with them. Out: any change to what a frame shows;
 a module or export a reader still has; a file another session had uncommitted when the pass was
 cut; a slot's
 delivery; the gate. It compresses T8.
@@ -63,9 +63,12 @@ Judged today: nine rows — seven on the plan's tasks, one the gate, one out —
 `C89`). One thing is still not closed: the gate is not recorded. `P2` is sealed and the exits are retired in it; a new scope is a period row, not a task.
 
 Judged today, 2026-12-05, `P3`: ten rows — eight on the plan's tasks, one the gate, one out — and
-eight tasks, `T8` the new one: `T8.1` done at `L72` (`C90`), `T8.2` in work, the period open on it.
-The five devices' comments are paid comments-only against `stage1/K20`–`K21`, `E8` retired; nothing
-but comments moved, and the gate is still the one row not recorded.
+eight tasks, `T8` the new one, both its halves landed: `T8.1` at `L72` (`C90`), `T8.2` at `L73`,
+and the period sealed on their landing. `T8.1` paid the five devices' comments-only against
+`stage1/K20`–`K21`, `E8` retired, nothing but comments moved; `T8.2` paid the dead and the owners —
+`seeded` re-owned at `random.js`, the local clamps and eases replaced by the shared modules, 114
+stills byte-identical to the trunk's own — with the inert arc bounds owed as `C94`. The gate is
+still the one row not recorded.
 
 ## Focus
 

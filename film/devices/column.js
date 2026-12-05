@@ -3,16 +3,9 @@
 // film px at the park's depth. Every state is a function of the instant.
 import { NODES } from "/film/timing.js";
 import { PIXEL, kick } from "/film/systems/camera.js";
-import {
-  DISC,
-  EMBER,
-  PAPER,
-  RING,
-  inksOf,
-  makeSprites,
-  seeded,
-  tailOf,
-} from "/film/systems/sprites.js";
+import { clamp01, ease01 } from "/film/systems/math.js";
+import { seeded } from "/film/systems/random.js";
+import { DISC, EMBER, PAPER, RING, inksOf, makeSprites, tailOf } from "/film/systems/sprites.js";
 
 const SLOT = NODES.find((n) => n.id === "s07");
 const [CLIMB, , FALL] = SLOT.camera.beats; // the head's climb, and its firing
@@ -21,11 +14,6 @@ const RUN = Math.hypot(CLIMB.headX, CLIMB.headY);
 const LINE = [CLIMB.headX / RUN, CLIMB.headY / RUN]; // the trail's line through the park: the column's axis, straight
 const SIDE = [LINE[1], -LINE[0]]; // across it, in the picture
 const TAU = 2 * Math.PI;
-const within = (p) => {
-  const u = Math.min(Math.max(p, 0), 1);
-  return u * u * (3 - 2 * u);
-};
-const clamp = (p) => Math.min(Math.max(p, 0), 1);
 const SHOW = CLIMB.f0 - ARRIVE - 21; // window frame the column swirls in round the head from: its window's first
 const LIFT = CLIMB.f0 - ARRIVE; // the head takes off
 const LAUNCH = FALL.f0 - ARRIVE; // the head is fired: the column is blown apart and the head bursts
@@ -83,13 +71,13 @@ const alongAt = (k) =>
 const topAt = (k) =>
   k < LIFT
     ? STAND
-    : Math.max(STAND, alongAt(k) - GAP[1] - (GAP[0] - GAP[1]) * (1 - within((k - LIFT) / CHASE)));
-const swirlAt = (k) => within((k - SHOW) / 6); // the column spirals in from a wide scatter round the head
-const gatherAt = (k) => within(k / 3.5) * (1 - within((k - LIFT) / 2)); // the pulse: every dot runs onto the axis, then lets go
+    : Math.max(STAND, alongAt(k) - GAP[1] - (GAP[0] - GAP[1]) * (1 - ease01((k - LIFT) / CHASE)));
+const swirlAt = (k) => ease01((k - SHOW) / 6); // the column spirals in from a wide scatter round the head
+const gatherAt = (k) => ease01(k / 3.5) * (1 - ease01((k - LIFT) / 2)); // the pulse: every dot runs onto the axis, then lets go
 const flowAt = (k) => (k < LIFT ? FLOW[0] : k < LIFT + CHASE ? FLOW[1] : FLOW[2]);
 const spreadAt = (k) => (1 + 1.6 * (1 - swirlAt(k))) * (1 - 0.94 * gatherAt(k));
 const radiusAt = (under, spread) =>
-  (MOUTH + (FOOT - MOUTH) * within(under / 2400)) * (0.5 + 0.5 * within(under / 420)) * spread;
+  (MOUTH + (FOOT - MOUTH) * ease01(under / 2400)) * (0.5 + 0.5 * ease01(under / 420)) * spread;
 
 export function makeColumn(THREE) {
   const inks = inksOf(THREE);
@@ -197,7 +185,7 @@ export function makeColumn(THREE) {
   object.add(wordPlane);
 
   function play(k, _ride, travel, eye) {
-    const blown = clamp((k - LAUNCH) / SCATTER);
+    const blown = clamp01((k - LAUNCH) / SCATTER);
     const shown = k >= SHOW && k < LAUNCH + SCATTER;
     for (const part of parts) part.visible = shown;
     for (const set of sets) set.clear();
@@ -206,7 +194,7 @@ export function makeColumn(THREE) {
     const top = topAt(live);
     // The words land on a pulse of the whole weave (stage4/A61): the column brightens for the frames
     // it takes the name to come up, then settles back under its own light.
-    const wordPulse = within((k - WORD_W[0]) / 3) * (1 - within((k - WORD_W[0] - 3) / 5));
+    const wordPulse = ease01((k - WORD_W[0]) / 3) * (1 - ease01((k - WORD_W[0] - 3) / 5));
     const light = 0.85 + 0.45 * gatherAt(k) + 0.2 * wordPulse;
     const fade = (1 - blown) ** 2;
 
@@ -354,10 +342,10 @@ export function makeColumn(THREE) {
           26 * Math.sin(k * 1.9 + d * 2.4) +
           13 * Math.sin(k * 3.7 + d * 1.1);
         const fade =
-          within((k - SURGE_W[0]) / 4) *
-          within((SURGE_W[2] - k) / 5) *
-          within(pass * 6) *
-          within((1 - pass) * 6);
+          ease01((k - SURGE_W[0]) / 4) *
+          ease01((SURGE_W[2] - k) / 5) *
+          ease01(pass * 6) *
+          ease01((1 - pass) * 6);
         for (let b = 0; b < STRANDS; b++) {
           // Each thread sits a little off the same shell and each run keeps its own strength and reach,
           // so the band frays and brightens in patches.
@@ -400,10 +388,10 @@ export function makeColumn(THREE) {
           const a = (i * 3 + d) % STRANDS;
           const c = (a + 5 + (i % 3)) % STRANDS;
           const s = arc[d * (ARCS / BANDS) + i];
-          const sa = band + clamp(0.7 - 1.4 * s[0], -0.62, 0.62) * SURGE_H * 0.5;
+          const sa = band + clamp01(0.7 - 1.4 * s[0], -0.62, 0.62) * SURGE_H * 0.5;
           const sb =
             band +
-            clamp((sa - band) / (SURGE_H * 0.5) + (s[1] - 0.5) * 0.5, -0.7, 0.7) * SURGE_H * 0.5;
+            clamp01((sa - band) / (SURGE_H * 0.5) + (s[1] - 0.5) * 0.5, -0.7, 0.7) * SURGE_H * 0.5;
           const flash = Math.max(0, Math.sin(k * (0.45 + 0.5 * s[1]) + i * 2.3 + d * 1.7)) ** 8;
           runs.streak(
             ARC_AT + d * (ARCS / BANDS) + i,
@@ -469,7 +457,7 @@ export function makeColumn(THREE) {
         head,
         at(Math.max(0, e - 0.12)),
         (3 + 3 * s[1]) * (1 + 3000 / (near + 120)), // the nearer the lens, the broader
-        0.9 * within(u * 5) * (1 - u ** 16), // up at once, held to the last
+        0.9 * ease01(u * 5) * (1 - u ** 16), // up at once, held to the last
         s[5] < 0.25 ? EMBER : PAPER,
       );
     };
@@ -525,8 +513,8 @@ export function makeColumn(THREE) {
 
     // The trail's own line, drawn through the column from the top of the picture to its foot.
     // The law’s name comes up as the storm settles and is gone before the head is fired (stage4/A61).
-    const show = within((k - WORD_W[0]) / WORD_W[1]) * (1 - within((k - WORD_W[2]) / 6));
-    const rise = 30 * (1 - within((k - WORD_W[0]) / WORD_W[1]));
+    const show = ease01((k - WORD_W[0]) / WORD_W[1]) * (1 - ease01((k - WORD_W[2]) / 6));
+    const rise = 30 * (1 - ease01((k - WORD_W[0]) / WORD_W[1]));
     wordPlane.visible = show > 0.002;
     wordPlane.material.opacity = show;
     const sWord = top - WORD_S - rise;
@@ -536,7 +524,7 @@ export function makeColumn(THREE) {
       120 * PIXEL,
     );
 
-    const lit = TRAIL.light * within((k - SHOW) / 6) * (1 - within((k - LAUNCH) / (SCATTER * 0.6)));
+    const lit = TRAIL.light * ease01((k - SHOW) / 6) * (1 - ease01((k - LAUNCH) / (SCATTER * 0.6)));
     trail.streak(0, point(TRAIL.top, 0, 0), point(TRAIL.foot, 0, 0), 5, 0.3 * lit, EMBER);
     trail.streak(1, point(TRAIL.top, 0, 0), point(TRAIL.foot, 0, 0), 2.2, lit, PAPER);
     for (const set of sets) set.sync();
