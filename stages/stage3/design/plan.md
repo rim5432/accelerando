@@ -12,7 +12,8 @@
 
 > **The plan stays open.** The policy line seals T1; T2 and T3 are open, and from `S3b` on both
 > pile material of our own on the structure the gate read (`C34`); slots 2–3 and the acts after are
-> out. A task outside the `In` is a period row, not a task.
+> out. A task outside the `In` is a period row, not a task. `P3` is open on `T4`, the code read a
+> second time — `T4.1` done at `L43`, `T4.2` in work ([`policy.md`](policy.md) · P3).
 >
 > The act's branch landed on the trunk on 2026-11-30 (`C54`); the one law it was measured to is `constraints.md` · K22.
 
@@ -278,6 +279,23 @@ the macro's left (the lens); the air stays a picture with no depth. The whole ac
 rendered as one span for the gate (`runtime/log.md` · L25). The gate was read by the person on
 2026-11-29 — the structure stands — and the residuals above are the list `S3b` piles material from
 (`C34`; [`policy.md`](policy.md) · Period).
+
+### T4 · The code read a second time
+
+- **T4.1** This stage's own device, `film/devices/alexnet.js`, read again against `stage1/K20` and
+  `stage1/K21`, from the standing reading's findings: the dead citation to a row that exists
+  nowhere, the task ids in the header and the coverage block, and the sentences that duplicated the
+  label beside them paid; the formulas' why for `gain`, the premultiplied-shutter constraint, the
+  resting-cache determinism note and the local whys kept. 104 → 101 comment lines, comments only,
+  no code line moved (`C55`; `E4`; `L43`).
+- **T4.2** The dead and the owners: the unused names and the helpers with several definitions the
+  reading found, each paid or entered as a debt with the stage that pays it. In work; its row
+  follows.
+- Out of scope: any change to what a frame shows; a module or export a reader still has; the act's
+  material and structure; the slots' own reads (`T2`, `T3`).
+- *Comes to:* `E4` retired and `L43`; then `T4.2`'s.
+
+**Status.** `T4.1` done — `L43` (`C55`, `R75`); `T4.2` in work.
 
 ## The act's nodes
 

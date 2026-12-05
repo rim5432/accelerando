@@ -16,6 +16,8 @@ L30); both nodes now admit material of our own on the structure the gate holds, 
 `T3`'s status names are the list it is piled from ([`plan.md`](plan.md) · T3 · Status). A period row,
 not a new page.
 
+**P3 · The code, read a second time** — opened 2026-12-05 by the person's word — “现有代码质量和注释累计的有些多了，你看怎么优化”, then “派专家优化，然后显示提交”. **State: open** until `T4.2` lands. This stage's own device, `film/devices/alexnet.js`, read again against `stage1/K20` and `stage1/K21` and paid comments-only — no code line moved; the dead names and their owners follow (`T4.2`). Out: any change to what a frame shows; a module or export a reader still has; a file another session had uncommitted when the pass was cut; the act's material and structure. Its task is `T4`.
+
 The act's branch landed on the trunk on 2026-11-30 (`C54`): the act now lives on the one tree, and the worktree and its branch retire with the gate.
 
 ## The line
@@ -30,6 +32,7 @@ outside the `In` is a period row, not a task. The plan stays open either way.
 | Slot 5 · AlphaGo | **P2** | T3 | The polish, closed with the gate it was read at; and from `S3b` material of our own on that structure — the residuals `T3`'s status names are the list: the ring's inner edge as a line, the stone's black-on-black hang, the slab's side at the macro's left, the air's depth, the subtitle's band | Re-cutting the act's structure or adding a beat; matching the original further where the gate did not | [`camera.md`](../../../reference/nodes/stage3/node5/camera.md) · Slot 5 · Open choices; [`choices.md`](choices.md) · C10; [`constraints.md`](constraints.md) · K6–K8, K14, K15; [`../runtime/log.md`](../runtime/log.md) · L12–L14, L16, L17, L20 |
 | The act's gate | **P2** | — | The act from its entry to its exit, played at speed against the temp track; the person's read of it — read 2026-11-29, the structure right | The gate read as passed while `T2` or `T3` is open; a re-cut of the act's structure inside `S3b` | [`plan.md`](plan.md) · *Done means*; [`constraints.md`](constraints.md) · K10, K12; [`../runtime/log.md`](../runtime/log.md) · L25, L30 |
 | Slots 2–3, and the acts after | **P2** | — | — | Not this stage: the slice's two as stage 2's sheet holds them; slots 6–18 as stages 4 and 5 build them, and by `C18` stage 4 writes no file this stage holds | [`../../stage2/design/policy.md`](../../stage2/design/policy.md); [`choices.md`](choices.md) · C18 |
+| The code, read a second time | **P3** | T4 | `film/devices/alexnet.js` read against `stage1/K20`–`K21` and paid comments-only, no frame moved; then the dead names and their owners (`T4.2`) | Any change to what a frame shows; a module or export a reader still has; a file another session had uncommitted when the pass was cut; the act's material and structure | [`choices.md`](choices.md) · C55; [`scaffold.md`](scaffold.md) · E4; [`../runtime/log.md`](../runtime/log.md) · L43 |
 
 ## Focus
 
@@ -38,6 +41,9 @@ outside the `In` is a period row, not a task. The plan stays open either way.
 - Slot 5: the polish closed with the gate; from `S3b` material of our own, the residuals its status
   names being the list.
 - The head probe and the act's gate are sealed; the plan stays open as the entry.
+- `P3` reads this stage's code a second time (`T4`): `alexnet.js` paid comments-only against
+  `stage1/K20`–`K21` (`C55`, `E4`, `L43`), the period open on `T4.2` — the dead names and their
+  owners.
 
 ## Verdicts
 

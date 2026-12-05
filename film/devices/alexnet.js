@@ -1,6 +1,6 @@
 // AlexNet's device: the photograph it reads, printed as a grid of dots; above it the picture's own
 // echoes — copies of the print, each smaller, coarser and greyer than the one below, and each
-// fronting a deck of slices — and the class bars on top (stage3 · T2, the fourth device). Authored in
+// fronting a deck of slices — and the class bars on top. Authored in
 // the station's frame (systems/camera.js): x across the picture, y up it, z toward the camera, the
 // origin at the head's park — the cat's eye — and a length is in pixels of the film at the station's
 // depth.
@@ -55,15 +55,15 @@ const SLICES = 8; // outlined slices in an echo's deck
 const SLICE = [0.07, 0.035, 0.1]; // of the echo's width: right, up and back each slice stands behind the last
 const EDGE = 2; // px an outline is drawn
 const TRAIL = 3; // px of streak to a px a frame's travel
-const COMB_ROWS = 3; // rows the print's pills may streak over: a three-row comb, not a face wash (P4 · C19.5)
+const COMB_ROWS = 3; // rows the print's pills may streak over: a three-row comb, not a face wash
 // The print's ink reads in dot area, not alpha alone: a cell's dot grows with its own tone, so an
 // inked cell prints wide and a see-through one narrow. The radius is anchored at the baked mean tone
 // so the screen's mean coverage holds; the caps are guards only — a wide dot must neither meet its
-// neighbour nor leave the face. Cell centres and pitch do not move (print · P1, C19 · (2)).
+// neighbour nor leave the face. Cell centres and pitch do not move.
 const RAD_ANCHOR = 0.785; // baked mean tone of the 54 × 60 print
 const RAD_MIN = 0.7; // share of the rest dot at the lightest cells
 const RAD_MAX = 1.25; // share of the rest dot at the densest cells, inside one pitch
-// Of its own motion the picture sinks by SINK.px and then drops DROPS.px further as the camera comes
+// Of its own motion the picture sinks by SINK.px and then drops DROP.px further as the camera comes
 // back, so it is gone before the next node; the echoes sink with the first and rise out of the frame
 // by LEAVE.px, the top one first and each below it `lag` frames later. With the camera's lift
 // (`LIFT_UP`, 639 px) the picture leaves below while the head stays in the frame, and the bars' top
@@ -349,8 +349,6 @@ export function makeAlexNet(THREE) {
     return { link: echo, group, frame, glass, strands, sheet };
   });
 
-  // The class layer: one outlined plane, its two rows of dots, three bars in three gray steps and
-  // the long one's bright head.
   const crest = new THREE.Group();
   stack.add(crest);
   const board = framed(crest, READOUT.w, READOUT.h, 0, 0.3);
@@ -461,9 +459,9 @@ export function makeAlexNet(THREE) {
       shot.tones.needsUpdate = true;
     }
     // A print in motion keeps its light: a pill's share falls with how many lie over a point, so a
-    // comb reads as bright as the dots it settles into. C19.5: rest coverage (dot/pitch)² equals the
-    // streaked pill's (dot/pitch)·((dot+smear)/pitch), so the compensating gain is dot/(dot+smear)
-    // (K = dot/pitch = 0.78 in the old pitch form); the clamp stays a guard and never binds.
+    // comb reads as bright as the dots it settles into. Rest coverage (dot/pitch)² equals the
+    // streaked pill's (dot/pitch)·((dot+smear)/pitch), so the compensating gain is dot/(dot+smear);
+    // the clamp stays a guard and never binds.
     const smear =
       Math.min(TRAIL * (sinking + dropping), COMB_ROWS * (PAPER.h / PICTURE.rows)) * settle;
     shot.light.uniforms.gain.value = Math.min(1, shot.dot / (shot.dot + smear));
@@ -480,7 +478,7 @@ export function makeAlexNet(THREE) {
         link.h * (1 + 2 * clamp(rising / ((2 * LEAVE.px) / LEAVE.frames))),
       );
       const born = clamp((since - link.birth) / (0.4 * link.rise));
-      // same coverage compensation as the print, C19.5: gain = dot/(dot+smear)
+      // same coverage compensation as the print's: gain = dot/(dot+smear)
       sheet.light.uniforms.gain.value = born * Math.min(1, sheet.dot / (sheet.dot + smear));
       streaked(sheet, (sheet.dot + smear) / 2, link.h);
       // A deck in flight is its lines' light along their length: it thins as the leave gathers speed.
@@ -525,10 +523,9 @@ export function makeAlexNet(THREE) {
       }
     });
 
-    // The class layer's written label. `cat` sits at the confidence bar's left a beat after the
-    // readout is born, and is gone before the crest leaves, so the note below has the row to itself;
-    // the red eye blinks twice at the bar's head as it lands. What the machine says is the HUD's note
-    // (film/notes.js), which answers this strike with its own red flare.
+    // The class layer's written label: `cat` sits a beat after the readout is born and is gone
+    // before the crest leaves, so the note below has the row to itself; the red eye blinks twice
+    // as the bar's head lands.
     label.material.opacity = 0.95 * out((since - 46) / 3) * (1 - within((since - 55) / 3));
     spark.material.opacity =
       since >= 52 && since < 56 ? (Math.floor(since - 52) % 2 === 0 ? 1 : 0.12) : 0;
