@@ -1,22 +1,22 @@
 // Stage 5 · slot 18 · Navier–Stokes — the proof held at its weakest (stage5/A45–A50). One shot, four states handed
-// off along the beam, with one beam line and one head through them (K16): an equation drawn as wire above the head,
-// glyph by glyph along its strokes; its strokes breaking into dust; the dust gathering into a long loaf tilted up to
-// the right; the loaf contracting onto the head into an orb that whitens and bursts radially; and the thinning field
-// the film's island rises under as the camera is thrown back — the pixel island of slots 15–17, whole, from
+// off along the beam, with one beam line and one head through them (stage5/K16): an equation drawn as wire above the
+// head, glyph by glyph along its strokes; its strokes breaking into dust; the dust gathering into a long loaf tilted
+// up to the right; the loaf contracting onto the head into an orb that whitens and bursts radially; and the thinning
+// field the film's island rises under as the camera is thrown back — the pixel island of slots 15–17, whole, from
 // devices/one-world.js: there is no second terrain (world-seed.js). Nothing closes: no proof-complete line, no model
-// label (A48).
+// label (stage5/A48).
 //
-// The equation is a drawn line, not type (frame.md · Palette: every drawn line that is not the beam is `wire`): a
+// The equation is a drawn line, not type (frame.md · Palette): a
 // single-stroke math italic laid out along the beam, its strokes' own spans the dust's birthplaces, so the glyphs
 // scatter into the very grains that drew them. The dust is square sprites in `dust`, additive and clamped, sized in
 // pixels; the orb is `core`.
 //
 // An unwritten stroke, a grain not yet lit, writes no alpha either: its quad would otherwise stand opaque and black
 // over the void's stars (film/layers/world.html · the shutter's target).
-// Seek purity: every grain and streak is placed by its shader from the instant's uniforms alone (K8). The take-off,
-// the contraction and the burst are staggered by seeded attributes laid out once at build; the drift is a closed form
-// of the time. `play(since)` writes every uniform on every call, in any order. Every random value is seeded
-// arithmetic on integers.
+// Seek purity: every grain and streak is placed by its shader from the instant's uniforms alone (stage5/K8). The
+// take-off, the contraction and the burst are staggered by seeded attributes laid out once at build; the drift is a
+// closed form of the time. `play(since)` writes every uniform on every call, in any order. Every random value is
+// seeded arithmetic on integers.
 //
 // The mount contract is film/layers/world.html: object, park, play, sharp, flat, soft, facts.
 import { CHANGE, NODES } from "/film/timing.js";
@@ -350,9 +350,6 @@ const REACH = /* glsl */ `
   float alongRay(float seed, float b) { return mix(shellOf(seed), reachOf(seed), travelled(b)); }
 `;
 
-// A grain's place through the states, from its birthplace on a stroke: the cloud it gathers into — two lobes of a loaf
-// tilted up to the right, each grain's place in its lobe seeded, under three trains of a slow swirl —, and the ray it
-// draws onto, on which the burst then carries it out.
 const DUST_VERTEX = /* glsl */ `${REACH}
   const vec3 AXIS = vec3(0.770, 0.342, -0.539);
   const vec3 ACROSS = vec3(-0.342, 0.940, 0.0);

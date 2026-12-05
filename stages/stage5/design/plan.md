@@ -31,12 +31,18 @@
 > 18.600 s), with the survey laid over f1960–2004; `final-check4` is its pre-survey twin. It was
 > sent on 2026-12-04; nothing is committed and the owner's read is pending.
 
+> On 2026-12-05 the person's word — “现有代码质量和注释累计的有些多了，你看怎么优化”, then
+> “派专家优化，然后显示提交” — opened the eighth period, [`policy.md`](policy.md) · P8
+> ([`choices.md`](choices.md) · C88): the stage's eight device modules read a second time against
+> `stage1/K20` and `stage1/K21` and paid comments-only, no code line moved (`T13.1`, `L110`);
+> the dead names and their owners are `T13.2`, in work.
+
 > **The one question.** Does each node stand?
 
 Policy: [`policy.md`](policy.md) — the periods' line and labels, not a page.
 Scaffold: [`scaffold.md`](scaffold.md) — the exits, one `E` row to one exit contract; `E<n>` is a
 task's base row and `E<n>.<k>` a second. `E1`, `E2`, `E3.2`, `E4` and `E5` stand; `E6`–`E9`,
-`E11` and `E12` are none; `E10` is retired (`C40`, `stage2/C128`).
+`E11` and `E12` are none; `E10` and `E13` are retired (`C40`, `stage2/C128`; `C88`).
 In force: [`constraints.md`](constraints.md). Decisions and debts: [`choices.md`](choices.md).
 Why: [`rationale.md`](rationale.md). Look and expression: [`aesthetic.md`](aesthetic.md) — its
 numbered `A` clauses, the page's citable form (`C41`). Stations: [`reference/nodes/stage5`](../../../reference/nodes/stage5/README.md#the-acts-space). Camera:
@@ -591,6 +597,29 @@ line for what is still owed. The plan carries it so the exits have a line to nam
 was read on its pre-survey twin `final-check4`: f2036 0.9 % pure paper,
 f2038 22.2 %, f2039–2047 100 %, f2048 23.4 %. The owner's read is pending; P6's s17/s18 pixel
 ledger and s18's HUD overlap at 81.099 s stay open.
+
+### T13 · The code read a second time
+
+- **T13.1** The eight device modules — `film/devices/search-tree.js`, `paper-figure.js`,
+  `self-build.js`, `world-seed.js`, `equation-flow.js`, `island-model.js`, `one-world.js`,
+  `continent/config.js` — read again against `stage1/K20` and `stage1/K21`, from the standing
+  reading's findings: the clause retellings cut to their `stage5/A<n>` addresses, the process
+  narration out ("waits for the mount", the survey trial's task row, the version history in
+  `config.js`, the owner-wording records), the stale sentences out (the cut calibration in
+  `search-tree.js`, the dead ribbon paragraph in `world-seed.js`, the pointer at
+  `systems/world.html`, the pointer at a `frame.md` section that does not exist), and the bare
+  rows prefixed; the review's false claim corrected among them. 878 → 808 comment lines
+  (whole comment lines and trailing comment lines together), comments only, no code line moved
+  (`C88`; `E13`; `L110`). Read and not paid: the four devices no mounted module imports (`C89`);
+  `shakeAt`, read by stage 4's tunnel snapshot (`C90`); the review's findings, owed beside them
+  (`C91`, `C92`).
+- **T13.2** The dead and the owners: the unused names and the exports without readers the reading
+  found, each paid or entered as a debt with the stage that pays it. In work; its row follows.
+- Out of scope: any change to what a frame shows; a module or export a reader still has; the
+  owner's read of P7's cut; the mount half of `T11`; the slots' own reads (`T4`–`T9`).
+- *Comes to:* the debts' rows, `E13` retired and `L110`; then `T13.2`'s.
+
+**Status.** `T13.1` done — `L110` (`C88`, `R101`); `T13.2` in work.
 
 ## Staging and camera
 

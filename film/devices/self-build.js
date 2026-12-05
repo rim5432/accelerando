@@ -1,39 +1,30 @@
 // Stage 5 · slot 13 — the sphere that builds itself, as a lineage conveyor.
 //
-// On the owner's correction of 2026-11-30 and that night's frame-by-frame read of the original: one
-// polyhedron approximating a sphere builds at a working position. Each self's crown throws pieces of
-// lattice and small code tokens upward; the cloud condenses into an upright bowl above it — a sphere
-// whose wall grows up from its bottom, the edges clipped at the wall's height, the steep ones standing
-// a moment as a jagged crown — the leftovers fall back onto the ball, and the wall closes over into the
-// next, denser self. Two bell pulses step the whole column down-right and the older self leaves through
-// the bottom edge. At the seam an open bowl hangs over the newest ball, the self before it is still
-// leaving, and an earlier self's crown is coming up through the edge. Every solid turns about its own
-// tilted axis — slowly through a hold, faster through a pulse — the owner's reading of the original.
-// The camera holds still: the motion is the world's. The sky and its rain are the void layer's, keyed
-// by slot there. The red head is not in the shot (the window's row says the head is away); this module
-// takes no pen. Labels: the reference names each solid with a model name; our wording is not this
-// module's to choose, so each self exports a label anchor in `facts.labels`, and no text of ours is
-// drawn but the code tokens' — ours, not the original's.
+// One polyhedron approximating a sphere builds at a working position. Each self's crown throws pieces of
+// lattice and small code tokens upward; the cloud condenses into an upright bowl above it, the leftovers
+// fall back onto the ball, and the wall closes over into the next, denser self. Two bell pulses step the
+// whole column down-right and the older self leaves through the bottom edge; at the seam an open bowl
+// hangs over the newest ball with an earlier self's crown coming up through the edge. Every solid turns
+// about its own tilted axis — slowly through a hold, faster through a pulse. The camera holds still; the
+// sky and its rain are the void layer's, keyed by slot there; the red head is out of the shot and this
+// module takes no pen. Labels: no text of ours is drawn but the code tokens'; each self exports a label
+// anchor in `facts.labels`.
 //
-// The look, from the original at 3x and by the luma of its discs: lines about 0.8 capture px across at
-// a mid grey, with lit vertices; and its "yarn" is no material — it is a wire ball smeared along its own
-// slide by the exposure (f1490–1498, f1538–1546): a doubled lattice at the pulse's first frames, its box
-// stretched in height, its lattice combed into strands along the slide over a body of even grey — mean 55
-// for the second self and 83 for the third, none brighter than 135, where the still ball carries 39 with
-// strands at 174. The smear holds more light than its still frame: light that meets light adds. So the
-// exposure is four copies a quarter-frame apart, each dimmer than the last and itself an exposure over its
-// span (its tiles add), the copies screened in linear space — coincident, they are the still's strand at
-// its own tone; spread, their light sums — before the film's transfer (stacked in display space they
-// saturate: 170 against 83). So the device draws its exposure apart: sixteen tiles, the whole lineage
+// The look is traced from the original at 3x and by the luma of its discs: thin mid-grey lines with lit
+// vertices, and its "yarn" is no material — it is a wire ball smeared along its own slide by the exposure
+// (f1490–1498, f1538–1546). The smear holds more light than its still frame: light that meets light adds.
+// So the exposure is four copies a quarter-frame apart, each dimmer than the last and itself an exposure
+// over its span (its tiles add), the copies screened in linear space — coincident, they are the still's
+// strand at its own tone; spread, their light sums — before the film's transfer (stacked in display space
+// they saturate: 170 against 83). So the device draws its exposure apart: sixteen tiles, the whole lineage
 // each, posed over the last three quarters of a frame into four half-float targets, and the targets laid
 // over the frame (`pass`, called by the world layer once the pose stands). The lines stay thin: where the
 // copies land on one another — along the slide — they are the strand, and across it a fog; a piece's
 // streak is its travel between two copies. The world's shutter (systems/post.js) tiers by the camera's
 // slide, nil under this still camera, and four or eight copies of a thin line do not read as a ribbon.
 //
-// Frame 14 keeps the lineage (its device, devices/world-seed.js, mounts `makeLineage(THREE, "s14")` on the same
-// machinery): the column steps twice more, the fourth self is thrown past its place, and the fifth — the seed —
-// lights, swells and draws in on its core. The seam is one object: the same tiles, the same programme clock.
+// Frame 14 keeps the lineage: its device (devices/world-seed.js) mounts `makeLineage(THREE, "s14")` on
+// the same machinery — one object: the same tiles, the same programme clock.
 //
 // Authored in the station frame (systems/camera.js): x across the picture, y up it, z toward the camera, the
 // dock at the origin; the rig stands at zoom 1, aim 0 through the window, so station units are film px / 180
@@ -163,7 +154,7 @@ const bell = (w, f) => {
   const u = clamp01((f - w[0]) / (w[1] - w[0]));
   return u * u * u * (u * (6 * u - 15) + 10);
 };
-// Deterministic [0,1) hash, index-seeded (replaces Math.random; seek-pure).
+// Deterministic [0,1) hash, index-seeded (seek-pure).
 const hash = (i) => {
   const s = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return s - Math.floor(s);
@@ -1029,8 +1020,7 @@ export function makeLineage(THREE, slot) {
     },
     exit: EXIT,
     words: WORDS,
-    // Where a label hangs, one per self, in the column's units. The reference names each solid with a tiny
-    // model label beside it, still in the holds and riding the pulses; our wording is not this module's.
+    // Where a label hangs, one per self, in the column's units; the wording is not this module's.
     labels: [
       { self: 1, anchor: [0.84, G1[1] - 0.2, 0] },
       { self: 2, anchor: [BALL2[0] + 0.9, BALL2[1] - 1.5, 0] },
@@ -1042,8 +1032,6 @@ export function makeLineage(THREE, slot) {
 
   function play(since) {
     const f = (t0 + since / FILM.fps) * FILM.fps;
-    // The exposure: the frame's copy and three behind it, a quarter-frame apart, each dimmer than the last and
-    // itself tiled over its span.
     tiles.forEach((tile, i) => {
       const c = Math.floor(i / SUB);
       tile.own.visible = true;

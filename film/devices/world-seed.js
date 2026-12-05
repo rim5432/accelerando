@@ -1,23 +1,17 @@
 // Stage 5 · slot 14 — the world seed: the finished model comes down to a point, and the world is
-// generated directly from that point. The scene follows the original's mechanics by the owner's ruling
-// (按原片来, 2026-11-30), read frame by frame against the original at f1644–1700.
+// generated directly from that point.
 //
 // Scene 13's lineage does not end at the seam: this device mounts it (devices/self-build.js · makeLineage,
-// "s14") and it runs its last two cycles here by the original — bowl 3 closes over ball 3 into ball 4 (f1577),
-// pulse 3 steps the column down-right (peak f1584), ball 4's crown throws up bowl 4, which closes into the seed
-// (f1614), pulse 4 lands it at the working place (f1621) and its core lights. The seed alone swells to 1.84 u
-// (f1646), draws in to 1.06 u by f1670, and implodes on its core in four frames: a dot at f1674. The shell's
-// lattice folds onto a ring round the dot at f1676 — the original's halo, a band of wire and not a drawn
-// annulus — widening and thinning out. The island itself is not born at the dot: once the camera has craned up
-// to its overlook (f1700) the ground paves itself in from nothing, from one edge point — the rim under the stand —
-// column by column across the whole island, each at its own time, near first and the far side still rising at
-// the slot's end (from f1688; devices/island-model.js · START, timed by island-birth.js), drawn by
-// devices/one-world.js. There is no second terrain.
-// The prompt is staged as a bare caret (the reference's in-world string is its author's and is not
-// reproduced). The head's return is the beam's: from f1652 this device hands the film's own head a point on the
-// curve a unit above its station, so the line stands through the island's centre with the head over it — out
-// of the stand's frame, never pulled down onto the dot (the owner, 2026-12-01). The rain is the beam's.
-// The window ends with the camera over the plain, handing slot 15 its world.
+// "s14") and it runs its last two cycles here by the original, to the seed. The seed swells alone, draws in,
+// and implodes on its core to two bright dots stacked on the line; the shell's lattice folds onto a ring round
+// the dot — the original's halo as a band of wire, not a drawn annulus — widening and thinning out. The island
+// is not born at the dot: once the camera has craned up to its overlook (f1700) the ground paves in from
+// nothing at the rim under the stand, column by column, each at its own time (from f1688;
+// devices/island-model.js · START, timed by island-birth.js), drawn by devices/one-world.js. There is no
+// second terrain. The prompt is staged as a bare caret. The head's return is the beam's: from f1652 this
+// device hands the film's own head a point on the curve a unit above its station, so the line stands through
+// the island's centre with the head over it — out of the stand's frame, never pulled down onto the dot. The
+// rain is the beam's. The window ends with the camera over the plain, handing slot 15 its world.
 //
 // Mount: flat (a tabletop world) — world.html places it in the device frame; the lineage stands where slot 13
 // left it, s13's dock, and the device parks that dock's offset; the lineage draws its own exposure (`pass`).
@@ -213,11 +207,6 @@ function geodesic(n) {
   return { pts, edges: [...edges.values()] };
 }
 
-// Fixed-axis ribbon: one double-sided quad per edge, the width axis the first reference axis
-// (world up, then z, then x) that projects onto the edge's perpendicular plane, fixed at build
-// (devices/self-build.js law) — DoubleSide, so either face shows. `keep` filters edges, which is
-// how the open bowl is cut from the full shell.
-
 // LineSegments positions for a unit wire sphere.
 function linePositions(pts, edges) {
   const pos = new Float32Array(edges.length * 6);
@@ -282,7 +271,7 @@ export function makeWorldSeed(THREE, materials = {}) {
     return m;
   };
 
-  // A drawn line that is not the beam is `wire` (frame.md · Light and Materials): the look's
+  // A drawn line that is not the beam is `wire` (frame.md · Palette): the look's
   // line material where the mount supplies it, additive over the dark.
   const wireMaterial = (opacity) => {
     const m =

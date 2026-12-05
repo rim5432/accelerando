@@ -7,25 +7,14 @@
 // shore, so the cut never shows a second birth. The island keeps its own square tiles; the continent's faces are flat,
 // one tone a tile, the generation grid over them.
 //
-// The camera is the table's path (STORYBOARD · Frames 14–17). Slot 14 keeps the stand through the lineage's last
-// cycles, cranes up and back to an overlook off the island's corner while the island paves itself in, then lifts
-// 18 u into the join and holds there. Slot 15 takes that lift mid-move over the island — the island whole under
-// the craft, its underside and skyline readable, the lens opening from 38° to 66° — and descends to the continent's
-// river mouth; from there it is the probe's own line, up the river through the lake and the gorge to the col
-// (f1790–f1875), then lifts off it and climbs to a 460 u rest above the range's north side. Slot 16 holds that
-// top-down rest with the whole continent and the island at its foot, the land's own light gathering after the
-// world has been seen, and carries the open lens through the white gate. Slot 17 drops out of the white over the
-// continent's north slope and turns under black to the stand slot 18 opens on; the lens closes to 38° there. Slot
-// 18 raises the same pixel island, whole, under the proof's last state — no second terrain.
-//
 // The sky is one sky for both bodies: dark brown over the island's birth, blue through the continent's flight,
 // pale as the light gathers, white at the gate, black space round the island's return. The bloom is the world's
-// own light: a gradient, not a speckle (K6); the halo is fitted to the continent's body after f2004, not to a
-// bounding box, so the step out of the white is the world in a rim of light with the corners dark.
+// own light: a gradient, not a speckle (stage5/K6); the halo is fitted to the continent's body after f2004, not
+// to a bounding box, so the step out of the white is the world in a rim of light with the corners dark.
 //
 // The mount contract is film/layers/world.html: object, park, play, sharp, flat, soft, facts.
 // `play(since)` takes frames since the arrival pulse and is a closed form of `since` alone
-// (K2, K8); it also sets the world's sky and light for that instant. Nothing carries state from
+// (stage0/K2, stage5/K8); it also sets the world's sky and light for that instant. Nothing carries state from
 // the frame before. Every random value is seeded arithmetic on integers — no Math.random, no clock.
 import { BIRTH_CENTRE, BIRTH_FRAME, DOT_Y, GROUND_Y, headAbove } from "/film/devices/world-seed.js";
 import { islandModel } from "/film/devices/island-model.js";
@@ -75,7 +64,7 @@ const SKY = [
 // The bloom: the island's own light, swelling out of it over the hold's last sixteen frames (since 128–144) —
 // its blocks flood with light from the middle and a glow gathers about its silhouette (island-view.js · setBloom): a
 // gradient of light about the blocks, never a grid of cubes and never a sheet laid over the frame. The wash
-// stops below the gate's white at the window's last frame (K6); the gate carries the peak.
+// stops below the gate's white at the window's last frame (stage5/K6); the gate carries the peak.
 const BLOOM = { from: 128, ramp: 16, to: 0.9 };
 
 // The wash over slot 16, from its first frame to the gate's: one share of the window gone by, eased in (`power`: slow
@@ -83,7 +72,7 @@ const BLOOM = { from: 128, ramp: 16, to: 0.9 };
 // to `end`); late, its blocks bleach to the gate's paper (`bleach`) while a halo lights about its outline and then
 // spreads (`halo`: from which share it spreads, how steeply, and its width beyond the outline, in the island's own
 // radii, as it lights and at the gate; it lights as it grows, full by a third of its spread) — a tail that thins into
-// the dark with no edge of its own, short of the frame's corners: the gate carries the peak (K6).
+// the dark with no edge of its own, short of the frame's corners: the gate carries the peak (stage5/K6).
 const HOLD = NODES.find((n) => n.id === "s16");
 const GATE = GATES.find((gate) => gate.kind === "white");
 const WASH = {
@@ -109,7 +98,7 @@ export const ISLAND_RETURN = RETURN.f0; // the mount's gate reads it (film/layer
 // seen in its colours through the climb and at the rest, and the light gathers from the rest to the gate — over the
 // frames the wash takes to reach the land's rim, so the two arrive together.
 const LIGHT = { from: 2004, over: 28 };
-// The survey (stage5/T12 trial): after slot 16 settles, a diagonal wave of 32-block macro-chunks crosses the
+// The survey: after slot 16 settles, a diagonal wave of 32-block macro-chunks crosses the
 // continent from north to south. It is light and seam only — the land never moves — so it cannot bring back the
 // birth's columns or holes; it ends before the wash takes the frame.
 const SCAN = { f0: 1960, f1: 2004, z0: 40, z1: -300 };
@@ -388,7 +377,7 @@ export function makeOneWorld(THREE) {
 
   // The continent under slot 15's line (place.js): the world, its light, its meshes and its view are seconds of
   // work, so they stand up on the first instant of their own and no earlier frame — no span start, no load —
-  // pays for them. From then on the continent is a pure function of the instant (K2, K8). The birth law is
+  // pays for them. From then on the continent is a pure function of the instant (stage0/K2, stage5/K8). The birth law is
   // CONTINENT_BIRTH's: the world grows out of the site in every direction, the front keyed to stay ahead of the
   // camera that flies it, one pace for the whole land and the generation grid's own lead and fade (stage5/C77).
   // The wash (stage5/A36) reaches it through the same values the island's takes, in and out — slot 16's swell and
@@ -551,7 +540,7 @@ export function makeOneWorld(THREE) {
     object,
     park,
     play,
-    // The continent's view reads the eye once its pose stands (as the probe's update does): the camera is
+    // The continent's view reads the eye once its pose stands: the camera is
     // world, `t` the instant's seconds — the water's waves and nothing else move on it.
     pass: (_renderer, camera) => {
       if (continentView) continentView.update(camera, lastSince / FILM.fps);

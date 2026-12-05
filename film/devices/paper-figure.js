@@ -1,21 +1,11 @@
-// Stage 5 · slot 12 · the beam-drawn plane figure. Clauses: stage5/A11 (Paper: flat ink on
-// `void` — the problem's own construction: two circles, the line of centres, the chords, the
-// two bisectors, the line AP, the altitudes; points A–P, one letter a point; the beam is the
-// pen, the ink is `wire`), stage5/A12 (no surface, solid or token but the line and the head;
-// the figure floats in the star field, the labels on the plane not the screen band), stage5/A13
-// (the verb: the beam draws line by line, the points land as the figure resolves, the hold
-// reads it, the figure enlarges and flies off up-left), stage5/A14 (ours stage the problem's
-// own marks, all inside A–P; the reference's circle-name labels and the E flare are not
-// carried over), stage5/A15 (the stance: a reader at a blackboard, frontal, one slow one-way
-// drift, no roll), stage5/A16 (the line is the beauty; the problem, the marks' names beyond
-// A–P and the verdict stay withheld).
+// Stage 5 · slot 12 · the beam-drawn plane figure. Clauses: stage5/A11–A16.
 //
 // The figure is IMO 2025 P2's construction, set on a vertical line of centres: Omega (centre
 // M, the smaller, lower) and Gamma (centre N, the larger, upper) meet at A and B; the line
 // MN meets Omega at C (bottom) and Gamma at D (top), with C, M, N, D in that order; P is the
 // circumcentre of ACD; line AP meets Omega again at E and Gamma again at F; H is the
 // orthocentre of PMN. Every point is where its construction puts it — the layout is solved,
-// not drawn by eye (stage5/design/space.md · Slot 12).
+// not drawn by eye.
 //
 // The figure is authored in the station's frame: x across the picture, y up it, z toward
 // the camera, the plane at z = 0; lengths are world units at the station's depth. `SCALE`
@@ -27,12 +17,6 @@
 // PMN, the altitudes that put H. Nothing is carried from the frame before: the draw range of
 // every stroke is a closed form of the absolute time `t`, and a seek draws the frame from its
 // time alone.
-//
-// The head glow here is the probe's own stand-in: the beam's real head waits for the mount.
-// What this module parks at point A is an ember dot with a soft glow, not the mounted beam.
-//
-// Stand-in: figure layout coordinates, beat anchors, star count and seed are stand-in numbers
-// owed to the mount batch, stage5/T11.
 import { PALETTE, rgba } from "/film/systems/tokens.js";
 import { FILM } from "/film/timing.js";
 
@@ -48,17 +32,17 @@ const C_START = 4.1697;
 const C_END = 4.8;
 
 // The solved layout's seat in the station frame: the point bbox lands centred at the origin,
-// at the width the Slot 12 band reads (space.md · Slot 12 · Extent).
+// at the width slot 12's band reads.
 const SCALE = 0.8;
 const LABEL = 0.26; // a letter's height in world units, after SCALE
 
-// The mount hands `play` the frames since the arrival pulse (systems/world.html ·
+// The mount hands `play` the frames since the arrival pulse (layers/world.html ·
 // changeAt); the device's own beat clock is seconds from the window's first frame.
 const ARRIVE_FRAMES = 16;
 
 // The solved construction, raw units: Omega r 2.0 at M, Gamma r 2.6 at N, MN 2.5.
 // A/B are the circles' intersections, C/D the line of centres' cuts, P/E/F/H the derived
-// points (space.md · Slot 12 · What stands). The numbers are the solver's, to three places.
+// points. The numbers are the solver's, to three places.
 const M = [0, 0];
 const N = [0, 2.5];
 const A = [-1.874, 0.698];
@@ -259,7 +243,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
   frame.position.set(ox, oy, 0);
 
   // Two weights of the one ink (`wire`): the problem's given lines read brighter than the
-  // construction that puts the derived points (stage5/A11: one ink, one face). The colour is
+  // construction that puts the derived points (stage5/A11). The colour is
   // per vertex and starts `wire`; the pen writes its heat into it as each stroke is drawn, so
   // the line cools behind the ember (stage5/C56).
   const given = new THREE.MeshBasicMaterial({
@@ -372,8 +356,8 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     stations.push({ letter, x, y, land, dot, label });
   }
 
-  // The head stand-in: an ember dot at point A with a soft glow. The mounted beam's
-  // head replaces this at the mount; the glow is not the film's device head.
+  // The pen's carrier: an ember dot at point A with a soft glow. Mounted, the film's own head
+  // rides this group's position; the dot itself shows only on the probe-style path.
   const head = new THREE.Group();
   const headDot = new THREE.Mesh(
     new THREE.CircleGeometry(0.08, 20),
@@ -478,11 +462,8 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     return ((x >>> 8) & 0xffffff) / 0xffffff;
   };
 
-  // The page's resonance (stage5/C58): once the last stroke closes the figure is quiet, then
-  // it rings — every vertex of every stroke takes the ember at once, two swells, and cools
-  // back to the page's own ink before the exit takes the page. Uniform on purpose: a wave
-  // travelling from A would read as another stroke being drawn, and the ring is the figure
-  // answering as one body.
+  // The page's resonance (stage5/C58): the ring is uniform on purpose — a wave travelling from
+  // A would read as another stroke being drawn, and the ring is the figure answering as one body.
   // Two swells, timed inside the hold: the last stroke closes at 3.16 and the exit takes the
   // page at 4.17, so the ring has to be cold before the page leaves or the cut carries a red
   // sheet. `RES_T` is the whole envelope — the first swell carries the flash, the second is
@@ -692,7 +673,7 @@ export function makePaperFigure(THREE, { width = 1080, height = 1920 } = {}) {
     park,
     play,
     sharp,
-    // The mount's own head takes this pen's point while the figure is drawn (C50).
+    // The mount's own head takes this pen's point while the figure is drawn (stage5/C50).
     pen: penAt,
     flat: true,
     soft: undefined,

@@ -309,7 +309,7 @@ export function islandModel({ seed = 1728, radius = 30 } = {}) {
   const woods = { oak: 0, birch: 0, spruce: 0, lone: 0 };
   for (const [x, z, h] of columns) {
     const b = biome(x, z);
-    const lone = b === "plains" && z > 0 && Math.abs(x) >= 9; // out on the south plain only; the north meadow is open // a lone oak out on the plain, never in the corridor
+    const lone = b === "plains" && z > 0 && Math.abs(x) >= 9; // out on the south plain only; the north meadow is open
     const spec = TREE[b === "plains" ? "oak" : b];
     const inFlight = x > FLIGHT.x0 && x < FLIGHT.x1 && z > FLIGHT.z0 && z < FLIGHT.z1;
     const byKnoll = Math.hypot(x - KNOLL.x, z - KNOLL.z) < 3.5;

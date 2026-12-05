@@ -1,10 +1,8 @@
-// Stage 5 · probe s15-continent · the world's one contract (v3, natural continent).
+// Stage 5 · probe s15-continent · the world's one contract.
 //
-// v2 failed the owner's read: terraces round a crater, a comb of columns under the rim, biomes as
-// speckle. v3 grows a natural continent — noise relief drained by rivers, a keel of rock under
-// the range, air beyond the rim — in the cut island's own art: the tiles, tree silhouettes, day
-// sky and linear light of `film/devices/island-view.js`, `island-model.js` and `one-world.js`.
-// Only where Minecraft itself has the block does the atlas gain one (andesite, tuff, cherry).
+// A natural continent: noise relief drained by rivers, a keel of rock under the range, air beyond
+// the rim — in the cut island's own art (island-view.js, island-model.js, one-world.js); only
+// where Minecraft itself has the block does the atlas gain one (andesite, tuff, cherry).
 //
 // There is no sea. Beyond the rim the world is air. Blocks stay 0.5 world units, so a larger
 // world is a larger radius in blocks, never a smaller block. `x5` (R = 150) proves the pipeline,
@@ -226,9 +224,8 @@ export const FOREST = {
   [BIOME.ROCK]: { p: 0, kinds: [1, 0, 0, 0] },
 };
 
-// The day sky of `one-world.js` at s15's f1762, the instant the island is whole: zenith, horizon,
-// and below the horizon. The air beyond the rim is this sky and nothing else: no haze ring, no
-// sea, no horizon line.
+// The day sky of `one-world.js` at s15's f1762: zenith, horizon, and below the horizon. The air
+// beyond the rim is this sky and nothing else: no haze ring, no sea, no horizon line.
 export const SKY = { top: "#5E8AC6", mid: "#84A6D0", bot: "#A6BEDC" };
 // The sun, in the world's frame (x east, y up, z south): in the east-south-east, high enough that a
 // hillside is lit on its west face too and only the range and the cliffs throw shadows.

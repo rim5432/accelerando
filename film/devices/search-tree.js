@@ -1,22 +1,15 @@
-// Stage 5 · slot 11 · the search tree. Clauses: stage5/A6 (`wire` links over `void`, one path
-// lit root to its end, the head at the path's front; the unlit branches are the candidates not
-// taken), stage5/A7 (the set floats: no surface, solid or world token, no plinth, floor or
-// shadow-catcher), stage5/A8 (the lit path is the beam's own line; the links carry no face),
-// stage5/A9 (the verb: the tree grows, the head rides the lit path's front, the lines collapse
-// into vertical streaks on the leave), stage5/A10 (the lit path is a spine, not a verdict).
+// Stage 5 · slot 11 · the search tree. Clauses: stage5/A6–A10.
 //
 // Seek purity: the layout — nodes, links, the chosen lit path — is baked once (search-tree-layout.js,
-// traced from the reference hold still and re-homed to the device's world units); every frame's
-// positions are a closed form of the absolute time `t`. Nothing is carried from the frame before,
-// and no clock or unseeded chance is read at play time. A seek draws the frame from its time alone.
+// traced from the reference hold still, re-homed to world units); every frame is a closed form of
+// the absolute time `t`, carrying nothing from the frame before and reading no clock or chance.
 //
 // Authored in the station frame (`systems/camera.js`): x across the picture, y up it, z toward
 // the camera; the root at the origin, the crown in +y.
 //
 // Drawing: links are ribbons with a world width; joints are round sprites in world size
 // (`sizeAttenuation` on), so a joint shrinks honestly when the camera pulls back. A joint lights
-// BEFORE its link draws to it — the tree is a constellation of star points that connect
-// themselves, not a stroke that sprouts dots behind it (the reference's entrance, 34.4–35.0 s).
+// BEFORE its link draws to it (the reference's entrance, 34.4–35.0 s).
 //
 // The head itself is not this module's: `film/systems/beam.js` draws it at `park`.
 import { PALETTE } from "/film/systems/tokens.js";
@@ -37,9 +30,7 @@ const GROW_LEN = 0.13; // s: a link draws from its parent to this joint
 const DOT_LEAD = 0; // s: the joint lights before its link starts to draw
 const DOT_FLASH = 0.24; // s: a new joint's flare decays to its resting light over this
 
-// Ribbon half-width and joint diameter, in world units at the station's depth. A hold at the
-// camera's 0.79 magnification puts ~143 px on a world unit, so a 0.006 u ribbon reads ~1.7 px
-// (the reference's 1 px line at 480), a 0.038 u joint ~5.4 px, the root star's glow ~44 px.
+// Ribbon half-width and joint diameter, in world units at the station's depth.
 const RIB_HALF = 0.018;
 const JOINT_WIRE = 0.125;
 const JOINT_LIT = 0.15;
@@ -183,7 +174,7 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
   const disc = spriteDisc(THREE);
   // The star rides the line's own tip: a joint is not lit ahead of the link that reaches it, so
   // the constellation has no drifting cloud of points — each link draws its bead outward from
-  // the parent, and the bead settles on the joint when the link lands (stage5 · s11).
+  // the parent, and the bead settles on the joint when the link lands.
   function makeTips(segs, tint, size, opacity = 1) {
     const geo = new THREE.BufferGeometry();
     const pos = new Float32Array(segs.length * 3);
@@ -248,10 +239,9 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
   object.add(ghostTips.points);
   object.add(litTips.points);
 
-  // The root star: a broad soft glow about the origin, lit as the entrance begins. A sprite, not
-  // a point, so its slow breath never hardens into a disc.
-  // The root star: a tight bead inside a broad bloom, the one point the constellation hangs from.
-  // Two sprites so the bead stays solid while the bloom breathes under it.
+  // The root star: a tight bead inside a broad bloom, lit as the entrance begins — the one point
+  // the constellation hangs from. Sprites, not points, so the bead stays solid while the bloom
+  // breathes under it and the breath never hardens into a disc.
   const rootGlows = [];
   if (THREE.Sprite && disc) {
     for (const [size, alpha] of [
@@ -292,10 +282,9 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
   }
 
   // ── The search ────────────────────────────────────────────────────────────────────────────
-  // A6's path is not "grow toward the head". The reference's cursor tries a branch off the first
-  // fork, stops at its joint and waits there, backs out to the fork, then walks the answer's spine
-  // and lights it behind itself (34.5–36.0 s: the white dot commits left, hangs, returns, climbs).
-  // The red head is the beam's; it sits above the tree through all of it.
+  // stage5/A6's path is not "grow toward the head". The reference's cursor tries a branch off the
+  // first fork, stops at its joint and waits there, backs out to the fork, then walks the answer's
+  // spine and lights it behind itself (34.5–36.0 s).
   const SEARCH = {
     start: 1.55, // s: the constellation is drawn and the card read; the cursor leaves the root
     tryEnd: 2.1, // s: it has committed to the wrong branch
@@ -825,8 +814,7 @@ export function makeSearchTree(THREE, { duration = DURATION } = {}) {
     pose(secs);
   }
 
-  // The lit path's current tip at time t: where the head stand-in parks through the growth and
-  // the hold. The real beam head waits for the mount.
+  // The lit path's current tip at time t.
   function frontAt(t, out3 = new THREE.Vector3()) {
     for (let k = litChain.length - 1; k >= 1; k--) {
       const child = nodes[litChain[k]];
