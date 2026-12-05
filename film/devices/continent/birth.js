@@ -13,7 +13,9 @@ import { makeNoise } from "./noise.js";
 
 export const BIRTH_SPAN = 256; // frames the birth byte spans
 
-// The front's frames at `d` blocks: smoothstep between the keys that bracket it, clamped to the ends.
+// The front's frames at `d` blocks: read straight between the keys that bracket it, clamped to the ends. The front
+// is keyed to the camera's own distance (place.js · BIRTH.front), so it has to run at the camera's speed; a smoothstep
+// between the keys would stop it dead at every key and the world would come up in pulses.
 function frontAt(front, d) {
   const last = front[front.length - 1];
   if (d <= front[0][0]) return front[0][1];
@@ -21,11 +23,7 @@ function frontAt(front, d) {
   for (let k = 0; k < front.length - 1; k++) {
     const [d0, f0] = front[k];
     const [d1, f1] = front[k + 1];
-    if (d <= d1) {
-      const t = (d - d0) / (d1 - d0);
-      const s = t * t * (3 - 2 * t);
-      return f0 + (f1 - f0) * s;
-    }
+    if (d <= d1) return f0 + ((f1 - f0) * (d - d0)) / (d1 - d0);
   }
   return last[1];
 }

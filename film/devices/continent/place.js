@@ -12,41 +12,47 @@ export const PLACE = {
 };
 
 // Frames after 1716, by a column's straight distance from the site: the world grows out of the island's far shore and
-// the front runs ahead of the camera that flies it. The site itself stands in the void — the nearest land column is
-// 75 blocks from it — so the table opens at the shore, and it opens late: the shore is born at f1756, the first
-// frame the camera has the coast in view, and its wire stands from f1738. The keys hold the front 85–108 blocks
-// ahead of the camera's own distance along the axis (the probe's `line15.mjs front`) — close enough that the
-// blueprint's band is 60–70 px tall at the flight's height — and the far rim (603 blocks out) is reached at f1912,
-// so slot 16's top-down rest stands over a whole world. `radial` turns the law from the old plane front to this
-// distance; `rise`/`lift` are one pace for the whole land (no far rule), and `grid` is the blueprint's lead and the
-// wire's fade after the fill.
+// the front runs at the camera's nose. The site itself stands in the void — the nearest land column is 75 blocks from
+// it — so the table opens at the shore, and it opens late: the shore is born at f1746, so its wire stands from f1728,
+// slot 15's first frame, and never in slot 14's shot. While the camera crosses the pixel island the front creeps out
+// at 0.9 blocks a frame; from the moment the camera leaves it (f1794) the front runs 60 blocks ahead of the camera's
+// own distance along the axis (the probe's `line15.mjs front`, read through work/rebuild-15-21/front_keys.py) — the
+// old law held it 85–108 blocks out and left the camera over finished land; 36 blocks put the camera inside the
+// blueprint and the frame went white. The far rim (640 blocks) is reached at f1912, so slot 16's top-down rest
+// stands over a whole world. `radial` turns the law from the old plane front to this distance. `rise`/`lift` are one
+// pace for the whole land (no far rule), and they are short — 10 frames, 8 blocks — because a front at the nose only
+// reads if the ground is up before the camera is over it: the old 28/16 stacked in the distance and forced the front
+// out. `grid` is the blueprint's lead and the wire's fade after the fill.
 export const BIRTH = {
   first: 1716,
   radial: true,
   axis: [-0.2056, -0.9786],
   front: [
-    [75, 40],
-    [95, 48],
-    [115, 56],
-    [135, 64],
-    [155, 72],
-    [180, 80],
-    [215, 88],
-    [265, 100],
-    [320, 112],
-    [375, 124],
-    [425, 136],
-    [470, 148],
-    [510, 160],
-    [550, 172],
-    [590, 180],
-    [640, 188],
+    [75.0, 30],
+    [82.2, 38],
+    [89.4, 46],
+    [96.6, 54],
+    [103.8, 62],
+    [111.0, 70],
+    [136.6, 78],
+    [169.4, 86],
+    [205.9, 94],
+    [243.9, 102],
+    [281.8, 110],
+    [319.8, 118],
+    [356.5, 126],
+    [390.2, 134],
+    [422.1, 142],
+    [450.0, 150],
+    [473.4, 158],
+    [492.8, 166],
+    [640.0, 196],
   ],
   jitter: 4,
   checker: 3,
   seed: 1728,
-  rise: 28,
-  lift: 16,
+  rise: 10,
+  lift: 8,
   far: [1e6, 0, 0, 1e6, 0],
-  grid: { lead: 18, fade: 8 },
+  grid: { lead: 12, fade: 8 },
 };

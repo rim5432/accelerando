@@ -52,9 +52,10 @@ const toFlat = (a) =>
     .add(park.clone().negate().divideScalar(PIXEL));
 
 // the pixel island's blocks in this frame, by the mount's own chain (one-world.js)
-const model = islandModel();
-const BLOCK = 15 / model.radius;
+const { keyAboutY } = await import(`${root}/film/systems/lit.js`);
 const TURN = (-20 * Math.PI) / 180;
+const model = islandModel({ sun: keyAboutY(TURN) });
+const BLOCK = 15 / model.radius;
 const R = flat.basis.clone().transpose().multiply(dock.basis);
 const BIRTH = (() => {
   const q = dock.origin

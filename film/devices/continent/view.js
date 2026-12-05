@@ -170,8 +170,10 @@ const BLOCK = /* glsl */ `
     // blueprint, the wire alone over the void — and for uGridFade frames after the fill, thinning as the world settles.
     float grid = (1.0 - smoothstep(0.015, 0.085, e)) * hold;
     if (vAge < 0.0) {
-      if (grid < 0.5) discard;
-      gl_FragColor = vec4(uWire, 1.0);
+      // the blueprint: the land's own shape as a ghost of the sky, its top faces wearing the wire. The walls stand
+      // as plain ghost — a see-through blueprint piles the grid of everything behind it into a white haze
+      // (stage5/T14.2), and the reference's blueprint is a pale surface with a grid on it, not a cage.
+      gl_FragColor = vec4(n.y > 0.5 && grid >= 0.5 ? uWire : mix(uSky, uWire, 0.22), 1.0);
       #include <colorspace_fragment>
       return;
     }
@@ -474,7 +476,7 @@ export function makeWorldView(THREE, world, shade, options = {}) {
     uBirthRise: { value: new THREE.Vector4(law?.rise ?? 40, far[1], far[3], far[0]) },
     uBirthLift: { value: new THREE.Vector4(law?.lift ?? 10, far[2], far[4], 0) },
     // the generation grid (stage5/C77): the block's own wire, from the blueprint before the fill to its fade after
-    uWire: { value: new THREE.Color("#C9CDD4") }, // every drawn line that is not the beam
+    uWire: { value: new THREE.Color("#FFFFFF") }, // every drawn line that is not the beam: the reference's blueprint is white, not grey
     uGridLead: { value: law?.grid?.lead ?? 10 },
     uGridFade: { value: law?.grid?.fade ?? 40 },
     // the survey: macro-chunks lit as a wave, no geometry moved

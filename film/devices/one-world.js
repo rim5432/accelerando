@@ -50,8 +50,10 @@ const SUN = {
 
 // The sky's stages, film frames — decoder samples: a dark brown dawn as the island is born (the original
 // f1687–1696), a dusk held through the paving so the generation's light reads against it, day breaking under the
-// descent, a clear blue through the glide, pale as the sun crosses, dark slate as the island recedes, black space
-// round the held island. Before f1686 the quad draws nothing and the void's stars stand behind the birth.
+// descent, a clear blue through the glide, pale as the sun crosses, the flight's blue again while the gorge is still
+// flown, dark slate as the craft lifts off the col, black space round the held world. Before f1686 the quad draws
+// nothing and the void's stars stand behind the birth. The keys are the film's own clock (stage5/T14.1): the col
+// is f1888 and the rest f1936, so the dark belongs to the lift-off and not to the gorge.
 const SKY = [
   { f: 1690, top: "#150D0B", mid: "#2A1A14", bot: "#4A2E22" },
   { f: 1722, top: "#221A1B", mid: "#3E2E29", bot: "#62483B" },
@@ -59,9 +61,10 @@ const SKY = [
   { f: 1800, top: "#6A94C4", mid: "#8FAFCE", bot: "#A2BCD4" },
   { f: 1830, top: "#BDC1D3", mid: "#CBCEd9", bot: "#A3AEC6" },
   { f: 1842, top: "#979EBB", mid: "#C3C6D1", bot: "#AEB2C8" },
-  { f: 1852, top: "#6C7C8E", mid: "#6C7C8E", bot: "#6C7C8E" },
-  { f: 1862, top: "#1C2836", mid: "#1C2836", bot: "#1C2836" },
-  { f: 1876, top: "#040609", mid: "#040609", bot: "#040609" },
+  { f: 1852, top: "#6A94C4", mid: "#8FAFCE", bot: "#A2BCD4" },
+  { f: 1888, top: "#6C7C8E", mid: "#6C7C8E", bot: "#6C7C8E" },
+  { f: 1908, top: "#1C2836", mid: "#1C2836", bot: "#1C2836" },
+  { f: 1936, top: "#040609", mid: "#040609", bot: "#040609" },
 ];
 
 // The bloom: the island's own light, swelling out of it over the hold's last sixteen frames (since 128–144) —
