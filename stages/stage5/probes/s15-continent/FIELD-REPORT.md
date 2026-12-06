@@ -1,13 +1,15 @@
-# s15-continent · field 模块返工交付报告
+# s15-continent · field module rework delivery report
+
+> Translated from the Chinese original on 2026-12-07; measurements, paths and commands are unchanged.
 
 > **Historical record.** This report covers an earlier field-rework round; the field-check and
 > preview-map scripts, `decor.js` and `macro.html`, are no longer in the probe. The current
 > state and commands are in [`README.md`](README.md).
 
-范围：只改了 `modules/field.js` 与两个已经退场的检查脚本。
-`config.js / mesh.js / atlas.js / view.js / index.html / path.js / decor.js / macro.html / tools/macro*` 未触碰；未跑 GPU 快照。第二轮只动形态（轮廓/半岛/走廊安全），群系、材质、树逻辑未返工。
+Scope: only `modules/field.js` and two already-retired check scripts changed.
+`config.js / mesh.js / atlas.js / view.js / index.html / path.js / decor.js / macro.html / tools/macro*` untouched; no GPU snapshot taken. The second round touched form only (outline / peninsula / corridor safety); biomes, materials and tree logic were not reworked.
 
-## 1. 实测原文 `node tools/field-check.mjs 150`
+## 1. Measured output `node tools/field-check.mjs 150`
 
 ```
 == R=150 (x5) · grid 301² · k=1.00
@@ -128,67 +130,67 @@
    (129, -69) axis=-0.88,0.47 depth=10
 ```
 
-x3 烟测 `node tools/field-check.mjs 90`：205 ms，trees 1285，peak 46，inside 12660/32761 = 38.6%，走廊 13/13，轮廓 0.98/0.55/0.43R，同图 0.6 倍缩放，可跑。
+x3 smoke test `node tools/field-check.mjs 90`: 205 ms, trees 1285, peak 46, inside 12660/32761 = 38.6%, corridor 13/13, outline 0.98/0.55/0.43R, the same map at 0.6× scale; runs.
 
-## 2. 预览图（top-down 布局色图，含 0.6R / 0.8R / 1.0R 参考圆）
+## 2. Preview image (top-down layout colour map, with 0.6R / 0.8R / 1.0R reference circles)
 
-绝对路径：
+Absolute path:
 
 ```
 D:\myhyperframes\accelerando\stages\stage5\films\wt1\stages\stage5\probes\s15-continent\stills\map-v2.png
 ```
 
-PPM 留档：`stills\map-v2.ppm`。参考圆仅用于核对"不圆"，不属于世界。
+PPM archive: `stills\map-v2.ppm`. The reference circles only check "not round"; they are not part of the world.
 
-## 3. `buildWorld` API 与 SPEC-v2 §5 逐字段对照
+## 3. `buildWorld` API against SPEC-v2 §5, field by field
 
-| §5 契约字段 | 实现字段 | 类型 / 取值 | 调整说明 |
+| §5 contract field | Implemented field | Type / values | Note |
 | --- | --- | --- | --- |
-| `scale: { R, N, BLOCK, ... }` | `scale` | 透传 `scaleOf(R)`：`preset, R, k, N, BLOCK, RIM_MIN, RIM_MAX, RIM_R, THICK, SKIRT_LOW, CORRIDOR_CLEAR, TREE_SCALE, isthmus` | 无改名；`k = R/150`，x3/x5/x6 同图缩放。 |
-| `heights: Int16Array(N*N)` | `heights` | `Int16Array` | 一致。顶面高度 blocks。 |
-| `mats: Uint8Array(N*N)` | `mats` | `Uint8Array` | 一致。只填地表 id。 |
-| `biomes: Uint8Array(N*N)` | `biomes` | `Uint8Array` 0..7 | 一致。 |
-| `inside: Uint8Array(N*N)` | `inside` | `Uint8Array` 1=大陆 / 0=void | 一致。 |
-| `depth: Int16Array(N*N)` | `depth` | `Int16Array` 2..64 | 一致。按到最近边缘距离给薄檐→内部加深，带 `22*noise` 起伏。 |
-| `rimAt(deg) => number` | `rimAt` | 函数，返回 blocks | 一致。3 岬尖峰 + 4 湾（含 1 指状窄湾）+ 三倍频 bearing warp（0.13 rad）。 |
-| `at(x,z)` | `at` | 函数 → 平坦下标 | 一致。 |
-| `heightAt(x,z)` | `heightAt` | 函数 | 一致，越界 clamp 到边缘列。 |
-| `matAt(x,z)` | `matAt` | 函数 | 一致。 |
-| `biomeAt(x,z)` | `biomeAt` | 函数 | 一致。 |
-| `trees: Float64Array`，每组 5 `[x,z,顶面h,kind,height]` | `trees` | `Float64Array`，每条 5 元 | 一致。kind 0 oak / 1 birch / 2 spruce；总高 8–11。 |
-| `ponds: [{cx,cz,r,level}]` ≤3，r 5–9，全内陆 | `ponds` | 普通对象小数组，3 个 | 一致。r 7/6/8，无海。 |
-| `landmarks: [{name,x,z,kind}]` | `landmarks` | 普通对象小数组，5 个 | 一致。三峰 + 半岛峰 + 东岬。 |
-| `caveSites: [{x,z,axis,depth}]` 2–3 | `caveSites` | 普通对象小数组，3 个 | 一致。供 decor 挖。 |
-| —（本轮新增诊断） | `ridges` | 普通对象小数组，2 个 | 两座高雪峰脊线：`{cx,cz,dx,dz,halfLen,h,subs:[{off,h}]}`，供审计量脊顶窄台与次峰高度，不参与消费方渲染。 |
-| `stats: {columns, inside, surfaceBlocks, trees, peak, byBiome}` | `stats` | 对象 | 一致。`byBiome` 为各群系列数数组。 |
+| `scale: { R, N, BLOCK, ... }` | `scale` | passes through `scaleOf(R)`: `preset, R, k, N, BLOCK, RIM_MIN, RIM_MAX, RIM_R, THICK, SKIRT_LOW, CORRIDOR_CLEAR, TREE_SCALE, isthmus` | No rename; `k = R/150`, x3/x5/x6 same-map scaling. |
+| `heights: Int16Array(N*N)` | `heights` | `Int16Array` | Consistent. Top-face height in blocks. |
+| `mats: Uint8Array(N*N)` | `mats` | `Uint8Array` | Consistent. Surface id only. |
+| `biomes: Uint8Array(N*N)` | `biomes` | `Uint8Array` 0..7 | Consistent. |
+| `inside: Uint8Array(N*N)` | `inside` | `Uint8Array` 1=continent / 0=void | Consistent. |
+| `depth: Int16Array(N*N)` | `depth` | `Int16Array` 2..64 | Consistent. From distance to the nearest edge, thin eave → deeper inland, with `22*noise` undulation. |
+| `rimAt(deg) => number` | `rimAt` | function, returns blocks | Consistent. 3 headland spikes + 4 bays (one finger-narrow) + triple-frequency bearing warp (0.13 rad). |
+| `at(x,z)` | `at` | function → flat index | Consistent. |
+| `heightAt(x,z)` | `heightAt` | function | Consistent; out-of-bounds clamped to the edge column. |
+| `matAt(x,z)` | `matAt` | function | Consistent. |
+| `biomeAt(x,z)` | `biomeAt` | function | Consistent. |
+| `trees: Float64Array`, five per tree `[x,z,top-face h,kind,height]` | `trees` | `Float64Array`, 5 values each | Consistent. kind 0 oak / 1 birch / 2 spruce; total height 8–11. |
+| `ponds: [{cx,cz,r,level}]` ≤3, r 5–9, all inland | `ponds` | plain-object array, 3 | Consistent. r 7/6/8, no sea. |
+| `landmarks: [{name,x,z,kind}]` | `landmarks` | plain-object array, 5 | Consistent. Three peaks + peninsula peak + east cape. |
+| `caveSites: [{x,z,axis,depth}]` 2–3 | `caveSites` | plain-object array, 3 | Consistent. For decor to dig. |
+| — (new diagnostics this round) | `ridges` | plain-object array, 2 | Two high snow-peak ridgelines: `{cx,cz,dx,dz,halfLen,h,subs:[{off,h}]}`, for auditing the ridge-top narrow terrace and sub-peak heights; not consumed by renderers. |
+| `stats: {columns, inside, surfaceBlocks, trees, peak, byBiome}` | `stats` | object | Consistent. `byBiome` is the per-biome column count array. |
 
-### 额外保留的兼容别名（不在 §5 内，指向同一批数组，不建第二张对象图）
+### Compatibility aliases kept (outside §5, pointing at the same arrays; no second object graph)
 
-- `land`：即 `inside` 掩膜，给尚未返工的 shade/mesh/view/decor/path 旧引用过渡。
-- `caves`：即 `caveSites`。
-- `route`：沿 `CORRIDOR` 控制点的地面高度剖面 `{x,z,h}` 数组。
-- `corridor`：缩放后的走廊折线坐标数组。
-- `seed`：本次构建种子。
+- `land`: the `inside` mask, for old references in shade/mesh/view/decor/path not yet reworked.
+- `caves`: `caveSites`.
+- `route`: the ground-height profile `{x,z,h}` along the `CORRIDOR` control points.
+- `corridor`: the scaled corridor polyline coordinates.
+- `seed`: this build's seed.
 
-> 字段名调整结论：**§5 列出的字段全部保留原名，没有重命名**；新增仅为顶层 `seed`、上述过渡别名，以及本轮诊断用的 `ridges`。旧 v1 字段（`SEA_Y / grass_dark / flower_* / LAYOUT` 等）在 v2 config 已不存在，未复活。
+> Field-name conclusion: **every field §5 lists keeps its name; none renamed**; the additions are only the top-level `seed`, the transition aliases above, and this round's diagnostic `ridges`. Old v1 fields (`SEA_Y / grass_dark / flower_* / LAYOUT` etc.) no longer exist in the v2 config and were not revived.
 
-## 4. 形态自证
+## 4. Form self-check
 
-1. **不圆 / 深湾**：4 个海湾（62° pull 0.55、168° 0.58、275° 宽 14 指状 0.60、320° 0.57），最深湾 0.55R（≤0.60R）；岸线内侧 8–14 blocks 做 ±2 blocks 的域抖动 + 零星深咬。
-2. **磨尖岬角**：3 个岬角为 ±10° 窄尖峰，最长岬 0.98R；细网格极值 0.98R @119.5°、0.55R @62.5°，**spread 0.43R（≥0.40R）**。
-3. **走廊安全**：13 个控制点全部 `inside=1`，最近边缘 14 blocks（≥4），无 void、无贴边；`rimAt` 在每个控制点方位 ±10° 内做局部抬升。
-4. **半岛**：陆桥 74 blocks 长，最窄 12 blocks，末端孤峰 31 blocks，两翼落到 void，未随本次改动变化。
-5. **高海拔棱线（第三轮）**：仅在 `h > 44 blocks` 段叠加高一档、沿脊走向拉长的 ridged 起伏（主峰 3–9 blocks、二峰弱一档 2–5）+ 主脊沟；44 以下高度不动。整座锥封顶，主峰 76、二峰 62（±1），实测邻域最大值 76 / 62。
-6. **地形/裙摆/树**：三峰 76/62/40；最长断崖 54 blocks；depth 2–64；树 3464 棵（oak 1218 / birch 955 / spruce 1291）、高 8–11；x5 构建 364 ms。
-7. **台阶粗化（第四/五轮，只动高度场）**：`h ≥ 40` 按粗网格噪声取 3–4-block 档；`h < 40` 固定 2-block 档（半岛陆桥豁免，保留作者轮廓）；台地外缘按位置哈希做 ±1 block 打毛，台地内部（≥2 同档邻列）不抖，会新造 1 阶差的抖动回落为 0。群系仍按原始高度分类，阈值/`inside`/轮廓/洞口未动。1-block riser 占比 **0.7%**（高坡 ≥40 0.4%，低坡 0.7%）。
-   - 口径说明：为守住 ≤1% riser 硬门槛，低坡未采用 2/3 变档（混合档距会在补丁边界印 1 阶接缝），高坡变档收在 3–4；逐列变档已改为 16-block 粗网格整区同档，避免相位错位。
-8. **脊线重构（第六轮，只动两座高雪峰构造）**：主峰、二峰从单点高斯锥改为**到脊线段最短距离**的高斯脊。主脊中心 `(-26,-74)`、沿 massif→二峰方向（u≈(0.939,0.344)）长 44 blocks，脊身段 58 blocks；次峰 68@−14、76@0、72@+14（间距 14 blocks，短高斯叠加），脊顶窄台 19 × 7 blocks 齐平 76。二脊中心 `(34,-52)`、反向长 28 blocks，脊身段 48 blocks；次峰 62@0、58@−10，窄台 13 × 5 blocks 齐平 62。第三座 40-block 低峰保留单点高斯。邻域实测最大值 76 / 62，未越顶；台面外沿用既有哈希打毛。`inside` 35187、rim 0.98/0.55/0.43、走廊 13/13、洞口/陆桥豁免均未动。
-9. **雪线硬覆盖与高坡细台阶（第七轮，只动群系判定 + 高坡量化）**：`h ≥ 44 blocks` 一律判 `snow`，表决段不再把高坡列翻成 bog/ice/wood/taiga；蓝冰只留在 40–43 低肩/洼地（实测 ice 高度区间 40–43，≥44 无 ice/bog/wood/taiga 残留）。`h ≥ 44` 量化从 3–4 档改为固定 2-block 细档，横带更薄、层数更多；40–43 肩带保留 3–4 档，`h < 40` 的 2 档不动。树数按真实分布报 3464，未为凑基线回调密度系数。
-10. **高坡材质锁（第八轮，只动 `mats` 写入）**：群系覆盖上一轮只改了 `biomes` 表，`mats` 表仍被岩壁 stone、雪脊石肋与邻列过渡带写成 podzol/stone。材质循环末尾加锁：`h ≥ 44` 的列 `mats = snow`；`40 ≤ h < 44` 只允许 `ice`（冰群系）或 `snow`，禁止 podzol/mud/grass/dirt/stone；`h < 40` 保持原群系材质。探针实测：① `h≥44` mats 仅 `snow 1118`；② `40–43` mats 仅 `snow 483 / ice 175`；③ 主脊采样区 x[-50,-2]、z[-90,-50]、h≥46、步长 2，`snow 188`，**stone 0 · podzol 0**。群系表/形状/脊线/窄台/riser/走廊/inside/洞口未动。
+1. **Not round / deep bays**: four bays (62° pull 0.55, 168° 0.58, 275° 14-wide finger 0.60, 320° 0.57), deepest 0.55R (≤0.60R); within 8–14 blocks inside the shoreline, ±2-block domain jitter plus occasional deep bites.
+2. **Sharpened headlands**: three headlands as ±10° narrow spikes, longest 0.98R; fine-grid extrema 0.98R @119.5°, 0.55R @62.5°, **spread 0.43R (≥0.40R)**.
+3. **Corridor safety**: all 13 control points `inside=1`, nearest edge 14 blocks (≥4), no void, none on the rim; `rimAt` lifts locally within ±10° of each control point's bearing.
+4. **Peninsula**: 74-block land bridge, 12 at its narrowest, a 31-block isolated peak at the tip, both flanks falling to void; unchanged by this round.
+5. **High-altitude ridgelines (third round)**: only on `h > 44 blocks`, a one-step-higher ridged relief elongated along the ridge (main peak 3–9 blocks, second peak one step weaker 2–5) plus main-ridge grooves; nothing changes below 44. The cone is capped: main peak 76, second 62 (±1), measured neighbourhood maxima 76 / 62.
+6. **Terrain/skirt/trees**: three peaks 76/62/40; longest cliff 54 blocks; depth 2–64; 3464 trees (oak 1218 / birch 955 / spruce 1291), height 8–11; x5 build 364 ms.
+7. **Terrace coarsening (fourth/fifth rounds, height field only)**: `h ≥ 40` takes a 3–4-block step from coarse-grid noise; `h < 40` a fixed 2-block step (the peninsula's land bridge exempt, keeping the author's outline); terrace edges get ±1-block hash roughening, terrace interiors (≥2 same-step neighbours) do not, and jitter that would create a new 1-step difference falls back to 0. Biomes still classify by the original height; thresholds/`inside`/outline/cave mouths unchanged. 1-block risers: **0.7%** (high slope ≥40: 0.4%, low slope 0.7%).
+   - Definition note: to hold the ≤1% riser hard gate, the low slope does not use a 2/3 step (mixed step distances would print a 1-step seam at patch borders), and the high slope's step is kept at 3–4; per-column stepping became whole-region stepping on a 16-block coarse grid, avoiding phase misalignment.
+8. **Ridge reconstruction (sixth round, two high snow peaks only)**: the main and second peaks move from single-point Gaussian cones to Gaussians by **shortest distance to a ridge segment**. Main ridge centre `(-26,-74)`, 44 blocks long along massif→second-peak (u≈(0.939,0.344)), body segment 58 blocks; sub-peaks 68@−14, 76@0, 72@+14 (14 blocks apart, short Gaussian superposition), ridge-top narrow terrace 19 × 7 blocks flush at 76. Second ridge centre `(34,-52)`, 28 blocks the other way, body segment 48 blocks; sub-peaks 62@0, 58@−10, narrow terrace 13 × 5 blocks flush at 62. The third 40-block low peak stays a single-point Gaussian. Measured neighbourhood maxima 76 / 62, no overshoot; terrace edges keep the existing hash roughening. `inside` 35187, rim 0.98/0.55/0.43, corridor 13/13, cave mouths/land-bridge exemption all unchanged.
+9. **Hard snow line and fine high-slope steps (seventh round, biome test + high-slope quantisation only)**: `h ≥ 44 blocks` is always `snow`; the vote stage no longer flips high columns to bog/ice/wood/taiga; blue ice stays only on the 40–43 low shoulders/hollows (measured ice range 40–43, none at ≥44 with ice/bog/wood/taiga remaining). `h ≥ 44` quantisation goes from 3–4 steps to a fixed 2-block fine step, thinner bands, more layers; the 40–43 shoulder keeps 3–4 steps, `h < 40`'s 2-step unchanged. Tree count reported from the real distribution at 3464; the density coefficient was not dialled back to hit a baseline.
+10. **High-slope material lock (eighth round, `mats` writes only)**: the previous round's biome override changed only the `biomes` table; `mats` was still written as podzol/stone by cliff stone, snow-ridge stone ribs and neighbour transition bands. A lock at the end of the material loop: columns with `h ≥ 44` get `mats = snow`; `40 ≤ h < 44` allows only `ice` (ice biome) or `snow`, forbidding podzol/mud/grass/dirt/stone; `h < 40` keeps its biome material. Measured: ① `h≥44` mats only `snow 1118`; ② `40–43` mats only `snow 483 / ice 175`; ③ main-ridge sample x[-50,-2], z[-90,-50], h≥46, step 2, `snow 188`, **stone 0 · podzol 0**. Biome table/form/ridgelines/narrow terraces/risers/corridor/inside/cave mouths unchanged.
 
-## 5. 残留与已知边界
+## 5. Residue and known bounds
 
-- **沙丘连通**：东南干区湿度经度轴已放宽（暖度加权的东向干化 + 角部干推），dune 最大连通块 **61 blocks（≥60 门槛）**；dune/恶地共用湿度分界从 0.35 放宽到 0.38（仅 dune 判定行，其余群系阈值未动）。
-- **飞地口径**：2–3 列斑点飞地已压到 ≤3 cols；剩余大 detached 块是同群系地理重复区（bog 763、snow 310、ice 19 等），若按"≤3 个且 ≤14 blocks"字面上限严格执行仍超标。
-- 消费方 `mesh/view/decor/path/shade` 仍在读 v1 字段，本 probe 未返工；field 侧只挂兼容别名保证不崩。
-- ESLint：仅对本次三个文件 `npx eslint` 0 error；旧消费方 `decor.js / view.js / tools/macro-cam.js` 自带未用变量报错，属禁改范围、不在本次处理。Prettier：三个文件 `--check` 通过。
+- **Dune connectivity**: the south-east dry zone's humidity longitude axis was widened (warmth-weighted eastward drying + corner dry push), the largest dune component **61 blocks (≥60 gate)**; the dune/badlands shared humidity boundary widened from 0.35 to 0.38 (the dune test row only; other biome thresholds unchanged).
+- **Enclave definition**: 2–3-column speck enclaves are down to ≤3 cols; the remaining large detached blocks are same-biome geographic repeats (bog 763, snow 310, ice 19 etc.), still over the literal "≤3 and ≤14 blocks" cap if enforced strictly.
+- Consumers `mesh/view/decor/path/shade` still read v1 fields; this probe did not rework them; the field side only mounts compatibility aliases so nothing breaks.
+- ESLint: `npx eslint` on this round's three files, 0 errors; old consumers `decor.js / view.js / tools/macro-cam.js` carry their own unused-variable errors, outside the no-touch scope and not handled here. Prettier: `--check` passes on the three files.

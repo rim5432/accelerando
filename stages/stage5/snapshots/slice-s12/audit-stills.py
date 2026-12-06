@@ -1,5 +1,5 @@
 # One-off still audit for slice-s12. Reads stills/layers/*.png, prints JSON metrics.
-# Metrics follow the brief's proxy口径: green = G>R+12 and G>B+12 and G>40;
+# Metrics follow the brief's proxy definition: green = G>R+12 and G>B+12 and G>40;
 # white = all channels >200; black = luma <40; lit = luma >96; luma = RGB mean.
 import numpy as np
 from PIL import Image

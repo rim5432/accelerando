@@ -292,7 +292,7 @@ opened, so it is the number in the copy. The page carries no date; the HUD claim
 - verb: build
 - camera: arrive f1408–1424, eased in and out; the head is away: leave f1408–1420 head x 190 px, head 1500 px, a dart out the top edge while the crossing runs, and it stays out through the window; the frame itself holds still after the crossing — the scene's motion is the world's own, the device's two sink pulses, not the camera's
 - joins: arrives out of Frame 12's fling, leaves with the exit sphere and its core standing for Frame 14's smash
-- source: reference\00_source\original.mp4 · 48.0–51.4s 卡片原文
+- source: reference\00_source\original.mp4 · 48.0–51.4s, the card's original copy
 
 The reference's claim was models building models: wireframe solids, bowls, rival model labels, a
 guide stroke with the head riding it. The person's correction of 2026-11-30 governs what ours

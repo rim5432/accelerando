@@ -1,29 +1,31 @@
-# 大陆返工契约（v2）— 同一个岛长大 5 倍
+# The continent rework contract (v2) — the same island, grown five times
 
-用户否掉 v1 的五条：**风格丢了、把外面读成海、轮廓是圆盘、板块像拼图、不是 MC 经典也不是原岛**。
-本契约是返工的唯一口径。**素材与色系一律来自原岛，不许新造。**
+> Translated from the Chinese original on 2026-12-07; measurements, paths and commands are unchanged.
 
-## 0 禁则
-- 边缘之外是 **void / 空气**。禁止海环、海岸水面、海天 haze、"蓝水"底、任何"这个大陆泡在海里"的读法。
-- 禁止圆盘轮廓。禁止 10 个等分软盘拼图。禁止 flat color 顶面。
-- 不许改 s15 正片时钟（43.733s / 160f）。
+The owner rejected v1 on five counts: **the style was lost, the outside read as sea, the outline was a disc, the plates looked like a jigsaw, and it was neither MC-classic nor the original island.**
+This contract is the single definition for the rework. **Materials and palette come from the original island only; nothing new is invented.**
 
-## 1 原岛素材（只读参考，不许改）
-| 来源 | 取什么 |
+## 0 Prohibitions
+- Beyond the edge is **void / air**. No sea ring, no coastal water surface, no sea-sky haze, no "blue water" bed, no reading of "this continent floats in the sea".
+- No disc outline. No ten equal soft-disc plates. No flat-colour top faces.
+- Do not change s15's film clock (43.733 s / 160 f).
+
+## 1 The original island's material (read-only reference, do not modify)
+| Source | What to take |
 |---|---|
-| `film/devices/island-view.js` L19-72 | `S=16` tile 像素、`CELL=32`、`TILES` 15 项、`FACE_TILES`（材料→[top,side,bottom]）、`BASE` 15 个基色 |
-| `film/devices/island-view.js` L73-160 | `rnd/clump/tilePixels/paintAtlas` 的涂法：`c4/c8` 双层 clump、`fine` 细噪、`speck` 斑点、grass_side 的草檐、stone 的 4px 短划、banded rock 的横纹 |
-| `film/devices/island-model.js` L251-307 | `trunk()`（树干 1 列）、`crown()`（按层半径铺、角必剔、`r===1` 全留、否则 `hash<0.5` 剔）、`TREE` 三种轮廓与 `density/limit` |
-| `film/devices/one-world.js` L67-76 | s15 的 `SKY` 三段：day 停 `#5E8AC6 / #84A6D0 / #A6BEDC`（f1762），末尾 slate/near-black 用于 s18 之后，本节不用 |
+| `film/devices/island-view.js` L19-72 | `S=16` tile pixels, `CELL=32`, the 15 `TILES`, `FACE_TILES` (material → [top, side, bottom]), the 15 `BASE` colours |
+| `film/devices/island-view.js` L73-160 | how `rnd/clump/tilePixels/paintAtlas` paint: `c4/c8` two-layer clump, `fine` grain, `speck` flecks, grass_side's grass fringe, stone's 4-px dashes, banded rock's horizontal bands |
+| `film/devices/island-model.js` L251-307 | `trunk()` (a one-column trunk), `crown()` (laid out by layer radius, corners always cut, `r===1` kept whole, otherwise cut when `hash<0.5`), `TREE`'s three outlines and `density/limit` |
+| `film/devices/one-world.js` L67-76 | s15's three-stop `SKY`: day stops at `#5E8AC6 / #84A6D0 / #A6BEDC` (f1762); the slate/near-black at the end belongs after s18 and is not used here |
 
-原岛 `MATERIALS` 顺序（id 必须接着它往后排）：grass, dirt, stone, sand, water, oak_log, oak_leaves, birch_log, birch_leaves, spruce_log, spruce_leaves, snow, chalk, shale。
+The original island's `MATERIALS` order (new ids must continue after it): grass, dirt, stone, sand, water, oak_log, oak_leaves, birch_log, birch_leaves, spruce_log, spruce_leaves, snow, chalk, shale.
 
-## 2 尺度（不动）
-`R=150 blocks = 75u`，`BLOCK=0.5`，`N=301`。表面方块目标 9–11 万，树 3.0–3.6k，FPV 9.0s / 460–490 blocks / 均速 20–28 u/s。
-陆地厚度（顶面到裙摆底）：**32–64 blocks**，碎块再往下到 -85。
+## 2 Scale (unchanged)
+`R=150 blocks = 75u`, `BLOCK=0.5`, `N=301`. Target 90–110k surface blocks, 3.0–3.6k trees, FPV 9.0 s / 460–490 blocks / average 20–28 u/s.
+Land thickness (top face to skirt bottom): **32–64 blocks**; debris continues down to −85.
 
-## 3 材质表（id 冻结，A/B 两侧必须一致）
-| id | 名称 | top | side | bottom | 基色（取自原岛或 MC 经典） |
+## 3 Material table (ids frozen; the two sides must agree)
+| id | Name | top | side | bottom | Base colour (from the original island or MC-classic) |
 |---:|---|---|---|---|---|
 | 0 | grass | grass_top | grass_side | dirt | #7CC84A |
 | 1 | dirt | dirt | dirt | dirt | #8A6242 |
@@ -45,76 +47,76 @@
 | 17 | birch_leaves | birch_leaves | birch_leaves | birch_leaves | #8DB356 |
 | 18 | spruce_log | spruce_log | log_top | spruce_log | #4A3118 |
 | 19 | spruce_leaves | spruce_leaves | spruce_leaves | spruce_leaves | #2F5A2C |
-| 20 | water | — | — | — | #4E7FA8（只用于内陆小塘，独立 pass） |
+| 20 | water | — | — | — | #4E7FA8 (inland ponds only, a separate pass) |
 
-## 4 tile 表（32 格 8×4，32px 一格，16px 画面 + 边距复写）
+## 4 Tile table (32 cells 8×4, 32 px per cell, 16 px picture + margin repeat)
 `grass_top, grass_side, dirt, stone, sand, red_sand, terracotta, podzol_top, podzol_side, mud, gravel, snow, snow_side, ice, chalk, shale, basalt, oak_log, log_top, oak_leaves, birch_log, birch_leaves, spruce_log, spruce_leaves, tuft, flower_y, flower_w, flower_v, reed, water_tex, gravel_dark, terracotta_dark, snow_flecked`
-- 前 20 个照抄原岛 `tilePixels` 的对应分支（`grass_top/grass_side/dirt/stone/sand/snow/oak_log/log_top/oak_leaves/birch_log/birch_leaves/spruce_log/spruce_leaves/chalk/shale` 必须逐色一致：同样的 `c4/c8/fine/speck` 权重与 `BASE`）。
-- 新增 tile 用同一套 clump 语言补：`red_sand`=BE7A50 加细砂点；`terracotta`=9A5533 加 3-4px 高横向色带（层理）；`podzol_top`=6B4A2F 上撒 20% 橙斑（#B9714A）；`podzol_side`=顶层 4px podzol 色、下面 dirt；`mud`=4B4B33 加深绿斑点；`gravel`=9A9488 撒 6px 深砾；`ice`=BFDCEA 加 2px 白色裂纹；`basalt`=3A3F47 竖向细纹；`snow_side`=顶 5px snow、下 stone。
-- **sprite tile 带 alpha**：`tuft / flower_y / flower_w / flower_v / reed` 背景全透明，主体是 16×16 内的像素片（tuft：3-5 根 1px 草叶，根部聚、梢头散，绿色取 grass_top 的暗 0.8 与亮 1.1 两档；花：1px 茎 + 3×3 或 4×4 花头，黄 #E8C24E / 白 #F2EEDF / 紫 #A18BC9）。这些 tile 用 `alphaTest` 的独立材质，不做 per-face 立方体贴图。
+- The first twenty copy the original island's `tilePixels` branches (`grass_top/grass_side/dirt/stone/sand/snow/oak_log/log_top/oak_leaves/birch_log/birch_leaves/spruce_log/spruce_leaves/chalk/shale` must match colour for colour: the same `c4/c8/fine/speck` weights and `BASE`).
+- New tiles extend the same clump language: `red_sand` = BE7A50 with fine sand flecks; `terracotta` = 9A5533 with 3–4-px horizontal bands (bedding); `podzol_top` = 6B4A2F with 20% orange flecks (#B9714A); `podzol_side` = a 4-px podzol top over dirt; `mud` = 4B4B33 with dark-green flecks; `gravel` = 9A9488 with 6-px dark gravel; `ice` = BFDCEA with 2-px white cracks; `basalt` = 3A3F47 with vertical fine lines; `snow_side` = a 5-px snow top over stone.
+- **Sprite tiles carry alpha**: `tuft / flower_y / flower_w / flower_v / reed` are fully transparent in the background, the body being pixel pieces inside 16×16 (tuft: 3–5 one-px blades, gathered at the root, spread at the tip, greens at grass_top's dark 0.8 and light 1.1; flowers: a 1-px stem plus a 3×3 or 4×4 head, yellow #E8C24E / white #F2EEDF / violet #A18BC9). These tiles use a separate `alphaTest` material, not per-face cube mapping.
 
-## 5 field 数据契约（LAND 侧产出，ART/VIEW 侧消费）
+## 5 field data contract (produced by LAND, consumed by ART/VIEW)
 ```js
 buildWorld({R, seed}) => {
   scale: { R, N, BLOCK, ... },
-  heights: Int16Array(N*N),      // 顶面高度，blocks
-  mats:    Uint8Array(N*N),      // 上表 id，只填地表
+  heights: Int16Array(N*N),      // top-face height, blocks
+  mats:    Uint8Array(N*N),      // id from the table above, surface only
   biomes:  Uint8Array(N*N),      // 0..7
-  inside:  Uint8Array(N*N),      // 1 = 大陆内部，0 = void
-  depth:   Int16Array(N*N),      // 该列裙摆深度（顶面到裙摆底，0 = 无）
-  rimAt(deg) => number,          // 该角度的陆地半径，blocks
+  inside:  Uint8Array(N*N),      // 1 = continent interior, 0 = void
+  depth:   Int16Array(N*N),      // skirt depth for this column (top face to skirt bottom; 0 = none)
+  rimAt(deg) => number,          // land radius at that bearing, blocks
   at(x,z), heightAt(x,z), matAt(x,z), biomeAt(x,z),
-  trees: Float64Array,           // 每组 5：[x, z, 顶面 h, kind 0 oak/1 birch/2 spruce, height 8..11]
-  ponds: [{cx, cz, r, level}],   // ≤ 3 个，r 5–9 blocks，全在内陆
+  trees: Float64Array,           // five per tree: [x, z, top-face h, kind 0 oak/1 birch/2 spruce, height 8..11]
+  ponds: [{cx, cz, r, level}],   // ≤ 3, r 5–9 blocks, all inland
   landmarks: [{name, x, z, kind}],
-  caveSites: [{x, z, axis, depth}],  // 2–3 个，供 decor 挖
+  caveSites: [{x, z, axis, depth}],  // 2–3, for decor to dig
   stats: { columns, inside, surfaceBlocks, trees, peak, byBiome },
 }
 ```
 
-## 6 形态（不圆）
-`rim(θ) = R * (0.60 + 0.40 * shape(θ))`，`shape` = 3 个主岬角（宽 25–40°，凸出 0.28–0.40 R）+ 2–3 个海湾（凹进 0.18–0.30 R）+ 三倍频 domain-warp（`noise(θ*k*2.3 + 1.7)` 扰动，幅度 ≥ 0.12 rad）。
-- 硬度：岬角外侧是断崖（高度在 6–10 blocks 内跌到 1–3 blocks），海湾是缓沙滩；至少 1 处 >40 blocks 的直立断崖。
-- 半岛：一条 60–90 blocks 长、20–30 宽、最窄 8 blocks 的陆桥，末端一块 25 blocks 高的孤峰。
-- 内部：2 座主峰（76 / 68 blocks）+ 1 条 40 blocks 高的山脊，山脊走向与轮廓不平行。
+## 6 Form (not round)
+`rim(θ) = R * (0.60 + 0.40 * shape(θ))`, `shape` = three main headlands (25–40° wide, 0.28–0.40 R proud) + 2–3 bays (0.18–0.30 R recessed) + a triple-frequency domain warp (`noise(θ*k*2.3 + 1.7)` perturbation, amplitude ≥ 0.12 rad).
+- Hardness: outside each headland a cliff (height dropping to 1–3 blocks within 6–10 blocks); bays are gentle beaches; at least one upright cliff >40 blocks.
+- Peninsula: a 60–90-block-long, 20–30-wide land bridge, 8 blocks at its narrowest, ending in a 25-block isolated peak.
+- Interior: two main peaks (76 / 68 blocks) + a 40-block ridge; the ridge's bearing is not parallel to the outline.
 
-## 7 群系（7 个大区，靠气候场，不靠软盘）
-`temp = f(z)`（南暖北冷，加 ±0.18 噪声）、`humid = noise(0.02)+距水体衰减`、`alt = heights`。
+## 7 Biomes (seven regions, by climate field, not by soft discs)
+`temp = f(z)` (warm south, cold north, ±0.18 noise), `humid = noise(0.02) + distance-to-water falloff`, `alt = heights`.
 ```
-alt > 52               → SNOW（76 峰顶）
+alt > 52               → SNOW (the 76 peak)
 alt 40..52 & temp<0.5  → GLACIER
-temp<0.30              → TAIGA（云杉）
-temp 0.30..0.62        → WOOD（橡+桦混交）
-temp>0.72 & humid<0.35 → DUNE（沙丘）
-temp>0.72 & humid>0.35 → BADLANDS（红岩台地+terracotta 层）
-humid>0.72 & alt<12    → BOG（泥沼+红树）
-其余                    → MEADOW（草甸/花田）
+temp<0.30              → TAIGA(spruce)
+temp 0.30..0.62        → WOOD(oak+birch mixed)
+temp>0.72 & humid<0.35 → DUNE(sand dunes)
+temp>0.72 & humid>0.35 → BADLANDS(red-rock mesa + terracotta bedding)
+humid>0.72 & alt<12    → BOG(mire + mangrove)
+otherwise              → MEADOW(meadow / flower fields)
 ```
-- 边界用 `warp(±6 blocks)` 的噪声扭曲，并在 4–6 blocks 内做 **材质过渡带**（两个群的代表材质按噪声阈值交替，不许硬边）。
-- 大区宽度：任一群系在 301 网格上至少 **60 blocks** 连贯（山脊两侧分属不同群系是允许的）。
-- 允许 ≤3 个小飞地（≤14 blocks）。
+- Boundaries warped by `warp(±6 blocks)` noise, with a 4–6-block **material transition band** (the two regions' representative materials alternating by noise threshold; no hard edge).
+- Region width: any biome at least **60 blocks** continuous on the 301 grid (a ridge with different biomes on its two sides is allowed).
+- ≤3 small enclaves (≤14 blocks) allowed.
 
-## 8 树与草
-- `crown()` 照抄 island-model：`layers` 为 `[dy, r]`，铺 `2r+1` 方块，`r===1` 全留；否则角位 `|dx|==|dz|==r` 时 `hash<0.5` 剔。三种轮廓与原岛一致：
-  oak `t=4` `[-2,2],[-1,2],[0,1],[1,1]`；birch `t=5` `[-2,1],[-1,2],[0,1],[1,1]`；spruce `t=7` `[-4,2],[-3,1],[-2,2],[-1,1],[0,1],[1,0]`。
-- 树干 1 列，树高 8–11 blocks；树冠铺到相邻列更高的列就跳过（`has()` 语义）。
-- 草/花/芦苇用 sprite tile 的十字双面片（2 quad），**不是纯色三角**；每株 1–2 片，偏下不接顶。
+## 8 Trees and grass
+- `crown()` copies island-model: `layers` as `[dy, r]`, laying `2r+1` blocks, `r===1` kept whole; otherwise at corner positions `|dx|==|dz|==r`, cut when `hash<0.5`. Three outlines as the original island:
+  oak `t=4` `[-2,2],[-1,2],[0,1],[1,1]`; birch `t=5` `[-2,1],[-1,2],[0,1],[1,1]`; spruce `t=7` `[-4,2],[-3,1],[-2,2],[-1,1],[0,1],[1,0]`.
+- Trunk one column, tree height 8–11 blocks; a crown skips a neighbouring column that is taller (`has()` semantics).
+- Grass/flowers/reeds use sprite tiles' crossed two-sided quads (2 quads), **not flat colour triangles**; one or two per plant, low, not touching the top.
 
-## 9 裙摆（断裂岩层 + 悬垂根/碎块）
-- 每个内部列按 `depth` 下挂：`depth = base(d) + 22*noise`，`d` = 该列到最近边缘的距离；最外层 6–10 blocks 只有 2–8 blocks 的薄檐，往里逐渐加深到 40–64。
-- 挂块用 `stone → shale → basalt` 随深度换材质（层理），并且 **按 3–5 列一组断开**（`gaps`：噪声 <0.42 的列不出块），形成断裂的柱帘，不是连续锥面。
-- 悬垂物：`depth>26` 的列里 3% 长出 8–20 blocks 的 `oak_log` 根须（带 1 层 `podzol`），根须朝下、末端 1 方块更细；另在裙摆外 8–20 blocks 悬 40–80 块 1–3 方块大小的碎块（`stone/shale`），带缓慢下垂的层次。
-- 禁止 14 环等距阶梯锥（v1 的"蛋糕边"）。
+## 9 The skirt (broken rock bedding + hanging roots/debris)
+- Each interior column hangs by `depth`: `depth = base(d) + 22*noise`, `d` = distance to the nearest edge; the outermost 6–10 blocks get only a 2–8-block thin eave, deepening inward to 40–64.
+- Hanging blocks switch `stone → shale → basalt` with depth (bedding), and **break every 3–5 columns** (`gaps`: columns with noise <0.42 render none), forming broken column curtains, not a continuous cone.
+- Hangings: 3% of columns with `depth>26` grow 8–20-block `oak_log` roots (with one layer of `podzol`), pointing down, one block thinner at the tip; outside the skirt, 8–20 blocks out, 40–80 debris blocks of 1–3 blocks (`stone/shale`), in slowly sagging layers.
+- No 14-ring equidistant stepped cone (v1's "cake edge").
 
-## 10 视图
-- 天空：`top #5E8AC6 / mid #84A6D0 / bot #A6BEDC` 的竖向渐变，无雾、无 veil、无 haze 环、无水面环。
-- 光照：烘焙太阳 + sky 环境（线性光）；面与面之间保留暗边；atlas 用 `NearestFilter`（近）+ mipmap（远）。
-- 相机口径（两张 960×540 预演）：
-  - **hero 3/4**：方位 210–225°，仰角让 **underside 与不规则 skyline 同时可读**（相机 y ≈ 岛屿底面 +0.25×厚度，眼睛在崖面中线附近，fov 34–38）；天空占上半，崖面 + 裙摆占下 2/3，**不许裁掉裙摆底缘**。
-  - **top-down**：正俯视、北在上、盘径占幅 92–96%，仅作布局图，**不作交付主图**。
-  - 背景任何位置不许出现水平"海平面"线。
+## 10 View
+- Sky: a vertical gradient `top #5E8AC6 / mid #84A6D0 / bot #A6BEDC`, no fog, no veil, no haze ring, no water ring.
+- Light: baked sun + sky ambient (linear light); dark edges kept between faces; atlas `NearestFilter` near + mipmap far.
+- Camera definition (two 960×540 previews):
+  - **hero 3/4**: azimuth 210–225°, elevation so that **the underside and the irregular skyline are both readable** (camera y ≈ island bottom +0.25× thickness, eye near the cliff face's midline, fov 34–38); sky occupies the upper half, cliff + skirt the lower two-thirds, **the skirt's bottom edge must not be cropped**.
+  - **top-down**: straight down, north up, disc 92–96% of the frame; layout only, **not the delivery image**.
+  - No horizontal "sea level" line anywhere in the background.
 
-## 11 验收
-1. 960×540：hero 3/4 + top-down 各一张 → 交给 MainAgent 看。
-2. 通过后 3840×2160 hero 3/4 一张（top-down 可选，不作主图）→ 发飞书。
-3. 图的任何区域都不许读出"海/水环/地平线"；轮廓不许读成圆；群系不许读成等分拼图。
+## 11 Acceptance
+1. 960×540: one hero 3/4 + one top-down → to the MainAgent.
+2. Once passed, one 3840×2160 hero 3/4 (top-down optional, not the main image) → to Feishu.
+3. No region of the image may read as "sea / water ring / horizon"; the outline must not read as a circle; biomes must not read as equal plates.

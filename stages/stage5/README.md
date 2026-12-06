@@ -107,7 +107,7 @@ particle stream*): that rolled-back version is approved and must not be reworked
   pre-raise `series.mp4` and the review stills were removed with the 2026-12-05 land.
 - The pending P9 pass's review clips (work shelf, `films/wt1`): `s13-14-stream-rev.mp4`
   (262 f / 8.733 s / 9,519,407 B) valid — the frozen 13/14 stream; `line-14-17-v2.mp4`
-  (320 f / 10.6667 s) valid, with the mountain-pass末段 gap still open (g1872–1876 MAD
+  (320 f / 10.6667 s) valid, with the mountain-pass last leg gap still open (g1872–1876 MAD
   4.03–4.18 against the 5 target); `s18-vortex-v2.mp4` (222 f / 7.400 s) valid but flagged —
   twin vortex formed, pixel-level counter-rotation unproven; `s18-space-v3.mp4`
   (162 f / 5.400 s / 7,597,892 B) current but not passed. Withdrawn: `s13-14-stream-v2.mp4`,

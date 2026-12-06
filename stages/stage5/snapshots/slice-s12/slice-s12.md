@@ -169,7 +169,7 @@ Extracted from `s12-slice-delivery-144.mp4` and measured the same way:
 Probe it4 readings (`reconcile/after/s12.md`, same tool 96/0.25): hold 79.2 × 70.3 %,
 median 8.0, mean 10.5, lit 1.26 %, centroid 45.3/61.3; leave 80.4 × 77.0 %, mean 10.6,
 lit 1.29 %, centroid 40.1/59.0; facts ink 7 / stations 16 / labels 16 / stars 180.
-Reference CSV (`frames.csv`, R-channel, different 口径: object envelope / count, not
+Reference CSV (`frames.csv`, R-channel, a different definition: object envelope / count, not
 lit-pixel share): hold band 74.4 × 70.3, `obj_n` 914, lum 6.2; leave 92.7 × 70.3,
 `obj_n` 8,770, lum 8.8.
 
@@ -285,7 +285,7 @@ probe beat sample counts are a stand-in, not the committed law.
   bokeh discs (2,710 components, largest 444 px). There is no camera travel ride in
   s12, so parallel rain bars are not expected here; they would appear on a travel slot.
 - **D8 · E8 depth of field — absent** (`effects.md` L56). No blur radius is applied to the device. The
-  committed `DOF_NODES` are s02–s05 only; s12 holds sharp by committed口径, so this
+  committed `DOF_NODES` are s02–s05 only; s12 holds sharp by the committed definition, so this
   matches the root gap, but the reference diorama's near/far softening (arrive blur →
   focus → melt-out) is not reproduced. The figure remains a flat ink plane.
 - **D9 · Adapter rig seam.** `slice-pose.js` presents the 2D rig subset over the probe
