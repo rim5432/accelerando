@@ -320,7 +320,7 @@ behind `facts.labels` ([`scaffold.md`](scaffold.md) · E4). Window stays f1408�
   to slot 15's camera, not a fade.
 
 **Status.** Built — `C66`, `C69`, `L86`. The mechanics follow the original by the owner's
-ruling (all right, follow the original， 2026-11-30), measured frame by frame (`L82`), and the space is the
+ruling (all right, follow the original, 2026-11-30), measured frame by frame (`L82`), and the space is the
 owner's corrections of 2026-12-01: the island is born from its edge point, not at the dot —
 from the centre was “completely wrong — the shot wouldn't fit the island that way” — the camera in place on empty ground
 before the chunks pave in, the burst point the island's corner with the terrain spreading
@@ -368,7 +368,7 @@ render through the slot (`L88`). Window stays f1568–1728, 160 f / 5.3333 s. Co
   operational note [`../probes/s15-continent/README.md`](../probes/s15-continent/README.md).
 
 **Status.** Built — `C67`, `C68`, `C71`, `L87`, `L88`. The island is the classic-Minecraft-style
-floating island the owner asked for on 2026-12-01 (the barrel “the barrel” withdrawn; the standalone
+floating island the owner asked for on 2026-12-01 (the “barrel” withdrawn; the standalone
 page's style approved, taken to 2× with birch, taiga, a river, plains, oak, small caves and a
 snowy mountain): 27,000 blocks in 2,104 columns, born out of step, whole by f1787.7 before the
 lift at f1875; the look rebuilt in linear light after the v37 word (“it's like a layer of fog; there's no clear
