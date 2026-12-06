@@ -131,8 +131,7 @@ decide them.
 
 The act is built and the master carries it (0–1119, `1a6f596`). The person's
 direction of 2026-12-01: each station reads, but the layer its own parameters
-already wrote is not read at the delivery frame — “你看就是对现在的stage4的
-各个场景有没有啥细节要素可以堆料的地方”. This section adds no argument to
+already wrote is not read at the delivery frame — “look at stage 4 as it stands — is there anywhere in each scene where detail elements could be piled in”. This section adds no argument to
 the five devices: it raises what the recorded numbers already imply to 1080,
 and it states each count so a check can read it. The order is the cost's —
 slot 9 then slot 6 (both inside one window), slot 7 next, slot 8 and slot 10
@@ -322,8 +321,8 @@ trail's line, straight from a foot out of the picture to a mouth high under the
 year — never a solid, never bent ([`choices.md`](choices.md) · C54;
 [`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 7). It is the person's own
 design, given on 2026-11-30 in place of the reference's pipe, which two builds
-had copied as a dark solid tube (C47): “我们聚焦于自己的版本”, “桶本身不该弯曲”,
-“不建议搞成完整实体”. Toward the viewer its threads are broad and bright, behind
+had copied as a dark solid tube (C47): “we focus on our own version”, “the barrel itself shouldn't bend”,
+“I wouldn't make it a complete solid”. Toward the viewer its threads are broad and bright, behind
 the axis thin and dim, so the column reads as a thing with a far side; a seventh
 of its streaks are `ember` among the `paper`, and lights run up the threads. Its
 capacity is said by its outrunning the frame, not read off a count. The
@@ -528,7 +527,7 @@ names one machine and carries its three settled counts in the subtitle.
 
 **The imagery.** A tunnel of racks the camera flies down, a dust core hanging at
 its dark far end ([`STORYBOARD.md`](../../../STORYBOARD.md) · Frame 9; scenes
-node 9) — the person's direction of 2026-11-30 (“然后node9是算力军备竞赛”, “有很多粒子在管道内”, “一层一层环绕而成的管道中移动移动懂吧”, “这里非常考验运镜理解，和空间跟随感”): simple rack models wrapped layer on layer,
+node 9) — the person's direction of 2026-11-30 (“then node 9 is the compute arms race”, “lots of particles inside the pipe”, “moving through a pipe built ring upon ring, you know”, “this really tests your camera understanding and your sense of following in space”): simple rack models wrapped layer on layer,
 particles inside. The racks are the system's lit solid, cloned for the wall —
 lit wires wandering along their faces, the faces set apart by dark channels, a
 stave's end turned to the camera taking half the tone

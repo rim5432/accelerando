@@ -1,7 +1,7 @@
 # Stage 5 · The third act — The proof, complete across every layer
 
-> Open — on the person's instruction of 2026-11-27, "不计数量并发大量专家推stage5，专注，只渲染和
-> 调优stage5设计的片段", given in the conversation. Stages 3 and 4 are mid-act and stay so; three
+> Open — on the person's instruction of 2026-11-27, "run as many experts as it takes concurrently on stage 5; focus only on rendering and
+> tuning the shots stage 5 designed", given in the conversation. Stages 3 and 4 are mid-act and stay so; three
 > stages are open at once, and the split runs where [`choices.md`](choices.md) · C21 writes it:
 > this stage writes `stages/stage5/`, new device modules under `film/devices/`, and its probes;
 > it writes no file stage 3 or stage 4 holds. Its tasks are cut to lines (below): the head probe
@@ -10,16 +10,16 @@
 > windows and the mount into `film/` wait on the mount batch (`T11`, `C24`); each thing left
 > undone is a row of [`choices.md`](choices.md) naming the stage that pays it. On the person's
 > instruction of 2026-11-30 the middle run was reopened — the previous experts stopped at
-> “到他们的能力极限了…你去接手一下”, and slots 13–15 were rebuilt by the lead session through eight
+> “they've hit their capability limit… you take over”, and slots 13–15 were rebuilt by the lead session through eight
 > delivered versions to v38 — and at their word of 2026-12-02 the structure of slots 13–15 is
-> sealed (“差不多了，stage5的结构就到这里吧，收尾，派专家更新一下stage5的文档，先稳定这个状态”):
+> sealed (“about enough — stage 5's structure stops here; wrap up, send experts to update stage 5's documents, stabilise this state first”):
 > the period is [`policy.md`](policy.md) · P4, and the three slots are not reopened without a new
 > period row. The three devices stand in the trunk's `film/devices/`; the land is `L90`, and the
-> v38 code is committed there. On the owner's word of 2026-12-02 (“stage5远远没做完，继续node16如何？”)
+> v38 code is committed there. On the owner's word of 2026-12-02 (“stage 5 is far from done — how about moving on to node 16?”)
 > slot 16 opened as the fifth period, [`policy.md`](policy.md) · P5 ([`choices.md`](choices.md) ·
 > C73): the white gate was built in the stage worktree — uncommitted — and that land waited on the
 > owner's read of the clip and their word. On 2026-12-03 the owner took the first cut of the
-> last act (“初版来说差不多了，你先收尾一波，更新文档”): the sixth period, [`policy.md`](policy.md) ·
+> last act (“for a first cut it's about enough; wrap up a round and update the docs”): the sixth period, [`policy.md`](policy.md) ·
 > P6 ([`choices.md`](choices.md) · C74), replaces s16's v1 with `s16-v2` and builds `s17-v4` and
 > `s18-v3`; the island now carries white, black and the final return, and the records are this
 > pass. The code commit `1557993` (kept on `archive/stage5-1557993`) landed (`3e6e965`, `L98`); the three
@@ -31,8 +31,8 @@
 > 18.600 s), with the survey laid over f1960–2004; `final-check4` is its pre-survey twin. It was
 > sent on 2026-12-04; nothing is committed and the owner's read is pending.
 
-> On 2026-12-05 the person's word — “现有代码质量和注释累计的有些多了，你看怎么优化”, then
-> “派专家优化，然后显示提交” — opened the eighth period, [`policy.md`](policy.md) · P8
+> On 2026-12-05 the person's word — “The code quality and comments have piled up too much; see how you'd optimise them”, then
+> “Send experts to optimise, then show the commits” — opened the eighth period, [`policy.md`](policy.md) · P8
 > ([`choices.md`](choices.md) · C88): the stage's eight device modules read a second time against
 > `stage1/K20` and `stage1/K21` and paid comments-only, no code line moved (`T13.1`, `L110`);
 > the dead names and their owners are `T13.2`, landed at `L111`, the period sealed on its lines'
@@ -320,11 +320,11 @@ behind `facts.labels` ([`scaffold.md`](scaffold.md) · E4). Window stays f1408�
   to slot 15's camera, not a fade.
 
 **Status.** Built — `C66`, `C69`, `L86`. The mechanics follow the original by the owner's
-ruling (好，按原片来， 2026-11-30), measured frame by frame (`L82`), and the space is the
+ruling (all right, follow the original， 2026-11-30), measured frame by frame (`L82`), and the space is the
 owner's corrections of 2026-12-01: the island is born from its edge point, not at the dot —
-from the centre was “完全不对，那样镜头展现就装不下岛了” — the camera in place on empty ground
+from the centre was “completely wrong — the shot wouldn't fit the island that way” — the camera in place on empty ground
 before the chunks pave in, the burst point the island's corner with the terrain spreading
-toward the upper right; the halo is wire (“太贴图了”). The dust-field build (`C53`'s
+toward the upper right; the halo is wire (“too much like a texture map”). The dust-field build (`C53`'s
 withdrawal) and the inherited slab half (`C61`, superseded) are gone. Proven by the lane
 render through the slot (`L88`). Window stays f1568–1728, 160 f / 5.3333 s. Committed `bfcbcce` and landed on the trunk (`L90`).
 
@@ -368,11 +368,11 @@ render through the slot (`L88`). Window stays f1568–1728, 160 f / 5.3333 s. Co
   operational note [`../probes/s15-continent/README.md`](../probes/s15-continent/README.md).
 
 **Status.** Built — `C67`, `C68`, `C71`, `L87`, `L88`. The island is the classic-Minecraft-style
-floating island the owner asked for on 2026-12-01 (the barrel “圆桶” withdrawn; the standalone
+floating island the owner asked for on 2026-12-01 (the barrel “the barrel” withdrawn; the standalone
 page's style approved, taken to 2× with birch, taiga, a river, plains, oak, small caves and a
 snowy mountain): 27,000 blocks in 2,104 columns, born out of step, whole by f1787.7 before the
-lift at f1875; the look rebuilt in linear light after the v37 word (“像是有一层雾一样，没有清晰的
-方块光泽…”), water its own pass, no blur, no fog, the bloom flood and aura. The card
+lift at f1875; the look rebuilt in linear light after the v37 word (“it's like a layer of fog; there's no clear
+block sheen…”), water its own pass, no blur, no fog, the bloom flood and aura. The card
 `One sentence, one world.` / `A single prompt builds a playable block world.` decodes at 59.0
 and stays owed to the mount batch with the dates (`C24`) — the HUD copy is stage 1's. The HUD's
 small line now carries a 1 px / 0.22 shade so it holds on the lit river ground; the owner's read
@@ -463,8 +463,8 @@ worktree is gone. Known open: the final screen extents are not separately re-mea
 stays f1888–2048, 160 f / 5.3333 s. The seam into slot 17 is no longer a whip: s17 opens on this
 rest frame.
 
-**Survey status (2026-12-04, trial).** `C76` answers the owner's ask ("给大岛也做上区块生成的特效
-如何？", then "宏观扫描有点像那种方块的波浪吧，我觉得可以做"): the land never moves and the birth's
+**Survey status (2026-12-04, trial).** `C76` answers the owner's ask ("how about giving the big island a chunk-generation effect
+too?", then "the macro survey is a bit like a wave of blocks — I think we can do that"): the land never moves and the birth's
 columns are not reopened; a 32-block macro-chunk grid (16 u) lights in a diagonal band
 (`uScanWidth` 14 u) that crosses the continent from its south rim to its north over f1960–2004
 (z 40 → −300), with a dark seam on each chunk and a per-chunk tone; water takes the seam and only
@@ -633,8 +633,8 @@ ledger and s18's HUD overlap at 81.099 s stay open.
 
 ### T14 · The rebuild of slots 15–21
 
-Opened by the owner's review of 2026-12-05 and their word on the two structural rulings, "按你的
-意思来，go code" (`C98`, `C99`). The review's measurement is `work/rebuild-15-21/DIAGNOSIS.md`: what
+Opened by the owner's review of 2026-12-05 and their word on the two structural rulings, "go with your
+reading — go code" (`C98`, `C99`). The review's measurement is `work/rebuild-15-21/DIAGNOSIS.md`: what
 the reference does in each of the seven windows, what ours does, and the number between them.
 
 - **T14.1** The clock. `tools/clock/generate.py` · `RESERVES` pins slots 16 and 17 at 80 f each and

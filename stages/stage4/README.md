@@ -4,9 +4,9 @@ Entry point for stage 4. Read this before the reports: it says what exists, what
 one row the stage still owes. The five windows are built and each has been read on its own drafts;
 the act as a whole has not been played at speed, and that gate is the stage's only unwritten row.
 
-**Now (2026-12-03).** Slot 10's last two reads — “奖牌建模精细度有问题，然后就是淡入和淡出很突兀” and
-“我们也加那个红色英文说明，加一个诺贝尔奖的 note 强调一下” — are answered by a printed coin and an
-inscription set beside it (`C87`, `C88`, `L69`), and the person's “非常好，stage4差不多做完了” reads the
+**Now (2026-12-03).** Slot 10's last two reads — “the medal model's precision is a problem, and the fade-in and fade-out are abrupt” and
+“let's add that red English note too — a Nobel note to stress it” — are answered by a printed coin and an
+inscription set beside it (`C87`, `C88`, `L69`), and the person's “very good, stage 4 is about done” reads the
 five windows as done (`L70`). What stands is in the film on the trunk: the five devices, the systems
 they changed and the HUD's note, landed `d3f1b1f` (`L63`) and worked on the trunk itself since
 (`L64`–`L69`). What is not: the gate — one draft from f496 to f1120, played against the temp track,

@@ -1,7 +1,7 @@
 # Stage 4 · The second act — The field, complete across every layer
 
-> Open — on the person's instruction of 2026-11-27, "不计数量并发大量专家推stage4，专注，只渲染和
-> 调优stage4设计的片段", given in the conversation ([`choices.md`](choices.md) · C18). Stage 3 is
+> Open — on the person's instruction of 2026-11-27, "run as many experts as it takes concurrently on stage 4; focus only on rendering and
+> tuning the shots stage 4 designed", given in the conversation ([`choices.md`](choices.md) · C18). Stage 3 is
 > mid-act and stays so; two stages are open at once, and the split runs where
 > [`../stage3/design/choices.md`](../stage3/design/choices.md) · C18 writes it: this stage writes
 > `stages/stage4/` and new device modules under `film/devices/`, renders its five slots from its

@@ -1,8 +1,8 @@
 # Stage 6 · The frame — the opening, the credit, the reveal, the loop
 
-> Done — opened on the person's instruction of 2026-11-27, "不计数量并发大量专家推stage6，专注，只渲染和
-> 调优stage6设计的片段", given in the conversation, and carried forward on the instruction of
-> 2026-12-02, "现在stage5目前做到这里，你把stage6着手做起来如何？", which lifts `C21`'s probe-only
+> Done — opened on the person's instruction of 2026-11-27, "run as many experts as it takes concurrently on stage 6; focus only on rendering and
+> tuning the shots stage 6 designed", given in the conversation, and carried forward on the instruction of
+> 2026-12-02, "stage 5 is where it is for now — how about you get stage 6 going?", which lifts `C21`'s probe-only
 > split for the frame's mount batch ([`choices.md`](choices.md) · `C33`). Stage 6 was opened here, and it was the
 > only stage that pass opened; stages 0–5 stayed open, stage 2's C79/C80 closed at `L28`, and
 > stage 5's v38 island landed at `3e6e965` (`stage5/L98`), so the three slots that waited on it no

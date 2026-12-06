@@ -73,8 +73,8 @@ benches, the machine's caches, `tmp/shell/`, a render's span, any `film/` file, 
 tools. It compresses `T26`.
 
 **P10 · The code, read a second time** — 2026-12-05 → 2026-12-05. **State: sealed** on its lines' landing — `T27.1` landed as `stage2/T27.1`, `T27.2` as two trunk commits (its first, and its last, `sprites.js`, after `stage4/T8.2` re-pointed `seeded`'s three readers), and `T27.3` as `stage2/T27.3`, each squashed from the stage's sandbox `stages/stage2/films/wt1` (branch `stage/2-p10`) by `python tools/wt.py land 2`, with the record written in the main tree at land ([`../../../agents/worktrees.md`](../../../agents/worktrees.md)). Opened by the person's word of
-2026-12-05 — “现有代码质量和注释累计的有些多了，你看怎么优化”,
-then “派专家优化，然后显示提交”. In: this stage's twelve `film/` files read against
+2026-12-05 — “The code quality and comments have piled up too much; see how you'd optimise them”,
+then “Send experts to optimise, then show the commits”. In: this stage's twelve `film/` files read against
 `stage1/K20` and `stage1/K21` and paid without a code line moving — the stand-ins of the record,
 the process narration, the stale sentences and the bare rows, the review's eight corrections among
 them — then the dead names and their owners (`T27.2`), then the four layer files the debt named, read under the same standard and paid (`T27.3`). Out: any change to what a frame shows; a module or export a reader still has; a file another session had uncommitted when the pass was cut; the four unmounted devices, stage 5's

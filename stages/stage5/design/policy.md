@@ -34,17 +34,17 @@ modules (`C21`); the half stays owed with the exits. The plan carries it so the 
 to name, and `stage_check` rule `X` reads it as the payer. It compresses T11.
 
 **P4 · The rebuild of slots 13–15** — 2026-11-30 → 2026-12-02. **State: sealed.** Opened on the
-person's instruction of 2026-11-30 — the previous experts at “到他们的能力极限了…你去接手一下”,
+person's instruction of 2026-11-30 — the previous experts at “they've hit their capability limit… you take over”,
 the middle run handed to the lead session (`C72`) — the object, the mechanics, the ground, the
 camera and the look of the three slots were rebuilt through eight delivered versions to v38, in
 the stage worktree, committed `bfcbcce` and landed (`L85`–`L88`, `L90`). Sealed at the person's word of 2026-12-02:
-“差不多了，stage5的结构就到这里吧，收尾，派专家更新一下stage5的文档，先稳定这个状态” — the
+“about enough — stage 5's structure stops here; wrap up, send experts to update stage 5's documents, stabilise this state first” — the
 structure is not reopened without a new period row. Not claimed by the seal: that every polish
 is final — the open items stand (slot 16 unbuilt; the HUD card copy and dates owed to the mount
 batch; the stage's range open with the person). It compresses T4–T6.
 
 **P5 · The build of slot 16** — opened 2026-12-02 by the owner's instruction (`C73`). **State:
-superseded at P6.** The direction the P4 seal named arrived (“stage5远远没做完，继续node16如何？”): slot 16 · The
+superseded at P6.** The direction the P4 seal named arrived (“stage 5 is far from done — how about moving on to node 16?”): slot 16 · The
 white gate (window f1888–2048, 160 f / 5.3333 s; gate `g01` f2039–2047) is built in the stage
 worktree — the pull-back's tail to rest, the island's own light washing to the gate, the gate's
 nine frames, the clip, `K6`, the seek test (`L91`–`L93`) — uncommitted, the land waiting on the
@@ -53,8 +53,8 @@ the hold's first seconds are the owner's read, and the halo's outline is the isl
 ellipse at the rest pose; the seam into slot 17 is T8's. It compresses T7. Its v1 clip is
 evidence; P6 replaces it with `s16-v2` under the same task, then carries T8–T9.
 
-**P6 · The first cut of the last act** — opened 2026-12-03 by the owner's word “初版来说差不多了，
-你先收尾一波，更新文档”. **State: open, landed.** Slot 16 is rebuilt to `s16-v2`: the pull-back's tail
+**P6 · The first cut of the last act** — opened 2026-12-03 by the owner's word “for a first cut it's about enough;
+wrap up a round and update the docs”. **State: open, landed.** Slot 16 is rebuilt to `s16-v2`: the pull-back's tail
 becomes a 17,179-table-px swing over the island to a top-down rest at f1996, a 52.80° view turn;
 the gate's nine frames still hold, the white's peak in v2 is 27.97 % at f2038 and 100.0 % exact
 paper on f2039–2047. Slot 17 is built as `s17-v4`: the island out of the white, a drop over its
@@ -67,7 +67,7 @@ ledger for s17/s18, the s18 HUD overlap at 81.099 s, and the s16 halo's bounding
 It compresses T8–T9; its s16-v2 replaces the v1 under P5's task, not as a new task.
 
 **P7 · The continent hookup** — opened 2026-12-04 by the owner's instruction to grow slot 15's
-island into a floating continent and let it run through s15–s18 (“你全面更新一下，你做吧” carries
+island into a floating continent and let it run through s15–s18 (“you update it all round — you do it” carries
 the close). **State: open, landed as `2503a67`.** Slot 15's R 30 island is grown into a v3 R 300 world
 (601², no sea, the cut's silhouettes) mounted under slot 14's world-seed; since `C77` it grows out of
 the island's far shore from f1756, its front keyed 85–108 blocks ahead of the camera that flies it, and
@@ -89,8 +89,8 @@ The subtask edits inside T5.2, T6.2, T6.4, T7.2 and T8.1–T8.2 are carried by t
 claimed as a second period.
 
 **P8 · The code, read a second time** — opened and sealed 2026-12-05. **State: sealed** on its lines' landing — `T13.1` landed as `stage5/T13.1` and `T13.2` as `stage5/T13.2`, each its own trunk commit squashed from the stage's sandbox `stages/stage5/films/wt1` (branch `stage/5-p8`) by `python tools/wt.py land 5`, with the record written in the main tree at land ([`../../../agents/worktrees.md`](../../../agents/worktrees.md)). Opened by the person's word —
-“现有代码质量和注
-释累计的有些多了，你看怎么优化”, then “派专家优化，然后显示提交”. The eight device modules' comments read again against `stage1/K20` and `stage1/K21` and paid
+“The code quality and the comments
+have piled up too much; see how you'd optimise them”, then “Send experts to optimise, then show the commits”. The eight device modules' comments read again against `stage1/K20` and `stage1/K21` and paid
 comments-only — no code line moved; P2's seal held, and what left is what piled since it: the
 stand-ins of the record, the process narration, the stale sentences, the bare rows. Then the dead
 names and their owners, paid (`T13.2`). Read and owed, not paid here: the four devices no mounted module
@@ -101,10 +101,8 @@ frame shows; a module or export a reader still has; the owner's read of P7's cut
 (`P3`). It compresses `T13`.
 
 **P9 · The rebuild of slots 15–21** — opened 2026-12-05 by the owner's visual review of the act's last
-seven windows — "stage5和stage6做的，关于node15到node21这一块，对原品还原我觉得挺烂的，设计也处处
-充满问题，原片的动态捕捉没有把握到精髓，还有特效还原和模型还原也一堆问题，本来不要求完全还原
-形态的，我们需要有自己的风格" — and their word on the two structural rulings the review's plan carried,
-"按你的意思来，go code". The review's measurement is `work/rebuild-15-21/DIAGNOSIS.md`. **State: open.**
+seven windows — "what stages 5 and 6 did, node 15 through node 21 — the reproduction of the original is quite poor, the design is full of problems everywhere, the capture of the original's motion hasn't grasped the essence, and the effects and model reproduction have a pile of problems too; we never required the exact form to be reproduced — we need our own style" — and their word on the two structural rulings the review's plan carried,
+"go with your reading — go code". The review's measurement is `work/rebuild-15-21/DIAGNOSIS.md`. **State: open.**
 In: the clock's rebalance — `tools/clock/generate.py` · `RESERVES` pins slots 16 and 17 at 80 f each and
 raises slot 18 from 224 f to 384 f, the thirteen free slots keep their sizes exactly (speed 2.165221,
 sum 2,739) — with the three camera lines of Frames 16–18 and the two devices re-keyed to the new

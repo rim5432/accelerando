@@ -5,8 +5,8 @@
 > ([`plan.md`](../design/plan.md) · C2). This page is not a record: the decisions are
 > [`choices.md`](../design/choices.md) · C21, C22, C24; the results are [`log.md`](../runtime/log.md).
 
-The person's instruction, quoted as the stage opened: "不计数量并发大量专家推stage6，专注，只渲染和
-调优stage6设计的片段".
+The person's instruction, quoted as the stage opened: "run as many experts as it takes concurrently on stage 6; focus only on rendering and
+tuning the shots stage 6 designed".
 
 ## One folder per probe
 

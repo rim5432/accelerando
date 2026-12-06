@@ -17,14 +17,14 @@ names were retired at `T7`, in `P2`. It compresses T1–T6.
 
 **P2 · The exits, taken** (S4b) — opened and sealed 2026-11-29. **State: sealed.**
 Opened on the person's word of 2026-11-29, which named the scaffolding cleanup as what is left —
-「现在的就是脚手架清理，E 是不到位的」([`choices.md`](choices.md) · C52) — and under the workspace
+「what's left now is scaffold cleanup; the E's aren't done」([`choices.md`](choices.md) · C52) — and under the workspace
 rule `stage3/C33`. The eight probes ran on a copy of the film's rig, five headers retold
 their slots, and the bench and the code stood on the main tree; all three were taken at `T7`, in one
 worktree and one land ([`../runtime/log.md`](../runtime/log.md) · L34). It compresses T7.
 
 **P3 · The code, read a second time** (S4c) — opened and sealed 2026-12-05. **State: sealed** on its lines' landing — `T8.1` landed as `stage4/T8.1` and `T8.2` as `stage4/T8.2`, each its own trunk commit squashed from the stage's sandbox `stages/stage4/films/wt1` (branch `stage/4-p3`) by `python tools/wt.py land 4`, with the record written in the main tree at land ([`../../../agents/worktrees.md`](../../../agents/worktrees.md)). Opened by the person's word —
-“现有代码质
-量和注释累计的有些多了，你看怎么优化”, then “派专家优化，然后显示提交”. The five devices' comments — `column.js`, `panel.js`, `racks.js`, `chain.js`,
+“The code quality and comments
+have piled up too much; see how you'd optimise them”, then “Send experts to optimise, then show the commits”. The five devices' comments — `column.js`, `panel.js`, `racks.js`, `chain.js`,
 `transformer.js` — read again against `stage1/K20` and `stage1/K21` and paid comments-only, no code
 line moved; the dead names and their owners paid (`T8.2`), `seeded` re-owned with them. Out: any change to what a frame shows;
 a module or export a reader still has; a file another session had uncommitted when the pass was

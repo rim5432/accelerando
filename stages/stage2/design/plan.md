@@ -1,6 +1,6 @@
 # Stage 2 · The slice — the grammar, once, at final quality
 
-> Open — on the person's instruction of 2026-11-26, "你自己把琐碎的处理了，然后把stage2做了"
+> Open — on the person's instruction of 2026-11-26, "Handle the small stuff yourself, then do stage 2"
 > ([`choices.md`](choices.md) · C8). The work T1 to T25 is finished, each with its row; `P7`
 > and `P8` have no open line, `P9` is open on `T26` — the bench this stage left beside its
 > folder, its record row waiting — and `P10` is sealed on `T27`'s landing, the code read a second

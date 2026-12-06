@@ -35,8 +35,8 @@ grid pooled to fewer cells, in `film/devices/alexnet.js`.
 ## The chemistry medal's face
 
 `nobel-medal.jpg` is the medal's face for slot 10, and it is the one picture here that is not a
-licensed photograph: it is the reference the person supplied with the ask ("建模一个诺贝尔化学奖的
-奖牌"), 2048 px square, kept at 1024 px and quality 90 (349 KB).
+licensed photograph: it is the reference the person supplied with the ask ("model a Nobel Prize in Chemistry
+medal"), 2048 px square, kept at 1024 px and quality 90 (349 KB).
 
 - Handed over in conversation on 2026-12-03; an image the person generated and owns, not a frame of
   the reference film and not a library photograph.

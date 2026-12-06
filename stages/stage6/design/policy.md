@@ -10,7 +10,7 @@ page nor a constraint.
 ## Period
 
 **P1 · The five probes** — 2026-11-27 → 2026-11-28. **State: sealed.** Opened on the person's
-instruction of 2026-11-27, "不计数量并发大量专家推stage6，专注，只渲染和调优stage6设计的片段",
+instruction of 2026-11-27, "run as many experts as it takes concurrently on stage 6; focus only on rendering and tuning the shots stage 6 designed",
 kept in [`plan.md`](plan.md)'s header (`C21`, `C22`). The five windows were built as draft probes
 on stand-in content — `probes/s00`, `s01`, `s19`, `s20`, `s21`, 507 files — and read against the
 design: the disc stand 51.9 % against the design's 52.7 %, the rewind's tail carrying in lit at
@@ -22,8 +22,8 @@ tasks' build lands, not a build of their own. The hand-off rows (`K10`–`K12`) 
 design, each with its rationale row. Sealed at the person's word of 2026-12-02 that began the mount
 batch: the probes stay evidence, and none is re-rendered. It compresses T6.
 
-**P2 · The frame's mount batch** — opened 2026-12-02 by the person's instruction, "现在stage5目前做到
-这里，你把stage6着手做起来如何？", which lifted `C21`'s probe-only split for the frame's mount batch
+**P2 · The frame's mount batch** — opened 2026-12-02 by the person's instruction, "stage 5 is where it is for now —
+how about you get stage 6 going?", which lifted `C21`'s probe-only split for the frame's mount batch
 ([`choices.md`](choices.md) · C33). **State: sealed.** The admission is the five slots; the two that
 stand on nothing unbuilt mounted first. The batch mounted in the stage worktree `films/wt1`
 (branch `stage/6`, opened from the trunk `7473387` with `python tools/wt.py new 6`), writing

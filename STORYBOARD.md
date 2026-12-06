@@ -335,7 +335,7 @@ The reference's object is a world-seed sphere: a mesh shell with a bright core, 
 - joins: arrives on Frame 14's descent, leaves into the white gate with the disc blowing out
 - source: reference/00_source/original.mp4 · 57.5–63.3 s
 
-The reference's card reads “一句话，一个世界” / “一句提示词，生成一个能玩的方块世界”. The image shows the world; the line is the reference's own card, not a lab's or a builder's claim. The in-world prompt is Frame 14's and is gone here; this frame carries only the HUD card at 59.0.
+The reference's card reads “One sentence, one world” / “One prompt builds a playable block world”. The image shows the world; the line is the reference's own card, not a lab's or a builder's claim. The in-world prompt is Frame 14's and is gone here; this frame carries only the HUD card at 59.0.
 
 ## Frame 16 — The white gate
 
