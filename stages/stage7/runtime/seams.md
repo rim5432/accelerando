@@ -43,7 +43,10 @@ in frames from that seam — clear · decode · arrive · focus — and `—` wh
 f2432, slot 18's field to slot 19's credit, is the one the records already carry a measurement
 for: `stage6` · C42 read it on 2026-12-02 — the frame holding s18's terrain at f2431 and cleared at
 f2432, the two poses read as one (155.7, 242.3, 14.7 · target 160.0, 240.7, 0.0) — and C44 re-opened
-that reading on the landed `s18`: `s18-v3` returns the whole island by f2414 (`stage5` · L96), so
+that reading on the landed `s18`: `s18-v3` returns the whole island by f2414 (`stage5` · L96);
+the s18 land now gates on `frame >= PLACE.from` in `one-world.js` (L312–315) and holds its
+placed position — the return carries no world-space rise — and the f2432 reading stays open until
+the next s18 render passes C105's acceptance, so
 the picture C42 describes is not the film's any longer. Read again here, on our frames, at T1.2.
 
 ## The gates the design keeps

@@ -176,10 +176,10 @@ decides it or the object page that carries it. Its job is the meaning the code c
 |---|---|---|
 | A45 | The node holds four states on one continuity: the typed equation, the dust loaf, the orb, the island's return, handed off without a cut; one beam line and one head run through all four, and the continuity is the line, not an edit. | C17, C74, K16 |
 | A46 | The equation is type, flat ink; its grains become dust and gather into the loaf; the orb is an emissive `core`; the returning island is the world's own token set — the film's ground comes back, not a second terrain field. | C17, C74 |
-| A47 | The verb is prove, held at its weakest: the equation is written above the parked head, its grains gather into the loaf, the loaf draws onto the head into the orb, the orb whites out and bursts, and the island rises whole beneath the beam. | C17, C74 |
+| A47 | The verb is prove, held at its weakest: the equation is written above the parked head, its grains gather into the loaf, the loaf draws onto the head into the orb, the orb whites out and bursts, and the island comes back whole beneath the beam on the pull-back; the world holds still. | C17, C74 |
 | A48 | The proof does not close in the picture: the burst and the island's return are the last resolution the film allows; there is no settled result, no proof-complete line, and no model label beside the beam. | C17 |
 | A49 | The copy carries the claim and its two states — unconfirmed, disputed; the claim is announced by being written, and neither the picture nor the copy may be read as settling it. | C17 |
-| A50 | The island rises from below and is the world's own ground returned, its underside out of frame; the first three states float over `void`. | C17, C74 |
+| A50 | The island comes back into frame on the camera's pull-back and micro-lift, the world holding still; it is the world's own ground returned, its underside out of frame; the first three states float over `void`. | C17, C74 |
 
 ### The curve
 
@@ -649,7 +649,7 @@ claim's; the copy says what the world has not checked.
 
 **The imagery.** A typed equation in the one face; its grains become dust and gather into a long
 loaf tilted to the upper right; the loaf draws onto the head into an orb, which whites out and
-bursts; under the thinning field the island rises whole from below. The equation is type, flat
+bursts; under the thinning field the island comes back on the pull-back, the world holding still. The equation is type, flat
 ink; the dust is the particle field, additive and clamped; the orb is an emissive `core`; the
 island is the world's own token set, back from `one-world.js`, not a second terrain. The head is
 a thin red line through the scene. The four states and their hand-off are [`space.md`](space.md) ·
@@ -660,7 +660,7 @@ are not ours.
 **The animation language.** The verb is *prove*, held at its weakest. The scene is an equation that
 becomes dust, then an orb, then the world's return: a stand while the equation is written above
 the parked head; a sway that gathers the dust into the loaf; the loaf draws onto the head into
-the orb; the orb whites out and bursts; the island rises; the camera pulls back to its hold. The
+the orb; the orb whites out and bursts; the island comes back; the camera pulls back to its hold. The
 grammar is type → gather → orb/burst → island → pull-back/hold. The proof does not close in the
 picture: the burst and the island's return are the last resolution the film allows.
 
@@ -716,7 +716,7 @@ than in a longer wait.
 **The failure / the check.** The failure is a proof that reads as settled: a proof-complete line, a
 triumphant swell, an orb that closes the argument; or the reverse, an equation with no loaf and no
 island. The check: a hold still shows the equation, the loaf and the orb; a strip across the
-window shows the writing, the gather, the burst, the island's rise and the pull-back; the copy carries
+window shows the writing, the gather, the burst, the island's return and the pull-back; the copy carries
 the claim and its two states — unconfirmed, disputed — and no verdict; the arrival is the loudest event on the grid; the still is set
 beside *The imagery* and *The camera language* at the gate (K12).
 

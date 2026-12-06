@@ -523,8 +523,9 @@ evidence, and `finale-cloud.js` is retired.
   for the equation, the dust loaf and the orb, and `one-world.js` for the island's return. **Comes
   to:** the equation is written above the parked head; its grains become dust that gathers into a
   long loaf tilted to the upper right; the loaf draws onto the head into an orb, which whitens
-  and bursts; under the thinning field the island rises whole from below, the beam standing on
-  it, and holds. One beam line and one head through all four; no cut.
+  and bursts; under the thinning field the slot 15–17 island comes back into frame as the camera
+  pulls back and micro-lifts, the beam standing on it, and holds; the world holds still, the land
+  does not rise in world space. One beam line and one head through all four; no cut.
 - **T9.2** The camera. `STORYBOARD.md` · Frame 18: the stand from black through the
   writing (f2208–2266); a sway to the eye's left f2266–2340 that swings the loaf's near end
   against its far one and settles in front of the head; the locked centre through the orb's
@@ -533,15 +534,20 @@ evidence, and `finale-cloud.js` is retired.
   over 224 f, 39.90° cumulative view turn (23.35° direct), peak 359.88 px/f at f2384–2386; r 0 on
   every key.
 - **T9.3** The picture. The window rendered at `--quality draft`, the stills, the seek test.
-  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the island begins to rise at
-  f2380 and is whole by f2414; the copy's claim and its two states, and no verdict, wait for stage 1's strings
+  **Comes to:** 1080 × 1920, 30 fps, every frame of the slot; the land first enters frame at
+  f2380 and stands whole by f2414, carried by the camera's pull-back — P6 keys, the world itself
+  stays put; the copy's claim and its two states, and no verdict, wait for stage 1's strings
   at the mount (`C24`).
 
-**Status.** Built — P6, landed (`C74`, `L96`–`L98`, `3e6e965`). The clip `work/stage5/s18/s18-v3.mp4` (f2208–2432,
+**Status.** Built — P6, landed (`C74`, `L96`–`L98`, `3e6e965`). The P6 clip `work/stage5/s18/s18-v3.mp4` (f2208–2432,
 224 frames, 1080 × 1920, 30 fps, 13,710,632 B, sha1
-`78ABC4B1D5A45672BF7738C13F8B64246E323534`) rendered the window; it is no longer on the shelf,
-and the current cut reaches only the first 0.6 s of slot 18. The first cut uses the dust loaf
-and the orb, no `finale-cloud.js`; the island returns from `one-world.js` after the burst, so the
+`78ABC4B1D5A45672BF7738C13F8B64246E323534`) rendered the old-clock window; it is no longer on the shelf,
+and the current cut reaches only the first 0.6 s of slot 18. **Superseded.** That P6 clip is a
+different product from the current P9 cut `s18-space-v3.mp4` (162 f / 5.400 s / 7,597,892 B), which
+is the valid-but-not-accepted version; the ending stays open on the pitch and the dust (`C106`, `L122`).
+The first cut uses the dust loaf
+and the orb, no `finale-cloud.js`; the island returns from `one-world.js` after the burst, the land
+holding its placed position and the return a camera move (`C104`), so the
 last ground is the world the act proved, not a second terrain field. The camera line is the
 generated one above; `check` reports one layout finding at 81.099 s (the `10,000 agents` sub
 overlapping the HUD line), nine craft warnings (including a 3.25 s dead stretch at
@@ -654,7 +660,8 @@ the reference does in each of the seven windows, what ours does, and the number 
   rim of light and recedes, the dive smears it; the grey vignette goes.
 - **T14.5** Slot 18. The strokes' dust is a tilted slab the beam passes through, not a comet; it
   draws onto the head into an orb, the orb bursts radially, the field hangs with its labels along the
-  beam, and the world that rises under it is the one the camera left, at its own scale.
+  beam, and the world that comes back into frame under it is the one the camera left, at its own
+  scale; the land holds still, its entry the camera's move (`C104`).
 - **T14.6** Slots 19–21. The head's measured path — in from the top along the diagonal, the stop, the
   one step right, the stop — the island as the curve's own node rising to its tip, the flat arm lying
   in depth with its year marks, and the dive that lands on the opening terrain.
@@ -662,7 +669,7 @@ the reference does in each of the seven windows, what ours does, and the number 
   any window outside 15–21.
 - *Comes to:* `L112` and the rows after it.
 
-**Status.** `T14.1` done — `L112` (`C98`); `T14.2` done — `L114` (`C100`); `T14.3` done — `L113` (`C99`); `T14.6` part — `L115` (`C101`), the reveal's node; the head's measured path open; `T14.4` part — `L116` (`C102`), the burst and the rim; the camera's recede open; `T14.5` open.
+**Status.** `T14.1` done — `L112` (`C98`); `T14.2` done — `L114` (`C100`); `T14.3` done — `L113` (`C99`); `T14.6` part — `L115` (`C101`), the reveal's node; the head's measured path open; `T14.4` part — `L116` (`C102`), the burst and the rim; the recede stands on the delivered `line-14-17-v2.mp4` (`L120`), the white gate's entry easing open; `T14.5` open — `s18-space-v2.mp4` rejected, `s18-space-v3.mp4` landed but not accepted: the pitch reads as an overhead map and the particles as star/snow dots (`C106`, `L122`). The 13/14 particle stream was withdrawn whole on the owner's ruling (`C103`, `L118`).
 
 ## Staging and camera
 
@@ -682,7 +689,7 @@ ledger, the throws and first numbers are owed to the build's camera line
 | 15 | Raise the floating island from seed 1728 — radius 30 blocks, born column by column out of step, whole before the lift; mount the continent it opens onto from f1712 (R 300, no sea, the cut's art, v4 measure; whole at entry); the sky quad, the sun's pass, the bloom toward the gate; no in-world prompt; the HUD card at 59.0 | Stage the entry over the island, the river climb through the lake and gorge to the col at f1875, the lift there; one generated curve across s14–s15; the lens opens 66° over the entry | Row 15 |
 | 16 | Keep slot 15's world standing; its own light washes it to the gate's `paper`; the gate layer holds nine frames; the HUD steps out itself | The lift's tail into a climb over the continent to a 460 u top-down rest at f1996, then no move; the light does it; 66° through the gate | Row 16 |
 | 17 | The white continent out of the white, hanging whole; then the ground rushing up and streaming past into black; the head at the origin | A 66° dive through the white, a turn/pitch to level, 38° only under the black gate, then the stand | Row 17 |
-| 18 | Hand off the four states without a cut: typed equation, dust loaf, orb, the island returning from below | A stand through the writing, a sway, a locked centre for the orb and burst, and a pull-back to the island's hold | Row 18 |
+| 18 | Hand off the four states without a cut: typed equation, dust loaf, orb, the island brought back on the pull-back | A stand through the writing, a sway, a locked centre for the orb and burst, and a pull-back to the island's hold | Row 18 |
 
 ### Per-slot reading
 
@@ -737,10 +744,10 @@ effects, the sound events and the mount are the mount batch's (`T11`, `C24`).
   curve* block; no whip, no roll. Check: motion to the last lit frame, then black (K7); the date
   reads on `dip`.
 - **Slot 18 · Navier–Stokes.** Set: the equation is written, its grains gather into the dust loaf,
-  the loaf draws into the orb, the burst thins, and the island rises from below; one beam line
+  the loaf draws into the orb, the burst thins, and the island comes back on the pull-back; one beam line
   through all four. Camera: the stand, sway, locked centre and pull-back to the island of
   [`camera.md`](camera.md) · Slot 18, and its *The path curve* block. Check: the hold still shows
-  equation, loaf and orb; the strip shows writing, gathering, burst, island rise, pull-back; the
+  equation, loaf and orb; the strip shows writing, gathering, burst, island return on the pull-back; the
   copy carries the claim and its two states — unconfirmed, disputed — and no verdict.
 
 ## The act's nodes
@@ -757,7 +764,7 @@ voxels.
 | 15 | 1728–1888 · 160 f | 2026.06 · "One sentence, one world." | "A single prompt builds a playable block world." | The floating island from seed 1728, born column by column, drawn in linear light, water its own pass; the continent it opens onto from f1712 (R 300, no sea, the cut's art; whole at entry); the sky quad and the sun's pass; the bloom toward the gate; no in-world prompt; the HUD card at 59.0; verb *generate* | An entry over the island; a river climb through the lake and gorge to the col at f1875; a lift there; the lens opens 66° over the entry |
 | 16 | 1888–1968 · 80 f | 2026.06 · — | No copy; the year holds. | Slot 15's world standing, washed by its own light; the gate holds its nine frames; 66° through the gate | The lift's tail into a climb to a 460 u top-down rest at f1936, then none |
 | 17 | 1968–2048 · 80 f | 2026.06 → 09 · — | No copy; the year holds. | The white continent out of the white, then the ground streaming past into black; the gate holds its last frames | A 66° dive, a turn to level, 38° under the black gate, then the stand |
-| 18 | 2048–2432 · 384 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a dust loaf, an orb, the island returning; verb *prove* | A stand; a sway; a locked centre; a pull-back to the island |
+| 18 | 2048–2432 · 384 f | 2026.09.01 → 09.08 · "Navier–Stokes" | "10,000 agents, 88 hours; unconfirmed, disputed." | A typed equation, a dust loaf, an orb, the island returning on the pull-back; verb *prove* | A stand; a sway; a locked centre; a pull-back to the island |
 
 The act is built in four batches, in time order: 11–12 line, tree and figure; 13 the self-building
 lineage; 14–17 the world-seed and its island, then the white, then the black; 18 the proof's
