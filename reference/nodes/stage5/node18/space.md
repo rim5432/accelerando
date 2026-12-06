@@ -12,8 +12,10 @@
      right, drifting while it holds.
   3. **Volume** (orb) — the loaf drawing onto the head into an emissive `core`, then the
      white-out and radial burst.
-  4. **World** (the island) — slot 15's own island rising whole from below, the world's token
-     set back through `one-world.js`; not a second terrain, and no instanced field.
+  4. **World** (the island) — the miniature pixel island returns across the lower half:
+     full-width, overflowing left and below, the red line running out of the island's core
+     past the top edge, suspended dust over the black ground; the world's token set back
+     through `one-world.js`; not a second terrain, and no instanced field.
 - **What stands.** A typed equation in the one face; its grains become dust and gather into the
   loaf; the loaf draws onto the head into the orb; the orb whites out and bursts; the island
   rises. The head is a thin red line through the scene. No model label beside the beam, no
@@ -32,7 +34,13 @@
 - **Ours, built (`C74`, `L96`).** The equation is written at the stand; the grains gather into
   the loaf; the loaf draws onto the head; the orb bursts; the island begins to rise at f2372 and
   stands whole at f2412. The island is slot 15's — same token set, same water, same sky — and it
-  returns as the world's answer to the proof, not as the reference's grey terrain.
+  returns as the world's answer to the proof, not as the reference's grey terrain. The world is
+  held static for the return in `one-world.js`: the RETURN drop is removed, `continent.visible`
+  is simplified to `frame >= PLACE.from`, and the island rise line is deleted.
+- **Current pass (`s18-space-v3`, open).** The island fills the lower half full-width and
+  overflows left and below; the red line climbs from the island's core out past the top edge;
+  the dust hangs over the black ground. The pass is **not accepted**: the camera dip reads
+  too high, toward a top-down map, and the suspended-dust sprinkle does not read right.
 - **Light / material.** Type flat; dust additive and clamped; the orb emissive `core`; the
   island's own materials, its water its own pass, the sky quad filling the far band.
 - **Entrance · exit.** Arrives on slot 17's black stand; leaves as the beam climbs for the
@@ -45,5 +53,7 @@
 - **What it affords.** A stand for the equation; a sway across the loaf's two ends; the locked
   centre for the orb and its burst; a pull-back for the island's return. The node is the act's
   only one that changes family inside itself, and the last one to carry the world's tokens.
-- **Open.** The HUD's `10,000 agents...` line overlaps the HUD band at 81.099 s; the row is
-  open, not accepted (`L96`).
+- **Open.** (1) The slot-18 ending camera and particles are the only rejected item:
+  `s18-space-v3` holds the dip too steep and the dust sprinkle wrong ([`evidence.md`](evidence.md)
+  · Open items). (2) The HUD's `10,000 agents...` line overlaps the HUD band at 81.099 s; the row
+  is open, not accepted (`L96`).

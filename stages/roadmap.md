@@ -118,6 +118,9 @@ The words the gates use, and the test that settles each:
 | Nothing is typed | Every window is generated: the table equals the generator's output when the generator is run again, and no layer carries a duration of its own — a search of the film's code, outside the generator and its table, for a literal duration is empty |
 | On the clock | Each event the design puts on the grid lands within half a frame of its pulse |
 
+A stage may carry its own slot-specific acceptance criteria in its README; stage 5's
+*Slot-18 ending · acceptance criteria* is the current example.
+
 **How a stretch is watched.** *Played at speed* is a file, not a preview: the stretch rendered as
 a span, `npx hyperframes render --start <s> --end <s> --quality draft`, which carries the span's
 sound. A preview's playback depends on the machine holding the frame rate, and on this one that is
@@ -232,7 +235,7 @@ scaffolding's, not the task's: a task may be open with its scaffold retired, or 
 standing. A `standing` row's *Exits at* names the payer's line, written `stage<N>/T<n>`, or its line
 `stage<N>/T<n>.<m>`, where the payer's plan carries it. It decides nothing
 and binds nothing; it is read from the plan header and with the plan at the gate, and
-`tools/stage_check.py` reads its completeness where a stage carries one. A stage that is open today
+`tools/stage_check.py` reads its completeness where a stage carries one. A stage that is open
 writes the rows of its finished tasks once, from its log and its tree, and the rows of its tasks to
 come before their first line is worked. It is not one of the five, and a stage that does not carry
 one owes only what the older rule said: it clears its own `work/stage<N>/`.
@@ -271,7 +274,7 @@ in, and ties it to a `Plan` task range. The plan is the expansion and the sheet
 the compression: every task belongs to a period, which claims its set in `Compresses`, and a
 period's work that no task carries is a task to write, not a dash. It is entered from the plan
 header, admitted by a `system` row; no `K` row binds it. The form is stage 1's, which owns the
-standard (`stage1` · C85); stage 0's sheet was its first application. Only stages 0–3 carry one today.
+standard (`stage1` · C85); stage 0's sheet was its first application.
 
 A row is cited as its path and its ID: `stages/stage0/design/choices.md · C2`, or
 `stages/stage0/design/rationale.md · R1`.
@@ -381,6 +384,12 @@ Three things say so, and none of them depends on being remembered:
   expression, a glob, a placeholder, a skill name and an upstream package path are not citations;
   a non-existent path is accepted as declared only on the line of the `T`/`K`/`C`/`L` row that
   creates or removes it. A markdown link must resolve, and its fragment must name a heading.
+  Run it from the repository root. The script's base (`ROOT`) follows the script's own location,
+  not the shell cwd: invoking the copy under a `films/wtN` worktree sets the base to that
+  checkout, which does not materialize the untracked `renders/`, `work/` and reference source
+  dirs, and inflates the unresolved count; calling the root script from a worktree cwd still
+  resolves against the real root. A high unresolved count from a worktree copy is a location
+  artifact, not a document defect.
 - **The guide says it.** [`rebuild-stage.md`](../agents/guides/rebuild-stage.md), *Working a
   line*, step 3.
 

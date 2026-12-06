@@ -77,38 +77,31 @@ aligned, 24.5 one frame either side
 `-c copy`; audio is decoded to PCM and encoded once, because AAC priming would put about 20 ms at
 every join. Acceptance looks at the same cuts, seams included.
 
-## Now
+## The stages
 
-- Stage 0: open; its proofs are in (the ride, the moves, the follow), and the design's twenty-two
-  rows have run on its table (T7.7). Its policy keeps the stack sealed and the tools the one scope
-  in hand ([`stages/stage0/design/policy.md`](stages/stage0/design/policy.md) · P2); its gate is the
-  package, not a sign-off.
-- Stage 1: open; its design and deliverables are in — `BRIEF.md`, `STORYBOARD.md`, `frame.md`, the
-  roadmap, and the plans of stages 2–10; the one-line thesis is adopted (C38), and its gate is a
-  record, not a sign-off.
-- Stage 2: open since 2026-11-26; the slice is built end to end and was read on 2026-11-27 under the
-  person's delegation (C57) — `renders/stage2-slice.mp4` is the clip, `renders/stage2-whole.mp4` the
-  whole film as it stood. The slice set the bar the acts are held to; they have since outgrown it.
-- Stage 3 · Our games: open; the slice covers slots 2–3 at final quality, and the act builds 4–5 on
-  the stack it proved.
-- Stage 4 · The field: open, and its five windows are in the film — the five devices, the systems
-  they changed and the HUD's note landed at `d3f1b1f`; it still owes the act's draft played against
-  the temp track, and the person's read ([`stages/stage4/README.md`](stages/stage4/README.md)).
-- Stage 5 · The proof: open, and its continent hookup has landed as `2503a67`; the current cut —
-  f1668–2224, 18.6 s — is `renders/stage5/final-check5-share.mp4`, and the owner's read is pending
-  ([`stages/stage5/README.md`](stages/stage5/README.md)). The worktree is gone.
-- Stage 6 · The frame: the five windows stand on the trunk — slots 19–20 at `adf10f1`, slots 0, 1
-  and 21 mounted 2026-12-05 (`C48`, `L27`) — and the picture is whole from f0 to f2739. The
-  mount batch is sealed (`C49`); the one broken join is s18 → s19 at f2432, re-based by `C44`
-  and handed to stage 7. The last node, the island disc at the top of the J, is stood. The person's
-  word of 2026-12-05 closes the act's read — the whole film is done (`C51`) — so stage 6 is done.
-- The **whole picture** — all 22 nodes, f0–f2739 — is built and assembled through stage 6. Stages
-  7–10 are post, not missing content: the seams, the lens, the sound and the lock. The current
-  full-film master is still stage 10's; the last whole-film encode is the 2026-11-27 skeleton at
-  `renders/stage2-whole.mp4`, and stages 3–6 supersede its spans.
-- Stages 7–10: design only, none open.
-- The sound is still the temp track, `assets/audio/temp/track.wav`; the Csound orchestra under
-  `film/audio/` is stage 9's bench, unwired until that stage opens.
+Which stage is building is the session's fact, not this page's: it is said when the work is handed
+over, and written in that stage's folder. This page maps the stages; each one's state is in its own
+records — `design/policy.md` where it carries one, `plan.md`, `runtime/log.md`, and the README where
+it has one. A stage that carries a README keeps its one-page state there.
+
+| Stage | What it is | Slots · seconds |
+|---|---|---|
+| [0 · Tech init](stages/stage0/design/plan.md) | The environment: the stack, its tools and what a frame costs | the stack |
+| [1 · Design](stages/stage1/design/plan.md) | What our film is, and why | all 22, as text |
+| [2 · The slice](stages/stage2/design/plan.md) | The pilot: one stretch at final quality, setting the bar | 2–3 · 6.400 s |
+| [3 · Our games](stages/stage3/design/plan.md) | An act shot whole | 2–5 · 12.800 s |
+| [4 · The field](stages/stage4/design/plan.md) | An act shot whole | 6–10 · 20.800 s |
+| [5 · The proof](stages/stage5/design/plan.md) | An act shot whole | 11–18 · 43.733 s |
+| [6 · The frame](stages/stage6/design/plan.md) | The beginning and the end as one object | 0, 1, 19–21 · 13.966 s |
+| [7 · The seams](stages/stage7/design/plan.md) | The joins, frame by frame | — |
+| [8 · Polish](stages/stage8/design/plan.md) | The lens and the finish | — |
+| [9 · The sound](stages/stage9/design/plan.md) | The soundtrack | — |
+| [10 · The lock](stages/stage10/design/plan.md) | The master, delivered | the whole film |
+
+The spans are one picture: stages 3–6 build them, and the film runs whole from f0 to f2739 once
+stage 6's mount batch closes the frame. Stages 7–10 are post — seams, lens, sound, lock — not
+missing content. The whole-film master is stage 10's to make; the soundtrack, stage 9's
+(`film/audio/`, the Csound orchestra).
 
 ## License
 

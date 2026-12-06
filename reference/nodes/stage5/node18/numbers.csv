@@ -6,13 +6,15 @@ reference_sec_len,14.2,s,,reference/07_timeline/nodes.csv,
 ours_t0,73.600,s,f2208,film/timing.js s18,
 ours_t1,81.067,s,f2432,film/timing.js s18,exclusive
 ours_frames,224,frame,f2208,film/timing.js s18,
-clip_frames,224,frame,f2208–2432,work/stage5/s18/s18-v3.mp4,SHA1 78ABC4B1D5A45672BF7738C13F8B64246E323534
-joined_clip_frames,395,frame,,work/stage5/s18/s17-18-v4.mp4,SHA1 A38EF2B7126CAE5989AB528D37D567A05790198F; s17+s18 joined
+clip_frames,162,frame,f2208–2432,work/stage5/s18/s18-space-v3.mp4,current pass; open, not passed; 5.400 s; 7,597,892 B
+clip_p6_frames,224,frame,f2208–2432,work/stage5/s18/s18-v3.mp4,withdrawn P6 clip; SHA1 78ABC4B1D5A45672BF7738C13F8B64246E323534
+clip_vortex_frames,222,frame,,work/stage5/s18/s18-vortex-v2.mp4,valid but flagged: counter-rotation unproven; 7.400 s
+joined_clip_frames,395,frame,,work/stage5/s18/s17-18-v4.mp4,SHA1 A38EF2B7126CAE5989AB528D37D567A05790198F; s17+s18 joined; off the shelf
 camera_poses,86,count,f2208–,stages/stage5/runtime/log.md L96,
 camera_travel,11304.6,table px,f2208–2431,stages/stage5/runtime/log.md L96,
 camera_view_turn_cumulative,39.90,degree,f2208–2431,stages/stage5/runtime/log.md L96,
 camera_view_turn_direct,23.35,degree,f2208–2431,stages/stage5/runtime/log.md L96,
 camera_peak_speed,359.88,table px/f,f2384–2386,stages/stage5/runtime/log.md L96,
-island_rise_start,2380,frame,f2380,stages/stage5/runtime/log.md L96,
-island_whole,2414,frame,f2414,stages/stage5/runtime/log.md L96,
+island_rise_start,2380,frame,f2380,stages/stage5/runtime/log.md L96,P6-era; the island rise line is deleted in the current one-world.js
+island_whole,2414,frame,f2414,stages/stage5/runtime/log.md L96,P6-era; the island rise line is deleted in the current one-world.js
 hud_overlap,81.099,s,,stages/stage5/runtime/log.md L96,open; "10,000 agents..." overlaps the HUD band

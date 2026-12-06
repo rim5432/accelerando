@@ -25,6 +25,27 @@ to 4.72° a frame; HUD smoke rows carry a 1 px / 0.22 shade. K6 on the pre-surve
 black corners. The worktree is gone — the continent hookup landed as `2503a67`; the cut was sent to the owner's Feishu self-chat on
 2026-12-04, and the owner's read is pending.
 
+**Current state (pending pass, 2026-12-06).** Trunk is at `0455140`, with the day's documentation
+sync uncommitted on the root and node pages (no code). A new `films/wt1`
+carries the pending P9 pass: 25 uncommitted files, all pending commit under the same P9 list —
+20 pass code/table files (`STORYBOARD.md`, `film/timing.js`, `tools/clock/timing.json`,
+`one-world.js`, the four `continent/` modules, `world-seed.js`, `equation-flow.js`,
+`self-build.js`, the four layer HTMLs, `camera.js`, `curve.js`, `design/choices.md`,
+`design/rationale.md`, `runtime/log.md`) plus five records synced this round
+(`design/plan.md`, `design/aesthetic.md`, `design/constraints.md`, `stage7/runtime/log.md`,
+`stage7/runtime/seams.md` — `C104`–`C106`, `R117`, `L119`–`L122`, the A47/A50/K9 slot-18
+wording, the seams f2432 line, the stage7 log L3 ledger row). The records are written this
+round but uncommitted, not landed. The Feishu self-chat ledger for this pass: items 1 and 4 are void;
+items 2, 3, 5 and 6 are valid; item 6 is `s18-space-v3` (chat positions 280/281), valid as a
+delivery and rejected as a cut — the dip and the sprinkle fail the slot-18 gate below, and no later
+cut exists; there is no item 7.
+
+**Standing ruling · s13–s14 particle stream (frozen).** The 13/14 stream is the rolled-back
+approved version and must not be reworked. `film/devices/self-build.js` is restored to SHA1
+`17D622ACDDD726DECBD64BF0F387389F7D535787` (46,457 B); the valid clip is
+`s13-14-stream-rev.mp4` (262 f / 8.733 s / 9,519,407 B). `s13-14-stream-v2.mp4` is withdrawn,
+and the earlier "particle long tail 58–72 px" conclusion is void.
+
 **The survey (trial, `C76`).** On the owner's ask, the finished continent takes a 32-block
 macro-chunk survey: a 14 u lit band crosses it from the south rim to the north over f1960–2004
 (z 40 → −300), a dark seam at each chunk and a per-chunk tone, the water seam only. No vertex
@@ -58,10 +79,12 @@ in the plan.
 |---|---|---|
 | probes | `probes/` | the eight cut devices are complete and committed; `s15-continent` is the continent's v4 R&D record, its code now copied into the cut |
 | slice | `snapshots/slice-s12/` | one 144-frame vertical slice for s12; evidence, not the accepted shot (`C47`) |
-| worktree | `films/wt1/` (branch `stage/5`) — gone | the rebuilt middle run and the P6 proof act — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the P6 build committed `1557993` (kept on `archive/stage5-1557993`) and landed (`C74`; `3e6e965`, `L98`); the continent hookup landed as `2503a67`; the branch and worktree were removed with the land (`L108`) |
+| worktree | `films/wt1/` (branch `stage/5`) — removed after the 2026-12-05 land; reopened for the pending P9 pass (see Current state) | the rebuilt middle run and the P6 proof act — `film/`, `STORYBOARD.md`, the probe copies; the middle run committed `bfcbcce` and landed (`C46`, `C72`; `L90`), the P6 build committed `1557993` (kept on `archive/stage5-1557993`) and landed (`C74`; `3e6e965`, `L98`); the continent hookup landed as `2503a67`; the branch and worktree were removed with the land (`L108`) |
 | stage dossier | [`reference/nodes/stage5/`](../../reference/nodes/stage5/README.md) | act index, eight node folders and the copy/sequence records — set, camera, evidence, numbers; moved from `design/` 2026-12-02 |
 
 No slot is frozen as a baseline; the log's audit rows are the acceptance record, not a freeze.
+The one standing exception is the s13–s14 particle stream (see *Standing ruling · s13–s14
+particle stream*): that rolled-back version is approved and must not be reworked.
 
 ## What exists now
 
@@ -82,12 +105,23 @@ No slot is frozen as a baseline; the log's audit rows are the acceptance record,
   `final-check5` (558 f / 18.600 s; `final-check4.mp4` is its pre-survey twin); the only local
   copy is the share archive at `../../renders/stage5/final-check5-share.mp4`; the
   pre-raise `series.mp4` and the review stills were removed with the 2026-12-05 land.
+- The pending P9 pass's review clips (work shelf, `films/wt1`): `s13-14-stream-rev.mp4`
+  (262 f / 8.733 s / 9,519,407 B) valid — the frozen 13/14 stream; `line-14-17-v2.mp4`
+  (320 f / 10.6667 s) valid, with the mountain-pass末段 gap still open (g1872–1876 MAD
+  4.03–4.18 against the 5 target); `s18-vortex-v2.mp4` (222 f / 7.400 s) valid but flagged —
+  twin vortex formed, pixel-level counter-rotation unproven; `s18-space-v3.mp4`
+  (162 f / 5.400 s / 7,597,892 B) current but not passed. Withdrawn: `s13-14-stream-v2.mp4`,
+  `s18-space-v2.mp4`.
 - Every slot still carries an open row in the audit: s11 fan, s12 16 stations, s13 exposure, s14
-  band silhouette, s15 detail scale, s16 halo outline, s17's pixel ledger, s18's HUD overlap at
-  81.099 and its pixel ledger. The 85.05–88.30 s dead stretch belongs to slot 20, not this act.
+  band silhouette, s15 detail scale, s16 halo outline and the white-field entrance easing too
+  fast (f288 MAD 21.9; 285→286 step 10.07), s17's pixel ledger, s18's camera and particles
+  (the only rejected item), its HUD overlap at 81.099 and its pixel ledger. The 85.05–88.30 s
+  dead stretch belongs to slot 20, not this act.
 
-**Hand-off note (2026-12-05).** The stage is landed; `films/wt1` and branch `stage/5` are gone.
-The log keeps each row's then-state: `uncommitted` there is history, not today. The stage's old
+**Hand-off note (2026-12-05).** The stage was landed then; the old `films/wt1` and branch
+`stage/5` were removed with that land. The log keeps each row's then-state: `uncommitted` there
+is history, not today. A new `films/wt1` is open for the pending P9 pass recorded under *Current
+state (pending pass, 2026-12-06)*. The stage's old
 work shelf is gone; any path into it in the log or plan is historical provenance,
 not a live file. The current cut's share and cover are under `renders/stage5/`;
 `s17-v4.mp4` is archived at `renders/stage5/s17-v4.mp4`; `stage5-full-act.mp4` is the 43.733 s
@@ -141,5 +175,24 @@ opinion.
 
 s11 built; s12 delivered and accepted (`L78`); s13 → s14 → s15 built and sealed at P4, landed on the trunk (`L90`);
 s16 → s17 → s18 built as P6's first cut (`C74`), landed (`3e6e965`, `L98`), open on s16's halo
-outline, s17/s18's pixel ledgers and s18's HUD overlap. One scene is done only when its record
-reads clean; until then the record keeps saying it is open.
+outline, s17/s18's pixel ledgers, s16's white-field entrance easing, and s18's camera, particles
+and HUD overlap. One scene is done only when its record reads clean; until then the record keeps
+saying it is open.
+
+## Slot-18 ending · acceptance criteria
+
+The slot-18 ending passes only when all five read on a still or a strip (reference-relative,
+1080-wide frame):
+
+1. **Grazing, not a map.** The low-angle read must not come across as a top-down map of the
+   island.
+2. **Top-outline variance.** The adjacent-column height variance of the land's top contour is at
+   least the reference's in the same phase.
+3. **Foreground trees.** Foreground tree vertical segments are ≥ 5 px at 1080.
+4. **Mountain cluster.** The mountain is one cluster biased right; width ≤ 40 % of frame, height
+   ≤ 20 % of frame height.
+5. **Suspended dust.** The burst covers at least the reference's same-phase coverage; dust falls
+   2–4 px/s at 1080; on the stand only sparse star dust remains; no second sprinkle.
+
+The current `s18-space-v3` pass fails this gate on tests 1 and 5 (dip too steep; sprinkle
+wrong); it is open, not accepted.

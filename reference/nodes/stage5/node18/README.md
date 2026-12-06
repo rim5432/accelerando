@@ -6,8 +6,8 @@
 | Anchor | |
 |---|---|
 | Reference | idx 18 · f1944–2370 · 64.8–79.0 s |
-| Ours | s18 · f2208–2432 · 73.600–81.067 s; clip `s18-v3` 224 f, no longer on the shelf; the current cut `final-check5` reaches only its first 0.6 s |
-| Mark | built · landed; the full `s18-v3` clip is no longer on the shelf; the current cut `final-check5` reaches only its first 0.6 s |
+| Ours | s18 · f2208–2432 · 73.600–81.067 s; current space pass `s18-space-v3` (162 f / 5.400 s) on the work shelf, **open — not passed**; the P6 `s18-v3` 224 f clip and the joined `s17-18-v4` are off the shelf |
+| Mark | built · landed at P6 (`3e6e965`); the current `s18-space-v3` pass is an open candidate, not accepted — the camera dip is too steep and the particle sprinkle reads wrong; see [`evidence.md`](evidence.md) · Open items |
 | HUD | 2026.09.01 → 09.08 · Navier–Stokes · "10,000 agents, 88 hours; unconfirmed, disputed." |
 | Set | Four states — equation, dust loaf, orb, the island returning |
 | Move | stand, sway, locked centre, pull-back to the island |

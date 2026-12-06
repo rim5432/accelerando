@@ -4,12 +4,19 @@ This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS 
 animations (GSAP by default) that the `hyperframes` CLI previews in the browser and renders to
 MP4.
 
-**Read in this order.** This file, for what the project is and how to work in it. Then, for
-anything that builds, [`stages/roadmap.md`](stages/roadmap.md), for how the build is staged. Then
-`/hyperframes`, for how HyperFrames itself works. Then, for a rebuild task,
+**Read in this order.** This file, for what the project is and how to work in it. Then the state:
+[`README.md`](README.md) · *The stages* for what each stage is and where its record lives, and the
+README or `design/policy.md` of the stage this session is building for its ledger. Which stage that
+is comes from the person, not from a page. Then, for anything that builds,
+[`stages/roadmap.md`](stages/roadmap.md), for how the build is staged. Then `/hyperframes`, for how
+HyperFrames itself works. Then, for a rebuild task,
 [`agents/guides/rebuild-stage.md`](agents/guides/rebuild-stage.md) — how a task sits in a stage —
 and the guide of its kind; for any other task, the guide it matches, in
 [`agents/guides/`](agents/guides/README.md).
+
+A cold start is over when you can say three things without opening another page: which stage owns
+the change, which file it is written in, and which check proves it. If you cannot, the page you
+skipped is the one that says so — not a summary page to be added beside it.
 
 ## Code
 
@@ -45,14 +52,15 @@ reference film's length and frame rate, taken from its capture
 ([`reference/00_source/probe.json`](reference/00_source/probe.json)), which is 480 × 852. A departure
 from them is a decision, and is written down as one.
 
-**State of the build.** Read the stage's policy sheet first, not this page:
-[`stages/roadmap.md`](stages/roadmap.md) gives the order. A plan stays open; its policy sheet says
-which scope is in, sealed, frozen or out, and the stage with an open scope is the one in progress.
-Its `plan.md` says what it builds, its `runtime/log.md` what is done; where it carries one,
-`design/scaffold.md` says what each task's process must leave — the row written with the task, from
-the day it is cut into the plan — and the step that removes it. Where
-a stage carries no policy sheet, its plan's *Open* / *Not open* line is the only state it has. The
-root composition is at the target format; what it mounts is what exists.
+**State of the build.** This page carries no state, by rule. One owner per fact: the stage that is
+building owns its ledger — `design/policy.md`, where the stage carries one, for the period's line
+(sealed, open, frozen or out, with a `Plan` range and the `R` row that argues each status);
+`plan.md` for what it builds; `design/scaffold.md`, where it carries one, for what each task's
+process must leave and the step that removes it; `runtime/log.md` for what a run produced; and its
+README, where it has one, for the state in one page. A stage without a policy sheet keeps its plan's
+*Open* / *Not open* line. Which stage is building this session is the person's word, not a page's:
+fix it in that stage's folder when work starts, and leave it there when it ends. The root
+composition is at the target format; what it mounts is what exists.
 
 **Language.** Everything authored in this repository is written in English: documents, comments,
 file names. The reference's own on-screen strings are quoted data.
@@ -90,7 +98,7 @@ film is, `stages/` is what the build did.
   whose build has finished owns no file in `film/`; its policy sheet seals that scope, and reopening
   it takes a new period row — its records say what it built, and `git` says when.
 
-**Now.** The split has landed, as stage 2's `C20`: the five compositions stand in `film/layers/`,
+**The split, as landed** (stage 2's `C20`). The five compositions stand in `film/layers/`,
 the six systems in `film/systems/`, the one table in `film/timing.js`, and its generator and two
 checks in `tools/clock/`. `stages/stage2/` holds the record, its probes and the scripts that take a
 run. Every file from here is written in `film/`; nothing new is written under a stage folder but a
@@ -133,8 +141,8 @@ the macro line — what is sealed, open, frozen or out — and the `Plan` admiss
 scope to a task range. It is entered from the plan header, admitted by a `system` row; no `K` row
 binds it. A status names the period that set it, a move is written `P3 ← P1` with its reasons
 chained, and `## Standing` records what the sheet judged the stage worth in that period. It is read
-before the plan. Only stages 0–3 carry one today; a stage without
-one keeps the older *Open* / *Not open* plan line until it has a period worth labelling.
+before the plan. A stage without one keeps the older *Open* / *Not open* plan line until it has a
+period worth labelling.
 
 **Two kinds of task.** *What does the original do?* is reference work. It is answered from the
 evidence and written into the reference's script, timeline and notes. *What should our film do?* is
@@ -147,6 +155,11 @@ until it is done. A commit is the build's narrative, and cites the records it ch
 ([`Git`](stages/roadmap.md#git)).
 
 **When a document and the data disagree**, the data wins. Correct the document where it stands.
+
+**A finish writes state to its owner.** A run's result goes to the stage's `runtime/log.md`; a change
+of what stands, to that stage's README, where it has one; a decision, to `design/choices.md`, and its
+reason to `rationale.md`. No fourth place: a summary page beside them is a second copy of the state,
+and the second copy goes stale first.
 
 **What the person is shown.** The tools carry the numbers; the person carries the judgment of
 expression. Keep the two apart.
@@ -355,6 +368,23 @@ dot-sourcing the helper for your shell — the first lines of [Commands](#comman
   path alone, or move it for every agent in one step — a cache per session splits the slot, and
   two renders then starve each other. When `C:` runs low, prune `%TEMP%` first, then the history.
 - The paths themselves live in the two helpers. Change both together.
+
+## Traps a fresh agent hits here
+
+- **The tools run from the repository root.** `tools/docs_links.py` resolves every citation
+  against the repository the script sits in. Run the root copy; a worktree's copy reads the worktree
+  as the root, and every citation into `renders/`, `work/` or a stage the checkout lacks comes back
+  unresolved although it exists.
+- **Set the environment before any CLI call.** `. .\tools\env.ps1` — without it the CLI downloads
+  Chrome and hangs offline, and ffmpeg is not on `PATH` ([Machine notes](#machine-notes-windows)).
+- **A single-frame snapshot can come out blank.** It skips the render loop's warm-up, the continent
+  builds on its first visible frame, and WebGL's first upload may not have landed. A blank still is
+  not a bug until the same frame drawn through a `render --start/--end` range is blank too.
+- **The clock table is generated.** `film/timing.js` and `tools/clock/timing.json` come from
+  `STORYBOARD.md` through `tools/clock/generate.py`. Edit the storyboard, regenerate, check with
+  `generate --check`; never edit the table.
+- **A rejected candidate keeps its line.** The stage README records the attempt, the gate it failed
+  and the count, and the next attempt is a new row — a deleted failure is a rebuilt failure.
 
 ## Linting — ALWAYS RUN AFTER CHANGES
 
